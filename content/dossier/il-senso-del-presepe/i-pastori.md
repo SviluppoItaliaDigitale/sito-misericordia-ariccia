@@ -46,7 +46,7 @@ tappe:
 
       Infine porta il segno dentro il nostro tempo: *«Oggi i pastori hanno il volto di chi fa un lavoro faticoso e poco visto, di chi vive solo, di chi resta ai margini. Il Natale comincia da loro»*. E lascia una domanda a chi guarda il presepe: ***Chi sono oggi i pastori accanto a te?***
 
-      Una precisazione che aiuta a leggere bene: il Vangelo parla di una mangiatoia (*Lc* 2,7); la capanna, la grotta e la stalla sono immagini che la tradizione e il presepe hanno aggiunto al racconto. Non lo tolgono: lo rendono visibile, come scrive papa Francesco, perché aiutano «a immaginare le scene» e a sentirsi «coinvolti nella storia della salvezza».
+      Una precisazione che aiuta a leggere bene: il Vangelo parla di una mangiatoia (*Lc* 2,7); la capanna, la grotta e la stalla sono immagini che la tradizione e il presepe hanno aggiunto al racconto. Non lo tolgono: lo rendono visibile, perché, scrive papa Francesco, aiutano «ad immaginare le scene» e a sentirsi «coinvolti nella storia della salvezza» (*Admirabile signum*, n. 3).
     img: "/img/dossier/presepe-locandina-3-pastori.jpg"
     img_alt: "Locandina «I pastori. Gli ultimi, i primi a ricevere l'annuncio», che si chiude con la domanda «Chi sono oggi i pastori accanto a te?»"
     img_didascalia: "«I pastori. Gli ultimi, i primi a ricevere l'annuncio»."
@@ -75,7 +75,7 @@ tappe:
 
       **Versetto 20.** I pastori «se ne tornarono». Tornano al gregge, alla notte, alla fatica di prima. Cambia il modo in cui la vivono: «glorificando e lodando Dio per tutto quello che avevano udito e visto». Il Natale non toglie il lavoro di ogni giorno, lo illumina.
 
-      **Collegamenti con la Bibbia.** Il pastore è un'immagine cara alla Scrittura. «Il Signore è il mio pastore: non manco di nulla» (*Sal* 23,1). Isaia annuncia che Dio «come un pastore» fa «pascolare il gregge» e «porta gli agnellini sul petto» (*Is* 40,11). Betlemme, la città di Davide a cui Luca fa riferimento, è il luogo da cui secondo Michea uscirà «colui che deve essere il dominatore in Israele» (*Mi* 5,1). Gesù dirà di sé: «Io sono il buon pastore. Il buon pastore dà la propria vita per le pecore» (*Gv* 10,11). E Maria aveva già cantato che Dio «ha innalzato gli umili» (*Lc* 1,52), mentre Paolo ricorda che «quello che è debole per il mondo, Dio lo ha scelto per confondere i forti» (*1Cor* 1,27).
+      **Collegamenti con la Bibbia.** Il pastore è un'immagine cara alla Scrittura. «Il Signore è il mio pastore: non manco di nulla» (*Sal* 23,1). Isaia annuncia Dio con la stessa immagine: «Come un pastore egli fa pascolare il gregge e con il suo braccio lo raduna; porta gli agnellini sul petto» (*Is* 40,11). Betlemme, la città di Davide a cui Luca fa riferimento, è il luogo da cui secondo Michea uscirà «colui che deve essere il dominatore in Israele» (*Mi* 5,1). Gesù dirà di sé: «Io sono il buon pastore. Il buon pastore dà la propria vita per le pecore» (*Gv* 10,11). E Maria aveva già cantato che Dio «ha innalzato gli umili» (*Lc* 1,52), mentre Paolo ricorda che «quello che è debole per il mondo, Dio lo ha scelto per confondere i forti» (*1Cor* 1,27).
 
       Alla stessa Messa dell'aurora la Chiesa fa leggere anche la lettera a Tito: «ci ha salvati, non per opere giuste da noi compiute, ma per la sua misericordia» (*Tt* 3,5). I pastori non hanno meriti da presentare: ricevono. È la logica della misericordia.
   - anno: "III"
@@ -88,24 +88,24 @@ tappe:
 
       Papa **Francesco**, nella lettera apostolica *Admirabile signum* (2019, n. 5), li guarda con tenerezza: «A differenza di tanta gente intenta a fare mille altre cose, i pastori diventano i primi testimoni dell'essenziale, cioè della salvezza che viene donata. Sono i più umili e i più poveri che sanno accogliere l'avvenimento dell'Incarnazione».
 
-      Nell'omelia della notte di Natale del 2013 spiega il motivo del loro primato: «Sono stati i primi perché erano tra gli ultimi, gli emarginati». E nel 2017 ricorda che, per il loro lavoro, vivevano ai margini della società e che «tutto in loro generava diffidenza»; a loro, però, l'angelo dice «Non temete». Nel 2018 ne trae una consolazione: il Figlio di Davide «nasce tra i pastori per dirci che mai più nessuno è solo».
+      Nell'omelia della notte di Natale del 2013 spiega il motivo del loro primato: «Sono stati i primi perché erano tra gli ultimi, gli emarginati». E nel 2017 ricorda che, per il loro lavoro, vivevano ai margini della società: «Tutto in loro generava diffidenza». A loro, però, l'angelo dice «Non temete». Nel 2018 ne trae una consolazione: il Figlio di Davide «nasce tra i pastori per dirci che mai più nessuno è solo».
 
       Nel 2019 aggiunge una verità che riguarda tutti: «In quei pastori, che non erano certo dei santi, ci siamo anche noi, con le nostre fragilità e debolezze». Papa Francesco racconta anche una «graziosa leggenda», non una pagina del Vangelo: tra i pastori accorsi con i doni ce n'era uno poverissimo, che non aveva niente da offrire e se ne stava in disparte con vergogna. Maria gli mise tra le mani il Bambino: «Guardò le sue mani, quelle mani che gli parevano sempre vuote: erano diventate la culla di Dio».
 
-      Papa **Leone XIV**, nell'omelia della notte di Natale del 2025, descrive con le parole dei pastori il risveglio di chi si lascia toccare da questa luce: «ci destiamo, come i pastori, da una notte mortale alla luce della vita nascente».
+      Papa **Leone XIV**, nell'omelia della notte di Natale del 2025, indica a tutti la strada dei pastori: la risposta all'amore di Dio viene «appena ci destiamo, come i pastori, da una notte mortale alla luce della vita nascente».
   - anno: "IV"
     epoca: "Meditazione"
     titolo: "Chi veglia nella notte"
     testo: |
-      I pastori fanno parte di quella parte di umanità che non fa notizia. Il loro lavoro non ha orari, non ha ferie, non ha applausi. E Dio sceglie di dire proprio a loro, per primi, la cosa più grande che sia mai stata detta: *è nato per voi un Salvatore*. Non sceglie i più preparati, i più stimati o i più ascoltati. Sceglie chi in quel momento stava vegliando.
+      I pastori fanno parte di quella parte di umanità che non fa notizia. Il loro lavoro non ha orari, non ha ferie, non ha applausi. E Dio sceglie di dire proprio a loro, per primi, la cosa più grande che sia mai stata detta: «è nato per voi un Salvatore» (*Lc* 2,11). Non sceglie i più preparati, i più stimati o i più ascoltati. Sceglie chi in quel momento stava vegliando.
 
-      C'è una lezione in questo, per chi si prepara al Natale. Il Vangelo non ci chiede di essere pronti; ci chiede di essere svegli. Un cuore sveglio non è un cuore perfetto: è un cuore che non si è rassegnato al buio e che, quando sente «Non temete», si alza. I pastori non avevano idee migliori delle nostre: avevano soltanto, quella notte, la porta aperta.
+      C'è una lezione in questo, per chi si prepara al Natale. Prima ancora di essere perfetti, ci è chiesto di essere svegli. Un cuore sveglio non è un cuore perfetto: è un cuore che non si è rassegnato al buio e che, quando sente «Non temete», si alza. I pastori non avevano idee migliori delle nostre: avevano soltanto, quella notte, la porta aperta.
 
-      Poi c'è il verbo che li definisce: *andarono*. Prima di loro, nulla lascia credere che sapessero dove stavano andando; dopo di loro, il presepe non ha più smesso di avere pastori in cammino. Credere, nel Natale, non è soltanto sapere che Dio è nato: è fare i passi che portano fino a lui, anche quando i passi costano la comodità di una notte tranquilla. E sono passi, quasi sempre, verso qualcuno. Per un cattolico di oggi la mangiatoia ha spesso un indirizzo: la porta accanto, la stanza d'ospedale, il vicino che non saluta più perché nessuno lo saluta da tempo.
+      Poi c'è il verbo che li definisce: *andarono*. Credere, a Natale, non è soltanto sapere che Dio è nato: è fare i passi che portano fino a lui, anche quando i passi costano la comodità di una notte tranquilla. E sono passi, quasi sempre, verso qualcuno. Per un cattolico di oggi la mangiatoia ha spesso un indirizzo: la porta accanto, la stanza d'ospedale, il vicino che non saluta più perché nessuno lo saluta da tempo.
 
       E c'è, infine, il ritorno. I pastori non rimangono a Betlemme: tornano al gregge. Il Natale non è una fuga dalla vita, è un modo diverso di abitarla. Chi ha visto il Bambino non ha altro da fare che tornare alla sua fatica con un canto in più nel cuore. È un invito a guardare con occhi nuovi ciò che facciamo ogni giorno: il turno di notte, la cura di un genitore anziano, le faccende che nessuno nota. Anche lì, forse soprattutto lì, Dio viene a trovarci.
 
-      Se hai le mani vuote, quest'anno, non vergognartene. È proprio a chi non ha niente da portare che il Bambino, secondo la leggenda raccontata da papa Francesco, si lascia prendere in braccio per primo.
+      Se hai le mani vuote, quest'anno, non vergognartene. È proprio a chi non ha niente da portare che, secondo la leggenda raccontata da papa Francesco, Maria affida il Bambino.
   - anno: "V"
     epoca: "Le opere di misericordia"
     titolo: "Dove stanno oggi i pastori"
@@ -122,7 +122,7 @@ tappe:
       - Pensa a chi lavora la notte di Natale (sanitari, forze dell'ordine, vigili del fuoco, volontari dei soccorsi, chi tiene aperte farmacie e distributori) e fagli sapere con un biglietto, un messaggio o un dolce che qualcuno ci pensa.
       - Chiedi a chi vive solo vicino a te se ha un posto a tavola per Natale. Se non ce l'ha, offrigli il tuo. Gesù lo dice senza giri di parole: «invita» chi non può ricambiarti, perché «sarai beato perché non hanno da ricambiarti» (*Lc* 14,13-14).
       - Chiama per nome la persona che incontri ogni giorno e non saluta nessuno: il fornaio, la badante del piano di sotto, chi pulisce le strade.
-      - Porta una scatola di cibo o un pacco al Banco Alimentare, e un'ora di tempo a chi non l'ha più.
+      - Regala un'ora di tempo a chi non ne ha più nessuno: una visita, una telefonata lunga, un caffè insieme.
 
       **Nella nostra Misericordia.** Con il **Banco Alimentare** distribuiamo beni di prima necessità a chi è in difficoltà; al **Centro di Ascolto** i nostri volontari aiutano a orientarsi tra bollette, questioni legali e aiuti alimentari; con l'**accompagnamento sociale** portiamo chi ne ha bisogno a fare la spesa, dal medico, a Messa, al cimitero o a trovare le persone care: li trovi nella pagina dei [servizi sociali](/servizi/servizi-sociali/). Se conosci una persona sola, **chiamaci al [348 4068657](tel:+393484068657)**. E se vuoi essere tu a bussare a una porta, scrivi **VOLONTARIO** su [WhatsApp](https://wa.me/393484068657?text=VOLONTARIO).
   - anno: "VI"
