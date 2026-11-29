@@ -34,7 +34,7 @@ indice_tappe: "L'approfondimento"
 cap_titolo: "Dove puoi portare pace, oggi?"
 cap_intro: "Un ulivo accanto alla capanna: un albero paziente che ci ricorda la colomba di Noè, l'olio dei sacramenti e il Bambino che la Bibbia chiama Principe della pace."
 intro: |
-  Nei presepi di molti paesi c'è un ulivo: un tronco contorto, qualche foglia argentata, magari accanto alla capanna o lungo il sentiero dei pastori. È un albero che a noi dei Castelli Romani è familiare, perché cresce sulle nostre colline da molto tempo, e che la Bibbia ha scelto come segno di pace.
+  Nei presepi di molti paesi c'è un ulivo: un tronco contorto, qualche foglia argentata, magari accanto alla capanna o lungo il sentiero dei pastori. La locandina lo chiama l'albero della nostra terra; la Bibbia lo ha scelto come segno di pace.
 
   Dobbiamo dirlo con onestà: nei racconti evangelici della nascita di Gesù non compare nessun ulivo. È un segno della tradizione, che il presepe prende dalla Bibbia e dalla vita: dalla Genesi, dove la colomba porta a Noè un ramoscello, dal profeta Isaia, che chiama il Bambino «Principe della pace», dai riti della Chiesa, che usano l'olio, e dalla terra in cui viviamo.
 
@@ -67,7 +67,7 @@ tappe:
     testo: |
       **Genesi 8: il ramoscello.** Dopo il diluvio Noè manda fuori una colomba, aspetta, e la manda ancora:
 
-      > «E la colomba tornò a lui sul far della sera; ecco, essa aveva nel becco una tenera foglia di ulivo. Noè comprese che le acque si erano ritirate dalla terra.» (*Gen* 8,11)
+      > «e la colomba tornò a lui sul far della sera; ecco, essa aveva nel becco una tenera foglia di ulivo. Noè comprese che le acque si erano ritirate dalla terra.» (*Gen* 8,11)
 
       Il ramoscello è piccolo e dice moltissimo: la minaccia è finita, la terra è di nuovo abitabile, Dio ha dato una nuova possibilità. La tradizione cristiana ha fatto di quella colomba con l'ulivo il segno della pace tra Dio e gli uomini.
 
@@ -81,7 +81,7 @@ tappe:
 
       **Efesini 2,14 e Matteo 5,9: la pace e chi la costruisce.** San Paolo scrive: «Egli infatti è la nostra pace, colui che di due ha fatto una cosa sola, abbattendo il muro di separazione che li divideva, cioè l'inimicizia» (*Ef* 2,14). E Gesù nelle Beatitudini: «Beati gli operatori di pace, perché saranno chiamati figli di Dio» (*Mt* 5,9).
 
-      **L'ulivo e l'olio nella Bibbia.** Il salmista si paragona a un albero: «Ma io, come olivo verdeggiante nella casa di Dio, confido nella fedeltà di Dio in eterno e per sempre» (*Sal* 52,10). La Bibbia CEI traduce qui «olivo»; la locandina e noi diciamo «ulivo», è lo stesso albero. Dal frutto nasce l'olio: nella parabola del buon Samaritano, quest'uomo «gli si fece vicino, gli fasciò le ferite, versandovi olio e vino» (*Lc* 10,34). I Dodici «ungevano con olio molti infermi e li guarivano» (*Mc* 6,13) e san Giacomo scrive: «Chi è malato, chiami presso di sé i presbìteri della Chiesa ed essi preghino su di lui, ungendolo con olio nel nome del Signore» (*Gc* 5,14). E nell'ora più dura Gesù «uscì e andò, come al solito, al monte degli Ulivi» (*Lc* 22,39), dove pregò.
+      **L'ulivo e l'olio nella Bibbia.** Il salmista si paragona a un albero: «Ma io, come olivo verdeggiante nella casa di Dio, confido nella fedeltà di Dio in eterno e per sempre» (*Sal* 52,10). La Bibbia CEI traduce qui «olivo»; la locandina e noi diciamo «ulivo», è lo stesso albero. Dal frutto nasce l'olio: nella parabola del buon Samaritano, quest'uomo «Gli si fece vicino, gli fasciò le ferite, versandovi olio e vino» (*Lc* 10,34). I Dodici «ungevano con olio molti infermi e li guarivano» (*Mc* 6,13) e san Giacomo scrive: «Chi è malato, chiami presso di sé i presbìteri della Chiesa ed essi preghino su di lui, ungendolo con olio nel nome del Signore» (*Gc* 5,14). E nell'ora più dura Gesù «Uscì e andò, come al solito, al monte degli Ulivi» (*Lc* 22,39), dove pregò.
 
       **La Parola di questa domenica.** La seconda domenica di Avvento (anno B) ha il Salmo 84(85): «Amore e verità s'incontreranno, giustizia e pace si baceranno». Nella seconda lettura Pietro invita: «fate di tutto perché Dio vi trovi in pace, senza colpa e senza macchia» (*2Pt* 3,14). E il Vangelo (*Mc* 1,1-8) presenta Giovanni Battista, che grida: «Preparate la via del Signore, raddrizzate i suoi sentieri». Preparare la via del Principe della pace vuol dire anche raddrizzare ciò che si è storto tra noi.
     img: ""
@@ -89,13 +89,13 @@ tappe:
     epoca: "Che cosa insegna la Chiesa"
     titolo: "La pace di Cristo e l'olio dei sacramenti"
     testo: |
-      **La pace nel Catechismo della Chiesa cattolica.** Il Catechismo insegna che «la pace non è la semplice assenza della guerra» e che essa «è frutto della giustizia ed effetto della carità» (n. 2304). E poi: «La pace terrena è immagine e frutto della pace di Cristo, il Principe della pace messianica» (n. 2305). Il rimando a Isaia 9,5 è esplicito: la pace del mondo ha la sua sorgente in Gesù.
+      **La pace nel Catechismo della Chiesa cattolica.** Il Catechismo insegna che «La pace non è la semplice assenza della guerra» e che essa è frutto della giustizia ed «effetto della carità» (n. 2304). E poi: «La pace terrena è immagine e frutto della pace di Cristo», il Principe della pace annunciato da Isaia (n. 2305). Il rimando a Isaia 9,5 è esplicito: la pace del mondo ha la sua sorgente in Gesù.
 
-      **L'olio nei sacramenti.** Il Catechismo spiega che nel simbolismo biblico «l'olio è segno di abbondanza e di gioia, purifica, rende agile; è segno di guarigione, poiché cura le contusioni e le piaghe» (n. 1293), e poi ne mostra l'uso nei sacramenti: «L'unzione prima del Battesimo con l'olio dei catecumeni ha il significato di purificare e fortificare; l'unzione degli infermi esprime la guarigione e il conforto. L'unzione con il sacro crisma dopo il Battesimo, nella Confermazione e nell'Ordinazione, è il segno di una consacrazione» (n. 1294). È ciò che la locandina dice con tre verbi: l'olio *cura* (gli infermi), *benedice* (il Battesimo) e *consacra* (il crisma).
+      **L'olio nei sacramenti.** Il Catechismo spiega che nel simbolismo biblico l'olio è segno di abbondanza e di gioia, purifica, rende agile ed «è segno di guarigione, poiché cura le contusioni e le piaghe» (n. 1293), e poi ne mostra l'uso nei sacramenti: «L'unzione prima del Battesimo con l'olio dei catecumeni ha il significato di purificare e fortificare; l'unzione degli infermi esprime la guarigione e il conforto. L'unzione con il sacro crisma dopo il Battesimo, nella Confermazione e nell'Ordinazione, è il segno di una consacrazione» (n. 1294). È ciò che la locandina dice con tre verbi: l'olio *cura* (gli infermi), *benedice* (il Battesimo) e *consacra* (il crisma).
 
-      **Papa Francesco** nell'enciclica *Fratelli tutti* (2020) scrive che «la pace sociale è laboriosa, artigianale» (n. 217), e che «i processi effettivi di una pace duratura sono anzitutto trasformazioni artigianali operate dai popoli, in cui ogni persona può essere un fermento efficace con il suo stile di vita quotidiana» (n. 231). Parole che mettono in pratica la locandina: la pace comincia dai gesti di ogni giorno, e ognuno è chiamato a essere un «artigiano della pace» (n. 225).
+      **Papa Francesco** nell'enciclica *Fratelli tutti* (2020) scrive che «La pace sociale è laboriosa, artigianale» (n. 217), e che «i processi effettivi di una pace duratura sono anzitutto trasformazioni artigianali operate dai popoli, in cui ogni persona può essere un fermento efficace con il suo stile di vita quotidiana» (n. 231). Parole che mettono in pratica la locandina: la pace comincia dai gesti di ogni giorno, e ognuno è chiamato a essere un «artigiano della pace» (n. 225).
 
-      **Papa Leone XIV**, nel Messaggio per la Giornata mondiale della pace del 1° gennaio 2026, ricorda la pace del Risorto: «una pace disarmata e una pace disarmante, umile e perseverante». E aggiunge che «prima di essere una meta, la pace è una presenza e un cammino». Nell'omelia della Messa della notte di Natale 2025 ha parlato degli angeli di Betlemme come di «schiere disarmate e disarmanti, perché cantano la gloria di Dio, della quale la pace è manifestazione in terra», e ha detto che il bambino Gesù accende in noi la speranza, «facendoci messaggeri di pace».
+      **Papa Leone XIV**, nel Messaggio per la Giornata mondiale della pace del 1° gennaio 2026, ricorda la pace del Risorto: «una pace disarmata e una pace disarmante, umile e perseverante». E aggiunge che «Prima di essere una meta, la pace è una presenza e un cammino». Nell'omelia della Messa della notte di Natale 2025 ha parlato degli angeli di Betlemme come di «schiere disarmate e disarmanti, perché cantano la gloria di Dio, della quale la pace è manifestazione in terra», e ha detto che il bambino Gesù accende in noi la speranza, «facendoci messaggeri di pace».
     img: ""
   - anno: "IV"
     epoca: "Oggi, per noi cristiani"
@@ -113,15 +113,15 @@ tappe:
 
       **L'olio dei sacramenti**
 
-      Per noi cattolici l'ulivo è anche l'olio con cui la Chiesa ci accompagna dalla nascita alla morte: l'olio dei catecumeni prima del Battesimo, il sacro crisma nella Confermazione e nell'Ordinazione, l'olio degli infermi nell'Unzione. Sono segni che Dio non ci lascia soli nei passaggi importanti della vita: quando entriamo nella Chiesa, quando siamo chiamati a testimoniare, quando siamo malati. Chi lo desidera può chiedere l'Unzione degli infermi per un familiare gravemente malato o anziano, insieme al parroco: non è un rito per gli ultimi istanti, è un sacramento di conforto e di guarigione (n. 1294). E chi ha ricevuto la Cresima può chiedersi: sono ancora una persona «unta», cioè segnata dallo Spirito per una missione?
+      Per noi cattolici l'ulivo è anche l'olio con cui la Chiesa ci accompagna dalla nascita alla morte: l'olio dei catecumeni prima del Battesimo, il sacro crisma nella Confermazione e nell'Ordinazione, l'olio degli infermi nell'Unzione. Sono segni che Dio non ci lascia soli nei passaggi importanti della vita: quando entriamo nella Chiesa, quando siamo chiamati a testimoniare, quando siamo malati. Chi lo desidera può chiedere l'Unzione degli infermi per un familiare gravemente malato o anziano, insieme al parroco: è un sacramento di conforto e di guarigione (n. 1294). E chi ha ricevuto la Cresima può chiedersi: sono ancora una persona «unta», cioè segnata dallo Spirito per una missione?
 
       **Il Principe della pace**
 
-      Dire che Gesù è il Principe della pace non è un'espressione da biglietto d'auguri. Significa che la pace vera non è soltanto il silenzio delle armi, ma la riconciliazione che Cristo ha operato: «Egli è la nostra pace». Il cristiano la riceve nei sacramenti, e in particolare nella Riconciliazione e nella Messa, dove ogni domenica il celebrante dice: «Pace a voi». In un tempo di guerre, la nostra prima risposta è la preghiera per la pace, insieme all'impegno per la giustizia, e senza nessun giudizio di parte su chi ci sta accanto.
+      Dire che Gesù è il Principe della pace non è un'espressione da biglietto d'auguri. Significa che la pace vera non è soltanto il silenzio delle armi, ma la riconciliazione che Cristo ha operato: «Egli è la nostra pace». Il cristiano la riceve nei sacramenti, e in particolare nella Riconciliazione e nella Messa, dove ogni domenica ci scambiamo il segno della pace. In un tempo di guerre, la nostra prima risposta è la preghiera per la pace, insieme all'impegno per la giustizia, e senza nessun giudizio di parte su chi ci sta accanto.
 
       **La pace nei gesti**
 
-      L'ultima parola chiave è quella più difficile: la pace nei gesti di ogni giorno. Ci vuole il coraggio di fare il primo passo: una telefonata a chi non sentiamo da troppo tempo, una parola di perdono rimandata da anni, un giudizio in meno. Nei litigi di famiglia, nei condomini, nelle chat, nei luoghi di lavoro. Gesù ci ha detto di essere «operatori di pace»: una parola che indica un lavoro, qualcosa che si fa con le mani, giorno per giorno. Papa Francesco la chiama artigianato della pace.
+      L'ultima parola chiave è quella più difficile: la pace nei gesti di ogni giorno. Ci vuole il coraggio di fare il primo passo: una telefonata a chi non sentiamo da troppo tempo, una parola di perdono rimandata da anni, un giudizio in meno. Nei litigi di famiglia, nei condomini, nelle chat, nei luoghi di lavoro. Gesù chiama beati «gli operatori di pace»: una parola che indica un lavoro, qualcosa che si fa con le mani, giorno per giorno. Papa Francesco la chiama artigianato della pace.
     img: ""
   - anno: "V"
     epoca: "Meditazione"
@@ -141,7 +141,7 @@ tappe:
     epoca: "Le opere di misericordia"
     titolo: "Fare pace è un'opera di misericordia"
     testo: |
-      Tra le opere di misericordia spirituale che papa Francesco ricorda nella bolla *Misericordiae vultus* ci sono quelle della pace: «consigliare i dubbiosi, insegnare agli ignoranti, ammonire i peccatori, consolare gli afflitti, perdonare le offese, sopportare pazientemente le persone moleste, pregare Dio per i vivi e per i morti». **Perdonare le offese** e **sopportare pazientemente** sono le opere dell'ulivo: una chiede il coraggio di lasciare andare un torto, l'altra la pazienza, dote dell'albero, con chi ci stanca. Sempre nello stesso testo il Papa lega la misericordia al perdono: la misericordia non è debolezza, è la forza di Dio. Tutte le opere sono nel dossier [Le opere di misericordia](/dossier/le-opere-di-misericordia/).
+      Tra le opere di misericordia spirituale che papa Francesco ricorda nella bolla *Misericordiae vultus* ci sono quelle della pace: «consigliare i dubbiosi, insegnare agli ignoranti, ammonire i peccatori, consolare gli afflitti, perdonare le offese, sopportare pazientemente le persone moleste, pregare Dio per i vivi e per i morti». **Perdonare le offese** e **sopportare pazientemente** sono le opere dell'ulivo: una chiede il coraggio di lasciare andare un torto, l'altra la pazienza, dote dell'albero, con chi ci stanca. Tutte le opere sono nel dossier [Le opere di misericordia](/dossier/le-opere-di-misericordia/).
 
       Tra le opere corporali, quella che l'olio ricorda è **assistere gli ammalati**: l'olio del buon Samaritano e l'olio degli infermi dicono che la cura è un gesto di Dio. E la preghiera per i vivi e per i morti, anch'essa un'opera, è un modo di fare pace con chi non c'è più.
 

@@ -41,7 +41,7 @@ Con queste parole si apre **«Il senso del Presepe»**, la serie di nove locandi
 
 ## Un cammino di nove tappe
 
-Da oggi fino al **10 gennaio**, festa del Battesimo del Signore, pubblichiamo un articolo per ogni locandina, e per ognuna una pagina di approfondimento nel dossier **[Il senso del Presepe](/dossier/il-senso-del-presepe/)**: il testo della locandina, il brano del Vangelo da cui nasce, l'insegnamento della Chiesa, una meditazione, i gesti di misericordia che ne seguono e una preghiera. Le locandine sono nove: la storia del presepe a Greccio, i pastori, i Magi, la Natività e la stella, l'acqua, il fuoco, l'ulivo e, alla fine, «Porta il Natale con te». Cinque di loro si chiudono con una domanda per chi guarda; le altre con un invito o con un augurio.
+Da oggi fino al **10 gennaio**, festa del Battesimo del Signore, un articolo per ogni locandina e, per ognuna, una pagina di approfondimento nel dossier **[Il senso del Presepe](/dossier/il-senso-del-presepe/)**: il testo della locandina, la Parola di Dio, l'insegnamento della Chiesa, il significato oggi per noi cristiani, una meditazione, le opere di misericordia e una preghiera. Le locandine sono nove: la storia del presepe a Greccio, i pastori, i Magi, la Natività e la stella, l'acqua, il fuoco, l'ulivo e «Porta il Natale con te». Cinque si chiudono con una domanda per chi guarda; le altre con un invito o un augurio.
 
 ![Locandina «Benvenuti al Presepe» della Confederazione delle Misericordie: su fondo blu notte con una cometa e lo stemma delle Misericordie, la sagoma di una capanna con Maria, Giuseppe e la mangiatoia illuminata](/img/dossier/presepe-locandina-1-benvenuti.jpg)
 
@@ -73,7 +73,7 @@ La locandina si chiude con un grazie: il presepe è stato realizzato dai Fratell
 
 ## Il Natale che continua
 
-«Ricordati di chi è solo, malato o in difficoltà», dice l'ultima locandina della serie. Ad Ariccia lo facciamo tutto l'anno con il **Banco Alimentare**, il **Centro di Ascolto** e l'**accompagnamento sociale**: li trovi nella pagina dei [servizi sociali](/servizi/servizi-sociali/). Per la storia del Natale nelle confraternite, dal presepe di Greccio alla Misericordia di Betlemme, c'è anche il dossier [Il Natale delle Misericordie](/dossier/il-natale-delle-misericordie/).
+Ad Ariccia la Misericordia vive tutto l'anno con il **Banco Alimentare**, il **Centro di Ascolto** e l'**accompagnamento sociale** ([servizi sociali](/servizi/servizi-sociali/)).
 
 **Conosci una persona sola o una famiglia in difficoltà?** Chiamaci al [348 4068657](tel:+393484068657). E se vuoi essere tu il «piccolo fuoco» che scalda la notte di qualcuno, scrivi **VOLONTARIO** su [WhatsApp](https://wa.me/393484068657?text=VOLONTARIO): la formazione la facciamo insieme.
 

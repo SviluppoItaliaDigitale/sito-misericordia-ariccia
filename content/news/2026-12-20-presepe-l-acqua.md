@@ -6,7 +6,7 @@ canale: "approfondimenti"
 slug: "presepe-l-acqua"
 description: "Quarta domenica di Avvento: la locandina «L'acqua» della serie Il senso del Presepe, la donna al pozzo, il Battesimo e quattro pensieri per i giorni prima di Natale."
 immagine: "/img/news/2026-12-20-presepe-l-acqua-grafica.jpg"
-social_alt: "Grafica della Misericordia di Ariccia con un dipinto sacro in primo piano e il testo «Avvento e Natale. L'acqua: la sorgente della vita. Di che cosa ha sete oggi il tuo cuore?»."
+social_alt: "Grafica della Misericordia di Ariccia con il Battesimo di Cristo di Piero della Francesca: Gesù a mani giunte nel Giordano, Giovanni Battista che versa l'acqua sul suo capo, la colomba dello Spirito in alto e tre angeli a sinistra. Testo: «Avvento e Natale. L'acqua: la sorgente della vita. Di che cosa ha sete oggi il tuo cuore?»."
 social_testo: |-
   💧 L'acqua scorre accanto alla capanna: è un segno del presepe che il Vangelo della nascita non racconta, ma che ci porta dritti alla sete e alla sorgente.
 
@@ -18,7 +18,7 @@ social_testo: |-
 
   Conosci una persona sola o una famiglia in difficoltà? Chiamaci al 348 4068657.
 
-  Immagine: vedi la didascalia della grafica (pubblico dominio).
+  Immagine: Piero della Francesca, Battesimo di Cristo, National Gallery, Londra (pubblico dominio).
 italianoSemplice: |
   **Oggi è la quarta domenica di Avvento.**
 
@@ -63,4 +63,4 @@ Nel dossier trovi la lettura completa: la Parola di Dio sulla samaritana, che co
 
 Ad Ariccia la sete del cuore la incontriamo ogni settimana: con il **Banco Alimentare**, il **Centro d'ascolto** e l'**accompagnamento sociale** ([servizi sociali](/servizi/servizi-sociali/)). **Conosci una persona sola o una famiglia in difficoltà?** Chiamaci al [348 4068657](tel:+393484068657). E se vuoi essere tu la piccola sorgente di qualcuno, scrivi **VOLONTARIO** su [WhatsApp](https://wa.me/393484068657?text=VOLONTARIO).
 
-*Fonti: Confederazione Nazionale delle Misericordie d'Italia, Area Valori, locandine «Il senso del Presepe» (Natale 2026); [liturgia della IV domenica di Avvento](https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261220), CEI; [La Bibbia CEI 2008, Giovanni 4](https://www.bibbiaedu.it/CEI2008/nt/Gv/4/); [Catechismo della Chiesa cattolica, nn. 694 e 2560](https://www.vatican.va/archive/catechism_it/p1s2c3a8_it.htm); papa Francesco, [Laudato si'](https://www.vatican.va/content/francesco/it/encyclicals/documents/papa-francesco_20150524_enciclica-laudato-si.html) (2015) e lettera apostolica [Admirabile signum](https://www.vatican.va/content/francesco/it/apost_letters/documents/papa-francesco-lettera-ap_20191201_admirabile-signum.html) (2019).*
+*Fonti: Confederazione Nazionale delle Misericordie d'Italia, Area Valori, locandine «Il senso del Presepe» (Natale 2026); [liturgia della IV domenica di Avvento](https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261220), CEI; [La Bibbia CEI 2008, Giovanni 4](https://www.bibbiaedu.it/CEI2008/nt/Gv/4/); [Catechismo della Chiesa cattolica, nn. 694 e 2560](https://www.vatican.va/archive/catechism_it/p1s2c3a8_it.htm); papa Francesco, [Laudato si'](https://www.vatican.va/content/francesco/it/encyclicals/documents/papa-francesco_20150524_enciclica-laudato-si.html) (2015) e lettera apostolica [Admirabile signum](https://www.vatican.va/content/francesco/it/apost_letters/documents/papa-francesco-lettera-ap_20191201_admirabile-signum.html) (2019). Immagine della grafica: Piero della Francesca, [Battesimo di Cristo](https://commons.wikimedia.org/wiki/File:Piero_della_Francesca_-_Baptism_of_Christ_-_WGA17595.jpg), National Gallery, Londra, pubblico dominio, Wikimedia Commons.*

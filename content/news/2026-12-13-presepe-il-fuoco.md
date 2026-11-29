@@ -6,7 +6,7 @@ canale: "approfondimenti"
 slug: "presepe-il-fuoco"
 description: "Terza domenica di Avvento, Gaudete, e santa Lucia: la locandina «Il fuoco» della serie Il senso del Presepe, la luce che nessuna notte può spegnere e quattro pensieri per essere un piccolo fuoco."
 immagine: "/img/news/2026-12-13-presepe-il-fuoco-grafica.jpg"
-social_alt: "Grafica della Misericordia di Ariccia con un dipinto sacro in primo piano e il testo «Avvento e Natale. Il fuoco: luce nella notte. A chi puoi portare un po' di calore?»."
+social_alt: "Grafica della Misericordia di Ariccia con l'Annuncio ai pastori di Jacopo Bassano: un angelo luminoso scende da un cielo scuro su pastori e animali nella notte. Testo: «Avvento e Natale. Il fuoco: luce nella notte. A chi puoi portare un po' di calore?»."
 social_testo: |-
   🔥 Nel presepe i pastori sono spesso attorno a un fuoco. Il Vangelo non lo racconta, è una tradizione: ma ci porta dritti alla luce che nessuna notte può spegnere.
 
@@ -18,7 +18,7 @@ social_testo: |-
 
   Conosci una persona sola? Chiamaci al 348 4068657.
 
-  Immagine: vedi la didascalia della grafica (pubblico dominio).
+  Immagine: Jacopo Bassano, Annuncio ai pastori, National Gallery of Art, Washington (pubblico dominio).
 italianoSemplice: |
   **Oggi è la terza domenica di Avvento.**
 
@@ -39,7 +39,7 @@ italianoSemplice: |
 
 ## Perché oggi: Gaudete e santa Lucia
 
-Il 13 dicembre 2026 è la terza domenica di Avvento, detta *Gaudete*, «rallegratevi», dalla parola latina con cui si apre l'antifona d'ingresso, che in italiano suona così: «Rallegratevi sempre nel Signore, ve lo ripeto: rallegratevi. Il Signore è vicino!». Il Vangelo (*Gv* 1,6-8.19-28) parla di Giovanni, che «non era lui la luce, ma doveva dare testimonianza alla luce». E san Paolo, nella seconda lettura, scrive: «siate sempre lieti, pregate ininterrottamente, in ogni cosa rendete grazie». Subito dopo: «Non spegnete lo Spirito» (*1Ts* 5,19). La gioia è una fiamma da custodire.
+Il 13 dicembre 2026 è la terza domenica di Avvento, detta *Gaudete*, “rallegratevi”, dalla parola latina con cui si apre l'antifona d'ingresso, che in italiano suona così: «Rallegratevi sempre nel Signore, ve lo ripeto: rallegratevi. Il Signore è vicino!». Il Vangelo (*Gv* 1,6-8.19-28) parla di Giovanni, di cui si dice: «Non era lui la luce, ma doveva dare testimonianza alla luce». E san Paolo, nella seconda lettura, scrive: «siate sempre lieti, pregate ininterrottamente, in ogni cosa rendete grazie». Subito dopo: «Non spegnete lo Spirito» (*1Ts* 5,19). La gioia è una fiamma da custodire.
 
 Lo stesso giorno il Martirologio ricorda santa Lucia, vergine e martire di Siracusa, che «custodì, finché visse, la lampada accesa per andare incontro allo Sposo». Lucia e Gaudete dicono la stessa cosa: nell'attesa del Natale serve una luce accesa.
 
@@ -65,4 +65,4 @@ Nel dossier trovi la lettura completa: la Parola di Dio sulla luce, il Catechism
 
 Ad Ariccia proviamo a essere piccoli fuochi con il **Banco Alimentare**, il **Centro d'ascolto** e l'**accompagnamento sociale** ([servizi sociali](/servizi/servizi-sociali/)). **Conosci una persona sola o una famiglia in difficoltà?** Chiamaci al [348 4068657](tel:+393484068657). E se vuoi essere tu il piccolo fuoco di qualcuno, scrivi **VOLONTARIO** su [WhatsApp](https://wa.me/393484068657?text=VOLONTARIO).
 
-*Fonti: Confederazione Nazionale delle Misericordie d'Italia, Area Valori, locandine «Il senso del Presepe» (Natale 2026); [liturgia della III domenica di Avvento](https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261213) e [santo del giorno](https://www.chiesacattolica.it/santo-del-giorno/?data-liturgia=20261213), CEI; [La Bibbia CEI 2008](https://www.bibbiaedu.it/CEI2008/nt/Gv/1/); papa Leone XIV, [omelia della notte di Natale 2025](https://www.vatican.va/content/leo-xiv/it/homilies/2025/documents/20251224-messa-notte-natale.html) e [Messaggio per la Giornata mondiale della pace 2026](https://www.vatican.va/content/leo-xiv/it/messages/peace/documents/20251208-messaggio-pace.html).*
+*Fonti: Confederazione Nazionale delle Misericordie d'Italia, Area Valori, locandine «Il senso del Presepe» (Natale 2026); [liturgia della III domenica di Avvento](https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20261213) e [santo del giorno](https://www.chiesacattolica.it/santo-del-giorno/?data-liturgia=20261213), CEI; [La Bibbia CEI 2008](https://www.bibbiaedu.it/CEI2008/nt/Gv/1/); papa Leone XIV, [omelia della notte di Natale 2025](https://www.vatican.va/content/leo-xiv/it/homilies/2025/documents/20251224-messa-notte-natale.html) e [Messaggio per la Giornata mondiale della pace 2026](https://www.vatican.va/content/leo-xiv/it/messages/peace/documents/20251208-messaggio-pace.html). Immagine della grafica: Jacopo Bassano, [Annuncio ai pastori](https://commons.wikimedia.org/wiki/File:Jacopo_Bassano,_The_Annunciation_to_the_Shepherds,_probably_1555-1560,_NGA_267.jpg), National Gallery of Art, Washington, pubblico dominio, Wikimedia Commons.*

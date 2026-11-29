@@ -63,7 +63,7 @@ tappe:
     img_credit: "Confederazione Nazionale delle Misericordie d'Italia, Area Valori"
   - anno: "II"
     epoca: "La Parola di Dio"
-    titolo: "«La luce splende nelle tenebre»"
+    titolo: "La luce nelle tenebre"
     testo: |
       Il Vangelo di Luca dà la scena della veglia: «C'erano in quella regione alcuni pastori che, pernottando all'aperto, vegliavano tutta la notte facendo la guardia al loro gregge» (*Lc* 2,8). E subito dopo: «Un angelo del Signore si presentò a loro e la gloria del Signore li avvolse di luce» (*Lc* 2,9). Dunque, nel Vangelo, la luce della notte di Natale non viene da un falò: viene da Dio. Il fuoco del presepe ci aiuta a immaginare quel momento, ma la luce vera è un'altra.
 
@@ -135,7 +135,7 @@ tappe:
 
       Nel Messaggio per la pace del 2026, Leone XIV parla della pace come di «una piccola fiamma minacciata dalla tempesta»: custodiamola. Chi custodisce una fiamma con le mani sa che deve stare attento, che non può correre, che deve ripararla dal vento. È un'immagine bella dell'Avvento: custodire. Custodire la fede, la speranza, la pazienza con chi ci sta accanto, la gioia.
 
-      La terza domenica di Avvento si chiama *Gaudete*, «rallegratevi», e il rosa dei paramenti vuole dire che la luce sta crescendo: la gioia che la Chiesa ci chiede non è una battuta, è la fiamma che non si spegne nemmeno nella notte. San Paolo la lega alla preghiera e alla gratitudine: «siate sempre lieti, pregate ininterrottamente, in ogni cosa rendete grazie». Si può essere lieti anche quando si è stanchi, perché la gioia non è l'assenza di notti, ma la certezza che la notte non è l'ultima parola.
+      La terza domenica di Avvento si chiama *Gaudete*, “rallegratevi”, e il rosa dei paramenti vuole dire che la luce sta crescendo: la gioia che la Chiesa ci chiede non è una battuta, è la fiamma che non si spegne nemmeno nella notte. San Paolo la lega alla preghiera e alla gratitudine: «siate sempre lieti, pregate ininterrottamente, in ogni cosa rendete grazie». Si può essere lieti anche quando si è stanchi, perché la gioia non è l'assenza di notti, ma la certezza che la notte non è l'ultima parola.
 
       E infine il calore. Chi ha ricevuto la luce non la trattiene: la passa. È il gesto di quando si accendono le candele a una veglia: una fiamma ne accende un'altra, senza perdere nulla. Più luce passi, più luce c'è nella stanza. A chi puoi portare un po' di calore, oggi?
     img: ""
@@ -143,7 +143,7 @@ tappe:
     epoca: "Le opere di misericordia"
     titolo: "Dove si accende la luce"
     testo: |
-      Papa Francesco, nella bolla *Misericordiae vultus*, ricorda le opere di misericordia spirituale: «consigliare i dubbiosi, insegnare agli ignoranti, ammonire i peccatori, consolare gli afflitti, perdonare le offese, sopportare pazientemente le persone moleste, pregare Dio per i vivi e per i morti». Il fuoco del presepe ne illumina soprattutto una, **consolare gli afflitti**, e tra le corporali quella di «assistere gli ammalati», perché le notti fredde di cui parla la locandina, la solitudine e la malattia, sono proprio quelle. Il Catechismo spiega che «le opere di misericordia sono azioni caritatevoli con le quali soccorriamo il nostro prossimo nelle sue necessità corporali e spirituali» (n. 2447). Le trovi tutte nel dossier [Le opere di misericordia](/dossier/le-opere-di-misericordia/).
+      Papa Francesco, nella bolla *Misericordiae vultus*, ricorda le opere di misericordia spirituale: «consigliare i dubbiosi, insegnare agli ignoranti, ammonire i peccatori, consolare gli afflitti, perdonare le offese, sopportare pazientemente le persone moleste, pregare Dio per i vivi e per i morti». Il fuoco del presepe ne illumina soprattutto una, **consolare gli afflitti**, e tra le corporali quella di «assistere gli ammalati», perché le notti fredde di cui parla la locandina, la solitudine e la malattia, sono proprio quelle. Il Catechismo spiega che «Le opere di misericordia sono azioni caritatevoli con le quali soccorriamo il nostro prossimo nelle sue necessità corporali e spirituali» (n. 2447). Le trovi tutte nel dossier [Le opere di misericordia](/dossier/le-opere-di-misericordia/).
 
       Nel Vangelo di Matteo Gesù dice a chi lo ha aiutato che era malato e che è stato visitato (*Mt* 25,36). Non servono parole alte: serve esserci.
 
@@ -199,7 +199,7 @@ corredo:
     significato: "«Non spegnete lo Spirito» (*1Ts* 5,19)."
   - nome: "Chi ha freddo accanto a te?"
     com_e: "Un vicino, un collega, un parente. Il calore non chiede cose grandi: una telefonata, un invito, un'ora. Scegli un nome e scrivilo accanto al presepe."
-    significato: "«Mi ha mandato a portare il lieto annuncio ai miseri» (*Is* 61,1)."
+    significato: "«mi ha mandato a portare il lieto annuncio ai miseri» (*Is* 61,1)."
   - nome: "Dove puoi essere luce?"
     com_e: "Non serve fare di più: serve fare vedere ciò che già c'è. Un gesto fatto bene, con gioia, in famiglia o al lavoro, è una luce che qualcuno vedrà."
     significato: "«Così risplenda la vostra luce davanti agli uomini» (*Mt* 5,16)."
