@@ -2,6 +2,7 @@
 title: "La storia del Presepe: da Greccio a oggi, a sette anni da Admirabile signum"
 titoloSeo: "La storia del Presepe: Greccio 1223, san Francesco e la lettera Admirabile signum di papa Francesco | Il senso del Presepe"
 date: 2026-12-01
+controllo_editoriale: "2026-11-29"
 canale: "approfondimenti"
 slug: "presepe-la-storia-del-presepe"
 description: "Il 1° dicembre 2019 papa Francesco firmava a Greccio la lettera sul presepe. Seconda locandina della serie «Il senso del Presepe»: la notte del 1223, san Francesco, la Parola di Dio e una riflessione per vivere ancora oggi il segno del Natale."

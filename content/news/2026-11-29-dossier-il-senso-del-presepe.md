@@ -2,6 +2,7 @@
 title: "Benvenuti al Presepe: «Fermati un momento». Parte la serie «Il senso del Presepe»"
 titoloSeo: "Benvenuti al Presepe: «Fermati un momento», la prima locandina e la serie «Il senso del Presepe» | Prima domenica di Avvento"
 date: 2026-11-29
+controllo_editoriale: "2026-11-29"
 canale: "approfondimenti"
 slug: "dossier-il-senso-del-presepe"
 description: "Prima domenica di Avvento: «Fermati un momento». Parte la serie «Il senso del Presepe» dell'Area Valori delle Misericordie, con nove locandine e nove approfondimenti fino al 6 gennaio. Oggi «Benvenuti al Presepe»: Parola di Dio e riflessioni."
