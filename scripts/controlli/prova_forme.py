@@ -23,6 +23,10 @@ def firma(valore):
 
 
 CASI = [  # (testo, deve essere segnalato)
+    # benedizione dei mezzi del 14/2/2026, senza dire chi li ha benedetti (29/11/2026)
+    ("Nel 2026 Leone XIV ha " + "benedetto un ambulatorio mobile per Betlemme e Gaza.", True),
+    ("per l'Ucraina il Papa ha " + "benedetto un'ambulanza.", True),
+    ("Dopo l'udienza con Leone XIV è stato benedetto un ambulatorio mobile per Betlemme e Gaza.", False),
     # vecchio fisso sul mezzo dei servizi sociali (2/11/2026)
     ("Chiama lo 06." + "8772" + "9139", True),
     ("06 8772" + "9139", True),

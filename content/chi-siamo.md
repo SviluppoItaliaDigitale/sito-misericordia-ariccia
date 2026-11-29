@@ -63,6 +63,20 @@ Da oltre trent'anni la Confraternita è al servizio della comunità. Nata per l'
 
 Durante la pandemia di Covid-19 siamo stati in prima linea con la Protezione Civile dei Comuni di Ariccia e Velletri nella raccolta e consegna di viveri e farmaci, e abbiamo attivato un centro di teleassistenza per le persone fragili con i progetti "Attivi Insieme" e "Al Tuo Servizio".
 
+## Chi guida la Confraternita
+
+La Misericordia è guidata dal **Magistrato**, eletto dall'assemblea dei confratelli: lo trovi più sotto in questa pagina. Ne fa parte il **Correttore spirituale**, il sacerdote che accompagna la vita spirituale della Confraternita. Il suo nome viene dal latino *cum-regere*, "guidare insieme": con il Governatore e il Magistrato cura la formazione umana e spirituale dei volontari. Questa e le altre parole della Misericordia sono spiegate nel [glossario](/glossario/).
+
+## La rete delle Misericordie
+
+La Misericordia di Ariccia fa parte di una rete nata a Firenze nel 1244 e diffusa in tutta Italia.
+
+- **Confederazione Nazionale delle Misericordie d'Italia.** Ha sede a Firenze e nasce dal 1° Congresso delle Misericordie, a Pistoia il 24 e 25 settembre 1899. Oggi riunisce **oltre 770 Misericordie**, con circa **670.000 iscritti** e **oltre 100.000 volontari attivi** (Bilancio sociale 2024 della Confederazione). Coordina, sostiene e rappresenta le Misericordie associate: formazione dei volontari, emergenze e protezione civile, Servizio Civile. [Scopri la Confederazione](https://www.misericordie.it/la-confederazione/).
+- **Federazione delle Misericordie del Lazio.** Collega le Misericordie della nostra regione. Presidente: **Alessandro Viola**; sede in Via Liberiana 17, 00185 Roma; email [lazio@misericordie.org](mailto:lazio@misericordie.org). [Tutte le sedi regionali](https://www.misericordie.it/organi-nazionali/sedi-regionali/).
+- **G.eMMe, i giovani delle Misericordie.** L'Area giovani della Confederazione riunisce i volontari dai **16 ai 29 anni**: le loro regole sono nella [Carta delle G.eMMe](https://www.misericordie.it/wp-content/uploads/2025/01/carta-delle-gemme.pdf) (PDF), approvata all'unanimità ad Assisi il 13 maggio 2017. [Vai all'Area giovani](https://www.misericordie.it/area-giovani/).
+
+Hai voglia di esserci anche tu? [Diventa volontario](/diventa-volontario/) della Misericordia di Ariccia.
+
 ## La Misericordia in video
 
 Tre minuti con la Governatrice **Maddalena Basili** e il fondatore **Fernando Nasoni**, dal reportage «Albano Laziale, impatto positivo» realizzato da PMG: chi siamo, cosa facciamo e da dove veniamo. [Leggi l'articolo con il racconto completo](/news/albano-impatto-positivo-video/).

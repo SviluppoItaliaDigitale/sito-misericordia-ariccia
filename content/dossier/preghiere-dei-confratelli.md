@@ -30,6 +30,8 @@ intro: |
   Le Misericordie sono confraternite cattoliche, ma la loro spiritualità ha un tratto particolare: non nasce da una devozione o da un'apparizione, nasce da un **fare**. Papa Francesco, incontrandole nel 2014, lo ha detto così: «L'attività delle vostre associazioni si ispira alle sette opere di misericordia corporale».
 
   Per questo le preghiere dei confratelli sono poche e semplici, legate al servizio: prima di uscire, durante il trasporto, al ritorno in sede. In questo dossier le raccontiamo come le tramandano gli statuti e i regolamenti delle Misericordie. Non esiste, almeno nelle fonti pubbliche che abbiamo trovato, un'unica «preghiera del confratello» valida per tutti: ogni Misericordia ha le sue usanze.
+
+  I sussidi di preghiera della Confederazione per l'Avvento, la Quaresima e il mese di maggio, e i libretti sulle opere di misericordia, si scaricano dalla pagina [Sussidi per la vita spirituale](/sussidi-spirituali/).
 tappe:
   - anno: "Le basi"
     epoca: "Le opere di misericordia"

@@ -28,6 +28,11 @@ FREQ = {"giornaliera": 1, "settimanale": 7, "mensile": 30, "annuale": 365}
 oggi = dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).date()  # data italiana (± l'ora legale basta)
 # Errori già corretti che non devono tornare (regola qualità, punto 5): espressione e forma giusta.
 FORME_SBAGLIATE = [
+    # Udienza del 14/2/2026: la Confederazione scrive che dopo l'udienza «si è tenuta la benedizione di due mezzi»,
+    # senza dire chi li ha benedetti (corretto il 29/11/2026 in Le cugine nel mondo).
+    (re.compile(r"(?:Leone\s+XIV|il\s+Papa)\s+(?:ha\s+)?benedet(?:to|ice|ì)\s+(?:un[\'’]?\s*)?(?:ambulatorio|ambulanza)", re.I),
+     "udienza del 14/2/2026: la fonte della Confederazione dice che dopo l'udienza sono stati benedetti "
+     "un'ambulanza per l'Ucraina e un ambulatorio mobile per Betlemme e Gaza, senza dire da chi (29/11/2026)"),
     (re.compile(r"\b(?:06[\s.]?)?87\s?72\s?91\s?39\b"),
      "è il vecchio numero fisso scritto sul mezzo dei servizi sociali: non è più attivo (Alessandro, "
      "2/11/2026). I recapiti sono quelli di hugo.toml: sede 06 933 3717, servizi 348 4068657"),

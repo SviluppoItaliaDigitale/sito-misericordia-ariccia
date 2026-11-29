@@ -137,7 +137,7 @@ fonti:
   - titolo: "Confederazione delle Misericordie, Bilancio sociale 2022"
     url: "https://www.misericordie.it/wp-content/uploads/2024/11/BILANCIO-SOCIALE-2022-Confederazione-Nazionale-delle-Misericordie-dItalia.pdf"
   - titolo: "Confederazione delle Misericordie, Area emergenze e protezione civile"
-    url: "https://www.misericordie.it/protezione-civile/"
+    url: "https://www.misericordie.it/area-emergenze/protezione-civile/"
   - titolo: "Confederazione delle Misericordie, Linee guida dei moduli operativi di soccorso (2019)"
     url: "https://www.misericordie.it/wp-content/uploads/2024/11/ModuliSoccorso_ok.pdf"
   - titolo: "Vita.it, le Misericordie in Abruzzo (8 aprile 2009)"

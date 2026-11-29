@@ -34,6 +34,12 @@ contatto:
   <picture><source srcset="/img/attivita/attivita-15.webp" type="image/webp"><img src="/img/attivita/attivita-15.jpg" alt="Social services vehicle of the Misericordia di Ariccia in a square of the Castelli Romani" width="1200" height="1600" loading="lazy" decoding="async"></picture>
 </div>
 
+## In the spirit of the «Casa del Noi»
+
+The National Confederation of the Misericordie has built the [**«Casa del Noi»**](https://www.misericordie.it/area-emergenze/protezione-sociale/casa-del-noi/) network («House of Us», in Italian), a safety net for social emergencies, so that no one has to face their difficulties alone. The human relationship comes before the service, the aim is to help each person grow, and there are no one-size-fits-all answers: people are welcomed, listened to and accompanied, together with local councils, parishes, Caritas, health services and local associations. According to the [Confederation's social research](https://www.misericordie.it/wp-content/uploads/2026/06/ricerca-sociale.pdf) (in Italian), from June 2024 to June 2025 the **222 Case del Noi** in 16 regions recorded **107,279 visits**; in the first half of 2025 alone, visits for food poverty numbered **29,661**.
+
+Our food bank and our listening centre work in the same spirit as the national network: the person first, then the help.
+
 ## We help you with everyday life
 
 {{< video src="video/accompagnamento-sociale.mp4" poster="img/video/accompagnamento-sociale.jpg" verticale="si" didascalia="Shopping, the post office, the doctor and life's little pleasures: [read the news story](/news/accompagnamento-sociale-video/) (in Italian). Book on **+39 348 4068657**, a few days in advance (video in Italian)." >}}

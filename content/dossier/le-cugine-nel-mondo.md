@@ -88,7 +88,7 @@ tappe:
   - anno: "2014"
     epoca: "Betlemme"
     titolo: "Le Misericordie italiane in Terra Santa"
-    testo: "Questa volta sono sorelle vere. Dal **2014** la Confederazione è presente a **Betlemme**: nel maggio 2016 apre due ambulatori oculistici, uno al Caritas Baby Hospital e uno nella sede della Misericordia, e oltre cento confratelli italiani si alternano in Terra Santa. Nel 2019 la sede viene intitolata «Casa Maria Pia», in memoria della consigliera nazionale Maria Pia Bertolucci. Nel 2026 Leone XIV ha benedetto un ambulatorio mobile per Betlemme e Gaza."
+    testo: "Questa volta sono sorelle vere. Dal **2014** la Confederazione è presente a **Betlemme**: nel maggio 2016 apre due ambulatori oculistici, uno al Caritas Baby Hospital e uno nella sede della Misericordia, e oltre cento confratelli italiani si alternano in Terra Santa. Nel 2019 la sede viene intitolata «Casa Maria Pia», in memoria della consigliera nazionale Maria Pia Bertolucci. Il 14 febbraio 2026, dopo l'udienza con Leone XIV, è stato benedetto un ambulatorio mobile per Betlemme e Gaza."
   - anno: "2019"
     epoca: "Albania"
     titolo: "Elbasan, nata da un'amicizia"
@@ -96,7 +96,7 @@ tappe:
   - anno: "2025 – 2026"
     epoca: "Ucraina e Polonia"
     titolo: "Dopo la guerra, una Misericordia in Ucraina"
-    testo: "Dal 2022 le Misericordie italiane hanno portato in Ucraina e in Polonia centinaia di tonnellate di aiuti e messo in salvo profughi fragili. Nell'agosto **2025** nasce a **Ivano-Frankivsk** la prima Misericordia ucraina. Il 14 febbraio **2026**, all'udienza di Leone XIV, c'erano anche le delegazioni di Ivano-Frankivsk, Varsavia, Elbasan e Betlemme: per l'Ucraina il Papa ha benedetto un'ambulanza. Lo raccontiamo nel dossier [I Papi e le Misericordie](/dossier/i-papi-e-le-misericordie/)."
+    testo: "Dal 2022 le Misericordie italiane hanno portato in Ucraina e in Polonia centinaia di tonnellate di aiuti e messo in salvo profughi fragili. Nell'agosto **2025** nasce a **Ivano-Frankivsk** la prima Misericordia ucraina. Il 14 febbraio **2026**, all'udienza di Leone XIV, c'erano anche le delegazioni di Ivano-Frankivsk, Varsavia, Elbasan e Betlemme: dopo l'udienza è stata benedetta anche un'ambulanza per l'Ucraina. Lo raccontiamo nel dossier [I Papi e le Misericordie](/dossier/i-papi-e-le-misericordie/)."
 fonti:
   - titolo: "Confederazione delle Misericordie, storia e tradizione"
     url: "https://www.misericordie.it/storia-e-tradizione/"

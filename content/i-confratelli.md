@@ -27,6 +27,8 @@ Secondo lo [Statuto vigente](/documenti/statuto-registrato-2022.pdf), gli associ
 
 Si diventa confratelli con una **domanda scritta di ammissione**, sulla quale delibera il Magistrato; l'attività di volontariato è **personale, spontanea e gratuita**, e ogni volontario è assicurato contro infortuni e responsabilità civile. Il volontariato è la divisa morale dei confratelli: la sola ricompensa è nella coscienza del dovere compiuto, salutata dal motto tradizionale delle Misericordie — **«Che Iddio gliene renda merito»**.
 
+Nella vita della Confraternita i confratelli sono accompagnati dal **Correttore spirituale**, il sacerdote che con il Governatore e il Magistrato cura la loro formazione umana e spirituale; la Confederazione forma anche i **Custodi**, confratelli che lo affiancano in questo compito. Che cosa fanno queste figure è spiegato nel [glossario](/glossario/).
+
 ## Una grande famiglia
 
 <div class="mov-dati" aria-label="Le Misericordie d'Italia in numeri">
