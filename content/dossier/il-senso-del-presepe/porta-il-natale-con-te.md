@@ -19,7 +19,7 @@ italianoSemplice: |
 layout: "storia"
 tappe_lunghe: true
 occhiello: "Il senso del Presepe · 9 di 9"
-sottotitolo: "«Il Natale non finisce qui: può continuare nella tua vita di ogni giorno.» L'ultima locandina della serie, letta nel giorno in cui la Chiesa chiude il tempo di Natale: il Battesimo del Signore."
+sottotitolo: "«Il Natale non finisce qui: può continuare nella tua vita di ogni giorno.» L'ultima locandina della serie, letta alla luce della festa che chiude il tempo di Natale: il Battesimo del Signore."
 summary: "La locandina «Porta il Natale con te e vivilo in modo autentico» approfondita con il Vangelo del Battesimo di Gesù (Mc 1,7-11), il Catechismo, papa Francesco e papa Leone XIV: che cosa significa oggi, per un cristiano, regalare tempo, ricordarsi di chi è solo, accogliere, perdonare, fare pace e pregare."
 lettura: "12 minuti"
 meta:
@@ -35,7 +35,7 @@ cap_intro: "Quattro impegni semplici per far uscire il Natale dal presepe ed ent
 intro: |
   Il presepe si smonta, le luci si spengono, la casa torna come prima. E il Natale? L'ultima locandina della serie **«Il senso del Presepe»** non vuole che si chiuda con la scatola. Ci saluta con un «Buon Natale!» e con quattro impegni, brevi come un biglietto che si mette in tasca.
 
-  Questa pagina la leggiamo nel giorno giusto: la **domenica del Battesimo del Signore**, che nella liturgia chiude il tempo di Natale. Nell'anno liturgico B il Vangelo è quello di Marco (1,7-11): Gesù si fa battezzare da Giovanni nel Giordano. Il Bambino della capanna è diventato adulto e comincia la sua strada. Da qui parte anche la nostra.
+  Questa pagina la leggiamo alla luce della **festa del Battesimo del Signore**, che nella liturgia chiude il tempo di Natale (il 10 gennaio 2027). Nell'anno liturgico B il Vangelo di quella domenica è quello di Marco (1,7-11): Gesù si fa battezzare da Giovanni nel Giordano. Il Bambino della capanna è diventato adulto e comincia la sua strada. Da qui parte anche la nostra.
 
   È l'ultima pagina della serie [Il senso del Presepe](/dossier/il-senso-del-presepe/). Se vuoi rileggere l'inizio, parti da [Benvenuti al Presepe](/dossier/il-senso-del-presepe/benvenuti/).
 tappe:
@@ -179,7 +179,7 @@ tappe:
       Amen.
 corredo_occhiello: "Per la riflessione personale"
 corredo_titolo: "Quattro domande per i giorni dopo il Natale"
-corredo_intro: "Da leggere una alla volta, nei primi giorni dopo Natale o la sera del Battesimo del Signore. Non cercare risposte perfette: scegli un gesto piccolo."
+corredo_intro: "Da leggere una alla volta, nei giorni dopo Natale, fino alla festa del Battesimo del Signore. Non cercare risposte perfette: scegli un gesto piccolo."
 corredo_etichetta: "La Parola"
 corredo:
   - nome: "A chi posso regalare un po' del mio tempo?"

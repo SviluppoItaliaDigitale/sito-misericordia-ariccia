@@ -4,7 +4,7 @@ titoloSeo: "Benvenuti al Presepe: «Fermati un momento», la prima locandina e l
 date: 2026-11-29
 canale: "approfondimenti"
 slug: "dossier-il-senso-del-presepe"
-description: "Prima domenica di Avvento: «Fermati un momento». Parte la serie «Il senso del Presepe» dell'Area Valori delle Misericordie, con nove locandine e nove approfondimenti fino al 10 gennaio. Oggi «Benvenuti al Presepe»: Parola di Dio e riflessioni."
+description: "Prima domenica di Avvento: «Fermati un momento». Parte la serie «Il senso del Presepe» dell'Area Valori delle Misericordie, con nove locandine e nove approfondimenti fino al 6 gennaio. Oggi «Benvenuti al Presepe»: Parola di Dio e riflessioni."
 immagine: "/img/news/2026-11-29-dossier-il-senso-del-presepe-grafica.jpg"
 social_alt: "Grafica della Misericordia di Ariccia con la Natività di Giotto della Cappella degli Scrovegni: Maria porge il Bambino sotto la capanna, con il bue, l'asino e san Giuseppe. Testo: «Avvento e Natale. Il senso del Presepe: fermati un momento. Nove locandine per prepararsi al Natale. Il nuovo dossier.»"
 social_testo: |-
@@ -12,7 +12,7 @@ social_testo: |-
 
   Le Misericordie d'Italia hanno preparato nove locandine, «Il senso del Presepe», da mettere accanto ai presepi. La prima si intitola «Benvenuti al Presepe»: in una capanna è nato un Bambino che porta pace, accoglienza e misericordia.
 
-  Da oggi fino al 10 gennaio, un approfondimento per ogni locandina, con la Parola di Dio, il Catechismo, le parole dei Papi e una riflessione per vivere il Natale come un incontro e non come una corsa.
+  Da oggi fino al 6 gennaio, un approfondimento per ogni locandina, con la Parola di Dio, il Catechismo, le parole dei Papi e una riflessione per vivere il Natale come un incontro e non come una corsa.
 
   Quando è stata l'ultima volta che ti sei fermato davanti a un presepe?
 
@@ -28,7 +28,7 @@ italianoSemplice: |
 
   In una capanna è nato un Bambino. Porta pace, accoglienza e misericordia.
 
-  Fino al 10 gennaio pubblichiamo un testo per ogni cartello.
+  Fino al 6 gennaio pubblichiamo un testo per ogni cartello.
 
   Se conosci una persona sola, chiamaci al **348 4068657**.
 ---
@@ -41,7 +41,7 @@ Con queste parole si apre **«Il senso del Presepe»**, la serie di nove locandi
 
 ## Un cammino di nove tappe
 
-Da oggi fino al **10 gennaio**, festa del Battesimo del Signore, un articolo per ogni locandina e, per ognuna, una pagina di approfondimento nel dossier **[Il senso del Presepe](/dossier/il-senso-del-presepe/)**: il testo della locandina, la Parola di Dio, l'insegnamento della Chiesa, il significato oggi per noi cristiani, una meditazione, le opere di misericordia e una preghiera. Le locandine sono nove: la storia del presepe a Greccio, i pastori, i Magi, la Natività e la stella, l'acqua, il fuoco, l'ulivo e «Porta il Natale con te». Cinque si chiudono con una domanda per chi guarda; le altre con un invito o un augurio.
+Da oggi fino al **6 gennaio**, Epifania, un articolo per ogni locandina e, per ognuna, una pagina di approfondimento nel dossier **[Il senso del Presepe](/dossier/il-senso-del-presepe/)**: il testo della locandina, la Parola di Dio, l'insegnamento della Chiesa, il significato oggi per noi cristiani, una meditazione, le opere di misericordia e una preghiera. Le locandine sono nove: la storia del presepe a Greccio, i pastori, i Magi, la Natività e la stella, l'acqua, il fuoco, l'ulivo e «Porta il Natale con te». Cinque si chiudono con una domanda per chi guarda; le altre con un invito o un augurio.
 
 ![Locandina «Benvenuti al Presepe» della Confederazione delle Misericordie: su fondo blu notte con una cometa e lo stemma delle Misericordie, la sagoma di una capanna con Maria, Giuseppe e la mangiatoia illuminata](/img/dossier/presepe-locandina-1-benvenuti.jpg)
 
