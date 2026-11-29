@@ -62,7 +62,7 @@
           <p class="dsr-cap-intro">{{ $.Params.cap_intro | default (cond $en "Eight centuries at a glance: from medieval origins to today's Misericordie, step by step." "Otto secoli in un colpo d'occhio: dalle origini medievali alle Misericordie di oggi, tappa dopo tappa.") }}</p>
         </div>
       </div>
-      <ol class="dsr-timeline">
+      <ol class="dsr-timeline{{ if $.Params.tappe_lunghe }} dsr-timeline--lettura{{ end }}">
         {{ range $t := . }}
         <li class="dsr-tl-item" data-anim="fade-up">
           <span class="dsr-tl-punto" aria-hidden="true"></span>

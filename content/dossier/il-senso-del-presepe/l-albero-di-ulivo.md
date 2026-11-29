@@ -19,6 +19,7 @@ italianoSemplice: |
 
   Se conosci una persona sola, chiamaci al **348 4068657**.
 layout: "storia"
+tappe_lunghe: true
 occhiello: "Il senso del Presepe · 8 di 9"
 sottotitolo: "La locandina dell'ulivo, letta con la Parola di Dio, con il Catechismo e con i Papi. Una meditazione per la seconda domenica di Avvento e una preghiera davanti al presepe."
 summary: "L'ulivo è l'albero della nostra terra e un antico segno di pace. Dalla colomba di Noè al Principe della pace, dall'olio dei sacramenti alla pace dei gesti quotidiani: un approfondimento con la Bibbia, il Catechismo, Francesco e Leone XIV."

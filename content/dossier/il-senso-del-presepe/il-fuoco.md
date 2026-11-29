@@ -19,6 +19,7 @@ italianoSemplice: |
 
   Se conosci una persona sola, chiamaci al **348 4068657**.
 layout: "storia"
+tappe_lunghe: true
 occhiello: "Il senso del Presepe · 7 di 9"
 sottotitolo: "La locandina del fuoco, letta con la Parola di Dio, con il Catechismo e con i Papi. Una meditazione per la domenica della gioia e una preghiera davanti al presepe."
 summary: "Nel presepe i pastori sono spesso attorno a un fuoco, anche se il Vangelo non lo dice. Con il prologo di Giovanni, Isaia, il Catechismo, Leone XIV, santa Lucia e le opere di misericordia, un approfondimento sulla luce che ci scalda nelle notti della vita."

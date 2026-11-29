@@ -17,6 +17,7 @@ italianoSemplice: |
 
   Se conosci una persona sola, chiamaci al **348 4068657**.
 layout: "storia"
+tappe_lunghe: true
 occhiello: "Il senso del Presepe · 1 di 9"
 sottotitolo: "«Fermati un momento. In questa capanna è nato un Bambino che porta al mondo pace, accoglienza e misericordia.» Un approfondimento per chi si prepara al Natale, dalla prima locandina della serie."
 summary: "La locandina «Benvenuti al Presepe» spiegata con la Parola di Dio (Lc 2,1-7 e Gv 1,14), l'insegnamento della Chiesa (Catechismo, papa Francesco, papa Leone XIV), una meditazione, le opere di misericordia che il presepe chiede e una preghiera davanti alla capanna."

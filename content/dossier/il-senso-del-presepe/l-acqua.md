@@ -17,6 +17,7 @@ italianoSemplice: |
 
   Se conosci una persona sola o in difficoltà, chiamaci al **348 4068657**.
 layout: "storia"
+tappe_lunghe: true
 occhiello: "Il senso del Presepe · 6 di 9"
 sottotitolo: "La locandina dell'acqua, letta con la Parola di Dio, con il Catechismo e con papa Francesco. Una meditazione per l'ultima domenica prima del Natale e una preghiera davanti al presepe."
 summary: "Nel presepe l'acqua scorre accanto alla capanna, anche se il Vangelo della nascita non la nomina. Con la donna di Samaria al pozzo (Gv 4), il Battesimo, la Laudato si' e le opere di misericordia, un approfondimento sulla sete che solo Dio può dissetare."

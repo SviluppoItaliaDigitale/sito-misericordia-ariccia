@@ -17,6 +17,7 @@ italianoSemplice: |
 
   Questa pagina ti aiuta a pensarci prima di Natale. Se conosci una persona sola, chiamaci al **348 4068657**.
 layout: "storia"
+tappe_lunghe: true
 occhiello: "Il senso del Presepe · 3 di 9"
 sottotitolo: "La terza locandina della Confederazione delle Misericordie d'Italia: i pastori, gli ultimi del loro tempo, sono i primi a ricevere l'annuncio. Un approfondimento per chi si prepara al Natale."
 summary: "I pastori di Betlemme nella terza locandina «Il senso del Presepe»: il testo della locandina, il Vangelo di Luca 2,15-20 commentato versetto per versetto, ciò che insegnano il Catechismo e i Papi, una meditazione per il Natale, le opere di misericordia che questo segno suggerisce e una preghiera da dire davanti al presepe."

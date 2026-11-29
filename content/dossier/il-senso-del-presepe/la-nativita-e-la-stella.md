@@ -17,6 +17,7 @@ italianoSemplice: |
 
   Se conosci una famiglia in difficoltà, chiamaci al **348 4068657**.
 layout: "storia"
+tappe_lunghe: true
 occhiello: "Il senso del Presepe · 5 di 9"
 sottotitolo: "La quinta locandina della Confederazione delle Misericordie d'Italia: Dio nasce povero, in una famiglia che non trova posto, sotto una stella che non si spegne. Un approfondimento per la Vigilia di Natale."
 summary: "La Natività e la stella nella quinta locandina «Il senso del Presepe»: il testo della locandina, il Vangelo della Vigilia di Natale (Matteo 1,18-25) commentato, ciò che insegnano il Catechismo e i Papi, il significato oggi di Maria, Giuseppe, mangiatoia, povertà, famiglia e speranza, una meditazione, le opere di misericordia e una preghiera."

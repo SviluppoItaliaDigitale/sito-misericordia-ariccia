@@ -6,7 +6,7 @@ canale: "approfondimenti"
 slug: "presepe-la-storia-del-presepe"
 description: "Il 1° dicembre 2019 papa Francesco firmava a Greccio la lettera sul presepe. Seconda locandina della serie «Il senso del Presepe»: la notte del 1223, san Francesco, la Parola di Dio e una riflessione per vivere ancora oggi il segno del Natale."
 immagine: "/img/news/2026-12-01-presepe-la-storia-del-presepe-grafica.jpg"
-social_alt: "Grafica della Misericordia di Ariccia con un'opera d'arte sul presepe di Greccio e san Francesco, e il testo «Avvento e Natale. La storia del Presepe: a Greccio, nel 1223, nasceva così. Il senso del Presepe, seconda locandina.»"
+social_alt: "Grafica della Misericordia di Ariccia con il presepe del santuario di Greccio visto attraverso la porta di bronzo socchiusa: nella grotta illuminata Maria, la mangiatoia e il bue. Testo: «Avvento e Natale. La storia del Presepe: da Greccio a oggi. 1223, Greccio: così nasceva il presepe. Ne parliamo nel dossier»."
 social_testo: |-
   🌟 Il 1° dicembre 2019, a Greccio, papa Francesco firmava la lettera «Admirabile signum» sul presepe. Oggi, sette anni dopo, la seconda locandina della serie «Il senso del Presepe» ci porta là dove tutto è cominciato.
 
@@ -18,7 +18,7 @@ social_testo: |-
 
   Se conosci una persona sola, chiamaci al 348 4068657.
 
-  Immagine: opera d'arte di pubblico dominio (autore e titolo nella pagina).
+  Foto: il presepe del santuario di Greccio, di Roberto Barone (CC BY-SA 4.0, Wikimedia Commons).
 italianoSemplice: |
   **Il 1° dicembre di sette anni fa papa Francesco ha scritto una lettera sul presepe.**
 
@@ -33,7 +33,7 @@ italianoSemplice: |
   Se conosci una persona sola, chiamaci al **348 4068657**.
 ---
 
-![Grafica «La storia del Presepe»: a Greccio, nel 1223, nasceva così il presepe. Seconda locandina della serie «Il senso del Presepe» della Misericordia di Ariccia](/img/news/2026-12-01-presepe-la-storia-del-presepe-grafica.jpg)
+![Grafica «La storia del Presepe: da Greccio a oggi»: il presepe del santuario di Greccio visto attraverso la porta di bronzo socchiusa, con la grotta illuminata, Maria, la mangiatoia e il bue, e il testo «1223, Greccio: così nasceva il presepe»](/img/news/2026-12-01-presepe-la-storia-del-presepe-grafica.jpg)
 
 *«Nella notte di Natale del 1223, a Greccio, san Francesco d'Assisi preparò una mangiatoia con il fieno, il bue e l'asinello, e invitò la gente a vegliare con lui. Nasceva così il Presepe.»*
 
@@ -71,4 +71,4 @@ Papa Francesco scrive che il presepe è «un appello a incontrarlo e servirlo co
 
 Nella pagina del dossier [La storia del Presepe](/dossier/il-senso-del-presepe/la-storia-del-presepe/) leggi la locandina per intero, la Parola di Dio (l'inno ai Filippesi, la mangiatoia e il pane della vita), l'insegnamento della Chiesa, una meditazione e una preghiera nello spirito di Greccio. Tutta la serie è nel dossier **[Il senso del Presepe](/dossier/il-senso-del-presepe/)**.
 
-*Fonti: Confederazione Nazionale delle Misericordie d'Italia, Area Valori, locandine «Il senso del Presepe» (Natale 2026); papa Francesco, lettera apostolica [Admirabile signum](https://www.vatican.va/content/francesco/it/apost_letters/documents/papa-francesco-lettera-ap_20191201_admirabile-signum.html) (Greccio, 1° dicembre 2019), che riporta le Fonti Francescane (Tommaso da Celano, Vita prima, 84-86); [La Bibbia CEI 2008](https://www.bibbiaedu.it/CEI2008/nt/Lc/2/), Lc 2 e 2 Cor 8. Immagine della grafica: opera di pubblico dominio, Wikimedia Commons.*
+*Fonti: Confederazione Nazionale delle Misericordie d'Italia, Area Valori, locandine «Il senso del Presepe» (Natale 2026); papa Francesco, lettera apostolica [Admirabile signum](https://www.vatican.va/content/francesco/it/apost_letters/documents/papa-francesco-lettera-ap_20191201_admirabile-signum.html) (Greccio, 1° dicembre 2019), che riporta le Fonti Francescane (Tommaso da Celano, Vita prima, 84-86); [La Bibbia CEI 2008](https://www.bibbiaedu.it/CEI2008/nt/Lc/2/), Lc 2 e 2 Cor 8. Foto della grafica: il presepe del santuario di Greccio visto dalla porta di bronzo, di Roberto Barone ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Greccio_Santuario.jpg)), licenza [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.it).*

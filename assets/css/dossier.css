@@ -354,6 +354,26 @@
   .dsr-tl-foto img { max-height: 400px; }
   .dsr-tl-filo { inset-inline-start: 7px; }
 }
+/* Tappe lunghe da leggere (pagine di approfondimento, `tappe_lunghe: true`): una colonna sola e larga,
+   con il filo a sinistra come sul telefono, per testi di più paragrafi. */
+.dsr-timeline--lettura { max-width: 46rem; }
+.dsr-timeline--lettura::before,
+.dsr-timeline--lettura .dsr-tl-filo { inset-inline-start: 7px; }
+.dsr-timeline--lettura .dsr-tl-item,
+.dsr-timeline--lettura .dsr-tl-item:nth-child(odd),
+.dsr-timeline--lettura .dsr-tl-item:nth-child(even) { width: 100%; inset-inline-start: 0; padding: 0 0 2.2rem 2.4rem; }
+.dsr-timeline--lettura .dsr-tl-item .dsr-tl-punto { inset-inline-start: 0; inset-inline-end: auto; }
+.dsr-timeline--lettura .dsr-tl-card { padding: clamp(1.4rem, 3vw, 2.2rem); }
+.dsr-timeline--lettura .dsr-tl-card:hover { transform: none; }
+.dsr-timeline--lettura .dsr-tl-titolo { font-size: 1.4rem; }
+.dsr-timeline--lettura .dsr-tl-testo { font-size: 1.04rem; line-height: 1.75; }
+.dsr-timeline--lettura .dsr-tl-testo p { margin: 0 0 1em; }
+.dsr-timeline--lettura .dsr-tl-foto img { max-height: 640px; }
+@media (max-width: 760px) {
+  .dsr-timeline--lettura .dsr-tl-item,
+  .dsr-timeline--lettura .dsr-tl-item:nth-child(odd),
+  .dsr-timeline--lettura .dsr-tl-item:nth-child(even) { padding: 0 0 1.9rem 2.1rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   .dsr-tl-card { transition: none; }
 }

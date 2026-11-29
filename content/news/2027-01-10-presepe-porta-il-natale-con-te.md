@@ -6,7 +6,7 @@ canale: "approfondimenti"
 slug: "presepe-porta-il-natale-con-te"
 description: "Oggi, festa del Battesimo del Signore, si chiude il tempo di Natale. Ultima locandina de «Il senso del Presepe»: «Il Natale non finisce qui». Il Vangelo di Marco (1,7-11) e quattro impegni per portare il Natale nei giorni di ogni giorno."
 immagine: "/img/news/2027-01-10-presepe-porta-il-natale-con-te-grafica.jpg"
-social_alt: "Grafica della Misericordia di Ariccia con il Battesimo di Cristo di Piero della Francesca: Gesù nel Giordano, la colomba dello Spirito sopra di lui, gli angeli accanto. Testo: «Avvento e Natale. Porta il Natale con te: oggi chiude il tempo di Natale. Battesimo del Signore. Quattro impegni per ogni giorno.»"
+social_alt: "Grafica della Misericordia di Ariccia con «Vestire gli ignudi» del Maestro di Alkmaar: in una via di città un uomo dona un mantello a un povero, tra altri bisognosi in attesa. Testo: «Avvento e Natale. Porta il Natale con te: vivilo ogni giorno. Il Natale continua: regala tempo, ricordati di chi è solo»."
 social_testo: |-
   🕊️ Oggi, festa del Battesimo del Signore, si chiude il tempo di Natale. Ma, dice l'ultima locandina de «Il senso del Presepe», il Natale non finisce qui: può continuare nella tua vita di ogni giorno.
 
@@ -22,7 +22,7 @@ social_testo: |-
 
   Nel dossier trovi la locandina spiegata con la Parola di Dio, il Catechismo, le parole dei Papi e una preghiera. Se conosci una persona sola, chiamaci al 348 4068657.
 
-  Immagine: Piero della Francesca, Battesimo di Cristo, National Gallery, Londra (pubblico dominio).
+  Immagine: Maestro di Alkmaar, Le sette opere di misericordia, «Vestire gli ignudi» (1504), Rijksmuseum, Amsterdam (pubblico dominio).
 italianoSemplice: |
   **Oggi è la festa del Battesimo di Gesù. Finisce il tempo di Natale.**
 
@@ -37,7 +37,7 @@ italianoSemplice: |
   Se conosci una persona sola, chiamaci al **348 4068657**.
 ---
 
-![Grafica «Porta il Natale con te»: il Battesimo di Cristo di Piero della Francesca, con Gesù nel Giordano e la colomba dello Spirito, e il testo «Oggi chiude il tempo di Natale. Battesimo del Signore. Quattro impegni per ogni giorno»](/img/news/2027-01-10-presepe-porta-il-natale-con-te-grafica.jpg)
+![Grafica «Porta il Natale con te: vivilo ogni giorno»: «Vestire gli ignudi» del Maestro di Alkmaar, con un uomo che in una via di città dona un mantello a un povero, e il testo «Il Natale continua: regala tempo, ricordati di chi è solo»](/img/news/2027-01-10-presepe-porta-il-natale-con-te-grafica.jpg)
 
 *«Il Natale non finisce qui: può continuare nella tua vita di ogni giorno.»*
 
@@ -75,4 +75,4 @@ A tutti coloro che in queste settimane hanno fermato i loro passi davanti al pre
 
 Nella pagina del dossier [Porta il Natale con te](/dossier/il-senso-del-presepe/porta-il-natale-con-te/) trovi la locandina per intero, il Vangelo del Battesimo di Gesù, il Catechismo, una meditazione, le opere di misericordia e una preghiera per quando si ripone il presepe. Tutta la serie è nel dossier **[Il senso del Presepe](/dossier/il-senso-del-presepe/)**.
 
-*Fonti: Confederazione Nazionale delle Misericordie d'Italia, Area Valori, locandine «Il senso del Presepe» (Natale 2026); [Liturgia del giorno, 10 gennaio 2027](https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20270110) (CEI); [La Bibbia CEI 2008](https://www.bibbiaedu.it/CEI2008/nt/Mc/1/), Mc 1; papa Francesco, [Angelus del 7 gennaio 2018](https://www.vatican.va/content/francesco/it/angelus/2018/documents/papa-francesco_angelus_20180107.html) e [omelia della notte di Natale 2019](https://www.vatican.va/content/francesco/it/homilies/2019/documents/papa-francesco_20191224_omelia-natale.html); papa Leone XIV, [Angelus dell'11 gennaio 2026](https://www.vatican.va/content/leo-xiv/it/angelus/2026/documents/20260111-angelus.html). Immagine della grafica: Piero della Francesca, [Il Battesimo di Cristo](https://commons.wikimedia.org/wiki/File:Piero_della_Francesca_-_Battesimo_di_Cristo_(National_Gallery,_London).jpg), National Gallery, Londra, pubblico dominio, Wikimedia Commons.*
+*Fonti: Confederazione Nazionale delle Misericordie d'Italia, Area Valori, locandine «Il senso del Presepe» (Natale 2026); [Liturgia del giorno, 10 gennaio 2027](https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20270110) (CEI); [La Bibbia CEI 2008](https://www.bibbiaedu.it/CEI2008/nt/Mc/1/), Mc 1; papa Francesco, [Angelus del 7 gennaio 2018](https://www.vatican.va/content/francesco/it/angelus/2018/documents/papa-francesco_angelus_20180107.html) e [omelia della notte di Natale 2019](https://www.vatican.va/content/francesco/it/homilies/2019/documents/papa-francesco_20191224_omelia-natale.html); papa Leone XIV, [Angelus dell'11 gennaio 2026](https://www.vatican.va/content/leo-xiv/it/angelus/2026/documents/20260111-angelus.html). Immagine della grafica: Maestro di Alkmaar, *Le sette opere di misericordia*, «Vestire gli ignudi» (1504), Rijksmuseum, Amsterdam, pubblico dominio.*

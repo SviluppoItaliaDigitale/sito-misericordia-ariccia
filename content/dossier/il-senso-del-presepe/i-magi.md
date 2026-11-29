@@ -17,6 +17,7 @@ italianoSemplice: |
 
   Se vuoi aiutare chi è solo, chiamaci al **348 4068657**.
 layout: "storia"
+tappe_lunghe: true
 occhiello: "Il senso del Presepe · 4 di 9"
 sottotitolo: "La quarta locandina della Confederazione delle Misericordie d'Italia: i Magi, stranieri in cammino dietro una stella. Un approfondimento per l'Epifania."
 summary: "I Magi nella quarta locandina «Il senso del Presepe»: il testo della locandina, il Vangelo dell'Epifania (Matteo 2,1-12) commentato, ciò che insegnano il Catechismo e i Papi, il significato oggi della stella, del cammino, degli stranieri, dei doni e dell'adorazione, una meditazione, le opere di misericordia e una preghiera."

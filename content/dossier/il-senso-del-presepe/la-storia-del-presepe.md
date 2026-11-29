@@ -17,6 +17,7 @@ italianoSemplice: |
 
   Se conosci una persona sola, chiamaci al **348 4068657**.
 layout: "storia"
+tappe_lunghe: true
 occhiello: "Il senso del Presepe · 2 di 9"
 sottotitolo: "A Greccio, nella notte di Natale del 1223, san Francesco volle «vedere con gli occhi del corpo» la nascita di Gesù. Da quella notte, la storia di un segno semplice che racconta il Vangelo."
 summary: "La locandina «La storia del Presepe e perché viverlo ancora oggi» approfondita con la lettera Admirabile signum di papa Francesco, che riporta le Fonti Francescane: Greccio, il Vangelo (Fil 2,6-8; Lc 2,7; Gv 6), il Catechismo, una meditazione, le opere di misericordia e una preghiera."

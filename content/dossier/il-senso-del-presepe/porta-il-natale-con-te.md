@@ -17,6 +17,7 @@ italianoSemplice: |
 
   Se conosci una persona sola, chiamaci al **348 4068657**.
 layout: "storia"
+tappe_lunghe: true
 occhiello: "Il senso del Presepe · 9 di 9"
 sottotitolo: "«Il Natale non finisce qui: può continuare nella tua vita di ogni giorno.» L'ultima locandina della serie, letta nel giorno in cui la Chiesa chiude il tempo di Natale: il Battesimo del Signore."
 summary: "La locandina «Porta il Natale con te e vivilo in modo autentico» approfondita con il Vangelo del Battesimo di Gesù (Mc 1,7-11), il Catechismo, papa Francesco e papa Leone XIV: che cosa significa oggi, per un cristiano, regalare tempo, ricordarsi di chi è solo, accogliere, perdonare, fare pace e pregare."
