@@ -71,7 +71,7 @@ tappe:
 
       **Versetto 6: non ritenne un privilegio.** Chi è Dio potrebbe tenersi stretta la sua grandezza. Il Figlio non lo fa. Il presepe mette in scena esattamente questo: l'Onnipotente che rinuncia a un trono.
 
-      **Versetto 7: svuotò se stesso.** Il verbo è forte: non è soltanto «si è fatto piccolo», è «si è svuotato». Per entrare nella nostra condizione, Gesù lascia da parte ogni privilegio. Il neonato nella mangiatoia, che dipende da una madre per mangiare e da un padre per essere protetto, è il segno visibile di questo svuotamento.
+      **Versetto 7: svuotò se stesso.** Il verbo è forte: non dice soltanto che si è fatto piccolo: dice che si è svuotato. Per entrare nella nostra condizione, Gesù lascia da parte ogni privilegio. Il neonato nella mangiatoia, che dipende da una madre per mangiare e da un padre per essere protetto, è il segno visibile di questo svuotamento.
 
       **Versetto 8: fino alla croce.** Francesco lo ha capito bene. Papa Francesco scrive che il presepe, fin dall'origine francescana, è un invito a «sentire» e «toccare» la povertà scelta dal Figlio di Dio, e quindi un appello a seguirlo «sulla via dell'umiltà, della povertà, della spogliazione, che dalla mangiatoia di Betlemme conduce alla Croce».
 
