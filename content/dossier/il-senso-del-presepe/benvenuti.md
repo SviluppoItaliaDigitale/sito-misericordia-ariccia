@@ -94,6 +94,35 @@ tappe:
 
       **Papa Leone XIV**, nell'omelia della Messa della notte di Natale del 2025, ha ricordato che «per trovare il Salvatore, non bisogna guardare in alto, ma contemplare in basso». E, citando Benedetto XVI, ha spiegato che dove non c'è spazio per l'uomo non c'è spazio per Dio; per questo, ha detto, «là dove c'è posto per l'uomo, c'è posto per Dio». Il presepe in città è un modo di fare spazio all'uomo: a quello che passa, a quello che si ferma, a quello che soffre.
   - anno: "IV"
+    epoca: "Oggi, per noi cristiani"
+    titolo: "Capanna, Bambino, pace, accoglienza, misericordia"
+    testo: |
+      Ogni parola della locandina è una piccola porta. Le apriamo una alla volta, chiedendoci che cosa significa oggi per un cristiano, nella preghiera e nella vita di ogni giorno.
+
+      **La capanna**
+
+      La capanna è il luogo di un Dio che non si impone. Per un cristiano significa che Dio si incontra nelle cose povere e vere: un pezzo di pane sull'altare, un'acqua versata sulla fronte di un bambino, una parola letta con attenzione. Non servono luoghi speciali: serve un cuore disposto. Nella vita di ogni giorno la capanna ci ricorda di non vergognarci della nostra povertà, di casa, di salute, di forze. Papa Francesco scrive che Gesù, «mite e umile di cuore» (*Mt* 11,29), è nato povero e ha condotto una vita semplice per insegnarci a cogliere l'essenziale. Anche noi possiamo imparare da lui a vivere di meno e meglio.
+
+      **Il Bambino**
+
+      Il Bambino è il centro del presepe e di tutta la fede cristiana: Dio si fa uno di noi. Per un credente significa che pregare non è parlare a qualcuno di lontano, ma stare davanti a una persona che conosce il freddo e la fame, la fatica di crescere, la paura. Lo si incontra nella Messa, dove la Parola viene letta e l'Eucaristia spezzata, e lo si incontra nel prossimo: Gesù stesso ha detto che ciò che facciamo a uno dei suoi fratelli più piccoli lo facciamo a lui. In famiglia, il Bambino ci insegna a guardare ogni vita nascente, e ogni vita fragile, come il luogo di una visita di Dio.
+
+      **La pace**
+
+      Gesù, prima di lasciare i suoi, dice: «Vi lascio la pace, vi do la mia pace. Non come la dà il mondo, io la do a voi» (*Gv* 14,27). È la pace del Natale: non l'assenza di problemi, ma la certezza di non essere soli. Per un cristiano la pace comincia nella preghiera, quando si depongono le preoccupazioni davanti a Dio, e passa per il sacramento della Riconciliazione, dove si ricevono il perdono e un cuore nuovo. Poi diventa gesto: una parola dolce in famiglia, una lite che si ricompone al lavoro, un no alla maldicenza nel gruppo di amici. Gli angeli la cantano ai pastori: «e sulla terra pace agli uomini, che egli ama» (*Lc* 2,14).
+
+      **L'accoglienza**
+
+      A Betlemme non c'era posto, e per questo l'accoglienza è la virtù del Natale. La Lettera agli Ebrei la raccomanda con una frase che sa di casa: «Non dimenticate l'ospitalità; alcuni, praticandola, senza saperlo hanno accolto degli angeli» (*Eb* 13,2). Accogliere significa aprire la porta di casa, ma anche fare spazio nella comunità: salutare chi è nuovo in parrocchia, includere chi di solito resta ai margini, ascoltare senza fretta. E accogliere Dio: lasciarsi trovare da lui, come la Madre di Gesù, che «custodiva tutte queste cose, meditandole nel suo cuore» (*Lc* 2,19).
+
+      **La misericordia**
+
+      La misericordia è il nome di Dio che il Bambino porta in braccio. Gesù la riassume così: «Siate misericordiosi, come il Padre vostro è misericordioso» (*Lc* 6,36). Per un cristiano misericordia vuol dire anzitutto ricevere: sapersi perdonati e amati senza averlo meritato. Papa Francesco, nella notte di Natale del 2019, diceva che il Natale ci ricorda che Dio continua ad amare ogni uomo, anche il peggiore. Ricevere misericordia ci rende capaci di darla: nelle opere di misericordia corporali e spirituali, che la Misericordia di Ariccia prova a vivere con i suoi volontari, e in mille piccoli gesti, come un perdono, una visita, un piatto caldo.
+
+      **«Fermati»**
+
+      Il salmo dice: «Fermatevi! Sappiate che io sono Dio» (*Sal* 46,11). Fermarsi è il primo atto di fede, perché ammette che non siamo noi a tenere in piedi il mondo. Per un cristiano fermarsi ha forme concrete: la preghiera del mattino, anche di un minuto, la domenica senza corse, qualche minuto di silenzio davanti al presepe, un esame di coscienza la sera. E nella vita di tutti i giorni è un atto di rispetto verso chi ci sta davanti: spegnere il telefono quando qualcuno ci parla, concedere tempo a chi ha bisogno di raccontarsi.
+  - anno: "V"
     epoca: "Meditazione"
     titolo: "Un minuto, una capanna, una porta aperta"
     testo: |
@@ -104,7 +133,7 @@ tappe:
       Il Vangelo dice di Maria che «custodiva tutte queste cose, meditandole nel suo cuore» (*Lc* 2,19). È il verbo giusto per questo minuto davanti al presepe: custodire. Non risolvere, non spiegare, non capire in fretta. Tenere dentro quello che si è visto, e lasciarlo lavorare.
 
       Poi c'è la porta. Un presepe in città è una porta aperta, come lo era la stalla di Betlemme: nessuno ha chiesto un biglietto ai pastori, nessuno ha controllato chi fossero i Magi. Chi arriva è benvenuto. Il Natale vero comincia quando questa ospitalità esce dal presepe ed entra nelle nostre case, nei nostri condomini, nelle nostre amicizie spezzate. Il Bambino non porta con sé una soluzione a tutti i problemi: porta pace, accoglienza, misericordia. Tre cose che si possono dare subito, anche con le mani vuote.
-  - anno: "V"
+  - anno: "VI"
     epoca: "Le opere di misericordia"
     titolo: "Il presepe che si fa gesto"
     testo: |
@@ -117,7 +146,7 @@ tappe:
       **In famiglia.** Fate il presepe insieme, anche piccolo. Lasciate libero un posto nel presepe di casa e a tavola, e decidete chi lo occuperà: un parente, un vicino solo. Davanti al presepe, ogni sera di Avvento, un minuto di silenzio.
 
       **In città.** Se passi accanto al presepe, fermati davvero. Se conosci qualcuno che non ha un posto a tavola il giorno di Natale, o una persona sola, avvisaci. La Misericordia di Ariccia ha il **Banco Alimentare**, il **Centro di Ascolto** e l'**accompagnamento sociale** (trovi tutto nella pagina dei [servizi sociali](/servizi/servizi-sociali/)). Per segnalare una persona sola o una famiglia in difficoltà: **348 4068657**. E se vuoi essere tu a portare calore, scrivi **VOLONTARIO** su [WhatsApp](https://wa.me/393484068657?text=VOLONTARIO).
-  - anno: "VI"
+  - anno: "VII"
     epoca: "Preghiera"
     titolo: "Preghiera davanti al presepe"
     testo: |

@@ -24,7 +24,7 @@ lettura: "10 minuti"
 meta:
   - "**Lc 2,15-20** · il Vangelo dell'aurora di Natale"
   - "**Gli ultimi** · i primi a ricevere l'annuncio"
-  - "**6** tappe di approfondimento"
+  - "**7** tappe di approfondimento"
 cover_cta:
   testo: "Inizia la lettura"
   ancora: "#introduzione"
@@ -34,7 +34,7 @@ cap_intro: "Nel presepe i pastori stanno quasi sempre vicino alla capanna, con l
 intro: |
   Nella notte di Natale, secondo il Vangelo di Luca, le prime persone a sapere che Dio è nato sono dei pastori che vegliano un gregge all'aperto. La locandina che la Confederazione delle Misericordie dedica a loro ha un sottotitolo che dice già tutto: *«Gli ultimi, i primi a ricevere l'annuncio»*.
 
-  Questa pagina è un piccolo itinerario in sei tappe. Si parte dalla locandina, si legge con calma il Vangelo che la Chiesa proclama alla Messa dell'aurora del 25 dicembre (*Lc* 2,15-20), si ascolta che cosa ne dicono il Catechismo e i Papi, e poi si lascia spazio a una meditazione, ai gesti di misericordia che il segno suggerisce e a una preghiera da dire davanti al presepe.
+  Questa pagina è un piccolo itinerario in sette tappe. Si parte dalla locandina, si legge con calma il Vangelo che la Chiesa proclama alla Messa dell'aurora del 25 dicembre (*Lc* 2,15-20), si ascolta che cosa ne dicono il Catechismo e i Papi, ci si chiede che cosa significa oggi per un cristiano, e poi si lascia spazio a una meditazione, ai gesti di misericordia che il segno suggerisce e a una preghiera da dire davanti al presepe.
 
   I pastori sono la terza locandina di nove. Le altre le trovi nell'indice del dossier [Il senso del Presepe](/dossier/il-senso-del-presepe/).
 tappe:
@@ -94,6 +94,31 @@ tappe:
 
       Papa **Leone XIV**, nell'omelia della notte di Natale del 2025, indica a tutti la strada dei pastori: la risposta all'amore di Dio viene «appena ci destiamo, come i pastori, da una notte mortale alla luce della vita nascente».
   - anno: "IV"
+    epoca: "Oggi, per noi cristiani"
+    titolo: "Che cosa dicono oggi i pastori a chi crede"
+    testo: |
+      La locandina usa poche parole chiave. Proviamo a chiederci, per ognuna, che cosa significa oggi per un cristiano: nella vita di fede (preghiera, Messa, Parola, comunità) e nella vita di ogni giorno (famiglia, lavoro, città, chi soffre).
+
+      **La notte e la veglia**
+
+      Il Vangelo colloca l'annuncio nel buio: i pastori «vegliavano tutta la notte» (*Lc* 2,8). Per chi crede la notte non è soltanto il tempo che va dal tramonto all'alba: è la malattia, il lutto, il lavoro perso, l'insonnia di un genitore preoccupato. Vegliare, in questi momenti, significa non smettere di aspettare. È ciò che la Chiesa fa ogni anno nella notte di Natale, riunendosi a Messa mentre fuori è buio, e ciò che ogni cristiano può fare con una preghiera breve la sera, anche quando non sa che cosa dire. Papa Francesco ricorda che il Signore «ama essere atteso e non lo si può attendere sul divano, dormendo»: vegliare non è stare fermi, è tenere vivo il desiderio.
+
+      **Gli ultimi**
+
+      I pastori sono i primi destinatari della Buona Notizia non perché siano migliori, ma perché non hanno nulla da difendere. Per noi significa guardare con occhi diversi le persone che la società mette in fondo: chi ha un lavoro faticoso e poco pagato, chi vive solo, chi ha una disabilità, chi è arrivato da lontano. La comunità cristiana, a partire dalla parrocchia e dalle realtà come la Misericordia, è il luogo dove l'ultimo dovrebbe sentirsi il primo: invitato, salutato per nome, atteso. Gesù lo dirà in modo definitivo: «tutto quello che avete fatto a uno solo di questi miei fratelli più piccoli, l'avete fatto a me» (*Mt* 25,40). Servire gli ultimi non è un'opzione in più della fede: è il luogo dove Cristo si lascia incontrare.
+
+      **L'annuncio dell'angelo**
+
+      «Non temete: ecco, vi annuncio una grande gioia, che sarà di tutto il popolo» (*Lc* 2,10). L'annuncio è per tutto il popolo, quindi anche per chi oggi si sente escluso dalla Chiesa o lontano da essa. Per noi vuol dire due cose. La prima: ascoltare la Parola, a Messa e a casa, con l'attenzione di chi aspetta una notizia, e non con l'abitudine di chi la conosce già. La seconda: diventare a nostra volta portatori di una gioia vera, semplice, che non offende nessuno. Non servono discorsi, serve una testimonianza: un volto sereno in un reparto d'ospedale, una parola buona in un condominio, una telefonata a chi è solo.
+
+      **La fretta di andare**
+
+      Di solito la fretta ci rovina il Natale. Quella dei pastori, invece, è la fretta giusta: «Andarono, senza indugio» (*Lc* 2,16). È la fretta di chi, avuta una buona notizia, non la rimanda. Papa Francesco la mette tra i «gesti di amore»: «Attendere svegli, andare, rischiare, raccontare la bellezza». Per un cristiano questa fretta ha nomi precisi: riconciliarsi con chi si è offeso prima di Natale, accostarsi alla Confessione senza rimandare, telefonare a chi non sentiamo da troppo tempo, bussare alla porta di una persona sola. Ciò che non possiamo fare in fretta è il resto: la corsa ai regali, gli impegni, le liste. Quelle sì, si possono rallentare.
+
+      **I pastori di oggi**
+
+      Chi sono oggi i pastori accanto a te? Sono i volti che la locandina elenca: chi fa un lavoro faticoso e poco visto, chi vive solo, chi resta ai margini. Possiamo aggiungere i nomi che conosciamo: l'infermiera del turno di notte, il vicino che da mesi non esce, il giovane che lavora senza contratto, la persona anziana dimenticata in casa, chi ha perso un affetto da poco. Per un cristiano non sono problemi da risolvere, sono persone da incontrare, nelle quali Gesù è presente. La domanda della locandina non chiede di fare grandi cose: chiede di accorgersi, e poi di fare un passo. Anche quello di un solo pastore.
+  - anno: "V"
     epoca: "Meditazione"
     titolo: "Chi veglia nella notte"
     testo: |
@@ -106,7 +131,7 @@ tappe:
       E c'è, infine, il ritorno. I pastori non rimangono a Betlemme: tornano al gregge. Il Natale non è una fuga dalla vita, è un modo diverso di abitarla. Chi ha visto il Bambino non ha altro da fare che tornare alla sua fatica con un canto in più nel cuore. È un invito a guardare con occhi nuovi ciò che facciamo ogni giorno: il turno di notte, la cura di un genitore anziano, le faccende che nessuno nota. Anche lì, forse soprattutto lì, Dio viene a trovarci.
 
       Se hai le mani vuote, quest'anno, non vergognartene. È proprio a chi non ha niente da portare che, secondo la leggenda raccontata da papa Francesco, Maria affida il Bambino.
-  - anno: "V"
+  - anno: "VI"
     epoca: "Le opere di misericordia"
     titolo: "Dove stanno oggi i pastori"
     testo: |
@@ -125,7 +150,7 @@ tappe:
       - Regala un'ora di tempo a chi non ne ha più nessuno: una visita, una telefonata lunga, un caffè insieme.
 
       **Nella nostra Misericordia.** Con il **Banco Alimentare** distribuiamo beni di prima necessità a chi è in difficoltà; al **Centro di Ascolto** i nostri volontari aiutano a orientarsi tra bollette, questioni legali e aiuti alimentari; con l'**accompagnamento sociale** portiamo chi ne ha bisogno a fare la spesa, dal medico, a Messa, al cimitero o a trovare le persone care: li trovi nella pagina dei [servizi sociali](/servizi/servizi-sociali/). Se conosci una persona sola, **chiamaci al [348 4068657](tel:+393484068657)**. E se vuoi essere tu a bussare a una porta, scrivi **VOLONTARIO** su [WhatsApp](https://wa.me/393484068657?text=VOLONTARIO).
-  - anno: "VI"
+  - anno: "VII"
     epoca: "Preghiera"
     titolo: "Preghiera davanti al presepe: i pastori"
     testo: |

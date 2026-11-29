@@ -63,7 +63,7 @@ Alcune righe da portare con sé in queste settimane, a partire da questa prima l
 
 > **Custodisci.** Di Maria il Vangelo dice che «custodiva tutte queste cose, meditandole nel suo cuore» (*Lc* 2,19). Davanti al presepe non serve capire tutto: serve tenere dentro quello che si è visto, e lasciarlo lavorare.
 
-> **Fai posto a qualcuno.** Il Bambino porta pace, accoglienza, misericordia: tre cose che si possono dare subito, anche a mani vuote. Un posto a tavola, una telefonata, una visita.
+> **Che cosa significa oggi, per un cristiano?** Che Dio si trova nelle cose povere e vere: la Parola, l'Eucaristia, il prossimo. Il presepe non è nostalgia: è un modo di credere che diventa preghiera, perdono, porta aperta. Nel dossier ogni parola della locandina (la capanna, il Bambino, la pace, l'accoglienza, la misericordia, il «fermati») ha il suo approfondimento.
 
 Nella pagina del dossier [Benvenuti al Presepe](/dossier/il-senso-del-presepe/benvenuti/) trovi la locandina spiegata riga per riga, il racconto di Luca (2,1-7), ciò che ne dice il Catechismo, una meditazione e una preghiera da dire davanti al presepe, da soli o in famiglia.
 

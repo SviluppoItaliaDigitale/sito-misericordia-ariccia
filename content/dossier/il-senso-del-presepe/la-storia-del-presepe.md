@@ -92,6 +92,31 @@ tappe:
 
       **Che cosa chiede, allora.** Il Papa conclude che «il presepe fa parte del dolce ed esigente processo di trasmissione della fede». Dolce, perché si impara da bambini, quando papà, mamma e nonni trasmettono questa gioiosa abitudine, come ricorda la lettera. Esigente, perché a ogni età ci educa a contemplare Gesù e a sentire che Dio è con noi. E precisa che non importa come lo si prepara: «ciò che conta, è che esso parli alla nostra vita».
   - anno: "IV"
+    epoca: "Oggi, per noi cristiani"
+    titolo: "Greccio, la mangiatoia, il bue e l'asinello, la veglia"
+    testo: |
+      La storia di Greccio non è un ricordo da museo. Ogni suo elemento, letto con la fede, dice qualcosa a un cristiano di oggi. Li prendiamo uno alla volta, seguendo le parole della locandina.
+
+      **Greccio e san Francesco**
+
+      Francesco non scrisse un trattato sul Natale: preparò una notte. È il suo modo di far capire che la fede si vive, prima ancora di spiegarla. Per un cristiano di oggi Greccio vuol dire che non bisogna essere teologi per annunciare il Vangelo: bastano la semplicità e il coraggio di un gesto. Papa Francesco scrive che con quel segno Francesco «realizzò una grande opera di evangelizzazione» e che il suo insegnamento permane come «una genuina forma per riproporre la bellezza della nostra fede con semplicità». In famiglia, in parrocchia, al lavoro, annunciamo il Vangelo più con ciò che facciamo che con ciò che diciamo: un presepe allestito con cura, una preghiera detta insieme prima di mangiare, una tavola aperta.
+
+      **La mangiatoia e il fieno**
+
+      La mangiatoia è il letto più povero che si possa immaginare, e il Vangelo la nomina tre volte (*Lc* 2,7.12.16). Per un cristiano la mangiatoia parla di Eucaristia: Colui che è posto dove si mangia si dà come cibo. Ogni volta che si va a Messa, la mangiatoia diventa altare. Il fieno, poi, è la materia più semplice: ci dice che Dio non ha bisogno di niente di prezioso per venire. Che cosa, nella nostra giornata, può diventare «fieno» per accogliere il Signore: un momento di silenzio, una commissione fatta con pazienza, un lavoro svolto con onestà?
+
+      **Il bue e l'asinello**
+
+      I Vangeli non li nominano nel racconto della nascita; li troviamo nelle parole di Francesco riportate dalle Fonti. Una frase di Isaia fa venire in mente la scena: «Il bue conosce il suo proprietario e l'asino la greppia del suo padrone» (*Is* 1,3). Gli animali riconoscono il loro padrone; l'uomo, a volte, no. Per un cristiano il bue e l'asinello sono un invito alla semplicità del riconoscere: Dio è lì, tra noi, e basta un cuore attento per accorgersene. Ci ricordano anche che il Natale riguarda il creato intero, non solo gli uomini: come dice la lettera, ai fatti del presepe partecipa «tutto il creato». Custodire gli animali, la natura, la terra, è un modo di stare dalla parte del presepe.
+
+      **La veglia**
+
+      Francesco invitò la gente a vegliare: persone venute dai casolari con fiori e fiaccole. Vegliare è un gesto antico della fede: aspettare insieme una luce. Per noi significa partecipare alla Messa di mezzanotte o alla veglia di Natale, ma anche vegliare accanto a chi è malato, a chi è solo, a chi aspetta una buona notizia. La comunità cristiana è questo: gente che veglia insieme, portando ciascuno la propria piccola fiaccola.
+
+      **«Rallentare»**
+
+      La locandina dice che il presepe ci invita a rallentare. Per un cristiano rallentare è un atto di libertà: scegliere di non farsi trascinare dalla fretta dei consumi. Il Papa ricorda che il presepe «stimola gli affetti» e ci aiuta a sentirci coinvolti nella storia della salvezza. Rallentare vuol dire lasciare spazio agli affetti: a un nonno da andare a trovare, a un figlio da ascoltare, a un amico di cui ci siamo dimenticati. E ritrovare ciò che la locandina chiama l'essenziale: l'accoglienza, la famiglia, la cura di chi è solo.
+  - anno: "V"
     epoca: "Meditazione"
     titolo: "Vedere con gli occhi del corpo"
     testo: |
@@ -102,7 +127,7 @@ tappe:
       Il Papa ricorda che il luogo stesso, Greccio, è «un rifugio per l'anima che si nasconde sulla roccia per lasciarsi avvolgere nel silenzio». Anche noi abbiamo bisogno di un posto così, anche solo un angolo di casa con la luce di un presepe acceso, dove fermarci cinque minuti al giorno.
 
       Infine, l'Eucaristia sulla mangiatoia. Francesco ha capito, e la Chiesa con lui, che il Bambino di Betlemme e il pane dell'altare sono lo stesso dono. Chi si ferma davanti al presepe e poi va a Messa non fa due cose diverse: fa un solo cammino, dalla capanna all'altare. E poi dall'altare alle strade, dove quel Bambino ha ancora fame, sete, freddo.
-  - anno: "V"
+  - anno: "VI"
     epoca: "Le opere di misericordia"
     titolo: "Dalla mangiatoia ai fratelli"
     testo: |
@@ -115,7 +140,7 @@ tappe:
       **In famiglia.** Preparate il presepe insieme e raccontate ai più piccoli la notte di Greccio. Lasciate che i bambini aggiungano le statuine che vogliono: il Papa nota che il presepe ha posto per ogni mestiere e per ogni creatura, e che questa è la «santità quotidiana».
 
       **In città.** La Misericordia di Ariccia lavora tutto l'anno con il **Banco Alimentare**, il **Centro di Ascolto** e l'**accompagnamento sociale** ([servizi sociali](/servizi/servizi-sociali/)). Se conosci una persona sola o una famiglia in difficoltà, chiama il **348 4068657**. E se vuoi dare una mano, scrivi **VOLONTARIO** su [WhatsApp](https://wa.me/393484068657?text=VOLONTARIO).
-  - anno: "VI"
+  - anno: "VII"
     epoca: "Preghiera"
     titolo: "Preghiera davanti al presepe, nello spirito di Greccio"
     testo: |

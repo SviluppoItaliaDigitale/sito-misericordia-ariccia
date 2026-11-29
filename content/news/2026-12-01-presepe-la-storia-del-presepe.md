@@ -57,6 +57,8 @@ Il Papa spiega che il presepe commuove «anzitutto perché manifesta la tenerezz
 
 > **Torna a casa con la gioia.** «Ciascuno se ne tornò a casa sua pieno di ineffabile gioia»: il presepe non è un posto dove restare, ma una sorgente da cui ripartire. La gioia di Natale, se è vera, si porta a casa e la si dà a chi si incontra.
 
+> **Che cosa significa oggi, per un cristiano?** Che la fede non si spiega soltanto: si vive con gesti semplici, come fece Francesco. Un presepe fatto insieme, una veglia, una tavola aperta annunciano il Vangelo più di tanti discorsi. Nel dossier ogni elemento di Greccio (la mangiatoia, il fieno, il bue e l'asinello, la veglia, il «rallentare») ha il suo approfondimento.
+
 > **Dalla mangiatoia all'altare.** Il Bambino nato dove si mangia si fa pane per noi. Partecipare alla Messa e fermarsi davanti al presepe è lo stesso incontro, in due forme.
 
 La locandina ci ricorda che **«il Natale rischia di diventare una festa dei consumi, vissuta di corsa»**, e che il presepe ci invita a rallentare e a ritrovare *«l'accoglienza, la famiglia, la cura di chi è solo»*. Per questo la Misericordia lo dona alla città.
@@ -69,4 +71,4 @@ Papa Francesco scrive che il presepe è «un appello a incontrarlo e servirlo co
 
 Nella pagina del dossier [La storia del Presepe](/dossier/il-senso-del-presepe/la-storia-del-presepe/) leggi la locandina per intero, la Parola di Dio (l'inno ai Filippesi, la mangiatoia e il pane della vita), l'insegnamento della Chiesa, una meditazione e una preghiera nello spirito di Greccio. Tutta la serie è nel dossier **[Il senso del Presepe](/dossier/il-senso-del-presepe/)**.
 
-*Fonti: Confederazione Nazionale delle Misericordie d'Italia, Area Valori, locandine «Il senso del Presepe» (Natale 2026); papa Francesco, lettera apostolica [Admirabile signum](https://www.vatican.va/content/francesco/it/apost_letters/documents/papa-francesco-lettera-ap_20191201_admirabile-signum.html) (Greccio, 1° dicembre 2019), che riporta le Fonti Francescane (Tommaso da Celano, Vita prima, 84-86); [La Bibbia CEI 2008](https://www.bibbiaedu.it/CEI2008/nt/Lc/2/), Lc 2 e 2 Cor 8. Immagine: da definire (opera di pubblico dominio).*
+*Fonti: Confederazione Nazionale delle Misericordie d'Italia, Area Valori, locandine «Il senso del Presepe» (Natale 2026); papa Francesco, lettera apostolica [Admirabile signum](https://www.vatican.va/content/francesco/it/apost_letters/documents/papa-francesco-lettera-ap_20191201_admirabile-signum.html) (Greccio, 1° dicembre 2019), che riporta le Fonti Francescane (Tommaso da Celano, Vita prima, 84-86); [La Bibbia CEI 2008](https://www.bibbiaedu.it/CEI2008/nt/Lc/2/), Lc 2 e 2 Cor 8. Immagine della grafica: opera di pubblico dominio, Wikimedia Commons.*
