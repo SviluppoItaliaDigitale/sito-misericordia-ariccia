@@ -62,7 +62,7 @@
           <p class="dsr-cap-intro">{{ $.Params.cap_intro | default (cond $en "Eight centuries at a glance: from medieval origins to today's Misericordie, step by step." "Otto secoli in un colpo d'occhio: dalle origini medievali alle Misericordie di oggi, tappa dopo tappa.") }}</p>
         </div>
       </div>
-      <ol class="dsr-timeline">
+      <ol class="dsr-timeline{{ if $.Params.tappe_lunghe }} dsr-timeline--lettura{{ end }}">
         {{ range $t := . }}
         <li class="dsr-tl-item" data-anim="fade-up">
           <span class="dsr-tl-punto" aria-hidden="true"></span>
@@ -92,13 +92,13 @@
   <!-- ===================== CORREDO (facoltativo) =====================
        Schede «da cartellino di museo»: front matter `corredo` con voci
        {nome, nota (facoltativa, es. "solo in alcune Misericordie"), com_e,
-       significato, img, img_alt, img_pos, img_didascalia, img_credit}; titoli in `corredo_titolo`, `corredo_intro`. -->
+       significato, img, img_alt, img_pos, img_didascalia, img_credit}; titoli in `corredo_titolo`, `corredo_intro`; `corredo_etichetta` cambia la parola «Significato», `corredo_occhiello` la scritta «Pezzo per pezzo». -->
   {{ with .Params.corredo }}
   <section id="corredo" class="dsr-sezione dsr-corredo">
     <div class="container">
       <div class="dsr-cap-testata">
         <div>
-          <p class="dsr-cap-occhiello">{{ cond $en "Piece by piece" "Pezzo per pezzo" }}</p>
+          <p class="dsr-cap-occhiello">{{ $.Params.corredo_occhiello | default (cond $en "Piece by piece" "Pezzo per pezzo") }}</p>
           <h2 class="dsr-cap-titolo" data-split="words">{{ $.Params.corredo_titolo }}</h2>
           {{ with $.Params.corredo_intro }}<p class="dsr-cap-intro">{{ . | markdownify }}</p>{{ end }}
         </div>
@@ -116,7 +116,7 @@
           <h3 class="dsr-corredo-nome">{{ $c.nome }}</h3>
           {{ with $c.nota }}<p class="dsr-corredo-nota">{{ . }}</p>{{ end }}
           <p class="dsr-corredo-com">{{ $c.com_e | markdownify }}</p>
-          <p class="dsr-corredo-sig"><span class="dsr-corredo-eti">{{ cond $en "Meaning" "Significato" }}</span> {{ $c.significato | markdownify }}</p>
+          <p class="dsr-corredo-sig"><span class="dsr-corredo-eti">{{ $.Params.corredo_etichetta | default (cond $en "Meaning" "Significato") }}</span> {{ $c.significato | markdownify }}</p>
         </li>
         {{ end }}
       </ol>
