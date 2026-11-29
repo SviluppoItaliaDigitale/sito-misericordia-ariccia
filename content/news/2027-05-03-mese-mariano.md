@@ -6,7 +6,7 @@ canale: "approfondimenti"
 slug: "mese-mariano"
 description: "Maggio è il mese di Maria. Nel 2027 il tempo di Pasqua dura fino al 16 maggio, e fino ad allora a mezzogiorno si prega il Regina Coeli. La Confederazione propone alle Misericordie un minuto di preghiera insieme: ecco come."
 immagine: "/img/news/2027-05-03-mese-mariano-grafica.jpg"
-social_alt: "Grafica della Misericordia di Ariccia con un dipinto di Raffaello: Maria, con veste rossa e manto blu, tiene sulle ginocchia il Bambino che le si stringe al collo, con un paesaggio di colline e una chiesetta alle spalle. Testo: «Mese mariano. Un minuto a mezzogiorno: con Maria. Maggio, il mese di Maria»."
+social_alt: "Grafica della Misericordia di Ariccia con un dipinto di Raffaello: Maria, con veste rossa e manto blu, tiene sulle ginocchia il Bambino che le si stringe al collo, con un paesaggio di colline e una chiesetta alle spalle. Testo: «Maggio, mese mariano. Un minuto a mezzogiorno: con Maria, per la pace. Maggio, il mese di Maria»."
 social_testo: |-
   🌹 Maggio è il mese di Maria.
 
@@ -33,7 +33,7 @@ italianoSemplice: |
   Se vuoi fare servizio con noi, scrivi **VOLONTARIO** su WhatsApp al **348 4068657**.
 ---
 
-![Grafica della Misericordia di Ariccia con un dipinto di Raffaello: Maria, con veste rossa e manto blu, tiene sulle ginocchia il Bambino che le si stringe al collo, con un paesaggio di colline e una chiesetta alle spalle. Testo: «Mese mariano. Un minuto a mezzogiorno: con Maria. Maggio, il mese di Maria»](/img/news/2027-05-03-mese-mariano-grafica.jpg)
+![Grafica della Misericordia di Ariccia con un dipinto di Raffaello: Maria, con veste rossa e manto blu, tiene sulle ginocchia il Bambino che le si stringe al collo, con un paesaggio di colline e una chiesetta alle spalle. Testo: «Maggio, mese mariano. Un minuto a mezzogiorno: con Maria, per la pace. Maggio, il mese di Maria»](/img/news/2027-05-03-mese-mariano-grafica.jpg)
 
 **Maggio, da sempre, è il mese di Maria.** Nel 2027 comincia dentro il tempo di Pasqua, che finisce con la Pentecoste il **16 maggio**, e si chiude il **31 maggio** con la festa della Visitazione. Il Vademecum della Confederazione Nazionale delle Misericordie d'Italia ci propone, per questo mese, un gesto che dura un minuto.
 

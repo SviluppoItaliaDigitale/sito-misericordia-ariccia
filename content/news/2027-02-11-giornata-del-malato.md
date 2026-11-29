@@ -6,7 +6,7 @@ canale: "approfondimenti"
 slug: "giornata-del-malato"
 description: "Oggi, 11 febbraio, è la XXXV Giornata mondiale del malato, nel giorno della Madonna di Lourdes. Il tema scelto da Leone XIV parte da una barella e da quattro amici. Che cosa propone la Confederazione alle Misericordie e come puoi esserci."
 immagine: "/img/news/2027-02-11-giornata-del-malato-grafica.jpg"
-social_alt: "Grafica della Misericordia di Ariccia con un dipinto fiammingo del Cinquecento: un uomo con la camicia rossa porta sulle spalle un lettuccio con le coperte, in primo piano; in alto a sinistra, sul tetto di una casa, si vedono due piccole figure e davanti alla porta un gruppo di persone attorno a Gesù. Testo: «Giornata mondiale del malato. Nessuno porta una barella da solo. 11 febbraio, XXXV Giornata mondiale del malato»."
+social_alt: "Grafica della Misericordia di Ariccia con un dipinto fiammingo del Cinquecento: un uomo con la camicia rossa porta sulle spalle un lettuccio con le coperte, in primo piano; in alto a sinistra, sul tetto di una casa, si vedono due piccole figure e davanti alla porta un gruppo di persone attorno a Gesù. Testo: «Giornata del malato. Accanto a chi soffre: nessuno porta la barella da solo. 11 febbraio · XXXV Giornata mondiale»."
 social_testo: |-
   🩺 Oggi è la Giornata mondiale del malato.
 
@@ -33,7 +33,7 @@ italianoSemplice: |
   Se hai bisogno di un trasporto o di compagnia, chiamaci al **348 4068657**.
 ---
 
-![Grafica della Misericordia di Ariccia con un dipinto fiammingo del Cinquecento: un uomo con la camicia rossa porta sulle spalle un lettuccio con le coperte; in alto a sinistra, sul tetto di una casa, si vedono due piccole figure e davanti alla porta un gruppo di persone attorno a Gesù. Testo: «Giornata mondiale del malato. Nessuno porta una barella da solo. 11 febbraio, XXXV Giornata mondiale del malato»](/img/news/2027-02-11-giornata-del-malato-grafica.jpg)
+![Grafica della Misericordia di Ariccia con un dipinto fiammingo del Cinquecento: un uomo con la camicia rossa porta sulle spalle un lettuccio con le coperte; in alto a sinistra, sul tetto di una casa, si vedono due piccole figure e davanti alla porta un gruppo di persone attorno a Gesù. Testo: «Giornata del malato. Accanto a chi soffre: nessuno porta la barella da solo. 11 febbraio · XXXV Giornata mondiale»](/img/news/2027-02-11-giornata-del-malato-grafica.jpg)
 
 **Oggi, 11 febbraio 2027, è la XXXV Giornata mondiale del malato.** Si celebra nella memoria della Beata Vergine Maria di Lourdes, ed è il giorno dopo il Mercoledì delle Ceneri, con cui è cominciata la Quaresima. Per una Misericordia non è una data come le altre, e qui sotto spieghiamo perché.
 

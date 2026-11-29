@@ -6,7 +6,7 @@ canale: "approfondimenti"
 slug: "domenica-della-parola"
 description: "Oggi, III domenica del Tempo ordinario, è la Domenica della Parola di Dio voluta da papa Francesco. Che cos'è, che cosa propone la Confederazione alle Misericordie, e perché quattro giorni fa, a San Sebastiano, comincia lo stesso cammino."
 immagine: "/img/news/2027-01-24-domenica-della-parola-grafica.jpg"
-social_alt: "Grafica della Misericordia di Ariccia con un dipinto di Duccio di Buoninsegna: Gesù, a sinistra su una roccia, chiama Pietro e Andrea, che stanno in una barca con le reti, su fondo oro. Testo: «Parola di Dio. Domenica della Parola: ascoltare per servire. 24 gennaio, III domenica del Tempo ordinario»."
+social_alt: "Grafica della Misericordia di Ariccia con un dipinto di Duccio di Buoninsegna: Gesù, a sinistra su una roccia, chiama Pietro e Andrea, che stanno in una barca con le reti, su fondo oro. Testo: «Parola di Dio. Domenica della Parola: ascoltare per servire. 24 gennaio · III domenica del Tempo ordinario»."
 social_testo: |-
   📖 Oggi è la Domenica della Parola di Dio.
 
@@ -31,7 +31,7 @@ italianoSemplice: |
   Se vuoi fare servizio con noi, scrivi **VOLONTARIO** su WhatsApp al **348 4068657**.
 ---
 
-![Grafica della Misericordia di Ariccia con un dipinto di Duccio di Buoninsegna: Gesù, a sinistra su una roccia, chiama Pietro e Andrea, che stanno in una barca con le reti, su fondo oro. Testo: «Parola di Dio. Domenica della Parola: ascoltare per servire. 24 gennaio, III domenica del Tempo ordinario»](/img/news/2027-01-24-domenica-della-parola-grafica.jpg)
+![Grafica della Misericordia di Ariccia con un dipinto di Duccio di Buoninsegna: Gesù, a sinistra su una roccia, chiama Pietro e Andrea, che stanno in una barca con le reti, su fondo oro. Testo: «Parola di Dio. Domenica della Parola: ascoltare per servire. 24 gennaio · III domenica del Tempo ordinario»](/img/news/2027-01-24-domenica-della-parola-grafica.jpg)
 
 **Oggi, 24 gennaio 2027, è la terza domenica del Tempo ordinario: la Domenica della Parola di Dio.** La Chiesa la celebra da pochi anni, e per le Misericordie ha un significato speciale. Lo raccontiamo qui, e nel dossier [L'anno della Misericordia](/dossier/l-anno-della-misericordia/) trovi tutte le altre date dell'anno.
 

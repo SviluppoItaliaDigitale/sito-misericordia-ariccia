@@ -6,7 +6,7 @@ canale: "approfondimenti"
 slug: "san-martino"
 description: "L'11 novembre è San Martino, patrono del volontariato italiano secondo la Confederazione delle Misericordie. Il mantello diviso ad Amiens, la Giornata mondiale dei poveri di domenica 14 novembre e un gesto da fare oggi, con la Misericordia di Ariccia."
 immagine: "/img/news/2027-11-11-san-martino-grafica.jpg"
-social_alt: "Grafica della Misericordia di Ariccia con un dipinto di Ambrogio Lorenzetti: san Martino a cavallo, con l'aureola e l'armatura, divide il suo mantello rosso con un povero seminudo, davanti alle mura di una città. Testo: «San Martino. Il mantello diviso: il povero alla porta. 11 novembre, patrono del volontariato italiano»."
+social_alt: "Grafica della Misericordia di Ariccia con un dipinto di Ambrogio Lorenzetti: san Martino a cavallo, con l'aureola e l'armatura, divide il suo mantello rosso con un povero seminudo, davanti alle mura di una città. Testo: «San Martino. Il mantello diviso: il povero alla porta. 11 novembre · patrono del volontariato italiano»."
 social_testo: |-
   🧥 Oggi è San Martino.
 
@@ -33,7 +33,7 @@ italianoSemplice: |
   Se conosci una persona in difficoltà, chiamaci al **348 4068657**.
 ---
 
-![Grafica della Misericordia di Ariccia con un dipinto di Ambrogio Lorenzetti: san Martino a cavallo, con l'aureola e l'armatura, divide il suo mantello rosso con un povero seminudo, davanti alle mura di una città. Testo: «San Martino. Il mantello diviso: il povero alla porta. 11 novembre, patrono del volontariato italiano»](/img/news/2027-11-11-san-martino-grafica.jpg)
+![Grafica della Misericordia di Ariccia con un dipinto di Ambrogio Lorenzetti: san Martino a cavallo, con l'aureola e l'armatura, divide il suo mantello rosso con un povero seminudo, davanti alle mura di una città. Testo: «San Martino. Il mantello diviso: il povero alla porta. 11 novembre · patrono del volontariato italiano»](/img/news/2027-11-11-san-martino-grafica.jpg)
 
 **Oggi, 11 novembre 2027, la Chiesa fa memoria di san Martino di Tours, vescovo.** È il santo del mantello diviso, e per la Confederazione Nazionale delle Misericordie d'Italia è anche il patrono del volontariato italiano. Domenica 14 novembre è poi la Giornata mondiale dei poveri.
 

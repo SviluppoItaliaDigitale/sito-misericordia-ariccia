@@ -6,7 +6,7 @@ canale: "misericordia"
 slug: "misericordia-di-betlemme"
 description: "A Betlemme, dove nacque Gesù, le Misericordie d'Italia hanno una sede dal 2013: aiuto sanitario e sociale alla popolazione palestinese, la ripartenza del 2025 e come i volontari possono dare la loro disponibilità."
 immagine: "/img/news/2026-12-21-misericordia-di-betlemme-grafica.jpg"
-social_alt: "Grafica della Misericordia di Ariccia con la foto della delegazione delle Misericordie d'Italia davanti alla sede della Misericordia di Betlemme, con l'insegna in italiano e in arabo. Testo: «Natale. La Misericordia di Betlemme: opere di misericordia dove è nato Gesù»."
+social_alt: "Grafica della Misericordia di Ariccia con la foto della delegazione delle Misericordie d'Italia davanti alla sede della Misericordia di Betlemme, con l'insegna in italiano e in arabo. Testo: «Natale. La Misericordia di Betlemme: servire dove è nato Gesù. Il servizio delle Misericordie d'Italia in Terra Santa»."
 social_testo: |-
   🌟 Fra pochi giorni è Natale, e il Natale è a Betlemme.
 
@@ -35,7 +35,7 @@ italianoSemplice: |
   Per saperne di più chiamaci al **348 4068657**.
 ---
 
-![Grafica della Misericordia di Ariccia con la foto della delegazione delle Misericordie d'Italia davanti alla sede della Misericordia di Betlemme, con l'insegna in italiano e in arabo. Testo: «Natale. La Misericordia di Betlemme: opere di misericordia dove è nato Gesù»](/img/news/2026-12-21-misericordia-di-betlemme-grafica.jpg)
+![Grafica della Misericordia di Ariccia con la foto della delegazione delle Misericordie d'Italia davanti alla sede della Misericordia di Betlemme, con l'insegna in italiano e in arabo. Testo: «Natale. La Misericordia di Betlemme: servire dove è nato Gesù. Il servizio delle Misericordie d'Italia in Terra Santa»](/img/news/2026-12-21-misericordia-di-betlemme-grafica.jpg)
 
 Tra pochi giorni è Natale, e il Natale ha un indirizzo: Betlemme. Non tutti sanno che proprio lì, nella città dove nacque Gesù, c'è una Misericordia. È una sede della Confederazione Nazionale delle Misericordie d'Italia, e questa è la sua storia.
 
