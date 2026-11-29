@@ -46,7 +46,20 @@ Chi presiede il Magistrato e rappresenta la Misericordia: l'equivalente del pres
 <details class="faq-item">
 <summary>Correttore spirituale</summary>
 
-Il sacerdote che accompagna la vita spirituale della Confraternita.
+Il sacerdote che accompagna la vita spirituale della Confraternita. È l'assistente ecclesiastico, presente in ogni Misericordia: di solito è il parroco, ma può essere anche un religioso o un diacono, e riceve il suo mandato dal Vescovo della diocesi. Lo Statuto, come ricorda il Vademecum della Confederazione, dice che «rappresenta l’Autorità religiosa all’interno della Confraternita per le materie spirituali, religiose e di culto».
+
+Il nome non viene da "correggere", ma dal latino ***cum-regere***, cioè **"guidare insieme"**: il Correttore co-guida la Misericordia. Cura la formazione umana e spirituale dei volontari, che conta quanto la preparazione tecnica, e aiuta la Confraternita a restare fedele alla sua storia e ai suoi valori. Il sussidio della Confederazione ricorda che negli statuti più recenti delle Misericordie il Correttore fa parte del Magistrato, con diritto di voto come gli altri consiglieri. Questo compito però non è solo suo: curare lo spirito della Misericordia spetta a tutto il gruppo che la guida, a cominciare dal Governatore e dal Magistrato.
+
+*Fonti: Vademecum dell'Area Spiritualità e valori della Confederazione Nazionale delle Misericordie d'Italia, [«Correttori e custodi»](https://www.misericordie.it/vademecum/correttori-custodi/); sussidio [«Insieme per andare più lontano. Il Correttore nell'oggi della Misericordia»](https://confederazione-my.sharepoint.com/:b:/g/personal/valori_misericordie_org/Eam7x-AbeKFEoVzTL9yg5OgBh2LM2DXFSQvS2cXRelswdg?e=PvHeQw), a cura del Correttore nazionale.*
+
+</details>
+
+<details class="faq-item">
+<summary>Custode</summary>
+
+Una figura nuova, che la Confederazione promuove e forma da alcuni anni. I Custodi sono confratelli «di provata onestà intellettuale e morale», scelti insieme dal Correttore e dal Governatore, che li affiancano nella cura della crescita educativa e spirituale dei volontari. Sono nati perché il Correttore, spesso parroco con tanti impegni nella sua comunità, non sempre riesce a essere presente con costanza nella Misericordia. La Confederazione li prepara con un cammino di formazione dedicato, il "Cammino di formazione per Custodi".
+
+*Fonte: Vademecum dell'Area Spiritualità e valori della Confederazione Nazionale delle Misericordie d'Italia, [«Correttori e custodi»](https://www.misericordie.it/vademecum/correttori-custodi/).*
 
 </details>
 

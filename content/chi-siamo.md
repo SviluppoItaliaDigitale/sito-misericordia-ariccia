@@ -63,6 +63,10 @@ Da oltre trent'anni la Confraternita è al servizio della comunità. Nata per l'
 
 Durante la pandemia di Covid-19 siamo stati in prima linea con la Protezione Civile dei Comuni di Ariccia e Velletri nella raccolta e consegna di viveri e farmaci, e abbiamo attivato un centro di teleassistenza per le persone fragili con i progetti "Attivi Insieme" e "Al Tuo Servizio".
 
+## Chi guida la Confraternita
+
+La Misericordia è guidata dal **Magistrato**, eletto dall'assemblea dei confratelli: lo trovi più sotto in questa pagina. Ne fa parte il **Correttore spirituale**, il sacerdote che accompagna la vita spirituale della Confraternita. Il suo nome viene dal latino *cum-regere*, "guidare insieme": con il Governatore e il Magistrato cura la formazione umana e spirituale dei volontari. Questa e le altre parole della Misericordia sono spiegate nel [glossario](/glossario/).
+
 ## La Misericordia in video
 
 Tre minuti con la Governatrice **Maddalena Basili** e il fondatore **Fernando Nasoni**, dal reportage «Albano Laziale, impatto positivo» realizzato da PMG: chi siamo, cosa facciamo e da dove veniamo. [Leggi l'articolo con il racconto completo](/news/albano-impatto-positivo-video/).

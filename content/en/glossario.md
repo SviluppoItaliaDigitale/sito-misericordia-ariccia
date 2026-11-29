@@ -42,7 +42,20 @@ The person who chairs the Magistrato and represents the Misericordia: the equiva
 <details class="faq-item">
 <summary>Correttore spirituale (spiritual director)</summary>
 
-The priest who accompanies the spiritual life of the Confraternita.
+The priest who accompanies the spiritual life of the Confraternita. He is the chaplain that every Misericordia has: usually the parish priest, but he can also be a religious or a deacon, and he receives his mandate from the diocesan Bishop. In the words of the Statute, as the Confederation's Vademecum recalls, he "represents the religious Authority within the Confraternita in spiritual, religious and liturgical matters".
+
+The name does not come from "to correct" but from the Latin ***cum-regere***, **"to guide together"**: the Correttore co-guides the Misericordia. He looks after the human and spiritual formation of the volunteers, which matters as much as their technical training, and helps the Confraternita stay faithful to its history and values. The Confederation's handbook notes that in the most recent statutes of the Misericordie the Correttore is a member of the Magistrato, with a vote like the other board members. Yet this task is not his alone: caring for the spirit of the Misericordia belongs to everyone who leads it, starting with the Governatore and the Magistrato.
+
+*Sources (in Italian): Vademecum of the Spirituality and Values Area of the National Confederation of the Misericordie of Italy, ["Correttori e custodi"](https://www.misericordie.it/vademecum/correttori-custodi/); booklet ["Insieme per andare più lontano. Il Correttore nell'oggi della Misericordia"](https://confederazione-my.sharepoint.com/:b:/g/personal/valori_misericordie_org/Eam7x-AbeKFEoVzTL9yg5OgBh2LM2DXFSQvS2cXRelswdg?e=PvHeQw), edited by the national Correttore.*
+
+</details>
+
+<details class="faq-item">
+<summary>Custode (guardian)</summary>
+
+A new role that the Confederation has been promoting and training for some years. The Custodi are members "of proven intellectual and moral integrity", chosen jointly by the Correttore and the Governatore, who support them in caring for the educational and spiritual growth of the volunteers. The role was created because the Correttore, often a parish priest with many duties in his community, cannot always be present in the Misericordia on a regular basis. The Confederation prepares them with a dedicated training path.
+
+*Source (in Italian): Vademecum of the Spirituality and Values Area of the National Confederation of the Misericordie of Italy, ["Correttori e custodi"](https://www.misericordie.it/vademecum/correttori-custodi/).*
 
 </details>
 

@@ -36,6 +36,7 @@
         <li><a href="#corporali" class="dsr-indice-link">Opere corporali</a></li>
         <li><a href="#spirituali" class="dsr-indice-link">Opere spirituali</a></li>
         <li><a href="#nell-arte" class="dsr-indice-link">Nell'arte</a></li>
+        {{ with .Params.video_confederazione }}<li><a href="#video-confederazione" class="dsr-indice-link">I video</a></li>{{ end }}
         <li><a href="#vivile" class="dsr-indice-link">Vivile con noi</a></li>
       </ul>
     </div>
@@ -155,6 +156,33 @@
       <span class="dsr-arte-credit">Pubblico dominio · Wikimedia Commons</span>
     </figcaption>
   </figure>
+
+  <!-- ===================== I VIDEO DELLA CONFEDERAZIONE ===================== -->
+  {{ with .Params.video_confederazione }}
+  {{ $libretti := .libretti }}
+  <section id="video-confederazione" class="dsr-sezione dsr-intro">
+    <div class="container">
+      <div class="dsr-cap-testata">
+        <div>
+          <p class="dsr-cap-occhiello">Per approfondire</p>
+          <h2 class="dsr-cap-titolo" data-split="words">I video della Confederazione</h2>
+          {{ with .intro }}<p class="dsr-cap-intro">{{ . }}</p>{{ end }}
+        </div>
+      </div>
+      <div class="dsr-intro-testo contenuto" data-anim="fade-up">
+        <ol>
+          {{ range .voci }}
+          <li>
+            <strong>{{ .opere }}</strong>, con il commento di {{ .sacerdote }}.<br>
+            Video: <a href="{{ .video }}" rel="noopener" target="_blank">«{{ .titolo }}»</a> (YouTube){{ if and $libretti .libretto }} · Libretto: <a href="{{ $libretti }}" rel="noopener" target="_blank">«{{ .libretto }}»</a> (PDF){{ end }}
+          </li>
+          {{ end }}
+        </ol>
+        {{ with .fonte_link }}<p><em>Fonte: <a href="{{ . }}" rel="noopener" target="_blank">{{ $.Params.video_confederazione.fonte_testo }}</a>. I libretti sono raccolti in un'unica cartella condivisa della Confederazione.</em></p>{{ end }}
+      </div>
+    </div>
+  </section>
+  {{ end }}
 
   <!-- ===================== CHIUSURA / CTA ===================== -->
   <section id="vivile" class="dsr-cta">
