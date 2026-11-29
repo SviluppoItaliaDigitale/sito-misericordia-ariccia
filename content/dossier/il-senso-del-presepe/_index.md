@@ -20,7 +20,7 @@ layout: "storia"
 occhiello: "Dossier · Avvento e Natale"
 sottotitolo: "Nove locandine della Confederazione delle Misericordie d'Italia, da mettere accanto al presepe. Le leggiamo una per una, con la Parola di Dio e una riflessione per chi si prepara al Natale."
 summary: "Le nove locandine «Il senso del Presepe» dell'Area Valori della Confederazione delle Misericordie: la storia del presepe da Greccio, i pastori, i Magi, la Natività e la stella, l'acqua, il fuoco, l'ulivo, e come portare il Natale con sé. Con i passi del Vangelo, la lettera Admirabile signum di papa Francesco, il Catechismo e una riflessione per ogni segno."
-lettura: "12 minuti"
+lettura: "12 minuti, più le nove pagine di approfondimento"
 meta:
   - "**9** locandine"
   - "**9** riflessioni"
@@ -36,7 +36,7 @@ intro: |
 
   Le locandine non spiegano soltanto le statuine. Ogni segno del presepe (i pastori, i Magi, la stella, l'acqua, il fuoco, l'ulivo) diventa una domanda per chi lo guarda oggi: chi sono i pastori accanto a me? Qual è la stella che sto seguendo? A chi posso portare un po' di calore?
 
-  In questo dossier le leggiamo una per una. Accanto al testo di ogni locandina trovi i passi della Bibbia a cui si ispira, nella traduzione CEI 2008 che si legge a Messa, le parole di papa Francesco nella lettera *Admirabile signum* sul presepe (2019) e una riflessione per vivere il tempo di Natale. Le immagini sono le locandine della Confederazione, così come sono state diffuse alle Misericordie. Per la storia del Natale nelle confraternite c'è anche il dossier [Il Natale delle Misericordie](/dossier/il-natale-delle-misericordie/).
+  In questo dossier le leggiamo una per una, e per ognuna c'è una pagina di approfondimento spirituale: la Parola di Dio letta versetto per versetto, l'insegnamento della Chiesa, una meditazione, le opere di misericordia che quel segno chiede e una preghiera. Accanto al testo di ogni locandina trovi i passi della Bibbia a cui si ispira, nella traduzione CEI 2008 che si legge a Messa, le parole di papa Francesco nella lettera *Admirabile signum* sul presepe (2019) e una riflessione per vivere il tempo di Natale. Le immagini sono le locandine della Confederazione, così come sono state diffuse alle Misericordie. Per la storia del Natale nelle confraternite c'è anche il dossier [Il Natale delle Misericordie](/dossier/il-natale-delle-misericordie/).
 tappe:
   - anno: "1"
     epoca: "Benvenuti"
@@ -47,6 +47,8 @@ tappe:
       Papa Francesco, nella lettera *Admirabile signum*, scrive di voler sostenere la tradizione delle famiglie che preparano il presepe e anche «la consuetudine di allestirlo nei luoghi di lavoro, nelle scuole, negli ospedali, nelle carceri, nelle piazze». Un presepe in mezzo alla città è un invito aperto a tutti: a chi crede, a chi cerca, a chi passa di fretta.
 
       **Per riflettere.** Il Natale non comincia quando abbiamo finito di correre, ma quando decidiamo di fermarci. Basta un minuto davanti a una capanna per ricordare che Dio non è lontano: è venuto ad abitare in mezzo a noi, nelle nostre strade, accanto alle nostre case.
+
+      **[Leggi l'approfondimento: Benvenuti al Presepe →](/dossier/il-senso-del-presepe/benvenuti/)**
     img: "/img/dossier/presepe-locandina-1-benvenuti.jpg"
     img_alt: "Locandina blu notte con lo stemma delle Misericordie: «Benvenuti al Presepe, segno autentico del Natale nel cuore della nostra città». Sotto, la sagoma di una capanna con Maria, Giuseppe e la mangiatoia illuminata e una cometa"
     img_didascalia: "«Benvenuti al Presepe», la locandina di apertura."
@@ -62,6 +64,8 @@ tappe:
       Poi la locandina guarda a oggi: *«Il Natale rischia di diventare una festa dei consumi, vissuta di corsa. Il Presepe ci invita a rallentare e a ritrovare l'essenziale: l'accoglienza, la famiglia, la cura di chi è solo»*. E conclude: *«Entra, guarda, lasciati sorprendere»*.
 
       **Per riflettere.** A Greccio il presepe erano le persone. Anche oggi il presepe più vero è quello che facciamo con la nostra vita: una casa che si apre, una tavola dove c'è posto per uno in più, un tempo regalato a chi non ha nessuno.
+
+      **[Leggi l'approfondimento: La storia del Presepe →](/dossier/il-senso-del-presepe/la-storia-del-presepe/)**
     img: "/img/dossier/presepe-locandina-2-storia.jpg"
     img_alt: "Locandina «La storia del Presepe e perché viverlo ancora oggi»: il racconto di san Francesco a Greccio nel 1223 e l'invito «Entra, guarda, lasciati sorprendere»"
     img_didascalia: "«La storia del Presepe e perché viverlo ancora oggi»."
@@ -77,6 +81,8 @@ tappe:
       La domanda della locandina: ***Chi sono oggi i pastori accanto a te?***
 
       **Per riflettere.** Dio non ha mandato il primo annuncio del Natale ai palazzi, ma a chi lavorava di notte al freddo. Se vogliamo trovare Gesù, cominciamo da lì: dall'anziano che vive solo nel nostro palazzo, da chi fa i turni di notte, da chi nessuno saluta. Sono loro i primi invitati alla festa.
+
+      **[Leggi l'approfondimento: I pastori →](/dossier/il-senso-del-presepe/i-pastori/)**
     img: "/img/dossier/presepe-locandina-3-pastori.jpg"
     img_alt: "Locandina «I pastori. Gli ultimi, i primi a ricevere l'annuncio», che si chiude con la domanda «Chi sono oggi i pastori accanto a te?»"
     img_didascalia: "«I pastori. Gli ultimi, i primi a ricevere l'annuncio»."
@@ -92,6 +98,8 @@ tappe:
       La domanda della locandina: ***Qual è la stella che stai seguendo?***
 
       **Per riflettere.** I Magi hanno lasciato le loro sicurezze per una luce piccola nel cielo. Anche a noi è chiesto di spegnere per un momento lo schermo e alzare gli occhi. E di ricordare che davanti a Gesù nessuno è straniero: chi arriva da lontano, nella nostra città, può essere il Magio che ci insegna a cercare.
+
+      **[Leggi l'approfondimento: I Magi →](/dossier/il-senso-del-presepe/i-magi/)**
     img: "/img/dossier/presepe-locandina-4-magi.jpg"
     img_alt: "Locandina «I Magi. In cammino per cercare qualcosa di più grande», che si chiude con la domanda «Qual è la stella che stai seguendo?»"
     img_didascalia: "«I Magi. In cammino per cercare qualcosa di più grande»."
@@ -107,6 +115,8 @@ tappe:
       La locandina chiude così: *«Il dono più grande del Natale non si trova in un negozio: è un Bambino che chiede di essere accolto e ci insegna ad accogliere chi ci sta accanto. La stella brilla ancora: è la speranza che non si spegne, anche nelle notti più buie»*.
 
       **Per riflettere.** Dio poteva venire nella forza, ed è venuto nella fragilità. Per questo nessuna fragilità ci è estranea: la malattia, la vecchiaia, la povertà, la paura. Davanti alla mangiatoia impariamo che accogliere un Bambino significa accogliere ogni vita, soprattutto quella che fa più fatica.
+
+      **[Leggi l'approfondimento: La Natività e la stella →](/dossier/il-senso-del-presepe/la-nativita-e-la-stella/)**
     img: "/img/dossier/presepe-locandina-5-nativita.jpg"
     img_alt: "Locandina «La Natività e la stella. Dio si fa piccolo per stare accanto a ogni uomo», che si chiude con «Fermati un momento: è qui il senso vero del Natale»"
     img_didascalia: "«La Natività e la stella. Dio si fa piccolo per stare accanto a ogni uomo»."
@@ -124,6 +134,8 @@ tappe:
       La domanda della locandina: ***Di che cosa ha sete oggi il tuo cuore?***
 
       **Per riflettere.** C'è una sete che nessun regalo spegne: la sete di essere ascoltati, perdonati, voluti bene. A Natale Gesù si fa sorgente per questa sete. E chi ha bevuto a quella sorgente diventa a sua volta acqua per gli altri: un bicchiere offerto, una parola buona, una visita attesa da tempo.
+
+      **[Leggi l'approfondimento: L'acqua →](/dossier/il-senso-del-presepe/l-acqua/)**
     img: "/img/dossier/presepe-locandina-6-acqua.jpg"
     img_alt: "Locandina «L'acqua. La sorgente della vita», che si chiude con la domanda «Di che cosa ha sete oggi il tuo cuore?»"
     img_didascalia: "«L'acqua. La sorgente della vita»."
@@ -141,6 +153,8 @@ tappe:
       La domanda della locandina: ***A chi puoi portare un po' di calore?***
 
       **Per riflettere.** Un fuoco non si accende da solo e non si tiene acceso per sé: si accende per chi ha freddo. Le notti fredde di oggi hanno un nome e un indirizzo. Possiamo essere quella fiamma piccola, che non risolve tutto, ma permette a qualcuno di arrivare fino al mattino.
+
+      **[Leggi l'approfondimento: Il fuoco →](/dossier/il-senso-del-presepe/il-fuoco/)**
     img: "/img/dossier/presepe-locandina-7-fuoco.jpg"
     img_alt: "Locandina «Il fuoco. Luce e calore nella notte», che si chiude con la domanda «A chi puoi portare un po' di calore?»"
     img_didascalia: "«Il fuoco. Luce e calore nella notte»."
@@ -158,6 +172,8 @@ tappe:
       La domanda della locandina: ***Dove puoi portare pace, oggi?***
 
       **Per riflettere.** La pace del mondo passa dalla pace delle nostre case: una telefonata a chi non sentiamo da troppo tempo, una parola di perdono che rimandiamo da anni, un giudizio in meno. L'ulivo cresce piano, ma dura secoli: così è la pace costruita con pazienza.
+
+      **[Leggi l'approfondimento: L'albero di ulivo →](/dossier/il-senso-del-presepe/l-albero-di-ulivo/)**
     img: "/img/dossier/presepe-locandina-8-ulivo.jpg"
     img_alt: "Locandina «L'albero di ulivo. Segno di pace», che si chiude con la domanda «Dove puoi portare pace, oggi?»"
     img_didascalia: "«L'albero di ulivo. Segno di pace»."
@@ -176,6 +192,8 @@ tappe:
       Papa Francesco chiude *Admirabile signum* ricordando che il presepe «racconta l'amore di Dio, il Dio che si è fatto bambino per dirci quanto è vicino ad ogni essere umano, in qualunque condizione si trovi». E già all'inizio della lettera scrive che il presepe è «un appello a incontrarlo e servirlo con misericordia nei fratelli e nelle sorelle più bisognosi».
 
       **Per riflettere.** Quando il presepe torna nelle scatole, il Natale non deve tornarci con lui. Quei quattro impegni valgono per tutto l'anno: sono, in poche parole, la vita di una Misericordia.
+
+      **[Leggi l'approfondimento: Porta il Natale con te →](/dossier/il-senso-del-presepe/porta-il-natale-con-te/)**
     img: "/img/dossier/presepe-locandina-9-porta-il-natale.jpg"
     img_alt: "Locandina «Porta il Natale con te e vivilo in modo autentico» con quattro impegni: rallenta e regala tempo, ricordati di chi è solo, accogli e perdona, fermati in preghiera. In fondo «Buon Natale!» e la sagoma della capanna"
     img_didascalia: "«Porta il Natale con te e vivilo in modo autentico», la locandina di chiusura."
