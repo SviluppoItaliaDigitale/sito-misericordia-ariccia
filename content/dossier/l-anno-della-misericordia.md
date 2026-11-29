@@ -31,6 +31,8 @@ indice_tappe: "Le tappe dell'anno"
 cap_titolo: "Da novembre a novembre"
 cap_intro: "Dieci tappe nell'ordine dell'anno sociale, dall'autunno all'estate e poi ai defunti. Per ognuna: che cosa celebra la Chiesa, che cosa propone la Confederazione, che cosa può dire a un confratello e un'idea concreta."
 intro: |
+  *Non parliamo qui del Giubileo straordinario della Misericordia, l'Anno Santo che papa Francesco ha aperto l'8 dicembre 2015 e chiuso il 20 novembre 2016 ([bolla *Misericordiae vultus*](https://www.vatican.va/content/francesco/it/bulls/documents/papa-francesco_bolla_20150411_misericordiae-vultus.html), nn. 3 e 5). «L'anno della Misericordia» è l'anno liturgico di ogni anno, vissuto da una Misericordia: da San Martino ai defunti.*
+
   Una Misericordia è fatta di turni, mezzi, telefonate e carte. Ma non nasce da lì: nasce dal Vangelo. Perché non si perda il filo, la Chiesa ci dà un aiuto che ha secoli di vita, l'anno liturgico. Il Concilio Vaticano II lo dice così: «La santa madre Chiesa considera suo dovere celebrare l'opera salvifica del suo sposo divino mediante una commemorazione sacra, in giorni determinati nel corso dell'anno» (*Sacrosanctum Concilium*, 102).
 
   La Confederazione Nazionale delle Misericordie d'Italia, nel suo **Vademecum** dell'Area Spiritualità e valori, nota che nell'anno ci sono periodi più «favorevoli» e invita le Misericordie a valorizzarli per coinvolgere i volontari, la parrocchia e la comunità in iniziative di «rafforzamento dell'identità cristiana». I periodi si susseguono secondo l'«anno sociale»: dall'autunno all'estate. Questo dossier lo segue, tappa dopo tappa, e aggiunge i defunti in chiusura.
