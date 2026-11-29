@@ -67,11 +67,6 @@ enableGitInfo = true
     parent = "chisiamo"
     weight = 4
   [[menus.main]]
-    name = "Sussidi spirituali"
-    pageRef = "/sussidi-spirituali"
-    parent = "chisiamo"
-    weight = 4
-  [[menus.main]]
     name = "Glossario"
     pageRef = "/glossario"
     parent = "chisiamo"
@@ -85,6 +80,45 @@ enableGitInfo = true
     name = "Trasporto infermi"
     pageRef = "/trasporto-infermi"
     weight = 18
+  [[menus.main]]
+    identifier = "spiritualita"
+    name = "Spiritualità"
+    weight = 15
+  [[menus.main]]
+    name = "Liturgia del giorno"
+    pageRef = "/liturgia-del-giorno"
+    parent = "spiritualita"
+    weight = 1
+  [[menus.main]]
+    name = "L'anno della Misericordia"
+    pageRef = "/dossier/l-anno-della-misericordia"
+    parent = "spiritualita"
+    weight = 2
+  [[menus.main]]
+    name = "Il senso del Presepe"
+    pageRef = "/dossier/il-senso-del-presepe"
+    parent = "spiritualita"
+    weight = 3
+  [[menus.main]]
+    name = "Preghiere dei confratelli"
+    pageRef = "/dossier/preghiere-dei-confratelli"
+    parent = "spiritualita"
+    weight = 4
+  [[menus.main]]
+    name = "Le Opere di Misericordia"
+    pageRef = "/dossier/le-opere-di-misericordia"
+    parent = "spiritualita"
+    weight = 5
+  [[menus.main]]
+    name = "Sussidi spirituali"
+    pageRef = "/sussidi-spirituali"
+    parent = "spiritualita"
+    weight = 6
+  [[menus.main]]
+    name = "Tutti gli approfondimenti di fede"
+    pageRef = "/spiritualita"
+    parent = "spiritualita"
+    weight = 7
   [[menus.main]]
     identifier = "servizi"
     name = "Servizi"
