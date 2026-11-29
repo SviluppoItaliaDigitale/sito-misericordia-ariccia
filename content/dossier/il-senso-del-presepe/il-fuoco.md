@@ -56,7 +56,7 @@ tappe:
 
       La locandina ha tre passi. Il primo guarda la scena: i pastori, la notte, il fuoco. Il secondo dà il significato: il fuoco è il segno di un Dio che illumina e scalda, e la luce di Gesù non si lascia spegnere. Il terzo porta il segno nella vita: ci sono notti fredde, e ognuno di noi può essere un piccolo fuoco. Poi, la domanda.
 
-      Il fuoco, lo abbiamo detto, è un dettaglio della tradizione. Papa Francesco, nella lettera *Admirabile signum*, parte da un altro elemento del presepe, che invece è fedele al Vangelo: «il cielo stellato nel buio e nel silenzio della notte». E spiega perché è importante: «Pensiamo a quante volte la notte circonda la nostra vita. Ebbene, anche in quei momenti, Dio non ci lascia soli, ma si fa presente» (n. 4). Il fuoco del presepe è un modo semplice di dire proprio questo.
+      Il fuoco, lo abbiamo detto, è un dettaglio della tradizione. Papa Francesco, nella lettera *Admirabile signum*, parte da un altro elemento del presepe, che invece è fedele al Vangelo: «il contesto del cielo stellato nel buio e nel silenzio della notte». E spiega perché è importante: «Pensiamo a quante volte la notte circonda la nostra vita. Ebbene, anche in quei momenti, Dio non ci lascia soli, ma si fa presente» (n. 4). Il fuoco del presepe è un modo semplice di dire proprio questo.
     img: "/img/dossier/presepe-locandina-7-fuoco.jpg"
     img_alt: "Locandina «Il fuoco. Luce e calore nella notte», che si chiude con la domanda «A chi puoi portare un po' di calore?»"
     img_didascalia: "«Il fuoco. Luce e calore nella notte»."
@@ -123,7 +123,7 @@ tappe:
 
       **Il piccolo fuoco**
 
-      La locandina dice che ognuno di noi può essere un piccolo fuoco. Gesù è più esplicito: «Voi siete la luce del mondo» (*Mt* 5,14); «non si accende una lampada per metterla sotto il moggio, ma sul candelabro» (*Mt* 5,15). E conclude: «Così risplenda la vostra luce davanti agli uomini, perché vedano le vostre opere buone e rendano gloria al Padre vostro che è nei cieli» (*Mt* 5,16). La luce che siamo non è nostra: è presa da Cristo. Ma è affidata a noi. Un piccolo fuoco non risolve la notte di nessuno; permette, però, di arrivare al mattino.
+      La locandina dice che ognuno di noi può essere un piccolo fuoco. Gesù è più esplicito: «Voi siete la luce del mondo» (*Mt* 5,14); «né si accende una lampada per metterla sotto il moggio, ma sul candelabro» (*Mt* 5,15). E conclude: «Così risplenda la vostra luce davanti agli uomini, perché vedano le vostre opere buone e rendano gloria al Padre vostro che è nei cieli» (*Mt* 5,16). La luce che siamo non è nostra: è presa da Cristo. Ma è affidata a noi. Un piccolo fuoco non risolve la notte di nessuno; permette, però, di arrivare al mattino.
     img: ""
   - anno: "V"
     epoca: "Meditazione"
@@ -145,10 +145,10 @@ tappe:
     testo: |
       Papa Francesco, nella bolla *Misericordiae vultus*, ricorda le opere di misericordia spirituale: «consigliare i dubbiosi, insegnare agli ignoranti, ammonire i peccatori, consolare gli afflitti, perdonare le offese, sopportare pazientemente le persone moleste, pregare Dio per i vivi e per i morti». Il fuoco del presepe ne illumina soprattutto una, **consolare gli afflitti**, e tra le corporali quella di «assistere gli ammalati», perché le notti fredde di cui parla la locandina, la solitudine e la malattia, sono proprio quelle. Il Catechismo spiega che «le opere di misericordia sono azioni caritatevoli con le quali soccorriamo il nostro prossimo nelle sue necessità corporali e spirituali» (n. 2447). Le trovi tutte nel dossier [Le opere di misericordia](/dossier/le-opere-di-misericordia/).
 
-      Nel Vangelo di Matteo Gesù dice che saremo giudicati sull'amore concreto: «ero malato e mi avete visitato». Non servono parole alte: serve esserci.
+      Nel Vangelo di Matteo Gesù dice a chi lo ha aiutato che era malato e che è stato visitato (*Mt* 25,36). Non servono parole alte: serve esserci.
 
       **Gesti concreti, in famiglia e in città**
-      - *Una candela in Avvento.* Accendetela ogni sera davanti al presepe, con una preghiera breve e una persona nominata: «Stasera la accendo per…».
+      - *Una candela in Avvento.* Accendetela ogni sera davanti al presepe, con una preghiera breve e una persona nominata: “Stasera la accendo per…”.
       - *Una visita attesa.* Chi vive solo a dicembre sente di più il freddo: una visita di mezz'ora, un biglietto scritto a mano, un invito a pranzo a Natale.
       - *Un calore concreto.* Una coperta, un pasto, una borsa della spesa lasciata alla porta di chi ha perso il lavoro, con discrezione e senza giudizio.
       - *Vegliare per un malato.* Se in famiglia o nel palazzo c'è qualcuno ammalato, offri a chi lo assiste un turno di veglia, perché possa riposare.

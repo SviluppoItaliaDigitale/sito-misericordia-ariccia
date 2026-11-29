@@ -55,7 +55,7 @@ tappe:
 
       *«Buon Natale!»*
 
-      **Una locandina che non finisce con una domanda.** È l'unica, insieme a poche altre, a chiudersi con un augurio: «Buon Natale!». Non è una formula: è un invito a continuare. Dopo aver guardato il presepe, la locandina ci rimanda alla vita.
+      **Un augurio al posto della domanda.** Questa locandina non chiude con una domanda ma con un augurio: «Buon Natale!». Non è una formula: è un invito a continuare. Dopo aver guardato il presepe, la locandina ci rimanda alla vita.
 
       **Quattro impegni, quattro verbi.** Rallentare e regalare, ricordare, accogliere e perdonare e fare pace, fermarsi in preghiera. Sono i verbi di tutto il presepe: il pastore che corre e poi si ferma, il Magio che si mette in cammino, Giuseppe che accoglie, Maria che custodisce. Sono anche, in poche parole, la vita di una Misericordia: tempo donato, attenzione ai più soli, riconciliazione, preghiera.
 
@@ -76,7 +76,7 @@ tappe:
 
       **Versetto 9: Gesù in fila con tutti.** Il Figlio di Dio, nato in una stalla, ora si mette tra la gente che chiede di essere purificata. La stessa umiltà di Betlemme si ritrova sul Giordano: Dio non guarda il mondo da lontano. A Nazaret e in mezzo al popolo, Gesù vive la vita di tutti.
 
-      **Versetto 10: i cieli squarciati.** Marco usa un verbo forte: i cieli si *squarciano*. Ciò che era chiuso si apre. Lo Spirito scende come una colomba: la stessa immagine che nella Genesi annuncia la fine del diluvio e il ricominciare della vita. Ogni volta che qualcuno riceve il Battesimo, il cielo si apre di nuovo su di lui.
+      **Versetto 10: i cieli squarciati.** Marco usa un verbo forte: i cieli si *squarciano*. Ciò che era chiuso si apre. Lo Spirito scende come una colomba: un'immagine che richiama quella della Genesi, dove la colomba segna la fine del diluvio e il ricominciare della vita. Ogni volta che qualcuno riceve il Battesimo, il cielo si apre di nuovo su di lui.
 
       **Versetto 11: la voce del Padre.** «Tu sei il Figlio mio, l'amato». Sono parole di amore, pronunciate prima che Gesù faccia qualsiasi cosa: prima dei miracoli, delle parabole, della croce. Per chi è battezzato valgono allo stesso modo: siamo figli amati prima di avere fatto qualcosa.
 
@@ -87,7 +87,7 @@ tappe:
     epoca: "Che cosa insegna la Chiesa"
     titolo: "Figli nel Figlio"
     testo: |
-      **Il Catechismo della Chiesa cattolica** spiega che il battesimo di Gesù è «la manifestazione (« epifania ») di Gesù come Messia di Israele e Figlio di Dio» (n. 535) e che in esso Gesù accetta la sua missione di Servo sofferente: «Egli si lascia annoverare tra i peccatori» (n. 536). Nel suo battesimo, aggiunge, «le acque sono santificate dalla discesa di Gesù e dello Spirito, preludio della nuova creazione» (n. 536). Per noi, il Battesimo è il passaggio che ci rende parte di questa storia: «Il santo Battesimo è il fondamento di tutta la vita cristiana» (n. 1213), e «mediante il Battesimo siamo liberati dal peccato e rigenerati come figli di Dio» (n. 1213). Chi è battezzato è «una nuova creatura» (n. 1265): il Natale, allora, non è un ricordo ma una condizione.
+      **Il Catechismo della Chiesa cattolica** spiega che il battesimo di Gesù è la sua manifestazione, la sua «epifania», come Messia di Israele e Figlio di Dio (n. 535), e che in esso Gesù accetta la sua missione di Servo sofferente: «Egli si lascia annoverare tra i peccatori» (n. 536). Nel suo battesimo, aggiunge, «le acque sono santificate dalla discesa di Gesù e dello Spirito, preludio della nuova creazione» (n. 536). Per noi, il Battesimo è il passaggio che ci rende parte di questa storia: «Il santo Battesimo è il fondamento di tutta la vita cristiana» (n. 1213), e «mediante il Battesimo siamo liberati dal peccato e rigenerati come figli di Dio» (n. 1213). Chi è battezzato è «una nuova creatura» (n. 1265): il Natale, allora, non è un ricordo ma una condizione.
 
       **Papa Francesco**, all'Angelus della festa del Battesimo del Signore del 7 gennaio 2018, ha detto che questa festa «conclude il tempo del Natale e ci invita a pensare al nostro battesimo». E ha aggiunto che in Gesù che entra nel fiume dell'umanità si manifesta «ciò che abbiamo celebrato nel Natale: la disponibilità di Gesù a immergersi nel fiume dell'umanità». Poi ha fatto una domanda semplice: «Conoscete in quale giorno siete stati battezzati?». Se non lo sappiamo, chiediamolo a chi ci può rispondere: perché quella data, ha detto il Papa, «è una data di festa».
 
@@ -106,7 +106,7 @@ tappe:
 
       **Ricordarsi di chi è solo, malato o in difficoltà**
 
-      Gesù ha messo questo impegno al centro del giudizio finale: «malato e mi avete visitato» (*Mt* 25,36). Per un cristiano ricordarsi dei soli e dei malati non è beneficenza facoltativa: è incontrare Cristo stesso. «Tutto quello che avete fatto a uno solo di questi miei fratelli più piccoli, l'avete fatto a me» (*Mt* 25,40). Gesti concreti: telefonare a chi è rimasto senza famiglia, accompagnare qualcuno dal medico o a Messa, portare la comunione ai malati insieme al ministro della parrocchia, segnalare alla comunità chi ha bisogno. Una persona sola, dopo le feste, è più sola di prima: è lì che il Natale si mette alla prova.
+      Gesù ha messo questo impegno al centro del giudizio finale: «malato e mi avete visitato» (*Mt* 25,36). Per un cristiano ricordarsi dei soli e dei malati non è beneficenza facoltativa: è incontrare Cristo stesso. «Tutto quello che avete fatto a uno solo di questi miei fratelli più piccoli, l'avete fatto a me» (*Mt* 25,40). Gesti concreti: telefonare a chi è rimasto senza famiglia, accompagnare qualcuno dal medico o a Messa, chiedere in parrocchia come aiutare a portare la comunione ai malati, segnalare alla comunità chi ha bisogno. Una persona sola, dopo le feste, è più sola di prima: è lì che il Natale si mette alla prova.
 
       **Accogliere, perdonare, fare pace**
 
@@ -121,13 +121,13 @@ tappe:
     epoca: "Meditazione"
     titolo: "Lunedì mattina"
     testo: |
-      Poche ore dopo la festa del Battesimo, il Natale è già alle spalle: la Chiesa torna ai giorni ordinari, e anche noi. Lunedì mattina la sveglia suona come sempre, il lavoro ricomincia, le scatole del presepe sono in solaio. È in quel momento che si vede se il Natale è stato un'abitudine o un incontro.
+      Il giorno dopo la festa del Battesimo del Signore il Natale è alle spalle: la Chiesa entra nel Tempo Ordinario, e anche noi torniamo ai giorni normali. Lunedì mattina la sveglia suona come sempre, il lavoro ricomincia, le scatole del presepe sono in solaio. È in quel momento che si vede se il Natale è stato un'abitudine o un incontro.
 
       I pastori, finita la notte, tornano al gregge. Non cambiano mestiere: tornano a fare quello che facevano, «glorificando e lodando Dio». Il Natale non li ha portati altrove: li ha cambiati dentro, e questo basta a cambiare il modo in cui portano le pecore al pascolo. Così per noi. Nessuno ci chiede di lasciare tutto: ci è chiesto di fare le stesse cose in modo diverso. Con un sorriso in più, con meno fretta, con un'attenzione in più a chi ci sta davanti.
 
-      I Magi, poi, tornano «per un'altra strada». Non per paura, ma perché hanno incontrato qualcuno che li cambia. Chi incontra davvero Gesù non può rifare il percorso di prima. A volte la strada diversa è molto piccola: un rancore lasciato, una telefonata fatta, un'abitudine sbagliata abbandonata.
+      I Magi, poi, avvertiti in sogno, tornano «per un'altra strada». Il Vangelo parla di un avvertimento; noi possiamo leggervi anche un segno: chi incontra davvero Gesù non rifà il percorso di prima. A volte la strada diversa è molto piccola: un rancore lasciato, una telefonata fatta, un'abitudine sbagliata abbandonata.
 
-      E c'è Maria, che «custodiva tutte queste cose». Il Natale, per lei, non è finito il 26 dicembre. Lo ha portato nel cuore per tutta la vita, fino alla croce e alla Pasqua. Lo possiamo fare anche noi, in piccolo: tenere dentro una frase, un'immagine del presepe, un volto, e tornarci nei giorni difficili. Quando le ore sono buie, ci basta ricordare che quel Bambino è nato per questo.
+      E c'è Maria, che «custodiva tutte queste cose». Per lei il Natale non è finito il 26 dicembre: possiamo immaginare che lo abbia portato nel cuore per tutta la vita. Lo possiamo fare anche noi, in piccolo: tenere dentro una frase, un'immagine del presepe, un volto, e tornarci nei giorni difficili. Quando le ore sono buie, ci basta ricordare che quel Bambino è nato per questo.
 
       Il Natale non finisce: cambia forma. Da Bambino nella culla diventa Figlio amato nel Giordano, poi Maestro, poi Crocifisso e Risorto. E in noi, ogni giorno, diventa piccola luce da portare agli altri.
   - anno: "VI"
