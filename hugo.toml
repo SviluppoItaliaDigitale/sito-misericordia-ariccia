@@ -67,6 +67,11 @@ enableGitInfo = true
     parent = "chisiamo"
     weight = 4
   [[menus.main]]
+    name = "Sussidi spirituali"
+    pageRef = "/sussidi-spirituali"
+    parent = "chisiamo"
+    weight = 4
+  [[menus.main]]
     name = "Glossario"
     pageRef = "/glossario"
     parent = "chisiamo"

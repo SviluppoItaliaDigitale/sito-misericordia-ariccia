@@ -174,7 +174,7 @@
           {{ range .voci }}
           <li>
             <strong>{{ .opere }}</strong>, con il commento di {{ .sacerdote }}.<br>
-            Video: <a href="{{ .video }}" rel="noopener" target="_blank">«{{ .titolo }}»</a> (YouTube){{ if and $libretti .libretto }} · Libretto: <a href="{{ $libretti }}" rel="noopener" target="_blank">«{{ .libretto }}»</a> (PDF){{ end }}
+            Video: <a href="{{ .video }}" rel="noopener" target="_blank">«{{ .titolo }}»</a> (YouTube){{ with .libretto_pdf }} · <a href="{{ . | relURL }}">Libretto (PDF)</a>{{ else }}{{ if and $libretti .libretto }} · Libretto: <a href="{{ $libretti }}" rel="noopener" target="_blank">«{{ .libretto }}»</a> (PDF){{ end }}{{ end }}
           </li>
           {{ end }}
         </ol>

@@ -156,6 +156,8 @@ tappe:
 
       **Il Vademecum.** Il punto di partenza è [il Vademecum dell'Area Spiritualità e valori](https://www.misericordie.it/vademecum/): idee, proposte e strumenti per la crescita «valoriale, spirituale ed educativa» delle Misericordie. Ha quattro sezioni: [Tempi liturgici](https://www.misericordie.it/vademecum/tempi-liturgici/) (quella che abbiamo seguito), Proposte pastorali, Comunità educanti e [Correttori e custodi](https://www.misericordie.it/vademecum/correttori-custodi/). I materiali sono scaricabili e utilizzabili citandone l'origine.
 
+      **I sussidi da scaricare.** I documenti del Vademecum citati in questo dossier (Tempo di S.M.A.N., Domenica della Parola, i due sussidi di Quaresima, Regina Coeli, Maria Regina della Pace) e i sette libretti sulle opere di misericordia sono raccolti, in PDF, nella pagina [Sussidi per la vita spirituale](/sussidi-spirituali/).
+
       **Colloqui di Misericordia.** Incontri online di riflessione su temi di attualità, con ospiti del mondo culturale e sociale; secondo la [pagina nazionale](https://www.misericordie.it/spiritualita-e-valori/colloqui-di-misericordia/) (letta il 29 novembre 2026) si tengono ogni terzo giovedì del mese, dalle 18,30 alle 19,30, e sono aperti a tutti. Nella stessa pagina ci sono le registrazioni, tra cui un incontro sulle opere spirituali con don Fabio Rosini. Prima di collegarti controlla la pagina, perché il calendario può cambiare.
 
       **Messaggi di mons. Agostinelli.** Brevi video del Correttore nazionale, tra cui quelli per la festa di San Martino e per Defunti e Ognissanti: [i messaggi](https://www.misericordie.it/spiritualita-e-valori/messaggi-di-mons-agostinelli/).
