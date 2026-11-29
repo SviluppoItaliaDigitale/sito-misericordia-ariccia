@@ -11,7 +11,7 @@ italianoSemplice: |
 
   Ogni cartello spiega un segno del presepe: i pastori, i Magi, la stella, l'acqua, il fuoco, l'ulivo.
 
-  Ogni cartello finisce con una domanda per pensare.
+  Molti cartelli finiscono con una domanda per pensare.
 
   Il messaggio è semplice: a Natale rallenta, regala tempo, ricordati di chi è solo.
 
@@ -32,9 +32,9 @@ indice_tappe: "Le locandine"
 cap_titolo: "Fermati un momento"
 cap_intro: "Nove locandine, nove segni del presepe. Per ognuno: che cosa dice la locandina, che cosa dice la Parola di Dio, e una riflessione da portare con sé fino a Natale."
 intro: |
-  Per l'Avvento e il Natale l'**Area Valori della Confederazione Nazionale delle Misericordie d'Italia** ha preparato nove locandine dal titolo **«Il senso del Presepe»**, da appendere accanto ai presepi allestiti dalle Misericordie nelle loro città. Lo stile è lo stesso per tutte: un cielo blu di notte, una cometa, lo stemma delle Misericordie, poche righe di testo e, in fondo, una domanda. Su ognuna c'è la stessa firma: *«Realizzato dai Fratelli e dalle Sorelle della Misericordia»*.
+  Per l'Avvento e il Natale l'**Area Valori della Confederazione Nazionale delle Misericordie d'Italia** ha preparato nove locandine dal titolo **«Il senso del Presepe»**, da appendere accanto ai presepi allestiti dalle Misericordie nelle loro città. Lo stile è lo stesso per tutte: un cielo blu di notte, una cometa, lo stemma delle Misericordie, poche righe di testo e, in fondo, una domanda o un invito. Su ognuna c'è la stessa firma: *«Realizzato dai Fratelli e dalle Sorelle della Misericordia»*.
 
-  Le locandine non spiegano soltanto le statuine. Ogni segno del presepe (i pastori, i Magi, la stella, l'acqua, il fuoco, l'ulivo) diventa una domanda per chi lo guarda oggi: chi sono i pastori accanto a me? Qual è la stella che sto seguendo? A chi posso portare un po' di calore?
+  Le locandine non spiegano soltanto le statuine. Cinque segni (i pastori, i Magi, l'acqua, il fuoco, l'ulivo) diventano una domanda per chi li guarda oggi: chi sono i pastori accanto a me? Qual è la stella che sto seguendo? A chi posso portare un po' di calore? Le altre quattro locandine chiudono con un invito o un augurio: «È questo il senso vero del Natale», «Entra, guarda, lasciati sorprendere», «Fermati un momento: è qui il senso vero del Natale», «Buon Natale!».
 
   In questo dossier le leggiamo una per una, e per ognuna c'è una pagina di approfondimento spirituale: la Parola di Dio letta versetto per versetto, l'insegnamento della Chiesa, una meditazione, le opere di misericordia che quel segno chiede e una preghiera. Accanto al testo di ogni locandina trovi i passi della Bibbia a cui si ispira, nella traduzione CEI 2008 che si legge a Messa, le parole di papa Francesco nella lettera *Admirabile signum* sul presepe (2019) e una riflessione per vivere il tempo di Natale. Le immagini sono le locandine della Confederazione, così come sono state diffuse alle Misericordie. Per la storia del Natale nelle confraternite c'è anche il dossier [Il Natale delle Misericordie](/dossier/il-natale-delle-misericordie/).
 tappe:
