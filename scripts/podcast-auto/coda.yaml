@@ -292,3 +292,22 @@ puntate:
     caso si riferisce il passo, e la scheda non lo dice; «la prima cosa» e «quando
     chiami» aggiunti ai passi. Il resto coincideva con le schede. La prima (25/11/2026)
     diceva «ci sono dei divieti da rispettare nell''ordine esatto» e «questo per l''ingestione».'
+- id: rianimazione-bambino
+  tema: primo-soccorso
+  titolo: 'Rianimazione nel bambino e nel lattante'
+  fonti:
+  - content/news/2026-11-24-primo-soccorso-rianimazione-bambino.md
+  parole: []
+  stato: scartata
+  motivo: '29/11/2026, seconda generazione: apre con «ricordiamo subito che la Misericordia
+    di Ariccia è nata nel 1994», cioè legge una regola delle istruzioni (la pagina dice
+    solo «attiva dal 1994», nel piè di pagina). La prima diceva «Avevo sentito di numeri
+    diversi a volte», frase che la scheda non contiene. I passi coincidevano con la scheda
+    in entrambe.'
+- id: fratture-distorsioni
+  tema: primo-soccorso
+  titolo: 'Fratture e distorsioni: che cosa fare'
+  fonti:
+  - content/news/2026-11-27-primo-soccorso-fratture.md
+  parole: []
+  stato: da-fare
