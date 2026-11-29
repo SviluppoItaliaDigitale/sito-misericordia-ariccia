@@ -50,6 +50,8 @@ I contenuti dei corsi di rianimazione e primo soccorso si allineano alle **Linee
 
 Le Misericordie d'Italia sono inoltre **partner nazionale di [VIVA! La settimana per la rianimazione cardiopolmonare](https://www.settimanaviva.it/)**, la campagna di IRC che ogni anno, a ottobre, insegna a tutti i gesti che salvano una vita (l'edizione 2026 si è svolta dal 12 al 18 ottobre).
 
+La Confederazione ha anche una propria [**Scuola di formazione**](https://www.misericordie.it/scuola-di-formazione/), che fissa gli standard minimi di preparazione dei volontari delle Misericordie e organizza la formazione su tre livelli: nazionale, regionale e locale, cioè nelle singole Misericordie. Le aree vanno dal soccorso sanitario alla protezione civile, dalla gestione dell'associazione al Servizio Civile.
+
 **Un ripasso prima del corso?** Leggi il nostro dossier **[Primo soccorso passo passo](/dossier/primo-soccorso/)**: una scheda e un video con disegni animati per 33 emergenze, secondo le linee guida ERC/IRC 2025 e le fonti ufficiali dello Stato.
 
 ## Domande frequenti

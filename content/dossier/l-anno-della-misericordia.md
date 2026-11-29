@@ -93,7 +93,7 @@ tappe:
     epoca: "Giornata mondiale del malato"
     titolo: "Dare non solo le mani, ma il cuore"
     testo: |
-      **Che cosa celebra la Chiesa.** L'**11 febbraio**, memoria della Beata Vergine Maria di Lourdes, si celebra la **Giornata mondiale del malato**. La istituì Giovanni Paolo II con una lettera del 13 maggio 1992: «ho deciso di istituire la «Giornata Mondiale del Malato», da celebrarsi l'11 febbraio di ogni anno, memoria liturgica della Beata Maria Vergine di Lourdes». La Giornata serve, tra l'altro, «a favorire l'impegno sempre più prezioso del volontariato». Nel 2027 la Giornata è la **XXXV** e cade il giorno dopo il Mercoledì delle Ceneri. Il tema scelto da Leone XIV, annunciato il 6 novembre 2026, è «Lo calarono sulla barella davanti a Gesù» (cfr *Lc* 5,19): «Il ruolo della comunità nella cura di ogni persona» (titolo riportato in italiano da Infovaticana). Il messaggio del Papa non risulta ancora pubblicato.
+      **Che cosa celebra la Chiesa.** L'**11 febbraio**, memoria della Beata Vergine Maria di Lourdes, si celebra la **Giornata mondiale del malato**. La istituì Giovanni Paolo II con una lettera del 13 maggio 1992: «ho deciso di istituire la «Giornata Mondiale del Malato», da celebrarsi l'11 febbraio di ogni anno, memoria liturgica della Beata Maria Vergine di Lourdes». La Giornata serve, tra l'altro, «a favorire l'impegno sempre più prezioso del volontariato». Nel 2027 la Giornata è la **XXXV** e cade il giorno dopo il Mercoledì delle Ceneri. Il tema scelto da Leone XIV, annunciato dal Dicastero per il Servizio dello Sviluppo Umano Integrale il 5 novembre 2026, nella nostra traduzione dal comunicato in inglese di Vatican News è: «Lo calarono sulla barella davanti a Gesù: il ruolo della comunità nella cura di ogni persona» (cfr *Lc* 5,19). Il messaggio del Papa non risulta ancora pubblicato.
 
       Il Vangelo racconta degli amici di un uomo paralizzato che, non riuscendo a entrare per la folla, «salirono sul tetto e, attraverso le tegole, lo calarono con il lettuccio davanti a Gesù nel mezzo della stanza» (*Lc* 5,19). Il Catechismo dice di Cristo: «è venuto a guarire l'uomo tutto intero, anima e corpo; è il medico di cui i malati hanno bisogno» (*CCC* 1503).
 
@@ -160,7 +160,7 @@ tappe:
 
       **Messaggi di mons. Agostinelli.** Brevi video del Correttore nazionale, tra cui quelli per la festa di San Martino e per Defunti e Ognissanti: [i messaggi](https://www.misericordie.it/spiritualita-e-valori/messaggi-di-mons-agostinelli/).
 
-      **Corso per Custodi.** Un percorso formativo per confratelli che affiancano il Correttore nell'accompagnamento formativo e spirituale dei volontari, con incontri mensili online: [il corso](https://www.misericordie.it/spiritualita-e-valori/corso-custodi). Chi desidera saperne di più parli con il Correttore: spetta alla Misericordia conferire il mandato al Custode.
+      **Corso per Custodi.** Un percorso formativo per confratelli che affiancano il Correttore nell'accompagnamento formativo e spirituale dei volontari, con incontri mensili online: [il corso](https://www.misericordie.it/spiritualita-e-valori/corso-custodi/). Chi desidera saperne di più parli con il Correttore: spetta alla Misericordia conferire il mandato al Custode.
 
       **E qui da noi.** Se vuoi vivere qualcuna di queste tappe con la Misericordia di Ariccia, [scrivi VOLONTARIO su WhatsApp al 348 4068657](https://wa.me/393484068657?text=VOLONTARIO) o leggi come [diventare volontario](/diventa-volontario/). Nessuna di queste proposte è una condizione per servire: la fede è un invito, mai un obbligo. Chi serve con noi senza condividerla è ugualmente benvenuto.
 corredo_occhiello: "Tre gesti brevi"
@@ -211,8 +211,6 @@ fonti:
     url: "https://www.vatican.va/content/francesco/it/apost_letters/documents/papa-francesco-lettera-ap_20161120_misericordia-et-misera.html"
   - titolo: "Papa Leone XIV, messaggio per la X Giornata mondiale dei poveri (13 giugno 2026)"
     url: "https://www.vatican.va/content/leo-xiv/it/messages/poor/documents/20260613-messaggio-giornata-poveri.html"
-  - titolo: "Infovaticana, tema della XXXV Giornata mondiale del malato 2027, in italiano (6 novembre 2026)"
-    url: "https://infovaticana.com/it/2026/11/06/il-papa-sceglie-il-ruolo-della-comunita-nella-cura-di-ogni-persona-come-tema-della-giornata-mondiale-del-malato-2027/"
   - titolo: "Papa Leone XIV, messaggio per la XXXIV Giornata mondiale del malato (2026)"
     url: "https://www.vatican.va/content/leo-xiv/it/messages/sick/documents/20260113-messaggio-giornata-malato.html"
   - titolo: "Giovanni Paolo II, lettera al card. Fiorenzo Angelini per l'istituzione della Giornata mondiale del malato (13 maggio 1992)"

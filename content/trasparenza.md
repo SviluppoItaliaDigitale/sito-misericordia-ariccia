@@ -63,6 +63,15 @@ Tutti i numeri del nostro servizio, anno per anno, sono nella pagina [**Il nostr
 
 I rendiconti annuali dell'associazione sono depositati presso il **RUNTS**, come previsto dal Codice del Terzo Settore. Per richiedere copia di documenti non ancora pubblicati in questa pagina scrivi a [sede@misericordia-ariccia.it](mailto:sede@misericordia-ariccia.it): questa sezione viene aggiornata man mano che i documenti sono disponibili.
 
+## Documenti della Confederazione nazionale
+
+La Misericordia di Ariccia fa parte della **Confederazione Nazionale delle Misericordie d'Italia**, che pubblica sul proprio sito i documenti della rete:
+
+- [**Statuto confederale vigente**](https://www.misericordie.it/wp-content/uploads/2026/07/STATUTO-CONFEDERALE-vigente-Montecatini-30.5.26.pdf) (PDF) — approvato dall'Assemblea nazionale di Lucca l'8 giugno 2019 e modificato dall'Assemblea nazionale di Montecatini Terme il 30 maggio 2026.
+- [**Codice etico degli associati e Codice di condotta interno**](https://www.misericordie.it/wp-content/uploads/2024/11/Codice-Etico-Confederazione.pdf) (PDF) — approvato dal Consiglio di Presidenza il 23 luglio 2024: raccoglie i principi, i valori e le regole che guidano l'azione della Confederazione e la condotta dei suoi soci, cioè le Misericordie associate.
+- [**Bilancio sociale 2024**](https://www.misericordie.it/wp-content/uploads/2026/04/BILANCIO_2024_DEF_BASSA.pdf) (PDF) — il bilancio sociale della Confederazione per l'anno 2024, redatto secondo l'art. 14 del Codice del Terzo Settore.
+- [**Pubblicazioni, trasparenza e privacy**](https://www.misericordie.it/pubblicazioni-trasparenza-e-privacy/) — la pagina della Confederazione con bilancio, bilancio sociale, servizi erogati, pubblicità di contributi ed emolumenti, codice etico e Modello 231.
+
 ## Modulistica
 
 - [Modulo di iscrizione come socio](/documenti/modulo-iscrizione-socio.pdf)
