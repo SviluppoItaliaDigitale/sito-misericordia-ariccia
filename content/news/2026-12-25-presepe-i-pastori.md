@@ -25,7 +25,7 @@ italianoSemplice: |
 
   Oggi la Chiesa legge il Vangelo dei pastori.
 
-  I pastori facevano un lavoro faticoso e poveri. Molti non li rispettavano.
+  I pastori erano poveri e facevano un lavoro faticoso. Molti non li rispettavano.
 
   Eppure l'angelo ha parlato prima a loro. Loro sono andati subito a vedere il Bambino.
 
