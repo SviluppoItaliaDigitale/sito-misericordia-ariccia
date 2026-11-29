@@ -1,0 +1,43 @@
+{
+  "data": "2026-12-06",
+  "titolo": "La Parola della domenica",
+  "giorno_liturgico": "II Domenica di Avvento",
+  "opera": {
+    "autore": "Pieter Brueghel il Giovane",
+    "titolo": "La predica di san Giovanni Battista",
+    "licenza": "Pubblico dominio",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Saint_John_the_Baptist_Preaching_to_the_Masses_in_the_Wilderness_oil_on_oak_panel_by_Pieter_Brueghel_the_Younger.jpg",
+    "illustra": "Vangelo, Mc 1,1-8",
+    "scena": "Giovanni il Battista predica nel deserto alla folla che accorre ad ascoltarlo, preparando la via al Signore."
+  },
+  "pagine": [
+    {
+      "lettura": "Prima lettura",
+      "fonte_lettura": "Dal libro del profeta Isaia",
+      "riferimento": "Is 40,3",
+      "versetto": "Nel deserto preparate la via al Signore, spianate nella steppa la strada per il nostro Dio.",
+      "evidenza": "preparate la via al Signore"
+    },
+    {
+      "lettura": "Seconda lettura",
+      "fonte_lettura": "Dalla seconda lettera di san Pietro apostolo",
+      "riferimento": "2Pt 3,9",
+      "versetto": "Il Signore non ritarda nel compiere la sua promessa, anche se alcuni parlano di lentezza. Egli invece è magnanimo con voi, perché non vuole che alcuno si perda, ma che tutti abbiano modo di pentirsi.",
+      "evidenza": "non vuole che alcuno si perda"
+    },
+    {
+      "lettura": "Vangelo",
+      "fonte_lettura": "Dal Vangelo secondo Marco",
+      "riferimento": "Mc 1,3",
+      "versetto": "Voce di uno che grida nel deserto: Preparate la via del Signore, raddrizzate i suoi sentieri.",
+      "evidenza": "Preparate la via del Signore"
+    }
+  ],
+  "parole_papi": {
+    "testo": "Sa di essere stato mandato a preparare la via al Signore, e quando il Signore viene, con gioia e umiltà ne riconosce la presenza e si ritira dalla scena. (…) La nostra gioia e la nostra grandezza non si fondano su illusioni passeggere di successo e di fama, ma sul saperci amati e voluti dal nostro Padre che è nei cieli.",
+    "fonte": "Leone XIV - Angelus, 18 gennaio 2026"
+  },
+  "testo_social": "Seconda domenica d'Avvento: una voce grida nel deserto, preparate la via al Signore. Giovanni non cerca applausi, fa spazio a Un Altro. Preparare la strada vuol dire anche aprirsi a chi ci passa accanto, con gesti semplici e sinceri. È ciò che proviamo a fare ogni giorno con il nostro servizio. Buona domenica e buon cammino d'Avvento!",
+  "preparata_da": "Alessandro Cuollo, 2026-11-29",
+  "traduzione": "CEI 2008 (chiesacattolica.it)"
+}
