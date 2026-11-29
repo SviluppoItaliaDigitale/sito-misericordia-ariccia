@@ -65,7 +65,7 @@ tappe:
 
       **Versetti 1-2.** I Magi vengono «da oriente» e portano una domanda semplice: «Dov'è colui che è nato, il re dei Giudei?». Non dicono di aver capito tutto: hanno visto una stella, e questo basta per partire. Cercano il re nella capitale, dove un re dovrebbe nascere.
 
-      **Versetti 3-6.** Qui c'è il contrasto più duro del racconto. «il re Erode restò turbato e con lui tutta Gerusalemme». Chi ha il potere teme la novità. Gli esperti della Scrittura, invece, conoscono la risposta («A Betlemme di Giudea») e la citano a memoria. Sanno dov'è il Messia, ma non si muovono. I Magi, che conoscono meno, camminano.
+      **Versetti 3-6.** Qui c'è il contrasto più duro del racconto. «il re Erode restò turbato e con lui tutta Gerusalemme». Chi ha il potere teme la novità. Gli esperti della Scrittura, invece, conoscono la risposta («A Betlemme di Giudea») e la citano. Sanno dov'è il Messia, ma non si muovono. I Magi, che conoscono meno, camminano.
 
       **Versetti 7-8.** Erode finge: «fatemelo sapere, perché anch'io venga ad adorarlo». Dietro la parola «adorare» c'è la paura. Si può usare il linguaggio della fede per difendere il proprio trono.
 
@@ -105,7 +105,7 @@ tappe:
 
       **Gli stranieri**
 
-      Gli stranieri sono i primi a riconoscere il Re. Per un cristiano questo vuol dire che chi viene da lontano può avere qualcosa da insegnarci sulla fede, sulla ricerca, sull'ospitalità. Gesù dice: «ero straniero e mi avete accolto» (*Mt* 25,35). L'accoglienza di chi arriva nella nostra città (un lavoratore, una famiglia, uno studente) comincia da un saluto, da un aiuto concreto, da uno sguardo senza sospetto. La locandina lo dice con semplicità: «contava l'incontro».
+      Gli stranieri sono tra i primi a riconoscere il Re. Per un cristiano questo vuol dire che chi viene da lontano può avere qualcosa da insegnarci sulla fede, sulla ricerca, sull'ospitalità. Gesù dice: «ero straniero e mi avete accolto» (*Mt* 25,35). L'accoglienza di chi arriva nella nostra città (un lavoratore, una famiglia, uno studente) comincia da un saluto, da un aiuto concreto, da uno sguardo senza sospetto. La locandina lo dice con semplicità: «contava l'incontro».
 
       **I doni: oro, incenso, mirra**
 
@@ -126,7 +126,7 @@ tappe:
 
       Forse la cosa più bella dei Magi è che non hanno la risposta, hanno la domanda. «Dov'è colui che è nato». Oggi si tende a considerare le domande una debolezza, e le risposte una forza. La fede ci insegna il contrario: la domanda detta con sincerità è già una preghiera. Chi chiede dove sia Dio sta già camminando verso di lui. E Dio, che sceglie di farsi trovare in una casa povera, ama essere cercato.
 
-      C'è anche una consolazione per chi si sente lontano. I Magi non appartengono al popolo di Israele, non conoscono le Scritture come gli scribi, non hanno una comunità che li accompagna. Eppure sono i primi a inginocchiarsi. Nessuno è troppo lontano, nessuno è troppo in ritardo: Dio ha mandato una stella anche a chi non l'aspettava. Se senti che la tua fede è piccola, o stanca, o incerta, questo Natale ricorda che una stella piccola basta, se non la perdi di vista.
+      C'è anche una consolazione per chi si sente lontano. I Magi non appartengono al popolo di Israele, non conoscono le Scritture come gli scribi, non hanno una comunità che li accompagna. Eppure sono tra i primi a inginocchiarsi. Nessuno è troppo lontano, nessuno è troppo in ritardo: Dio ha mandato una stella anche a chi non l'aspettava. Se senti che la tua fede è piccola, o stanca, o incerta, questo Natale ricorda che una stella piccola basta, se non la perdi di vista.
 
       Infine, il ritorno. «per un'altra strada». Chi ha visto il Bambino non può più tornare a casa come prima. La domanda della locandina, «Qual è la stella che stai seguendo?», si completa allora con un'altra: quale strada nuova prenderò dopo Natale? Non è detto che sia una strada lontana. A volte è soltanto un modo diverso di fare la stessa via: con più pazienza, con più ascolto, con il cuore che ha visto una luce.
   - anno: "VI"
