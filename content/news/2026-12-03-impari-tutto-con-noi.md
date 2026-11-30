@@ -6,7 +6,7 @@ canale: "misericordia"
 slug: "impari-tutto-con-noi"
 description: "Non sai niente di primo soccorso? Va benissimo: alla Misericordia di Ariccia la formazione viene prima del servizio. Corsi aperti a tutti, poi in squadra agli eventi. WhatsApp 348 4068657."
 immagine: "/img/news/2026-12-03-impari-tutto-con-noi-grafica.jpg"
-controllo_editoriale: "2026-11-01"
+controllo_editoriale: "2026-11-30"
 social_video: "/video/squadra-formazione.mp4"
 social_video_copertina: 1
 social_testo: |-
