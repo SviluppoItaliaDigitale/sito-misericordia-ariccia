@@ -1,0 +1,45 @@
+{
+  "data": "2026-12-08",
+  "titolo": "La Parola della festa",
+  "giorno_liturgico": "Immacolata Concezione della B.V. Maria, solennità",
+  "opera": {
+    "autore": "Beato Angelico",
+    "titolo": "L'Annunciazione (tavola principale della pala del Prado)",
+    "anno": "1425-1426",
+    "luogo": "Museo del Prado, Madrid",
+    "licenza": "Pubblico dominio",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Angelico,_prado.jpg",
+    "illustra": "Vangelo, Lc 1,26-38",
+    "scena": "L'angelo Gabriele si inchina davanti a Maria, che accoglie l'annuncio; a sinistra Adamo ed Eva lasciano il giardino."
+  },
+  "pagine": [
+    {
+      "lettura": "Seconda lettura",
+      "fonte_lettura": "Dalla lettera di san Paolo apostolo agli Efesini",
+      "riferimento": "Ef 1,4",
+      "versetto": "In lui ci ha scelti prima della creazione del mondo per essere santi e immacolati di fronte a lui nella carità,",
+      "evidenza": "santi e immacolati di fronte a lui nella carità"
+    },
+    {
+      "lettura": "Vangelo",
+      "fonte_lettura": "Dal Vangelo secondo Luca",
+      "riferimento": "Lc 1,28",
+      "versetto": "Rallégrati, piena di grazia: il Signore è con te.",
+      "evidenza": "piena di grazia"
+    },
+    {
+      "lettura": "Vangelo",
+      "fonte_lettura": "Dal Vangelo secondo Luca",
+      "riferimento": "Lc 1,38",
+      "versetto": "Ecco la serva del Signore: avvenga per me secondo la tua parola.",
+      "evidenza": "avvenga per me secondo la tua parola"
+    }
+  ],
+  "parole_papi": {
+    "testo": "Il Signore ha concesso a Maria la grazia straordinaria di un cuore totalmente puro, in vista di un miracolo ancora più grande: la venuta nel mondo, come uomo, del Cristo salvatore. (…) Il Signore agisce sempre così: ci fa grandi doni, ma ci lascia liberi di accettarli o meno.",
+    "fonte": "Leone XIV - Angelus , 8 dicembre 2025"
+  },
+  "testo_social": "Oggi Maria ci mostra che cosa succede quando un dono grande trova un cuore aperto. «Piena di grazia», dice l'angelo, e lei risponde con un sì semplice e coraggioso. Anche a noi Dio affida ogni giorno un piccolo compito di bene: accoglierlo è il modo più bello di servire chi ci sta accanto. Buona festa!",
+  "preparata_da": "Alessandro Cuollo, 2026-12-01",
+  "traduzione": "CEI 2008 (chiesacattolica.it)"
+}
