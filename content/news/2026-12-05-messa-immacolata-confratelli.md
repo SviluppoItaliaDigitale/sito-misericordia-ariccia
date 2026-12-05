@@ -28,7 +28,7 @@ italianoSemplice: |
 
   Don Antonio è il nostro Correttore: è il sacerdote che guida la Misericordia nella fede. Lui invita alla Messa tutti i Confratelli e le Consorelle.
 
-  Maddalena è la nostra Governatrice. Ci ha scritto una lettera.
+  Maddalena Basili è la nostra Governatrice. Ci ha scritto una lettera.
 
   Dice che ognuno ha i suoi impegni. Ma dice anche che è bello pregare insieme.
 
@@ -47,7 +47,7 @@ il nostro Correttore ci invita a partecipare alla Santa Messa del 7 dicembre, a 
 
 So bene che ciascuno di noi ha i propri impegni e le proprie difficoltà, ma credo che trovare un momento per ritrovarci insieme nella preghiera sia importante, anche e soprattutto per il legame che ci unisce come Confratelli.
 
-Molti di Voi partecipano già con assiduità a queste celebrazioni, e di questo sono davvero contento. Mi piacerebbe, però, che anche chi è meno presente potesse unirsi a noi in questa occasione.
+Molti di Voi partecipano già con assiduità a queste celebrazioni, e di questo sono davvero contenta. Mi piacerebbe, però, che anche chi è meno presente potesse unirsi a noi in questa occasione.
 
 Essere Confratelli significa anche condividere questi momenti, esserci gli uni per gli altri e testimoniare insieme la nostra devozione.
 
@@ -56,7 +56,7 @@ Vi rivolgo quindi un invito sincero e fraterno: cerchiamo di essere presenti il 
 Un caro saluto fraterno a tutti.
 
 *La Governatrice*
-**Maddalena**
+**Maddalena Basili**
 
 ## Perché la preghiera viene prima del servizio
 
@@ -71,6 +71,10 @@ Tutto ciò che sul sito parla di preghiera, di Parola di Dio e di vita cristiana
 - **Chi presiede:** Mons. Vincenzo Zani, Archivista e Bibliotecario emerito di Santa Romana Chiesa
 
 Durante la Novena dell'Immacolata la Madonnina è stata esposta fino al 4 dicembre nella parrocchia di Santa Maria di Galloro e dal 5 dicembre è nella Collegiata. Martedì 8 dicembre Ariccia festeggia la **Madonna di Galloro**: alle 10:15 il corteo che rinnova il voto del 1656 parte dalla Collegiata verso il Santuario di Galloro, dove alle 11 c'è la Messa solenne; la sera il corteo torna in Piazza di Corte, poi concerto alle 18:30 e fuochi d'artificio alle 19:45.
+
+![Locandina «Festa della Madonna di Galloro, martedì 8 dicembre 2026» della Confraternita Madonna di Galloro di Ariccia, con il patrocinio della Città di Ariccia: accanto alla statua dell'Immacolata, il programma dalla Novena del 29 novembre alla Messa di lunedì 7 dicembre alle 18 in Santa Maria Assunta in Cielo, presieduta da Mons. Vincenzo Zani, fino al corteo, alle Messe, al concerto e ai fuochi d'artificio dell'8 dicembre](/img/news/2026-12-05-locandina-festa-madonna-galloro.jpg)
+
+📄 [Scarica la locandina con il programma completo (PDF)](/documenti/locandina-festa-madonna-galloro-2026.pdf)
 
 *Fonte: programma della Festa della Madonna di Galloro 2026 della Confraternita Madonna di Galloro, con il patrocinio della Città di Ariccia.*
 
