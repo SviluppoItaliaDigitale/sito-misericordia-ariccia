@@ -638,8 +638,8 @@ dati:
   verificato: "2026-10-09"
   note: "In vigore (Garante privacy). Proposta UE «Digital Omnibus» di modifica non ancora adottata: ricontrollare."
 - id: "wcag-accessibilita"
-  cosa: "Il sito dichiara di ispirarsi alle linee guida WCAG 2.1 livello AA."
-  valore: "WCAG 2.1 AA"
+  cosa: "Il sito prende come riferimento le WCAG 2.2 livello AA e si dichiara parzialmente conforme, con data, metodo e limiti della verifica."
+  valore: "WCAG 2.2 AA, parzialmente conforme (verifica del 2026-12-06)"
   dove:
   - "content/accessibilita.md"
   - "content/en/accessibilita.md"
@@ -647,8 +647,8 @@ dati:
   tipo: "legge"
   delicato: false
   frequenza: "annuale"
-  verificato: "2026-10-09"
-  note: "La versione più recente delle WCAG è la 2.2 (W3C, ottobre 2023); le linee guida AgID rimandano alla EN 301 549. Aggiornare il riferimento quando il sito viene verificato su WCAG 2.2."
+  verificato: "2026-12-06"
+  note: "La versione più recente delle WCAG è la 2.2 (W3C, ottobre 2023); le linee guida AgID rimandano alla EN 301 549. 6/12/2026: verifica con axe-core 4.14 (regole WCAG 2.2 A e AA) e Lighthouse 12 su dieci pagine, prova del focus con la tastiera, sottotitoli su tutti i 55 video; corretti contrasti, area dei link del piè di pagina e focus sotto la barra fissa (criterio 2.4.11). Da rifare a ogni cambio grafico importante e almeno una volta l'anno; aggiornare il numero dei video se cambia."
 - id: "dlgs-81-08"
   cosa: "Corso sicurezza per il responsabile secondo il D.Lgs. 81/08."
   valore: "D.Lgs. 81/2008"

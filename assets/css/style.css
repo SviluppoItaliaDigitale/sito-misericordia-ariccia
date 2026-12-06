@@ -1486,3 +1486,8 @@ html.aula-aperta .barra-lettura, html.aula-aperta #torna-su, html.aula-aperta #w
 
 /* Pulsante secondario con contorno: grigio più scuro per un contrasto di 5,7:1 anche sui fondi chiari (WCAG 1.4.3; axe 6/12/2026) */
 .btn-outline-secondary { --bs-btn-color: #5c636a; --bs-btn-border-color: #5c636a; --bs-btn-hover-bg: #5c636a; --bs-btn-hover-border-color: #5c636a; --bs-btn-active-bg: #5c636a; --bs-btn-active-border-color: #5c636a; }
+
+/* WCAG 2.2, criterio 2.4.11 «Focus non nascosto» (6/12/2026): chi naviga con la tastiera
+   non deve trovare l'elemento attivo sotto la barra fissa in alto o sotto i pulsanti
+   rotondi in basso. Il browser, quando sposta il focus, lascia questo margine. */
+:focus { scroll-margin-top: 6rem; scroll-margin-bottom: 5.5rem; }
