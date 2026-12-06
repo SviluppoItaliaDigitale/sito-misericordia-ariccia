@@ -520,3 +520,6 @@
 
 /* Pulsante «Stampa le schede» sul fondo blu scuro della sezione finale: bianco, contrasto 15:1 (axe 6/12/2026) */
 .ps-impara .btn-outline-secondary { --bs-btn-color: #fff; --bs-btn-border-color: rgba(255,255,255,.75); --bs-btn-hover-color: #1b223f; --bs-btn-hover-bg: #fff; --bs-btn-hover-border-color: #fff; --bs-btn-active-color: #1b223f; --bs-btn-active-bg: #fff; }
+
+/* Nel dossier c'è anche la barra dei capitoli sotto quella del sito: più margine per il focus. */
+.dossier-ps :focus, .dossier :focus { scroll-margin-top: calc(var(--dsr-nav-h) + 5rem); }

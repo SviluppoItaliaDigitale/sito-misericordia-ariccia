@@ -17,7 +17,7 @@ italianoSemplice: |
   Se trovi una difficoltà, scrivici a **sede@misericordia-ariccia.it** o chiama il **06 933 3717**. Ti aiutiamo noi.
 ---
 
-La Misericordia di Ariccia crede che **l'informazione e i servizi debbano essere alla portata di tutti**, comprese le persone anziane, con disabilità o con difficoltà di lettura. Per questo abbiamo progettato il sito ispirandoci alle linee guida internazionali **WCAG 2.1, livello AA**.
+La Misericordia di Ariccia crede che **l'informazione e i servizi debbano essere alla portata di tutti**, comprese le persone anziane, con disabilità o con difficoltà di lettura. Il nostro riferimento sono le linee guida internazionali **WCAG 2.2, livello AA** (W3C, ottobre 2023).
 
 ## Gli strumenti di accessibilità del sito
 
@@ -40,11 +40,30 @@ Le preferenze restano salvate sul tuo dispositivo e si riattivano a ogni visita.
 - **rispetto del movimento ridotto**: le animazioni si disattivano se il dispositivo lo richiede;
 - **nessun cookie e nessun tracciamento**: navighi libero, senza banner di consenso.
 
+## Come abbiamo verificato il sito
+
+Ultima verifica: **6 dicembre 2026**.
+
+- **Prove automatiche** con axe-core 4.14 (regole WCAG 2.0, 2.1 e 2.2, livelli A e AA) su dieci pagine principali (home, notizie, dossier di primo soccorso, servizi, trasporto infermi, diventa volontario, sostienici, liturgia del giorno, questa pagina e la home inglese), sia su telefono (390 pixel) sia su computer (1280 pixel), e con Lighthouse 12.
+- **Prova con la tastiera**: abbiamo percorso le pagine con il tasto Tab, avanti e indietro, controllando che l'elemento attivo resti sempre visibile e non finisca sotto la barra in alto.
+- **Video**: tutti i 55 video del sito hanno i sottotitoli, che si attivano dal lettore.
+
+Che cosa abbiamo corretto il 6 dicembre 2026: il contrasto di alcuni colori (numeri delle schede, crediti, pulsanti secondari), lo spazio intorno ai link del piè di pagina, perché si tocchino bene con il dito, e l'elemento attivo che con la tastiera poteva restare nascosto sotto la barra in alto.
+
+## Stato: parzialmente conforme
+
+Il sito è **parzialmente conforme** alle WCAG 2.2 livello AA. Questi sono i limiti che conosciamo:
+
+- le prove automatiche trovano solo una parte dei problemi possibili: non abbiamo ancora fatto una verifica completa con un lettore di schermo (screen reader) su tutte le pagine;
+- circa metà dei **documenti PDF** non ha testo leggibile da un lettore di schermo: le slide dei corsi e delle lezioni per le scuole sono immagini pensate per la proiezione, la locandina della festa è un'immagine, lo statuto registrato e il rendiconto dei fondi regionali 2022 sono scansioni di documenti cartacei; se ti serve il contenuto in un altro formato, chiedilo e te lo mandiamo;
+- i video hanno sottotitoli e voce narrante, ma **non l'audiodescrizione**: i passaggi mostrati sono comunque scritti nella pagina, sotto il video;
+- le notizie, la Liturgia del giorno e le pagine in spagnolo e in rumeno non sono tradotte in inglese.
+
 ## Come segnalare una difficoltà
 
 Ci teniamo a migliorare. Se incontri una barriera o una pagina difficile da usare, faccelo sapere: interverremo il prima possibile e, se serve, ti forniremo **subito l'informazione in un formato alternativo**.
 
 - **Email:** [sede@misericordia-ariccia.it](mailto:sede@misericordia-ariccia.it)
-- **Telefono:** [06 933 3717](tel:+39069333717) · cell. [348 4068657](tel:+393484068657)
+- **Telefono:** [328 8105399](tel:+393288105399) · fisso [06 933 3717](tel:+39069333717)
 
 *Questa dichiarazione è resa volontariamente dalla Confraternita di Misericordia di Ariccia ODV, nell'ambito del proprio impegno per l'inclusione. Viene aggiornata man mano che miglioriamo il sito.*
