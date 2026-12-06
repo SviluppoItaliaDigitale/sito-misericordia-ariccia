@@ -1,9 +1,11 @@
 {{ define "main" }}
 {{- /* Un percorso della Misericordia Academy (6/12/2026). Front matter:
-     - passi: [{scheda: id del dossier primo soccorso} | {pagina: "/percorso/", titolo, perche}]: un id o un percorso
-       che non esiste ferma il build;
-     - quiz: [{scheda, domanda, risposte, giusta, perche}]: ogni domanda nasce da una scheda del percorso, con le parole
-       della scheda (contenuti già verificati: verifica_sanitaria in content/dossier/primo-soccorso.md).
+     - passi: [{scheda: id del dossier primo soccorso} | {pagina: "/percorso/", titolo, perche}
+       | {documento: "/documenti/….pdf", titolo, perche}]: un id, un percorso o un file che non esiste ferma il build;
+     - quiz: [{scheda | documento, domanda, risposte, giusta, perche}]: ogni domanda nasce da una scheda del dossier o da
+       una slide del percorso, con le loro parole (contenuti già verificati: verifica_sanitaria nel dossier, fonti IRC 2025
+       nelle slide). Se la scheda o la slide cambia dopo la revisione del quiz (data/academy_revisione.yaml),
+       scripts/controlli/controlla_sito.py lo segnala in rosso: scripts/academy/revisione.py (7/12/2026).
      Senza JavaScript si legge tutto e il quiz mostra le risposte; con JavaScript (assets/js/academy.js) i passi si
      spuntano, il quiz dà il punteggio e, da SOGLIA in su, l'attestato di completamento da stampare. Non è un attestato
      ufficiale: quello si rilascia solo al corso in presenza. Nessun dato esce dal browser. */ -}}
@@ -24,22 +26,26 @@
     {{ with .Content }}<div class="contenuto mb-4">{{ . }}</div>{{ end }}
 
     <section class="academy-passi mb-5" aria-labelledby="academy-passi-tit">
-      <h2 id="academy-passi-tit">1. Leggi le schede</h2>
-      <p>Apri ogni scheda, leggila e guarda il video se c'è. Poi spunta «Fatto»: il segno resta solo su questo telefono o computer.</p>
+      <h2 id="academy-passi-tit">1. Le letture</h2>
+      <p>Apri ogni lettura (le schede del dossier, le pagine e le slide in PDF), leggila e guarda il video se c'è. Poi spunta «Fatto»: il segno resta solo su questo telefono o computer.</p>
       <p class="academy-avanzamento" data-avanzamento aria-live="polite" hidden></p>
       <ol class="academy-elenco">
         {{- range $i, $p := .Params.passi }}
         {{- $id := "" }}{{ $titolo := "" }}{{ $url := "" }}{{ $nota := "" }}
-        {{- with $p.scheda }}
+        {{- with $p.documento }}
+          {{- if not (fileExists (printf "static%s" .)) }}{{ errorf "academy %s: il documento %q non esiste in static/" $slug . }}{{ end }}
+          {{- $id = . | urlize }}{{ $titolo = $p.titolo }}{{ $nota = $p.perche }}{{ $url = . }}
+          {{- $nelPercorso = merge $nelPercorso (dict . true) }}
+        {{- else }}{{ with $p.scheda }}
           {{- $s := index $schede . }}{{ if not $s }}{{ errorf "academy %s: la scheda %q non è nel dossier primo soccorso" $slug . }}{{ end }}
           {{- $id = . }}{{ $titolo = $s.titolo }}{{ $nota = $s.motto }}{{ $url = printf "%s#%s" $dossier.RelPermalink . }}
           {{- $nelPercorso = merge $nelPercorso (dict . true) }}
         {{- else }}
           {{- $pg := site.GetPage $p.pagina }}{{ if not $pg }}{{ errorf "academy %s: la pagina %q non esiste" $slug $p.pagina }}{{ end }}
           {{- $id = $p.pagina | urlize }}{{ $titolo = $p.titolo | default $pg.Title }}{{ $nota = $p.perche }}{{ $url = $pg.RelPermalink }}
-        {{- end }}
+        {{- end }}{{ end }}
         <li class="academy-passo" data-passo="{{ $id }}">
-          <div class="academy-riga"><span class="academy-passo-testo"><a href="{{ $url }}">{{ $titolo }}</a>{{ with $nota }}<span class="academy-nota"> — {{ . }}</span>{{ end }}</span>
+          <div class="academy-riga"><span class="academy-passo-testo"><a href="{{ $url }}">{{ $titolo }}</a>{{ if $p.documento }} <span class="academy-formato">(PDF)</span>{{ end }}{{ with $nota }}<span class="academy-nota"> — {{ . }}</span>{{ end }}</span>
           <label class="academy-fatto" hidden><input type="checkbox" data-fatto> Fatto<span class="visually-hidden">: {{ $titolo }}</span></label></div>
         </li>
         {{- end }}
@@ -52,7 +58,10 @@
       <p>{{ len . }} domande. Scegli una risposta: ti diciamo subito se è giusta e perché. Per l'attestato di completamento servono almeno {{ math.Ceil (mul (float (len .)) (div (float site.Data.academy.soglia) 100.0)) }} risposte giuste; puoi riprovare quando vuoi.</p>
       <ol class="list-unstyled bb-domande">
         {{- range $i, $q := . }}
-        {{- if not (index $nelPercorso $q.scheda) }}{{ errorf "academy %s: la domanda %d viene dalla scheda %q, che non è fra i passi" $slug (add $i 1) $q.scheda }}{{ end }}
+        {{- $fonte := $q.scheda | default $q.documento }}
+        {{- if not $fonte }}{{ errorf "academy %s: la domanda %d non dice da quale scheda o documento viene" $slug (add $i 1) }}{{ end }}
+        {{- if not (index $nelPercorso $fonte) }}{{ errorf "academy %s: la domanda %d viene da %q, che non è fra i passi" $slug (add $i 1) $fonte }}{{ end }}
+        {{- $rileggi := cond (ne $q.scheda nil) (printf "%s#%s" $dossier.RelPermalink $fonte) $fonte }}
         {{- /* Niente domande al negativo: la spiegazione mette in grassetto e in verde la risposta giusta, che sarebbe il gesto da non fare (revisione sanitaria del 6/12/2026). */ -}}
         {{- if findRE `\bNON\b|\b[Nn]on devi\b` $q.domanda }}{{ errorf "academy %s: la domanda %d è al negativo; riscrivila in positivo" $slug (add $i 1) }}{{ end }}
         {{- if or (lt $q.giusta 0) (ge $q.giusta (len $q.risposte)) }}{{ errorf "academy %s: la domanda %d ha giusta=%d fuori dalle risposte" $slug (add $i 1) $q.giusta }}{{ end }}
@@ -65,7 +74,7 @@
             <p class="bb-esito" aria-live="polite"></p>
             <details class="bb-spiega">
               <summary>Vedi la risposta</summary>
-              <p><strong>{{ index $q.risposte $q.giusta }}.</strong> {{ $q.perche | markdownify }} <a href="{{ $dossier.RelPermalink }}#{{ $q.scheda }}">Rileggi la scheda</a></p>
+              <p><strong>{{ index $q.risposte $q.giusta }}.</strong> {{ $q.perche | markdownify }} <a href="{{ $rileggi }}">{{ if $q.scheda }}Rileggi la scheda{{ else }}Rileggi le slide (PDF){{ end }}</a></p>
             </details>
           </fieldset>
         </li>
@@ -75,6 +84,17 @@
       <p><button type="button" class="btn btn-ciano senza-freccia" data-riprova hidden>Rifai il quiz</button></p>
     </section>
     {{ end }}
+
+    {{- $rev := index (site.Data.academy_revisione | default dict) $slug }}
+    <section class="academy-fonti mb-5" aria-labelledby="academy-fonti-tit">
+      <h2 id="academy-fonti-tit">Fonti e aggiornamento</h2>
+      <p>I contenuti sanitari delle schede del dossier sono stati {{ $dossier.Params.verifica_sanitaria }}; le slide dei corsi seguono le <strong>{{ site.Data.academy.linee_guida }}</strong>. Le domande del quiz sono scritte con le parole delle schede e delle slide{{ with $rev }} e sono state ricontrollate il <strong>{{ time.Format "2 January 2006" (time.AsTime .rivisto "Europe/Rome") }}</strong>{{ end }}. Quando una scheda o una slide cambia, per una linea guida o una norma nuova, le domande che la citano si ricontrollano prima di restare online.</p>
+      <ul>
+        {{- range site.Data.academy.fonti }}
+        <li><a href="{{ .url }}" rel="noopener">{{ .titolo }}</a></li>
+        {{- end }}
+      </ul>
+    </section>
 
     <section class="academy-fine mb-5" aria-labelledby="academy-fine-tit">
       <h2 id="academy-fine-tit">3. L'attestato di completamento</h2>
@@ -97,8 +117,9 @@
         <p class="attestato-tit">Attestato di completamento</p>
         <p class="attestato-testo">Si attesta che <strong data-att-nome></strong> ha completato il percorso online</p>
         <p class="attestato-percorso">«{{ .Title }}» · Misericordia Academy</p>
-        <p class="attestato-testo">leggendo le schede del dossier «Primo soccorso passo passo» e superando il quiz di ripasso con <span data-att-punti></span> risposte giuste.</p>
+        <p class="attestato-testo">leggendo le schede e i materiali del percorso e superando il quiz di ripasso con <span data-att-punti></span> risposte giuste.</p>
         <p class="attestato-data">Ariccia, <span data-att-data></span></p>
+        <p class="attestato-rif">Contenuti secondo le {{ site.Data.academy.linee_guida }} e le fonti ufficiali italiane{{ with $rev }} · quiz ricontrollato il {{ time.Format "02/01/2006" (time.AsTime .rivisto "Europe/Rome") }}{{ end }}</p>
         <p class="attestato-avviso">Non è un attestato ufficiale e non è un'abilitazione: certifica solo il completamento del percorso online. L'attestato di formazione si rilascia al termine di un corso di primo soccorso in presenza, con le prove pratiche e l'istruttore. Informazioni: www.misericordia-ariccia.it/servizi/formazione/ · <span class="attestato-tel">{{ site.Params.telefonoInfo }}</span> · <span class="attestato-tel">{{ site.Params.telefonoFisso }}</span></p>
       </div>
     </div>

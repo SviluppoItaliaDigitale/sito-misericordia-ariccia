@@ -160,6 +160,7 @@ dati:
   cosa: "Il 116117 (cure mediche non urgenti, continuità assistenziale ex guardia medica) è gratuito, h24 e attivo in tutto il Lazio dal 24 agosto 2026; risponde il personale di ARES 118."
   valore: "116117, attivo in tutto il Lazio dal 24/08/2026"
   dove:
+  - "content/academy/volontari.md"
   - "content/dossier/chiamare-il-112.md"
   - "content/dossier/guida-ai-diritti.md"
   - "content/en/numeri-utili.md"
@@ -578,6 +579,8 @@ dati:
   cosa: "La legge 116/2021 sui defibrillatori: formazione al primo soccorso a scuola (rianimazione, DAE, disostruzione); se non c'è personale formato, anche chi non è formato può usare un DAE in caso di sospetto arresto cardiaco, senza rischiare di essere punito (art. 3, che sostituisce l'art. 1, c. 1, della legge 120/2001, con il rinvio all'art. 54 del codice penale); il 16 ottobre Giornata mondiale della RCP. Forma breve: «Puoi usarlo anche tu», mai la frase senza condizioni di ERC/IRC 2025."
   valore: "L. 4 agosto 2021, n. 116, art. 3"
   dove:
+  - "content/academy/per-tutti.md"
+  - "content/academy/insegnanti.md"
   - "content/bambini-e-scuole.md"
   - "content/glossario.md"
   - "content/en/glossario.md"
@@ -723,6 +726,13 @@ dati:
   cosa: "Contenuti di primo soccorso e corsi allineati alle Linee Guida ERC 2025-2030, tradotte da IRC (link ircouncil.it/linee-guida-rcp-2025/)."
   valore: "ERC/IRC 2025 (2025-2030)"
   dove:
+  - "content/academy/genitori.md"
+  - "content/academy/insegnanti.md"
+  - "content/academy/nonni-e-caregiver.md"
+  - "content/academy/per-tutti.md"
+  - "content/academy/sport-e-tempo-libero.md"
+  - "content/academy/volontari.md"
+  - "data/academy.yaml"
   - "content/bambini-e-scuole.md"
   - "content/dossier/primo-soccorso.md"
   - "content/en/dossier/primo-soccorso.md"
@@ -760,6 +770,9 @@ dati:
   cosa: "Rianimazione nell'adulto (IRC 2025, cap. 4): se non risponde si chiama SUBITO il 112 e il respiro si guarda mentre si aspetta l'operatore (non più prima di chiamare, senza il vecchio limite dei 10 secondi; nel dubbio è arresto cardiaco); compressioni al centro del torace di 5-6 cm, 100-120 al minuto; se formati 30 compressioni e 2 respirazioni, altrimenti solo compressioni; DAE appena disponibile. Ordine verificato dopo l'errore del 13/10/2026 (news e video dicevano respiro, poi 112)."
   valore: "112 subito, poi respiro; 5-6 cm; 100-120/min; 30:2"
   dove:
+  - "content/academy/per-tutti.md"
+  - "content/academy/nonni-e-caregiver.md"
+  - "content/academy/insegnanti.md"
   - "content/strumenti/metronomo-rcp.md"
   - "content/news/2026-10-16-primo-soccorso-rianimazione.md"
   - "scripts/video-rubrica/contenuti.py"
@@ -791,6 +804,10 @@ dati:
   cosa: "Soffocamento (IRC 2025, cap. 12): se non riesce più a tossire o a parlare si chiama SUBITO il 112 (non solo quando perde conoscenza); fino a 5 colpi tra le scapole e 5 compressioni addominali (Heimlich) alternati; mai le dita in bocca alla cieca; se perde conoscenza RCP (e 112 se nessuno l'ha già chiamato); dopo le compressioni sempre il medico. Nel lattante 5 pacche dorsali e 5 compressioni toraciche (due pollici), mai Heimlich. 112 subito verificato dopo l'errore del 17/10/2026."
   valore: "112 subito; 5 colpi + 5 compressioni; niente dita in bocca"
   dove:
+  - "content/academy/per-tutti.md"
+  - "content/academy/insegnanti.md"
+  - "content/academy/genitori.md"
+  - "content/academy/volontari.md"
   - "scripts/video-rubrica/contenuti.py"
   - "content/dossier/primo-soccorso.md"
   - "content/en/dossier/primo-soccorso.md"
@@ -826,6 +843,8 @@ dati:
   cosa: "Ipoglicemia (IRC 2025, cap. 12): 15-20 g di zuccheri rapidi (50-100 ml di succo) se è sveglia e deglutisce; zucchero di nuovo se dopo 15 minuti ha ANCORA I SINTOMI; 112 se non risponde o non migliora; se non risponde e respira normalmente posizione laterale, se no rianimazione. Corretto il 21/10/2026 (prima: «se non migliora, altro zucchero»; «se respira» senza «normalmente»)."
   valore: "15-20 g; ripetere dopo 15 min se i sintomi persistono; 112 se non migliora"
   dove:
+  - "content/academy/nonni-e-caregiver.md"
+  - "content/academy/volontari.md"
   - "content/dossier/primo-soccorso.md"
   - "content/en/dossier/primo-soccorso.md"
   - "content/news/2026-10-30-primo-soccorso-ipoglicemia.md"
@@ -839,6 +858,8 @@ dati:
   cosa: "Rianimazione nel bambino (IRC 2025, cap. 9): se non risponde si chiama SUBITO il 112 con il vivavoce e il respiro si guarda mentre si aspetta l'operatore; 5 soffi iniziali; compressioni di almeno un terzo del torace, mai più di 6 cm (non più i 4 cm del lattante e i 5 del bambino, valori del 2021), 100-120 al minuto; 30:2 (15:2 se formati PBLS); soccorritore solo senza telefono: 1 minuto di RCP prima di chiamare. Corretto il 21/10/2026."
   valore: "112 subito; almeno 1/3 del torace, max 6 cm; 30:2"
   dove:
+  - "content/academy/genitori.md"
+  - "content/academy/volontari.md"
   - "content/news/2026-11-24-primo-soccorso-rianimazione-bambino.md"
   - "scripts/video-rubrica/contenuti2.py"
   - "content/dossier/primo-soccorso.md"
@@ -939,6 +960,7 @@ dati:
   cosa: "Emorragia grave (IRC 2025, cap. 12, pp. 15 e 35; CRI, Emorragie): pressione diretta continua, senza mollare, fino all'arrivo dei soccorsi, senza sollevare la garza; se la pressione non basta, laccio emostatico per chi ne ha uno (nessun limite di addestramento in IRC 2025, p. 15, e IFRC 2025, p. 256), il prima possibile, da 5 a 7 cm sopra la ferita, mai su un'articolazione, annotando l'ora, senza allentarlo né toglierlo (lo toglie solo il personale sanitario)."
   valore: "pressione fino ai soccorsi; laccio 5-7 cm, da non allentare"
   dove:
+  - "content/academy/per-tutti.md"
   - "scripts/video-rubrica/contenuti.py"
   - "scripts/video-rubrica/articoli.py"
   - "content/dossier/primo-soccorso.md"
@@ -956,6 +978,8 @@ dati:
   cosa: "Infarto (IRC 2025, cap. 12, p. 12; IFRC 2025, «Chest pain», p. 358): con i segni si chiama subito il 112, anche se il dolore dura da pochi minuti o va e viene; se non è allergica e non l'ha già presa, aiutarla a masticare un'aspirina da 150-500 mg il prima possibile; se ha un'angina nota, aiutarla a usare il suo spray o le sue compresse di nitroglicerina."
   valore: "112 subito; aspirina masticabile 150-500 mg"
   dove:
+  - "content/academy/per-tutti.md"
+  - "content/academy/nonni-e-caregiver.md"
   - "scripts/video-rubrica/contenuti.py"
   - "scripts/video-rubrica/articoli.py"
   - "content/dossier/primo-soccorso.md"
@@ -972,6 +996,7 @@ dati:
   cosa: "Prevenzione del soffocamento da cibo nei bambini (Ministero della Salute, Linee di indirizzo 2017, Tabella 1, p. 9): alimenti tondi come uva, ciliegie, olive, pomodorini in pezzi piccoli, di circa 5 mm, togliendo semi e noccioli."
   valore: "pezzi di circa 5 mm"
   dove:
+  - "content/academy/genitori.md"
   - "scripts/video-rubrica/contenuti2.py"
   - "scripts/video-rubrica/ill2.js"
   - "content/dossier/primo-soccorso.md"
@@ -1030,6 +1055,8 @@ dati:
   cosa: "Ictus: viso, braccia, parola; anche un solo segno → 112 e annotare l'ora di inizio. Nessun farmaco in attesa dei soccorsi, nemmeno l'aspirina: si decide in ospedale dopo TAC o risonanza (SNLG Regione Toscana 2013, pp. 26 e 42; ISSalute, Ictus, 17/12/2025)."
   valore: "test viso-braccia-parola; niente aspirina"
   dove:
+  - "content/academy/per-tutti.md"
+  - "content/academy/nonni-e-caregiver.md"
   - "content/dossier/primo-soccorso.md"
   - "content/en/dossier/primo-soccorso.md"
   - "content/news/2026-10-06-primo-soccorso-ictus.md"
@@ -1146,6 +1173,7 @@ dati:
   cosa: "Colpo di calore (Ministero della Salute, Linee di indirizzo caldo, luglio 2026, p. 14): chiamare il 112; all'ombra e al fresco, togliere più vestiti possibile, sdraiata se ha vertigini, sul fianco se ha nausea; raffreddamento per evaporazione, bagnando il corpo con acqua fresca o avvolgendolo in teli bagnati e facendo aria di continuo, cambiando la parte del corpo esposta; niente vasca, doccia fredda o ghiaccio; da bere a piccoli sorsi solo se ben sveglia e senza nausea; niente alcol sulla pelle né farmaci per la febbre. La temperatura può salire a 40-41 gradi in 10-15 minuti (ISSalute)."
   valore: "raffreddamento per evaporazione (acqua fresca o teli bagnati e aria); niente acqua fredda; 40-41 °C in 10-15 minuti"
   dove:
+  - "content/academy/sport-e-tempo-libero.md"
   - "content/dossier/prevenzione-stagionale.md"
   - "content/primo-soccorso.md"
   - "content/en/primo-soccorso.md"
@@ -1162,6 +1190,7 @@ dati:
   cosa: "Dente caduto per un colpo (Ministero della Salute, Linee guida traumi dentali in età evolutiva, 2018, pp. 13 e 17): conservarlo nel latte o nella soluzione fisiologica, se non c'è altro nella saliva in un contenitore, mai nell'acqua del rubinetto né all'asciutto; subito al pronto soccorso con servizio di odontoiatria o dal dentista; il dente definitivo lo rimette a posto il dentista, quello da latte non si reimpianta. La pellicola non si usa."
   valore: "latte o fisiologica; niente acqua del rubinetto; reimpianto solo dal dentista"
   dove:
+  - "content/academy/sport-e-tempo-libero.md"
   - "content/dossier/primo-soccorso.md"
   - "content/news/2027-02-09-primo-soccorso-dente.md"
   - "scripts/video-rubrica/contenuti5.py"
@@ -1188,6 +1217,7 @@ dati:
   cosa: "Zecca (ISS EpiCentro, aggiornata il 4/6/2026; opuscolo ISS per i viaggiatori): toglierla il prima possibile, con i guanti se ci sono, con una pinzetta a punte sottili presa vicino alla pelle, tirando dolcemente, senza strappi e senza schiacciarla; segnare data e luogo del morso e osservare il punto e i sintomi per un mese (alone rosso che si allarga, febbre, mal di testa, debolezza, dolori articolari, linfonodi ingrossati); antibiotici solo se li prescrive il medico."
   valore: "osservazione per un mese; guanti"
   dove:
+  - "content/academy/sport-e-tempo-libero.md"
   - "content/dossier/primo-soccorso.md"
   - "content/news/2027-04-13-primo-soccorso-zecche.md"
   - "scripts/video-rubrica/contenuti5.py"
@@ -1227,6 +1257,7 @@ dati:
   cosa: "Morso di vipera: chi è stato morso va visto in ospedale anche se sta bene (osservazione per almeno 8-12 ore: Ministero della Salute, BIF n. 4-5/2001, p. 205); niente lacci né bende strette (il bendaggio compressivo richiede addestramento e bende specifiche); arto fermo come se fosse rotto; siero solo in ospedale e solo se serve (CAV di Milano)."
   valore: "sempre in ospedale; niente bende strette"
   dove:
+  - "content/academy/sport-e-tempo-libero.md"
   - "content/dossier/primo-soccorso.md"
   - "content/news/2027-04-20-primo-soccorso-vipera.md"
   - "scripts/video-rubrica/contenuti5.py"
