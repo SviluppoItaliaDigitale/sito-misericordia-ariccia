@@ -4,6 +4,17 @@
      Puntate dalla più recente; il feed è layouts/podcast/list.rss.xml. */ -}}
 {{- $rss := .OutputFormats.Get "rss" -}}
 {{- $episodi := (where .Pages "Params.audio" "!=" nil).ByDate.Reverse -}}
+<script type="application/ld+json">{{ dict
+  "@context" "https://schema.org"
+  "@type" "PodcastSeries"
+  "name" .Title
+  "description" (.Description | plainify)
+  "url" .Permalink
+  "inLanguage" "it-IT"
+  "image" (absURL "img/podcast/copertina-podcast-600.jpg")
+  "webFeed" (cond (ne $rss nil) ($rss.Permalink | default "") "")
+  "author" (dict "@type" "Organization" "name" "Confraternita di Misericordia di Ariccia ODV" "url" site.BaseURL)
+  | jsonify | safeJS }}</script>
 <div class="pagina-testata">
   <div class="container">
     <h1 data-split="words">{{ .Title }}</h1>
