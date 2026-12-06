@@ -72,14 +72,14 @@ jobs:
           echo "dettaglio=$DETTAGLIO" >> "$GITHUB_OUTPUT"
 
       - name: Registra la misura (ramo misure, non pubblica il sito)
+        # Se la scrittura fallisce il run diventa rosso (lo vede salute-sito.yml): la issue qui sotto gira lo stesso.
         if: always() && hashFiles('misura.csv') != ''
-        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
           git clone -q --depth 1 --branch misure "https://x-access-token:${GH_TOKEN}@github.com/$GITHUB_REPOSITORY.git" registro 2>/dev/null \
-            || { git clone -q --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/$GITHUB_REPOSITORY.git" registro; git -C registro checkout -q --orphan misure; git -C registro rm -rq .; }
+            || { git init -q -b misure registro; git -C registro remote add origin "https://x-access-token:${GH_TOKEN}@github.com/$GITHUB_REPOSITORY.git"; }
           mkdir -p registro/misure
           F=registro/misure/sito-raggiungibile.csv
           [ -f "$F" ] || head -1 misura.csv > "$F"
@@ -91,9 +91,10 @@ jobs:
           git config user.email "65465537+SviluppoItaliaDigitale@users.noreply.github.com"
           git add misure/sito-raggiungibile.csv
           git commit -qm "Misura del sito: $(date -u '+%Y-%m-%d %H:%M') UTC"
-          for i in 1 2 3; do git push -q origin misure && break; git pull -q --rebase origin misure; done
+          for i in 1 2 3; do git push -q origin misure && exit 0; git pull -q --rebase origin misure || true; done; exit 1
 
       - name: Issue di segnalazione (si chiude da sola)
+        if: always() && steps.check.outputs.stato != ''
         env:
           GH_TOKEN: ${{ github.token }}
           STATO: ${{ steps.check.outputs.stato }}
