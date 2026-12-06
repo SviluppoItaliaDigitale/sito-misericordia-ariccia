@@ -1,0 +1,45 @@
+{
+  "data": "2026-12-13",
+  "titolo": "La Parola della domenica",
+  "giorno_liturgico": "III Domenica di Avvento",
+  "opera": {
+    "autore": "Rembrandt",
+    "titolo": "La predica di san Giovanni Battista",
+    "anno": "1634-1635 circa",
+    "luogo": "Gemäldegalerie, Berlino",
+    "licenza": "Pubblico dominio",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_-_Preaching_of_Saint_John_the_Baptist_-_Gem%C3%A4ldegalerie_Berlin.jpg",
+    "illustra": "Vangelo, Gv 1,6-8.19-28",
+    "scena": "Giovanni Battista, voce nel deserto, parla alla folla che lo ascolta e indica Colui che viene dopo di lui."
+  },
+  "pagine": [
+    {
+      "lettura": "Prima lettura",
+      "fonte_lettura": "Dal libro del profeta Isaia",
+      "riferimento": "Is 61,10",
+      "versetto": "Io gioisco pienamente nel Signore, la mia anima esulta nel mio Dio, perché mi ha rivestito delle vesti della salvezza, mi ha avvolto con il mantello della giustizia.",
+      "evidenza": "la mia anima esulta nel mio Dio"
+    },
+    {
+      "lettura": "Seconda lettura",
+      "fonte_lettura": "Dalla prima lettera di san Paolo apostolo ai Tessalonicesi",
+      "riferimento": "1Ts 5,16-18",
+      "versetto": "Siate sempre lieti, pregate ininterrottamente, in ogni cosa rendete grazie: questa infatti è volontà di Dio in Cristo Gesù verso di voi.",
+      "evidenza": "Siate sempre lieti"
+    },
+    {
+      "lettura": "Vangelo",
+      "fonte_lettura": "Dal Vangelo secondo Giovanni",
+      "riferimento": "Gv 1,26-27",
+      "versetto": "In mezzo a voi sta uno che voi non conoscete, colui che viene dopo di me.",
+      "evidenza": "In mezzo a voi sta uno"
+    }
+  ],
+  "parole_papi": {
+    "testo": "E questo è un richiamo sempre attuale: per procedere nel cammino della vita è necessario spogliarsi del “di più”, perché vivere bene non vuol dire riempirsi di cose inutili, ma liberarsi del superfluo, per scavare in profondità dentro di sé, per cogliere ciò che è veramente importante davanti a Dio. (…) Solo se, attraverso il silenzio, attraverso la preghiera, facciamo spazio a Gesù, che è la Parola del Padre, sapremo liberarci dall’inquinamento delle parole vane e delle chiacchiere.",
+    "fonte": "Francesco - Angelus, 10 dicembre 2023"
+  },
+  "testo_social": "Terza domenica d'Avvento, la domenica della gioia: «Siate sempre lieti». Giovanni Battista ci ricorda che il Signore è già in mezzo a noi, anche se spesso non lo riconosciamo. Lo si incontra nei gesti semplici di chi si china sul prossimo, come proviamo a fare ogni giorno con il nostro servizio. Buona domenica e buon cammino d'Avvento!",
+  "preparata_da": "Alessandro Cuollo, 2026-12-06",
+  "traduzione": "CEI 2008 (chiesacattolica.it)"
+}
