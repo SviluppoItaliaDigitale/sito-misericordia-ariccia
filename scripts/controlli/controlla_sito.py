@@ -235,6 +235,17 @@ def hash_inline(pub):
     return trovati
 
 
+def gestori_inline(pub):
+    """Attributi on…= e link javascript: (6/12/2026): la CSP effettiva li blocca e gli hash non li coprono."""
+    trovati = {}
+    for f in glob.glob(f"{pub}/**/*.html", recursive=True):
+        testo = Path(f).read_text(encoding="utf-8")
+        m = re.search(r"""<[a-zA-Z][^>]*\son[a-z]+\s*=|(?:href|src|action)=["']?\s*javascript:""", testo)
+        if m:
+            trovati[f.replace(pub, "").replace("index.html", "")] = m.group(0)[-40:]
+    return trovati
+
+
 def link_rotti(pub):
     rotti = {}
     for f in glob.glob(f"{pub}/**/*.html", recursive=True):
@@ -507,6 +518,10 @@ def main():
     righe += ["", f"### 🛡️ Content Security Policy: {'✅ tutti gli script inline sono coperti' if not fuori else f'❌ {len(fuori)} script inline nuovi o cambiati'}"]
     righe += [f"- {h} (es. in {p}): ricalcola con `python3 scripts/controlli/controlla_sito.py public --csp`" for h, p in fuori.items()]
     errori += bool(fuori)
+    gi = gestori_inline(pub)
+    righe.append(f"- Gestori di eventi inline (`onclick=`…) e link `javascript:`: {'✅ nessuno' if not gi else f'❌ {len(gi)} pagine: la CSP li blocca, sposta il codice in un file .js'}")
+    righe += [f"  - {p}: `{m}`" for p, m in list(gi.items())[:20]]
+    errori += bool(gi)
 
     voci = leggi_registro()
     scadute = [v["id"] for v in voci if not v.get("verificato") or
