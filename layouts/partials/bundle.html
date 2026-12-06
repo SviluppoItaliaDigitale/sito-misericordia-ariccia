@@ -1,0 +1,9 @@
+{{- /* I file CSS e JS del sito con l'impronta nel nome (6/12/2026): li usano baseof.html per le pagine e sw.js
+     per salvarli sul telefono e far funzionare il sito senza rete. Un solo posto, così i nomi coincidono. */ -}}
+{{- $css := slice (resources.Get "vendor/bootstrap/bootstrap.min.css") (resources.Get "css/style.css") (resources.Get "css/animazioni.css") (resources.Get "css/accessibilita.css") | resources.Concat "css/sito.css" | minify | fingerprint "sha256" -}}
+{{- $nostri := slice (resources.Get "js/sito.js") (resources.Get "js/accessibilita.js") (resources.Get "js/ricerca.js") (resources.Get "js/lettura.js") (resources.Get "js/prenota.js") (resources.Get "js/lingue.js") (resources.Get "js/copia.js") (resources.Get "js/offline.js") | resources.Concat "js/nostri.js" | minify -}}
+{{- $js := slice (resources.Get "vendor/bootstrap/bootstrap.bundle.min.js") $nostri | resources.Concat "js/sito.js" | fingerprint "sha256" -}}
+{{- $anim := slice (resources.Get "vendor/gsap/gsap.min.js") (resources.Get "vendor/gsap/ScrollTrigger.min.js") (resources.Get "vendor/gsap/SplitText.min.js") (resources.Get "vendor/particles/particles.min.js") (resources.Get "js/animazioni.js" | minify) | resources.Concat "js/animazioni.js" | fingerprint "sha256" -}}
+{{- $dossierCss := resources.Get "css/dossier.css" | minify | fingerprint "sha256" -}}
+{{- $dossierJs := resources.Get "js/dossier.js" | minify | fingerprint "sha256" -}}
+{{- return (dict "css" $css "js" $js "anim" $anim "dossierCss" $dossierCss "dossierJs" $dossierJs) -}}

@@ -198,10 +198,13 @@
   {{ end }}
   {{- /* CSS: un solo file concatenato, minificato e con impronta nel nome
        (cache lunga in .htaccess, aggiornamento immediato a ogni modifica). */ -}}
-  {{ $css := slice (resources.Get "vendor/bootstrap/bootstrap.min.css") (resources.Get "css/style.css") (resources.Get "css/animazioni.css") (resources.Get "css/accessibilita.css") }}
-  {{ $cssBundle := $css | resources.Concat "css/sito.css" | minify | fingerprint "sha256" }}
-  <link rel="stylesheet" href="{{ $cssBundle.RelPermalink }}">
-  {{ if eq .Type "dossier" }}{{ $dossierCss := resources.Get "css/dossier.css" | minify | fingerprint "sha256" }}<link rel="stylesheet" href="{{ $dossierCss.RelPermalink }}">{{ end }}
+  {{ $b := partial "bundle.html" . }}
+  <link rel="stylesheet" href="{{ $b.css.RelPermalink }}">
+  {{ if eq .Type "dossier" }}<link rel="stylesheet" href="{{ $b.dossierCss.RelPermalink }}">{{ end }}
+  <link rel="manifest" href="{{ "manifest.webmanifest" | relURL }}">
+  {{- /* Sito usabile senza rete (6/12/2026): sw.js è un modello (assets/js/sw.js) con i nomi dei file del momento;
+       si pubblica nella radice una volta sola, quando Hugo costruisce la home. */ -}}
+  {{ if .IsHome }}{{ $sw := resources.Get "js/sw.js" | resources.ExecuteAsTemplate "sw.js" . }}{{ $sw.Publish }}{{ end }}
   <link rel="icon" type="image/png" sizes="32x32" href="{{ "img/favicon-32.png" | relURL }}">
   <link rel="icon" type="image/png" sizes="256x256" href="{{ "img/favicon.png" | relURL }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ "img/apple-touch-icon.png" | relURL }}">
@@ -293,13 +296,11 @@
 
   {{- /* JS del sito: Bootstrap + i nostri script in un solo file (defer, ordine
        conservato). ricerca.js legge l'indirizzo dell'indice da data-indice. */ -}}
-  {{ $nostri := slice (resources.Get "js/sito.js") (resources.Get "js/accessibilita.js") (resources.Get "js/ricerca.js") (resources.Get "js/lettura.js") (resources.Get "js/prenota.js") (resources.Get "js/lingue.js") (resources.Get "js/copia.js") | resources.Concat "js/nostri.js" | minify }}
-  {{ $jsBundle := slice (resources.Get "vendor/bootstrap/bootstrap.bundle.min.js") $nostri | resources.Concat "js/sito.js" | fingerprint "sha256" }}
-  <script src="{{ $jsBundle.RelPermalink }}" data-indice="{{ "index.json" | relURL }}" defer></script>
+  {{ $b := partial "bundle.html" . }}
+  <script src="{{ $b.js.RelPermalink }}" data-indice="{{ "index.json" | relURL }}" data-sw="{{ "sw.js" | relURL }}" defer></script>
 
   <!-- Motore animazioni: GSAP + ScrollTrigger + SplitText + particelle (auto-ospitati), un solo file -->
-  {{ $anim := slice (resources.Get "vendor/gsap/gsap.min.js") (resources.Get "vendor/gsap/ScrollTrigger.min.js") (resources.Get "vendor/gsap/SplitText.min.js") (resources.Get "vendor/particles/particles.min.js") (resources.Get "js/animazioni.js" | minify) | resources.Concat "js/animazioni.js" | fingerprint "sha256" }}
-  <script src="{{ $anim.RelPermalink }}" defer></script>
-  {{ if eq .Type "dossier" }}{{ $dossierJs := resources.Get "js/dossier.js" | minify | fingerprint "sha256" }}<script src="{{ $dossierJs.RelPermalink }}" defer></script>{{ end }}
+  <script src="{{ $b.anim.RelPermalink }}" defer></script>
+  {{ if eq .Type "dossier" }}<script src="{{ $b.dossierJs.RelPermalink }}" defer></script>{{ end }}
 </body>
 </html>
