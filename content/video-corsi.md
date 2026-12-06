@@ -24,7 +24,7 @@ italianoSemplice: |
   In ogni emergenza chiama il **112**.
 ---
 
-Cinque video in **tre dimensioni**, di due o tre minuti l'uno, da proiettare nei corsi di **primo soccorso**, **BLSD** e **P-BLSD**: li usano i formatori della Misericordia di Ariccia e sono a disposizione di tutti, istruttori, insegnanti e corsisti che vogliono rivederli a casa. Seguono le **Linee guida RCP 2025 di Italian Resuscitation Council**.
+Cinque video in **tre dimensioni**, di due o tre minuti l'uno, da proiettare nei corsi di **primo soccorso**, **BLSD** e **P-BLSD**: li usano i formatori della Misericordia di Ariccia e sono a disposizione di tutti, istruttori, insegnanti e corsisti che vogliono rivederli a casa. Seguono le **Linee guida RCP 2025 di Italian Resuscitation Council**. Tutti gli altri video del sito, compresa la rubrica «Primo soccorso passo passo», sono nella [videoteca](/videoteca/).
 
 > **Accompagnano il corso, non lo sostituiscono.** Le manovre si imparano solo provandole su un manichino, con un istruttore. Per i corsi della Misericordia di Ariccia: **328 8105399** o, in sede, **06 933 3717**. In ogni emergenza chiama il **112**.
 

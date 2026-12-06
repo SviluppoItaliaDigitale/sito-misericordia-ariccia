@@ -1,0 +1,56 @@
+{{ define "main" }}
+{{- /* Pagina per argomento (6/12/2026, audit C07): raccoglie in un posto guide, schede da stampare, servizi,
+     podcast, video e news che il sito ha già su quel tema, senza copiarli. Nel front matter:
+     - gruppi: [{titolo, voci: ["/percorso", …]}]: pagine scelte a mano; un percorso che non esiste ferma il build;
+     - video: espressione regolare sul nome del file (videoteca-dati.html);
+     - news: espressione regolare sul titolo delle news (le ultime 6 che corrispondono). */ -}}
+<div class="pagina-testata">
+  <div class="container">
+    <h1 data-split="words">{{ .Title }}</h1>
+  </div>
+</div>
+<div class="pagina-corpo">
+  <div class="container py-5">
+    {{ with .Content }}<div class="contenuto mb-4">{{ . }}</div>{{ end }}
+    {{- range .Params.gruppi }}
+    <section class="argomento-gruppo">
+      <h2>{{ .titolo }}</h2>
+      <ul class="argomento-voci">
+        {{- range .voci }}
+        {{- $p := site.GetPage . }}
+        {{- if not $p }}{{ errorf "argomenti: la pagina %q non esiste" . }}{{ end }}
+        <li><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ with $p.Description }}<span>{{ . | truncate 150 }}</span>{{ end }}</li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+    {{- with .Params.video }}
+    {{- $re := . }}
+    {{- $voci := slice }}{{ range partial "videoteca-dati.html" $ }}{{ if findRE $re .chiave }}{{ $voci = $voci | append . }}{{ end }}{{ end }}
+    {{- if $voci }}
+    <section class="argomento-gruppo">
+      <h2>Da guardare</h2>
+      <ul class="videoteca">{{ range $voci }}{{ partial "videoteca-voce.html" . }}{{ end }}</ul>
+      <p><a href="/videoteca/">Tutti i video nella videoteca</a></p>
+    </section>
+    {{- end }}
+    {{- end }}
+    {{- with .Params.news }}
+    {{- $re := . }}
+    {{- $voci := slice }}{{ range where site.RegularPages "Section" "news" }}{{ if findRE (printf "(?i)%s" $re) .Title }}{{ $voci = $voci | append . }}{{ end }}{{ end }}
+    {{- if $voci }}
+    <section class="argomento-gruppo">
+      <h2>Le ultime notizie</h2>
+      <ul class="argomento-voci">
+        {{- range first 6 $voci }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><span>{{ time.Format ":date_long" .Date }}</span></li>
+        {{- end }}
+      </ul>
+      <p><a href="/news/">Tutte le news</a></p>
+    </section>
+    {{- end }}
+    {{- end }}
+    <p class="argomento-altri"><a href="/argomenti/">← Tutti gli argomenti</a></p>
+  </div>
+</div>
+{{ end }}

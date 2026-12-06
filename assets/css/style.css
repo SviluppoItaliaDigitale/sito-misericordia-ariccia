@@ -1497,3 +1497,17 @@ html.aula-aperta .barra-lettura, html.aula-aperta #torna-su, html.aula-aperta #w
 
 /* Contenitore <header> del sito: solo punto di riferimento per i lettori di schermo, nessuna scatola (la navbar resta sticky). */
 .testata-sito { display: contents; }
+
+/* Videoteca e pagine per argomento (6/12/2026) */
+.videoteca { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.3rem; }
+.videoteca-voce { display: flex; flex-direction: column; gap: .35rem; }
+.videoteca-link { display: flex; flex-direction: column; gap: .5rem; color: var(--mise-navy); font-weight: 600; text-decoration: none; }
+.videoteca-link img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: #e9eef5; }
+.videoteca-link:hover .videoteca-titolo, .videoteca-link:focus-visible .videoteca-titolo { text-decoration: underline; }
+.videoteca-data { font-size: .9rem; color: #4a5568; }
+.videoteca-gruppo { margin-bottom: 2.5rem; scroll-margin-top: 6rem; }
+.argomento-gruppo { margin-bottom: 2.2rem; }
+.argomento-voci { list-style: none; padding: 0; margin: 0 0 .8rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .9rem 1.5rem; }
+.argomento-voci li { border-left: 3px solid var(--mise-ciano-testo); padding: .2rem 0 .2rem .8rem; }
+.argomento-voci a { font-weight: 600; }
+.argomento-voci span { display: block; font-size: .95rem; color: #4a5568; }

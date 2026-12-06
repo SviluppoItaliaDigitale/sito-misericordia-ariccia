@@ -1,0 +1,44 @@
+{{- /* Tutti i video del sito, uno per file (6/12/2026, videoteca e pagine per argomento).
+     Li raccoglie dalle pagine già pubblicate, senza un elenco da tenere a mano:
+     - `social_video:` nel front matter delle news (rubrica, campagne, servizi);
+     - gli shortcode {{< video src="…" >}} nel testo di ogni pagina (video-corsi, servizi, chi siamo…).
+     Un video presente in più pagine porta alla pagina dove si guarda con il testo che lo spiega:
+     prima la pagina fissa con lo shortcode, altrimenti la news. Le pagine inglesi non contano, i video
+     con `dal` nel futuro neanche, e la copia verticale (…-verticale.mp4) cede il posto a quella larga.
+     Restituisce una lista di dict: chiave, src, titolo, url, poster, data (time), gruppo. */ -}}
+{{- $video := dict -}}
+{{- $fisse := dict -}}
+{{- range where site.Pages "Kind" "in" (slice "page" "section") -}}
+  {{- $p := . -}}
+  {{- if hasPrefix $p.RelPermalink "/en/" }}{{ continue }}{{ end -}}
+  {{- $trovati := slice -}}
+  {{- with $p.Params.social_video }}{{ $trovati = $trovati | append (dict "src" (strings.TrimPrefix "/" .) "titolo" "" "poster" "" "data" "" "dal" "") }}{{ end -}}
+  {{- range findRESubmatch `\{\{<\s*video\s([^>]*)>\}\}` $p.RawContent -}}
+    {{- $a := dict -}}
+    {{- range findRESubmatch `(\w+)="([^"]*)"` (index . 1) }}{{ $a = merge $a (dict (index . 1) (index . 2)) }}{{ end -}}
+    {{- with $a.src }}{{ $trovati = $trovati | append (dict "src" (strings.TrimPrefix "/" .) "titolo" ($a.titolo | default "") "poster" ($a.poster | default "") "data" ($a.data | default "") "dal" ($a.dal | default "") "fissa" true) }}{{ end -}}
+  {{- end -}}
+  {{- range $trovati -}}
+    {{- if and .dal ((time.AsTime .dal "Europe/Rome").After now) }}{{ continue }}{{ end -}}
+    {{- $src := .src -}}
+    {{- $larga := replace $src "-verticale.mp4" ".mp4" -}}
+    {{- if and (ne $larga $src) (fileExists (printf "static/%s" $larga)) }}{{ continue }}{{ end -}}
+    {{- $chiave := path.BaseName $src -}}
+    {{- $fissa := and .fissa (ne $p.Section "news") -}}
+    {{- if and (index $video $chiave) (not (and $fissa (not (index $fisse $chiave)))) }}{{ continue }}{{ end -}}
+    {{- $poster := .poster -}}
+    {{- if not $poster }}{{ $poster = printf "img/video/%s.jpg" $chiave }}{{ end -}}
+    {{- $poster = strings.TrimPrefix "/" $poster -}}
+    {{- if not (fileExists (printf "static/%s" $poster)) }}{{ $poster = "" }}{{ end -}}
+    {{- $data := $p.Date -}}
+    {{- with .data }}{{ $data = time.AsTime . "Europe/Rome" }}{{ end -}}
+    {{- $gruppo := "misericordia" -}}
+    {{- if findRE `^(primo-soccorso-|tu-cosa-faresti)` $chiave }}{{ $gruppo = "rubrica" -}}
+    {{- else if or (eq $p.RelPermalink "/video-corsi/") (findRE `come-funziona|come-si-soccorre|com-e-fatto-dentro` $chiave) }}{{ $gruppo = "3d" }}{{ end -}}
+    {{- $video = merge $video (dict $chiave (dict "chiave" $chiave "src" $src "titolo" (.titolo | default $p.Title) "url" $p.RelPermalink "poster" $poster "data" $data "gruppo" $gruppo)) -}}
+    {{- if $fissa }}{{ $fisse = merge $fisse (dict $chiave true) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $lista := slice -}}
+{{- range $k, $v := $video }}{{ $lista = $lista | append $v }}{{ end -}}
+{{- return (sort $lista "data" "desc") -}}
