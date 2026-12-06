@@ -23,6 +23,11 @@ def firma(valore):
 
 
 CASI = [  # (testo, deve essere segnalato)
+    # Papi e Misericordie (6/12/2026)
+    ("«civiltà dell'amore» (Giovanni Paolo II), «premurosa " + "concretezza», «vangelo vissuto» (Benedetto XVI)", True),
+    ("«civiltà dell'amore» e «premurosa concretezza» (Giovanni Paolo II), «vangelo vissuto» (Benedetto XVI)", False),
+    ("Paolo VI saluta all'Angelus «le " + "celebri Misericordie».", True),
+    ("Paolo VI saluta la Confederazione delle «celebri “Misericordie”».", False),
     # benedizione dei mezzi del 14/2/2026, senza dire chi li ha benedetti (29/11/2026)
     ("Nel 2026 Leone XIV ha " + "benedetto un ambulatorio mobile per Betlemme e Gaza.", True),
     ("per l'Ucraina il Papa ha " + "benedetto un'ambulanza.", True),

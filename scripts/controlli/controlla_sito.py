@@ -28,6 +28,12 @@ FREQ = {"giornaliera": 1, "settimanale": 7, "mensile": 30, "annuale": 365}
 oggi = dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).date()  # data italiana (± l'ora legale basta)
 # Errori già corretti che non devono tornare (regola qualità, punto 5): espressione e forma giusta.
 FORME_SBAGLIATE = [
+    # Dossier e news sui Papi (6/12/2026): «premurosa concretezza» è di Giovanni Paolo II (15/6/1996), non di
+    # Benedetto XVI; Paolo VI all'Angelus del 5/10/1969 disse «celebri “Misericordie”» (con le virgolette interne).
+    (re.compile(r"premurosa\s+concretezza»,\s+«vangelo\s+vissuto»\s+\(Benedetto", re.I),
+     "«premurosa concretezza» è di Giovanni Paolo II (discorso del 15/6/1996, vatican.va), non di Benedetto XVI (6/12/2026)"),
+    (re.compile(r"«le\s+celebri\s+Misericordie»", re.I),
+     "Paolo VI all'Angelus del 5/10/1969 disse «celebri “Misericordie”» (vatican.va): la citazione va riportata così (6/12/2026)"),
     # Udienza del 14/2/2026: la Confederazione scrive che dopo l'udienza «si è tenuta la benedizione di due mezzi»,
     # senza dire chi li ha benedetti (corretto il 29/11/2026 in Le cugine nel mondo).
     (re.compile(r"(?:Leone\s+XIV|il\s+Papa)\s+(?:ha\s+)?benedet(?:to|ice|ì)\s+(?:un[\'’]?\s*)?(?:ambulatorio|ambulanza)", re.I),
