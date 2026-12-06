@@ -2550,3 +2550,14 @@ dati:
   frequenza: "mensile"
   verificato: "2026-12-06"
   note: "Testo dell'Accordo letto nell'allegato del DCA U00466/2017 (regione.lazio.it). Se ARES 118 cambia modulo o indirizzi, aggiornare la checklist."
+- id: "trasporto-documenti-ricovero"
+  cosa: "Checklist del trasporto: per prenotare al telefono servono richiesta medica e codice fiscale (Recup Lazio, 06 99 500); al ricovero i farmaci li dà la farmacia dell'ospedale e quelli di casa si portano solo se il reparto li chiede (raccomandazione Regione Lazio 9/2/2018); la lettera di dimissione è nel Fascicolo sanitario elettronico (DPCM 178/2015, art. 2)."
+  valore: "richiesta medica e codice fiscale; elenco farmaci; lettera di dimissione"
+  dove:
+  - "content/strumenti/prepararsi-al-trasporto.md"
+  fonte: "https://regione.lazio.it/cittadini/salute/recup"
+  tipo: "sanita"
+  delicato: true
+  frequenza: "mensile"
+  verificato: "2026-12-06"
+  note: "La pagina ASL Roma 6 «Prenotare una visita» (tessera sanitaria e impegnativa) non rispondeva il 6/12/2026: rileggerla e, se dice altro, allineare la checklist."
