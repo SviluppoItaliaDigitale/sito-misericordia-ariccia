@@ -21,9 +21,12 @@
         {{- $webp := replaceRE `\.(jpe?g|png)$` ".webp" . }}
         {{- $file := printf "static%s" . }}
         <a class="news-evidenza-img" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
+          {{- /* Copie WebP larghe 480 e 680 px (il riquadro è largo al massimo 240 px sul telefono e 340 px sul computer), fatta da Hugo al build. */ -}}
+          {{- $ris := resources.Get (strings.TrimPrefix "/" .) }}
           <picture>
-            {{ if fileExists (printf "static%s" $webp) }}<source srcset="{{ $webp | relURL }}" type="image/webp">{{ end }}
-            <img src="{{ . | relURL }}" alt="" {{ with (imageConfig $file) }}width="{{ .Width }}" height="{{ .Height }}"{{ end }} loading="eager" decoding="async">
+            {{ with $ris }}{{ $p4 := .Resize "480x webp q80" }}{{ $p6 := .Resize "680x webp q80" }}<source srcset="{{ $p4.RelPermalink }} 480w, {{ $p6.RelPermalink }} 680w, {{ $webp | relURL }} {{ $ris.Width }}w" sizes="(max-width: 767.98px) 240px, 340px" type="image/webp">
+            {{ else }}{{ if fileExists (printf "static%s" $webp) }}<source srcset="{{ $webp | relURL }}" type="image/webp">{{ end }}{{ end }}
+            <img src="{{ . | relURL }}" alt="" {{ with (imageConfig $file) }}width="{{ .Width }}" height="{{ .Height }}"{{ end }} loading="eager" fetchpriority="high" decoding="async">
           </picture>
         </a>
         {{ end }}
