@@ -116,4 +116,32 @@
     </div>
   </section>
 </article>
+{{- /* Dati strutturati (6/12/2026): il dossier come Article, con un VideoObject per ogni video già uscito.
+     Data del video: quella della news «primo-soccorso-<id>», altrimenti «dal», altrimenti quella del dossier. */ -}}
+{{- $video := slice -}}
+{{- range $arg -}}
+  {{- $uscito := or (not .dal) (not ((time.AsTime .dal "Europe/Rome").After now)) -}}
+  {{- $file := printf "video/primo-soccorso-%s.mp4" .id -}}
+  {{- $cop := printf "img/video/primo-soccorso-%s.jpg" .id -}}
+  {{- if and $uscito (fileExists (printf "static/%s" $file)) (fileExists (printf "static/%s" $cop)) -}}
+    {{- $data := $.Lastmod.Format "2006-01-02" -}}
+    {{- with .dal }}{{ $data = . }}{{ end -}}
+    {{- with index (where site.RegularPages "Params.slug" (printf "primo-soccorso-%s" .id)) 0 }}{{ $data = .Date.Format "2006-01-02" }}{{ end -}}
+    {{- $video = $video | append (dict "@type" "VideoObject" "name" (printf "%s: %s" .titolo (cond $en "what to do, step by step" "cosa fare passo passo")) "description" (printf "%s. %s" .motto (.riconosci | markdownify | plainify | htmlUnescape)) "thumbnailUrl" (absURL $cop) "contentUrl" (absURL $file) "embedUrl" (printf "%s#%s" $.Permalink .id) "uploadDate" $data "inLanguage" "it-IT") -}}
+  {{- end -}}
+{{- end }}
+{{- $articolo := dict
+  "@context" "https://schema.org"
+  "@type" "Article"
+  "headline" .Title
+  "description" (.Description | default .Summary | plainify)
+  "url" .Permalink
+  "dateModified" (.Lastmod.Format "2006-01-02")
+  "inLanguage" (cond $en "en" "it-IT")
+  "image" (absURL "img/og-default.jpg")
+  "author" (dict "@type" "Organization" "name" "Confraternita di Misericordia di Ariccia ODV" "url" site.BaseURL)
+  "publisher" (dict "@type" "Organization" "@id" (printf "%s#organizzazione" site.BaseURL) "name" "Confraternita di Misericordia di Ariccia ODV" "logo" (dict "@type" "ImageObject" "url" (absURL "img/loghi/mise-triangolo.png")))
+  "video" $video }}
+{{- if not .Date.IsZero }}{{ $articolo = merge $articolo (dict "datePublished" (.Date.Format "2006-01-02")) }}{{ end }}
+<script type="application/ld+json">{{ $articolo | jsonify | safeJS }}</script>
 {{ end }}

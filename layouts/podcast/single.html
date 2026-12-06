@@ -39,6 +39,16 @@
       {{ .Content }}
     </article>
 
+    {{- /* Dati strutturati (6/12/2026): la puntata come PodcastEpisode della serie del sito. */ -}}
+    {{- with .Params.audio }}
+    {{- $serie := site.GetPage "/podcast" }}
+    {{- $ep := dict "@context" "https://schema.org" "@type" "PodcastEpisode" "name" $.Title "description" ($.Description | default $.Summary | plainify) "url" $.Permalink "datePublished" ($.Date.Format "2006-01-02") "inLanguage" "it-IT" "associatedMedia" (dict "@type" "MediaObject" "contentUrl" (absURL .) "encodingFormat" "audio/mp4") "partOfSeries" (dict "@type" "PodcastSeries" "name" $serie.Title "url" $serie.Permalink) }}
+    {{- with $.Params.episodio }}{{ $ep = merge $ep (dict "episodeNumber" .) }}{{ end }}
+    {{- with $.Params.durata_secondi }}{{ $ep = merge $ep (dict "timeRequired" (printf "PT%dS" (int .))) }}{{ end }}
+    {{- with $.Params.immagine }}{{ $ep = merge $ep (dict "image" (absURL .)) }}{{ end }}
+    <script type="application/ld+json">{{ $ep | jsonify | safeJS }}</script>
+    {{- end }}
+
     {{ partial "condividi.html" . }}
     {{ partial "aggiornamento.html" . }}
   </div>
