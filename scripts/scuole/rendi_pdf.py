@@ -2,7 +2,8 @@
 """Trasforma le pagine HTML dei materiali per le scuole in PDF (schede A4 o slide 16:9), con
 firma e cornice di microtesto della Misericordia di Ariccia, e ne fa le anteprime per guardarle.
 Le schede A4 escono in PDF vettoriale (testo selezionabile, stampa nitida). Le slide escono come
-immagini 1920×1080 con la cornice incisa (rendi.py --cornice), raccolte in un PDF e in un .pptx
+immagini 1920×1080 con la cornice incisa (rendi.py --cornice), raccolte in un PDF (con il testo della slide
+invisibile sotto l'immagine, per i lettori di schermo: testo_pdf.py) e in un .pptx
 con lo stesso nome, da proiettare o aprire in PowerPoint e LibreOffice; il testo di ogni slide va
 anche nelle note della diapositiva del .pptx, per chi usa un lettore di schermo.
 
@@ -72,6 +73,7 @@ def rendi_slide(browser, sorgente: Path, html: str, uscita: Path, anteprime: Pat
     from pptx.util import Emu
     sys.path.insert(0, str(RENDI.parent))
     import cornice_pdf  # segno di firma e cornice nel dizionario Info, come nei PDF dei modelli
+    from testo_pdf import aggiungi_testo
     titolo = re.search(r"<title>([^<]+)</title>", html).group(1)
     for suff, alt, scala, con_pptx in FORMATI_SLIDE:
         dest = uscita.with_name(uscita.stem + suff + ".pdf")
@@ -108,6 +110,7 @@ def rendi_slide(browser, sorgente: Path, html: str, uscita: Path, anteprime: Pat
             imm[0].save(dest, save_all=True, append_images=imm[1:], resolution=72.0 * scala, quality=90,
                         title=titolo, author="Confraternita di Misericordia di Ariccia ODV")
             cornice_pdf.marca(dest)
+            aggiungi_testo(dest, testi, titolo)  # testo invisibile per i lettori di schermo (testo_pdf.py)
             if con_pptx:
                 pres = Presentation()
                 pres.slide_width = Emu(12192000)

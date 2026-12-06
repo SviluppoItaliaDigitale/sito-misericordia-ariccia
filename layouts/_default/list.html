@@ -35,7 +35,7 @@
           <p class="data mb-1">{{ time.Format ":date_long" .Date }}</p>
           <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
           <p>{{ .Description | default (.Summary | plainify) | truncate 260 }}</p>
-          <a href="{{ .RelPermalink }}" class="btn btn-giallo">Leggi l'articolo</a>
+          <a href="{{ .RelPermalink }}" class="btn btn-giallo">Leggi l'articolo<span class="visually-hidden">: {{ .Title }}</span></a>
         </div>
       </article>
       {{- end }}
@@ -63,7 +63,7 @@
             <p class="data mb-0">{{ time.Format ":date_long" .Date }}</p>
             <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
             <p class="mb-0">{{ .Description | default (.Summary | plainify) | truncate 180 }}</p>
-            <a href="{{ .RelPermalink }}" class="news-leggi">{{ cond $en "Read →" "Leggi →" }}</a>
+            <a href="{{ .RelPermalink }}" class="news-leggi">{{ cond $en "Read →" "Leggi →" }}<span class="visually-hidden">: {{ .Title }}</span></a>
           </article>
           {{ end }}
         </div>

@@ -81,7 +81,7 @@
             <source src="{{ $video | relURL }}" type="video/mp4">{{ partial "traccia-vtt.html" $video }}
             {{ cond $en "Your browser cannot play this video:" "Il tuo browser non riproduce i video:" }} <a href="{{ $video | relURL }}">{{ cond $en "download the file" "scarica il file" }}</a>.
           </video>
-          <figcaption>{{ $a.titolo }}: {{ cond $en "the step-by-step video (in Italian)" "il video passo passo" }}{{ if $a.dal }} · <a href="{{ printf "/news/primo-soccorso-%s/" $a.id | relURL }}"{{ if $en }} lang="it" hreflang="it"{{ end }}>{{ cond $en "read the article (Italian)" "leggi l'articolo" }}</a>{{ end }}{{ partial "credito-musica.html" (dict "src" $video "en" $en) }}</figcaption>
+          <figcaption>{{ $a.titolo }}: {{ cond $en "the step-by-step video (in Italian)" "il video passo passo" }}{{ if $a.dal }} · <a href="{{ printf "/news/primo-soccorso-%s/" $a.id | relURL }}"{{ if $en }} lang="it" hreflang="it"{{ end }}>{{ cond $en "read the article (Italian)" "leggi l'articolo" }}<span class="visually-hidden">: {{ $a.titolo }}</span></a>{{ end }}{{ partial "credito-musica.html" (dict "src" $video "en" $en) }}</figcaption>
         </figure>
         {{ else if $a.dal }}
         {{ if $en }}<p class="ps-video-presto">The animated video (in Italian) comes out on <strong>{{ (time.AsTime $a.dal "Europe/Rome").Format "2 January" }}</strong>.</p>

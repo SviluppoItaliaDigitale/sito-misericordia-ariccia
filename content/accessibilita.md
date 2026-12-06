@@ -45,17 +45,18 @@ Le preferenze restano salvate sul tuo dispositivo e si riattivano a ogni visita.
 Ultima verifica: **6 dicembre 2026**.
 
 - **Prove automatiche** con axe-core 4.14 (regole WCAG 2.0, 2.1 e 2.2, livelli A e AA) su dieci pagine principali (home, notizie, dossier di primo soccorso, servizi, trasporto infermi, diventa volontario, sostienici, liturgia del giorno, questa pagina e la home inglese), sia su telefono (390 pixel) sia su computer (1280 pixel), e con Lighthouse 12.
+- **Lettura come un lettore di schermo**: abbiamo letto l'albero di accessibilità (ciò che un lettore di schermo annuncia) di 14 pagine-tipo e controllato su tutte le 264 pagine titoli, testi alternativi, nomi di link e pulsanti e punti di riferimento della pagina.
 - **Prova con la tastiera**: abbiamo percorso le pagine con il tasto Tab, avanti e indietro, controllando che l'elemento attivo resti sempre visibile e non finisca sotto la barra in alto.
 - **Video**: tutti i 55 video del sito hanno i sottotitoli, che si attivano dal lettore.
 
-Che cosa abbiamo corretto il 6 dicembre 2026: il contrasto di alcuni colori (numeri delle schede, crediti, pulsanti secondari), lo spazio intorno ai link del piè di pagina, perché si tocchino bene con il dito, e l'elemento attivo che con la tastiera poteva restare nascosto sotto la barra in alto.
+Che cosa abbiamo corretto il 6 dicembre 2026: il contrasto di alcuni colori (numeri delle schede, crediti, pulsanti secondari), lo spazio intorno ai link del piè di pagina, perché si tocchino bene con il dito, e l'elemento attivo che con la tastiera poteva restare nascosto sotto la barra in alto. Dopo la lettura con il lettore di schermo: i link «Leggi», «Scopri di più» e simili dicono anche il titolo dell'articolo, le foto che si ingrandiscono si annunciano come «Ingrandisci la foto», la parte alta del sito è segnata come intestazione, e tutti i PDF hanno ora un testo leggibile.
 
 ## Stato: parzialmente conforme
 
 Il sito è **parzialmente conforme** alle WCAG 2.2 livello AA. Questi sono i limiti che conosciamo:
 
-- le prove automatiche trovano solo una parte dei problemi possibili: non abbiamo ancora fatto una verifica completa con un lettore di schermo (screen reader) su tutte le pagine;
-- circa metà dei **documenti PDF** non ha testo leggibile da un lettore di schermo: le slide dei corsi e delle lezioni per le scuole sono immagini pensate per la proiezione, la locandina della festa è un'immagine, lo statuto registrato e il rendiconto dei fondi regionali 2022 sono scansioni di documenti cartacei; se ti serve il contenuto in un altro formato, chiedilo e te lo mandiamo;
+- le prove automatiche e la lettura dell'albero di accessibilità non sostituiscono la prova di una persona che usa ogni giorno un lettore di schermo: se usi NVDA, VoiceOver o TalkBack e trovi un problema, scrivici;
+- le **slide in PDF** dei corsi e delle lezioni per le scuole sono immagini con sotto il testo di ogni slide, che il lettore di schermo legge ma senza la struttura di titoli ed elenchi; nei **documenti scansionati** (statuto registrato, rendiconto dei fondi regionali 2022, locandina della festa) il testo è stato riconosciuto in automatico e può contenere errori, e le pagine con soli timbri e firme restano senza testo; se ti serve il contenuto in un altro formato, chiedilo e te lo mandiamo;
 - i video hanno sottotitoli e voce narrante, ma **non l'audiodescrizione**: i passaggi mostrati sono comunque scritti nella pagina, sotto il video;
 - le notizie, la Liturgia del giorno e le pagine in spagnolo e in rumeno non sono tradotte in inglese.
 

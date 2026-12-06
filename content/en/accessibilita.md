@@ -29,17 +29,18 @@ Keyboard navigation and a "skip to content" link; **alt text** on images; clear 
 Last check: **6 December 2026**.
 
 - **Automated tests** with axe-core 4.14 (WCAG 2.0, 2.1 and 2.2 rules, levels A and AA) on ten main pages, on a phone-sized screen (390 pixels) and a computer screen (1280 pixels), and with Lighthouse 12.
+- **Screen-reader reading**: we read the accessibility tree (what a screen reader announces) of 14 sample pages and checked headings, alt text, link and button names and page landmarks on all 264 pages.
 - **Keyboard test**: we moved through the pages with the Tab key, forwards and backwards, checking that the focused element always stays visible and is never hidden under the top bar.
 - **Videos**: all 55 videos on the site have subtitles (in Italian), which you can turn on in the player.
 
-On 6 December 2026 we fixed the contrast of some colours, the spacing around footer links (easier to tap) and the focused element that could stay hidden under the top bar.
+On 6 December 2026 we fixed the contrast of some colours, the spacing around footer links (easier to tap) and the focused element that could stay hidden under the top bar. After the screen-reader reading: «Read» and «Find out more» links also say the article title, photos that can be enlarged announce «Enlarge the photo», the top of the site is marked as the header, and every PDF now has readable text.
 
 ## Status: partially compliant
 
 The site is **partially compliant** with WCAG 2.2 level AA. Known limits:
 
-- automated tests find only part of the possible problems: we have not yet done a full screen-reader check of every page;
-- about half of the **PDF documents** have no text a screen reader can read: course and school slides are images made for projection, the festival poster is an image, and the registered statute and the 2022 regional funding report are scans of paper documents; ask us and we will send the content in another format;
+- automated tests and reading the accessibility tree do not replace a test by someone who uses a screen reader every day: if you use NVDA, VoiceOver or TalkBack and find a problem, write to us;
+- **slide PDFs** for courses and schools are images with the text of each slide underneath, which a screen reader reads but without heading and list structure; in **scanned documents** (registered statute, 2022 regional funding report, festival poster) the text was recognised automatically and may contain errors, and pages with only stamps and signatures have no text; ask us and we will send the content in another format;
 - videos have subtitles and a narrator but **no audio description**: the steps shown are also written on the page, below the video;
 - news, the daily readings and the Spanish and Romanian pages are not translated into English.
 
