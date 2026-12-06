@@ -32,6 +32,8 @@
     {{- if not (fileExists (printf "static/%s" $poster)) }}{{ $poster = "" }}{{ end -}}
     {{- $data := $p.Date -}}
     {{- with .data }}{{ $data = time.AsTime . "Europe/Rome" }}{{ end -}}
+    {{- /* Pagine senza data (servizi, chi siamo): la data della news dello stesso video, se c'è, altrimenti l'ultima modifica. */ -}}
+    {{- if $data.IsZero }}{{ with index $video $chiave }}{{ $data = .data }}{{ else }}{{ $data = $p.Lastmod }}{{ end }}{{ end -}}
     {{- $gruppo := "misericordia" -}}
     {{- if findRE `^(primo-soccorso-|tu-cosa-faresti)` $chiave }}{{ $gruppo = "rubrica" -}}
     {{- else if or (eq $p.RelPermalink "/video-corsi/") (findRE `come-funziona|come-si-soccorre|com-e-fatto-dentro` $chiave) }}{{ $gruppo = "3d" }}{{ end -}}
