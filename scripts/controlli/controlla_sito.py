@@ -564,6 +564,17 @@ def main():
     righe += [f"- {x}" for x in (ru or ra)[:30]]
     errori += bool(ru)
 
+    sys.path.insert(0, str(REPO / "scripts/academy"))
+    try:
+        import revisione as academy  # usa PyYAML, presente nelle immagini Ubuntu dei runner di GitHub
+        aq = academy.controlla()
+    except ImportError as e:
+        aq = [f"controllo non eseguito: {e} (serve PyYAML: `pip install pyyaml`)"]
+    righe += ["", "### 🎓 Academy, quiz allineati alle schede e alle slide: " + ("✅ tutti ricontrollati dopo l'ultima modifica delle fonti" if not aq else f"❌ {len(aq)} da ricontrollare")]
+    if aq: righe.append("- Rileggi le domande sulla scheda o sulla slide cambiata (e sulle fonti ufficiali), correggile se serve, poi `python3 scripts/academy/revisione.py --registra`.")
+    righe += [f"- {x}" for x in aq[:30]]
+    errori += bool(aq)
+
     fm_ = file_news_programmate()
     righe += ["", "### 🗓️ File delle news programmate: " + ("✅ immagini e video già nel sito" if not fm_ else f"❌ {len(fm_)} mancanti")]
     righe += [f"- {x}" for x in fm_[:30]]

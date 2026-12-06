@@ -11,7 +11,7 @@
     var s = leggi(c.getAttribute("data-academy-percorso"));
     var el = c.querySelector("[data-academy-stato]");
     if (s.superato) { el.textContent = "✅ Completato il " + s.superato; el.hidden = false; }
-    else if (s.passi && s.passi.length) { el.textContent = "Iniziato: " + s.passi.length + " schede lette"; el.hidden = false; }
+    else if (s.passi && s.passi.length) { el.textContent = "Iniziato: " + s.passi.length + (s.passi.length === 1 ? " lettura fatta" : " letture fatte"); el.hidden = false; }
   });
 
   var box = document.querySelector("[data-academy]");
@@ -25,7 +25,7 @@
   var av = box.querySelector("[data-avanzamento]");
   function aggiorna() {
     av.hidden = false;
-    av.textContent = "Schede lette: " + stato.passi.length + " su " + passi.length + ".";
+    av.textContent = "Letture fatte: " + stato.passi.length + " su " + passi.length + ".";
   }
   passi.forEach(function (li) {
     var id = li.getAttribute("data-passo");
@@ -51,6 +51,17 @@
   var sblocco = box.querySelector("[data-sblocco]");
   var blocco = box.querySelector("[data-blocco]");
 
+  /* Le risposte si mescolano a ogni tentativo (7/12/2026): il quiz non si supera ricordando la posizione.
+     La risposta giusta resta riconosciuta dal suo value, che non cambia. */
+  function mescola() {
+    domande.forEach(function (d) {
+      var r = Array.prototype.slice.call(d.querySelectorAll(".bb-risposta"));
+      var prima = d.querySelector(".bb-esito");
+      for (var i = r.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = r[i]; r[i] = r[j]; r[j] = x; }
+      r.forEach(function (l) { prima.parentNode.insertBefore(l, prima); });
+    });
+  }
+  mescola();
   function oggi() { return new Date().toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" }); }
   function mostraSblocco() {
     if (!stato.superato) return;
@@ -98,6 +109,7 @@
       d.querySelector(".bb-spiega").open = false;
     });
     punteggio.hidden = true; riprova.hidden = true;
+    mescola();
     domande[0].scrollIntoView({ behavior: "smooth", block: "center" });
   });
   mostraSblocco();

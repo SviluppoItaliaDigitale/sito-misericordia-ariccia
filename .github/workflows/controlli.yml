@@ -6,7 +6,7 @@ name: Controlli del sito
 #    dati e le news in uscita, apre le pagine principali online e verifica il
 #    certificato FTPS; il rapporto aggiorna la issue «Stato del sito»;
 #  - su ogni pull request verso main: gli stessi controlli sulla build, senza issue.
-# Script: scripts/controlli/controlla_sito.py (solo libreria standard Python).
+# Script: scripts/controlli/controlla_sito.py (libreria standard Python; PyYAML, già nei runner, per i quiz dell'Academy).
 on:
   workflow_run:
     workflows: ["Pubblica su Aruba (LIVE)"]
@@ -147,6 +147,13 @@ jobs:
         run: |
           python3 scripts/controlli/prova_canali.py --autotest
           python3 scripts/controlli/prova_canali.py
+
+      # Quiz della Misericordia Academy allineati alle schede e alle slide da cui nascono (dal 7/12/2026):
+      # se una scheda o una slide cambia (linee guida nuove, una norma), le domande si ricontrollano e si registrano.
+      - name: Academy, quiz allineati alle fonti
+        run: |
+          python3 scripts/academy/revisione.py --prova
+          python3 scripts/academy/revisione.py
 
       # Video e copertine rifatti prendono un nome nuovo (dal 22/11/2026): restano in cache un mese con lo stesso nome.
       - name: Video sostituiti con lo stesso nome

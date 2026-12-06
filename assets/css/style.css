@@ -1575,6 +1575,9 @@ body.frasario-aperto { overflow: hidden; }
 .academy-riga { display: flex; gap: .75rem; align-items: baseline; justify-content: space-between; }
 .academy-passo a { font-weight: 600; }
 .academy-nota { color: #4a5560; }
+.academy-formato { font-size: .85em; color: #4a5a6a; }
+.academy-fonti { border-left: 4px solid #009FE3; padding-left: 1rem; }
+.academy-fonti ul { font-size: .95rem; margin-bottom: 0; }
 .academy-fatto { white-space: nowrap; font-size: .95rem; flex-shrink: 0; }
 .academy-fatto input { accent-color: var(--mise-ciano-testo); margin-right: .2rem; }
 .academy-avanzamento { font-weight: 600; }
@@ -1601,5 +1604,6 @@ body.frasario-aperto { overflow: hidden; }
   .attestato-percorso { font-size: 15pt; font-weight: 700; margin: 0; }
   .attestato-data { font-size: 11pt; margin-top: 6mm; color: #1d2a3a; }
   .attestato-tel { white-space: nowrap; }
+  .attestato-rif { font-size: 9pt; margin: 0; color: #1d2a3a; }
   .attestato-avviso { font-size: 8.5pt; margin-top: 10mm; color: #1d2a3a; border-top: .3mm solid #c8d3df; padding-top: 3mm; max-width: 155mm; }
 }

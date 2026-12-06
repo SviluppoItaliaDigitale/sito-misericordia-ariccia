@@ -1,2 +1,19 @@
 # Misericordia Academy (6/12/2026): percentuale di risposte giuste per l'attestato di completamento.
 soglia: 80
+# Linee guida di riferimento (7/12/2026): stesse parole della voce «linee-guida-erc-irc-2025» del registro
+# data/dati_da_verificare.yaml. Con una edizione nuova si cambia qui e si ricontrollano schede, slide e quiz
+# (scripts/academy/revisione.py). Le fonti sono quelle delle slide dei corsi (content/slide-corsi.md) e del dossier.
+linee_guida: "linee guida ERC/IRC 2025"
+fonti:
+  - titolo: "Italian Resuscitation Council, Linee guida RCP 2025 (traduzione delle linee guida ERC 2025)"
+    url: "https://www.ircouncil.it/linee-guida-rcp-2025/"
+  - titolo: "IRC 2025, capitolo 4 «BLS adulto»"
+    url: "https://www.ircouncil.it/wp-content/uploads/2026/02/CAPITOLO_4-BLS-ADULTO.pdf"
+  - titolo: "IRC 2025, capitolo 9 «BLS pediatrico»"
+    url: "https://www.ircouncil.it/wp-content/uploads/2026/04/CAPITOLO_9-BLS_PEDIATRICO_02.04.2026.pdf"
+  - titolo: "IRC 2025, capitolo 12 «Primo soccorso»"
+    url: "https://www.ircouncil.it/wp-content/uploads/2026/04/CAPITOLO_12-PRIMO-SOCCORSO_15.04.2026.pdf"
+  - titolo: "Legge 4 agosto 2021, n. 116, art. 3: uso del DAE (Normattiva)"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2021-08-04;116~art3"
+  - titolo: "Le fonti di ogni scheda: dossier «Primo soccorso passo passo»"
+    url: "/dossier/primo-soccorso/"
