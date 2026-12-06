@@ -2,7 +2,7 @@
 
 **Sito:** https://www.misericordia-ariccia.it/ · **Repository:** `sito-misericordia-ariccia` (Hugo 0.154.5, hosting Aruba via FTPS)
 **Verifica del:** 6 dicembre 2026 · **Documento verificato:** `AUDIT_MISERICORDIA_ARICCIA_2026-12-06.md` (audit di un altro assistente, convertito in specifiche)
-**Fase:** sola analisi. Nessuna modifica al sito, nessun merge, nessun deploy.
+**Fase:** analisi; il 6/12/2026 sono stati poi fatti gli interventi che non dipendono da decisioni (§ 8).
 
 ---
 
@@ -81,7 +81,7 @@ Costo: **0** = nessun costo esterno (solo lavoro) · **€** = costo ricorrente 
 | ID | Stato | Evidenza | Criticità | Intervento proposto | P | Fattibilità / costo | Dipendenze | Criterio di verifica |
 |---|---|---|---|---|---|---|---|---|
 | C01 Impatto | PP | `/impatto/`: solo 2025 Banco Alimentare e SCU; la pagina stessa dice «stiamo raccogliendo trasporti, ore donate, volontari» | Mancano i numeri del servizio principale (trasporti, eventi, ore) | File `data/impatto.yaml` per anno, con definizione e fonte di ogni numero; pagina e home leggono da lì; CSV scaricabile | P1 | Alta / 0 | **Numeri dall'associazione** | Ogni numero ha anno, definizione e fonte; home e `/impatto/` coincidono (controllo automatico) |
-| C02 Richiesta trasporto | PP | `prenota.js` apre email o WhatsApp della persona | Dal computer senza programma di posta non parte nulla; nessuna ricevuta | Fase 1: pulsante «copia il testo», messaggio chiaro se l'email non si apre, numero sempre visibile. Fase 2 (facoltativa): invio dal server con PHP su Aruba, minimizzando i dati sanitari | P1 | Fase 1 alta / 0. Fase 2 media / 0 se il piano Aruba ha PHP | Fase 2: decisione privacy (art. 9 GDPR), informativa, verifica del piano Aruba | Prova da browser senza posta configurata: la richiesta si può inviare o copiare; nessun dato sanitario in log |
+| C02 Richiesta trasporto | PP | `prenota.js` apre email o WhatsApp della persona | Nessuna ricevuta per chi invia; l'invio dipende dall'app di posta o da WhatsApp di chi scrive | Fase 1 **già presente** in `prenota.js`: pulsante «📋 Copia il testo», riquadro con il testo da copiare a mano se gli appunti non funzionano, riga di stato letta dagli screen reader, invio anche via WhatsApp. Fase 2 (facoltativa): invio dal server con PHP su Aruba, minimizzando i dati sanitari | P1 | Fase 1 alta / 0. Fase 2 media / 0 se il piano Aruba ha PHP | Fase 2: decisione privacy (art. 9 GDPR), informativa, verifica del piano Aruba | Prova da browser senza posta configurata: la richiesta si può inviare o copiare; nessun dato sanitario in log |
 | C03 Corsi | M | `/servizi/formazione/` senza date | Chi cerca un corso non sa quando ci sarà | `data/corsi.yaml` (data, sede amministrativa, posti, costo), elenco in pagina, dati Event/Course, file .ics, preiscrizione con messaggio precompilato al 328 | P1 | Alta / 0 | Date dei corsi dall'associazione | Un corso in calendario compare in pagina, nel test di Google per i risultati avanzati e nel calendario del telefono |
 | C04 Volontari | PP | assistente guidato già presente | Nessuna conferma di ricezione; nessuna data di incontro | Aggiungere al percorso le date degli incontri informativi (da `data/corsi.yaml`) e le schede «che cosa si fa» per ogni attività | P2 | Alta / 0 | Date degli incontri | Il percorso finisce con un appuntamento concreto |
 | C05 WCAG | PP | dichiarazione 2.1 «ispirata»; axe: 4 pagine con contrasti insufficienti | Dichiarazione senza esiti e senza data | Correggere i contrasti (§4 N3), test con lettori di schermo, dichiarazione su WCAG 2.2 AA con data, metodo ed elenco dei criteri non soddisfatti | P1 | Alta / 0 | Test manuali (in parte possibili con NVDA in macchina virtuale) | axe 0 violazioni su tutte le pagine-tipo; Lighthouse accessibilità 100; dichiarazione datata |
@@ -274,7 +274,7 @@ Ogni fase si chiude con build, controlli del repository, axe e Lighthouse prima/
 2. Dossier primo soccorso: togliere l'animazione dal primo blocco, copertine in WebP, `srcset` sulle news (N4). **Obiettivo: LCP ≤ 2,5 s su tutte le pagine-tipo.**
 3. Orari di apertura in Contatti, nei dati strutturati e nella scheda Google (N6).
 4. Dichiarazione di accessibilità WCAG 2.2 AA con data, metodo ed esiti (C05).
-5. Richiesta trasporto: «copia il testo» e messaggio d'aiuto quando l'email non si apre (C02 fase 1).
+5. ~~Richiesta trasporto: «copia il testo» e messaggio d'aiuto quando l'email non si apre (C02 fase 1).~~ Già presente nel sito (vedi C02).
 6. Calendario dei corsi e degli open day con Event/Course e `.ics` (C03).
 7. Pagina Sostienici: detrazioni, ricevute, lasciti, in memoria, aziende, materiali che servono (C11 fase 1).
 8. Vecchio dominio: mappa 301 pagina per pagina (C10).
@@ -338,9 +338,35 @@ Le stime sono qualitative; i criteri a destra sono misurabili e diventano le pro
 8. **Newsletter:** canale e consenso.
 9. **Portale confratelli:** se esiste già un gestionale.
 
-Tutto il resto della Fase 1 (contrasti, velocità, dichiarazione di accessibilità, «copia il testo», testi di Sostienici, dati strutturati) non dipende da nessuna decisione e si può fare a costo zero.
+10. **PDF del rendiconto 5×1000 del 2024** (`rendicontazione-5x1000-2024.pdf`): contiene il codice fiscale personale della rappresentante legale e l'indirizzo della sede legale (che la regola delle sedi tiene fuori dal sito). Il file non è stato toccato: decidere se sostituirlo con una copia oscurata.
+11. **Lasciti, donazioni in memoria, ricevute per chi dona:** servono le scelte dell'associazione (chi rilascia la ricevuta, come si accettano i lasciti) prima di scriverne.
+
+Tutto il resto della Fase 1 non dipendeva da decisioni: è stato fatto il 6/12/2026 (§ 8).
 
 ### Fonti normative consultate
 - L. 124/2017, art. 1 c. 125 (come modificato dal DL 34/2019): soglia di 10.000 €, scadenza 30 giugno, sanzione 1% con minimo 2.000 €. [ecnews](https://www.ecnews.it/fiscale/in-pratica/guida-agli-adempimenti/aiuti-e-contributi-pubblici-obbligo-di-pubblicazione-entro-il-30-giugno/), [fiscoetasse](https://www.fiscoetasse.com/rassegna-stampa/30792-contributi-pubblici-enti-del-terzo-settore-e-obblighi-informativi-entro-il-30-giugno.html)
 - D.Lgs. 117/2017, art. 14 c. 2: compensi da pubblicare se le entrate superano 100.000 €, anche in forma anonima. [Brocardi](https://www.brocardi.it/codice-terzo-settore/titolo-ii/art14.html), [ecnews](https://www.ecnews.it/fiscale/fisco-e-patrimonio/enti-non-commerciali/ets-obbligo-di-pubblicazione-dei-compensi-sul-sito-internet-anche-in-forma-anonima/)
 - D.Lgs. 117/2017, art. 83 (detrazioni per le erogazioni alle ODV): testo da confermare su Normattiva e con il commercialista prima di pubblicarlo.
+
+---
+
+## 8. Stato degli interventi (aggiornato al 6/12/2026)
+
+Fatti, con una PR per argomento, controlli verdi, squash merge e verifica sul sito pubblicato:
+
+| PR | Che cosa | Esito misurato sul sito pubblicato |
+|---|---|---|
+| #416 | Registro: 9 voci sanitarie scadute ricontrollate sulle fonti (nessuna cambiata); controllo editoriale delle news dell'8 e del 9/12; due citazioni dei Papi corrette («premurosa concretezza» è di Giovanni Paolo II; «celebri “Misericordie”» di Paolo VI), bloccate da `FORME_SBAGLIATE` | Voci scadute: 0 |
+| #417 | Contrasti AA (numeri delle schede, crediti della liturgia, pulsanti secondari), link del piè di pagina con area di 24 px, sottotitolo del dossier senza animazione, copertine dei video in WebP caricate solo vicino allo schermo | Dossier primo soccorso: Lighthouse prestazioni da 72 a 95, LCP da 9,1 s a 2,7 s, peso da 2,3 MB a 408 KB; accessibilità 100 |
+| #418 | Focus da tastiera mai sotto la barra fissa (WCAG 2.4.11); dichiarazione di accessibilità IT/EN a WCAG 2.2 AA con data, metodo, correzioni e limiti («parzialmente conforme») | Prova Shift+Tab: elementi nascosti da 7 su 60 a 0 su 60 |
+| #419 | Dati strutturati: Article con 18 VideoObject nel dossier; PodcastSeries e PodcastEpisode | Validatore Schema.org: 0 errori, 0 avvisi |
+| #420 | Sostienici: detrazione 35% / deduzione 10% per le donazioni a un'ODV (art. 83 D.Lgs. 117/2017, Normattiva) | Online in IT ed EN; voce nel registro dei dati |
+| #421 | Trasparenza: importo percepito accanto a ogni rendiconto del 5×1000 (anni lasciati come nei documenti) | Online |
+| #422 | /news/: copie WebP a 480 e 680 px per l'immagine in evidenza | 60 KB sul telefono, 105 KB sul computer invece di 189 KB |
+
+Restano in attesa delle decisioni del § 7: revisore sanitario umano, documenti di trasparenza, orari, date dei corsi, vecchio dominio, donazione online, invio della richiesta di trasporto dal server, newsletter, portale confratelli, PDF del 5×1000 2024, lasciti e ricevute.
+
+Visti durante i lavori:
+- 55 PDF su 104 non hanno testo leggibile (slide per la proiezione, locandina, statuto e fondi regionali 2022 scansionati): lo dice la dichiarazione di accessibilità; versioni con testo da valutare quando si rifanno le slide.
+- Il 6/12/2026 un deploy è fallito per un errore FTP di Aruba («425 Rejected data connection»); rieseguito, è passato. Rientra nella misura degli errori del server (N5).
+
