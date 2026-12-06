@@ -3,10 +3,11 @@ title: "I Papi e le Misericordie: il nuovo dossier"
 titoloSeo: "I Papi e le Misericordie, da Clemente VII a Leone XIV | Dossier"
 date: 2026-12-09
 canale: "approfondimenti"
+controllo_editoriale: "2026-12-06"
 slug: "dossier-i-papi-e-le-misericordie"
 description: "Un futuro Papa tra i Capi di Guardia di Firenze, l'Angelus di Paolo VI, le udienze di Giovanni Paolo II, Benedetto XVI, Francesco e Leone XIV: le parole dei Papi per le Misericordie, dai testi ufficiali della Santa Sede."
 immagine: "/img/news/dossier-papi-grafica.jpg"
-social_testo: "🕊️ Nuovo dossier: I Papi e le Misericordie. Lo sapevi che nel 1726 un cardinale fiorentino entrò tra i Capi di Guardia della Misericordia di Firenze e quattro anni dopo divenne Papa Clemente XII? In quarant'anni cinque udienze dedicate solo alle Misericordie, e cinque parole che le raccontano: «civiltà dell'amore» (Giovanni Paolo II), «premurosa concretezza», «vangelo vissuto» (Benedetto XVI), «dare il cuore ai miseri» (Francesco), «camminare con» (Leone XIV).\n\nFoto: Korea.net / Jeon Han, CC BY-SA 2.0, Wikimedia Commons."
+social_testo: "🕊️ Nuovo dossier: I Papi e le Misericordie. Lo sapevi che nel 1726 un cardinale fiorentino entrò tra i Capi di Guardia della Misericordia di Firenze e quattro anni dopo divenne Papa Clemente XII? In quarant'anni cinque udienze dedicate alle Misericordie, e cinque parole che le raccontano: «civiltà dell'amore» e «premurosa concretezza» (Giovanni Paolo II), «vangelo vissuto» (Benedetto XVI), «dare il cuore ai miseri» (Francesco), «camminare con» (Leone XIV).\n\nFoto: Korea.net / Jeon Han, CC BY-SA 2.0, Wikimedia Commons."
 italianoSemplice: |
   **Abbiamo pubblicato un nuovo dossier sui Papi che hanno incontrato le Misericordie.**
 
@@ -21,7 +22,7 @@ Le Misericordie sono confraternite di laici, ma il loro legame con i Papi è ant
 
 - **1525**: Clemente VII concede alla Misericordia di Firenze la chiesa di San Cristoforo.
 - **1726**: il cardinale Lorenzo Corsini, futuro **Clemente XII**, entra tra i Capi di Guardia.
-- **1969**: Paolo VI saluta all'Angelus «le celebri Misericordie».
+- **1969**: Paolo VI saluta all'Angelus la Confederazione delle «celebri “Misericordie”».
 - **1986 e 1996**: le udienze di **Giovanni Paolo II**.
 - **2007**: Benedetto XVI e il «vangelo vissuto».
 - **2014**: Francesco, «dare il cuore ai miseri».
