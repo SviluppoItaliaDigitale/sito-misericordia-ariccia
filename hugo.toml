@@ -149,6 +149,11 @@ enableGitInfo = true
     parent = "servizi"
     weight = 5
   [[menus.main]]
+    name = "Misericordia Academy"
+    pageRef = "/academy"
+    parent = "servizi"
+    weight = 6
+  [[menus.main]]
     name = "Primo soccorso"
     pageRef = "/primo-soccorso"
     weight = 22

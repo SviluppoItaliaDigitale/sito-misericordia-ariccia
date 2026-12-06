@@ -302,6 +302,7 @@
   <!-- Motore animazioni: GSAP + ScrollTrigger + SplitText + particelle (auto-ospitati), un solo file -->
   <script src="{{ $b.anim.RelPermalink }}" defer></script>
   {{ if eq .Type "dossier" }}<script src="{{ $b.dossierJs.RelPermalink }}" defer></script>{{ end }}
+  {{ if eq .Section "academy" }}{{ $ac := resources.Get "js/academy.js" | minify | fingerprint "sha256" }}<script src="{{ $ac.RelPermalink }}" defer></script>{{ end }}
   {{ if eq .Section "strumenti" }}{{ $st := resources.Get "js/strumenti.js" | minify | fingerprint "sha256" }}<script src="{{ $st.RelPermalink }}" defer></script>{{ end }}
 </body>
 </html>
