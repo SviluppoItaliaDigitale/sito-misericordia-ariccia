@@ -1560,3 +1560,7 @@ body.frasario-aperto { overflow: hidden; }
   .checklist-stampa, .frasario-lingue, .metronomo, .argomento-altri { display: none !important; }
   .checklist-gruppo { break-inside: avoid; border-color: #999; }
 }
+/* Pagina dell'impatto: come si conta ogni numero (6/12/2026) */
+.impatto-metodo dt { margin-top: 1rem; font-weight: 700; color: #003F85; }
+.impatto-metodo dd { margin: .25rem 0 0; padding-left: .75rem; border-left: 3px solid #009FE3; }
+.impatto-etichetta { font-weight: 600; }

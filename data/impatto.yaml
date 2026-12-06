@@ -1,0 +1,66 @@
+# I numeri dell'impatto della Misericordia di Ariccia (6/12/2026), una sola fonte per tutto il sito:
+# /impatto/ (IT ed EN), /trasparenza/ (IT ed EN), fascia dei numeri della home e il CSV /impatto/impatto.csv.
+# Solo numeri già pubblicati e confermati dall'associazione. Ogni anno nuovo si aggiunge in testa ad «anni»
+# (e nel registro dei dati: voce impatto-AAAA). Un numero cambia solo qui.
+anni:
+  - anno: 2025
+    voci:
+      - id: persone-aiuti-alimentari
+        valore: 96
+        unita: "persone"
+        unita_en: "people"
+        it: "in condizione di grave deprivazione sostenute con aiuti alimentari e misure di accompagnamento (Programma Nazionale Inclusione, con il Banco Alimentare del Lazio)"
+        en: "living in severe deprivation supported with food aid and accompanying measures (Programma Nazionale Inclusione, the National Inclusion Programme, together with the Banco Alimentare del Lazio food bank)"
+        definizione: "Persone in condizione di grave deprivazione sostenute nell'anno con aiuti alimentari e misure di accompagnamento, come Organizzazione Partner Territoriale del Banco Alimentare del Lazio."
+        fonte: "Dato interno dell'associazione / Banco Alimentare del Lazio (PN Inclusione 2021-2027)"
+      - id: alimenti-distribuiti
+        valore: 2.61
+        unita: "tonnellate"
+        unita_en: "tonnes"
+        it: "di alimenti distribuiti"
+        en: "of food distributed"
+        definizione: "Alimenti distribuiti nell'anno, in tonnellate."
+        fonte: "Dato interno dell'associazione / Banco Alimentare del Lazio (PN Inclusione 2021-2027)"
+      - id: pacchi-pn-inclusione
+        valore: 239
+        unita: "pacchi alimentari"
+        unita_en: "food parcels"
+        it: "finanziati dal PN Inclusione"
+        en: "funded by the National Inclusion Programme"
+        definizione: "Pacchi alimentari finanziati nell'anno dal Programma Nazionale Inclusione 2021-2027."
+        fonte: "Dato interno dell'associazione / Banco Alimentare del Lazio (PN Inclusione 2021-2027)"
+      - id: giovani-scu
+        valore: 3
+        unita: "giovani"
+        unita_en: "young people"
+        it: "del Servizio Civile Universale in servizio accanto alle persone fragili (ciclo 2025-2026, concluso a giugno 2026)"
+        en: "from the Universal Civil Service serving alongside vulnerable people (2025-2026 cycle, completed in June 2026)"
+        definizione: "Giovani del Servizio Civile Universale in servizio con la Misericordia nel ciclo 2025-2026."
+        fonte: "Dato interno dell'associazione"
+storici:
+  - id: anno-fondazione
+    valore: 1994
+    prima: "Dal"
+    prima_en: "Since"
+    it: "al fianco della comunità di Ariccia e dei Castelli Romani"
+    en: "alongside the community of Ariccia and the Castelli Romani"
+    definizione: "Anno di inizio dell'attività della Confraternita."
+    fonte: "Dato interno dell'associazione"
+  - id: ambulanze-tipo-a
+    valore: 2
+    unita: "ambulanze"
+    unita_en: "type-A ambulances"
+    it: "di tipo A e mezzi attrezzati per il trasporto di persone con disabilità"
+    en: "and vehicles equipped to transport people with disabilities"
+    definizione: "Ambulanze di tipo A (soccorso, secondo il DM 553/1987)."
+    fonte: "Dato interno dell'associazione"
+  - id: giovani-scu-dal-2015
+    valore: 35
+    prima: "oltre"
+    prima_en: "more than"
+    unita: "giovani in Servizio Civile"
+    unita_en: "young people in the Universal Civil Service"
+    it: "accolti dal 2015, tra tutti i bandi"
+    en: "welcomed since 2015, across all calls"
+    definizione: "Giovani in Servizio Civile accolti dal 2015 in tutti i bandi; «oltre» perché il numero è un minimo."
+    fonte: "Dato interno dell'associazione"

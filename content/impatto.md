@@ -19,19 +19,22 @@ Il bene si misura male, ma si racconta con onestà. In questa pagina raccogliamo
 
 ## Anno 2025
 
-- **96 persone** in condizione di grave deprivazione sostenute con aiuti alimentari e misure di accompagnamento (Programma Nazionale Inclusione, con il Banco Alimentare del Lazio)
-- **2,61 tonnellate** di alimenti distribuiti
-- **239 pacchi alimentari** finanziati dal PN Inclusione
-- **3 giovani** del Servizio Civile Universale in servizio accanto alle persone fragili (ciclo 2025-2026, concluso a giugno 2026)
+{{< impatto anno="2025" >}}
+
 - **Assistenze sanitarie** a manifestazioni, gare e saggi del territorio, e trasporti sanitari e sociali con i nostri mezzi — i racconti sono nelle [news](/news/)
 
 ## Da più di trent'anni
 
-- **Dal 1994** al fianco della comunità di Ariccia e dei Castelli Romani
-- **2 ambulanze** di tipo A e mezzi attrezzati per il trasporto di persone con disabilità
+{{< impatto storici="si" >}}
+
 - **Interventi nelle emergenze nazionali**: Versilia (1996), Marche (1997), L'Aquila (2009), Amatrice (2016), pandemia di Covid-19
-- **Giovani in Servizio Civile** accolti dal 2015: oltre **35** tra tutti i bandi
 - Ogni anno **corsi di Primo Soccorso e BLSD** aperti alla cittadinanza
+
+## Come contiamo
+
+Per ogni numero, qui sotto, che cosa conta e da dove viene. Sono dati interni dell'associazione; i rendiconti annuali sono depositati al RUNTS e i documenti ufficiali sono nella sezione [Trasparenza](/trasparenza/). Gli stessi numeri si possono scaricare in un file CSV, da aprire con un foglio di calcolo.
+
+{{< impatto metodo="si" >}}
 
 > Questa pagina crescerà: stiamo raccogliendo anche i numeri di trasporti, ore donate e volontari attivi, per raccontare l'impatto in modo sempre più completo. I documenti ufficiali sono nella sezione [Trasparenza](/trasparenza/).
 
