@@ -14,6 +14,13 @@ name: Sito raggiungibile (ogni ora)
 # run rossa a ogni giro sarebbe solo rumore (guasti.md, punto 1). Non rilancia
 # il deploy: se il server non risponde, ripubblicare gli stessi file non serve;
 # un 404 su una pagina lo vede già il controllo dei link.
+#
+# Misura degli errori del server (dal 6/12/2026 al 6/1/2027, punto N5 del piano
+# dopo l'audit): ogni tentativo sulla home (data, codice, uscita di curl, tempo)
+# va in misure/sito-raggiungibile.csv nel ramo `misure`, che non pubblica il
+# sito; scripts/controlli/misura_sito.py ne fa il riepilogo, anche nel
+# riassunto di ogni run. Dopo il 6/1/2027: se gli errori al primo tentativo
+# superano lo 0,1%, assistenza Aruba o una CDN gratuita (decide Alessandro).
 on:
   schedule:
     - cron: "37 * * * *"
@@ -21,6 +28,7 @@ on:
 
 permissions:
   issues: write
+  contents: write
 
 concurrency:
   group: sito-raggiungibile
@@ -38,17 +46,21 @@ jobs:
         id: check
         run: |
           STATO="ko"; DETTAGLIO=""
+          echo "data_utc,giro,tentativo,home_codice,home_curl,tempo_s,robots_codice" > misura.csv
           # 3 tentativi: i 503 intermittenti sono l'anti-bot di Aruba
           for i in 1 2 3; do
             # Conta anche l'uscita di curl: un 200 con la risposta troncata o
             # bloccata a metà (uscita 18, 28...) non è un sito che funziona.
             rm -f home.html
             HOME_ESITO=0; ROBOTS_ESITO=0
-            HOME_CODICE=$(curl -sL -o home.html -w '%{http_code}' --max-time 30 "$SITO/") || HOME_ESITO=$?
+            ORA=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+            HOME_RISP=$(curl -sL -o home.html -w '%{http_code} %{time_total}' --max-time 30 "$SITO/") || HOME_ESITO=$?
+            HOME_CODICE="${HOME_RISP%% *}"; HOME_TEMPO="${HOME_RISP##* }"
             ROBOTS_CODICE=$(curl -sL -o /dev/null -w '%{http_code}' --max-time 30 "$SITO/robots.txt") || ROBOTS_ESITO=$?
             HTTP_CODICE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "http://www.misericordia-ariccia.it/" || true)
             DETTAGLIO="home HTTPS: $HOME_CODICE (curl $HOME_ESITO), robots.txt: $ROBOTS_CODICE (curl $ROBOTS_ESITO), HTTP (proxy Aruba): $HTTP_CODICE"
             echo "Tentativo $i: $DETTAGLIO"
+            echo "$ORA,$GITHUB_RUN_ID,$i,$HOME_CODICE,$HOME_ESITO,$HOME_TEMPO,$ROBOTS_CODICE" >> misura.csv
             if [ "$HOME_ESITO" = "0" ] && [ "$ROBOTS_ESITO" = "0" ] \
                && [ "$HOME_CODICE" = "200" ] && [ "$ROBOTS_CODICE" = "200" ] \
                && grep -q 'Misericordia' home.html; then
@@ -58,6 +70,28 @@ jobs:
           done
           echo "stato=$STATO" >> "$GITHUB_OUTPUT"
           echo "dettaglio=$DETTAGLIO" >> "$GITHUB_OUTPUT"
+
+      - name: Registra la misura (ramo misure, non pubblica il sito)
+        if: always() && hashFiles('misura.csv') != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          git clone -q --depth 1 --branch misure "https://x-access-token:${GH_TOKEN}@github.com/$GITHUB_REPOSITORY.git" registro 2>/dev/null \
+            || { git clone -q --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/$GITHUB_REPOSITORY.git" registro; git -C registro checkout -q --orphan misure; git -C registro rm -rq .; }
+          mkdir -p registro/misure
+          F=registro/misure/sito-raggiungibile.csv
+          [ -f "$F" ] || head -1 misura.csv > "$F"
+          tail -n +2 misura.csv >> "$F"
+          curl -sL --max-time 30 -o misura_sito.py "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/scripts/controlli/misura_sito.py" || true
+          [ -s misura_sito.py ] && python3 misura_sito.py "$F" >> "$GITHUB_STEP_SUMMARY" || true
+          cd registro
+          git config user.name "Alessandro Cuollo"
+          git config user.email "65465537+SviluppoItaliaDigitale@users.noreply.github.com"
+          git add misure/sito-raggiungibile.csv
+          git commit -qm "Misura del sito: $(date -u '+%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3; do git push -q origin misure && break; git pull -q --rebase origin misure; done
 
       - name: Issue di segnalazione (si chiude da sola)
         env:
