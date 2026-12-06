@@ -53,6 +53,8 @@
       <ol class="list-unstyled bb-domande">
         {{- range $i, $q := . }}
         {{- if not (index $nelPercorso $q.scheda) }}{{ errorf "academy %s: la domanda %d viene dalla scheda %q, che non è fra i passi" $slug (add $i 1) $q.scheda }}{{ end }}
+        {{- /* Niente domande al negativo: la spiegazione mette in grassetto e in verde la risposta giusta, che sarebbe il gesto da non fare (revisione sanitaria del 6/12/2026). */ -}}
+        {{- if findRE `\bNON\b|\b[Nn]on devi\b` $q.domanda }}{{ errorf "academy %s: la domanda %d è al negativo; riscrivila in positivo" $slug (add $i 1) }}{{ end }}
         {{- if or (lt $q.giusta 0) (ge $q.giusta (len $q.risposte)) }}{{ errorf "academy %s: la domanda %d ha giusta=%d fuori dalle risposte" $slug (add $i 1) $q.giusta }}{{ end }}
         <li class="bb-domanda" data-giusta="{{ $q.giusta }}">
           <fieldset>

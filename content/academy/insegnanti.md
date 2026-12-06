@@ -64,17 +64,17 @@ quiz:
     giusta: 1
     perche: "Si chiama il **112** se perde conoscenza, vomita più volte, è confuso o molto assonnato, ha convulsioni, vede male o ha un braccio o una gamba deboli."
   - scheda: "convulsioni"
-    domanda: "Un alunno ha una crisi convulsiva. Dopo quanto tempo, se non finisce, chiami il 112?"
-    risposte: ["Dopo 5 minuti", "Dopo mezz'ora", "Non serve mai chiamare"]
+    domanda: "Un alunno ha una crisi convulsiva. Quando chiami il 112?"
+    risposte: ["Se dura più di 5 minuti; subito se è la prima crisi, se si è ferito o nel dubbio", "Solo se dura più di mezz'ora", "Non serve mai chiamare"]
     giusta: 0
     perche: "Si guarda l'ora: **se dura più di 5 minuti** si chiama il 112. Lo si chiama anche se è la prima crisi, se si è ferito, se le crisi si ripetono o se non si riprende, e nel dubbio."
   - scheda: "svenimento"
     domanda: "Un alunno sviene durante la corsa in palestra. Perché è importante chiamare il 112?"
     risposte: ["Non è importante: è solo stanchezza", "Perché uno svenimento durante uno sforzo non va mai sottovalutato", "Solo se lo chiedono i genitori"]
     giusta: 1
-    perche: "Uno svenimento **durante uno sforzo**, con dolore al petto o palpitazioni, non si sottovaluta: si chiama il **112**."
+    perche: "Uno svenimento **durante uno sforzo**, oppure con dolore al petto o palpitazioni, non si sottovaluta: si chiama il **112**."
 ---
 
 Un percorso per **insegnanti, educatori e allenatori**: le emergenze che possono capitare in classe, in mensa, in palestra o in gita. Alla fine trovi i materiali per parlarne con gli alunni e il quiz di ripasso.
 
-La [legge 116 del 2021](/bambini-e-scuole/) prevede che la formazione al primo soccorso a scuola comprenda la rianimazione di base, l'uso del defibrillatore e le manovre contro il soffocamento, anche per docenti e personale. Le manovre si imparano davvero solo con le mani, sul manichino: per i corsi BLSD rivolti al personale scolastico [contattaci](/servizi/formazione/).
+La [legge 116 del 2021](/bambini-e-scuole/) prevede che la formazione al primo soccorso degli studenti comprenda la rianimazione di base, l'uso del defibrillatore e le manovre contro il soffocamento, con attenzione all'età, anche per docenti e personale. Le manovre si imparano davvero solo con le mani, sul manichino: per i corsi BLSD rivolti al personale scolastico [contattaci](/servizi/formazione/).

@@ -62,13 +62,13 @@ quiz:
     perche: "Acqua corrente fresca, non ghiacciata, per **almeno 20 minuti**. Niente ghiaccio, burro, olio o creme. In un bambino, chiama il **112**."
   - scheda: "trauma-cranico"
     domanda: "Durante una partita tuo figlio prende un colpo alla testa, ha un po' di mal di testa ma dice di stare bene. Che cosa fai?"
-    risposte: ["Lo fai fermare, non torna a giocare quel giorno, lo fa vedere un medico e non resta solo nelle ore dopo", "Lo lasci finire la partita se se la sente", "Gli dai una caramella e lo rimandi in campo"]
+    risposte: ["Lo fai fermare, non torna a giocare quel giorno, lo fai vedere da un medico e non resta solo nelle ore dopo", "Lo lasci finire la partita se se la sente", "Gli dai una caramella e lo rimandi in campo"]
     giusta: 0
     perche: "Dopo un colpo alla testa la persona si **ferma subito**, non torna a giocare lo stesso giorno, va fatta vedere da un medico anche se sembra stare bene e non si lascia sola nelle ore successive."
   - scheda: "convulsioni"
-    domanda: "Durante una crisi convulsiva, che cosa NON devi fare?"
-    risposte: ["Fare spazio intorno", "Mettere qualcosa in bocca", "Guardare l'ora"]
-    giusta: 1
+    domanda: "Durante una crisi convulsiva, che cosa fai?"
+    risposte: ["Fai spazio intorno, metti qualcosa di morbido sotto la testa e guardi l'ora", "Le metti qualcosa in bocca per non farle mordere la lingua", "Le tieni fermi braccia e gambe"]
+    giusta: 0
     perche: "Non si mette **niente in bocca**, né dita né oggetti né acqua, e non si trattengono i movimenti. Si fa spazio, si mette qualcosa di morbido sotto la testa e si guarda l'ora: se dura più di 5 minuti, 112."
 ---
 

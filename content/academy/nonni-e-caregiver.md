@@ -41,9 +41,9 @@ quiz:
     giusta: 0
     perche: "Mani al centro del torace, braccia tese: si comprime **5-6 cm, 100-120 volte al minuto**, con meno interruzioni possibili, finché arrivano i soccorsi."
   - scheda: "rianimazione"
-    domanda: "Una persona non risponde e non respira normalmente. Hai chiamato il 112: che cosa NON devi fare?"
-    risposte: ["Farti portare un defibrillatore", "Iniziare le compressioni", "Fermarti a cercare il polso"]
-    giusta: 2
+    domanda: "Una persona non risponde e non respira normalmente. Hai chiamato il 112 e ti fai portare il defibrillatore: che cosa fai intanto?"
+    risposte: ["Comprimi subito al centro del torace, senza fermarti a cercare il polso", "Cerchi il polso per un minuto prima di iniziare", "Aspetti il defibrillatore senza toccarla"]
+    giusta: 0
     perche: "Non ci si ferma a cercare il polso: si chiama il **112** con il vivavoce, ci si fa portare il **DAE** e si comprime il torace."
   - scheda: "ipoglicemia"
     domanda: "Una persona con il diabete è sudata, trema ed è un po' confusa, ma è sveglia e deglutisce. Che cosa le dai?"
@@ -61,10 +61,10 @@ quiz:
     giusta: 0
     perche: "Chi ha battuto la testa e prende **anticoagulanti** va visto **subito in pronto soccorso**, anche se sembra stare bene, e non va lasciato solo nelle ore successive."
   - scheda: "freddo"
-    domanda: "Una persona molto infreddolita, sveglia, è al riparo. Che cosa NON le dai?"
-    risposte: ["Coperte asciutte, anche sulla testa", "Una bevanda calda e zuccherata", "Un bicchierino di alcol per scaldarsi"]
-    giusta: 2
-    perche: "**Niente alcol**: fa perdere ancora più calore. Sì a coperte asciutte e, se è sveglia e deglutisce, a una bevanda calda e zuccherata."
+    domanda: "Una persona molto infreddolita, sveglia, è al riparo. Come la aiuti?"
+    risposte: ["Coperte asciutte, anche sulla testa, e se deglutisce una bevanda calda e zuccherata", "Un bicchierino di alcol per scaldarla", "La lasci riposare con i vestiti bagnati"]
+    giusta: 0
+    perche: "Se pensi che sia in ipotermia chiama il **112**. Togli i vestiti bagnati. **Niente alcol**: fa perdere ancora più calore. Sì a coperte asciutte e, se è sveglia e deglutisce, a una bevanda calda e zuccherata."
   - scheda: "monossido"
     domanda: "In casa tutti avete mal di testa e nausea e c'è la stufa accesa. Che cosa fai?"
     risposte: ["Esci subito all'aria aperta e chiami il 112", "Cerchi la perdita annusando l'aria", "Prendi un'aspirina e vai a letto"]
