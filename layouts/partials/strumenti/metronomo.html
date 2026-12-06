@@ -1,0 +1,18 @@
+{{- /* T02 Metronomo RCP (6/12/2026): un battito ogni 60/110 secondi (in mezzo all'intervallo 100–120 delle linee
+     guida, con scelta fra 100, 110 e 120), suono e lampeggio, conteggio fino a 30. Web Audio nel browser,
+     nessun file audio. Senza JavaScript resta il testo della pagina. */ -}}
+<div class="metronomo" data-metronomo hidden>
+  <div class="metronomo-cerchio" data-battito aria-hidden="true"><span data-conta>0</span></div>
+  <p class="metronomo-stato" aria-live="polite" data-stato>Fermo</p>
+  <div class="metronomo-comandi">
+    <button type="button" class="btn btn-giallo btn-lg senza-freccia" data-avvia aria-pressed="false">▶ Avvia</button>
+    <fieldset class="metronomo-ritmo">
+      <legend>Ritmo (compressioni al minuto)</legend>
+      <label><input type="radio" name="ritmo" value="100"> 100</label>
+      <label><input type="radio" name="ritmo" value="110" checked> 110</label>
+      <label><input type="radio" name="ritmo" value="120"> 120</label>
+    </fieldset>
+    <label class="metronomo-suono"><input type="checkbox" data-suono checked> Suono</label>
+  </div>
+</div>
+<noscript><p class="avviso-emergenza rounded p-3">Il metronomo ha bisogno di JavaScript. Il ritmo giusto è quello di molte canzoni: da 100 a 120 colpi al minuto, quasi due al secondo.</p></noscript>
