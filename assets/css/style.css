@@ -1564,3 +1564,42 @@ body.frasario-aperto { overflow: hidden; }
 .impatto-metodo dt { margin-top: 1rem; font-weight: 700; color: #003F85; }
 .impatto-metodo dd { margin: .25rem 0 0; padding-left: .75rem; border-left: 3px solid #009FE3; }
 .impatto-etichetta { font-weight: 600; }
+
+/* Misericordia Academy (6/12/2026): percorsi, passi e attestato di completamento */
+.academy-pubblico { font-weight: 700; color: var(--mise-ciano-testo); margin-bottom: .25rem; }
+.pagina-testata .academy-pubblico { color: inherit; opacity: .9; }
+.academy-dati { font-size: .9rem; color: #4a5560; }
+.academy-stato { font-weight: 600; margin-bottom: .5rem; }
+.academy-elenco { padding-left: 2rem; }
+.academy-passo { padding: .45rem 0; border-bottom: 1px solid #e3e8ed; }
+.academy-riga { display: flex; gap: .75rem; align-items: baseline; justify-content: space-between; }
+.academy-passo a { font-weight: 600; }
+.academy-nota { color: #4a5560; }
+.academy-fatto { white-space: nowrap; font-size: .95rem; flex-shrink: 0; }
+.academy-fatto input { accent-color: var(--mise-ciano-testo); margin-right: .2rem; }
+.academy-avanzamento { font-weight: 600; }
+.academy-sblocco { max-width: 28rem; }
+.attestato { display: none; }
+@font-face { font-family: "Montserrat Attestato"; src: url("/kit/comune/montserrat-latin.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@media print {
+  body.stampa-attestato > *:not(.attestato) { display: none !important; }
+  body.stampa-attestato { background: #fff !important; }
+  body.stampa-attestato .attestato { display: block; position: relative; width: 190mm; height: 270mm; margin: 0 auto; font-family: "Montserrat Attestato", Montserrat, sans-serif; color: #003F85; }
+  .attestato-cornice { position: absolute; inset: 0; border: 2.5mm solid #003F85; outline: .6mm solid #FCEB0C; outline-offset: -3.6mm; overflow: hidden; }
+  .attestato-cornice span { position: absolute; font-size: 5pt; line-height: 1; color: #6f8fb5; white-space: nowrap; letter-spacing: .02em; }
+  .attestato-cornice span:nth-child(1) { top: 4.5mm; left: 6mm; right: 6mm; overflow: hidden; }
+  .attestato-cornice span:nth-child(2) { bottom: 4.5mm; left: 6mm; right: 6mm; overflow: hidden; }
+  .attestato-cornice span:nth-child(3), .attestato-cornice span:nth-child(4) { top: 6mm; bottom: 6mm; writing-mode: vertical-rl; overflow: hidden; }
+  .attestato-cornice span:nth-child(3) { left: 4.5mm; transform: rotate(180deg); }
+  .attestato-cornice span:nth-child(4) { right: 4.5mm; }
+  .attestato-corpo { position: absolute; inset: 18mm 16mm; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4mm; }
+  .attestato-logo { width: 26mm; height: auto; }
+  .attestato-ente { font-size: 20pt; font-weight: 700; margin: 0; }
+  .attestato-tit { font-size: 26pt; font-weight: 800; margin: 6mm 0 2mm; text-transform: uppercase; letter-spacing: .04em; }
+  .attestato-testo { font-size: 12pt; margin: 0; color: #1d2a3a; max-width: 150mm; }
+  .attestato-testo strong { font-size: 18pt; display: block; margin: 3mm 0; color: #003F85; border-bottom: .4mm solid #FCEB0C; padding-bottom: 1mm; }
+  .attestato-percorso { font-size: 15pt; font-weight: 700; margin: 0; }
+  .attestato-data { font-size: 11pt; margin-top: 6mm; color: #1d2a3a; }
+  .attestato-tel { white-space: nowrap; }
+  .attestato-avviso { font-size: 8.5pt; margin-top: 10mm; color: #1d2a3a; border-top: .3mm solid #c8d3df; padding-top: 3mm; max-width: 155mm; }
+}
