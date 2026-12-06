@@ -1,0 +1,40 @@
+{{- /* T22 Frasario sullo schermo (6/12/2026). Le frasi si leggono dal Frasario di emergenza del kit italiano L2
+     (static/kit/italiano-l2/02-frasario-emergenza.html): una sola fonte, nessuna traduzione nuova. Se la scheda
+     cambia, lo strumento cambia con lei; se la struttura delle tabelle cambia, il build si ferma.
+     Senza JavaScript si vedono tutte le lingue; con JavaScript si sceglie la lingua e si tocca una frase per
+     mostrarla grande, da far leggere a chi si sta aiutando. */ -}}
+{{- $src := readFile "static/kit/italiano-l2/02-frasario-emergenza.html" -}}
+{{- $lingue := slice (dict "c" "en" "n" "English") (dict "c" "fr" "n" "Français") (dict "c" "es" "n" "Español") (dict "c" "ar" "n" "العربية") (dict "c" "uk" "n" "Українська") (dict "c" "ro" "n" "Română") -}}
+{{- $gruppi := findRESubmatch `(?s)<h2>([^<]+)</h2>\s*<table>(.*?)</table>` $src -}}
+{{- if lt (len $gruppi) 3 }}{{ errorf "frasario: struttura del Frasario cambiata (%d gruppi)" (len $gruppi) }}{{ end -}}
+{{- $righe := findRE `<tr><td class="it">(.*?)</td><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td><td class="ar">(.*?)</td><td class="uk">(.*?)</td><td>(.*?)</td></tr>` $src -}}
+{{- if ne (len $righe) (len (findRE `<tr><td class="it">` $src)) }}{{ errorf "frasario: %d frasi lette su %d nel Frasario" (len $righe) (len (findRE `<tr><td class="it">` $src)) }}{{ end -}}
+<div class="frasario" data-frasario>
+  <div class="frasario-lingue" role="group" aria-label="Lingua di chi stai aiutando" hidden>
+    <span>Lingua:</span>
+    {{- range $lingue }}
+    <button type="button" class="btn btn-sm frasario-lingua" data-lingua="{{ .c }}" lang="{{ .c }}" aria-pressed="false">{{ .n }}</button>
+    {{- end }}
+  </div>
+  {{- range $gruppi }}
+  <section class="frasario-gruppo">
+    <h2>{{ index . 1 | htmlUnescape }}</h2>
+    <ul class="frasario-frasi">
+      {{- range findRESubmatch `<tr><td class="it">(.*?)</td><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td><td class="ar">(.*?)</td><td class="uk">(.*?)</td><td>(.*?)</td></tr>` (index . 2) }}
+      {{- $r := . }}
+      <li class="frasario-frase">
+        <span class="frasario-it" lang="it">{{ index $r 1 | safeHTML }}</span>
+        {{- range $i, $l := $lingue }}
+        <span class="frasario-tr" lang="{{ $l.c }}"{{ if eq $l.c "ar" }} dir="rtl"{{ end }} data-l="{{ $l.c }}">{{ index $r (add $i 2) | safeHTML }}</span>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+  <div class="frasario-grande" data-grande hidden role="dialog" aria-modal="true" aria-label="Frase da mostrare">
+    <p class="frasario-grande-tr" data-grande-tr></p>
+    <p class="frasario-grande-it" lang="it" data-grande-it></p>
+    <button type="button" class="btn btn-giallo btn-lg senza-freccia" data-chiudi>Chiudi</button>
+  </div>
+</div>

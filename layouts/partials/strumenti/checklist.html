@@ -1,0 +1,16 @@
+{{- /* Checklist da spuntare sul telefono o da stampare (6/12/2026, T12 e T18). Front matter `gruppi`
+     [{titolo, voci: [testo markdown]}]. Le spunte restano solo nella pagina aperta: niente salvataggi né invii.
+     In stampa escono le caselle vuote (stile @media print in style.css). */ -}}
+<div class="checklist">
+  <p class="checklist-stampa"><button type="button" class="btn btn-ciano senza-freccia" data-stampa hidden>🖨 Stampa la checklist</button></p>
+  {{- range $i, $g := .Params.gruppi }}
+  <fieldset class="checklist-gruppo">
+    <legend>{{ $g.titolo }}</legend>
+    <ul>
+      {{- range $j, $v := $g.voci }}
+      <li><label><input type="checkbox"> <span>{{ $v | markdownify }}</span></label></li>
+      {{- end }}
+    </ul>
+  </fieldset>
+  {{- end }}
+</div>

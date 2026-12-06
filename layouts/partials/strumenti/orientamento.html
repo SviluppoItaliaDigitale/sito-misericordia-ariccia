@@ -1,0 +1,10 @@
+{{- /* T06 Orientamento (6/12/2026): una domanda per riga, la risposta si apre sotto (details, senza JavaScript).
+     Le risposte rimandano a numeri e pagine che il sito ha già: front matter `scelte` [{domanda, risposta}]. */ -}}
+<div class="orienta">
+  {{- range .Params.scelte }}
+  <details class="orienta-voce{{ with .classe }} orienta-{{ . }}{{ end }}">
+    <summary>{{ .domanda }}</summary>
+    <div class="orienta-risposta">{{ .risposta | markdownify }}</div>
+  </details>
+  {{- end }}
+</div>

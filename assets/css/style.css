@@ -1511,3 +1511,52 @@ html.aula-aperta .barra-lettura, html.aula-aperta #torna-su, html.aula-aperta #w
 .argomento-voci li { border-left: 3px solid var(--mise-ciano-testo); padding: .2rem 0 .2rem .8rem; }
 .argomento-voci a { font-weight: 600; }
 .argomento-voci span { display: block; font-size: .95rem; color: #4a5568; }
+
+/* Strumenti (6/12/2026) */
+.orienta { display: grid; gap: .7rem; max-width: 52rem; }
+.orienta-voce { background: #fff; border: 2px solid var(--mise-ciano-testo); border-radius: 8px; }
+.orienta-voce > summary { padding: .9rem 1.1rem; font-weight: 600; color: var(--mise-navy); cursor: pointer; font-size: 1.08rem; }
+.orienta-voce[open] > summary { border-bottom: 1px solid #d5dde8; }
+.orienta-urgente { border-color: #b3261e; }
+.orienta-urgente > summary { color: #b3261e; }
+.orienta-risposta { padding: .9rem 1.1rem; }
+.orienta-risposta p:last-child { margin-bottom: 0; }
+.frasario-lingue { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1.5rem; position: sticky; top: 5.5rem; background: #f5f8fb; padding: .6rem 0; z-index: 5; }
+.frasario-lingua { border: 2px solid var(--mise-ciano-testo); background: #fff; color: var(--mise-navy); font-weight: 600; }
+.frasario-lingua[aria-pressed="true"] { background: var(--mise-navy); border-color: var(--mise-navy); color: #fff; }
+.frasario-frasi { list-style: none; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.frasario-frase { background: #fff; border: 1px solid #d5dde8; border-radius: 8px; padding: .7rem 1rem; display: flex; flex-direction: column; gap: .2rem; }
+.frasario-it { font-weight: 700; color: var(--mise-navy); }
+.frasario-attivo .frasario-tr { display: none; font-size: 1.1rem; }
+.frasario-attivo[data-lingua="en"] [data-l="en"], .frasario-attivo[data-lingua="fr"] [data-l="fr"], .frasario-attivo[data-lingua="es"] [data-l="es"],
+.frasario-attivo[data-lingua="ar"] [data-l="ar"], .frasario-attivo[data-lingua="uk"] [data-l="uk"], .frasario-attivo[data-lingua="ro"] [data-l="ro"] { display: block; }
+.frasario-attivo .frasario-frase { cursor: pointer; }
+.frasario-attivo .frasario-frase:hover, .frasario-attivo .frasario-frase:focus-visible { border-color: var(--mise-navy); box-shadow: 0 0 0 3px #fcd34d; }
+.frasario-grande { position: fixed; inset: 0; z-index: 2000; background: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.5rem; padding: 2rem; text-align: center; }
+.frasario-grande[hidden] { display: none; }
+.frasario-grande-tr { font-size: clamp(2rem, 9vw, 4.5rem); font-weight: 700; color: #0b1a33; line-height: 1.2; margin: 0; }
+.frasario-grande-it { font-size: 1.2rem; color: #4a5568; margin: 0; }
+body.frasario-aperto { overflow: hidden; }
+.metronomo { display: flex; flex-direction: column; align-items: center; gap: 1rem; background: #fff; border-radius: 12px; padding: 2rem 1rem; max-width: 34rem; margin: 0 auto 1.5rem; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.metronomo[hidden] { display: none; }
+.metronomo-cerchio { width: 11rem; height: 11rem; border-radius: 50%; background: var(--mise-navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; font-weight: 700; }
+.metronomo-cerchio.acceso { animation: metronomo-colpo .25s ease-out; }
+@keyframes metronomo-colpo { 0% { transform: scale(1.12); background: #b3261e; } 100% { transform: scale(1); background: var(--mise-navy); } }
+.metronomo-stato { font-weight: 600; margin: 0; }
+.metronomo-comandi { display: flex; flex-direction: column; align-items: center; gap: .8rem; }
+.metronomo-ritmo { border: 0; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; }
+.metronomo-ritmo legend { font-size: .95rem; text-align: center; width: 100%; margin-bottom: .2rem; }
+.senza-freccia::after { content: none !important; }
+.checklist { max-width: 52rem; }
+.checklist-gruppo { background: #fff; border: 1px solid #d5dde8; border-radius: 8px; padding: .6rem 1.2rem 1rem; margin-bottom: 1rem; }
+.checklist-gruppo legend { float: none; width: auto; font-family: "Playfair Display", serif; font-size: 1.3rem; color: var(--mise-navy); padding: 0 .3rem; margin: 0; }
+.checklist-gruppo ul { list-style: none; padding: 0; margin: 0; }
+.checklist-gruppo li { padding: .35rem 0; border-bottom: 1px dashed #e2e8f0; }
+.checklist-gruppo li:last-child { border-bottom: 0; }
+.checklist-gruppo label { display: flex; gap: .7rem; align-items: flex-start; cursor: pointer; }
+.checklist-gruppo input { width: 1.3rem; height: 1.3rem; margin-top: .2rem; flex: none; }
+.checklist-gruppo label p { margin: 0; }
+@media print {
+  .checklist-stampa, .frasario-lingue, .metronomo, .argomento-altri { display: none !important; }
+  .checklist-gruppo { break-inside: avoid; border-color: #999; }
+}
