@@ -911,6 +911,9 @@ a:hover { color: var(--mise-navy); }
 .sost-card--giallo { border-top-color: var(--mise-giallo); }
 .sost-icona { font-size: 2rem; display: block; margin-bottom: .5rem; }
 .sost-card h3 { margin: 0 0 .5rem; color: var(--mise-navy); }
+.sost-fiscale { margin-top: 1rem; border-top: 1px solid rgba(0,0,0,.12); padding-top: .8rem; }
+.sost-fiscale summary { cursor: pointer; font-weight: 600; color: var(--mise-navy); min-height: 24px; }
+.sost-fiscale ul { padding-left: 1.2rem; margin-bottom: .6rem; }
 .sost-iban { margin: .7rem 0 0; }
 .sost-iban span {
   font-family: "Jost", sans-serif; font-weight: 700; letter-spacing: .03em;

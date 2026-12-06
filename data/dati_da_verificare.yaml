@@ -1396,6 +1396,18 @@ dati:
   frequenza: "annuale"
   verificato: "2026-10-09"
   note: "9/10/2026: dato interno, verificata solo la coerenza tra tutti i file del sito (conferma chiesta nella issue). Il rendiconto va pubblicato entro un anno dall'incasso: chiedere all'associazione se ci sono rendiconti più recenti da caricare."
+- id: "detrazioni-donazioni-odv"
+  cosa: "Agevolazioni fiscali per chi dona a un'ODV: detrazione del 35% fino a 30.000 euro l'anno oppure deduzione fino al 10% del reddito, solo con pagamenti tracciabili, non cumulabili."
+  valore: "35% fino a 30.000 euro; deduzione 10% del reddito"
+  dove:
+  - "layouts/_default/sostienici.html"
+  - "content/en/sostienici.md"
+  fonte: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2017-07-03;117~art83"
+  tipo: "legge"
+  delicato: true
+  frequenza: "annuale"
+  verificato: "2026-12-06"
+  note: "Art. 83, commi 1, 2 e 4, D.Lgs. 117/2017, testo vigente su Normattiva (ultimo aggiornamento all'atto 11/08/2026). Ricontrollare a ogni legge di bilancio e se l'ente cambia qualifica (vale per le ODV iscritte al RUNTS)."
 - id: "iban-donazioni"
   cosa: "IBAN della Confraternita per le donazioni (con QR code)."
   valore: "IT31 X070 9238 9000 0000 0106 493"
