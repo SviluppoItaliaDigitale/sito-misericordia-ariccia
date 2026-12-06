@@ -49,7 +49,17 @@ self.addEventListener("fetch", (e) => {
         ? caches.open(ESSENZIALI).then((c) => c.put(u.pathname, risposta.clone()))
         : salva(PAGINE, r, risposta.clone()));
       return risposta;
-    }).catch(async () => (await caches.match(r, { ignoreSearch: true })) || (await caches.match("/offline/"))));
+    }).catch(async () => (await caches.match(r, { ignoreSearch: true }))
+      /* Rimando a /offline/ invece di servirne il testo qui: i suoi link sono relativi e da un indirizzo più profondo non funzionerebbero. */
+      || Response.redirect(new URL("/offline/", location.origin).href, 302)));
+    return;
+  }
+  /* Indice della ricerca: prima la rete, senza rete l'ultima copia, così la ricerca funziona anche offline. */
+  if (u.pathname === "/index.json") {
+    e.respondWith(fetch(r).then((risposta) => {
+      if (risposta.ok) e.waitUntil(caches.open(FILE).then((c) => c.put(u.pathname, risposta.clone())));
+      return risposta;
+    }).catch(() => caches.match(u.pathname)));
     return;
   }
   if (/\.(css|js|woff2|png|jpe?g|webp|svg|ico|webmanifest)$/i.test(u.pathname)) {
