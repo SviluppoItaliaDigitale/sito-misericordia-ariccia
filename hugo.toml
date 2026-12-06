@@ -323,3 +323,16 @@ enableGitInfo = true
 
 [markup.goldmark.renderer]
   unsafe = true
+
+# Le immagini delle news sono anche risorse di Hugo (6/12/2026): così il riquadro «In evidenza» di /news/
+# usa una copia ridimensionata invece del file da 1080 px. Le cartelle predefinite vanno ridichiarate.
+[module]
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "static/img/news"
+    target = "assets/img/news"
