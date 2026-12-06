@@ -8,6 +8,25 @@
   var dossier = document.querySelector("[data-dossier]");
   if (!dossier) return;
 
+  /* ---- 0. Copertine dei video caricate solo vicino allo schermo ----
+     Nel dossier primo soccorso le prime due schede hanno la copertina subito; le altre l'hanno
+     in data-poster e la prendono quando si avvicinano, così non rubano banda al testo iniziale
+     (Lighthouse 6/12/2026: 19 copertine, circa 1,2 MB, scaricate prima del testo). */
+  var rinviate = Array.prototype.slice.call(dossier.querySelectorAll("video[data-poster]"));
+  function metti(v) { v.setAttribute("poster", v.getAttribute("data-poster")); v.removeAttribute("data-poster"); }
+  if (rinviate.length) {
+    if ("IntersectionObserver" in window) {
+      var osservaVideo = new IntersectionObserver(function (voci) {
+        voci.forEach(function (voce) {
+          if (voce.isIntersecting) { metti(voce.target); osservaVideo.unobserve(voce.target); }
+        });
+      }, { rootMargin: "600px 0px" });
+      rinviate.forEach(function (v) { osservaVideo.observe(v); });
+    } else {
+      rinviate.forEach(metti);
+    }
+  }
+
   /* ---- 1. Indice: evidenzia la sezione corrente (scroll-spy) ---- */
   var link = Array.prototype.slice.call(document.querySelectorAll(".dsr-indice-link"));
   var sezioni = link

@@ -16,6 +16,9 @@
 {{- $file := printf "static/%s" $src -}}
 {{- $posterFile := printf "static/%s" $poster -}}
 {{- $dim := "" }}{{ if and $poster (fileExists $posterFile) }}{{ $dim = imageConfig $posterFile }}{{ end -}}
+{{- /* Copertina in WebP quando c'è accanto al JPG (circa un terzo del peso); il JPG resta la copia di riferimento */ -}}
+{{- $posterWebp := replaceRE `\.(jpe?g|png)$` ".webp" $poster -}}
+{{- if and $poster (ne $posterWebp $poster) (fileExists (printf "static/%s" $posterWebp)) }}{{ $poster = $posterWebp }}{{ end -}}
 <figure class="video-riq{{ if .Get "verticale" }} video-riq--verticale{{ end }}">
   <video controls preload="none" playsinline
          {{ with $poster }}poster="{{ . | relURL }}"{{ end }}
