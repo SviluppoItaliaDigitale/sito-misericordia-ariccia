@@ -1,0 +1,16 @@
+{{- /* Una voce della videoteca: copertina, titolo e data, con il link alla pagina dove il video si guarda
+     insieme al testo che lo accompagna (i video non si ripetono qui, 6/12/2026). */ -}}
+{{- $w := "" }}{{ $h := "" }}{{ with .poster }}{{ with imageConfig (printf "static/%s" .) }}{{ $w = .Width }}{{ $h = .Height }}{{ end }}{{ end -}}
+{{- $webp := replaceRE `\.(jpe?g|png)$` ".webp" .poster -}}
+<li class="videoteca-voce">
+  <a href="{{ .url }}" class="videoteca-link">
+    {{- with .poster }}
+    <picture>
+      {{- if and (ne $webp .) (fileExists (printf "static/%s" $webp)) }}<source srcset="{{ $webp | relURL }}" type="image/webp">{{ end }}
+      <img src="{{ . | relURL }}" alt="" loading="lazy" decoding="async"{{ with $w }} width="{{ . }}" height="{{ $h }}"{{ end }}>
+    </picture>
+    {{- end }}
+    <span class="videoteca-titolo">{{ .titolo }}</span>
+  </a>
+  <span class="videoteca-data">{{ time.Format ":date_long" .data }}</span>
+</li>

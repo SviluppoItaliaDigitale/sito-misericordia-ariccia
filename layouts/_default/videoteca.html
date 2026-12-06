@@ -1,0 +1,36 @@
+{{ define "main" }}
+{{- /* Videoteca (6/12/2026): tutti i video del sito in una pagina, raccolti da videoteca-dati.html. */ -}}
+{{- $tutti := partial "videoteca-dati.html" . -}}
+{{- $gruppi := slice
+  (dict "id" "rubrica" "nome" "Primo soccorso" "intro" "La rubrica «Primo soccorso passo passo» e la serie «Tu cosa faresti?»: un'emergenza per video, che cosa fare e che cosa non fare, con l'articolo e le fonti.")
+  (dict "id" "3d" "nome" "Video in 3D per i corsi" "intro" "Che cosa succede nel corpo e perché le manovre funzionano: da proiettare nei corsi o da rivedere a casa.")
+  (dict "id" "misericordia" "nome" "La Misericordia: servizi, volontari e campagne" "intro" "Chi siamo, che cosa facciamo e come si entra in squadra.") -}}
+<div class="pagina-testata">
+  <div class="container">
+    <h1 data-split="words">{{ .Title }}</h1>
+  </div>
+</div>
+<div class="pagina-corpo">
+  <div class="container py-5">
+    {{ with .Content }}<div class="contenuto mb-4">{{ . }}</div>{{ end }}
+    <nav class="canali-nav" id="videoteca-inizio" aria-label="Gruppi di video">
+      {{- range $gruppi }}{{ $id := .id }}
+      <a class="canali-nav-voce" href="#video-{{ .id }}">{{ .nome }} <span class="canali-nav-n">{{ len (where $tutti "gruppo" $id) }}</span></a>
+      {{- end }}
+    </nav>
+    {{- range $gruppi }}
+    {{- $voci := where $tutti "gruppo" .id }}
+    {{- if $voci }}
+    <section class="videoteca-gruppo" id="video-{{ .id }}" aria-labelledby="titolo-video-{{ .id }}">
+      <h2 id="titolo-video-{{ .id }}">{{ .nome }}</h2>
+      <p>{{ .intro }}</p>
+      <ul class="videoteca">
+        {{- range $voci }}{{ partial "videoteca-voce.html" . }}{{ end }}
+      </ul>
+      <p class="canale-su"><a href="#videoteca-inizio">↑ Torna ai gruppi</a></p>
+    </section>
+    {{- end }}
+    {{- end }}
+  </div>
+</div>
+{{ end }}
