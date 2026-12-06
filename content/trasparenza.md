@@ -52,10 +52,7 @@ La Confraternita di Misericordia di Ariccia partecipa al **Programma Nazionale I
 
 ## Il nostro impatto — anno 2025
 
-- **96 persone** in condizione di grave deprivazione sostenute con aiuti alimentari e misure di accompagnamento
-- **2,61 tonnellate** di alimenti distribuiti
-- **239 pacchi alimentari** finanziati dal PN Inclusione
-- **3 giovani** del Servizio Civile Universale in servizio accanto alle persone fragili (ciclo 2025-2026)
+{{< impatto anno="2025" >}}
 
 Tutti i numeri del nostro servizio, anno per anno, sono nella pagina [**Il nostro impatto**](/impatto/).
 

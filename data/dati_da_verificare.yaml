@@ -1476,6 +1476,7 @@ dati:
   cosa: "Tabella dei giovani impiegati per bando e totale «oltre 35» giovani dal 2015."
   valore: "4+8+10+10+3+2 = 37; «oltre 35»"
   dove:
+  - "data/impatto.yaml"
   - "content/en/impatto.md"
   - "content/impatto.md"
   - "content/servizio-civile.md"
@@ -2027,6 +2028,7 @@ dati:
   cosa: "Parco mezzi: 2 ambulanze di tipo A, un mezzo con pedana per carrozzine, automezzi per i servizi sociali; carrozzine e stampelle in prestito."
   valore: "2 ambulanze di tipo A"
   dove:
+  - "data/impatto.yaml"
   - "content/chi-siamo.md"
   - "content/en/impatto.md"
   - "content/impatto.md"
@@ -2042,6 +2044,7 @@ dati:
   cosa: "Numeri dell'impatto 2025: 96 persone sostenute, 2,61 tonnellate di alimenti, 239 pacchi PN Inclusione, 3 giovani SCU."
   valore: "96 persone; 2,61 t; 239 pacchi"
   dove:
+  - "data/impatto.yaml"
   - "content/en/impatto.md"
   - "content/en/trasparenza.md"
   - "content/impatto.md"
@@ -2052,11 +2055,12 @@ dati:
   delicato: false
   frequenza: "annuale"
   verificato: "2026-10-09"
-  note: "9/10/2026: dato interno, verificata solo la coerenza tra tutti i file del sito (conferma chiesta nella issue). A inizio 2027 aggiungere l'anno 2026 (impatto, trasparenza, fascia dei numeri in layouts/home.html)."
+  note: "9/10/2026: dato interno, verificata solo la coerenza tra tutti i file del sito (conferma chiesta nella issue). A inizio 2027 aggiungere l'anno 2026 in testa a data/impatto.yaml: pagine /impatto/ (IT ed EN), /trasparenza/, fascia della home e CSV lo leggono da lì (dal 6/12/2026)."
 - id: "pn-inclusione-banco"
   cosa: "Partecipazione al Programma Nazionale Inclusione e lotta alla povertà 2021-2027 come OpT associata al Banco Alimentare del Lazio ODV."
   valore: "PN Inclusione 2021-2027; OpT Banco Alimentare del Lazio"
   dove:
+  - "data/impatto.yaml"
   - "content/en/impatto.md"
   - "content/en/trasparenza.md"
   - "content/impatto.md"
@@ -2071,6 +2075,7 @@ dati:
   cosa: "Anni di servizio: attivi dal 1994, «oltre trent'anni», fascia «30+ anni»; Centro di Ascolto «da oltre quindici anni»."
   valore: "dal 1994; 30+ anni; oltre 15 anni"
   dove:
+  - "data/impatto.yaml"
   - "content/ambulanza-privata-castelli-romani.md"
   - "content/chi-siamo.md"
   - "content/dimissioni-ospedaliere.md"

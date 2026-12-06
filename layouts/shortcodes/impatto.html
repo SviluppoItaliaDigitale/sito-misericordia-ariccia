@@ -1,0 +1,43 @@
+{{- /* I numeri dell'impatto da data/impatto.yaml (6/12/2026). Uso: {{< impatto anno="2025" >}} (le voci di
+     quell'anno), {{< impatto storici="si" >}} (i numeri di sempre), {{< impatto metodo="si" >}} (tabella
+     con definizione e fonte di ogni numero e link al CSV, che pubblica sempre lo stesso shortcode).
+     La lingua viene dalla pagina (partials/lingua.html). Un anno che non c'è ferma il build. */ -}}
+{{- $en := eq (partial "lingua.html" .Page) "en" -}}
+{{- $d := site.Data.impatto -}}
+{{- /* CSV: una riga per numero, pubblicato a /impatto/impatto.csv */ -}}
+{{- $righe := slice "anno,id,valore,unita,descrizione,definizione,fonte" -}}
+{{- $q := `"` -}}
+{{- range $d.anni }}{{ $a := .anno }}{{ range .voci }}{{ $righe = $righe | append (printf "%v,%s,%v,%s%s%s,%s%s%s,%s%s%s,%s%s%s" $a .id .valore $q .unita $q $q (replace .it $q "'") $q $q .definizione $q $q .fonte $q) }}{{ end }}{{ end -}}
+{{- range $d.storici }}{{ $righe = $righe | append (printf "storico,%s,%v,%s%s%s,%s%s%s,%s%s%s,%s%s%s" .id .valore $q (.unita | default "") $q $q (replace .it $q "'") $q $q .definizione $q $q .fonte $q) }}{{ end -}}
+{{- $csv := resources.FromString "impatto/impatto.csv" (delimit $righe "\n") -}}
+{{- $csvUrl := $csv.RelPermalink -}}
+{{- with .Get "anno" -}}
+  {{- $anno := int . -}}
+  {{- $trovato := where $d.anni "anno" $anno -}}
+  {{- if not $trovato }}{{ errorf "impatto: anno %d assente in data/impatto.yaml" $anno }}{{ end -}}
+<ul class="impatto-numeri">
+  {{- range (index $trovato 0).voci }}
+  <li><strong>{{ if $en }}{{ .valore }}{{ else }}{{ replace (string .valore) "." "," }}{{ end }} {{ if $en }}{{ .unita_en }}{{ else }}{{ .unita }}{{ end }}</strong> {{ if $en }}{{ .en }}{{ else }}{{ .it }}{{ end }}</li>
+  {{- end }}
+</ul>
+{{- end -}}
+{{- if .Get "storici" }}
+<ul class="impatto-numeri">
+  {{- range $d.storici }}
+  <li><strong>{{ with (cond $en .prima_en .prima) }}{{ . }} {{ end }}{{ .valore }}{{ with (cond $en .unita_en .unita) }} {{ . }}{{ end }}</strong> {{ if $en }}{{ .en }}{{ else }}{{ .it }}{{ end }}</li>
+  {{- end }}
+</ul>
+{{- end -}}
+{{- if .Get "metodo" }}
+<dl class="impatto-metodo">
+  {{- range $d.anni }}{{ $a := .anno }}{{ range .voci }}
+  <dt>{{ if $en }}{{ .valore }} {{ .unita_en }}{{ else }}{{ replace (string .valore) "." "," }} {{ .unita }}{{ end }} · {{ $a }}</dt>
+  <dd><span class="impatto-etichetta">{{ cond $en "How it is counted (in Italian):" "Come si conta:" }}</span> {{ .definizione }}<br><span class="impatto-etichetta">{{ cond $en "Source:" "Fonte:" }}</span> {{ .fonte }}</dd>
+  {{- end }}{{ end }}
+  {{- range $d.storici }}
+  <dt>{{ with (cond $en .prima_en .prima) }}{{ . }} {{ end }}{{ .valore }}{{ with (cond $en .unita_en .unita) }} {{ . }}{{ end }}</dt>
+  <dd><span class="impatto-etichetta">{{ cond $en "How it is counted (in Italian):" "Come si conta:" }}</span> {{ .definizione }}<br><span class="impatto-etichetta">{{ cond $en "Source:" "Fonte:" }}</span> {{ .fonte }}</dd>
+  {{- end }}
+</dl>
+<p><a href="{{ $csvUrl }}" download>{{ cond $en "Download the figures (CSV file)" "Scarica i numeri (file CSV)" }}</a></p>
+{{- end -}}
