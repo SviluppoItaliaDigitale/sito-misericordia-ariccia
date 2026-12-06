@@ -1,0 +1,75 @@
+# Revisione dei quiz della Misericordia Academy: data e impronte delle domande e delle fonti citate.
+# Si scrive solo con `python3 scripts/academy/revisione.py --registra`, DOPO aver ricontrollato le domande
+# sulle schede e sulle slide cambiate (e, per i contenuti sanitari, sulle fonti ufficiali).
+genitori:
+  fonti:
+    scheda:avvelenamento: b3a65ed2b4bb12c7
+    scheda:batterie: e5f52913c4290df2
+    scheda:convulsioni: d760ba1f7cac9a7c
+    scheda:rianimazione-bambino: ec883bdf756fbf0a
+    scheda:soffocamento: 542144c600db3d5b
+    scheda:soffocamento-lattante: c17e336546d7c6ea
+    scheda:trauma-cranico: 211db705a311cf5d
+    scheda:ustioni: 35d729690e5e0fe7
+  quiz: aa967b6fcbffabfe
+  rivisto: '2026-12-06'
+insegnanti:
+  fonti:
+    scheda:anafilassi: ea113da5baa5e0c6
+    scheda:asma: e7780586fb89b6da
+    scheda:convulsioni: d760ba1f7cac9a7c
+    scheda:emorragia: d066768b60b8cdf3
+    scheda:rianimazione: 5924437dcdbca16b
+    scheda:soffocamento: 542144c600db3d5b
+    scheda:svenimento: 1127358e63994b40
+    scheda:trauma-cranico: 211db705a311cf5d
+  quiz: 27141a1f90515736
+  rivisto: '2026-12-06'
+nonni-e-caregiver:
+  fonti:
+    scheda:cadute-anziani: df56374b4135d5e6
+    scheda:freddo: 63a87980327b1b96
+    scheda:ictus: babaa1b680cc9e93
+    scheda:infarto: 77b12dc4274178d4
+    scheda:ipoglicemia: 49d62188fdbddc76
+    scheda:monossido: d12be67cfc28b7bb
+    scheda:rianimazione: 5924437dcdbca16b
+    scheda:svenimento: 1127358e63994b40
+  quiz: 23e6c523f770de50
+  rivisto: '2026-12-06'
+per-tutti:
+  fonti:
+    scheda:dae: 1e66ae8635e62cc2
+    scheda:emorragia: d066768b60b8cdf3
+    scheda:ictus: babaa1b680cc9e93
+    scheda:incidente-stradale: 53c03f9dedaffdcb
+    scheda:infarto: 77b12dc4274178d4
+    scheda:pls: b9bef31df30beaad
+    scheda:rianimazione: 5924437dcdbca16b
+    scheda:soffocamento: 542144c600db3d5b
+  quiz: 9ea6cb428d666e3b
+  rivisto: '2026-12-06'
+sport-e-tempo-libero:
+  fonti:
+    scheda:annegamento: 824da594a7388092
+    scheda:colpo-calore: af21bca542052d5a
+    scheda:dae: 1e66ae8635e62cc2
+    scheda:dente: e79052d05c6725f5
+    scheda:fratture: 730e2b8710aaf6a8
+    scheda:sangue-naso: 4273b3ee6cde30ae
+    scheda:trauma-cranico: 211db705a311cf5d
+    scheda:vipera: 26729742252561e2
+    scheda:zecche: c99813ad1f0db268
+  quiz: 6804df68293bc921
+  rivisto: '2026-12-06'
+volontari:
+  fonti:
+    documento:/documenti/formazione/primo-soccorso.pdf: 46194e044c5ba750
+    documento:/documenti/formazione/volontari-in-servizio.pdf: 64e796de5a0c2114
+    documento:/documenti/formazione/volontari-sicurezza.pdf: 5a2a0895a3cc86f2
+    scheda:convulsioni: d760ba1f7cac9a7c
+    scheda:ipoglicemia: 49d62188fdbddc76
+    scheda:rianimazione-bambino: ec883bdf756fbf0a
+    scheda:soffocamento-lattante: c17e336546d7c6ea
+  quiz: d2815bfc4e6ceff6
+  rivisto: '2026-12-06'

@@ -40,7 +40,7 @@ quiz:
     giusta: 0
     perche: "Mani una sull'altra **al centro del torace**, braccia tese: **5-6 cm**, **100-120 volte al minuto**, con meno interruzioni possibili."
   - scheda: "dae"
-    domanda: "Il defibrillatore (DAE) analizza il ritmo e poi dà la scarica. Che cosa fanno intanto i soccorritori?"
+    domanda: "Il defibrillatore (DAE) analizza il ritmo e, se serve, dà la scarica. Che cosa fanno intanto i soccorritori?"
     risposte: ["Continuano a comprimere", "Nessuno tocca la persona", "Le tengono la mano per rassicurarla"]
     giusta: 1
     perche: "Durante l'analisi e la scarica **nessuno deve toccare la persona**. Dopo la scarica, o se non serve, si **riprendono subito le compressioni**."
@@ -61,11 +61,11 @@ quiz:
     perche: "Piegato in avanti, **fino a 5 colpi** forti tra le scapole; se non basta, **fino a 5 compressioni addominali**, alternati finché il corpo estraneo esce. Dopo le compressioni addominali va sempre visto da un medico."
   - scheda: "emorragia"
     domanda: "Una ferita alla gamba sanguina a getto e premere non basta. Hai un laccio emostatico: come lo usi?"
-    risposte: ["Da 5 a 7 cm sopra la ferita, annoti l'ora e non lo togli più", "Sulla ferita, e lo allenti ogni 5 minuti", "Non si usa mai: solo i medici"]
+    risposte: ["Da 5 a 7 cm sopra la ferita, annoti l'ora e non lo allenti né lo togli", "Sulla ferita, e lo allenti ogni 5 minuti", "Non si usa mai: solo i medici"]
     giusta: 0
     perche: "Su un braccio o una gamba, se la pressione non basta, il **laccio** va messo il prima possibile **da 5 a 7 cm sopra la ferita**, annotando l'**ora**. Non si allenta e non si toglie: lo fa solo il personale sanitario."
   - scheda: "ictus"
-    domanda: "Quale di questi segni basta da solo per chiamare il 112 pensando a un ictus?"
+    domanda: "Quando chiami il 112 pensando a un ictus?"
     risposte: ["Bocca storta da un lato, braccio che cade o parola difficile, anche uno solo", "Solo se ci sono tutti e tre i segni insieme", "Solo se la persona perde conoscenza"]
     giusta: 0
     perche: "Viso, braccia, parola: **basta un solo segno**. Chiama subito il 112 e **segna l'ora** in cui sono iniziati i sintomi."
@@ -78,7 +78,7 @@ quiz:
     domanda: "Ti fermi dopo un incidente stradale. Che cosa fai per primo?"
     risposte: ["Corri subito dai feriti in mezzo alla strada", "Ti fermi in un posto sicuro, quattro frecce, giubbotto catarifrangente e triangolo ad almeno 50 metri", "Togli il casco al motociclista"]
     giusta: 1
-    perche: "Il primo pericolo è per chi si ferma ad aiutare: **quattro frecce**, **giubbotto catarifrangente**, **triangolo ad almeno 50 metri**, poi il **112**. Non spostare i feriti e non togliere il casco al motociclista."
+    perche: "Il primo pericolo è per chi si ferma ad aiutare: **quattro frecce**, **giubbotto catarifrangente**, **triangolo ad almeno 50 metri**, poi il **112**. Non spostare i feriti, salvo un pericolo immediato come un incendio, e non togliere il casco al motociclista."
 ---
 
 Il percorso da cui partire, per chiunque: le emergenze in cui i primi minuti contano di più e i gesti che ognuno di noi può fare finché arrivano i soccorsi. Le slide «Primo soccorso: i primi minuti» sono quelle che usiamo nei nostri corsi, preparate sul capitolo 12 delle [linee guida 2025 di Italian Resuscitation Council](https://www.ircouncil.it/linee-guida-rcp-2025/).

@@ -29,7 +29,7 @@ quiz:
     domanda: "Durante una corsa d'estate un atleta diventa confuso e ha la pelle molto calda. Hai chiamato il 112: che cosa fai intanto?"
     risposte: ["Lo raffreddi subito: all'ombra, via più vestiti possibile, acqua fresca su tutto il corpo e aria di continuo", "Aspetti l'ambulanza senza fare nulla", "Gli dai un farmaco per la febbre"]
     giusta: 0
-    perche: "Nel colpo di calore **non si aspetta l'ambulanza per raffreddare**: al fresco, via i vestiti, **acqua fresca o teli bagnati** e **aria di continuo**. Niente farmaci per la febbre, niente alcol sulla pelle, niente vasca o ghiaccio."
+    perche: "Nel colpo di calore **non si aspetta l'ambulanza per raffreddare**: al fresco, via i vestiti, **acqua fresca o teli bagnati** e **aria di continuo**. Niente farmaci per la febbre e niente alcol sulla pelle."
   - scheda: "annegamento"
     domanda: "Vedi una persona in difficoltà in acqua e non sei addestrato al salvataggio. Che cosa fai?"
     risposte: ["Ti tuffi subito a prenderla", "Chiami aiuto e il 112 e le lanci qualcosa che galleggia", "Aspetti che torni a riva"]
@@ -52,7 +52,7 @@ quiz:
     perche: "Dopo un colpo alla testa si **ferma subito**, non torna a giocare lo stesso giorno, va fatto vedere da un medico anche se sembra stare bene e non si lascia solo nelle ore successive. Se vomita più volte, è confuso o molto assonnato: 112."
   - scheda: "fratture"
     domanda: "Dopo una caduta il polso è gonfio, deformato e fa molto male. Che cosa fai?"
-    risposte: ["Provi a raddrizzarlo", "Lo sostieni nella posizione in cui si trova e metti ghiaccio avvolto in un panno", "Gli fai muovere la mano per vedere se è rotto"]
+    risposte: ["Provi a raddrizzarlo", "Lo sostieni nella posizione in cui si trova, metti ghiaccio avvolto in un panno e chiami il 112", "Gli fai muovere la mano per vedere se è rotto"]
     giusta: 1
     perche: "Si **sostiene la parte nella posizione in cui si trova** e si mette **ghiaccio avvolto in un panno**, non più di 20 minuti alla volta. Non si raddrizza e non si fa muovere. Con l'arto deformato si chiama il **112**."
   - scheda: "sangue-naso"
