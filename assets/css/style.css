@@ -1494,3 +1494,6 @@ html.aula-aperta .barra-lettura, html.aula-aperta #torna-su, html.aula-aperta #w
    non deve trovare l'elemento attivo sotto la barra fissa in alto o sotto i pulsanti
    rotondi in basso. Il browser, quando sposta il focus, lascia questo margine. */
 :focus { scroll-margin-top: 6rem; scroll-margin-bottom: 5.5rem; }
+
+/* Contenitore <header> del sito: solo punto di riferimento per i lettori di schermo, nessuna scatola (la navbar resta sticky). */
+.testata-sito { display: contents; }

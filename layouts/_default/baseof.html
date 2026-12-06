@@ -241,7 +241,9 @@
 </head>
 <body>
   <a class="skip-link" href="#contenuto">{{ cond $en "Skip to content" "Vai al contenuto" }}</a>
-  {{ partial "header.html" . }}
+  {{- /* <header>: punto di riferimento «banner» per i lettori di schermo (6/12/2026); display: contents
+       lascia la barra di navigazione sticky rispetto alla pagina. */}}
+  <header class="testata-sito">{{ partial "header.html" . }}</header>
   <main id="contenuto">
     {{ if not .IsHome }}
     <div class="lettura-barra">

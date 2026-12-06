@@ -79,10 +79,15 @@
     var modale = new bootstrap.Modal(modaleEl);
     var img = modaleEl.querySelector("img");
     var didascalia = modaleEl.querySelector(".modal-didascalia");
+    var EN_LB = document.documentElement.lang === "en";
     document.querySelectorAll(".contenuto img, .galleria-griglia img").forEach(function (mini) {
+      /* Le immagini decorative (alt vuoto) restano decorative: un pulsante senza nome non si legge. */
+      if (!mini.alt) return;
       mini.style.cursor = "zoom-in";
       mini.setAttribute("role", "button");
       mini.setAttribute("tabindex", "0");
+      /* Il lettore di schermo dice che cosa fa il pulsante, poi la descrizione della foto (6/12/2026). */
+      mini.setAttribute("aria-label", (EN_LB ? "Enlarge the photo: " : "Ingrandisci la foto: ") + mini.alt);
       function apri() {
         img.src = mini.src; img.alt = mini.alt || "";
         didascalia.textContent = mini.alt || "";
