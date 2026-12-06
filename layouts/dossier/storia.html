@@ -13,7 +13,7 @@
     <div class="container dsr-cover-inner">
       {{ with .Params.occhiello }}<p class="dsr-occhiello" data-anim="fade-up">{{ . }}</p>{{ end }}
       <h1 class="dsr-titolo" data-split="words">{{ .Title }}</h1>
-      {{ with .Params.sottotitolo }}<p class="dsr-sottotitolo" data-anim="fade-up" data-anim-delay="0.15">{{ . }}</p>{{ end }}
+      {{ with .Params.sottotitolo }}<p class="dsr-sottotitolo">{{ . }}</p>{{ end }}
       <ul class="dsr-meta" data-anim="fade-up" data-anim-delay="0.3">
         {{- with .Params.meta }}{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}{{ else }}
         <li><strong>{{ $anni }}</strong> {{ cond $en "years of history" "anni di storia" }}</li>

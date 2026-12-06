@@ -346,6 +346,8 @@ a:hover { color: var(--mise-navy); }
   border-top: 6px solid var(--mise-ciano);
 }
 .footer-mise a { color: #7fd6f3; text-decoration: none; }
+/* Link dei menu del piè di pagina alti almeno 24 px (WCAG 2.2, 2.5.8 «Dimensione del bersaglio») */
+.footer-mise li > a { display: inline-block; min-height: 24px; padding-block: 2px; }
 .footer-mise a:hover { text-decoration: underline; color: #fff; }
 .footer-mise h2 {
   color: var(--mise-giallo); font-size: 1rem; text-transform: uppercase;
@@ -1025,7 +1027,7 @@ a:hover { color: var(--mise-navy); }
 .lit-colore { font-size: .82rem; color: var(--mise-ciano-testo); }
 .messale { line-height: 1.85; margin-top: 1.2rem; }
 .messale font { color: var(--mise-ciano-testo); font-weight: 600; font-style: normal; }
-.lit-credit { margin-top: 1.2rem; font-size: .85rem; color: #8a98a6; }
+.lit-credit { margin-top: 1.2rem; font-size: .85rem; color: #5f6b77; } /* contrasto 5,4:1 (prima 2,9:1) */
 .lit-vaticannews { background: var(--mise-navy); color: #fff; border-radius: 1rem; padding: 1.4rem 1.5rem; margin: 1.4rem 0; box-shadow: 0 12px 30px rgba(27,34,63,.18); }
 .lit-vn-titolo { margin: 0 0 .8rem; font-family: "Jost", sans-serif; }
 .lit-vn-titolo strong { color: var(--mise-giallo); }
@@ -1481,3 +1483,6 @@ html.aula-aperta .barra-lettura, html.aula-aperta #torna-su, html.aula-aperta #w
 .pagina-testata .occhiello-canale { color: var(--mise-giallo); text-decoration: none; }
 .pagina-testata .occhiello-canale:hover { text-decoration: underline; }
 [id^="canale-"] { scroll-margin-top: 6.5rem; }
+
+/* Pulsante secondario con contorno: grigio più scuro per un contrasto di 5,7:1 anche sui fondi chiari (WCAG 1.4.3; axe 6/12/2026) */
+.btn-outline-secondary { --bs-btn-color: #5c636a; --bs-btn-border-color: #5c636a; --bs-btn-hover-bg: #5c636a; --bs-btn-hover-border-color: #5c636a; --bs-btn-active-bg: #5c636a; --bs-btn-active-border-color: #5c636a; }
