@@ -52,3 +52,11 @@ I campi di ogni modello, con la descrizione, sono nel commento in testa al file 
 - Intestazione: `<meta name="formato">` con le misure in pixel, `<meta name="area-sicura">` nella storia, `<meta name="stampa">` nei modelli da stampare in PDF.
 - Le misure vengono dai fotogrammi dei webinar W1 e W3 e dai post nazionali a piena risoluzione, con uno scarto di qualche pixel: con il kit Canva originale si allineano esattamente.
 - Dopo una modifica: `python3 .claude/skills/grafiche-modelli-nazionali/rendi.py --autotest`, poi rifare l'anteprima con `rendi.py --esempi CARTELLA_DI_PROVA --anteprima scripts/grafica-brand/modelli-nazionali/anteprima.jpg` e guardarla.
+
+## Stampa in tipografia (dal 7/12/2026)
+
+Dal webinar della Confederazione «Misericordie online: comunicare, coinvolgere, raccontare» (min. 57:19-59:18). Per un PDF che va in tipografia (locandine, volantini, roll-up):
+- chiedere prima alla tipografia abbondanza e margini; testi e loghi ad almeno 3 mm dal taglio (meglio 3 cm sui formati grandi);
+- foto originali, mandate per email o con un link di trasferimento, mai via WhatsApp;
+- colori in CMYK quando la tipografia lo chiede (blu di stampa `#003F8A`, Pantone 7687 C);
+- una prova di stampa prima della tiratura.
