@@ -99,7 +99,9 @@ FORME_SBAGLIATE = [
                 r"|whole\s+body\s+except\s+the\s+head\s+with\s+cold\s+water|immerse\s+(?:them|the\s+person)\s+in\s+cold\s+water", re.I),
      "colpo di calore: si raffredda per evaporazione, bagnando il corpo con acqua fresca o avvolgendolo in teli bagnati e "
      "facendo aria di continuo; niente vasca, doccia fredda o ghiaccio, perché l'acqua fredda «non è ottimale» (Ministero "
-     "della Salute, Linee di indirizzo per la prevenzione degli effetti del caldo, luglio 2026, p. 14; corretto il 1/11/2026)"),
+     "della Salute, Linee di indirizzo per la prevenzione degli effetti del caldo, luglio 2026, p. 14; corretto il 1/11/2026). "
+     "Solo dopo uno sforzo intenso si scrive l'immersione dal collo in giù in acqua fredda, con le parole della scheda "
+     "«Colpo di calore» (IRC 2025, cap. 12, p. 20; scelta di Alessandro del 7/12/2026)"),
     # Altre correzioni della 3ª serie del 1/11/2026, sulle fonti statali più aggiornate.
     (re.compile(r"chiunque\s+può\s+usarlo|può\s+usarlo\s+chiunque|anyone\s+can\s+use\s+it|\['Chiunque',\s*'può", re.I),
      "DAE: la legge 116/2021 (art. 3) lo consente a chi non è formato se non c'è personale formato, in caso di sospetto "

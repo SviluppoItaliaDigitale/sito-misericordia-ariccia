@@ -52,7 +52,7 @@ per-tutti:
 sport-e-tempo-libero:
   fonti:
     scheda:annegamento: 824da594a7388092
-    scheda:colpo-calore: af21bca542052d5a
+    scheda:colpo-calore: df056e194644a1f9
     scheda:dae: 1e66ae8635e62cc2
     scheda:dente: e79052d05c6725f5
     scheda:fratture: 730e2b8710aaf6a8
@@ -60,8 +60,8 @@ sport-e-tempo-libero:
     scheda:trauma-cranico: 211db705a311cf5d
     scheda:vipera: 26729742252561e2
     scheda:zecche: c99813ad1f0db268
-  quiz: 6804df68293bc921
-  rivisto: '2026-12-06'
+  quiz: c9d6c8a302830d34
+  rivisto: '2026-12-07'
 volontari:
   fonti:
     documento:/documenti/formazione/primo-soccorso.pdf: 46194e044c5ba750
