@@ -44,7 +44,7 @@ Poi continua: «Diede alla luce il suo figlio primogenito, lo avvolse in fasce e
 
 ## Che cos'è l'«alloggio»
 
-La parola greca è *katályma*. Luca la usa anche per la stanza dell'ultima cena: «Dov'è la stanza in cui posso mangiare la Pasqua con i miei discepoli?» (Lc 22,11). Per diversi studiosi indica una stanza per gli ospiti, non una locanda.
+La parola greca è *katályma*. Luca la usa anche per la stanza dell'ultima cena: «Dov'è la stanza in cui posso mangiare la Pasqua con i miei discepoli?» (Lc 22,11). Per diversi studiosi, come il biblista Kenneth E. Bailey, indica la stanza per gli ospiti di una casa, non una locanda. Quando Luca parla di una locanda vera, nella parabola del buon samaritano, usa un'altra parola, *pandochéion*: «lo portò in un albergo e si prese cura di lui» (Lc 10,34).
 
 ## Una domanda per noi
 
@@ -60,4 +60,4 @@ Nella notte di Natale del 2012 Benedetto XVI si fermava proprio su queste parole
 
 *Video di Alessandro Cuollo, con immagini illustrative: non sono fotografie di luoghi o persone reali. Musica: «Jul» di Scott Buckley ([scottbuckley.com.au](https://www.scottbuckley.com.au)), licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it). Voce sintetica: modello distribuito con licenza [Coqui Public Model License](https://huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt).*
 
-*Fonti: [Bibbia CEI 2008, Vangelo secondo Luca, capitolo 2](https://www.bibbiaedu.it/CEI2008/nt/Lc/2/) e [capitolo 22](https://www.bibbiaedu.it/CEI2008/nt/Lc/22/); [Benedetto XVI, omelia della Messa della notte di Natale, 24 dicembre 2012](https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20121224_christmas.html), testo controllato il 7 dicembre 2026.*
+*Fonti: [Bibbia CEI 2008, Vangelo secondo Luca, capitolo 2](https://www.bibbiaedu.it/CEI2008/nt/Lc/2/), [capitolo 10](https://www.bibbiaedu.it/CEI2008/nt/Lc/10/) e [capitolo 22](https://www.bibbiaedu.it/CEI2008/nt/Lc/22/); Kenneth E. Bailey, *Jesus Through Middle Eastern Eyes*, IVP Academic 2008, pp. 28-33, citato in [Ernest van Eck e Robert J. van Niekerk, «The Samaritan “brought him to an inn”: Revisiting πανδοχεῖον in Luke 10:34», HTS Teologiese Studies 74/4, 2018](https://hts.org.za/index.php/hts/article/view/5195); [Benedetto XVI, omelia della Messa della notte di Natale, 24 dicembre 2012](https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20121224_christmas.html), testo controllato il 7 dicembre 2026.*
