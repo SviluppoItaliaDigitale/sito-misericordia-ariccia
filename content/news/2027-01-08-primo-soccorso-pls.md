@@ -1,7 +1,7 @@
 ---
 title: "Posizione laterale di sicurezza: quando e come"
 titoloSeo: "Posizione laterale di sicurezza: quando usarla e come farla passo passo (linee guida ERC/IRC 2025)"
-date: 2027-01-19
+date: 2027-01-08
 canale: "approfondimenti"
 slug: "primo-soccorso-pls"
 description: "Per chi non risponde ma respira normalmente: quando usare la posizione laterale di sicurezza, i passaggi per girare la persona su un fianco, cosa controllare e quando non usarla."
@@ -23,7 +23,7 @@ italianoSemplice: |
 
 **Primo soccorso passo passo** torna con la **terza serie**: dieci video di approfondimento con disegni animati, da gennaio a giugno. Oggi il numero **2 di 10**: **la posizione laterale di sicurezza**.
 
-{{< video src="video/primo-soccorso-pls.mp4" poster="img/video/primo-soccorso-pls.jpg" verticale="si" titolo="Posizione laterale di sicurezza: primo soccorso passo passo" descrizione="Per chi non risponde ma respira normalmente: quando usare la posizione laterale di sicurezza, i passaggi per girare la persona su un fianco, cosa controllare e quando non usarla." data="2027-01-19" didascalia="Il video dura circa 1 minuto e 35 secondi, con disegni animati, voce narrante e sottotitoli." >}}
+{{< video src="video/primo-soccorso-pls.mp4" poster="img/video/primo-soccorso-pls.jpg" verticale="si" titolo="Posizione laterale di sicurezza: primo soccorso passo passo" descrizione="Per chi non risponde ma respira normalmente: quando usare la posizione laterale di sicurezza, i passaggi per girare la persona su un fianco, cosa controllare e quando non usarla." data="2027-01-08" didascalia="Il video dura circa 1 minuto e 35 secondi, con disegni animati, voce narrante e sottotitoli." >}}
 
 ## Passo passo
 

@@ -1,7 +1,7 @@
 ---
 title: "Il defibrillatore (DAE): puoi usarlo anche tu"
 titoloSeo: "Defibrillatore (DAE): come si usa, dove si trova e chi può usarlo (linee guida ERC/IRC 2025 e legge 116/2021)"
-date: 2027-01-12
+date: 2027-01-05
 canale: "approfondimenti"
 slug: "primo-soccorso-dae"
 description: "Cos'è il DAE, perché per la legge 116 del 2021 anche chi non è formato può usarlo se non c'è personale formato, come riconoscerlo dal cartello verde e come si usa, piastre, analisi e scarica, passo passo."
@@ -23,7 +23,7 @@ italianoSemplice: |
 
 **Primo soccorso passo passo** torna con la **terza serie**: dieci video di approfondimento con disegni animati, da gennaio a giugno. Oggi il numero **1 di 10**: **il defibrillatore (DAE)**.
 
-{{< video src="video/primo-soccorso-dae.mp4" poster="img/video/primo-soccorso-dae.jpg" verticale="si" titolo="Il defibrillatore (DAE): primo soccorso passo passo" descrizione="Cos'è il DAE, perché per la legge 116 del 2021 anche chi non è formato può usarlo se non c'è personale formato, come riconoscerlo dal cartello verde e come si usa, piastre, analisi e scarica, passo passo." data="2027-01-12" didascalia="Il video dura circa 1 minuto e 40 secondi, con disegni animati, voce narrante e sottotitoli." >}}
+{{< video src="video/primo-soccorso-dae.mp4" poster="img/video/primo-soccorso-dae.jpg" verticale="si" titolo="Il defibrillatore (DAE): primo soccorso passo passo" descrizione="Cos'è il DAE, perché per la legge 116 del 2021 anche chi non è formato può usarlo se non c'è personale formato, come riconoscerlo dal cartello verde e come si usa, piastre, analisi e scarica, passo passo." data="2027-01-05" didascalia="Il video dura circa 1 minuto e 40 secondi, con disegni animati, voce narrante e sottotitoli." >}}
 
 ## Passo passo
 

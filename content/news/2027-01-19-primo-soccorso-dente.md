@@ -1,7 +1,7 @@
 ---
 title: "Dente caduto o rotto: nel latte, e subito dal dentista"
 titoloSeo: "Dente caduto o rotto dopo un colpo: cosa fare passo passo, primo soccorso"
-date: 2027-02-09
+date: 2027-01-19
 canale: "approfondimenti"
 slug: "primo-soccorso-dente"
 description: "Un dente uscito per un colpo si può salvare: come prenderlo, dove conservarlo (latte o soluzione fisiologica), perché un dente da latte non va rimesso e quando correre dal dentista o al pronto soccorso."
@@ -23,7 +23,7 @@ italianoSemplice: |
 
 **Primo soccorso passo passo** torna con la **terza serie**: dieci video di approfondimento con disegni animati, da gennaio a giugno. Oggi il numero **5 di 10**: **dente caduto o rotto**.
 
-{{< video src="video/primo-soccorso-dente.mp4" poster="img/video/primo-soccorso-dente.jpg" verticale="si" titolo="Dente caduto o rotto: primo soccorso passo passo" descrizione="Un dente uscito per un colpo si può salvare: come prenderlo, dove conservarlo (latte o soluzione fisiologica), perché un dente da latte non va rimesso e quando correre dal dentista o al pronto soccorso." data="2027-02-09" didascalia="Il video dura circa 1 minuto e 30 secondi, con disegni animati, voce narrante e sottotitoli." >}}
+{{< video src="video/primo-soccorso-dente.mp4" poster="img/video/primo-soccorso-dente.jpg" verticale="si" titolo="Dente caduto o rotto: primo soccorso passo passo" descrizione="Un dente uscito per un colpo si può salvare: come prenderlo, dove conservarlo (latte o soluzione fisiologica), perché un dente da latte non va rimesso e quando correre dal dentista o al pronto soccorso." data="2027-01-19" didascalia="Il video dura circa 1 minuto e 30 secondi, con disegni animati, voce narrante e sottotitoli." >}}
 
 ## Passo passo
 

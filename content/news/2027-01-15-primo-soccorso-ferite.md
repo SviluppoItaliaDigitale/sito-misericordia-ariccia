@@ -1,7 +1,7 @@
 ---
 title: "Ferite e tagli: pulisci e copri"
 titoloSeo: "Ferite e tagli: come pulirli e medicarli, quando andare al pronto soccorso e l'antitetanica"
-date: 2027-02-02
+date: 2027-01-15
 canale: "approfondimenti"
 slug: "primo-soccorso-ferite"
 description: "Piccole ferite: lavare con acqua corrente, il disinfettante giusto, il cerotto, quando serve il pronto soccorso e quando controllare l'antitetanica."
@@ -21,7 +21,7 @@ italianoSemplice: |
 
 **Primo soccorso passo passo** torna con la **terza serie**: dieci video di approfondimento con disegni animati, da gennaio a giugno. Oggi il numero **4 di 10**: **ferite e tagli**.
 
-{{< video src="video/primo-soccorso-ferite.mp4" poster="img/video/primo-soccorso-ferite.jpg" verticale="si" titolo="Ferite e tagli: primo soccorso passo passo" descrizione="Piccole ferite: lavare con acqua corrente, il disinfettante giusto, il cerotto, quando serve il pronto soccorso e quando controllare l'antitetanica." data="2027-02-02" didascalia="Il video dura circa 1 minuto e 25 secondi, con disegni animati, voce narrante e sottotitoli." >}}
+{{< video src="video/primo-soccorso-ferite.mp4" poster="img/video/primo-soccorso-ferite.jpg" verticale="si" titolo="Ferite e tagli: primo soccorso passo passo" descrizione="Piccole ferite: lavare con acqua corrente, il disinfettante giusto, il cerotto, quando serve il pronto soccorso e quando controllare l'antitetanica." data="2027-01-15" didascalia="Il video dura circa 1 minuto e 25 secondi, con disegni animati, voce narrante e sottotitoli." >}}
 
 ## Passo passo
 

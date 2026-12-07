@@ -585,7 +585,7 @@ dati:
   - "content/glossario.md"
   - "content/en/glossario.md"
   - "content/dossier/primo-soccorso.md"
-  - "content/news/2027-01-12-primo-soccorso-dae.md"
+  - "content/news/2027-01-05-primo-soccorso-dae.md"
   - "scripts/video-rubrica/contenuti5.py"
   fonte: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2021-08-04;116~art3"
   tipo: "legge"
@@ -1193,7 +1193,7 @@ dati:
   dove:
   - "content/academy/sport-e-tempo-libero.md"
   - "content/dossier/primo-soccorso.md"
-  - "content/news/2027-02-09-primo-soccorso-dente.md"
+  - "content/news/2027-01-19-primo-soccorso-dente.md"
   - "scripts/video-rubrica/contenuti5.py"
   fonte: "https://www.burlo.trieste.it/sites/default/files/Linee_guida_traumi_2018.pdf"
   tipo: "sanita"
@@ -1206,7 +1206,7 @@ dati:
   valore: "almeno 15 minuti"
   dove:
   - "content/dossier/primo-soccorso.md"
-  - "content/news/2027-02-16-primo-soccorso-occhi-chimici.md"
+  - "content/news/2027-01-22-primo-soccorso-occhi-chimici.md"
   - "scripts/video-rubrica/contenuti5.py"
   fonte: "https://www.aou-careggi.toscana.it/internet/diagnosi-e-cura/strutture-cliniche/crr-centri-di-riferimento-regionale/centro-antiveleni/intossicazione-dei-bambini/"
   tipo: "sanita"
@@ -1220,7 +1220,7 @@ dati:
   dove:
   - "content/academy/sport-e-tempo-libero.md"
   - "content/dossier/primo-soccorso.md"
-  - "content/news/2027-04-13-primo-soccorso-zecche.md"
+  - "content/news/2027-01-26-primo-soccorso-zecche.md"
   - "scripts/video-rubrica/contenuti5.py"
   fonte: "https://www.epicentro.iss.it/zecche/"
   tipo: "sanita"
@@ -1233,7 +1233,7 @@ dati:
   valore: "5 anni per le ferite a rischio; 10 anni il richiamo ordinario"
   dove:
   - "content/dossier/primo-soccorso.md"
-  - "content/news/2027-02-02-primo-soccorso-ferite.md"
+  - "content/news/2027-01-15-primo-soccorso-ferite.md"
   - "scripts/video-rubrica/contenuti5.py"
   fonte: "https://www.fimmgag.org/wp-content/uploads/2020/10/tetanocircolaremin.pdf"
   tipo: "sanita"
@@ -1260,7 +1260,7 @@ dati:
   dove:
   - "content/academy/sport-e-tempo-libero.md"
   - "content/dossier/primo-soccorso.md"
-  - "content/news/2027-04-20-primo-soccorso-vipera.md"
+  - "content/news/2027-01-29-primo-soccorso-vipera.md"
   - "scripts/video-rubrica/contenuti5.py"
   fonte: "https://www.salute.gov.it/new/sites/default/files/imported/C_17_pubblicazioni_217_allegato.pdf"
   tipo: "sanita"
