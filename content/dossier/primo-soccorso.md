@@ -462,11 +462,12 @@ argomenti:
       - "Chiama subito il **112** e intanto **inizia a raffreddare**."
       - "All'ombra o al fresco, **togli più vestiti possibile**; se ha le vertigini fallo stare sdraiato, se ha nausea mettilo su un fianco."
       - "**Bagnalo tutto con acqua fresca** o avvolgilo in **teli bagnati**, e **fagli aria di continuo**, cambiando la parte del corpo esposta; quando i teli si asciugano, bagnali di nuovo."
+      - "**Dopo uno sforzo intenso** (corsa, gara, partita, lavoro pesante al sole) il modo più rapido è **immergerlo dal collo in giù in acqua fredda**, in una vasca o in una piscinetta riempita con il tubo, con qualcuno che lo sorregge e gli tiene la testa fuori dall'acqua: per **15 minuti** o finché passa la confusione, se succede prima. Se la vasca non c'è, acqua fresca, teli bagnati e aria come sopra."
       - "Da bere solo se è ben sveglio, non ha nausea e riesce a bere, a piccoli sorsi. Se non risponde e non respira normalmente, **rianimazione**."
       - "Previeni: ore fresche, bere anche senza sete, una telefonata agli anziani soli."
     nonfare:
       - "Non aspettare l'ambulanza per iniziare a raffreddare."
-      - "Niente farmaci per la febbre e niente alcol sulla pelle; niente vasca, doccia fredda o ghiaccio."
+      - "Niente farmaci per la febbre e niente alcol sulla pelle. Se non viene da uno sforzo (per esempio una persona anziana in casa durante un'ondata di calore), niente vasca, doccia fredda o ghiaccio: bastano acqua fresca e aria."
       - "Mai lasciare nessuno in auto al sole, nemmeno per pochi minuti."
   - id: "annegamento"
     titolo: "Annegamento"

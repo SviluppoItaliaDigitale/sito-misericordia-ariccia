@@ -43,6 +43,8 @@ Si chiama il 112 e intanto si raffredda subito la persona. Niente vasca, doccia 
 
 Sì. Solo se è sveglia, non ha nausea e riesce a deglutire, le si dà acqua a piccoli sorsi.
 
+*Aggiornamento del 7 dicembre 2026, dopo la registrazione: il divieto di vasca, doccia fredda e ghiaccio vale per il colpo di calore che non viene da uno sforzo, come quello di una persona anziana in casa durante un'ondata di calore. **Dopo uno sforzo intenso** (corsa, gara, partita), se c'è una vasca o una piscinetta con acqua fredda, il modo più rapido è immergere la persona dal collo in giù, sorretta e con la testa fuori dall'acqua, per 15 minuti o finché passa la confusione (linee guida IRC 2025, cap. 12, p. 20). I dettagli sono nella scheda [Colpo di calore](/dossier/primo-soccorso/#colpo-calore).*
+
 Passando invece alla stagione invernale, il vaccino antinfluenzale si può fare in qualsiasi momento della stagione. Ed è gratuito dai 60 anni in su e per i bambini da 6 mesi a 6 anni.
 
 Poi c'è il monossido di carbonio, che non ha odore né colore. Si fanno controllare ogni anno caldaia e stufe, prima dell'autunno. E mai usare forno o fornelli a gas per scaldare casa.

@@ -27,9 +27,9 @@ passi:
 quiz:
   - scheda: "colpo-calore"
     domanda: "Durante una corsa d'estate un atleta diventa confuso e ha la pelle molto calda. Hai chiamato il 112: che cosa fai intanto?"
-    risposte: ["Lo raffreddi subito: all'ombra, via più vestiti possibile, acqua fresca su tutto il corpo e aria di continuo", "Aspetti l'ambulanza senza fare nulla", "Gli dai un farmaco per la febbre"]
+    risposte: ["Lo raffreddi subito: via i vestiti e, se c'è una vasca, in acqua fredda dal collo in giù; se no acqua fresca e aria", "Aspetti l'ambulanza senza fare nulla", "Gli dai un farmaco per la febbre"]
     giusta: 0
-    perche: "Nel colpo di calore **non si aspetta l'ambulanza per raffreddare**: al fresco, via i vestiti, **acqua fresca o teli bagnati** e **aria di continuo**. Niente farmaci per la febbre e niente alcol sulla pelle."
+    perche: "Nel colpo di calore **non si aspetta l'ambulanza per raffreddare**. Dopo uno sforzo il modo più rapido è **immergerlo dal collo in giù in acqua fredda**, sorretto e con la testa fuori, per 15 minuti o finché passa la confusione. Se la vasca non c'è: al fresco, via i vestiti, **acqua fresca o teli bagnati** e **aria di continuo**. Niente farmaci per la febbre e niente alcol sulla pelle."
   - scheda: "annegamento"
     domanda: "Vedi una persona in difficoltà in acqua e non sei addestrato al salvataggio. Che cosa fai?"
     risposte: ["Ti tuffi subito a prenderla", "Chiami aiuto e il 112 e le lanci qualcosa che galleggia", "Aspetti che torni a riva"]
