@@ -1,7 +1,7 @@
 ---
 title: "Annegamento: prima la sicurezza, poi la rianimazione"
 titoloSeo: "Annegamento: come soccorrere senza rischi e quando iniziare la rianimazione (linee guida ERC/IRC 2025)"
-date: 2027-06-08
+date: 2027-02-05
 canale: "approfondimenti"
 slug: "primo-soccorso-annegamento"
 description: "Annegamento: perché non entrare in acqua se non sei addestrato, cosa lanciare da terra, come rianimare (compressioni subito, 5 soffi iniziali se sei formato), il DAE sul torace asciutto e come prevenire."
@@ -19,9 +19,9 @@ italianoSemplice: |
 
 ![Grafica della rubrica «Primo soccorso passo passo» della Misericordia di Ariccia: una persona dalla riva lancia un salvagente a chi è in acqua; nei tondi, oggetti che galleggiano e un bastone da porgere. Scritta: «Annegamento: cosa fare». Non entrare in acqua se non sei addestrato: lancia qualcosa che galleggia e chiama il 112.](/img/news/2027-06-08-primo-soccorso-annegamento-grafica.jpg)
 
-**Primo soccorso passo passo** torna con la **terza serie**: dieci video di approfondimento con disegni animati, da gennaio a giugno. Oggi il numero **10 di 10**: **annegamento**.
+**Primo soccorso passo passo** torna con la **terza serie**: dieci video di approfondimento con disegni animati, a gennaio e febbraio. Oggi il numero **10 di 10**: **annegamento**.
 
-{{< video src="video/primo-soccorso-annegamento.mp4" poster="img/video/primo-soccorso-annegamento.jpg" verticale="si" titolo="Annegamento: primo soccorso passo passo" descrizione="Annegamento: perché non entrare in acqua se non sei addestrato, cosa lanciare da terra, come rianimare (compressioni subito, 5 soffi iniziali se sei formato), il DAE sul torace asciutto e come prevenire." data="2027-06-08" didascalia="Il video dura circa 1 minuto e 25 secondi, con disegni animati, voce narrante e sottotitoli." >}}
+{{< video src="video/primo-soccorso-annegamento.mp4" poster="img/video/primo-soccorso-annegamento.jpg" verticale="si" titolo="Annegamento: primo soccorso passo passo" descrizione="Annegamento: perché non entrare in acqua se non sei addestrato, cosa lanciare da terra, come rianimare (compressioni subito, 5 soffi iniziali se sei formato), il DAE sul torace asciutto e come prevenire." data="2027-02-05" didascalia="Il video dura circa 1 minuto e 25 secondi, con disegni animati, voce narrante e sottotitoli." >}}
 
 ## Passo passo
 

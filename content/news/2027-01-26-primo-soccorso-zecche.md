@@ -19,7 +19,7 @@ italianoSemplice: |
 
 ![Grafica della rubrica «Primo soccorso passo passo» della Misericordia di Ariccia: una pinzetta che afferra una zecca vicino alla pelle e un cronometro. Scritta: «Zecche: come toglierle». La pinzetta vicino alla pelle, poi tieni d'occhio il punto per un mese.](/img/news/2027-04-13-primo-soccorso-zecche-grafica.jpg)
 
-**Primo soccorso passo passo** torna con la **terza serie**: dieci video di approfondimento con disegni animati, da gennaio a giugno. Oggi il numero **7 di 10**: **zecche**.
+**Primo soccorso passo passo** torna con la **terza serie**: dieci video di approfondimento con disegni animati, a gennaio e febbraio. Oggi il numero **7 di 10**: **zecche**.
 
 {{< video src="video/primo-soccorso-zecche.mp4" poster="img/video/primo-soccorso-zecche.jpg" verticale="si" titolo="Zecche: primo soccorso passo passo" descrizione="Zecche nei prati e nei boschi: come prevenirle, come toglierle con la pinzetta, cosa non usare mai, come disinfettare e quali segni osservare nel mese dopo." data="2027-01-26" didascalia="Il video dura circa 1 minuto e 30 secondi, con disegni animati, voce narrante e sottotitoli." >}}
 

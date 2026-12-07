@@ -21,7 +21,7 @@ sottotitolo: "Trentatré emergenze, una scheda per ognuna: come riconoscerle, co
 summary: "Un dossier pratico su 33 emergenze, dai bambini agli anziani: come riconoscerle, cosa fare e cosa non fare, con un video di approfondimento per ognuna, secondo le linee guida ERC/IRC 2025 e le altre fonti ufficiali citate negli articoli."
 lettura: "20 minuti"
 serie2_da: "convulsioni"
-# 3ª serie (gennaio 2027, più colpo di calore e annegamento a giugno): dalla scheda serie3_da in poi. Una scheda con revisione: "da fare" resta nascosta finché non è verificata sulle fonti
+# 3ª serie (gennaio-febbraio 2027): dalla scheda serie3_da in poi. Una scheda con revisione: "da fare" resta nascosta finché non è verificata sulle fonti
 serie3_da: "dae"
 cover_cta:
   testo: "Inizia dalle schede"
@@ -456,7 +456,7 @@ argomenti:
   - id: "colpo-calore"
     titolo: "Colpo di calore"
     motto: "Raffredda, subito"
-    dal: "2027-06-01"
+    dal: "2027-02-02"
     riconosci: "Con il caldo forte o dopo uno sforzo: pelle molto calda, mal di testa, nausea, poi **confusione**, agitazione, discorsi strani, convulsioni o perdita di coscienza."
     fare:
       - "Chiama subito il **112** e intanto **inizia a raffreddare**."
@@ -472,7 +472,7 @@ argomenti:
   - id: "annegamento"
     titolo: "Annegamento"
     motto: "Resta a riva, poi rianima"
-    dal: "2027-06-08"
+    dal: "2027-02-05"
     riconosci: "Una persona in acqua che non riesce a tenere la testa fuori, annaspa o non si muove. Spesso è **silenziosa**: non chiama aiuto e non si sbraccia."
     fare:
       - "Chiama aiuto e il **112**; da terra **lancia un salvagente** o qualcosa che galleggia, o tendi un'asta o una corda."

@@ -1,7 +1,7 @@
 ---
 title: "Colpo di calore: raffredda, subito"
 titoloSeo: "Colpo di calore: come riconoscerlo e raffreddare subito, primo soccorso (Ministero della Salute 2026)"
-date: 2027-06-01
+date: 2027-02-02
 canale: "approfondimenti"
 slug: "primo-soccorso-colpo-calore"
 description: "Colpo di calore: i segni, perché chiamare subito il 112 e intanto raffreddare bagnando il corpo con acqua fresca o teli bagnati e facendo aria, cosa non fare e come prevenirlo."
@@ -21,9 +21,9 @@ italianoSemplice: |
 
 ![Grafica della rubrica «Primo soccorso passo passo» della Misericordia di Ariccia: una persona sdraiata rinfrescata con teli bagnati e un ventaglio. Scritta: «Colpo di calore: raffredda, subito». Chiama il 112 e intanto acqua fresca, teli bagnati e aria.](/img/news/2027-06-01-primo-soccorso-colpo-calore-grafica.jpg)
 
-**Primo soccorso passo passo** torna con la **terza serie**: dieci video di approfondimento con disegni animati, da gennaio a giugno. Oggi il numero **9 di 10**: **colpo di calore**.
+**Primo soccorso passo passo** torna con la **terza serie**: dieci video di approfondimento con disegni animati, a gennaio e febbraio. Oggi il numero **9 di 10**: **colpo di calore**.
 
-{{< video src="video/primo-soccorso-colpo-calore.mp4" poster="img/video/primo-soccorso-colpo-calore.jpg" verticale="si" titolo="Colpo di calore: primo soccorso passo passo" descrizione="Colpo di calore: i segni, perché chiamare subito il 112 e intanto raffreddare bagnando il corpo con acqua fresca o teli bagnati e facendo aria, cosa non fare e come prevenirlo." data="2027-06-01" didascalia="Il video dura circa 1 minuto e 30 secondi, con disegni animati, voce narrante e sottotitoli." >}}
+{{< video src="video/primo-soccorso-colpo-calore.mp4" poster="img/video/primo-soccorso-colpo-calore.jpg" verticale="si" titolo="Colpo di calore: primo soccorso passo passo" descrizione="Colpo di calore: i segni, perché chiamare subito il 112 e intanto raffreddare bagnando il corpo con acqua fresca o teli bagnati e facendo aria, cosa non fare e come prevenirlo." data="2027-02-02" didascalia="Il video dura circa 1 minuto e 30 secondi, con disegni animati, voce narrante e sottotitoli." >}}
 
 ## Passo passo
 
