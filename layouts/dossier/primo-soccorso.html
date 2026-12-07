@@ -1,8 +1,9 @@
 {{ define "main" }}
 {{- /* Dossier Primo soccorso: schede da front matter "argomenti" (id, titolo, motto,
      riconosci, fare[], nonfare[], opzionali riconosci_tit e dal); il video di ogni scheda è
-     static/video/primo-soccorso-<id>.mp4 e compare (con il link all'articolo) solo dalla data "dal",
-     a mezzanotte italiana: il rebuild notturno lo fa uscire insieme alla news. */ -}}
+     static/video/primo-soccorso-<id>.mp4 e compare appena il file c'è (Alessandro, 7/12/2026: «I video sul
+     sito devono andare tutti immediatamente online, sui social come da calendario»). "dal" è la data della
+     news e del post social: da quel giorno, a mezzanotte italiana, accanto al video compare il link all'articolo. */ -}}
 {{ $en := eq (partial "lingua.html" .) "en" }}
 {{- /* Le schede con revisione: "da fare" (contenuti sanitari non ancora rivisti dal responsabile sanitario) non
      compaiono da nessuna parte: né nella pagina, né nell'indice, né nei conteggi. */ -}}
@@ -10,7 +11,7 @@
 {{ $s2 := .Params.serie2_da }}
 {{ $s3 := .Params.serie3_da }}
 {{ $nvideo := 0 }}
-{{ range $arg }}{{ if or (not .dal) (not ((time.AsTime .dal "Europe/Rome").After now)) }}{{ $nvideo = add $nvideo 1 }}{{ end }}{{ end }}
+{{ range $arg }}{{ if fileExists (printf "static/video/primo-soccorso-%s.mp4" .id) }}{{ $nvideo = add $nvideo 1 }}{{ end }}{{ end }}
 <article class="dossier dossier-ps" data-dossier>
 
   <header class="dsr-cover">
@@ -56,7 +57,7 @@
       {{ $video := printf "video/primo-soccorso-%s.mp4" $a.id }}
       {{ $poster := printf "img/video/primo-soccorso-%s.jpg" $a.id }}
       {{ $posterWebp := printf "img/video/primo-soccorso-%s.webp" $a.id }}
-      {{ $uscito := or (not $a.dal) (not ((time.AsTime $a.dal "Europe/Rome").After now)) }}
+      {{ $articolo := and $a.dal (not ((time.AsTime $a.dal "Europe/Rome").After now)) }}
       {{ if eq $a.id $s2 }}<h2 class="ps-gruppo">{{ cond $en "More emergencies: from newborns to older people" "Altre emergenze: dai neonati agli anziani" }}</h2>{{ end }}
       {{ if eq $a.id $s3 }}<h2 class="ps-gruppo">{{ cond $en "Even more: from the defibrillator to summer emergencies" "Ancora di più: dal defibrillatore alle emergenze d'estate" }}</h2>{{ end }}
       <section id="{{ $a.id }}" class="ps-scheda" aria-labelledby="titolo-{{ $a.id }}">
@@ -75,17 +76,14 @@
           </div>
           {{ end }}
         </div>
-        {{ if and $uscito (fileExists (printf "static/%s" $video)) }}
+        {{ if fileExists (printf "static/%s" $video) }}
         <figure class="ps-video video-riq video-riq--verticale">
           <video controls preload="none" playsinline {{ $copertina := cond (fileExists (printf "static/%s" $posterWebp)) $posterWebp (cond (fileExists (printf "static/%s" $poster)) $poster "") }}{{ with $copertina }}{{ if lt $i 2 }}poster="{{ . | relURL }}"{{ else }}data-poster="{{ . | relURL }}"{{ end }}{{ end }} width="1080" height="1920" title="{{ $a.titolo }}: {{ cond $en "what to do, step by step" "cosa fare passo passo" }}">
             <source src="{{ $video | relURL }}" type="video/mp4">{{ partial "traccia-vtt.html" $video }}
             {{ cond $en "Your browser cannot play this video:" "Il tuo browser non riproduce i video:" }} <a href="{{ $video | relURL }}">{{ cond $en "download the file" "scarica il file" }}</a>.
           </video>
-          <figcaption>{{ $a.titolo }}: {{ cond $en "the step-by-step video (in Italian)" "il video passo passo" }}{{ if $a.dal }} · <a href="{{ printf "/news/primo-soccorso-%s/" $a.id | relURL }}"{{ if $en }} lang="it" hreflang="it"{{ end }}>{{ cond $en "read the article (Italian)" "leggi l'articolo" }}<span class="visually-hidden">: {{ $a.titolo }}</span></a>{{ end }}{{ partial "credito-musica.html" (dict "src" $video "en" $en) }}</figcaption>
+          <figcaption>{{ $a.titolo }}: {{ cond $en "the step-by-step video (in Italian)" "il video passo passo" }}{{ if $articolo }} · <a href="{{ printf "/news/primo-soccorso-%s/" $a.id | relURL }}"{{ if $en }} lang="it" hreflang="it"{{ end }}>{{ cond $en "read the article (Italian)" "leggi l'articolo" }}<span class="visually-hidden">: {{ $a.titolo }}</span></a>{{ end }}{{ partial "credito-musica.html" (dict "src" $video "en" $en) }}</figcaption>
         </figure>
-        {{ else if $a.dal }}
-        {{ if $en }}<p class="ps-video-presto">The animated video (in Italian) comes out on <strong>{{ (time.AsTime $a.dal "Europe/Rome").Format "2 January" }}</strong>.</p>
-        {{ else }}<p class="ps-video-presto">Il video con i disegni animati esce il <strong>{{ (time.AsTime $a.dal "Europe/Rome") | time.Format "2 January" }}</strong>.</p>{{ end }}
         {{ end }}
       </section>
       {{ end }}
@@ -116,16 +114,14 @@
     </div>
   </section>
 </article>
-{{- /* Dati strutturati (6/12/2026): il dossier come Article, con un VideoObject per ogni video già uscito.
-     Data del video: quella della news «primo-soccorso-<id>», altrimenti «dal», altrimenti quella del dossier. */ -}}
+{{- /* Dati strutturati (6/12/2026): il dossier come Article, con un VideoObject per ogni video.
+     Data del video: quella della news «primo-soccorso-<id>» se è uscita, altrimenti quella del dossier. */ -}}
 {{- $video := slice -}}
 {{- range $arg -}}
-  {{- $uscito := or (not .dal) (not ((time.AsTime .dal "Europe/Rome").After now)) -}}
   {{- $file := printf "video/primo-soccorso-%s.mp4" .id -}}
   {{- $cop := printf "img/video/primo-soccorso-%s.jpg" .id -}}
-  {{- if and $uscito (fileExists (printf "static/%s" $file)) (fileExists (printf "static/%s" $cop)) -}}
+  {{- if and (fileExists (printf "static/%s" $file)) (fileExists (printf "static/%s" $cop)) -}}
     {{- $data := $.Lastmod.Format "2006-01-02" -}}
-    {{- with .dal }}{{ $data = . }}{{ end -}}
     {{- with index (where site.RegularPages "Params.slug" (printf "primo-soccorso-%s" .id)) 0 }}{{ $data = .Date.Format "2006-01-02" }}{{ end -}}
     {{- $video = $video | append (dict "@type" "VideoObject" "name" (printf "%s: %s" .titolo (cond $en "what to do, step by step" "cosa fare passo passo")) "description" (printf "%s. %s" .motto (.riconosci | markdownify | plainify | htmlUnescape)) "thumbnailUrl" (absURL $cop) "contentUrl" (absURL $file) "embedUrl" (printf "%s#%s" $.Permalink .id) "uploadDate" $data "inLanguage" "it-IT") -}}
   {{- end -}}

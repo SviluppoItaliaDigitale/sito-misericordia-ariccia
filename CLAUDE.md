@@ -316,10 +316,11 @@ menu), feed `/podcast/index.xml`, issue automatica se il magazzino si svuota
   --audio-da <video.mp4>`. Restano come sono i video già pubblicati, quelli dei servizi e
   il video del 5×1000 (la sua copertina ha firma e cornice, come la grafica delle sue news).
 - **Dossier** `content/dossier/primo-soccorso.md` (33 schede; la pagina inglese ne ha 23, senza la serie 3): ogni scheda può avere
-  `dal: "AAAA-MM-GG"` → il suo video (`static/video/primo-soccorso-<id>.mp4`) e il link
-  all'articolo compaiono da quella data; prima c'è l'avviso «esce il …».
+  `dal: "AAAA-MM-GG"`, la data della sua news: il video (`static/video/primo-soccorso-<id>.mp4`) è
+  online appena il file c'è, il link all'articolo compare da quella data (Alessandro, 7/12/2026: «I video sul
+  sito devono andare tutti immediatamente online, sui social come da calendario»; anche la videoteca li mostra subito).
   `riconosci_tit` cambia il titolo «Come riconoscerlo».
-- **Shortcode `video`**: parametro `dal="AAAA-MM-GG"` per mostrarlo solo da quella data.
+- **Shortcode `video`**: il parametro `dal` non nasconde più il video (dal 7/12/2026 i video escono subito sul sito; le date valgono per news e social).
 - **News in evidenza**: `in_evidenza_fino: "AAAA-MM-GG"` nel front matter → riquadro
   grande in cima a `/news/` dal giorno di uscita fino a quella data compresa (intanto
   esce dalla griglia). Calendario attuale: soffocamento lattante 20–23/11,

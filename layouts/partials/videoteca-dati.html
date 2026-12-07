@@ -3,8 +3,7 @@
      - `social_video:` nel front matter delle news (rubrica, campagne, servizi);
      - gli shortcode {{< video src="…" >}} nel testo di ogni pagina (video-corsi, servizi, chi siamo…).
      Un video presente in più pagine porta alla pagina dove si guarda con il testo che lo spiega:
-     prima la pagina fissa con lo shortcode, altrimenti la news. Le pagine inglesi non contano, i video
-     con `dal` nel futuro neanche, e la copia verticale (…-verticale.mp4) cede il posto a quella larga.
+     prima la pagina fissa con lo shortcode, altrimenti la news. Le pagine inglesi non contano e la copia verticale (…-verticale.mp4) cede il posto a quella larga.
      Restituisce una lista di dict: chiave, src, titolo, url, poster, data (time), gruppo. */ -}}
 {{- $video := dict -}}
 {{- $fisse := dict -}}
@@ -19,7 +18,6 @@
     {{- with $a.src }}{{ $trovati = $trovati | append (dict "src" (strings.TrimPrefix "/" .) "titolo" ($a.titolo | default "") "poster" ($a.poster | default "") "data" ($a.data | default "") "dal" ($a.dal | default "") "fissa" true) }}{{ end -}}
   {{- end -}}
   {{- range $trovati -}}
-    {{- if and .dal ((time.AsTime .dal "Europe/Rome").After now) }}{{ continue }}{{ end -}}
     {{- $src := .src -}}
     {{- $larga := replace $src "-verticale.mp4" ".mp4" -}}
     {{- if and (ne $larga $src) (fileExists (printf "static/%s" $larga)) }}{{ continue }}{{ end -}}
@@ -39,6 +37,20 @@
     {{- else if or (eq $p.RelPermalink "/video-corsi/") (findRE `come-funziona|come-si-soccorre|com-e-fatto-dentro` $chiave) }}{{ $gruppo = "3d" }}{{ end -}}
     {{- $video = merge $video (dict $chiave (dict "chiave" $chiave "src" $src "titolo" (.titolo | default $p.Title) "url" $p.RelPermalink "poster" $poster "data" $data "gruppo" $gruppo)) -}}
     {{- if $fissa }}{{ $fisse = merge $fisse (dict $chiave true) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- /* I video delle schede del dossier Primo soccorso escono subito sul sito (7/12/2026), anche prima
+     della loro news: finché la news non c'è, portano alla scheda del dossier. */ -}}
+{{- with site.GetPage "/dossier/primo-soccorso" -}}
+  {{- $d := . -}}
+  {{- range $d.Params.argomenti -}}
+    {{- if eq .revisione "da fare" }}{{ continue }}{{ end -}}
+    {{- $chiave := printf "primo-soccorso-%s" .id -}}
+    {{- $src := printf "video/%s.mp4" $chiave -}}
+    {{- if or (index $video $chiave) (not (fileExists (printf "static/%s" $src))) }}{{ continue }}{{ end -}}
+    {{- $poster := printf "img/video/%s.jpg" $chiave -}}
+    {{- if not (fileExists (printf "static/%s" $poster)) }}{{ $poster = "" }}{{ end -}}
+    {{- $video = merge $video (dict $chiave (dict "chiave" $chiave "src" $src "titolo" (printf "%s: primo soccorso passo passo" .titolo) "url" (printf "%s#%s" $d.RelPermalink .id) "poster" $poster "data" $d.Lastmod "gruppo" "rubrica")) -}}
   {{- end -}}
 {{- end -}}
 {{- $lista := slice -}}
