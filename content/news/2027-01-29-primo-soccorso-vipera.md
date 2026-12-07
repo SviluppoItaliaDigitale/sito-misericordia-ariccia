@@ -19,7 +19,7 @@ italianoSemplice: |
 
 ![Grafica della rubrica «Primo soccorso passo passo» della Misericordia di Ariccia: una vipera fra i sassi e, ingrandito, il suo occhio. Scritta: «Morso di vipera: cosa fare». Chiama il 112, calma e arto fermo. Niente lacci, tagli o ghiaccio.](/img/news/2027-04-20-primo-soccorso-vipera-grafica.jpg)
 
-**Primo soccorso passo passo** torna con la **terza serie**: dieci video di approfondimento con disegni animati, da gennaio a giugno. Oggi il numero **8 di 10**: **morso di vipera**.
+**Primo soccorso passo passo** torna con la **terza serie**: dieci video di approfondimento con disegni animati, a gennaio e febbraio. Oggi il numero **8 di 10**: **morso di vipera**.
 
 {{< video src="video/primo-soccorso-vipera.mp4" poster="img/video/primo-soccorso-vipera.jpg" verticale="si" titolo="Morso di vipera: primo soccorso passo passo" descrizione="Morso di vipera: come riconoscerlo, chiamare il 112, tenere fermi la persona e l'arto, togliere gli anelli, e perché niente lacci, tagli, succhiare il veleno o ghiaccio." data="2027-01-29" didascalia="Il video dura circa 1 minuto e 15 secondi, con disegni animati, voce narrante e sottotitoli." >}}
 

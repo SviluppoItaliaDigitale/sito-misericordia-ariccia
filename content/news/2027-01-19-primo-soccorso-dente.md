@@ -21,7 +21,7 @@ italianoSemplice: |
 
 ![Grafica della rubrica «Primo soccorso passo passo» della Misericordia di Ariccia: un dente in un bicchiere di latte, un rotolo di garza e un bicchiere d'acqua barrato. Scritta: «Dente caduto: cosa fare». Prendilo per la corona, mettilo nel latte e corri dal dentista.](/img/news/2027-02-09-primo-soccorso-dente-grafica.jpg)
 
-**Primo soccorso passo passo** torna con la **terza serie**: dieci video di approfondimento con disegni animati, da gennaio a giugno. Oggi il numero **5 di 10**: **dente caduto o rotto**.
+**Primo soccorso passo passo** torna con la **terza serie**: dieci video di approfondimento con disegni animati, a gennaio e febbraio. Oggi il numero **5 di 10**: **dente caduto o rotto**.
 
 {{< video src="video/primo-soccorso-dente.mp4" poster="img/video/primo-soccorso-dente.jpg" verticale="si" titolo="Dente caduto o rotto: primo soccorso passo passo" descrizione="Un dente uscito per un colpo si può salvare: come prenderlo, dove conservarlo (latte o soluzione fisiologica), perché un dente da latte non va rimesso e quando correre dal dentista o al pronto soccorso." data="2027-01-19" didascalia="Il video dura circa 1 minuto e 30 secondi, con disegni animati, voce narrante e sottotitoli." >}}
 

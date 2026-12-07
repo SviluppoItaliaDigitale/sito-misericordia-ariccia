@@ -21,7 +21,7 @@ italianoSemplice: |
 
 ![Grafica della rubrica «Primo soccorso passo passo» della Misericordia di Ariccia: una persona girata su un fianco nella posizione laterale di sicurezza. Scritta: «Posizione laterale: quando e come». Per chi non risponde ma respira normalmente: i passaggi per girarlo su un fianco.](/img/news/2027-01-19-primo-soccorso-pls-grafica.jpg)
 
-**Primo soccorso passo passo** torna con la **terza serie**: dieci video di approfondimento con disegni animati, da gennaio a giugno. Oggi il numero **2 di 10**: **la posizione laterale di sicurezza**.
+**Primo soccorso passo passo** torna con la **terza serie**: dieci video di approfondimento con disegni animati, a gennaio e febbraio. Oggi il numero **2 di 10**: **la posizione laterale di sicurezza**.
 
 {{< video src="video/primo-soccorso-pls.mp4" poster="img/video/primo-soccorso-pls.jpg" verticale="si" titolo="Posizione laterale di sicurezza: primo soccorso passo passo" descrizione="Per chi non risponde ma respira normalmente: quando usare la posizione laterale di sicurezza, i passaggi per girare la persona su un fianco, cosa controllare e quando non usarla." data="2027-01-08" didascalia="Il video dura circa 1 minuto e 35 secondi, con disegni animati, voce narrante e sottotitoli." >}}
 

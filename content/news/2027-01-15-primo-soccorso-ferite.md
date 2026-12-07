@@ -19,7 +19,7 @@ italianoSemplice: |
 
 ![Grafica della rubrica «Primo soccorso passo passo» della Misericordia di Ariccia: un braccio con un cerotto e, nel tondo, la ferita lavata con l'acqua e coperta. Scritta: «Ferite e tagli: cosa fare». Lava con acqua corrente, copri e controlla l’antitetanica.](/img/news/2027-02-02-primo-soccorso-ferite-grafica.jpg)
 
-**Primo soccorso passo passo** torna con la **terza serie**: dieci video di approfondimento con disegni animati, da gennaio a giugno. Oggi il numero **4 di 10**: **ferite e tagli**.
+**Primo soccorso passo passo** torna con la **terza serie**: dieci video di approfondimento con disegni animati, a gennaio e febbraio. Oggi il numero **4 di 10**: **ferite e tagli**.
 
 {{< video src="video/primo-soccorso-ferite.mp4" poster="img/video/primo-soccorso-ferite.jpg" verticale="si" titolo="Ferite e tagli: primo soccorso passo passo" descrizione="Piccole ferite: lavare con acqua corrente, il disinfettante giusto, il cerotto, quando serve il pronto soccorso e quando controllare l'antitetanica." data="2027-01-15" didascalia="Il video dura circa 1 minuto e 25 secondi, con disegni animati, voce narrante e sottotitoli." >}}
 
