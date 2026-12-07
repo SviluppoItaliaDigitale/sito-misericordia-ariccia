@@ -285,3 +285,17 @@ per pubblicare servono l'URL dell'informativa privacy e una categoria nelle
 impostazioni di base dell'app. Su Facebook i video escono come Reel (Reels API),
 senza post con link accanto dal 18/11/2026; i Reel caricati con `/videos` non venivano distribuiti.
 
+
+## Comunicare un evento: la scaletta (dal 7/12/2026)
+
+Dal webinar della Confederazione «Misericordie online: comunicare, coinvolgere, raccontare» (canale YouTube nazionale, min. 27:26-29:04 e 37:24-37:56). Vale per un evento nostro (festa, raccolta, giornata di prevenzione, inaugurazione di un mezzo), con i modelli nazionali e le regole di `.claude/rules/comunicazione-social.md`.
+
+- **Prima di tutto l'obiettivo, con un numero da misurare** (iscritti, donazioni, persone presenti), da confrontare a evento finito.
+- **Un mese prima:** Save the date (modello nazionale) ed evento su Facebook.
+- **Tre settimane prima:** carosello con il programma.
+- **Due settimane prima:** chi partecipa (enti, autorità che hanno confermato).
+- **Una settimana prima:** dietro le quinte e conto alla rovescia nelle storie.
+- **Il giorno prima:** promemoria con luogo e orario.
+- **Durante:** una storia ogni 60-90 minuti. Cartello all'ingresso che avvisa che ci sono fotografi e videomaker, e liberatorie preparate prima. Volti come in «Persone nelle foto».
+- **Dopo:** il grazie, un reel e un carosello con i momenti dell'evento. Per una raccolta di fondi, «chiudere il cerchio»: una news che racconta che cosa si è fatto con i soldi raccolti, appena il risultato c'è.
+- **Misurare:** confrontare il risultato con l'obiettivo (condivisioni e salvataggi, non solo i «mi piace»).

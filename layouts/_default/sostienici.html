@@ -43,6 +43,20 @@
       {{- end }}
     </div>
 
+    <!-- Prima di chiedere, che cosa facciamo: i numeri dell'ultimo anno da data/impatto.yaml (7/12/2026,
+         webinar nazionale «Comunicare, coinvolgere, raccontare»: si racconta, si spiega, poi si chiede) -->
+    {{- $ultimo := index site.Data.impatto.anni 0 }}
+    <section class="contenuto mb-4" data-anim="fade-up" aria-labelledby="titolo-che-cosa-facciamo">
+      <h2 id="titolo-che-cosa-facciamo">Che cosa facciamo per chi ha bisogno</h2>
+      <p>Nel {{ $ultimo.anno }}, ad Ariccia e nei Castelli Romani:</p>
+      <ul>
+        {{- range $ultimo.voci }}
+        <li><strong>{{ replace (string .valore) "." "," }} {{ .unita }}</strong> {{ .it }}</li>
+        {{- end }}
+      </ul>
+      <p>Ogni firma e ogni donazione restano qui, per i servizi alla persona del nostro territorio. <a href="{{ "/impatto/" | relURL }}">Tutti i numeri, con la fonte di ognuno</a>.</p>
+    </section>
+
     <!-- 8xmille alla Chiesa cattolica: nella stessa dichiarazione, accanto al 5x1000 -->
     <section class="sost-8xmille mb-4" data-anim="fade-up" aria-labelledby="titolo-8xmille">
       <a href="https://5xmille.8xmille.it/" rel="noopener" aria-label="8xmille alla Chiesa cattolica: Due firme che fanno bene">
