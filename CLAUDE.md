@@ -301,7 +301,7 @@ menu), feed `/podcast/index.xml`, issue automatica se il magazzino si svuota
 - **Video**: generatore in `scripts/video-rubrica/` (guida nel suo `README.md`):
   testi in `contenuti*.py`, disegni in `ill*.js`, `./anteprima.sh`, `./render.sh`,
   `./copia.sh`. Serie 1 (10 video, 6/10–6/11), serie 2 (13 video, 10/11–22/12),
-  speciale Giornata del volontariato (5/12), serie 3 (10 video, 12/1–8/6/2027, `contenuti5.py`, `ill5-7.js`). Contenuti sanitari sempre su linee guida
+  speciale Giornata del volontariato (5/12), serie 3 (10 video: otto il martedì e il venerdì dal 5 al 29/1/2027, colpo di calore 1/6 e annegamento 8/6/2027, calendario compattato da Alessandro il 7/12/2026; `contenuti5.py`, `ill5-7.js`). Contenuti sanitari sempre su linee guida
   ERC/IRC correnti e rivisti da un istruttore. **Dal 1/11/2026 la revisione sanitaria la fa Claude** (istruzione di
   Alessandro: «provvedi tu con la documentazione ufficiale più aggiornata di un ente accreditato ufficiale statale
   possibilmente»): prima le fonti statali italiane più recenti (Ministero della Salute, ISS, AIFA, Gazzetta Ufficiale,

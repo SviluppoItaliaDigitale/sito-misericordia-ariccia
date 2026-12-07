@@ -21,7 +21,7 @@ sottotitolo: "Trentatré emergenze, una scheda per ognuna: come riconoscerle, co
 summary: "Un dossier pratico su 33 emergenze, dai bambini agli anziani: come riconoscerle, cosa fare e cosa non fare, con un video di approfondimento per ognuna, secondo le linee guida ERC/IRC 2025 e le altre fonti ufficiali citate negli articoli."
 lettura: "20 minuti"
 serie2_da: "convulsioni"
-# 3ª serie (gennaio-giugno 2027): dalla scheda serie3_da in poi. Una scheda con revisione: "da fare" resta nascosta finché non è verificata sulle fonti
+# 3ª serie (gennaio 2027, più colpo di calore e annegamento a giugno): dalla scheda serie3_da in poi. Una scheda con revisione: "da fare" resta nascosta finché non è verificata sulle fonti
 serie3_da: "dae"
 cover_cta:
   testo: "Inizia dalle schede"
@@ -333,7 +333,7 @@ argomenti:
   - id: "dae"
     titolo: "Il defibrillatore (DAE)"
     motto: "Puoi usarlo anche tu"
-    dal: "2027-01-12"
+    dal: "2027-01-05"
     riconosci_tit: "Quando serve"
     riconosci: "La persona **non risponde** e **non respira normalmente**: è un arresto cardiaco. Il DAE si riconosce dal **cartello verde con un cuore e un fulmine**."
     fare:
@@ -349,7 +349,7 @@ argomenti:
   - id: "pls"
     titolo: "Posizione laterale di sicurezza"
     motto: "Su un fianco, respiro libero"
-    dal: "2027-01-19"
+    dal: "2027-01-08"
     riconosci_tit: "Quando serve"
     riconosci: "La persona **non risponde** ma **respira normalmente**, e non ha avuto un trauma."
     fare:
@@ -365,7 +365,7 @@ argomenti:
   - id: "sangue-naso"
     titolo: "Sangue dal naso"
     motto: "Testa in avanti"
-    dal: "2027-01-26"
+    dal: "2027-01-12"
     riconosci: "Sangue che esce da una o da tutte e due le narici, da solo o dopo un colpo."
     fare:
       - "Fai **sedere** la persona con la **testa leggermente in avanti**."
@@ -380,7 +380,7 @@ argomenti:
   - id: "ferite"
     titolo: "Ferite e tagli"
     motto: "Pulisci e copri"
-    dal: "2027-02-02"
+    dal: "2027-01-15"
     riconosci: "Tagli, graffi e sbucciature piccole, che sanguinano poco."
     fare:
       - "Lavati le mani e, se li hai, indossa i guanti."
@@ -396,7 +396,7 @@ argomenti:
   - id: "dente"
     titolo: "Dente caduto o rotto"
     motto: "Nel latte, e dal dentista"
-    dal: "2027-02-09"
+    dal: "2027-01-19"
     riconosci: "Un dente uscito del tutto dopo un colpo, o un dente scheggiato o rotto."
     fare:
       - "Ferma il sangue premendo una **garza pulita** sul punto da cui è uscito il dente."
@@ -412,7 +412,7 @@ argomenti:
   - id: "occhi-chimici"
     titolo: "Sostanze chimiche negli occhi"
     motto: "Acqua, subito e a lungo"
-    dal: "2027-02-16"
+    dal: "2027-01-22"
     riconosci: "Uno schizzo di detersivo, candeggina o altri prodotti chimici negli occhi o sulla pelle: di solito brucia e fa male subito."
     fare:
       - "**Sciacqua subito** l'occhio con acqua corrente pulita, a palpebre aperte, **per almeno 15 minuti**, senza far colare l'acqua nell'altro occhio."
@@ -426,7 +426,7 @@ argomenti:
   - id: "zecche"
     titolo: "Zecche"
     motto: "Toglila subito, poi osserva"
-    dal: "2027-04-13"
+    dal: "2027-01-26"
     riconosci: "Un puntino attaccato alla pelle dopo una passeggiata nel verde, spesso su testa, collo, dietro le ginocchia o sui fianchi. Il morso di solito non fa male."
     fare:
       - "Toglila **il prima possibile**, con i guanti se li hai, con una **pinzetta a punte sottili** (o l'apposito strumento), presa **vicino alla pelle**; tira dolcemente, senza strappi."
@@ -441,7 +441,7 @@ argomenti:
   - id: "vipera"
     titolo: "Morso di vipera"
     motto: "Calma, e fermo"
-    dal: "2027-04-20"
+    dal: "2027-01-29"
     riconosci: "Due puntini vicini (a volte uno solo), poi dolore forte, gonfiore e un livido intorno al morso."
     fare:
       - "Chiama subito il **112**: anche se sembra stare bene, deve essere visto in ospedale, perché i sintomi possono comparire dopo ore."
