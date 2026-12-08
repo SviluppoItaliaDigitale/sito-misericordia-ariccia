@@ -71,7 +71,7 @@ for f in sorted((REPO / ".github/social/parola").glob("*.json")):
 
 festa = {"data": "2026-12-08", "titolo": cal.FESTA, "giorno_liturgico": "Immacolata Concezione della Beata Vergine Maria",
          "testo_social": "Prova.", "opera": None,
-         "pagine": [{"lettura": "Vangelo", "riferimento": "Lc 1,28", "versetto": "Rallègrati, piena di grazia: il Signore è con te."}]}
+         "pagine": [{"lettura": "Vangelo", "riferimento": "Lc 1,28", "versetto": "Rallégrati, piena di grazia: il Signore è con te."}]}
 for rete in ("facebook", "instagram"):
     t = ps.testo_parola(festa, rete)
     attesa(t.startswith("📖 La Parola della festa · Immacolata") and "letture di oggi" in t and "domenica" not in t.lower(),

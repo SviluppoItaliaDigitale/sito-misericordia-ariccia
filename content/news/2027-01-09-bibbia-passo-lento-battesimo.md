@@ -7,7 +7,7 @@ slug: "bibbia-passo-lento-battesimo"
 description: "Un video di un minuto sul Battesimo di Gesù nel Vangelo di Matteo: perché si mette in fila con i peccatori e il «compito» di Papa Francesco, cercare la data del nostro battesimo."
 immagine: "/img/news/2027-01-09-bibbia-passo-lento-battesimo-grafica.jpg"
 social_alt: "Grafica della Misericordia di Ariccia con un particolare del «Battesimo di Cristo» di Piero della Francesca: Giovanni versa l'acqua sul capo di Gesù, sopra di lui la colomba. Testo: «La Bibbia a passo lento. Perché si fa battezzare? Il Battesimo di Gesù, letto con calma. Tu sai il giorno del tuo battesimo?»."
-social_video: "/video/bibbia-passo-lento-battesimo.mp4"
+social_video: "/video/bibbia-passo-lento-battesimo-2.mp4"
 social_video_copertina: 2
 social_testo: |-
   📖 La Bibbia a passo lento · Perché si fa battezzare?
@@ -36,7 +36,7 @@ italianoSemplice: |
 
 Domani, domenica 10 gennaio, è la festa del **Battesimo del Signore**, che chiude il tempo di Natale. Torna **«La Bibbia a passo lento»**: un minuto per rileggere con calma il racconto del Battesimo. Quest'anno a Messa si legge quello di Marco (Mc 1,7-11); qui guardiamo quello di Matteo, l'unico che riporta il dialogo fra Giovanni e Gesù.
 
-{{< video src="video/bibbia-passo-lento-battesimo.mp4" poster="img/video/bibbia-passo-lento-battesimo.jpg" verticale="si" titolo="La Bibbia a passo lento: perché Gesù si fa battezzare?" descrizione="Il Battesimo di Gesù nel Vangelo di Matteo, letto con calma, e il compito di Papa Francesco: cercare la data del nostro battesimo." data="2027-01-09" didascalia="Il video dura circa 1 minuto e 10 secondi, con opere d'arte di pubblico dominio, voce narrante e sottotitoli." >}}
+{{< video src="video/bibbia-passo-lento-battesimo-2.mp4" poster="img/video/bibbia-passo-lento-battesimo.jpg" verticale="si" titolo="La Bibbia a passo lento: perché Gesù si fa battezzare?" descrizione="Il Battesimo di Gesù nel Vangelo di Matteo, letto con calma, e il compito di Papa Francesco: cercare la data del nostro battesimo." data="2027-01-09" didascalia="Il video dura circa 1 minuto e 10 secondi, con opere d'arte di pubblico dominio, voce narrante e sottotitoli." >}}
 
 ## Che cosa racconta il Vangelo
 
