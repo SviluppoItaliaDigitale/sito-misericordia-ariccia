@@ -1,0 +1,216 @@
+# La Bibbia a passo lento: catalogo degli argomenti (dall'8/12/2026)
+#
+# Un argomento = un episodio: un video verticale di circa un minuto e una news del sito, poi i social della
+# Misericordia e i canali personali di Alessandro. Ogni argomento si fa UNA volta sola: è fatto quando una
+# news ha nel front matter `bibbia_argomento: <id>` (lo controlla `episodio.py controlla`).
+#
+# Campi: id (unico, minuscole e trattini, diventa la cartella e lo slug), rif (brano, abbreviazioni della
+# Bibbia CEI), domanda (titolo del video: una domanda curiosa, come «Era davvero una mela?»), periodo
+# (facoltativo: avvento, natale, quaresima, pasqua; senza periodo l'argomento va bene in ogni tempo), festa
+# (facoltativo: palme, pasqua, ascensione, pentecoste: l'argomento si tiene per il sabato prima di quella domenica).
+# I riferimenti sono il punto di partenza: prima di scrivere l'episodio si rileggono sul testo CEI 2008
+# (bibbiaedu.it) e si correggono qui se serve. Le domande si possono riformulare, l'argomento no.
+#
+# Ordine: l'ordine dei libri della Bibbia. `episodio.py prossimo` sceglie il primo argomento libero adatto
+# al periodo liturgico della domenica dopo l'uscita, alternando Antico e Nuovo Testamento.
+# Argomenti nuovi: si aggiungono nel punto giusto dell'elenco, con un id mai usato. Quando ne restano meno
+# di 10, il controllo settimanale apre la issue «La Bibbia a passo lento: argomenti in esaurimento».
+
+argomenti:
+# ---------------------------------------------------------------- Antico Testamento
+- {id: creazione, rif: "Gn 1,1-2,4", domanda: "Perché la Bibbia comincia con sette giorni?"}
+- {id: mela, rif: "Gn 2-3", domanda: "Era davvero una mela?"}
+- {id: caino-abele, rif: "Gn 4,1-16", domanda: "Sono forse io il custode di mio fratello?"}
+- {id: noe-arcobaleno, rif: "Gn 6,5-9,17", domanda: "Che cosa vuol dire l'arcobaleno dopo il diluvio?"}
+- {id: babele, rif: "Gn 11,1-9", domanda: "Perché a Babele non si capivano più?"}
+- {id: abramo-parte, rif: "Gn 12,1-9", domanda: "Perché Abramo parte senza sapere dove va?"}
+- {id: tre-ospiti, rif: "Gn 18,1-15", domanda: "Chi sono i tre ospiti di Abramo?"}
+- {id: isacco, rif: "Gn 22,1-19", domanda: "Dio chiede davvero ad Abramo di sacrificare Isacco?", periodo: quaresima}
+- {id: lenticchie, rif: "Gn 25,19-34", domanda: "Una primogenitura per un piatto di lenticchie?"}
+- {id: scala-giacobbe, rif: "Gn 28,10-22", domanda: "Che cosa sogna Giacobbe sulla pietra?"}
+- {id: lotta-giacobbe, rif: "Gn 32,23-33", domanda: "Perché Giacobbe lotta tutta la notte?"}
+- {id: giuseppe-venduto, rif: "Gn 37", domanda: "Perché i fratelli vendono Giuseppe?"}
+- {id: giuseppe-perdona, rif: "Gn 45,1-15", domanda: "Come perdona Giuseppe i suoi fratelli?"}
+- {id: mose-acque, rif: "Es 2,1-10", domanda: "Chi salva Mosè dalle acque?"}
+- {id: roveto, rif: "Es 3,1-15", domanda: "Che nome dice Dio dal roveto?", periodo: quaresima}
+- {id: pasqua-ebraica, rif: "Es 12,1-14", domanda: "Che cos'era la Pasqua prima di Gesù?", periodo: quaresima}
+- {id: mar-rosso, rif: "Es 14,15-15,1", domanda: "Come passa Israele il mare?", periodo: pasqua}
+- {id: manna, rif: "Es 16,1-21", domanda: "Che cos'è la manna?"}
+- {id: dieci-parole, rif: "Es 20,1-17", domanda: "Dieci comandamenti o dieci parole?", periodo: quaresima}
+- {id: vitello-oro, rif: "Es 32,1-14", domanda: "Perché un vitello d'oro?"}
+- {id: ama-il-prossimo, rif: "Lv 19,9-18", domanda: "«Ama il prossimo tuo»: da dove viene?"}
+- {id: giubileo, rif: "Lv 25,8-17", domanda: "Che cos'è un giubileo?"}
+- {id: benedizione-aronne, rif: "Nm 6,22-27", domanda: "Come benedice Dio?", periodo: natale}
+- {id: serpente-bronzo, rif: "Nm 21,4-9", domanda: "Perché un serpente di bronzo?", periodo: quaresima}
+- {id: asina-balaam, rif: "Nm 22,21-35", domanda: "Un'asina che parla?"}
+- {id: shema, rif: "Dt 6,4-9", domanda: "«Ascolta, Israele»: la preghiera di ogni giorno?"}
+- {id: scegli-la-vita, rif: "Dt 30,15-20", domanda: "Vita o morte: che cosa vuol dire «scegli»?"}
+- {id: gerico, rif: "Gs 6,1-20", domanda: "Le mura di Gerico crollano con le trombe?"}
+- {id: gedeone, rif: "Gdc 7,1-8", domanda: "Perché Gedeone rimanda a casa quasi tutti i soldati?"}
+- {id: sansone, rif: "Gdc 16,4-31", domanda: "Da dove veniva la forza di Sansone?"}
+- {id: rut, rif: "Rt 1,1-18", domanda: "«Dove andrai tu, andrò anch'io»: chi lo dice?"}
+- {id: anna-prega, rif: "1Sam 1,1-20", domanda: "Perché Anna prega senza voce?"}
+- {id: samuele-chiamato, rif: "1Sam 3,1-10", domanda: "Chi chiama Samuele di notte?"}
+- {id: davide-unto, rif: "1Sam 16,1-13", domanda: "Perché Dio sceglie il più piccolo?"}
+- {id: davide-golia, rif: "1Sam 17,32-51", domanda: "Come vince Davide contro Golia?"}
+- {id: natan-davide, rif: "2Sam 12,1-13", domanda: "«Tu sei quell'uomo»: come si corregge un re?", periodo: quaresima}
+- {id: salomone-chiede, rif: "1Re 3,5-14", domanda: "Che cosa chiede Salomone a Dio?"}
+- {id: salomone-giudizio, rif: "1Re 3,16-28", domanda: "Il giudizio di Salomone: tagliare il bambino?"}
+- {id: vedova-sarepta, rif: "1Re 17,7-16", domanda: "Un pugno di farina basta per tre?"}
+- {id: elia-brezza, rif: "1Re 19,9-13", domanda: "Dov'è Dio: nel vento o nella brezza?"}
+- {id: elia-carro, rif: "2Re 2,1-15", domanda: "Elia sale al cielo su un carro di fuoco?"}
+- {id: naaman, rif: "2Re 5,1-15", domanda: "Perché Naaman non voleva lavarsi nel Giordano?"}
+- {id: esdra-legge, rif: "Ne 8,1-12", domanda: "Perché il popolo piange ascoltando la Bibbia?"}
+- {id: tobia-viaggio, rif: "Tb 5,4-17", domanda: "Chi accompagna Tobia nel viaggio?"}
+- {id: ester, rif: "Est 4,10-17", domanda: "Ester rischia la vita per il suo popolo?"}
+- {id: madre-sette-figli, rif: "2Mac 7,1-41", domanda: "Che cosa dice la madre ai sette figli?"}
+- {id: giobbe-paziente, rif: "Gb 1,6-22", domanda: "Giobbe era davvero paziente?"}
+- {id: giobbe-tempesta, rif: "Gb 38,1-11", domanda: "«Dov'eri quando io ponevo le fondamenta della terra?»"}
+- {id: salmo-8, rif: "Sal 8", domanda: "Che cosa è l'uomo, perché te ne ricordi?"}
+- {id: salmo-22, rif: "Sal 22", domanda: "«Dio mio, perché mi hai abbandonato?»: da dove viene?", periodo: quaresima}
+- {id: salmo-23, rif: "Sal 23", domanda: "Il Signore è il mio pastore: che cosa vuol dire?"}
+- {id: salmo-51, rif: "Sal 51", domanda: "Il Miserere: come si chiede perdono?", periodo: quaresima}
+- {id: salmo-137, rif: "Sal 137", domanda: "Perché sui fiumi di Babilonia non si canta?"}
+- {id: salmo-139, rif: "Sal 139,1-18", domanda: "Dio mi conosce prima che io parli?"}
+- {id: tempo-per-tutto, rif: "Qo 3,1-15", domanda: "C'è un tempo per ogni cosa?"}
+- {id: cantico, rif: "Ct 8,6-7", domanda: "«Forte come la morte è l'amore»: c'è nella Bibbia?"}
+- {id: siracide-prova, rif: "Sir 2,1-11", domanda: "Servire Dio vuol dire niente prove?"}
+- {id: isaia-manda-me, rif: "Is 6,1-8", domanda: "«Eccomi, manda me»: chi lo dice?"}
+- {id: emmanuele, rif: "Is 7,10-14", domanda: "Che cosa vuol dire Emmanuele?", periodo: avvento}
+- {id: popolo-tenebre, rif: "Is 9,1-6", domanda: "Quale luce vede il popolo nelle tenebre?", periodo: natale}
+- {id: lupo-agnello, rif: "Is 11,1-10", domanda: "Il lupo con l'agnello: un sogno o una promessa?", periodo: avvento}
+- {id: consolate, rif: "Is 40,1-11", domanda: "«Consolate il mio popolo»: a chi lo dice Dio?", periodo: avvento}
+- {id: chiamato-per-nome, rif: "Is 43,1-7", domanda: "«Ti ho chiamato per nome»: chi?"}
+- {id: madre-non-dimentica, rif: "Is 49,14-16", domanda: "Una madre può dimenticare il suo bambino?"}
+- {id: servo-sofferente, rif: "Is 52,13-53,12", domanda: "Chi è il servo che porta il dolore di tutti?", periodo: quaresima}
+- {id: voi-assetati, rif: "Is 55,1-11", domanda: "Acqua e pane senza pagare?"}
+- {id: lieto-annuncio, rif: "Is 61,1-3", domanda: "Un lieto annuncio per chi?", periodo: avvento}
+- {id: geremia-giovane, rif: "Ger 1,4-10", domanda: "«Sono giovane»: e Dio che cosa risponde?"}
+- {id: vasaio, rif: "Ger 18,1-6", domanda: "Che cosa impara Geremia dal vasaio?"}
+- {id: alleanza-nuova, rif: "Ger 31,31-34", domanda: "Una legge scritta nel cuore?", periodo: quaresima}
+- {id: ossa-aride, rif: "Ez 37,1-14", domanda: "Le ossa aride possono rivivere?", periodo: quaresima}
+- {id: ezechiele-pastore, rif: "Ez 34,11-16", domanda: "Chi va a cercare la pecora perduta?"}
+- {id: fornace, rif: "Dn 3,13-27", domanda: "Tre giovani nella fornace e nessuna bruciatura?"}
+- {id: fossa-leoni, rif: "Dn 6,11-24", domanda: "Daniele nella fossa dei leoni?"}
+- {id: osea-fanciullo, rif: "Os 11,1-9", domanda: "Dio come un padre che insegna a camminare?"}
+- {id: laceratevi-il-cuore, rif: "Gl 2,12-18", domanda: "Strapparsi le vesti o il cuore?", periodo: quaresima}
+- {id: amos-giustizia, rif: "Am 5,21-24", domanda: "Che cosa preferisce Dio ai sacrifici?"}
+- {id: giona-balena, rif: "Gio 1,1-2,11", domanda: "Era davvero una balena?"}
+- {id: giona-ricino, rif: "Gio 4", domanda: "Perché Giona si arrabbia con Dio?"}
+- {id: betlemme-piccola, rif: "Mi 5,1-4", domanda: "Perché proprio Betlemme?", periodo: avvento}
+- {id: michea-chiede, rif: "Mi 6,6-8", domanda: "Che cosa chiede Dio, in tre parole?"}
+- {id: figlia-di-sion, rif: "Sof 3,14-18", domanda: "Dio che danza di gioia?", periodo: avvento}
+- {id: messaggero, rif: "Ml 3,1-4", domanda: "Chi prepara la strada?", periodo: avvento}
+# ---------------------------------------------------------------- Nuovo Testamento
+- {id: sogno-giuseppe, rif: "Mt 1,18-25", domanda: "Che cosa fa Giuseppe dopo il sogno?", periodo: avvento}
+- {id: magi, rif: "Mt 2,1-12", domanda: "Erano tre? Erano re?", periodo: natale}
+- {id: fuga-egitto, rif: "Mt 2,13-23", domanda: "Perché la santa famiglia fugge in Egitto?", periodo: natale}
+- {id: giovanni-battista, rif: "Mt 3,1-12", domanda: "Che cosa mangiava Giovanni Battista?", periodo: avvento}
+- {id: battesimo, rif: "Mt 3,13-17", domanda: "Perché Gesù si fa battezzare?", periodo: natale}
+- {id: tentazioni, rif: "Mt 4,1-11", domanda: "Perché Gesù va nel deserto?", periodo: quaresima}
+- {id: beatitudini, rif: "Mt 5,1-12", domanda: "Beati i poveri: davvero?"}
+- {id: sale-luce, rif: "Mt 5,13-16", domanda: "Che cosa vuol dire essere sale?"}
+- {id: altra-guancia, rif: "Mt 5,38-48", domanda: "Porgere l'altra guancia?"}
+- {id: padre-nostro, rif: "Mt 6,9-15", domanda: "Come ci ha insegnato a pregare Gesù?"}
+- {id: gigli-del-campo, rif: "Mt 6,25-34", domanda: "Guardate i gigli del campo?"}
+- {id: casa-roccia, rif: "Mt 7,24-27", domanda: "Una casa sulla roccia o sulla sabbia?"}
+- {id: seminatore, rif: "Mt 13,1-23", domanda: "Perché il seminatore spreca il seme?"}
+- {id: granello-senape, rif: "Mt 13,31-33", domanda: "Il seme più piccolo diventa un albero?"}
+- {id: tesoro-campo, rif: "Mt 13,44-46", domanda: "Vendere tutto per un campo?"}
+- {id: pietro-acque, rif: "Mt 14,22-33", domanda: "Pietro cammina sulle acque?"}
+- {id: chi-dite, rif: "Mt 16,13-20", domanda: "«Voi chi dite che io sia?»"}
+- {id: settanta-volte-sette, rif: "Mt 18,21-35", domanda: "Perdonare quante volte?"}
+- {id: operai-ultima-ora, rif: "Mt 20,1-16", domanda: "La stessa paga a chi arriva per ultimo?"}
+- {id: dieci-vergini, rif: "Mt 25,1-13", domanda: "Perché le ragazze non dividono l'olio?", periodo: avvento}
+- {id: talenti, rif: "Mt 25,14-30", domanda: "Che cos'era un talento?"}
+- {id: lo-avete-fatto-a-me, rif: "Mt 25,31-46", domanda: "Dove si incontra Gesù?"}
+- {id: andate, rif: "Mt 28,16-20", domanda: "Che cosa chiede Gesù prima di partire?", periodo: pasqua}
+- {id: lebbroso, rif: "Mc 1,40-45", domanda: "Perché Gesù tocca il lebbroso?"}
+- {id: paralitico-tetto, rif: "Mc 2,1-12", domanda: "Un malato calato dal tetto?"}
+- {id: tempesta, rif: "Mc 4,35-41", domanda: "Gesù dorme durante la tempesta?"}
+- {id: chi-mi-ha-toccato, rif: "Mc 5,21-43", domanda: "«Chi mi ha toccato?»"}
+- {id: pani-pesci, rif: "Mc 6,30-44", domanda: "Cinque pani per cinquemila?"}
+- {id: effata, rif: "Mc 7,31-37", domanda: "Che cosa vuol dire «Effatà»?"}
+- {id: lasciate-i-bambini, rif: "Mc 10,13-16", domanda: "Perché Gesù si arrabbia con i discepoli per i bambini?"}
+- {id: cammello-cruna, rif: "Mc 10,17-27", domanda: "Un cammello nella cruna di un ago?"}
+- {id: bartimeo, rif: "Mc 10,46-52", domanda: "Perché Bartimeo getta via il mantello?"}
+- {id: obolo-vedova, rif: "Mc 12,38-44", domanda: "Due monetine valgono più di tutto?"}
+- {id: profumo-betania, rif: "Mc 14,3-9", domanda: "Uno spreco di profumo?", periodo: quaresima}
+- {id: zaccaria-muto, rif: "Lc 1,5-25", domanda: "Perché Zaccaria resta muto?", periodo: avvento}
+- {id: annunciazione, rif: "Lc 1,26-38", domanda: "Come saluta l'angelo Maria?", periodo: avvento}
+- {id: visitazione, rif: "Lc 1,39-56", domanda: "Perché Maria va in fretta da Elisabetta?", periodo: avvento}
+- {id: nome-giovanni, rif: "Lc 1,57-80", domanda: "Perché si chiama Giovanni?", periodo: avvento}
+- {id: non-cera-posto, rif: "Lc 2,1-7", domanda: "«Non c'era posto per loro»: in quale albergo?", periodo: natale}
+- {id: pastori, rif: "Lc 2,8-20", domanda: "Come ci arrivano i pastori?", periodo: natale}
+- {id: simeone-anna, rif: "Lc 2,22-40", domanda: "Chi aspettava quel bambino al Tempio?", periodo: natale}
+- {id: gesu-dodicenne, rif: "Lc 2,41-52", domanda: "Gesù perso a dodici anni?", periodo: natale}
+- {id: nazaret-sinagoga, rif: "Lc 4,16-30", domanda: "Perché a Nazaret volevano gettarlo giù?"}
+- {id: pesca-miracolosa, rif: "Lc 5,1-11", domanda: "Gettare le reti di giorno?"}
+- {id: peccatrice-perdonata, rif: "Lc 7,36-50", domanda: "Chi ama di più?"}
+- {id: samaritano, rif: "Lc 10,25-37", domanda: "Chi è il mio prossimo?"}
+- {id: marta-maria, rif: "Lc 10,38-42", domanda: "Marta o Maria: chi ha ragione?"}
+- {id: amico-a-mezzanotte, rif: "Lc 11,5-13", domanda: "Bussare a mezzanotte?"}
+- {id: ricco-stolto, rif: "Lc 12,13-21", domanda: "Granai più grandi?"}
+- {id: fico-sterile, rif: "Lc 13,6-9", domanda: "Un altro anno per il fico?", periodo: quaresima}
+- {id: pecora-smarrita, rif: "Lc 15,1-7", domanda: "Lasciare novantanove pecore per una?"}
+- {id: moneta-perduta, rif: "Lc 15,8-10", domanda: "Una festa per una moneta?"}
+- {id: padre-misericordioso, rif: "Lc 15,11-32", domanda: "Il figliol prodigo: e il fratello maggiore?", periodo: quaresima}
+- {id: ricco-lazzaro, rif: "Lc 16,19-31", domanda: "Il ricco e Lazzaro: che cosa vede l'uno dell'altro?", periodo: quaresima}
+- {id: dieci-lebbrosi, rif: "Lc 17,11-19", domanda: "Perché torna uno solo?"}
+- {id: vedova-giudice, rif: "Lc 18,1-8", domanda: "Pregare senza stancarsi?"}
+- {id: fariseo-pubblicano, rif: "Lc 18,9-14", domanda: "Chi torna a casa giustificato?"}
+- {id: zaccheo, rif: "Lc 19,1-10", domanda: "Perché Zaccheo sale sul sicomoro?"}
+- {id: buon-ladrone, rif: "Lc 23,33-43", domanda: "«Oggi con me»: a chi lo dice Gesù?", periodo: quaresima}
+- {id: emmaus, rif: "Lc 24,13-35", domanda: "Perché non lo riconoscono per strada?", periodo: pasqua}
+- {id: prologo, rif: "Gv 1,1-18", domanda: "«In principio era il Verbo»: che cosa vuol dire?", periodo: natale}
+- {id: venite-e-vedrete, rif: "Gv 1,35-42", domanda: "«Venite e vedrete»: dove?"}
+- {id: cana, rif: "Gv 2,1-11", domanda: "Perché il primo segno è a una festa di nozze?"}
+- {id: nicodemo, rif: "Gv 3,1-21", domanda: "Perché Nicodemo va da Gesù di notte?", periodo: quaresima}
+- {id: samaritana, rif: "Gv 4,5-42", domanda: "Un incontro al pozzo a mezzogiorno?", periodo: quaresima}
+- {id: pane-vita, rif: "Gv 6,24-35", domanda: "«Io sono il pane della vita»?"}
+- {id: adultera, rif: "Gv 8,1-11", domanda: "Che cosa scrive Gesù per terra?", periodo: quaresima}
+- {id: cieco-nato, rif: "Gv 9,1-41", domanda: "Di chi è la colpa se è nato cieco?", periodo: quaresima}
+- {id: buon-pastore, rif: "Gv 10,1-18", domanda: "Che cosa fa un buon pastore?", periodo: pasqua}
+- {id: lazzaro, rif: "Gv 11,1-45", domanda: "Perché Gesù piange per Lazzaro?", periodo: quaresima}
+- {id: lavanda-piedi, rif: "Gv 13,1-15", domanda: "Perché Gesù lava i piedi?", periodo: quaresima}
+- {id: vite-tralci, rif: "Gv 15,1-8", domanda: "Che cosa vuol dire «rimanete in me»?", periodo: pasqua}
+- {id: madre-croce, rif: "Gv 19,25-27", domanda: "«Ecco tua madre»: a chi?", periodo: quaresima, festa: palme}
+- {id: maddalena, rif: "Gv 20,1-18", domanda: "Perché Maria di Magdala non lo riconosce?", periodo: pasqua, festa: pasqua}
+- {id: tommaso, rif: "Gv 20,19-29", domanda: "Tommaso ha messo davvero il dito?", periodo: pasqua}
+- {id: mi-ami, rif: "Gv 21,1-19", domanda: "Perché Gesù chiede tre volte «mi ami»?", periodo: pasqua}
+- {id: ascensione, rif: "At 1,1-11", domanda: "Perché state a guardare il cielo?", periodo: pasqua, festa: ascensione}
+- {id: pentecoste, rif: "At 2,1-13", domanda: "Lingue di fuoco: che cosa succede a Pentecoste?", periodo: pasqua, festa: pentecoste}
+- {id: prima-comunita, rif: "At 2,42-47", domanda: "Come vivevano i primi cristiani?", periodo: pasqua}
+- {id: ne-argento-ne-oro, rif: "At 3,1-10", domanda: "«Non possiedo né argento né oro»?"}
+- {id: sette-diaconi, rif: "At 6,1-7", domanda: "Chi serviva alle mense?"}
+- {id: stefano, rif: "At 6,8-15; 7,54-60", domanda: "Chi è Stefano, il primo martire?", periodo: natale}
+- {id: etiope, rif: "At 8,26-40", domanda: "Che cosa legge l'etiope sul carro?"}
+- {id: damasco, rif: "At 9,1-19", domanda: "Saulo cade da cavallo?"}
+- {id: cornelio, rif: "At 10,1-48", domanda: "Perché Pietro entra in casa di un pagano?"}
+- {id: pietro-carcere, rif: "At 12,1-17", domanda: "Chi apre le porte del carcere a Pietro?"}
+- {id: lidia, rif: "At 16,11-15", domanda: "Chi è Lidia, la commerciante di porpora?"}
+- {id: areopago, rif: "At 17,16-34", domanda: "Che cosa dice Paolo ad Atene?"}
+- {id: naufragio-malta, rif: "At 27,39-28,10", domanda: "Che cosa trovano i naufraghi a Malta?"}
+- {id: chi-ci-separera, rif: "Rm 8,31-39", domanda: "Chi ci separerà dall'amore di Dio?"}
+- {id: amore-sincero, rif: "Rm 12,9-21", domanda: "Vincere il male con il bene?"}
+- {id: corpo-membra, rif: "1Cor 12,12-27", domanda: "Perché la Chiesa è come un corpo?"}
+- {id: inno-carita, rif: "1Cor 13", domanda: "«La carità è paziente»: chi l'ha scritto?"}
+- {id: risurrezione-paolo, rif: "1Cor 15,1-20", domanda: "Se Cristo non è risorto?", periodo: pasqua}
+- {id: spina-carne, rif: "2Cor 12,7-10", domanda: "Che cos'era la spina nella carne di Paolo?"}
+- {id: frutti-spirito, rif: "Gal 5,13-26", domanda: "Quali sono i frutti dello Spirito?", periodo: pasqua}
+- {id: armatura, rif: "Ef 6,10-18", domanda: "L'armatura di Dio?"}
+- {id: svuoto-se-stesso, rif: "Fil 2,5-11", domanda: "Che cosa vuol dire «svuotò se stesso»?", periodo: quaresima}
+- {id: siate-lieti, rif: "Fil 4,4-7", domanda: "Siate sempre lieti: si può?", periodo: avvento}
+- {id: rivestitevi, rif: "Col 3,12-17", domanda: "Di che cosa ci si veste?"}
+- {id: pregate-sempre, rif: "1Ts 5,12-24", domanda: "Pregare incessantemente?"}
+- {id: buona-battaglia, rif: "2Tm 4,6-8", domanda: "«Ho combattuto la buona battaglia»?"}
+- {id: onesimo, rif: "Fm 1-25", domanda: "Una lettera per uno schiavo fuggito?"}
+- {id: fede-ebrei, rif: "Eb 11,1-16", domanda: "Che cos'è la fede?"}
+- {id: ospitalita-angeli, rif: "Eb 13,1-3", domanda: "Ospitare angeli senza saperlo?"}
+- {id: fede-opere, rif: "Gc 2,14-26", domanda: "La fede senza opere?"}
+- {id: unzione-malati, rif: "Gc 5,13-16", domanda: "Che cosa fa la comunità per chi è malato?"}
+- {id: speranza-ragione, rif: "1Pt 3,13-17", domanda: "Rendere ragione della speranza?"}
+- {id: dio-e-amore, rif: "1Gv 4,7-21", domanda: "«Dio è amore»: dove lo dice la Bibbia?"}
+- {id: sto-alla-porta, rif: "Ap 3,14-22", domanda: "«Sto alla porta e busso»: chi?", periodo: avvento}
+- {id: cose-nuove, rif: "Ap 21,1-7", domanda: "«Faccio nuove tutte le cose»?", periodo: pasqua}
+- {id: vieni-signore, rif: "Ap 22,16-21", domanda: "Come finisce la Bibbia?", periodo: avvento}

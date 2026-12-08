@@ -149,6 +149,10 @@ ogni notte all'1:55 se la scheda di oggi manca: scheda in
 `scripts/parola-domenica/`. Dal 22/11/2026, dopo due domeniche saltate perché GitHub non aveva avviato nessun giro fra le 4:47 e le 7, il workflow parte anche da fuori alle 4:52 (`esterno=true`: operazione pianificata «Parola: avvio delle 4:52» e sessione cloud dedicata, dettagli in `docs/parola-della-domenica.md`) e alle 7 `controllo-parola.yml` apre la issue «Parola della domenica: non pubblicata entro le 7» se il post manca.
 Procedura: `docs/parola-della-domenica.md`.
 
+## La Bibbia a passo lento (dall'8/12/2026)
+
+Rubrica settimanale: ogni **sabato** una news con un video verticale di un minuto su un brano della Bibbia (Bibbia CEI 2008, una parola di un Papa, voce gratuita Damien, immagini illustrative o opere di pubblico dominio); da lì escono da soli i social della Misericordia e i canali personali di Alessandro. Istruzione di Alessandro dell'8/12/2026: «pubblichi periodicamente brani della bibbia con i video [...] cercando di non fare mai lo stesso argomento. Segnala quando hai finito gli argomenti». Argomenti in `scripts/bibbia-passo-lento/catalogo.yaml` (circa 190, mai ripetuti: un argomento è fatto quando una news ha `bibbia_argomento:`), scelta e cartella del nuovo episodio con `scripts/bibbia-passo-lento/episodio.py`, procedura in `docs/bibbia-passo-lento.md`. Li prepara ogni lunedì la routine «La Bibbia a passo lento: nuovo episodio» (`docs/routine/bibbia-passo-lento.md`); il workflow `bibbia-passo-lento.yml` apre la issue «… episodi da preparare» se un sabato delle prossime tre settimane è scoperto e «… argomenti in esaurimento» con meno di 10 argomenti liberi, e sulle PR ferma gli argomenti ripetuti.
+
 ## Giornate e ricorrenze sui social (dal 2/11/2026)
 
 Per ogni ricorrenza o giornata importante esce un post su Facebook e Instagram, come fa la Confederazione:

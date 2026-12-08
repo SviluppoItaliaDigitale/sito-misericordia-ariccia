@@ -2,6 +2,7 @@
 title: "La Bibbia a passo lento: come ci arrivano i pastori?"
 titoloSeo: "I pastori nel Vangelo di Luca: come arrivano alla grotta? Un video di un minuto per la vigilia di Natale"
 date: 2026-12-24
+bibbia_argomento: "pastori"
 canale: "approfondimenti"
 slug: "bibbia-passo-lento-pastori"
 description: "Un video di un minuto per la vigilia di Natale sui pastori nel Vangelo di Luca: la notte, l'angelo, il segno del bambino nella mangiatoia, la corsa «senza indugio» e le parole di Papa Francesco."

@@ -2,6 +2,7 @@
 title: "La Bibbia a passo lento: «Non c'era posto per loro»"
 titoloSeo: "«Non c'era posto per loro»: il Natale nel Vangelo di Luca, in un video di un minuto"
 date: 2026-12-07
+bibbia_argomento: "non-cera-posto"
 canale: "approfondimenti"
 slug: "bibbia-passo-lento-non-cera-posto"
 description: "Un video di un minuto sul racconto di Natale nel Vangelo di Luca: che cosa significa «alloggio» e la domanda di Benedetto XVI, «Ci sarebbe posto per loro?»."

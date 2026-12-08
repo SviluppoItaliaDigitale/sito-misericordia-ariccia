@@ -2,6 +2,7 @@
 title: "La Bibbia a passo lento: chi è il mio prossimo?"
 titoloSeo: "Il buon Samaritano nel Vangelo di Luca: chi è il mio prossimo? Un video di un minuto"
 date: 2027-01-30
+bibbia_argomento: "samaritano"
 canale: "approfondimenti"
 slug: "bibbia-passo-lento-samaritano"
 description: "Un video di un minuto sulla parabola del Samaritano nel Vangelo di Luca: perché non è mai chiamato «buono», chi passa oltre e come Gesù rovescia la domanda sul prossimo."

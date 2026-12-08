@@ -2,6 +2,7 @@
 title: "La Bibbia a passo lento: erano tre? Erano re?"
 titoloSeo: "I Magi nel Vangelo di Matteo: erano tre? Erano re? Un video di un minuto"
 date: 2027-01-02
+bibbia_argomento: "magi"
 canale: "approfondimenti"
 slug: "bibbia-passo-lento-magi"
 description: "Un video di un minuto sui Magi nel Vangelo di Matteo: il numero tre, i nomi, i cammelli e la corona, e le parole di Benedetto XVI sugli «uomini dal cuore inquieto»."

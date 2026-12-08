@@ -2,6 +2,7 @@
 title: "La Bibbia a passo lento: era davvero una mela?"
 titoloSeo: "Adamo, Eva e la mela: che cosa dice davvero la Genesi? Un video di un minuto"
 date: 2027-02-13
+bibbia_argomento: "mela"
 canale: "approfondimenti"
 slug: "bibbia-passo-lento-mela"
 description: "Un video di un minuto sul racconto di Adamo ed Eva nella Genesi: perché il testo non parla di una mela, il fico e la domanda di Dio «Dove sei?», all'inizio della Quaresima."

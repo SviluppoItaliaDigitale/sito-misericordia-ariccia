@@ -2,6 +2,7 @@
 title: "La Bibbia a passo lento: perché Gesù si fa battezzare?"
 titoloSeo: "Il Battesimo di Gesù nel Vangelo di Matteo: perché si mette in fila? Un video di un minuto"
 date: 2027-01-09
+bibbia_argomento: "battesimo"
 canale: "approfondimenti"
 slug: "bibbia-passo-lento-battesimo"
 description: "Un video di un minuto sul Battesimo di Gesù nel Vangelo di Matteo: perché si mette in fila con i peccatori e il «compito» di Papa Francesco, cercare la data del nostro battesimo."
