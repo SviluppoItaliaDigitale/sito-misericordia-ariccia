@@ -1,12 +1,13 @@
 # Beati i poveri: davvero? (Mt 5,1-12): frasi del video e immagine di ogni frase. I tempi parola per parola li scrive allinea.py in tempi.json.
+# «~» in fondo a una parola: spazio indivisibile con la parola dopo nei sottotitoli (niente parola sola a capo)
 TITOLO = 'Beati i poveri: davvero?'
 SOTTO = 'LA BIBBIA A PASSO LENTO'
 F = [
  ('Gesù chiama beati i poveri. Ma come si fa a essere felici, se ti manca qualcosa?', 'monte', None),
  ('Andiamo a vedere, con calma, nel Vangelo di Matteo.', 'monte', None),
- ('Gesù vede le folle, sale sul monte e si mette a sedere. I discepoli si avvicinano a lui.', 'monte', None),
+ ('Gesù vede le folle, sale sul monte e si mette a sedere. I discepoli si avvicinano~ a~ lui.', 'monte', None),
  ('E comincia così: «Beati i poveri in spirito, perché di essi è il regno dei cieli».', 'ascolto', None),
- ('Non dice soltanto «poveri»: dice «in spirito». Chi sa di aver bisogno di Dio, e in lui mette la sua sicurezza.', 'ascolto', None),
+ ('Non dice soltanto «poveri»: dice «in~ spirito». Chi sa di aver bisogno di Dio, e in lui mette la sua sicurezza.', 'ascolto', None),
  ('Poi, tra le altre: «Beati quelli che sono nel pianto, perché saranno consolati».', 'pianto', None),
  ('«Beati i misericordiosi, perché troveranno misericordia».', 'misericordia', None),
  ('«Beati gli operatori di pace, perché saranno chiamati figli di Dio».', 'pace', None),

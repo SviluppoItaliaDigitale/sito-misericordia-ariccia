@@ -46,7 +46,7 @@ window.render=(t)=>{
   const tit=document.getElementById('titolo');tit.style.opacity=cl(Math.min(t/0.6,(P.titoloFino-t)/0.6),0,1);
   const fine=document.getElementById('fine');fine.style.opacity=cl((t-P.fineDa)/0.7,0,1);
   // didascalie parola per parola
-  let h='';for(const f of P.frasi){if(t>=f.da-0.05&&t<f.a){h=f.parole.map((w,j)=>t>=f.da+f.t[j]?`<b>${w}</b>`:w).join(' ');}}
+  let h='';for(const f of P.frasi){if(t>=f.da-0.05&&t<f.a){h=f.parole.map((w,j)=>{const v=w.replace(/~$/,'');return (j?(f.parole[j-1].endsWith('~')?'&nbsp;':' '):'')+(t>=f.da+f.t[j]?`<b>${v}</b>`:v)}).join('');}}
   document.getElementById('didascalia').innerHTML=h;
   return true;};
 </script></body></html>
