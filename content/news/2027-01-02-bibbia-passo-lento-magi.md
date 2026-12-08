@@ -63,7 +63,7 @@ I Magi si sono messi in cammino, con dei doni. E noi, che cosa portiamo? E a chi
 - La scheda **[I Magi](/dossier/il-senso-del-presepe/i-magi/)** del dossier «Il senso del presepe»: il brano intero, versetto per versetto.
 - Le letture di ogni giorno nella **[Liturgia del giorno](/liturgia-del-giorno/)**.
 - Se vuoi portare anche tu il tuo dono, **[diventa volontario](/diventa-volontario/)**.
-- L'episodio precedente: **[«Non c'era posto per loro»](/news/bibbia-passo-lento-non-cera-posto/)**.
+- L'episodio precedente: **[«Come ci arrivano i pastori?»](/news/bibbia-passo-lento-pastori/)**, per la vigilia di Natale.
 
 *Video di Alessandro Cuollo, con immagini illustrative: non sono fotografie di luoghi o persone reali. Musica: «Jul» di Scott Buckley ([scottbuckley.com.au](https://www.scottbuckley.com.au)), licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it). Voce sintetica: modello distribuito con licenza [Coqui Public Model License](https://huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt).*
 
