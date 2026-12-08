@@ -37,7 +37,7 @@ italianoSemplice: |
 
 Torna **«La Bibbia a passo lento»**: un minuto per rileggere con calma le **Beatitudini**, le parole con cui nel Vangelo di Matteo Gesù apre il Discorso della montagna (Mt 5,1-12). Parole famose, che spesso sembrano un paradosso: come si può dire «beato» a chi è povero o a chi piange?
 
-{{< video src="video/bibbia-passo-lento-beatitudini.mp4" poster="img/video/bibbia-passo-lento-beatitudini.jpg" verticale="si" titolo="La Bibbia a passo lento: beati i poveri, davvero?" descrizione="Le Beatitudini nel Vangelo di Matteo, lette con calma: i poveri in spirito, chi piange, i misericordiosi, gli operatori di pace e le parole di Papa Francesco." data="2027-01-16" didascalia="DURATA, con immagini illustrative, voce narrante e sottotitoli." >}}
+{{< video src="video/bibbia-passo-lento-beatitudini.mp4" poster="img/video/bibbia-passo-lento-beatitudini.jpg" verticale="si" titolo="La Bibbia a passo lento: beati i poveri, davvero?" descrizione="Le Beatitudini nel Vangelo di Matteo, lette con calma: i poveri in spirito, chi piange, i misericordiosi, gli operatori di pace e le parole di Papa Francesco." data="2027-01-16" didascalia="Il video dura circa 1 minuto e 15 secondi, con immagini illustrative, voce narrante e sottotitoli." >}}
 
 ## Che cosa racconta il Vangelo
 
