@@ -466,9 +466,13 @@ def disegna(browser, info: dict, campi: dict, uscita: Path, bozza: bool = False,
 
 
 def avvia_browser(p):
+    args = ["--allow-file-access-from-files", "--force-color-profile=srgb"]
     try:
-        return p.chromium.launch(args=["--allow-file-access-from-files", "--force-color-profile=srgb"])
+        return p.chromium.launch(args=args)
     except Exception as e:  # browser non installato
+        # Sessioni cloud: il Chromium già presente sta in /opt/pw-browsers (8/12/2026, Playwright per Python di un'altra versione).
+        if Path("/opt/pw-browsers/chromium").exists():
+            return p.chromium.launch(executable_path="/opt/pw-browsers/chromium", args=args)
         raise SystemExit(f"Errore: Chromium non parte ({e}). Installa con: python -m playwright install chromium")
 
 
