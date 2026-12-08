@@ -242,6 +242,13 @@ def cmd_controlla(_):
             errori.append(f'news: argomento «{i}» usato più volte: {[f for _, f in v]}')
     for f in senza:
         errori.append(f'news: {f} è della serie ma non ha bibbia_argomento')
+    # zona sicura dei sottotitoli (revisore video, 8/12/2026): dall'episodio 08 il blocco sta fra x 160 e 920
+    for p in sorted(CARTELLA.glob('[0-9][0-9]-*/pagina.html')):
+        if int(p.parent.name[:2]) < 8:
+            continue
+        m = re.search(r'#didascalia\{[^}]*left:(\d+)px[^}]*width:(\d+)px', p.read_text(encoding='utf-8'))
+        if not m or int(m[1]) < 160 or int(m[1]) + int(m[2]) > 920:
+            errori.append(f'{p.parent.name}: sottotitoli fuori dalla zona sicura (servono left ≥ 160 e left + width ≤ 920)')
     for e in errori:
         print('ERRORE', e)
     print('catalogo e news coerenti' if not errori else f'{len(errori)} errori')

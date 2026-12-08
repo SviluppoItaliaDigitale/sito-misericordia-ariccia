@@ -32,7 +32,8 @@ Repository `sito-misericordia-ariccia` e `assistente-personale` (voce e pronunci
 # ambiente della voce, una volta per sessione, fuori dai repository (circa 2 GB al primo uso)
 python3 -m venv ~/.cache/voce-venv
 ~/.cache/voce-venv/bin/pip install --extra-index-url https://download.pytorch.org/whl/cpu torch torchaudio
-~/.cache/voce-venv/bin/pip install "coqui-tts[codec]" six faster-whisper praat-parselmouth pyyaml
+~/.cache/voce-venv/bin/pip install "coqui-tts[codec]" "transformers<5" six faster-whisper praat-parselmouth pyyaml
+# transformers 5 rompe la voce (XTTS: «NoneType has no attribute get_seq_length», 8/12/2026): resta sotto la 5
 # Hugo 0.154.5 per la prova del sito (le release di GitHub sono bloccate, il proxy dei moduli Go no)
 CGO_ENABLED=0 go install -tags extended github.com/gohugoio/hugo@v0.154.5
 ```
@@ -89,7 +90,10 @@ CGO_ENABLED=0 go install -tags extended github.com/gohugoio/hugo@v0.154.5
    `for p in 0 1 2; do python3 rendi.py --parte=$p --parti=3 & done; wait`, poi `python3 audio.py`, poi la riga di
    ffmpeg in testa a `rendi.py`. Revisione: un fotogramma ogni 0,5 secondi (`ffmpeg -vf "fps=2,scale=216:384,tile=10x4"`),
    guardati tutti: sottotitoli interi e al tempo giusto, nessuna testa tagliata dallo zoom, firma, cornice e cartello
-   finale; poi la skill `revisore-video` deve dare APPROVATO. Anteprima dell'audio: `ffmpeg -i audio.wav -b:a 128k anteprima.mp3`.
+   finale; poi la skill `revisore-video` deve dare APPROVATO. Zona sicura dei sottotitoli (revisore, 8/12/2026): blocco
+   largo 760 px fra x 160 e 920, corpo 35 px, al massimo 3 righe, parole dette e da dire con lo stesso peso (cambia solo
+   il colore, così le righe non saltano); `pagina.html` dall'episodio 08 in poi è già così: si misura ogni frase prima
+   del render e, se una va su 4 righe, si accorcia la frase. Anteprima dell'audio: `ffmpeg -i audio.wav -b:a 128k anteprima.mp3`.
 
 8. **File del sito.**
    - `static/video/bibbia-passo-lento-ID.mp4` (un video rifatto prende un nome nuovo, `-2`, `-3`: lo esige
