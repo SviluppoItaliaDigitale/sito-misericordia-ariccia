@@ -17,7 +17,7 @@ social_testo: |-
   E poi le parole di Benedetto XVI nell'Epifania del 2013: i Magi erano «uomini dal cuore inquieto». Loro si sono messi in cammino, con dei doni. E noi, che cosa portiamo? E a chi?
 
   Video di Alessandro Cuollo, con immagini illustrative.
-  Musica: «Jul» di Scott Buckley (www.scottbuckley.com.au), licenza CC BY 4.0.
+  Musica: «Jul» di Scott Buckley (www.scottbuckley.com.au), licenza CC BY 4.0. Voce sintetica: modello distribuito con licenza Coqui Public Model License (huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt).
 italianoSemplice: |
   **Un video di un minuto sui Magi nel Vangelo di Matteo.**
 
@@ -65,6 +65,6 @@ I Magi si sono messi in cammino, con dei doni. E noi, che cosa portiamo? E a chi
 - Se vuoi portare anche tu il tuo dono, **[diventa volontario](/diventa-volontario/)**.
 - L'episodio precedente: **[«Non c'era posto per loro»](/news/bibbia-passo-lento-non-cera-posto/)**.
 
-*Video di Alessandro Cuollo, con immagini illustrative: non sono fotografie di luoghi o persone reali. Musica: «Jul» di Scott Buckley ([scottbuckley.com.au](https://www.scottbuckley.com.au)), licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it).*
+*Video di Alessandro Cuollo, con immagini illustrative: non sono fotografie di luoghi o persone reali. Musica: «Jul» di Scott Buckley ([scottbuckley.com.au](https://www.scottbuckley.com.au)), licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it). Voce sintetica: modello distribuito con licenza [Coqui Public Model License](https://huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt).*
 
 *Fonti: Bibbia CEI 2008, [Vangelo secondo Matteo, capitolo 2](https://www.bibbiaedu.it/CEI2008/nt/Mt/2/), [Salmo 72](https://www.bibbiaedu.it/CEI2008/at/Sal/72/) e [Isaia, capitolo 60](https://www.bibbiaedu.it/CEI2008/at/Is/60/); [Benedetto XVI, omelia nella solennità dell'Epifania, 6 gennaio 2013](https://www.vatican.va/content/benedict-xvi/it/homilies/2013/documents/hf_ben-xvi_hom_20130106_epifania.html), testi controllati l'8 dicembre 2026.*

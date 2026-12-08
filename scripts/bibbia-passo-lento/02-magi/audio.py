@@ -1,4 +1,4 @@
-"""Mix: voce di Luca ai tempi del piano, «Jul» di Scott Buckley sotto (CC BY 4.0), dissolvenze, loudness -16 LUFS."""
+"""Mix: voce di Damien ai tempi del piano, «Jul» di Scott Buckley sotto (CC BY 4.0), dissolvenze, loudness -16 LUFS."""
 import json, subprocess
 p = json.load(open('piano.json')); tot = p['tot']
 ins = ['-i', '../jul-scott-buckley.mp3']; filt = []; mix = []

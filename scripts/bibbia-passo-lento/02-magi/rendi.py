@@ -1,5 +1,5 @@
 """La Bibbia a passo lento, episodio 2: «Erano tre? Erano re?» (i Magi, Mt 2,1-12).
-Rende i fotogrammi: piano dei tempi dalle frasi di voce/ (Luca, ElevenLabs), pagina.html con Playwright, cornice di
+Rende i fotogrammi: piano dei tempi dalle frasi di voce/ (Damien, voce gratuita; tempi delle parole in tempi.json da allinea.py), pagina.html con Playwright, cornice di
 microtesto del motore del sito (grafica-brand/firma-e-cornice.js) incisa in ogni fotogramma. Poi audio.py e ffmpeg.
 Uso, da questa cartella: python3 rendi.py [--bozza]  →  fotogrammi/ ; python3 audio.py → audio.wav ;
 ffmpeg -framerate 30 -i fotogrammi/%05d.jpg -i audio.wav -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest video.mp4"""
@@ -9,18 +9,20 @@ import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, '.')
-from dati import F, STIMA
+from dati import F
+TEMPI = json.load(open('tempi.json')) if Path('tempi.json').exists() else {}
 FPS = 30
 V = Path('voce')
 CHROMIUM = '/opt/pw-browsers/chromium'  # sessioni cloud; sul PC si usa il Chromium di Playwright
 bozza = '--bozza' in sys.argv
 def durata(f): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',str(f)]))
 # piano: pausa iniziale, frasi con pause, cartello finale
-t = 0.8; frasi = []; stima = iter(STIMA)
+t = 0.8; frasi = []
 PAUSE = [0.7, 0.9, 0.6, 0.9, 0.9, 0.7, 0.9, 1.0, 0.7, 0.9]
 for i, (testo, img, ts) in enumerate(F):
-    mp3 = V / f'{i}.mp3'
-    d = durata(mp3) if mp3.exists() else next(stima)
+    mp3 = V / f'{i}.wav'
+    d = durata(mp3)
+    ts = TEMPI.get(str(i), ts)
     parole = testo.split()
     if ts is None: ts = [d * j / len(parole) for j in range(len(parole))]
     assert len(ts) == len(parole), (i, len(ts), len(parole))
