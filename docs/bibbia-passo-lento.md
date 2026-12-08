@@ -32,7 +32,8 @@ Repository `sito-misericordia-ariccia` e `assistente-personale` (voce e pronunci
 # ambiente della voce, una volta per sessione, fuori dai repository (circa 2 GB al primo uso)
 python3 -m venv ~/.cache/voce-venv
 ~/.cache/voce-venv/bin/pip install --extra-index-url https://download.pytorch.org/whl/cpu torch torchaudio
-~/.cache/voce-venv/bin/pip install "coqui-tts[codec]" six faster-whisper praat-parselmouth pyyaml
+~/.cache/voce-venv/bin/pip install "coqui-tts[codec]" "transformers<5" six faster-whisper praat-parselmouth pyyaml
+# transformers 5 rompe la voce (XTTS: «NoneType has no attribute get_seq_length», 8/12/2026): resta sotto la 5
 # Hugo 0.154.5 per la prova del sito (le release di GitHub sono bloccate, il proxy dei moduli Go no)
 CGO_ENABLED=0 go install -tags extended github.com/gohugoio/hugo@v0.154.5
 ```
