@@ -7,7 +7,7 @@ slug: "bibbia-passo-lento-pastori"
 description: "Un video di un minuto per la vigilia di Natale sui pastori nel Vangelo di Luca: la notte, l'angelo, il segno del bambino nella mangiatoia, la corsa «senza indugio» e le parole di Papa Francesco."
 immagine: "/img/news/2026-12-24-bibbia-passo-lento-pastori-grafica.jpg"
 social_alt: "Grafica della Misericordia di Ariccia con un'immagine illustrativa: tre pastori inginocchiati davanti a una grotta illuminata da una lucerna, dove Maria e Giuseppe vegliano il bambino nella mangiatoia. Testo: «La Bibbia a passo lento. Come ci arrivano i pastori? Il Vangelo di Luca, letto con calma»."
-social_video: "/video/bibbia-passo-lento-pastori.mp4"
+social_video: "/video/bibbia-passo-lento-pastori-2.mp4"
 social_video_copertina: 2
 social_testo: |-
   📖 La Bibbia a passo lento · Come ci arrivano i pastori?
@@ -40,7 +40,7 @@ italianoSemplice: |
 
 Stanotte, alla Messa della notte di Natale, ascolteremo il racconto della nascita di Gesù. Torna **«La Bibbia a passo lento»**: un minuto per rileggere con calma come i pastori arrivano alla mangiatoia.
 
-{{< video src="video/bibbia-passo-lento-pastori.mp4" poster="img/video/bibbia-passo-lento-pastori.jpg" verticale="si" titolo="La Bibbia a passo lento: come ci arrivano i pastori?" descrizione="I pastori nel Vangelo di Luca, letti con calma: la notte, l'angelo, il segno della mangiatoia, la corsa e le parole di Papa Francesco." data="2026-12-24" didascalia="Il video dura circa 1 minuto e 15 secondi, con immagini illustrative, voce narrante e sottotitoli." >}}
+{{< video src="video/bibbia-passo-lento-pastori-2.mp4" poster="img/video/bibbia-passo-lento-pastori.jpg" verticale="si" titolo="La Bibbia a passo lento: come ci arrivano i pastori?" descrizione="I pastori nel Vangelo di Luca, letti con calma: la notte, l'angelo, il segno della mangiatoia, la corsa e le parole di Papa Francesco." data="2026-12-24" didascalia="Il video dura circa 1 minuto e 15 secondi, con immagini illustrative, voce narrante e sottotitoli." >}}
 
 ## Una notte all'aperto
 
