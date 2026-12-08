@@ -36,7 +36,7 @@ italianoSemplice: |
 
 Domani, domenica 10 gennaio, è la festa del **Battesimo del Signore**, che chiude il tempo di Natale. Torna **«La Bibbia a passo lento»**: un minuto per rileggere con calma il Vangelo di Matteo che ascolteremo a Messa.
 
-{{< video src="video/bibbia-passo-lento-battesimo.mp4" poster="img/video/bibbia-passo-lento-battesimo.jpg" verticale="si" titolo="La Bibbia a passo lento: perché Gesù si fa battezzare?" descrizione="Il Battesimo di Gesù nel Vangelo di Matteo, letto con calma, e il compito di Papa Francesco: cercare la data del nostro battesimo." data="2027-01-09" didascalia="Il video dura circa 1 minuto e 20 secondi, con opere d'arte di pubblico dominio, voce narrante e sottotitoli." >}}
+{{< video src="video/bibbia-passo-lento-battesimo.mp4" poster="img/video/bibbia-passo-lento-battesimo.jpg" verticale="si" titolo="La Bibbia a passo lento: perché Gesù si fa battezzare?" descrizione="Il Battesimo di Gesù nel Vangelo di Matteo, letto con calma, e il compito di Papa Francesco: cercare la data del nostro battesimo." data="2027-01-09" didascalia="Il video dura circa 1 minuto e 10 secondi, con opere d'arte di pubblico dominio, voce narrante e sottotitoli." >}}
 
 ## Che cosa racconta il Vangelo
 
