@@ -9,7 +9,7 @@ F = [
  ("Re lo sono diventati nella tradizione, che li ha accostati al Salmo 72 e al profeta Isaia: lì sono i re a venire da lontano, con i doni.", "1-re", [0,0.197,0.313,0.546,1.103,1.335,2.322,2.519,2.624,2.717,3.286,3.413,3.796,4.632,4.783,4.923,5.341,6.362,6.548,6.827,6.908,7.059,7.14,7.477,7.581,8.243,8.475,8.545]),
  ("Poi Matteo racconta: «Entrati nella casa, videro il bambino con Maria sua madre».", "5-casa", [0,0.255,0.627,1.474,2.09,2.322,2.821,3.204,3.297,3.727,3.889,4.18,4.377]),
  ("Benedetto XVI, nell'Epifania del 2013, li chiamava «uomini dal cuore inquieto».", "4-sapienti", None),
- ("E diceva che anche Dio è inquieto per noi: «ci segue fin nella mangiatoia, fino alla Croce».", "6-cammino", None),
+ ("E diceva che Dio è inquieto per noi: «Egli ci segue fin nella mangiatoia, fino alla Croce».", "6-cammino", None),
  ("Loro si sono messi in cammino, con dei doni. E noi, che cosa portiamo? E a chi?", "6-cammino", None),
 ]
 STIMA = [5.6, 5.6, 5.2]   # durate stimate delle frasi 8-10 senza voce

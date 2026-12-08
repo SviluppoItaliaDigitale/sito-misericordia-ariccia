@@ -21,7 +21,7 @@ social_testo: |-
 italianoSemplice: |
   **Un video di un minuto sui Magi nel Vangelo di Matteo.**
 
-  Il Vangelo non dice che i Magi erano tre. Non dice i loro nomi e non parla di cammelli.
+  Il Vangelo non dice quanti erano i Magi. Non dice i loro nomi e non parla di cammelli.
 
   Il numero tre viene dai doni: oro, incenso e mirra.
 
@@ -48,7 +48,7 @@ Il numero tre lo abbiamo ricavato dai doni: «gli offrirono in dono oro, incenso
 
 La parola «Magi» non vuol dire re. Indica sapienti stranieri che scrutavano il cielo: Matteo racconta che avevano visto «spuntare la sua stella» (Mt 2,2).
 
-Re lo sono diventati nella tradizione, che ha letto il loro viaggio insieme al Salmo 72 e al profeta Isaia. Lì sono i re a venire da lontano con i doni: «i re di Saba e di Seba offrano doni» (Sal 72,10). E proprio da Isaia vengono anche i cammelli: «Uno stuolo di cammelli ti invaderà [...] tutti verranno da Saba, portando oro e incenso» (Is 60,6). Benedetto XVI, nell'omelia dell'Epifania del 2013, ricordava che «la liturgia legge il Vangelo che parla del cammino dei Magi insieme con le splendide visioni profetiche di Isaia 60 e del Salmo 72».
+Re lo sono diventati nella tradizione, che ha letto il loro viaggio insieme al Salmo 72 e al profeta Isaia. Nel Salmo sono i re a portare doni: «i re di Saba e di Seba offrano doni» (Sal 72,10). In Isaia arrivano popoli e cammelli carichi di oro e incenso, ed è da lì che vengono i cammelli del presepe: «Uno stuolo di cammelli ti invaderà [...] tutti verranno da Saba, portando oro e incenso» (Is 60,6). Benedetto XVI, nell'omelia dell'Epifania del 2013, ricordava che «la liturgia legge il Vangelo che parla del cammino dei Magi insieme con le splendide visioni profetiche di Isaia 60 e del Salmo 72». È una tradizione antica e bella, che il presepe custodisce da secoli.
 
 Poi Matteo racconta il momento dell'arrivo: «Entrati nella casa, videro il bambino con Maria sua madre, si prostrarono e lo adorarono» (Mt 2,11). Non un palazzo: una casa.
 
