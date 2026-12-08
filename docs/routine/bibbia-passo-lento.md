@@ -1,7 +1,7 @@
 # Routine «La Bibbia a passo lento: nuovo episodio»
 
 - **Quando gira:** ogni lunedì alle 10:49 italiane; prepara gli episodi dei sabati scoperti nelle prossime cinque settimane, al massimo due per giro, dal più vicino.
-- **Routine di Claude:** `trig_01LTYtZuCAZZhcyWYtw27uaq` (una sessione nuova a ogni giro), testo dell'8/12/2026. Creata senza connettori: finché Alessandro non aggiunge Canva alla routine dalla sua pagina in claude.ai, gli episodi usano le opere di pubblico dominio di Wikimedia Commons, come gli episodi 02-05. Sotto la riga c'è lo stesso testo della routine: se cambi l'uno, cambia anche l'altro.
+- **Routine di Claude:** `trig_01LTYtZuCAZZhcyWYtw27uaq` (una sessione nuova a ogni giro), testo dell'8/12/2026. Connettore Canva aggiunto da Alessandro l'8/12/2026 dalla pagina della routine (https://claude.ai/code/routines/trig_01LTYtZuCAZZhcyWYtw27uaq): le immagini si generano con Canva; se il connettore non risponde, si usano le opere di pubblico dominio di Wikimedia Commons, come negli episodi 02-05. Sotto la riga c'è lo stesso testo della routine: se cambi l'uno, cambia anche l'altro.
 - **Se Claude è ferma:** la esegue ChatGPT quando Alessandro chiede «fai le routine di oggi» (`AGENTS.md`, § «Quando Claude è ferma, lavori tu al suo posto»), con le opere di pubblico dominio di Wikimedia Commons al posto delle immagini di Canva se il connettore non c'è. Dove il testo chiede una notifica push ad Alessandro, l'esito va nel riassunto finale; dove chiede di avviare un agente, applichi tu la lista di controllo del suo file in `.claude/agents/`.
 - **Come capire se oggi è già stata fatta:** `python3 scripts/bibbia-passo-lento/episodio.py prossimo --giorni 35` su `main` non dà sabati scoperti, oppure c'è una PR di oggi con l'episodio.
 
