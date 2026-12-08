@@ -5,6 +5,11 @@ Uso: <python del venv con faster-whisper> allinea.py CARTELLA_RIPRESE"""
 import difflib, json, re, subprocess, sys, unicodedata
 from pathlib import Path
 from faster_whisper import WhisperModel
+import numpy as np
+
+def pcm(f):  # audio a 16 kHz mono per il riconoscitore, letto con ffmpeg
+    b = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', str(f), '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(b, np.float32)
 
 cartella = Path(sys.argv[1]); out = Path('voce'); out.mkdir(exist_ok=True)
 frasi = Path('testo-voce.txt').read_text(encoding='utf-8').strip().splitlines()
@@ -13,8 +18,8 @@ norm = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if c
 tempi = {}; rapporto = []
 for i, frase in enumerate(frasi):
     migliore = None
-    for f in sorted(cartella.glob(f'line_{i}_take_*.wav')) or sorted(cartella.glob(f'line_{i+1}_take_*.wav')):
-        seg, _ = m.transcribe(str(f), language='it', word_timestamps=True, beam_size=5)
+    for f in sorted(cartella.glob(f'line_{i+1}_take_*.wav')):
+        seg, _ = m.transcribe(pcm(f), language='it', word_timestamps=True, beam_size=5)
         parole = [w for s in seg for w in s.words]
         testo = ' '.join(w.word.strip() for w in parole)
         r = difflib.SequenceMatcher(None, norm(frase), norm(testo)).ratio()

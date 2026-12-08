@@ -36,7 +36,7 @@ italianoSemplice: |
 
 Fra pochi giorni è l'Epifania e nei presepi arrivano i Magi. Torna **«La Bibbia a passo lento»**: un minuto per rileggere con calma il racconto del Vangelo di Matteo, quello che ascolteremo il 6 gennaio.
 
-{{< video src="video/bibbia-passo-lento-magi.mp4" poster="img/video/bibbia-passo-lento-magi.jpg" verticale="si" titolo="La Bibbia a passo lento: erano tre? Erano re?" descrizione="I Magi nel Vangelo di Matteo, letti con calma: il numero tre, i re, la casa e le parole di Benedetto XVI." data="2027-01-02" didascalia="Il video dura circa 1 minuto e 12 secondi, con immagini illustrative, voce narrante e sottotitoli." >}}
+{{< video src="video/bibbia-passo-lento-magi.mp4" poster="img/video/bibbia-passo-lento-magi.jpg" verticale="si" titolo="La Bibbia a passo lento: erano tre? Erano re?" descrizione="I Magi nel Vangelo di Matteo, letti con calma: il numero tre, i re, la casa e le parole di Benedetto XVI." data="2027-01-02" didascalia="Il video dura circa 1 minuto e 20 secondi, con immagini illustrative, voce narrante e sottotitoli." >}}
 
 ## Che cosa racconta il Vangelo
 
