@@ -2,6 +2,7 @@
 title: "La Bibbia a passo lento: come saluta l'angelo Maria?"
 titoloSeo: "L'Annunciazione nel Vangelo di Luca: «Rallégrati, piena di grazia». Un video di un minuto"
 date: 2026-12-19
+bibbia_argomento: "annunciazione"
 canale: "approfondimenti"
 slug: "bibbia-passo-lento-annunciazione"
 description: "Un video di un minuto sull'Annunciazione nel Vangelo di Luca: il saluto «Rallégrati», il nome nuovo «piena di grazia», la domanda di Maria e il suo sì, con le parole di Benedetto XVI."

@@ -1,0 +1,74 @@
+name: "La Bibbia a passo lento: calendario e argomenti"
+
+# Dall'8/12/2026 (istruzione di Alessandro: un episodio della «Bibbia a passo lento» a cadenza fissa, mai lo stesso
+# argomento, e un avviso quando gli argomenti finiscono). Ogni lunedì, dopo la routine che prepara gli episodi,
+# scripts/bibbia-passo-lento/episodio.py stato controlla che i sabati delle prossime tre settimane abbiano il loro
+# episodio e che nel catalogo restino almeno 10 argomenti: altrimenti apre o aggiorna la issue «La Bibbia a passo
+# lento: episodi da preparare» o «… argomenti in esaurimento» (label automazione + bibbia), che si chiudono da sole.
+# Sulle PR che toccano la serie: catalogo e news coerenti (nessun argomento ripetuto) e prova delle date liturgiche.
+# Procedura: docs/bibbia-passo-lento.md.
+
+on:
+  schedule:
+    - cron: "17 14 * * 1"   # lunedì pomeriggio, ore italiane 15:17 (16:17 con l'ora legale)
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/bibbia-passo-lento/catalogo.yaml"
+      - "scripts/bibbia-passo-lento/episodio.py"
+      - "content/news/*bibbia-passo-lento*"
+      - ".github/workflows/bibbia-passo-lento.yml"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: bibbia-passo-lento-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  controllo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Catalogo e news coerenti, date liturgiche
+        run: |
+          python3 -c "import yaml" 2>/dev/null || python3 -m pip install --quiet pyyaml
+          python3 scripts/bibbia-passo-lento/episodio.py prova
+          python3 scripts/bibbia-passo-lento/episodio.py controlla
+
+      - name: Episodi in calendario e argomenti rimasti
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set +e
+          set -uo pipefail
+          python3 scripts/bibbia-passo-lento/episodio.py stato --giorni 21 --minimo 10 --corpo /tmp/stato.txt
+          esito=$?
+          set -e
+          [ "$esito" -le 1 ] || { echo "Controllo non riuscito (uscita $esito)"; exit 1; }
+          gh label create automazione --color "B60205" --description "Segnalazioni dei controlli automatici" 2>/dev/null || true
+          gh label create bibbia --color "5319E7" --description "La Bibbia a passo lento" 2>/dev/null || true
+          piede="*Issue aperta da \`bibbia-passo-lento.yml\`; si chiude da sola. Procedura: \`docs/bibbia-passo-lento.md\`.*"
+          aggiorna() {  # $1 titolo, $2 1 se il problema c'è
+            numero=$(gh issue list --state open --label bibbia --limit 100 --json number,title \
+              --jq ".[] | select(.title == \"$1\") | .number" | head -1)
+            if [ "$2" = "1" ]; then
+              { cat /tmp/stato.txt; echo; echo "---"; echo "$piede"; } > /tmp/corpo.md
+              if [ -n "$numero" ]; then gh issue edit "$numero" --body-file /tmp/corpo.md
+              else gh issue create --title "$1" --body-file /tmp/corpo.md --label automazione --label bibbia; fi
+            elif [ -n "$numero" ]; then
+              gh issue comment "$numero" --body "Tutto a posto: chiudo."
+              gh issue close "$numero" --reason completed
+            fi
+          }
+          buchi=0; grep -q "Sabati senza episodio" /tmp/stato.txt && buchi=1
+          finiti=0; grep -q "Argomenti in esaurimento" /tmp/stato.txt && finiti=1
+          aggiorna "La Bibbia a passo lento: episodi da preparare" "$buchi"
+          aggiorna "La Bibbia a passo lento: argomenti in esaurimento" "$finiti"
