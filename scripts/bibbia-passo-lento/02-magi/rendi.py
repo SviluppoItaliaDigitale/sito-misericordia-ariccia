@@ -2,7 +2,7 @@
 Rende i fotogrammi: piano dei tempi dalle frasi di voce/ (Damien, voce gratuita; tempi delle parole in tempi.json da allinea.py), pagina.html con Playwright, cornice di
 microtesto del motore del sito (grafica-brand/firma-e-cornice.js) incisa in ogni fotogramma. Poi audio.py e ffmpeg.
 Uso, da questa cartella: python3 rendi.py [--bozza]  →  fotogrammi/ ; python3 audio.py → audio.wav ;
-ffmpeg -framerate 30 -i fotogrammi/%05d.jpg -i audio.wav -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest video.mp4"""
+ffmpeg -framerate 30 -i fotogrammi/%05d.jpg -i audio.wav -c:v libx264 -preset slow -b:v 1900k -maxrate 2500k -bufsize 5000k -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k -shortest video.mp4"""
 import json, subprocess, sys, os
 from pathlib import Path
 import numpy as np
