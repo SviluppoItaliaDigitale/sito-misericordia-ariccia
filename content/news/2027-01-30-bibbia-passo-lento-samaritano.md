@@ -59,7 +59,7 @@ E chiude con un invito che vale anche per noi: «Va' e anche tu fa' così» (Lc 
 
 - Se vuoi farti prossimo anche tu, **[diventa volontario](/diventa-volontario/)**: ci sono tanti modi, non solo l'ambulanza.
 - Le letture di ogni giorno nella **[Liturgia del giorno](/liturgia-del-giorno/)**.
-- L'episodio precedente: **[«Perché si fa battezzare?»](/news/bibbia-passo-lento-battesimo/)**.
+- L'episodio precedente: **[«Beati i poveri: davvero?»](/news/bibbia-passo-lento-beatitudini/)**, sulle Beatitudini.
 
 *Video di Alessandro Cuollo, con opere d'arte di pubblico dominio da Wikimedia Commons: [Vincent van Gogh, *Il buon Samaritano (da Delacroix)*](https://commons.wikimedia.org/wiki/File:The_good_samaritan_(after_Delacroix).jpg) (1890); [Rembrandt, *Paesaggio con il buon Samaritano*](https://commons.wikimedia.org/wiki/File:Landscape_with_the_Good_Samaritan_-_Rembrandt.jpg) (1638); [Domenico Fetti, *Parabola del buon Samaritano*](https://commons.wikimedia.org/wiki/File:(Venice)_The_parable_of_the_Good_Samaritan_by_Domenico_Fetti_-_Gallerie_Accademia.jpg) (Gallerie dell'Accademia, Venezia); [Jacopo Bassano, *Il buon Samaritano*](https://commons.wikimedia.org/wiki/File:Jacopo_Bassano_-_The_Good_Samaritan_-_Google_Art_Project.jpg) (1562-1563 circa); [Rembrandt, *Il buon Samaritano*](https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_033.jpg). Musica: «Jul» di Scott Buckley ([scottbuckley.com.au](https://www.scottbuckley.com.au)), licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it). Voce sintetica: modello distribuito con licenza [Coqui Public Model License](https://huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt).*
 
