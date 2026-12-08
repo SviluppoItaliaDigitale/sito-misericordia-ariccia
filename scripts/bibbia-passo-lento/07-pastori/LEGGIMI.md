@@ -17,3 +17,6 @@ video portano già il numero 2.
 - Musica: «Jul» di Scott Buckley, CC BY 4.0 (`../jul-scott-buckley.mp3`).
 - Fonti: Bibbia CEI 2008, Lc 2,8-20 (bibbiaedu.it); Papa Francesco, omelia della notte di Natale, 24 dicembre 2016
   (vatican.va).
+
+## Pronuncia (8/12/2026)
+Correzioni dopo l'ascolto di Alessandro: «Rallègrati» con l'accento sulla e, «pastori» con la o chiusa, «questo/quello/queste» con la u che si sente. La voce Damien chiude la o solo con il circonflesso (pastôri, nel dizionario pronuncia.tsv) e tende a perdere la u di «qu»: in testo-voce.txt si scrive «cuésto» o «qüello» e si sceglie la ripresa in cui la u c'è (salita della seconda formante all'attacco della vocale). «Questa ragazza» non usciva mai bene: la frase dice «il sì di Maria». I video si chiamano ora -2.mp4.

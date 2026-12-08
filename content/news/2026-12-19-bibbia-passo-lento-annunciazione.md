@@ -7,14 +7,14 @@ slug: "bibbia-passo-lento-annunciazione"
 description: "Un video di un minuto sull'Annunciazione nel Vangelo di Luca: il saluto «Rallégrati», il nome nuovo «piena di grazia», la domanda di Maria e il suo sì, con le parole di Benedetto XVI."
 immagine: "/img/news/2026-12-19-bibbia-passo-lento-annunciazione-grafica.jpg"
 social_alt: "Grafica della Misericordia di Ariccia con un'immagine illustrativa: una giovane donna con il manto grigio-azzurro, seduta in una stanza di pietra, guarda un giovane vestito di bianco in piedi sulla porta. Testo: «La Bibbia a passo lento. Come saluta l'angelo Maria? L'Annunciazione nel Vangelo di Luca, letta con calma»."
-social_video: "/video/bibbia-passo-lento-annunciazione.mp4"
+social_video: "/video/bibbia-passo-lento-annunciazione-2.mp4"
 social_video_copertina: 2
 social_testo: |-
   📖 La Bibbia a passo lento · Come saluta l'angelo Maria?
 
   «Ave, Maria», diciamo nella preghiera. Ma nel Vangelo di Luca la prima parola dell'angelo è un'altra: «Rallégrati». In un minuto, con calma, andiamo a vedere.
 
-  Maria è turbata, fa una domanda e poi dice il suo sì. Benedetto XVI: Dio aspetta il sì di questa ragazza, «rispetta la sua dignità e la sua libertà». E dopo il sì, Maria va «in fretta» da Elisabetta.
+  Maria è turbata, fa una domanda e poi dice il suo sì. Benedetto XVI: Dio aspetta il sì di Maria, «rispetta la sua dignità e la sua libertà». E dopo il sì, Maria va «in fretta» da Elisabetta.
 
   Domani, quarta domenica di Avvento, a Messa ascolteremo proprio questo Vangelo.
 
@@ -40,7 +40,7 @@ italianoSemplice: |
 
 Domani è la quarta domenica di Avvento e a Messa ascolteremo il Vangelo dell'Annunciazione. Torna **«La Bibbia a passo lento»**: un minuto per rileggere con calma il racconto di Luca.
 
-{{< video src="video/bibbia-passo-lento-annunciazione.mp4" poster="img/video/bibbia-passo-lento-annunciazione.jpg" verticale="si" titolo="La Bibbia a passo lento: come saluta l'angelo Maria?" descrizione="L'Annunciazione nel Vangelo di Luca, letta con calma: il saluto dell'angelo, la domanda di Maria, il suo sì e le parole di Benedetto XVI." data="2026-12-19" didascalia="Il video dura circa 1 minuto e 25 secondi, con immagini illustrative, voce narrante e sottotitoli." >}}
+{{< video src="video/bibbia-passo-lento-annunciazione-2.mp4" poster="img/video/bibbia-passo-lento-annunciazione.jpg" verticale="si" titolo="La Bibbia a passo lento: come saluta l'angelo Maria?" descrizione="L'Annunciazione nel Vangelo di Luca, letta con calma: il saluto dell'angelo, la domanda di Maria, il suo sì e le parole di Benedetto XVI." data="2026-12-19" didascalia="Il video dura circa 1 minuto e 25 secondi, con immagini illustrative, voce narrante e sottotitoli." >}}
 
 ## Il saluto dell'angelo
 

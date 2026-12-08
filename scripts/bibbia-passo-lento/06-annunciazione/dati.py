@@ -10,7 +10,7 @@ F = [
  ('Maria è «molto turbata». E fa una domanda: «Come avverrà questo…?».', 'domanda', None),
  ('Non dubita del potere di Dio, diceva Benedetto XVI: «vuole capire meglio la sua volontà».', 'domanda', None),
  ('Poi risponde: «Ecco la serva del Signore: avvenga per me secondo la tua parola».', 'si', None),
- ('Dio, diceva il Papa, aspetta il sì di questa ragazza: «rispetta la sua dignità e la sua libertà».', 'si', None),
+ ('Dio, diceva il Papa, aspetta il sì di Maria: «rispetta la sua dignità e la sua libertà».', 'si', None),
  ('E dopo il suo sì, Maria si alza e va «in fretta» da Elisabetta, la parente anziana che aspetta un figlio.', 'cammino', None),
  ("Il primo passo, dopo il sì, è mettersi in cammino verso un'altra persona.", 'cammino', None),
 ]
