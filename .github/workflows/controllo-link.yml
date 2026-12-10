@@ -74,6 +74,10 @@ jobs:
             --retry-wait-time 5
             --user-agent "Mozilla/5.0 (compatible; MisericordiaAricciaLinkChecker/1.0; +https://www.misericordia-ariccia.it/)"
             --root-dir "${{ github.workspace }}/public"
+            # Università di Malta (Regolamento della Misericordia di Pisa, 1848): da un PC
+            # risponde 200 (verificato il 10/12/2026), dai runner GitHub sempre 404. Unico
+            # URL escluso; resta citato in dossier/preghiere-dei-confratelli e in due news.
+            --exclude "^https://www\.um\.edu\.mt/library/oar/handle/123456789/129121$"
             --exclude "^tel:"
             --exclude "^mailto:"
             --exclude "^#"
