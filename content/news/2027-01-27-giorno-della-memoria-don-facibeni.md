@@ -21,7 +21,9 @@ italianoSemplice: |
   Per questo è ricordato come «Giusto tra le Nazioni».
 ---
 
-<!-- GRAFICA -->
+![Grafica del Giorno della Memoria: ritratto in bianco e nero di don Giulio Facibeni, anziano, con gli occhiali e l'abito talare. Scritte: «Giorno della Memoria. Un Giusto tra le Nazioni: alla guida di una Misericordia. Don Giulio Facibeni, Proposto della Misericordia di Rifredi, nel 1943-44 nascose ragazzi ebrei»](/img/news/2027-01-27-giorno-della-memoria-don-facibeni-grafica.jpg)
+
+*Foto di don Giulio Facibeni: archivio della [Pieve di Santo Stefano in Pane, Rifredi](https://www.pieverifredi.it/don_giulio_facibeni.php).*
 
 Il **27 gennaio** è il **Giorno della Memoria**. La legge che lo ha istituito, la n. 211 del 2000, chiede di ricordare la Shoah, le leggi razziali e la deportazione, ma anche chi, «a rischio della propria vita», ha «salvato altre vite e protetto i perseguitati».
 
