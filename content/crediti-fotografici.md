@@ -25,7 +25,9 @@ Ogni immagine ha un autore, e chi l'ha fatta va sempre ringraziato. Per questo *
 - **Foto di repertorio.** Poche immagini generiche vengono da [Adobe Stock](https://stock.adobe.com/it/), con la licenza standard di Adobe Stock, e sono indicate come «foto di repertorio»: non mostrano attività della Misericordia. Finora: la classe con l'alunno che alza la mano nell'articolo [Materiali gratuiti per le scuole](/news/materiali-per-le-scuole/) (Adobe Stock n. 602375969) e la panchina rossa nella grafica dell'articolo [25 novembre, non sei sola](/news/violenza-contro-le-donne-a-chi-chiedere-aiuto/) (Adobe Stock n. 432215626).
 - **Immagini illustrative.** Quando serve un'immagine che non può essere una foto vera, la realizziamo con elaborazione digitale e la indichiamo come «immagine illustrativa»: non ritrae persone reali. Finora: il volto diviso a metà nella grafica «Perché?» dell'articolo [25 novembre, non sei sola](/news/violenza-contro-le-donne-a-chi-chiedere-aiuto/).
 
-**Non usiamo foto prese da altri siti senza permesso.** Citare l'autore non basta: per una foto che non ha una licenza libera serve il permesso di chi l'ha scattata, come prevede la legge sul diritto d'autore (n. 633 del 1941). Quando una foto ci serve e non è libera, la chiediamo.
+**Foto storiche da altri archivi.** Per raccontare la storia delle Misericordie usiamo a volte foto d'epoca pubblicate da altri enti, senza una licenza libera. Accanto a ognuna c'è sempre la fonte, e se chi ne ha i diritti ce lo chiede le togliamo subito. Finora: il ritratto di don Giulio Facibeni nell'articolo del Giorno della Memoria 2027, dall'archivio della [Pieve di Santo Stefano in Pane a Rifredi](https://www.pieverifredi.it/don_giulio_facibeni.php).
+
+Per tutte le altre foto senza licenza libera chiediamo il permesso a chi le ha scattate, come prevede la legge sul diritto d'autore (n. 633 del 1941): citare l'autore non basta.
 
 ## Segnalaci un errore o un problema di diritti
 
