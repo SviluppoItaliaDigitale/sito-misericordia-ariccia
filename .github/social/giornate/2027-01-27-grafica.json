@@ -1,0 +1,14 @@
+{
+  "modello": "post-giornata.html",
+  "lutto": true,
+  "campi": {
+    "giornata": "Giorno",
+    "giornata-resto": "della Memoria",
+    "evidenziato": "Un Giusto tra le Nazioni:",
+    "titolo": "alla guida di una Misericordia",
+    "sottotitolo": "Don Giulio Facibeni, Proposto della Misericordia di Rifredi, nel 1943-44 nascose ragazzi ebrei.",
+    "foto": "foto/2027-01-27-statua-facibeni-rifredi.jpg",
+    "foto-posizione": "50% 50%",
+    "foto-alt": "DA COMPLETARE"
+  }
+}
