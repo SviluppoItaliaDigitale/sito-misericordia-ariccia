@@ -618,8 +618,8 @@ dati:
   verificato: "2026-11-14"
   note: "Letto su Normattiva il 14/11/2026 (testo vigente degli artt. 17 e 18). La news esce il 1/5/2027: ricontrollare a fine aprile 2027 che commi e numerazione non siano cambiati."
 - id: "legge-124-2017-contributi"
-  cosa: "Pubblicità dei contributi pubblici ricevuti secondo la legge 124/2017, art. 1 commi 125-129; ultimo anno pubblicato: 2022."
-  valore: "L. 124/2017 c. 125-129; ultimo anno 2022"
+  cosa: "Pubblicità dei contributi pubblici ricevuti secondo la legge 124/2017, art. 1 commi 125-129; ultimo anno pubblicato: 2025 (progetto MIT-LINK, Comunità solidali 2022: 3.392,00 euro a maggio 2024 e 848,00 euro a maggio 2025)."
+  valore: "L. 124/2017 c. 125-129; ultimo anno 2025"
   dove:
   - "content/en/trasparenza.md"
   - "content/trasparenza.md"
@@ -628,7 +628,7 @@ dati:
   delicato: true
   frequenza: "annuale"
   verificato: "2026-10-09"
-  note: "Testo vigente confermato (30 giugno, soglia 10.000 euro, sanzione 1% min. 2.000 euro). Chiedere all'associazione se ci sono contributi 2023-2025 da pubblicare (vedi issue #147)."
+  note: "Testo vigente confermato (30 giugno, soglia 10.000 euro, sanzione 1% min. 2.000 euro). Il 11/12/2026 Alessandro ha comunicato i contributi del progetto MIT-LINK (Regione Lazio, avviso Comunità solidali 2022): entrate e uscite di 3.392,00 euro a maggio 2024 e di 848,00 euro a maggio 2025; pubblicati in trasparenza."
 - id: "gdpr-privacy"
   cosa: "La pagina privacy cita il Regolamento (UE) 2016/679 (GDPR) per i diritti sui dati."
   valore: "GDPR 2016/679"
