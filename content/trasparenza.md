@@ -43,6 +43,8 @@ Vuoi destinarci il tuo 5x1000? Trovi le istruzioni nella pagina [Sostienici](/so
 
 ## Contributi pubblici (L. 124/2017, art. 1 commi 125–129)
 
+- **Anno 2025** — progetto **«MIT-LINK»**, Regione Lazio, avviso [«Comunità solidali 2022»](https://regione.lazio.it/cittadini/sociale-famiglie/comunita-solidali/comunita-solidali-2022): **848,00 €** ricevuti a maggio 2025, spesi interamente per il progetto.
+- **Anno 2024** — progetto **«MIT-LINK»**, Regione Lazio, avviso «Comunità solidali 2022»: **3.392,00 €** ricevuti a maggio 2024, spesi interamente per il progetto.
 - **Anno 2022** — [fondi regionali percepiti](/documenti/fondi-regionali-2022.pdf)
 - **Anno 2018** — [contributi pubblici percepiti](/documenti/contributi-pubblici-l124-2018.pdf)
 
