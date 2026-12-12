@@ -105,6 +105,7 @@ ESEMPI_GIUSTI = [  # trascrizioni vere delle altre puntate
     "Invitiamo a leggere le pagine sul sito misericordia-richia.it",
     "Riguardo alle attività della misericordia di Ariccia fa trasporti sanitari.",
     "Vi invitiamo a leggere le pagine sul sito misericordiaatrattinoariccia.it",
+    "Vi invitiamo a leggere le pagine sul sito della Misericordia di Ariccia.",
     "Esatto, proprio così.",
 ]
 
