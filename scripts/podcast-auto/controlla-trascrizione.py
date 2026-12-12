@@ -185,6 +185,11 @@ def main() -> int:
             continue  # quantità («670.000 iscritti»): il controllo dei numeri sopra vuole che stia nelle fonti
         if len(num) >= 6 and not re.fullmatch(r"(112)+", num):
             problemi.append(f"numero di telefono diverso dal 112 «{m.group(0).strip()}»: …{contesto(m)}…")
+    # Dal 12/12/2026 (puntate 6 e 8): l'indirizzo del sito o Ariccia detti male, così che si capisca
+    # un'altra Misericordia («misericordia sara punto it»). La trascrizione grezza viene dall'audio.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from nomi_nell_audio import nomi_ammessi, problemi_nomi
+    problemi += problemi_nomi(testo, nomi_ammessi(fonte))
     avvisi = [f"da guardare a mano «{m.group(0)}»: …{contesto(m)}…"
               for pat in DA_GUARDARE for m in re.finditer(pat, testo)]
     for a in avvisi:

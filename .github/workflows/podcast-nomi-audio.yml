@@ -1,0 +1,57 @@
+name: "Podcast: nomi nell'audio"
+
+# Dal 12/12/2026: nelle puntate 6 e 8 la voce chiudeva con l'indirizzo del sito detto male
+# («misericordia sara punto it»), cioè l'invito a seguire un'altra Misericordia, e la
+# trascrizione verificata lo aveva scritto giusto. Su ogni PR che aggiunge o cambia l'audio
+# di una puntata, questo controllo ritrascrive l'audio da solo (faster-whisper, modello small)
+# e diventa rosso se l'indirizzo del sito o Ariccia non si sentono giusti
+# (scripts/podcast-auto/nomi_nell_audio.py). A mano si può controllare tutto l'archivio.
+
+on:
+  pull_request:
+    paths:
+      - "static/podcast/episodi/**"
+      - "scripts/podcast-auto/nomi_nell_audio.py"
+      - ".github/workflows/podcast-nomi-audio.yml"
+  workflow_dispatch:  # a mano: tutte le puntate dell'archivio
+
+permissions:
+  contents: read
+
+jobs:
+  nomi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Prova del controllo
+        run: python3 scripts/podcast-auto/nomi_nell_audio.py --prova
+
+      - name: Puntate da controllare
+        id: puntate
+        env:
+          EVENTO: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENTO" = "pull_request" ]; then
+            git diff --name-only --diff-filter=AM "origin/$BASE...HEAD" -- 'static/podcast/episodi/*.m4a' > elenco.txt || true
+          else
+            ls static/podcast/episodi/*.m4a > elenco.txt
+          fi
+          echo "Puntate: $(wc -l < elenco.txt)"; cat elenco.txt
+          echo "quante=$(wc -l < elenco.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Installa ffmpeg e faster-whisper
+        if: steps.puntate.outputs.quante != '0'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q faster-whisper
+
+      - name: Ritrascrivi e controlla i nomi
+        if: steps.puntate.outputs.quante != '0'
+        run: xargs -a elenco.txt -d '\n' python3 scripts/podcast-auto/nomi_nell_audio.py --modello small
