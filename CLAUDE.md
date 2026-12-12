@@ -197,7 +197,7 @@ di Genzano: le fa sul PC il giro di `scripts/podcast-auto/giro-automatico.sh` (c
 NotebookLM, blocco comune con la PC), sulle sole pagine del sito già pubblicate, e le mette in
 calendario solo dopo trascrizione e controllo dei fatti. Dal 21/11/2026 una puntata verificata esce **subito sul sito** e **sui social alla data del calendario** (`social_data:`, mercoledì o sabato), con la grafica di `scripts/grafica-brand/podcast/rendi-post.py`, pubblicata da `pubblica_social.py`. Pagina `/podcast/` (voce «Podcast» nel
 menu), feed `/podcast/index.xml`, issue automatica se il magazzino si svuota
-(`controllo-podcast.yml`). Procedura completa, coda e regole: `scripts/podcast-auto/README.md`.
+(`controllo-podcast.yml`). Dal 12/12/2026 il nome del sito e di Ariccia nell'audio li controllano `controlla-trascrizione.py` e, su ogni PR con un audio nuovo o cambiato, il workflow «Podcast: nomi nell'audio» (`podcast-nomi-audio.yml`, `scripts/podcast-auto/nomi_nell_audio.py`): nelle puntate 6 e 8 la voce diceva l'indirizzo come quello di un'altra Misericordia. Procedura completa, coda e regole: `scripts/podcast-auto/README.md`.
 
 ## Infrastruttura
 
