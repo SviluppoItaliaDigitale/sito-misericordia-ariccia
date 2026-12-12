@@ -118,8 +118,10 @@ Una puntata alla volta: si chiude fino alla messa in calendario prima di cominci
    Misericordia fa trasporti programmati, `content/dossier/chiamare-il-112.md`), un numero di
    telefono diverso dal 112, il nome del sito o di Ariccia detto male, così che si capisca un'altra
    Misericordia (12/12/2026, puntate 6 e 8: «misericordia sara punto it», «misericordia orci punto
-   it»; la trascrizione lo aveva scritto giusto, quindi la frase dell'indirizzo si ritrascrive da
-   sola, senza suggerimenti, e se è sbagliata si toglie dall'audio e dal testo), le spiegazioni del «perché» e le conclusioni che le fonti non danno.
+   it»; la trascrizione verificata lo aveva scritto giusto). Dal 12/12/2026 `istruzioni.txt` chiede di chiudere con «il sito della Misericordia di Ariccia», senza l'indirizzo internet, che le voci leggevano male. Lo fermano da soli
+   `controlla-trascrizione.py` al passo 4, sulla trascrizione grezza, e sulla PR il workflow
+   «Podcast: nomi nell'audio», che ritrascrive l'audio con `nomi_nell_audio.py`: si toglie la frase
+   dall'audio e dal testo o si rigenera la puntata, le spiegazioni del «perché» e le conclusioni che le fonti non danno.
    Per il primo soccorso è errore anche una manovra spiegata oltre ciò che dicono le schede (dosi,
    tempi, ritmi, posizioni non scritti) e la mancanza dell'invito a imparare le manovre con un
    istruttore. Se c'è anche un solo errore la puntata **non si pubblica**: si rigenera una volta
