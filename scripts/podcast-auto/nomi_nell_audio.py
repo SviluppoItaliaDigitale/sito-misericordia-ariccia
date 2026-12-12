@@ -44,7 +44,10 @@ def distanza(a: str, b: str) -> int:
 
 
 def sembra_ariccia(parola: str) -> bool:
-    return distanza(parola, NOME) <= 2
+    # Il riconoscitore scrive il suono «cc» di Ariccia anche «sh» o «sci» («Arisha», 12/12/2026,
+    # puntata 3 su GitHub, dove la voce dice Ariccia giusto): si riportano a «cc» prima di misurare.
+    suono = re.sub(r"sh|sci(?=[aeou])|sc(?=[ie])", "cc", parola)
+    return min(distanza(parola, NOME), distanza(suono, NOME)) <= 2
 
 
 def problemi_nomi(testo: str, ammessi: set[str] = frozenset()) -> list[str]:
@@ -106,6 +109,8 @@ ESEMPI_GIUSTI = [  # trascrizioni vere delle altre puntate
     "Riguardo alle attività della misericordia di Ariccia fa trasporti sanitari.",
     "Vi invitiamo a leggere le pagine sul sito misericordiaatrattinoariccia.it",
     "Vi invitiamo a leggere le pagine sul sito della Misericordia di Ariccia.",
+    "Allora, la Misericordia di Aricia mette a disposizione delle schede.",
+    "Allora, la misericordia di Arisha mette a disposizione delle schede pronte da stampare.",
     "Esatto, proprio così.",
 ]
 
