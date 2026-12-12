@@ -6,8 +6,8 @@ description: "Colpo alla testa, convulsioni e svenimento: come riconoscere i seg
 episodio: 6
 audio: "/podcast/episodi/2026-11-21-trauma-convulsioni-svenimento-podcast.m4a"
 immagine: "/img/podcast/post/2026-11-21-trauma-convulsioni-svenimento.jpg"
-durata: "4 min 01 s"
-durata_secondi: 241
+durata: "3 min 55 s"
+durata_secondi: 235
 italianoSemplice: |
   **Questa è una puntata del podcast della Misericordia di Ariccia.**
 
@@ -89,7 +89,7 @@ Si inizia la rianimazione.
 
 D'accordo. E quando sta meglio, lo si fa rialzare piano: prima seduto e poi in piedi. Se si alza di colpo, può svenire di nuovo.
 
-Esatto, proprio così. E l'invito finale è semplicemente a leggere le pagine dedicate sul sito misericordia-ariccia.it.
+Esatto, proprio così.
 
 ## Per approfondire sul nostro sito
 
