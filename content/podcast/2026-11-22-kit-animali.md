@@ -6,8 +6,8 @@ description: "Gli animali domestici in emergenza: la Carta d'identità animale e
 episodio: 8
 audio: "/podcast/episodi/2026-11-22-kit-animali-podcast.m4a"
 immagine: "/img/podcast/post/2026-11-22-kit-animali.jpg"
-durata: "2 min 02 s"
-durata_secondi: 122
+durata: "1 min 58 s"
+durata_secondi: 118
 italianoSemplice: |
   **Questa è una puntata del podcast della Misericordia di Ariccia.**
 
@@ -55,7 +55,7 @@ E c'è l'indicazione di verificare il kit periodicamente?
 
 Sì. E a proposito di contatti, l'indirizzo email per suggerire miglioramenti o segnalare un errore non è un canale di emergenza. In caso di emergenza, chiama sempre il 112.
 
-Certo. Vi invitiamo a leggere le pagine sul sito misericordia-ariccia.it.
+Certo.
 
 ## Per approfondire sul nostro sito
 
