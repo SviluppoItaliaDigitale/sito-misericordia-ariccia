@@ -365,6 +365,7 @@ debba rispiegarlo:
   verificati, **citare la fonte** con link in corsivo in fondo.
 - Prima immagine dell'articolo = **la grafica brand** (mai la foto grezza:
   le foto WhatsApp hanno bande bianche): diventa automaticamente l'og:image.
+- **Segni della scrittura da AI (dal 12/12/2026)**: prima di pubblicare, `python3 scripts/segni-scrittura-ai.py content/news/<file>.md` (26 schemi in `istruzioni/segni-scrittura-ai.md`); sulle PR li riporta anche il workflow `segni-scrittura.yml` in un commento che non blocca. Si correggono i segni veri; i «deboli» contano solo insieme ad altri e le regole del sito prevalgono.
 - Alt text descrittivo su ogni immagine; link interni alle pagine correlate
   (`/assistenza-eventi/`, `/diventa-volontario/`, `/servizi/formazione/`…);
   CTA finale; quando si ringrazia qualcuno chiudere con il motto
