@@ -1,0 +1,45 @@
+{
+  "data": "2026-12-20",
+  "titolo": "La Parola della domenica",
+  "giorno_liturgico": "IV Domenica di Avvento",
+  "opera": {
+    "autore": "Dante Gabriel Rossetti",
+    "titolo": "Ecce Ancilla Domini! (L'Annunciazione)",
+    "anno": "1849-1850",
+    "luogo": "Tate Britain, Londra",
+    "licenza": "Pubblico dominio",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Dante_Gabriel_Rossetti_-_Ecce_Ancilla_Domini!_-_Google_Art_Project.jpg",
+    "illustra": "Vangelo, Lc 1,26-38",
+    "scena": "L'angelo Gabriele, con un giglio in mano, annuncia a Maria, seduta sul letto, che sarà madre di Gesù."
+  },
+  "pagine": [
+    {
+      "lettura": "Prima lettura",
+      "fonte_lettura": "Dal secondo libro di Samuele",
+      "riferimento": "2Sam 7,16",
+      "versetto": "La tua casa e il tuo regno saranno saldi per sempre davanti a me, il tuo trono sarà reso stabile per sempre.",
+      "evidenza": "saldi per sempre davanti a me"
+    },
+    {
+      "lettura": "Vangelo",
+      "fonte_lettura": "Dal Vangelo secondo Luca",
+      "riferimento": "Lc 1,30",
+      "versetto": "Non temere, Maria, perché hai trovato grazia presso Dio.",
+      "evidenza": "Non temere"
+    },
+    {
+      "lettura": "Vangelo",
+      "fonte_lettura": "Dal Vangelo secondo Luca",
+      "riferimento": "Lc 1,38",
+      "versetto": "Ecco la serva del Signore: avvenga per me secondo la tua parola.",
+      "evidenza": "avvenga per me secondo la tua parola"
+    }
+  ],
+  "parole_papi": {
+    "testo": "Dio stesso è Colui che prende l’iniziativa e sceglie di inserirsi, come ha fatto con Maria, nelle nostre case, nelle nostre lotte quotidiane, colme di ansie e insieme di desideri. (…) Una gioia che diventa solidarietà, ospitalità, misericordia verso tutti.",
+    "fonte": "Francesco - Omelia nella Solennità dell'Annunciazione del Signore nel corso della Visita Pastorale a Milano, 25 marzo 2017"
+  },
+  "testo_social": "Anche questa domenica l'angelo dice a Maria: non temere. Il Signore sceglie di entrare nella vita di tutti i giorni e le chiede un sì semplice, che diventa servizio. È lo stesso invito che riceviamo anche noi: fare spazio a Dio facendo spazio a chi ha bisogno. Buona domenica e buon cammino verso il Natale!",
+  "preparata_da": "Alessandro Cuollo, 2026-12-13",
+  "traduzione": "CEI 2008 (chiesacattolica.it)"
+}
