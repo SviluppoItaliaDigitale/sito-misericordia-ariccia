@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, '.')
-from dati import F, TITOLO, SOTTO, CREDITI, MOTO
+from dati import F, TITOLO, SOTTO, CREDITI, MOTO, LETTERE
 TEMPI = json.load(open('tempi.json')) if Path('tempi.json').exists() else {}
 FPS = 30
 V = Path('voce')
@@ -18,7 +18,7 @@ bozza = '--bozza' in sys.argv
 def durata(f): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',str(f)]))
 # piano: pausa iniziale, frasi con pause, cartello finale
 t = 0.8; frasi = []
-PAUSE = [1.0, 0.9, 1.0, 0.9, 1.0, 1.8, 0.8, 1.2, 1.0, 0.8, 0.9, 1.1, 1.6]
+PAUSE = [1.0, 0.9, 1.0, 0.9, 1.0, 1.4, 0.8, 0.9, 1.3, 0.9, 0.8, 0.9, 0.9, 1.4]
 for i, (testo, img, ts) in enumerate(F):
     mp3 = V / f'{i}.wav'
     d = durata(mp3)
@@ -36,7 +36,8 @@ for f in frasi:
 for k in range(len(clip)-1): clip[k]['a'] = clip[k+1]['da']
 clip[-1]['a'] = TOT
 for c in clip: o,dx,dy = MOTO[c['img']]; c.update(o=o, dx=dx, dy=dy, credito=CREDITI[c['img']])
-piano = dict(titolo=TITOLO, sotto=SOTTO, frasi=frasi, clip=clip, titoloFino=4.5, fineDa=fine_da, tot=TOT)
+lettere = [dict(testo=te, da=frasi[i0]['da'], a=frasi[i1]['a']) for te, i0, i1 in LETTERE]
+piano = dict(titolo=TITOLO, sotto=SOTTO, frasi=frasi, clip=clip, lettere=lettere, titoloFino=4.5, fineDa=fine_da, tot=TOT)
 json.dump(piano, open('piano.json','w'), ensure_ascii=False, indent=1)
 print('durata', round(TOT,2))
 N = int(TOT * FPS)

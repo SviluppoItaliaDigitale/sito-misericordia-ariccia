@@ -9,6 +9,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0e1422
 #titolo{position:absolute;z-index:3;left:92px;top:1096px;width:896px;box-sizing:border-box;padding:30px 40px 30px 42px;background:rgba(20,26,40,.82);border-left:7px solid #3b82f6;border-radius:0 26px 26px 0;opacity:0}
 #titolo h1{margin:0;font:800 74px/1.05 Montserrat;color:#fff;letter-spacing:-1px}
 #titolo p{margin:14px 0 0;font:700 33px Montserrat;color:#5ea0ff;letter-spacing:3px}
+#lettera{position:absolute;z-index:3;left:540px;top:1296px;transform:translateX(-50%);background:#FCEB0C;color:#003F85;font:800 28px/1 Montserrat;letter-spacing:2px;text-transform:uppercase;padding:11px 24px;white-space:nowrap;opacity:0}
 #linea{position:absolute;left:92px;top:1360px;width:896px;height:3px;background:#3b82f6}
 #didascalia{position:absolute;left:160px;top:1400px;width:760px;text-align:center;font:600 35px/1.36 Montserrat;color:rgba(255,255,255,.42)}
 #didascalia b{font-weight:600;color:#fff}
@@ -25,6 +26,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0e1422
 <div id="tag"></div>
 <div id="titolo"><h1></h1><p></p></div>
 <div id="fine"><h2>Buon Natale</h2><p>Centro di Ascolto · <b>06 933 3717</b></p><div><img src="../grafica-brand/modelli-nazionali/loghi/stemma-misericordie.png" alt="">MISERICORDIA DI ARICCIA</div></div>
+<div id="lettera"></div>
 <div id="linea"></div>
 <div id="didascalia"></div>
 <div id="firma" data-firma><img src="../grafica-brand/modelli-nazionali/loghi/stemma-misericordie.png" alt=""><span>Misericordia di Ariccia</span></div>
@@ -45,6 +47,7 @@ window.render=(t)=>{
       im.style.opacity=k?cl((t-c.da)/0.8,0,1):1; im.style.zIndex=k;
       if(t>=c.da+0.4||!k) document.getElementById('tag').textContent=c.credito;}});
   const tit=document.getElementById('titolo');tit.style.opacity=cl((P.titoloFino-t)/0.6,0,1);
+  const le=document.getElementById('lettera');let lo=0;for(const l of (P.lettere||[])){if(t>=l.da-0.4&&t<l.a+0.4){le.textContent=l.testo;lo=cl(Math.min((t-l.da+0.4)/0.4,(l.a+0.4-t)/0.4),0,1);}}le.style.opacity=lo;
   const fine=document.getElementById('fine');fine.style.opacity=cl((t-P.fineDa)/0.7,0,1);
   // didascalie parola per parola
   let h='';for(const f of P.frasi){if(t>=f.da-0.05&&t<f.a){h=f.parole.map((w,j)=>{const v=w.replace(/~$/,'');return (j?(f.parole[j-1].endsWith('~')?'&nbsp;':' '):'')+(t>=f.da+f.t[j]?`<b>${v}</b>`:v)}).join('');}}

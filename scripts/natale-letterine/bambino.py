@@ -2,7 +2,7 @@
 import glob, os, re, shutil, parselmouth
 from parselmouth.praat import call
 os.makedirs('tutte', exist_ok=True)
-for cartella, base, fs, pm, lento in [('r-bimbo', 0, 1.18, 290, 1.08), ('r-narr', 6, None, None, None)]:
+for cartella, base, fs, pm, lento in [('r-bimbo', 0, 1.18, 290, 1.08), ('r-bimba', 6, 1.22, 320, 1.08), ('r-narr', 9, None, None, None)]:
     for f in glob.glob(f'{cartella}/line_*_take_*.wav'):
         n, r = map(int, re.findall(r'\d+', os.path.basename(f)))
         dest = f'tutte/line_{n+base}_take_{r}.wav'
