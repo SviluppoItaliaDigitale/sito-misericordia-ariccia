@@ -1,8 +1,9 @@
-"""Trasforma le riprese di voce femminile in voce di bambino (formanti e tono con Praat) e le mette tutte in tutte/ con la numerazione unica."""
+"""Mette le riprese delle tre voci in tutte/ con la numerazione unica. Le voci restano al naturale: le versioni trasformate
+in voce di bambino (Praat, «Change gender») suonavano metalliche e Alessandro ha scelto il 13/12/2026 voci adulte per tutto."""
 import glob, os, re, shutil, parselmouth
 from parselmouth.praat import call
 os.makedirs('tutte', exist_ok=True)
-for cartella, base, fs, pm, lento in [('r-bimbo', 0, 1.18, 290, 1.08), ('r-bimba', 6, 1.22, 320, 1.08), ('r-narr', 9, None, None, None)]:
+for cartella, base, fs, pm, lento in [('r-bimbo', 0, None, None, None), ('r-bimba', 6, None, None, None), ('r-narr', 9, None, None, None)]:
     for f in glob.glob(f'{cartella}/line_*_take_*.wav'):
         n, r = map(int, re.findall(r'\d+', os.path.basename(f)))
         dest = f'tutte/line_{n+base}_take_{r}.wav'
