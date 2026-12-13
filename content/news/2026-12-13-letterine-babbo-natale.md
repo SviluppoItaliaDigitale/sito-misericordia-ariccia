@@ -4,59 +4,63 @@ titoloSeo: "Le letterine a Babbo Natale dei bambini in ospedale e delle famiglie
 date: 2026-12-13
 canale: "misericordia"
 slug: "letterine-babbo-natale"
-description: "Un video di un minuto per Natale: le letterine dei bambini che passano le feste in ospedale o in una famiglia in difficoltà, che chiedono prima di guarire e solo alla fine un piccolo giocattolo."
+description: "Il video di Natale della Misericordia di Ariccia: la letterina di un bambino in ospedale, che chiede di guarire, e di una bambina che chiede un lavoro per il papà. In questi giorni di festa non dimentichiamo nessuno."
 immagine: "/img/news/2026-12-13-letterine-babbo-natale-grafica.jpg"
 social_alt: "Grafica della Misericordia di Ariccia con un'immagine illustrativa: un bambino in pigiama, seduto nel letto di una stanza d'ospedale, scrive una letterina; alla finestra le luci di Natale e la neve. Testo: «Natale. Caro Babbo Natale: voglio guarire. E, se puoi, anche un trenino piccolo piccolo»."
 social_video: "/video/letterine-babbo-natale.mp4"
 social_video_copertina: 2
 social_testo: |-
-  🎄 «Caro Babbo Natale, quest'anno ti chiedo una cosa sola: voglio guarire.»
+  🎄 «Caro Babbo Natale, quest'anno ti scrivo dall'ospedale. Io non voglio tanti regali. Voglio solo guarire, e tornare a casa.»
 
-  E poi, in fondo al foglio, piccolo piccolo: «se ti avanza un posto nella slitta, anche un trenino».
+  «Caro Babbo Natale, a me non portare niente. Porta un lavoro al mio papà, così la mamma torna a sorridere.»
 
-  C'è chi questo Natale lo passerà in ospedale. E c'è chi lo passerà in una casa dove i soldi non bastano per i regali. I bambini chiedono prima per gli altri, e solo alla fine, quasi sottovoce, qualcosa per sé.
+  Non tutti, a Natale, chiedono qualcosa per sé. C'è chi chiede di stare bene, chi chiede che la mamma smetta di piangere, chi chiede un lavoro per il papà. E solo alla fine, sottovoce, un trenino o una bambola.
 
-  Noi non siamo Babbo Natale. Ma con il Centro di Ascolto e il Banco Alimentare siamo accanto alle famiglie in difficoltà, tutto l'anno. Questo Natale guardati intorno: un bambino che aspetta un sorriso, una visita, un piccolo dono, forse abita vicino a te.
+  In questi giorni di festa non dimentichiamo nessuno. Chi ha di più può donare a chi ha di meno: un dono, una visita, una telefonata possono essere la risposta a una letterina.
 
-  Centro di Ascolto: 328 8105399 · 06 933 3717.
+  Con il Centro di Ascolto e il Banco Alimentare siamo accanto alle famiglie in difficoltà, tutto l'anno. Se ne conosci una: 328 8105399 · 06 933 3717.
   Buon Natale dalla Misericordia di Ariccia.
 
-  Video di Alessandro Cuollo, con immagini illustrative.
+  Video di Alessandro Cuollo, con immagini illustrative e voci sintetiche: le letterine non sono di bambini veri.
   Musica: «Jul» di Scott Buckley (www.scottbuckley.com.au), licenza CC BY 4.0. Voce sintetica: modello distribuito con licenza Coqui Public Model License (huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt).
 italianoSemplice: |
   **Un video per Natale.**
 
-  Alcuni bambini passano il Natale in ospedale. Altri vivono in famiglie che non hanno soldi per i regali.
+  Nel video due bambini scrivono a Babbo Natale.
 
-  Nelle letterine a Babbo Natale chiedono prima di guarire, o un lavoro per il papà. Solo alla fine chiedono un piccolo giocattolo.
+  Un bambino è in ospedale. Chiede di guarire e di tornare a casa.
 
-  La Misericordia aiuta le famiglie in difficoltà con il Centro di Ascolto e il Banco Alimentare.
+  Una bambina vive in una famiglia senza soldi. Chiede un lavoro per il papà.
 
-  Chiama il **328 8105399**.
+  Solo alla fine chiedono un piccolo giocattolo.
 
-  Le immagini del video sono illustrative: non sono persone vere della Misericordia.
+  A Natale non dimentichiamo nessuno. Chi ha di più può aiutare chi ha di meno.
+
+  La Misericordia aiuta le famiglie in difficoltà con il Centro di Ascolto e il Banco Alimentare. Chiama il **328 8105399**.
+
+  Le immagini e le voci del video sono illustrative: non sono bambini veri.
 ---
 
 ![Grafica della Misericordia di Ariccia con un'immagine illustrativa: un bambino in pigiama, seduto nel letto di una stanza d'ospedale, scrive una letterina sul tavolino; alla finestra le luci di Natale e la neve. Testo: «Natale. Caro Babbo Natale: voglio guarire. E, se puoi, anche un trenino piccolo piccolo».](/img/news/2026-12-13-letterine-babbo-natale-grafica.jpg)
 
-«Caro Babbo Natale, quest'anno ti chiedo una cosa sola: voglio guarire.» Poi, in fondo al foglio, scritto piccolo piccolo: «E se ti avanza un posto nella slitta, anche un trenino».
+«Caro Babbo Natale, quest'anno ti scrivo dall'ospedale. Di notte la mamma crede che io dorma. Ma io la sento piangere, piano piano. Io non voglio tanti regali. Voglio solo guarire, e tornare a casa.»
 
-Per questo Natale abbiamo fatto un video di un minuto. Parla delle letterine dei bambini che le feste le passano in un letto d'ospedale, o in una casa dove i soldi non bastano per i regali.
+Comincia così il nostro video di Natale: con la letterina di un bambino che le feste le passa in un letto d'ospedale, e con quella di una bambina che vive in una casa dove i soldi non bastano.
 
-{{< video src="video/letterine-babbo-natale.mp4" poster="img/video/letterine-babbo-natale.jpg" verticale="si" titolo="«Caro Babbo Natale, voglio guarire»: le letterine di Natale" descrizione="Le letterine dei bambini che passano il Natale in ospedale o in una famiglia in difficoltà: prima chiedono per gli altri, solo alla fine un piccolo giocattolo per sé." data="2026-12-13" didascalia="Il video dura circa 1 minuto e 15 secondi, con immagini illustrative, voce narrante e sottotitoli." >}}
+{{< video src="video/letterine-babbo-natale.mp4" poster="img/video/letterine-babbo-natale.jpg" verticale="si" titolo="«Caro Babbo Natale, voglio guarire»: le letterine di Natale" descrizione="La letterina di un bambino in ospedale e di una bambina di una famiglia in difficoltà: chiedono di guarire e un lavoro per il papà, solo alla fine un piccolo giocattolo. In questi giorni di festa non dimentichiamo nessuno." data="2026-12-13" didascalia="Il video dura circa 1 minuto e 15 secondi, con immagini illustrative, voce narrante e sottotitoli." >}}
 
-## Prima per gli altri
+## Non tutti chiedono un regalo
 
-I bambini, nelle letterine, spesso chiedono prima per gli altri: di guarire, un lavoro per il papà, un sorriso per la mamma. E solo alla fine, quasi sottovoce, qualcosa per sé: un trenino, una bambola.
+A Natale non tutti chiedono qualcosa per sé. C'è chi chiede di guarire, chi chiede che guarisca anche l'amico del letto accanto, chi chiede un lavoro per il papà. E solo alla fine, quasi sottovoce, un trenino o una bambola.
 
 Noi non siamo Babbo Natale. Ma quelle richieste le conosciamo. Con il **Centro di Ascolto** e il **[Banco Alimentare](/servizi/servizi-sociali/)** stiamo accanto alle famiglie in difficoltà, tutto l'anno, gratuitamente. E con i nostri volontari [accompagniamo chi deve curarsi](/trasporto-infermi/).
 
-## Questo Natale, guardati intorno
+## In questi giorni di festa, non dimentichiamo nessuno
 
-Un bambino che aspetta un sorriso, una visita, un piccolo dono forse abita vicino a te. Se conosci una famiglia che sta attraversando un momento difficile, il nostro Centro di Ascolto c'è: **[328 8105399](tel:+393288105399)** · [06 933 3717](tel:+39069333717), in Viale Antonietta Chigi, 46 ad Ariccia.
+Chi ha di più può donare a chi ha di meno: un dono, una visita, una telefonata. Un bambino che aspetta un sorriso forse abita vicino a te. Se conosci una famiglia che sta attraversando un momento difficile, il nostro Centro di Ascolto c'è: **[328 8105399](tel:+393288105399)** · [06 933 3717](tel:+39069333717), in Viale Antonietta Chigi, 46 ad Ariccia.
 
 E se vuoi esserci anche tu, tutto l'anno, **[diventa volontario](/diventa-volontario/)**: dai 16 agli 80 anni, la formazione la facciamo insieme.
 
 Buon Natale dalla Misericordia di Ariccia.
 
-*Video di Alessandro Cuollo, con immagini illustrative: non ritraggono persone o situazioni reali della Misericordia. Le fotografie sono di Adobe Stock (licenza gratuita). Musica: «Jul» di Scott Buckley ([scottbuckley.com.au](https://www.scottbuckley.com.au)), licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it). Voce sintetica: modello distribuito con licenza [Coqui Public Model License](https://huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt).*
+*Video di Alessandro Cuollo, con immagini illustrative e voci sintetiche: le letterine non sono di bambini veri e le immagini non ritraggono persone o situazioni reali della Misericordia. Le fotografie sono di Adobe Stock (licenza gratuita). Musica: «Jul» di Scott Buckley ([scottbuckley.com.au](https://www.scottbuckley.com.au)), licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it). Voce sintetica: modello distribuito con licenza [Coqui Public Model License](https://huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt).*

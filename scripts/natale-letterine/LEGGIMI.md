@@ -1,15 +1,21 @@
 # Le letterine di Natale
 
 Video verticale di circa un minuto e un quarto per il Natale 2026 (news del 13/12/2026, sito e social della
-Misericordia): le letterine a Babbo Natale dei bambini che passano le feste in ospedale o in una famiglia in
-difficoltà, che chiedono prima per gli altri e solo alla fine un piccolo giocattolo per sé. Richiesta di Alessandro
-del 13/12/2026, sullo schema degli episodi della «Bibbia a passo lento» (`docs/bibbia-passo-lento.md`).
+Misericordia). Comincia con la letterina di un bambino in ospedale, letta con voce di bambino, poi quella di una
+bambina di una famiglia in difficoltà; chiude il narratore: non tutti chiedono beni materiali, in questi giorni di
+festa non dimentichiamo nessuno, chi ha di più può donare a chi ha di meno. Richieste di Alessandro del 13/12/2026
+(la seconda: «fai iniziare il video con la lettura della letterina [...] Vedi se c'è una voce da bambino»), sullo
+schema degli episodi della «Bibbia a passo lento» (`docs/bibbia-passo-lento.md`).
 
 - `testo.txt`: frasi dei sottotitoli; `testo-voce.txt`: le stesse per la voce, senza virgolette, con gli accenti
   per Damien (o chiusa scritta ô, «qu» scritto «cu»). Pronuncia controllata il 13/12/2026 con
-  `controlla_pronuncia.py` (DiPI): 14 righe nuove in `pronuncia.tsv` di `assistente-personale`.
-- `voce/N.wav`: voce gratuita **Damien** (`voce_riserva.py`, 3 riprese per frase), scelta da `allinea.py`.
-- Musica: «Jul» di Scott Buckley, CC BY 4.0 (`../bibbia-passo-lento/jul-scott-buckley.mp3`), volume 0,05.
+  `controlla_pronuncia.py` (DiPI): 20 righe nuove in `pronuncia.tsv` di `assistente-personale`.
+- Voci, tutte gratuite, dallo stesso modello XTTS-v2 di `voce_riserva.py` (licenza Coqui, uso non commerciale; il
+  video non chiede soldi), 2 riprese per frase: frasi 1-6 «Ana Florence» (il bambino), 7-9 «Daisy Studious» (la
+  bambina), 10-15 Damien (il narratore). Le due voci dei bambini diventano voci di bambino con `bambino.py` (Praat,
+  «Change gender»: formanti ×1,18 e tono mediano 290 Hz per il bambino, ×1,22 e 320 Hz per la bambina, lette l'8% più
+  lente), che mette tutte le riprese in `tutte/` con la numerazione unica; `allinea.py tutte` sceglie la più fedele.
+- Musica: «Jul» di Scott Buckley, CC BY 4.0 (`../bibbia-passo-lento/jul-scott-buckley.mp3`), volume 0,035.
 - `img/`: immagini illustrative, nessuna ritrae persone o situazioni reali della Misericordia:
   - `lettera.jpg`: immagine illustrativa generata il 13/12/2026, controllata ingrandita (mani, dita, scritte);
   - da Adobe Stock, licenza gratuita (campo `pricing` = free), ritagliate in verticale 1152×2048:
@@ -20,5 +26,5 @@ del 13/12/2026, sullo schema degli episodi della «Bibbia a passo lento» (`docs
     `albero.jpg` n. 679043708 «Christmas magic tree with little kid»;
     `regalo.jpg` n. 202579156 «Little girl opening a magical christmas gift against snow»;
     `abbraccio.jpg` n. 553458230 «Mother and son opening Christmas present at home».
-- Ordine: `voce_riserva.py testo-voce.txt CARTELLA --riprese 3`, `allinea.py CARTELLA`, `rendi.py --parte=N --parti=3` (N = 0, 1, 2),
+- Ordine: `voce_riserva.py` per ognuna delle tre voci, `bambino.py`, `allinea.py tutte`, `rendi.py --parte=N --parti=3` (N = 0, 1, 2),
   `audio.py`, ffmpeg (riga in testa a `rendi.py`).

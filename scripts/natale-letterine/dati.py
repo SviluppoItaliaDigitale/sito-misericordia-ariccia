@@ -3,19 +3,20 @@
 TITOLO = 'Caro Babbo Natale'
 SOTTO = 'LE LETTERINE DI NATALE'
 F = [
- ('«Caro Babbo Natale, quest’anno ti chiedo una cosa sola: voglio~ guarire.»', 'lettera', None),
- ('Poi, in fondo al foglio, scritto piccolo~ piccolo:', 'lettera', None),
- ('«E se ti avanza un posto nella slitta, anche un~ trenino.»', 'lettera', None),
- ('C’è chi questo Natale lo passerà in ospedale, stretto al suo~ orsacchiotto.', 'ospedale', None),
- ('E c’è chi lo passerà in una casa dove i soldi non bastano per i~ regali.', 'finestra', None),
- ('«Caro Babbo Natale, porta un lavoro al mio papà, così la mamma torna a~ sorridere.»', 'sola', None),
- ('«E, se puoi, una bambola anche per~ me.»', 'sola', None),
- ('I bambini chiedono prima per gli altri. E~ solo alla fine, quasi sottovoce, qualcosa per~ sé.', 'sogno', None),
- ('Noi non siamo Babbo Natale. Ma quelle letterine le conosciamo~ bene.', 'albero', None),
- ('Con il Centro di Ascolto e il Banco Alimentare siamo accanto alle famiglie in~ difficoltà.', 'albero', None),
- ('Questo Natale, guardati~ intorno.', 'regalo', None),
- ('Un bambino che aspetta un sorriso, una visita, un piccolo dono, forse abita vicino a~ te.', 'regalo', None),
- ('Puoi essere tu la risposta alla sua~ letterina.', 'regalo', None),
+ ('«Caro Babbo Natale, quest’anno ti scrivo~ dall’ospedale.', 'lettera', None),
+ ('Di notte la mamma crede che io dorma. Ma io la sento piangere, piano~ piano.', 'ospedale', None),
+ ('Io non voglio tanti regali. Voglio solo guarire, e tornare a~ casa.', 'lettera', None),
+ ('Fai guarire anche Matteo, il mio amico del letto accanto. Lui ha paura del~ buio.', 'finestra', None),
+ ('Se ti avanza un posto nella slitta, anche un trenino piccolo piccolo. Ma solo se~ avanza.', 'lettera', None),
+ ('Ti lascio la finestra aperta, così mi~ trovi.»', 'finestra', None),
+ ('«Caro Babbo Natale, a me non portare~ niente.', 'sola', None),
+ ('Porta un lavoro al mio papà, così la mamma torna a~ sorridere.', 'sola', None),
+ ('E se puoi, una bambola. Anche usata va~ bene.»', 'sola', None),
+ ('I bambini chiedono prima per gli altri. E~ solo alla fine, sottovoce, qualcosa per~ sé.', 'sogno', None),
+ ('In questi giorni di festa, non dimentichiamo~ nessuno.', 'albero', None),
+ ('Chi ha di più può donare a chi ha di meno: un dono, una visita, una~ telefonata.', 'regalo', None),
+ ('Con il Centro di Ascolto e il Banco Alimentare siamo accanto alle famiglie in~ difficoltà.', 'regalo', None),
+ ('Puoi essere tu la risposta a una~ letterina.', 'abbraccio', None),
  ('Buon Natale dalla Misericordia di~ Ariccia.', 'abbraccio', None),
 ]
 # Immagini illustrative: non ritraggono persone o situazioni reali della Misericordia (elenco e licenze in LEGGIMI.md)

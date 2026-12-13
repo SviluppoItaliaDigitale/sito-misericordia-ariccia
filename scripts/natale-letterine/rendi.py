@@ -18,7 +18,7 @@ bozza = '--bozza' in sys.argv
 def durata(f): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',str(f)]))
 # piano: pausa iniziale, frasi con pause, cartello finale
 t = 0.8; frasi = []
-PAUSE = [0.9, 0.5, 1.2, 0.9, 1.2, 0.6, 1.4, 1.3, 0.8, 1.2, 0.5, 0.9, 1.2]
+PAUSE = [1.0, 0.9, 1.0, 0.9, 1.0, 1.7, 0.8, 0.9, 1.7, 1.0, 0.8, 0.9, 1.0, 1.2]
 for i, (testo, img, ts) in enumerate(F):
     mp3 = V / f'{i}.wav'
     d = durata(mp3)
@@ -36,7 +36,7 @@ for f in frasi:
 for k in range(len(clip)-1): clip[k]['a'] = clip[k+1]['da']
 clip[-1]['a'] = TOT
 for c in clip: o,dx,dy = MOTO[c['img']]; c.update(o=o, dx=dx, dy=dy, credito=CREDITI[c['img']])
-piano = dict(titolo=TITOLO, sotto=SOTTO, frasi=frasi, clip=clip, titoloFino=6.0, fineDa=fine_da, tot=TOT)
+piano = dict(titolo=TITOLO, sotto=SOTTO, frasi=frasi, clip=clip, titoloFino=4.5, fineDa=fine_da, tot=TOT)
 json.dump(piano, open('piano.json','w'), ensure_ascii=False, indent=1)
 print('durata', round(TOT,2))
 N = int(TOT * FPS)
