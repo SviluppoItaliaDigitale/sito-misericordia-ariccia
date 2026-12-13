@@ -20,5 +20,5 @@ i social della Misericordia.
   nel 5% dei momenti la voce stava solo 10,7 dB sopra la musica (ora 16,8 dB; a metà dei momenti 31,7 dB).
 - Fonti: Bibbia CEI 2008, Mt 5 con le note (bibbiaedu.it); Papa Francesco, udienze generali del 29/1/2020 e del
   5/2/2020 (vatican.va), letti l'8/12/2026.
-- Ordine: `voce_riserva.py testo-voce.txt CARTELLA --riprese 3`, `allinea.py CARTELLA`, `rendi.py --parte=N --parti=3`,
+- Ordine: `voce_riserva.py testo-voce.txt CARTELLA --riprese 3`, `allinea.py CARTELLA`, `rendi.py --parte=N --parti=3` (N = 0, 1, 2),
   `audio.py`, ffmpeg (riga in testa a `rendi.py`).
