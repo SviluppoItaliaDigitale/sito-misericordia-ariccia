@@ -1,6 +1,6 @@
 # Le letterine di Natale
 
-Video verticale di circa un minuto e mezzo per il Natale 2026 (news del 13/12/2026, sito e social della
+Video verticale di circa un minuto e 24 secondi per il Natale 2026 (news del 17/12/2026, sito e social della
 Misericordia). Due letterine numerate («Lettera n. 1», «Lettera n. 2», fascetta gialla sopra i sottotitoli, da
 `LETTERE` in `dati.py`): quella di un bambino in ospedale e quella di una bambina di una famiglia in difficoltà (Alessandro,
 13/12/2026: «Letterine numerate»), lette da due voci adulte; chiude il narratore: non tutti chiedono beni materiali, in questi giorni di

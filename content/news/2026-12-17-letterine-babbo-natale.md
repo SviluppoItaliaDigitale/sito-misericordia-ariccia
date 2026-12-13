@@ -1,11 +1,12 @@
 ---
 title: "«Caro Babbo Natale, voglio guarire»: le letterine che chiedono prima per gli altri"
 titoloSeo: "Le letterine a Babbo Natale dei bambini in ospedale e delle famiglie in difficoltà: il video della Misericordia di Ariccia"
-date: 2026-12-13
+date: 2026-12-17
+controllo_editoriale: "2026-12-13"
 canale: "misericordia"
 slug: "letterine-babbo-natale"
 description: "Il video di Natale della Misericordia di Ariccia: la letterina di un bambino in ospedale, che chiede di guarire, e quella di una bambina che chiede un lavoro per il papà. In questi giorni di festa non dimentichiamo nessuno."
-immagine: "/img/news/2026-12-13-letterine-babbo-natale-grafica.jpg"
+immagine: "/img/news/2026-12-17-letterine-babbo-natale-grafica.jpg"
 social_alt: "Grafica della Misericordia di Ariccia con un'immagine illustrativa: un bambino in pigiama, seduto nel letto di una stanza d'ospedale, scrive una letterina; alla finestra le luci di Natale e la neve. Testo: «Natale. Caro Babbo Natale: voglio guarire. E, se puoi, anche un trenino piccolo piccolo»."
 social_video: "/video/letterine-babbo-natale.mp4"
 social_video_copertina: 2
@@ -43,13 +44,13 @@ italianoSemplice: |
   Le immagini e le voci del video sono illustrative: non sono bambini veri.
 ---
 
-![Grafica della Misericordia di Ariccia con un'immagine illustrativa: un bambino in pigiama, seduto nel letto di una stanza d'ospedale, scrive una letterina sul tavolino; alla finestra le luci di Natale e la neve. Testo: «Natale. Caro Babbo Natale: voglio guarire. E, se puoi, anche un trenino piccolo piccolo».](/img/news/2026-12-13-letterine-babbo-natale-grafica.jpg)
+![Grafica della Misericordia di Ariccia con un'immagine illustrativa: un bambino in pigiama, seduto nel letto di una stanza d'ospedale, scrive una letterina sul tavolino; alla finestra le luci di Natale e la neve. Testo: «Natale. Caro Babbo Natale: voglio guarire. E, se puoi, anche un trenino piccolo piccolo».](/img/news/2026-12-17-letterine-babbo-natale-grafica.jpg)
 
 «Caro Babbo Natale, quest'anno ti scrivo dall'ospedale. Di notte la mamma crede che io dorma. Ma io la sento piangere, piano piano. Io non voglio tanti regali. Voglio solo guarire, e tornare a casa.»
 
 Comincia così il nostro video di Natale: con la «Lettera n. 1», di un bambino che le feste le passa in un letto d'ospedale, e con la «Lettera n. 2», di una bambina che vive in una casa dove i soldi non bastano.
 
-{{< video src="video/letterine-babbo-natale.mp4" poster="img/video/letterine-babbo-natale.jpg" verticale="si" titolo="«Caro Babbo Natale, voglio guarire»: le letterine di Natale" descrizione="Due letterine: quella di un bambino in ospedale e quella di una bambina di una famiglia in difficoltà. Chiedono di guarire e un lavoro per il papà, solo alla fine un piccolo giocattolo. In questi giorni di festa non dimentichiamo nessuno." data="2026-12-13" didascalia="Il video dura circa 1 minuto e 24 secondi, con immagini illustrative, le voci di un bambino e di una bambina, la voce narrante e i sottotitoli." >}}
+{{< video src="video/letterine-babbo-natale.mp4" poster="img/video/letterine-babbo-natale.jpg" verticale="si" titolo="«Caro Babbo Natale, voglio guarire»: le letterine di Natale" descrizione="Due letterine: quella di un bambino in ospedale e quella di una bambina di una famiglia in difficoltà. Chiedono di guarire e un lavoro per il papà, solo alla fine un piccolo giocattolo. In questi giorni di festa non dimentichiamo nessuno." data="2026-12-17" didascalia="Il video dura circa 1 minuto e 24 secondi, con immagini illustrative, le voci di un bambino e di una bambina, la voce narrante e i sottotitoli." >}}
 
 ## Non tutti chiedono un regalo
 
