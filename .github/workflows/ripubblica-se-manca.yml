@@ -1,0 +1,73 @@
+# Ripubblicazione di riserva del sito.
+# Il sito va ricostruito subito dopo la mezzanotte italiana: escono le news
+# programmate (e i loro post social), la Liturgia del giorno, gli annunci.
+# Lo fanno i cron di «Pubblica su Aruba (LIVE)», ma GitHub a volte li salta:
+# la notte fra il 12 e il 13/12/2026 non è partito nessun giro programmato e
+# l'articolo del 13/12 è uscito solo alle 9:20, con il primo push del giorno.
+# Questo workflow controlla se oggi (ora italiana) c'è già stata una
+# pubblicazione riuscita o in corso; se manca, la avvia. Parte:
+#  - dopo l'avvio esterno della Parola delle 4:52 e dopo i giri delle giornate,
+#    che partono anche da fuori GitHub (così non dipende solo dai cron);
+#  - con i suoi cron del mattino, come seconda rete;
+#  - a mano (Run workflow), anche solo per vedere cosa farebbe.
+name: Ripubblicazione di riserva (se oggi manca)
+
+on:
+  workflow_run:
+    workflows:
+      - "Parola della domenica e delle feste (social)"
+      - "Giornate e ricorrenze (social)"
+    types: [completed]
+  schedule:
+    # 03:35, 04:35, 05:35 e 06:35 UTC: dalle 4:35 alle 8:35 italiane d'inverno,
+    # dalle 5:35 alle 9:35 d'estate.
+    - cron: "35 3-6 * * *"
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: "Solo prova: dice se ripubblicherebbe, senza avviare"
+        type: boolean
+        default: true
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: ripubblica-se-manca
+  cancel-in-progress: false
+
+jobs:
+  controlla:
+    runs-on: ubuntu-latest
+    steps:
+      - name: C'è già una pubblicazione di oggi?
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PROVA: ${{ github.event_name == 'workflow_dispatch' && inputs.prova || 'false' }}
+        run: |
+          set -euo pipefail
+          # Mezzanotte italiana di oggi, in UTC (gestisce da sé l'ora legale).
+          oggi=$(TZ=Europe/Rome date +%F)
+          da=$(date -u -d "TZ=\"Europe/Rome\" $oggi 00:00" +%Y-%m-%dT%H:%M:%SZ)
+          echo "Oggi (ora italiana): $oggi, cioè dalle $da UTC"
+          runs=$(gh api "repos/$REPO/actions/workflows/deploy.yml/runs?per_page=50&created=>=$da")
+          buone=$(echo "$runs" | jq '[.workflow_runs[] | select(.conclusion == "success" or .status != "completed")] | length')
+          avvii=$(echo "$runs" | jq '[.workflow_runs[] | select(.event == "workflow_dispatch")] | length')
+          echo "Pubblicazioni di oggi riuscite o in corso: $buone; avvii a mano o di riserva oggi: $avvii"
+          if [ "$buone" -gt 0 ]; then
+            echo "Il sito è già stato pubblicato oggi: niente da fare."
+            exit 0
+          fi
+          if [ "$avvii" -ge 3 ]; then
+            echo "::error::Oggi la pubblicazione è già stata avviata $avvii volte senza riuscire: non la riavvio. Controlla «Pubblica su Aruba (LIVE)»."
+            exit 1
+          fi
+          if [ "$PROVA" = "true" ]; then
+            echo "Prova: avvierei «Pubblica su Aruba (LIVE)» (oggi non c'è ancora una pubblicazione riuscita)."
+            exit 0
+          fi
+          echo "Oggi il sito non è ancora stato pubblicato: avvio «Pubblica su Aruba (LIVE)»."
+          gh api -X POST "repos/$REPO/actions/workflows/deploy.yml/dispatches" -f ref=main
+          echo "::notice::Avviata la pubblicazione di riserva del $oggi."

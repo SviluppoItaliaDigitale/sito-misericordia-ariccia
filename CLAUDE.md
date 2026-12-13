@@ -205,6 +205,7 @@ menu), feed `/podcast/index.xml`, issue automatica se il magazzino si svuota
 - **Hosting**: Aruba (FTPS)
 - **Deploy**: GitHub Actions — `.github/workflows/deploy.yml`
   - Trigger: push su `main`, schedule giornaliero (22:05 e 23:05 UTC: una delle due cade alle 00:05 italiane in ogni stagione), workflow_dispatch
+  - **Ripubblicazione di riserva** (dal 13/12/2026, `ripubblica-se-manca.yml`): la notte fra il 12 e il 13/12/2026 GitHub non ha fatto partire nessun cron e l'articolo del giorno è uscito solo alle 9:20. Dopo l'avvio esterno della Parola delle 4:52, dopo i giri delle giornate e alle 4:35-8:35 italiane (d'estate 5:35-9:35) il workflow controlla se oggi c'è già una pubblicazione riuscita o in corso e, se manca, avvia «Pubblica su Aruba (LIVE)» (al massimo 3 avvii al giorno, poi run rosso). A mano: Run workflow, con «Solo prova» per vedere cosa farebbe.
 - **Server-dir FTP**: `www.misericordia-ariccia.it/` (radice)
 
 ## Fonti dati Liturgia del giorno
