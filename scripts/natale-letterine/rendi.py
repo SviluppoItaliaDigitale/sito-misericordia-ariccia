@@ -18,7 +18,7 @@ bozza = '--bozza' in sys.argv
 def durata(f): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',str(f)]))
 # piano: pausa iniziale, frasi con pause, cartello finale
 t = 0.8; frasi = []
-PAUSE = [1.0, 0.9, 1.0, 0.9, 1.0, 1.8, 0.8, 1.2, 1.0, 0.8, 0.9, 1.0, 1.2]
+PAUSE = [1.0, 0.9, 1.0, 0.9, 1.0, 1.8, 0.8, 1.2, 1.0, 0.8, 0.9, 1.1, 1.6]
 for i, (testo, img, ts) in enumerate(F):
     mp3 = V / f'{i}.wav'
     d = durata(mp3)
