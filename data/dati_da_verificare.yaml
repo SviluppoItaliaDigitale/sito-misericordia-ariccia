@@ -1836,6 +1836,7 @@ dati:
   cosa: "Telefono fisso della sede operativa; per amministrazione, corsi e formazione va accanto al 328 8105399."
   valore: "06 933 3717"
   dove:
+  - "content/news/2026-12-13-letterine-babbo-natale.md"
   - "content/servizi/formazione.md"
   - "content/en/formazione.md"
   - "content/accessibilita.md"
@@ -1859,6 +1860,7 @@ dati:
   cosa: "Cellulare per amministrazione, corsi, formazione, iscrizioni, Servizio Civile e ogni attività che non riguarda ambulanze e auto speciali, accanto al fisso 06 933 3717 (Alessandro, 19/11/2026)."
   valore: "328 8105399"
   dove:
+  - "content/news/2026-12-13-letterine-babbo-natale.md"
   - "content/servizi/formazione.md"
   - "content/en/formazione.md"
   - "content/faq.md"

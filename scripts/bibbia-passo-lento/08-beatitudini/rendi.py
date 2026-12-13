@@ -61,6 +61,7 @@ with sync_playwright() as pw:
     assert maschera[s:1920-s, s:1080-s].max() == 0, 'la cornice esce dalle strisce'
     PARTE = next((int(x.split('=')[1]) for x in sys.argv if x.startswith('--parte=')), 0)
     PARTI = next((int(x.split('=')[1]) for x in sys.argv if x.startswith('--parti=')), 1)
+    assert 0 <= PARTE < PARTI, 'le parti vanno da 0 a PARTI-1 (con --parti=3: 0, 1, 2)'
     for n in range(PARTE*passo, N, passo*PARTI):
         pg.evaluate(f'render({n/FPS})')
         png = pg.screenshot(type='png')
