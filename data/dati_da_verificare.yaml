@@ -1833,10 +1833,11 @@ dati:
   verificato: "2026-11-09"
   note: "9/10/2026: dato interno, verificata solo la coerenza tra tutti i file del sito (conferma chiesta nella issue). Se cambia, va cambiato in hugo.toml e in tutte le pagine, i layout (link tel: e wa.me) e i dati strutturati di baseof.html."
 - id: "tel-fisso"
-  cosa: "Telefono fisso della sede operativa; per amministrazione, corsi e formazione va accanto al 328 8105399."
+  cosa: "Telefono fisso della sede operativa; per amministrazione, corsi e formazione va accanto al 328 8105399; per il Centro di Ascolto si dà il fisso dell'ufficio (Alessandro, 13/12/2026)."
   valore: "06 933 3717"
   dove:
   - "content/news/2026-12-13-letterine-babbo-natale.md"
+  - "scripts/natale-letterine/pagina.html"
   - "content/servizi/formazione.md"
   - "content/en/formazione.md"
   - "content/accessibilita.md"
@@ -1860,7 +1861,6 @@ dati:
   cosa: "Cellulare per amministrazione, corsi, formazione, iscrizioni, Servizio Civile e ogni attività che non riguarda ambulanze e auto speciali, accanto al fisso 06 933 3717 (Alessandro, 19/11/2026)."
   valore: "328 8105399"
   dove:
-  - "content/news/2026-12-13-letterine-babbo-natale.md"
   - "content/servizi/formazione.md"
   - "content/en/formazione.md"
   - "content/faq.md"

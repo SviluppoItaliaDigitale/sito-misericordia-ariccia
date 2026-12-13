@@ -4,7 +4,7 @@ titoloSeo: "Le letterine a Babbo Natale dei bambini in ospedale e delle famiglie
 date: 2026-12-13
 canale: "misericordia"
 slug: "letterine-babbo-natale"
-description: "Il video di Natale della Misericordia di Ariccia: la letterina di un bambino in ospedale, che chiede di guarire, e di una bambina che chiede un lavoro per il papà. In questi giorni di festa non dimentichiamo nessuno."
+description: "Il video di Natale della Misericordia di Ariccia: la letterina di un bambino in ospedale, che chiede di guarire, e di una bambina che chiede un lavoro per il papà, lette da un bambino e da un adulto. In questi giorni di festa non dimentichiamo nessuno."
 immagine: "/img/news/2026-12-13-letterine-babbo-natale-grafica.jpg"
 social_alt: "Grafica della Misericordia di Ariccia con un'immagine illustrativa: un bambino in pigiama, seduto nel letto di una stanza d'ospedale, scrive una letterina; alla finestra le luci di Natale e la neve. Testo: «Natale. Caro Babbo Natale: voglio guarire. E, se puoi, anche un trenino piccolo piccolo»."
 social_video: "/video/letterine-babbo-natale.mp4"
@@ -12,13 +12,13 @@ social_video_copertina: 2
 social_testo: |-
   🎄 «Caro Babbo Natale, quest'anno ti scrivo dall'ospedale. Io non voglio tanti regali. Voglio solo guarire, e tornare a casa.»
 
-  «Caro Babbo Natale, a me non portare niente. Porta un lavoro al mio papà, così la mamma torna a sorridere.»
+  E in una casa dove i soldi non bastano, una bambina scrive: «A me non portare niente. Porta un lavoro al mio papà.»
 
   Non tutti, a Natale, chiedono qualcosa per sé. C'è chi chiede di stare bene, chi chiede che la mamma smetta di piangere, chi chiede un lavoro per il papà. E solo alla fine, sottovoce, un trenino o una bambola.
 
   In questi giorni di festa non dimentichiamo nessuno. Chi ha di più può donare a chi ha di meno: un dono, una visita, una telefonata possono essere la risposta a una letterina.
 
-  Con il Centro di Ascolto e il Banco Alimentare siamo accanto alle famiglie in difficoltà, tutto l'anno. Se ne conosci una: 328 8105399 · 06 933 3717.
+  Con il Centro di Ascolto e il Banco Alimentare siamo accanto alle famiglie in difficoltà, tutto l'anno. Se ne conosci una, chiama il Centro di Ascolto: 06 933 3717.
   Buon Natale dalla Misericordia di Ariccia.
 
   Video di Alessandro Cuollo, con immagini illustrative e voci sintetiche: le letterine non sono di bambini veri.
@@ -36,7 +36,7 @@ italianoSemplice: |
 
   A Natale non dimentichiamo nessuno. Chi ha di più può aiutare chi ha di meno.
 
-  La Misericordia aiuta le famiglie in difficoltà con il Centro di Ascolto e il Banco Alimentare. Chiama il **328 8105399**.
+  La Misericordia aiuta le famiglie in difficoltà con il Centro di Ascolto e il Banco Alimentare. Chiama il **06 933 3717**.
 
   Le immagini e le voci del video sono illustrative: non sono bambini veri.
 ---
@@ -47,7 +47,7 @@ italianoSemplice: |
 
 Comincia così il nostro video di Natale: con la letterina di un bambino che le feste le passa in un letto d'ospedale, e con quella di una bambina che vive in una casa dove i soldi non bastano.
 
-{{< video src="video/letterine-babbo-natale.mp4" poster="img/video/letterine-babbo-natale.jpg" verticale="si" titolo="«Caro Babbo Natale, voglio guarire»: le letterine di Natale" descrizione="La letterina di un bambino in ospedale e di una bambina di una famiglia in difficoltà: chiedono di guarire e un lavoro per il papà, solo alla fine un piccolo giocattolo. In questi giorni di festa non dimentichiamo nessuno." data="2026-12-13" didascalia="Il video dura circa 1 minuto e 15 secondi, con immagini illustrative, voce narrante e sottotitoli." >}}
+{{< video src="video/letterine-babbo-natale.mp4" poster="img/video/letterine-babbo-natale.jpg" verticale="si" titolo="«Caro Babbo Natale, voglio guarire»: le letterine di Natale" descrizione="La letterina di un bambino in ospedale e di una bambina di una famiglia in difficoltà: chiedono di guarire e un lavoro per il papà, solo alla fine un piccolo giocattolo. In questi giorni di festa non dimentichiamo nessuno." data="2026-12-13" didascalia="Il video dura circa 1 minuto e 26 secondi, con immagini illustrative, la voce di un bambino, la voce narrante e i sottotitoli." >}}
 
 ## Non tutti chiedono un regalo
 
@@ -57,7 +57,7 @@ Noi non siamo Babbo Natale. Ma quelle richieste le conosciamo. Con il **Centro d
 
 ## In questi giorni di festa, non dimentichiamo nessuno
 
-Chi ha di più può donare a chi ha di meno: un dono, una visita, una telefonata. Un bambino che aspetta un sorriso forse abita vicino a te. Se conosci una famiglia che sta attraversando un momento difficile, il nostro Centro di Ascolto c'è: **[328 8105399](tel:+393288105399)** · [06 933 3717](tel:+39069333717), in Viale Antonietta Chigi, 46 ad Ariccia.
+Chi ha di più può donare a chi ha di meno: un dono, una visita, una telefonata. Un bambino che aspetta un sorriso forse abita vicino a te. Se conosci una famiglia che sta attraversando un momento difficile, il nostro Centro di Ascolto c'è: **[06 933 3717](tel:+39069333717)**, in Viale Antonietta Chigi, 46 ad Ariccia.
 
 E se vuoi esserci anche tu, tutto l'anno, **[diventa volontario](/diventa-volontario/)**: dai 16 agli 80 anni, la formazione la facciamo insieme.
 
