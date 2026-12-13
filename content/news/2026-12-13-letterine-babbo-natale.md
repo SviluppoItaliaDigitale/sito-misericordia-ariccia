@@ -49,7 +49,7 @@ italianoSemplice: |
 
 Comincia così il nostro video di Natale: con la «Lettera n. 1», di un bambino che le feste le passa in un letto d'ospedale, e con la «Lettera n. 2», di una bambina che vive in una casa dove i soldi non bastano.
 
-{{< video src="video/letterine-babbo-natale.mp4" poster="img/video/letterine-babbo-natale.jpg" verticale="si" titolo="«Caro Babbo Natale, voglio guarire»: le letterine di Natale" descrizione="Due letterine: quella di un bambino in ospedale e quella di una bambina di una famiglia in difficoltà. Chiedono di guarire e un lavoro per il papà, solo alla fine un piccolo giocattolo. In questi giorni di festa non dimentichiamo nessuno." data="2026-12-13" didascalia="Il video dura circa 1 minuto e 27 secondi, con immagini illustrative, le voci di un bambino e di una bambina, la voce narrante e i sottotitoli." >}}
+{{< video src="video/letterine-babbo-natale.mp4" poster="img/video/letterine-babbo-natale.jpg" verticale="si" titolo="«Caro Babbo Natale, voglio guarire»: le letterine di Natale" descrizione="Due letterine: quella di un bambino in ospedale e quella di una bambina di una famiglia in difficoltà. Chiedono di guarire e un lavoro per il papà, solo alla fine un piccolo giocattolo. In questi giorni di festa non dimentichiamo nessuno." data="2026-12-13" didascalia="Il video dura circa 1 minuto e 24 secondi, con immagini illustrative, le voci di un bambino e di una bambina, la voce narrante e i sottotitoli." >}}
 
 ## Non tutti chiedono un regalo
 
