@@ -23,9 +23,10 @@ schema degli episodi della «Bibbia a passo lento» (`docs/bibbia-passo-lento.md
 - `img/`: immagini illustrative, nessuna ritrae persone o situazioni reali della Misericordia:
   - `lettera.jpg`: immagine illustrativa generata il 13/12/2026, controllata ingrandita (mani, dita, scritte);
   - da Adobe Stock, licenza gratuita (campo `pricing` = free), ritagliate in verticale 1152×2048:
-    `dorme.jpg` n. 167193235 «Young patient sleeping»;
-    `sola.jpg` n. 231634609 «sad and tearful girl sitting with a teddy bear»;
-    `sogno.jpg` n. 306002613 «Happy little child girl in santa hat writing wish list or letter to Santa Claus»;
+    `mani.jpg` n. 164519039 «Mother hand holding child hand who have IV solution in the hospital with love and care»
+    (nessun volto: il revisore aveva segnalato che un bambino diverso in un'altra foto spezzava la Lettera n. 1);
+    `sogno.jpg` n. 306002613 «Happy little child girl in santa hat writing wish list or letter to Santa Claus»
+    (`sogno-vicino.jpg` è la stessa foto più stretta, così la Lettera n. 2 resta sempre sulla stessa bambina);
     `albero.jpg` n. 679043708 «Christmas magic tree with little kid»;
     `regalo.jpg` n. 202579156 «Little girl opening a magical christmas gift against snow»;
     `abbraccio.jpg` n. 553458230 «Mother and son opening Christmas present at home».
