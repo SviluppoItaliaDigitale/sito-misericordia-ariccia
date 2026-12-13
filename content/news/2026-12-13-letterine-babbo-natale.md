@@ -24,11 +24,11 @@ social_testo: |-
   Buon Natale dalla Misericordia di Ariccia.
 
   Video di Alessandro Cuollo, con immagini illustrative e voci sintetiche: le letterine non sono di bambini veri.
-  Musica: «Jul» di Scott Buckley (www.scottbuckley.com.au), licenza CC BY 4.0. Voce sintetica: modello distribuito con licenza Coqui Public Model License (huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt).
+  Musica: «Jul» di Scott Buckley (www.scottbuckley.com.au), licenza CC BY 4.0. Voce narrante: modello distribuito con licenza Coqui Public Model License (huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt). Voci dei bambini: modello OmniVoice (k2-fsa), licenza CC-BY-NC; Boson Higgs Audio 2 is licensed under the Boson Community License, Copyright © Boson AI USA, Inc.; Meta Llama 3 is licensed under the Meta Llama 3 Community License, Copyright © Meta Platforms, Inc.
 italianoSemplice: |
   **Un video per Natale.**
 
-  Nel video ci sono due letterine di bambini a Babbo Natale.
+  Nel video due bambini leggono la loro letterina a Babbo Natale.
 
   Un bambino è in ospedale. Chiede di guarire e di tornare a casa.
 
@@ -49,7 +49,7 @@ italianoSemplice: |
 
 Comincia così il nostro video di Natale: con la «Lettera n. 1», di un bambino che le feste le passa in un letto d'ospedale, e con la «Lettera n. 2», di una bambina che vive in una casa dove i soldi non bastano.
 
-{{< video src="video/letterine-babbo-natale.mp4" poster="img/video/letterine-babbo-natale.jpg" verticale="si" titolo="«Caro Babbo Natale, voglio guarire»: le letterine di Natale" descrizione="Due letterine: quella di un bambino in ospedale e quella di una bambina di una famiglia in difficoltà. Chiedono di guarire e un lavoro per il papà, solo alla fine un piccolo giocattolo. In questi giorni di festa non dimentichiamo nessuno." data="2026-12-13" didascalia="Il video dura circa 1 minuto e 27 secondi, con immagini illustrative, due voci per le letterine, la voce narrante e i sottotitoli." >}}
+{{< video src="video/letterine-babbo-natale.mp4" poster="img/video/letterine-babbo-natale.jpg" verticale="si" titolo="«Caro Babbo Natale, voglio guarire»: le letterine di Natale" descrizione="Due letterine: quella di un bambino in ospedale e quella di una bambina di una famiglia in difficoltà. Chiedono di guarire e un lavoro per il papà, solo alla fine un piccolo giocattolo. In questi giorni di festa non dimentichiamo nessuno." data="2026-12-13" didascalia="Il video dura circa 1 minuto e 27 secondi, con immagini illustrative, le voci di un bambino e di una bambina, la voce narrante e i sottotitoli." >}}
 
 ## Non tutti chiedono un regalo
 
@@ -65,4 +65,4 @@ E tu, sei pronto a fare la tua parte? Se vuoi esserci tutto l'anno, **[diventa v
 
 Buon Natale dalla Misericordia di Ariccia.
 
-*Video di Alessandro Cuollo, con immagini illustrative e voci sintetiche: le letterine non sono di bambini veri e le immagini non ritraggono persone o situazioni reali della Misericordia. Le fotografie sono di Adobe Stock (licenza gratuita). Musica: «Jul» di Scott Buckley ([scottbuckley.com.au](https://www.scottbuckley.com.au)), licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it). Voce sintetica: modello distribuito con licenza [Coqui Public Model License](https://huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt).*
+*Video di Alessandro Cuollo, con immagini illustrative e voci sintetiche: le letterine non sono di bambini veri e le immagini non ritraggono persone o situazioni reali della Misericordia. Le fotografie sono di Adobe Stock (licenza gratuita). Musica: «Jul» di Scott Buckley ([scottbuckley.com.au](https://www.scottbuckley.com.au)), licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it). Voce narrante: modello distribuito con licenza [Coqui Public Model License](https://huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt). Voci dei bambini: modello [OmniVoice](https://github.com/k2-fsa/OmniVoice) (k2-fsa), licenza CC-BY-NC; Boson Higgs Audio 2 is licensed under the Boson Community License, Copyright © Boson AI USA, Inc.; Meta Llama 3 is licensed under the Meta Llama 3 Community License, Copyright © Meta Platforms, Inc.*

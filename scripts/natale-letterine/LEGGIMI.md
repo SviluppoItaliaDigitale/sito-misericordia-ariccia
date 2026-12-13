@@ -11,10 +11,14 @@ schema degli episodi della «Bibbia a passo lento» (`docs/bibbia-passo-lento.md
 - `testo.txt`: frasi dei sottotitoli; `testo-voce.txt`: le stesse per la voce, senza virgolette, con gli accenti
   per Damien (o chiusa scritta ô, «qu» scritto «cu»). Pronuncia controllata il 13/12/2026 con
   `controlla_pronuncia.py` (DiPI): 20 righe nuove in `pronuncia.tsv` di `assistente-personale`.
-- Voci, tutte gratuite, dallo stesso modello XTTS-v2 di `voce_riserva.py` (licenza Coqui, uso non commerciale; il
-  video non chiede soldi), 2 o 3 riprese per frase: frasi 1-6 «Ana Florence» (Lettera n. 1), 7-9 «Daisy Studious» (Lettera n. 2), 10-15
-  Damien (il narratore), tutte al naturale: le prove con voci di bambino ottenute trasformando voci adulte (Praat,
-  «Change gender») suonavano metalliche e Alessandro ha scelto il 13/12/2026 voci adulte per tutto. `bambino.py` mette tutte le riprese in `tutte/` con la numerazione unica; `allinea.py tutte` sceglie la più fedele.
+- Voci, tutte gratuite e solo per usi non commerciali (il video non chiede soldi), 3 riprese per frase:
+  - Lettera n. 1 (frasi 1-6) e Lettera n. 2 (frasi 7-9): voci di bambino e di bambina di OmniVoice (k2-fsa, licenza
+    CC-BY-NC, il modello di VoiceStudio, `assistente-personale/strumenti/voce-riserva/voce_voicestudio.py`), scelte da
+    Alessandro il 13/12/2026 fra sei prove fatte con la descrizione della voce («male, child», «female, child»): bimbo-1
+    e bimba-1. Ogni frase è clonata da quella prova (`create_voice_clone_prompt`), così la voce resta la stessa, con
+    velocità 0,88. Prima erano state scartate le voci adulte trasformate con Praat («Change gender»: metalliche).
+  - Frasi 10-15: Damien, dallo stesso modello XTTS-v2 di `voce_riserva.py` (licenza Coqui).
+  - `bambino.py` mette tutte le riprese in `tutte/` con la numerazione unica; `allinea.py tutte` sceglie la più fedele.
 - Musica: «Jul» di Scott Buckley, CC BY 4.0 (`../bibbia-passo-lento/jul-scott-buckley.mp3`), volume 0,035.
 - `img/`: immagini illustrative, nessuna ritrae persone o situazioni reali della Misericordia:
   - `lettera.jpg`: immagine illustrativa generata il 13/12/2026, controllata ingrandita (mani, dita, scritte);
@@ -25,5 +29,5 @@ schema degli episodi della «Bibbia a passo lento» (`docs/bibbia-passo-lento.md
     `albero.jpg` n. 679043708 «Christmas magic tree with little kid»;
     `regalo.jpg` n. 202579156 «Little girl opening a magical christmas gift against snow»;
     `abbraccio.jpg` n. 553458230 «Mother and son opening Christmas present at home».
-- Ordine: `voce_riserva.py` per ognuna delle tre voci, `bambino.py`, `allinea.py tutte`, `rendi.py --parte=N --parti=3` (N = 0, 1, 2),
+- Ordine: OmniVoice per le due voci dei bambini, `voce_riserva.py` per Damien, `bambino.py`, `allinea.py tutte`, `rendi.py --parte=N --parti=3` (N = 0, 1, 2),
   `audio.py`, ffmpeg (riga in testa a `rendi.py`).
