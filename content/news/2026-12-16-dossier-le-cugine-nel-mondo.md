@@ -4,6 +4,7 @@ titoloSeo: "Le Misericordie nel mondo, dal Portogallo a Macao | Dossier"
 date: 2026-12-16
 canale: "approfondimenti"
 slug: "dossier-le-cugine-nel-mondo"
+controllo_editoriale: "2026-12-14"
 description: "Le Santas Casas de Misericórdia del Portogallo e del Brasile, Macao, i confratelli giapponesi di Nagasaki, e le nuove Misericordie italiane a Betlemme, in Albania e in Ucraina: il dossier sulle «cugine» nel mondo."
 immagine: "/img/news/dossier-cugine-mondo-grafica.jpg"
 social_testo: "🌍 Nuovo dossier: Le cugine nel mondo. Lo sapevi che nel 1583 a Nagasaki c'era una Misericordia con cento confratelli giapponesi vestiti di nero? Che in Portogallo le Misericórdias sono 388 e in Brasile le Santas Casas sono il solo ospedale in 800 comuni? E che oggi ci sono Misericordie italiane a Betlemme, in Albania e in Ucraina? Un viaggio in quattro continenti, con una precisazione onesta: un legame documentato tra Firenze e Lisbona non c'è.\n\nFoto: Bahnfrend, CC BY-SA 4.0, Wikimedia Commons."
