@@ -16,7 +16,7 @@ scelte:
     classe: "urgente"
     risposta: "Chiama subito il **[112](tel:112)**, Numero Unico di Emergenza: gratuito, 24 ore su 24, per ambulanza, forze dell'ordine e vigili del fuoco. Metti il telefono in vivavoce e segui le indicazioni dell'operatore. [Che cosa succede quando chiami il 112](/dossier/chiamare-il-112/)."
   - domanda: "Serve un medico ma non è un'emergenza (di notte, nel fine settimana, nei festivi)"
-    risposta: "Chiama il **[116117](tel:116117)**: cure mediche non urgenti e continuità assistenziale (ex guardia medica), gratuito, 24 ore su 24 in tutto il Lazio. Di giorno, nei feriali, il primo riferimento è il tuo medico di famiglia o il pediatra."
+    risposta: "Chiama il **[116117](tel:116117)**: cure mediche non urgenti, gratuito, 24 ore su 24 in tutto il Lazio; di notte, nei fine settimana e nei festivi ti mette in contatto anche con la continuità assistenziale (ex guardia medica). Di giorno, nei feriali, il primo riferimento è il tuo medico di famiglia o il pediatra."
   - domanda: "Devo andare a una visita, a un esame o a una terapia e non posso guidare"
     risposta: "Organizziamo noi il trasporto, in auto, con il mezzo con pedana o in ambulanza: chiama il **[348 4068657](tel:+393484068657)** (anche WhatsApp) oppure compila [Richiedi un trasporto](/richiedi-trasporto/). Prima ci avvisi, meglio è. Per prepararti c'è la [checklist del trasporto](/strumenti/prepararsi-al-trasporto/)."
   - domanda: "Torno a casa dall'ospedale (dimissione) o devo fare la dialisi"
@@ -36,7 +36,7 @@ scelte:
   - domanda: "C'è un'emergenza di protezione civile (alluvione, terremoto, incendio)"
     risposta: "Se c'è pericolo chiama il **[112](tel:112)**. La Sala operativa della Protezione Civile della Regione Lazio risponde al numero verde **[803 555](tel:803555)**. Per prepararti: i [kit per le emergenze](/kit/) e [Emergenze e protezione civile](/argomenti/emergenze/)."
   - domanda: "Mi serve una farmacia aperta adesso"
-    risposta: "Consulta i turni aggiornati su [farmaciediturno.org](https://www.farmaciediturno.org/). Tutti i numeri sono in [Numeri utili](/numeri-utili/)."
+    risposta: "Orari e turni sono sulla [pagina del Comune di Ariccia](https://www.comune.ariccia.rm.it/it/unita_organizzative/farmacia-crocifisso); i turni di tutta la zona anche su [farmaciediturno.org](https://www.farmaciediturno.org/). Tutti i numeri sono in [Numeri utili](/numeri-utili/)."
 ---
 
 Tocca la frase più vicina alla tua situazione: sotto si apre **chi chiamare** e la pagina che spiega di più. I numeri sono gli stessi della pagina [Numeri utili](/numeri-utili/).
