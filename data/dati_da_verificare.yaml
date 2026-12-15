@@ -2086,6 +2086,17 @@ dati:
   frequenza: "annuale"
   verificato: "2026-10-09"
   note: "9/10/2026: dato interno, verificata solo la coerenza tra tutti i file del sito (conferma chiesta nella issue). A inizio 2027 aggiungere l'anno 2026 in testa a data/impatto.yaml: pagine /impatto/ (IT ed EN), /trasparenza/, fascia della home e CSV lo leggono da lì (dal 6/12/2026)."
+- id: "banco-alimentare-2026-parziale"
+  cosa: "Persone aiutate con il Banco Alimentare nel 2026, dato presentato come «aggiornato a dicembre»: 31 nuclei familiari, 82 persone."
+  valore: "31 nuclei; 82 persone (aggiornati a dicembre 2026)"
+  dove:
+  - "content/news/2026-12-29-banco-alimentare-persone-aiutate-2026.md"
+  fonte: "Dato interno dell'associazione (comunicato da Alessandro il 15/12/2026)"
+  tipo: "statistica"
+  delicato: false
+  frequenza: "mensile"
+  verificato: "2026-12-15"
+  note: "Ultimo aggiornamento interno di inizio ottobre; Alessandro (15/12/2026): «Metti i dati aggiornati a dicembre senza indicare la data precisa» e «L'articolo fallo pubblicare quasi a fine anno, e aggiorna poi i dati». Appena arriva un aggiornamento: correggere numeri e data nell'articolo del 29/12/2026 (testo, italianoSemplice, social_testo, grafica). Con il dato dell'anno intero aggiungere il 2026 in testa a data/impatto.yaml (voce impatto-2025, note)."
 - id: "pn-inclusione-banco"
   cosa: "Partecipazione al Programma Nazionale Inclusione e lotta alla povertà 2021-2027 come OpT associata al Banco Alimentare del Lazio ODV."
   valore: "PN Inclusione 2021-2027; OpT Banco Alimentare del Lazio"
