@@ -555,7 +555,7 @@
     var box = $('fase');
     svuota(box);
     S.ig = { prossimo: 0, errori: 0 };
-    box.appendChild(h('p', { tx: S.t.sporco + ' Tocca i passaggi nell\'ordine in cui vanno fatti.' }));
+    box.appendChild(h('p', { tx: S.t.sporco + ' Tocca i passaggi in un ordine di buona pratica: nella realtà si segue la procedura scritta della propria associazione.' }));
     var ul = h('ul', { cl: 'passi' });
     mescola(S.r, D.IGIENE.map(function (t, i) { return i; })).forEach(function (i) {
       var b = h('button', { type: 'button', cl: 'passo', 'data-i': String(i), tx: D.IGIENE[i] });
@@ -577,8 +577,7 @@
       if (S.ig.prossimo === D.IGIENE.length) {
         S.clock += 10;
         aggHud();
-        var v = Math.max(20, 100 - 25 * S.ig.errori);
-        punto('s', v, v === 100 ? 'Igienizzazione nell\'ordine giusto.' : 'Nell\'igienizzazione hai sbagliato l\'ordine dei passaggi ' + S.ig.errori + ' volte.', 'Igienizzazione del vano');
+        punto('s', 100, 'Igienizzazione completata.', 'Igienizzazione del vano');
         if (S.stG.vano.stato === 'problema' || S.stG.vano.stato === 'segnalato' || S.stG.vano.stato === 'nuovo') { /* il vano è stato pulito ora */ }
         m.textContent = 'Fatto. Il vano è pulito (10 minuti).';
         var box = $('fase');
@@ -586,8 +585,7 @@
         annuncia('Igienizzazione completata. Sono passati 10 minuti.');
       }
     } else {
-      S.ig.errori++;
-      m.textContent = 'Non è ancora il momento di questo passaggio: ne manca uno prima.';
+      m.textContent = 'Prima viene un altro passaggio: si comincia dai guanti e si finisce lavandosi le mani.';
       annuncia(m.textContent);
     }
   }
