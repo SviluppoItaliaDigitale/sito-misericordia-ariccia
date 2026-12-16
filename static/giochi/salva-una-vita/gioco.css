@@ -1,0 +1,224 @@
+/*
+ * Salva una vita - stile.
+ * Direzione: scheda operativa di una centrale 112 (blu istituzionale, giallo
+ * come segnale, bordi netti, niente ombre morbide né gradienti).
+ * Colori Misericordia: blu #003F85, giallo #FCEB0C, azzurro #009FE3;
+ * rosso solo per urgenze e invito all'azione; verde per la salute.
+ */
+@font-face {
+  font-family: "Montserrat";
+  src: url("/kit/comune/montserrat-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --blu: #003F85;
+  --giallo: #FCEB0C;
+  --azzurro: #009FE3;
+  --rosso: #B3112B;
+  --verde: #1B7F4B;
+  --inchiostro: #0B1F3A;
+  --sfondo: #FFFFFF;
+  --pannello: #F0F5FB;
+  --bordo: #9FB4CC;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 24px 0;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--inchiostro);
+  background: var(--sfondo);
+  overflow-x: hidden;
+}
+
+/* Cornice di microtesto ai bordi */
+.cornice {
+  position: fixed; left: 0; right: 0; z-index: 5;
+  height: 18px; padding: 3px 8px;
+  font-size: 9px; line-height: 12px; letter-spacing: .03em;
+  white-space: nowrap; overflow: hidden;
+  color: #2E4C78; background: var(--pannello);
+  pointer-events: none;
+}
+.cornice-alto { top: 0; border-bottom: 1px solid var(--bordo); }
+.cornice-basso { bottom: 0; border-top: 1px solid var(--bordo); }
+
+.salta { position: absolute; left: -999px; top: 4px; background: var(--giallo); color: var(--blu); padding: 8px 12px; z-index: 10; font-weight: 700; }
+.salta:focus { left: 8px; }
+
+.testata {
+  max-width: 820px; margin: 0 auto 12px; padding: 8px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 4px solid var(--blu);
+}
+.marchio { margin: 0; font-weight: 800; color: var(--blu); font-size: 1rem; letter-spacing: .01em; }
+.torna { min-height: 44px; display: inline-flex; align-items: center; color: var(--blu); font-weight: 700; }
+
+main { max-width: 820px; margin: 0 auto; padding: 0 16px 24px; }
+h1 { font-size: 2.6rem; line-height: 1.05; margin: 12px 0 4px; color: var(--blu); font-weight: 900; }
+h2 { font-size: 1.25rem; margin: 20px 0 8px; color: var(--blu); }
+h3 { font-size: 1.05rem; margin: 20px 0 8px; color: var(--blu); }
+.sottotitolo { font-size: 1.15rem; margin: 0 0 16px; font-weight: 600; }
+a { color: var(--blu); }
+a:focus, button:focus, input:focus, .bottone:focus {
+  outline: 3px solid var(--blu);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--giallo);
+}
+
+.avviso-edu {
+  margin: 12px 0; padding: 12px 14px;
+  background: var(--giallo); color: var(--inchiostro);
+  border-left: 8px solid var(--blu);
+}
+.avviso-edu a { color: var(--blu); font-weight: 700; }
+.come { padding-left: 1.3em; margin: 0 0 16px; }
+.come li { margin: 6px 0; }
+
+.opzioni-gioco { border: 2px solid var(--bordo); padding: 8px 12px; margin: 16px 0; }
+.opzioni-gioco legend { font-weight: 700; padding: 0 6px; color: var(--blu); }
+.spunta { display: flex; align-items: center; min-height: 44px; }
+.spunta input { margin: 0 10px 0 0; }
+.spunta input { width: 24px; height: 24px; flex: 0 0 auto; }
+
+.bottone {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; min-width: 48px; padding: 10px 20px;
+  font: inherit; font-weight: 800; text-decoration: none; cursor: pointer;
+  border: 3px solid var(--blu); border-radius: 4px;
+}
+.bottone-primo { background: var(--blu); color: #FFFFFF; }
+.bottone-sec { background: #FFFFFF; color: var(--blu); }
+.bottone:disabled { opacity: .55; cursor: default; }
+.bottone.grande { min-height: 56px; font-size: 1.1rem; }
+.bottone.piccolo { min-height: 44px; padding: 6px 14px; }
+.nota { font-size: .9rem; margin: 10px 0; }
+.piccolo { font-size: .85rem; }
+
+/* HUD */
+.hud {
+  display: grid; grid-template-columns: auto 1fr auto auto; gap: 10px; align-items: center;
+  padding: 8px 0; border-bottom: 2px solid var(--bordo); margin-bottom: 10px;
+}
+.hud-voce { margin: 0; font-weight: 700; font-size: .95rem; }
+progress { width: 100%; height: 14px; accent-color: var(--blu); }
+
+.tempo { margin: 6px 0 8px; }
+.barra-fondo { height: 12px; background: #DCE5F0; border: 1px solid var(--bordo); }
+#barra-tempo { height: 100%; width: 100%; background: var(--blu); }
+#barra-tempo.urgente { background: var(--rosso); }
+.tempo-testo { margin: 2px 0 0; font-size: .9rem; font-weight: 700; }
+
+.scena { margin: 6px 0 12px; border: 2px solid var(--bordo); background: var(--pannello); }
+.scena svg { display: block; width: 100%; height: auto; max-height: 34vh; }
+.premi-giu { transform: translateY(5px); }
+
+.palco { min-height: 240px; }
+.titolo-passo { margin: 6px 0 6px; font-size: 1.35rem; }
+.titolo-passo:focus { outline: none; }
+.testo { margin: 0 0 12px; font-size: 1.05rem; }
+
+.opzioni { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 10px; }
+.opzione {
+  width: 100%; min-height: 56px; padding: 12px 14px; text-align: left;
+  font: inherit; font-weight: 600; color: var(--inchiostro);
+  background: #FFFFFF; border: 3px solid var(--blu); border-radius: 4px; cursor: pointer;
+}
+.opzione:disabled { color: var(--inchiostro); cursor: default; }
+.opzione.giusta { border-color: var(--verde); background: #E4F3EA; }
+.opzione.giusta::before { content: "Giusta: "; font-weight: 800; color: var(--verde); }
+.opzione.sbagliata { border-color: var(--rosso); background: #FBE6EA; }
+.opzione.sbagliata::before { content: "Non è questa: "; font-weight: 800; color: var(--rosso); }
+.opzione.trappola { border-style: dashed; }
+
+.feedback { border: 2px solid var(--blu); background: var(--pannello); padding: 12px 14px; margin-top: 10px; }
+.esito { margin: 0 0 6px; font-weight: 800; font-size: 1.1rem; }
+.esito-ok { color: var(--verde); }
+.esito-no { color: var(--rosso); }
+.spiega { margin: 0 0 10px; }
+.ordine-giusto { margin: 0 0 10px; padding-left: 1.3em; }
+
+/* Carte da mettere in ordine */
+.carta { display: flex; align-items: center; }
+.carta .numero { margin-right: 12px; }
+.carta .numero { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--blu); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: var(--blu); background: #FFFFFF; }
+.carta.scelta { background: #E8F1FB; }
+.carta.scelta .numero { background: var(--blu); color: #FFFFFF; }
+.voce-dae { margin: 0 0 10px; font-style: italic; }
+.azioni { display: flex; flex-wrap: wrap; margin: 8px -5px; }
+.azioni .bottone { margin: 5px; }
+
+/* Posizione delle mani */
+/* Altezza fissa in proporzione al disegno 200x220: i pallini sono in % e devono cadere sui punti del disegno. */
+.torace-box { position: relative; width: 220px; height: 242px; margin: 4px auto 8px; }
+@media (max-width: 340px) { .torace-box { width: 180px; height: 198px; } }
+.torace-box svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; background: var(--pannello); border: 2px solid var(--bordo); }
+.pallino {
+  position: absolute; width: 48px; height: 48px; transform: translate(-50%, -50%);
+  border-radius: 50%; border: 3px solid #FFFFFF; background: var(--blu); color: #FFFFFF;
+  font: inherit; font-weight: 800; cursor: pointer; padding: 0;
+}
+.pallino.giusta { background: var(--verde); }
+.pallino.sbagliata { background: var(--rosso); }
+.legenda-zone { margin: 0 0 12px; padding-left: 1.5em; }
+.legenda-zone li { margin: 4px 0; }
+
+/* Ritmo */
+.ritmo { margin: 8px 0; }
+.ritmo-riga { display: flex; align-items: center; }
+.ritmo-riga .luce { margin-right: 14px; }
+.luce { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--blu); background: #FFFFFF; }
+.luce.on { background: var(--giallo); }
+.conta { margin: 0; font-weight: 800; font-size: 1.1rem; }
+.scala { position: relative; height: 28px; margin: 14px 4px 22px; background: #DCE5F0; border: 1px solid var(--bordo); }
+.scala-giusta { position: absolute; left: 33.333%; width: 33.333%; top: 0; bottom: 0; background: #9ED6B4; border-left: 2px solid var(--verde); border-right: 2px solid var(--verde); }
+.segno { position: absolute; top: -5px; bottom: -5px; width: 6px; left: 50%; background: var(--blu); transform: translateX(-50%); }
+.s { position: absolute; top: 30px; font-size: .75rem; transform: translateX(-50%); }
+.s1 { left: 0; } .s2 { left: 33.333%; } .s3 { left: 66.666%; } .s4 { left: 100%; }
+.giudizio { margin: 0 0 10px; min-height: 2.6em; font-weight: 800; font-size: 1.15rem; }
+.giudizio.giusto { color: var(--verde); }
+.giudizio.lento, .giudizio.veloce { color: var(--rosso); }
+.premi {
+  display: block; margin: 8px auto; width: 168px; height: 168px; border-radius: 50%;
+  background: var(--rosso); color: #FFFFFF; border: 6px solid var(--inchiostro);
+  font: inherit; font-weight: 900; font-size: 1.6rem; letter-spacing: .06em; cursor: pointer;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+.premi.giu { transform: scale(.95); }
+.premi[hidden] { display: none; }
+
+/* Fine */
+.titolo-fine { font-size: 2rem; margin-top: 12px; }
+.titolo-fine:focus { outline: none; }
+.punti-fine { font-weight: 800; }
+.elenco-fine { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 8px; }
+.elenco-fine li { padding: 10px 12px; border-left: 8px solid var(--bordo); background: var(--pannello); }
+.elenco-fine .riga-ok { border-left-color: var(--verde); }
+.elenco-fine .riga-no { border-left-color: var(--rosso); }
+
+.piede { max-width: 820px; margin: 0 auto; padding: 12px 16px 32px; border-top: 4px solid var(--blu); }
+.piede p { margin: 4px 0; }
+
+.solo-lettori { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+@media (max-width: 480px) {
+  h1 { font-size: 2.1rem; }
+  .hud { grid-template-columns: 1fr auto; }
+  .hud progress { grid-column: 1 / -1; order: 3; }
+  .premi { width: 150px; height: 150px; }
+  .scena svg { max-height: 24vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  .premi.giu { transform: none; }
+  .premi-giu { transform: none; }
+}
+.premi.giu { border-color: var(--giallo); }

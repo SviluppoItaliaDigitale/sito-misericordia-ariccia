@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chiamata al 112 · Gioco educativo · Misericordia di Ariccia</title>
+<meta name="description" content="Gioco educativo della Misericordia di Ariccia: simula la telefonata al Numero Unico di Emergenza 112 per un caso sanitario. Ogni partita ha un caso, un luogo e circostanze diversi.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="gioco.css">
+</head>
+<body>
+
+<!-- Cornice di microtesto: decorativa, leggibile solo ingrandendo -->
+<div class="cornice" aria-hidden="true">
+  <span class="c-alto">Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026</span>
+  <span class="c-basso">Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026</span>
+  <span class="c-sx">Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026</span>
+  <span class="c-dx">Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026</span>
+</div>
+
+<a class="salta" href="#principale">Vai al gioco</a>
+
+<header class="testata">
+  <a class="marchio" href="/">Misericordia di Ariccia</a>
+  <p class="avviso" role="note"><strong>Gioco educativo.</strong> In un'emergenza vera chiama il 112 e segui le istruzioni dell'operatore. Non chiamare il 112 per prova.</p>
+</header>
+
+<main id="principale">
+
+  <!-- Schermata 1: introduzione -->
+  <section id="intro" aria-labelledby="titolo-intro">
+    <div class="intro-griglia">
+      <div class="intro-testo">
+        <h1 id="titolo-intro">Chiamata al 112</h1>
+        <p class="lead">Una persona sta male e chiami tu. L'operatore ti fa le domande: scegli che cosa rispondere e in che ordine. Poi la chiamata passa all'emergenza sanitaria e ti dicono come aiutare finché arrivano i soccorsi.</p>
+        <p>Ogni partita è diversa: cambiano il caso, il luogo, chi sei e quello che succede intorno a te.</p>
+        <button type="button" id="btn-inizia" class="btn urgente">Inizia la chiamata</button>
+        <p class="ausilio"><button type="button" id="btn-suoni" class="btn-testo" aria-pressed="false">Suoni: spenti</button></p>
+      </div>
+      <aside class="intro-regole" aria-labelledby="come">
+        <h2 id="come">Come si gioca</h2>
+        <ol>
+          <li>Leggi la <strong>scheda</strong>: dice chi sei, dove sei e che cosa vedi.</li>
+          <li>L'operatore fa una domanda. <strong>Tocca la risposta</strong> migliore (o premi 1, 2, 3, 4).</li>
+          <li>Una risposta sbagliata si rifà: costa tempo, come nella realtà.</li>
+        </ol>
+        <h2 id="punti">Il punteggio</h2>
+        <ul>
+          <li><strong>Completezza</strong> (50): risposte giuste al primo colpo.</li>
+          <li><strong>Ordine</strong> (25): come apri la chiamata e come metti in fila i gesti.</li>
+          <li><strong>Tempo</strong> (25): risposte pronte, ma senza fretta di sbagliare.</li>
+        </ul>
+        <p class="piccolo">Il gioco ricorda sul tuo dispositivo gli ultimi scenari per non ripeterli. Non invia nulla e non ti traccia.</p>
+      </aside>
+    </div>
+    <p class="link-utili">Numeri da salvare: <a href="/numeri-utili/">numeri utili</a> · Imparare davvero: <a href="/primo-soccorso/">primo soccorso, cosa fare</a></p>
+  </section>
+
+  <!-- Schermata 2: la telefonata -->
+  <section id="game" aria-labelledby="titolo-game" hidden>
+    <div class="barra">
+      <h2 id="titolo-game">Chiamata in corso</h2>
+      <p id="avanzamento" class="avanzamento" aria-live="off">Domanda 1</p>
+      <button type="button" id="btn-suoni-gioco" class="btn-testo" aria-pressed="false">Suoni: spenti</button>
+      <button type="button" id="btn-esci" class="btn-testo">Esci dalla chiamata</button>
+    </div>
+    <div class="campo">
+      <aside class="scheda" aria-labelledby="titolo-scheda">
+        <h3 id="titolo-scheda">La tua scheda</h3>
+        <div id="scena"></div>
+      </aside>
+      <div class="telefonata">
+        <div id="log" class="log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Trascrizione della telefonata"></div>
+        <div id="scelte" class="scelte" role="group" aria-label="Le tue risposte"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schermata 3: risultato -->
+  <section id="end" aria-labelledby="titolo-end" hidden>
+    <h2 id="titolo-end">Chiamata conclusa</h2>
+    <div class="esito">
+      <div class="esito-punti">
+        <p class="num-grande"><span id="punteggio">0</span><span class="su">su 100</span></p>
+        <p id="giudizio" class="giudizio"></p>
+        <p class="scenario">Scenario: <span id="scenario-fatto"></span></p>
+      </div>
+      <div class="esito-barre">
+        <p><label for="b-compl">Completezza</label> <span id="m-compl"></span></p>
+        <progress id="b-compl" max="50" value="0"></progress>
+        <p><label for="b-ord">Ordine</label> <span id="m-ord"></span></p>
+        <progress id="b-ord" max="25" value="0"></progress>
+        <p><label for="b-tempo">Tempo</label> <span id="m-tempo"></span></p>
+        <progress id="b-tempo" max="25" value="0"></progress>
+      </div>
+    </div>
+    <h3>Da ripassare</h3>
+    <ul id="da-ripassare" class="ripasso"></ul>
+    <div class="memo">
+      <h3>Da ricordare</h3>
+      <ul>
+        <li>Rispondi con calma a tutte le domande: servono a valutare la situazione.</li>
+        <li>Di' dove sei: Comune, via, numero civico e punti di riferimento.</li>
+        <li>Di' che cosa è successo, quante persone sono coinvolte e come stanno: risponde, respira, sanguina, ha dolore.</li>
+        <li>Resta in linea e chiudi solo quando te lo dice l'operatore; poi tieni libero il telefono: la centrale potrebbe richiamare.</li>
+      </ul>
+      <p class="piccolo">Fonti: ARES 118, «Quando chiamare il 118 e cosa dire»; Ministero dell'Interno, Disciplinare tecnico NUE 112.</p>
+    </div>
+    <div class="azioni">
+      <button type="button" id="btn-ancora" class="btn urgente">Gioca di nuovo con un caso nuovo</button>
+      <a class="btn secondario" href="/primo-soccorso/">Primo soccorso: cosa fare</a>
+      <a class="btn secondario" href="/numeri-utili/">Numeri utili</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="piede">
+  <p>Misericordia di Ariccia · misericordia-ariccia.it · 2026. Luoghi e indirizzi del gioco sono di esempio e non indicano persone reali. Il gioco non sostituisce un corso di primo soccorso: <a href="/servizi/formazione/">scopri la formazione</a>.</p>
+</footer>
+
+<script src="dati.js"></script>
+<script src="gioco.js"></script>
+</body>
+</html>

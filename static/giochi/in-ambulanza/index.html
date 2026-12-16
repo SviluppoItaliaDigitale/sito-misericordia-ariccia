@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In ambulanza: un turno da volontario · Misericordia di Ariccia</title>
+<meta name="description" content="Gioco della Misericordia di Ariccia: controlla l'ambulanza, gestisci le richieste di servizio sulla mappa dei Castelli Romani e chiudi il turno. Ogni turno è diverso.">
+<meta name="theme-color" content="#003F85">
+<link rel="icon" href="/img/favicon-32.png">
+<link rel="stylesheet" href="gioco.css">
+</head>
+<body>
+<a class="salta" href="#principale">Vai al contenuto</a>
+
+<!-- Disegni riusati: ambulanza e volontario (colori dei mezzi e delle divise della Misericordia di Ariccia) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ambulanza" viewBox="0 0 160 84">
+      <!-- furgone bianco con fasce gialle fluo e strisce azzurre -->
+      <rect x="6" y="18" width="112" height="46" rx="4" fill="#FFFFFF" stroke="#16315c" stroke-width="2"/>
+      <path d="M118 28h18l14 16v20H118z" fill="#FFFFFF" stroke="#16315c" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M124 33h10l9 11h-19z" fill="#bfe3f2" stroke="#16315c" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M8 40h108v12H8z" fill="#F1E62B"/>
+      <path d="M8 52h108v10H8z" fill="#F1E62B"/>
+      <path d="M26 20l22 42h-9L18 20z" fill="#2AA8DE"/>
+      <path d="M84 20l22 42h-9L76 20z" fill="#2AA8DE"/>
+      <rect x="8" y="35" width="108" height="6" fill="#E26A17"/>
+      <rect x="52" y="24" width="26" height="9" rx="1" fill="#bfe3f2" stroke="#16315c" stroke-width="1"/>
+      <!-- stella della vita -->
+      <g transform="translate(65 51)" fill="#009FE3">
+        <rect x="-2" y="-9" width="4" height="18"/>
+        <rect x="-2" y="-9" width="4" height="18" transform="rotate(60)"/>
+        <rect x="-2" y="-9" width="4" height="18" transform="rotate(120)"/>
+      </g>
+      <rect x="92" y="10" width="14" height="8" rx="2" fill="#1d5fd1" stroke="#16315c" stroke-width="1.5"/>
+      <circle cx="34" cy="68" r="11" fill="#1c2430"/><circle cx="34" cy="68" r="5" fill="#9aa5b4"/>
+      <circle cx="130" cy="68" r="11" fill="#1c2430"/><circle cx="130" cy="68" r="5" fill="#9aa5b4"/>
+    </symbol>
+    <symbol id="volontario" viewBox="-10 0 80 120">
+      <!-- divisa giallo fluo e azzurra, guanti blu monouso: nessun volto disegnato -->
+      <circle cx="30" cy="14" r="10" fill="#e8c9a4" stroke="#16315c" stroke-width="1.5"/>
+      <path d="M19 12c2-9 20-9 22 0z" fill="#16315c"/>
+      <path d="M14 28h32l5 34H9z" fill="#F1E62B" stroke="#16315c" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M9 50h42l1 12H8z" fill="#2AA8DE"/>
+      <path d="M13 62h34l-2 52H34l-4-30-4 30H15z" fill="#2AA8DE" stroke="#16315c" stroke-width="1.5" stroke-linejoin="round"/>
+      <rect x="10" y="40" width="40" height="4" fill="#d9e2e8"/>
+      <!-- braccia lungo i fianchi e mani con i guanti blu, cinque dita ciascuna -->
+      <path d="M15 29 L5 31 L2 62 L9 62 Z" fill="#F1E62B" stroke="#16315c" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M45 29 L55 31 L58 62 L51 62 Z" fill="#F1E62B" stroke="#16315c" stroke-width="1.5" stroke-linejoin="round"/>
+      <g transform="translate(5.5,61) scale(0.62,-0.62)"><rect x="-9.2" y="-28.0" width="4" height="13.0" rx="2" fill="#2f6fd6" stroke="#16315c" stroke-width="1.6"/><rect x="-4.6" y="-30.5" width="4" height="15.5" rx="2" fill="#2f6fd6" stroke="#16315c" stroke-width="1.6"/><rect x="0.0" y="-29.5" width="4" height="14.5" rx="2" fill="#2f6fd6" stroke="#16315c" stroke-width="1.6"/><rect x="4.4" y="-26.0" width="4" height="11.0" rx="2" fill="#2f6fd6" stroke="#16315c" stroke-width="1.6"/><rect x="-2.2" y="-15" width="4.4" height="15" rx="2.2" fill="#2f6fd6" stroke="#16315c" stroke-width="1.6" transform="translate(-7.5,-6) rotate(-38)"/><rect x="-9.5" y="-19" width="19" height="19" rx="5" fill="#2f6fd6" stroke="#16315c" stroke-width="1.6"/></g>
+      <g transform="translate(54.5,61) scale(0.62,-0.62)"><rect x="5.2" y="-28.0" width="4" height="13.0" rx="2" fill="#2f6fd6" stroke="#16315c" stroke-width="1.6"/><rect x="0.6" y="-30.5" width="4" height="15.5" rx="2" fill="#2f6fd6" stroke="#16315c" stroke-width="1.6"/><rect x="-4.0" y="-29.5" width="4" height="14.5" rx="2" fill="#2f6fd6" stroke="#16315c" stroke-width="1.6"/><rect x="-8.4" y="-26.0" width="4" height="11.0" rx="2" fill="#2f6fd6" stroke="#16315c" stroke-width="1.6"/><rect x="-2.2" y="-15" width="4.4" height="15" rx="2.2" fill="#2f6fd6" stroke="#16315c" stroke-width="1.6" transform="translate(7.5,-6) rotate(38)"/><rect x="-9.5" y="-19" width="19" height="19" rx="5" fill="#2f6fd6" stroke="#16315c" stroke-width="1.6"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="cornice cornice-alto" aria-hidden="true">Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026</div>
+<div class="cornice cornice-basso" aria-hidden="true">Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026</div>
+<div class="cornice cornice-sx" aria-hidden="true">Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026</div>
+<div class="cornice cornice-dx" aria-hidden="true">Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026</div>
+
+<header class="testata">
+  <p class="ente">Misericordia di Ariccia</p>
+  <a class="torna" href="/">Torna al sito</a>
+</header>
+
+<main id="principale">
+
+  <!-- INTRODUZIONE -->
+  <section id="intro" class="schermata" aria-labelledby="t-intro">
+    <div class="intro-griglia">
+      <div class="intro-testo">
+        <h1 id="t-intro" tabindex="-1">In ambulanza</h1>
+        <p class="lead">Un turno da volontario, dalle 7 alle 13. Controlli il mezzo, scegli quali servizi fare e in che ordine, guidi sui Castelli Romani e a fine turno rimetti tutto a posto.</p>
+        <ol class="foglio">
+          <li><strong>Inizio turno.</strong> Controlli l'ambulanza con la lista e trovi che cosa non va. Poi la igienizzi.</li>
+          <li><strong>I servizi.</strong> Arrivano richieste di trasporto e di assistenza a eventi. Scegli, pianifichi tempi e strade, gestisci il carburante.</li>
+          <li><strong>Fine turno.</strong> Rientri in sede, ripristini il mezzo e chiudi i fogli.</li>
+        </ol>
+        <p>Ti valutiamo su tre cose: <strong>sicurezza</strong>, <strong>puntualità</strong> e <strong>cura della persona</strong> (rispetto, riservatezza, parole gentili).</p>
+        <p class="nuovo"><strong>Ogni turno è nuovo.</strong> Guasti, richieste, traffico, meteo e imprevisti cambiano a ogni partita: le mosse dell'ultima volta qui non servono. <span id="turni-giocati"></span></p>
+        <p><button type="button" id="b-inizia" class="btn btn-primario">Inizia il turno</button></p>
+        <p class="nota">Gioco educativo, semplificato: distanze, tempi e situazioni sono inventati e non sostituiscono la formazione dei volontari. In caso di emergenza reale chiama sempre il <strong>112</strong>. Pensato dai 14 anni; i più piccoli giocano con un adulto.</p>
+      </div>
+      <div class="intro-figure" aria-hidden="true">
+        <svg class="fig-amb" viewBox="0 0 160 84" focusable="false"><use href="#ambulanza"/></svg>
+        <div class="fig-vol">
+          <svg viewBox="0 0 80 120" focusable="false"><use href="#volontario"/></svg>
+          <svg viewBox="0 0 80 120" focusable="false"><use href="#volontario"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTITA -->
+  <section id="game" class="schermata" aria-labelledby="t-fase" hidden>
+    <div id="hud" class="hud" role="group" aria-label="Stato del turno">
+      <div class="hud-ora"><span class="hud-et">Ora</span><span class="hud-val" id="h-ora">07:00</span><span class="hud-sub" id="h-fine">fine turno 13:00</span></div>
+      <div class="hud-carb"><span class="hud-et">Carburante</span><div class="barra" aria-hidden="true"><div id="h-carb"></div></div><span class="hud-val-s" id="h-carbt">–</span></div>
+      <div class="hud-punti">
+        <div class="punto"><span class="hud-et">Sicurezza</span><span class="hud-val-s" id="h-s">–</span></div>
+        <div class="punto"><span class="hud-et">Puntualità</span><span class="hud-val-s" id="h-p">–</span></div>
+        <div class="punto"><span class="hud-et">Cura</span><span class="hud-val-s" id="h-c">–</span></div>
+      </div>
+    </div>
+    <p id="briefing" class="briefing"></p>
+    <h2 id="t-fase" tabindex="-1">Fase</h2>
+
+    <div id="layout" class="layout">
+    <div id="blocco-mappa" class="blocco-mappa" hidden>
+      <div class="mappa" id="mappa" role="group" aria-label="Mappa stilizzata dei Castelli Romani, non in scala"></div>
+      <p class="mappa-nota" id="mappa-nota">Mappa stilizzata, non in scala. Tocca un luogo per leggerne la situazione.</p>
+    </div>
+
+    <div id="fase" class="fase"></div>
+    </div>
+  </section>
+
+  <!-- FINE -->
+  <section id="end" class="schermata" aria-labelledby="t-fine" hidden>
+    <h2 id="t-fine" tabindex="-1">Turno chiuso</h2>
+    <div id="fine-contenuto"></div>
+  </section>
+
+</main>
+
+<footer class="piede">
+  <p>Gioco della Misericordia di Ariccia ODV. Non raccoglie né invia dati: gli ultimi turni giocati restano solo nel tuo dispositivo.</p>
+</footer>
+
+<div id="annunci" class="solo-lettori" role="status" aria-live="polite"></div>
+
+<script src="dati.js"></script>
+<script src="gioco.js"></script>
+</body>
+</html>

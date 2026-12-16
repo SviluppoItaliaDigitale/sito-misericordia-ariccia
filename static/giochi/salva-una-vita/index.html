@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salva una vita: gioco sull'arresto cardiaco | Misericordia di Ariccia</title>
+  <meta name="description" content="Gioco educativo della Misericordia di Ariccia: chiama il 112, comprimi il torace a tempo, usa il DAE. Ogni partita è un caso nuovo.">
+  <meta name="theme-color" content="#003F85">
+  <link rel="stylesheet" href="gioco.css">
+</head>
+<body>
+  <div class="cornice cornice-alto" aria-hidden="true">Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026</div>
+  <div class="cornice cornice-basso" aria-hidden="true">Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026</div>
+
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+
+  <header class="testata">
+    <p class="marchio">Misericordia di Ariccia</p>
+    <a class="torna" href="/">Torna al sito</a>
+  </header>
+
+  <main id="contenuto">
+    <!-- Schermata iniziale -->
+    <section id="intro" aria-labelledby="titolo-gioco">
+      <h1 id="titolo-gioco">Salva una vita</h1>
+      <p class="sottotitolo">Arresto cardiaco: la catena che salva, passo dopo passo.</p>
+
+      <p class="avviso-edu" role="note"><strong>Gioco educativo.</strong> Non sostituisce un corso di rianimazione e uso del DAE (BLSD). Per imparare davvero, fai un corso con i soccorritori: <a href="/servizi/formazione/">corsi di primo soccorso e BLSD della Misericordia di Ariccia</a>.</p>
+
+      <h2>Come si gioca</h2>
+      <ol class="come">
+        <li>Ogni partita è un <strong>caso nuovo</strong>: luogo, persone e imprevisti cambiano sempre.</li>
+        <li>Scegli cosa fare. Hai pochi secondi per ogni scelta.</li>
+        <li>Le compressioni si giocano <strong>toccando a tempo</strong>, tra 100 e 120 al minuto.</li>
+        <li>Alla fine vedi cosa è andato bene e cosa ripassare.</li>
+      </ol>
+
+      <fieldset class="opzioni-gioco">
+        <legend>Impostazioni</legend>
+        <label class="spunta"><input type="checkbox" id="opt-tempo"> Senza limite di tempo nelle scelte</label>
+        <label class="spunta"><input type="checkbox" id="opt-suono"> Suono del ritmo (metronomo)</label>
+      </fieldset>
+
+      <button type="button" id="btn-inizia" class="bottone bottone-primo grande">Inizia</button>
+      <p class="nota">Combinazioni di casi che il gioco può generare: più di <span id="n-scenari">…</span>. Tutto resta nel tuo dispositivo: nessun dato viene inviato.</p>
+    </section>
+
+    <!-- Partita -->
+    <section id="game" hidden aria-label="Partita">
+      <div class="hud">
+        <p id="hud-passo" class="hud-voce">Passo 1</p>
+        <progress id="hud-prog" value="0" max="10" aria-label="Avanzamento della partita"></progress>
+        <p id="hud-punti" class="hud-voce">Punti: 0</p>
+        <button type="button" id="btn-esci" class="bottone bottone-sec piccolo">Esci</button>
+      </div>
+      <div id="barra-tempo-box" class="tempo" hidden>
+        <div class="barra-fondo"><div id="barra-tempo"></div></div>
+        <p id="tempo-testo" class="tempo-testo">Tempo</p>
+      </div>
+      <div id="scena" class="scena"></div>
+      <div id="palco" class="palco"></div>
+    </section>
+
+    <!-- Fine -->
+    <section id="end" hidden aria-labelledby="fine-titolo">
+      <h2 id="fine-titolo" class="titolo-fine">Fine</h2>
+      <p id="fine-testo"></p>
+      <p id="fine-punti" class="punti-fine"></p>
+      <p id="fine-ritmo"></p>
+      <h3>Cosa è andato bene e cosa ripassare</h3>
+      <ul id="fine-elenco" class="elenco-fine"></ul>
+      <div class="azioni">
+        <button type="button" id="btn-ancora" class="bottone bottone-primo grande">Gioca di nuovo</button>
+        <a class="bottone bottone-sec grande" href="/servizi/formazione/">Vai ai corsi</a>
+      </div>
+      <p id="fine-caso" class="nota"></p>
+    </section>
+
+    <div id="annuncio" class="solo-lettori" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer class="piede">
+    <p><strong>In emergenza chiama sempre il 112.</strong> Questo è solo un gioco: non sostituisce un corso né il parere di un medico.</p>
+    <p class="piccolo">Fonti: linee guida ERC 2025 (traduzione dell'Italian Resuscitation Council, capitolo 4) e Regione Lazio. Elenco completo nel file FONTI.md.</p>
+  </footer>
+
+  <script src="dati.js"></script>
+  <script src="gioco.js"></script>
+</body>
+</html>
