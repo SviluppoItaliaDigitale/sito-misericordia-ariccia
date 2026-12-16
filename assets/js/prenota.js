@@ -70,6 +70,12 @@
     var invio = form.querySelector(".pf-invio");
     invio.parentNode.insertBefore(stato, invio.nextSibling);
 
+    /* I pulsanti nascono disattivati: senza questo script il browser
+       metterebbe i dati del modulo nell'indirizzo della pagina. */
+    form.querySelectorAll('button[type="submit"]').forEach(function (b) { b.disabled = false; });
+    var senzaJs = form.querySelector(".pf-senza-js");
+    if (senzaJs) senzaJs.hidden = true;
+
     /* Pulsante «Copia il testo» accanto a email e WhatsApp */
     var copia = document.createElement("button");
     copia.type = "button";

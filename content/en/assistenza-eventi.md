@@ -31,7 +31,7 @@ Town councils, parishes, associations and sports clubs, schools, festival commit
 
 Fill in the fields and choose how to send them: **email** (your email app opens with the message ready) or **WhatsApp** (the chat opens with the text already written). We will reply with our availability and terms. Please contact us **a few weeks in advance**.
 
-<form id="form-eventi" class="prenota-form" novalidate>
+<form id="form-eventi" class="prenota-form" method="post" novalidate>
   <div class="pf-griglia">
     <label class="pf-campo">Full name <span class="pf-obb">*</span>
       <input type="text" name="nome" autocomplete="name" required>
@@ -61,9 +61,10 @@ Fill in the fields and choose how to send them: **email** (your email app opens 
       <textarea name="note" rows="2" placeholder="Special requirements, race route, presence of minors…"></textarea>
     </label>
   </div>
+  <p class="pf-senza-js">The buttons work once the page has fully loaded. If they stay grey, call us on <a href="tel:+393484068657">348 4068657</a> (WhatsApp too) or write to <a href="mailto:sede@misericordia-ariccia.it">sede@misericordia-ariccia.it</a>.</p>
   <div class="pf-invio">
-    <button type="submit" class="btn btn-ciano btn-lg">✉️ Send the request by email</button>
-    <button type="submit" class="btn btn-giallo btn-lg" data-whatsapp>💬 Send on WhatsApp</button>
+    <button type="submit" disabled class="btn btn-ciano btn-lg">✉️ Send the request by email</button>
+    <button type="submit" disabled class="btn btn-giallo btn-lg" data-whatsapp>💬 Send on WhatsApp</button>
   </div>
   <p class="pf-nota"><strong>Privacy:</strong> the website stores nothing; the form only prepares the message. With <strong>email</strong>, the text stays in your mailbox until you send it. With <strong>WhatsApp</strong>, the text is passed to the WhatsApp app (Meta) as soon as you click, as in any chat: if you prefer not to share health details that way, use email or call us.</p>
 </form>

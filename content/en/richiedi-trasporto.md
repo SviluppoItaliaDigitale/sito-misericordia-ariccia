@@ -43,7 +43,7 @@ Please have ready: **date and time**, **pick-up and destination**, **number of p
 
 Fill in the fields below and choose how to send it: **email** (your email app opens with the message ready) or **WhatsApp** (the chat with our number opens with the text already written).
 
-<form id="form-prenota" class="prenota-form" novalidate>
+<form id="form-prenota" class="prenota-form" method="post" novalidate>
   <div class="pf-griglia">
     <label class="pf-campo">Full name <span class="pf-obb">*</span>
       <input type="text" name="nome" autocomplete="name" required>
@@ -84,9 +84,10 @@ Fill in the fields below and choose how to send it: **email** (your email app op
     <li><strong>You send</strong> the message from the app: until you send it, we receive nothing.</li>
     <li><strong>We call you back</strong> to confirm availability and the contribution, usually on the same day (at night and on public holidays it may take longer). Your transport is booked only once we have confirmed it.</li>
   </ol>
+  <p class="pf-senza-js">The buttons work once the page has fully loaded. If they stay grey, call us on <a href="tel:+393484068657">348 4068657</a> (WhatsApp too) or write to <a href="mailto:sede@misericordia-ariccia.it">sede@misericordia-ariccia.it</a>.</p>
   <div class="pf-invio">
-    <button type="submit" class="btn btn-ciano btn-lg">✉️ Send by email</button>
-    <button type="submit" class="btn btn-giallo btn-lg" data-whatsapp>💬 Send on WhatsApp</button>
+    <button type="submit" disabled class="btn btn-ciano btn-lg">✉️ Send by email</button>
+    <button type="submit" disabled class="btn btn-giallo btn-lg" data-whatsapp>💬 Send on WhatsApp</button>
   </div>
   <p class="pf-nota"><strong>Privacy:</strong> the website saves nothing, the form only prepares the message. With <strong>email</strong> the text stays in your mailbox until you send it. With <strong>WhatsApp</strong> the text is passed to the WhatsApp app (Meta) as soon as you click, as in any chat: if you would rather not share health details that way, use email or call us. More in our <a href="/en/privacy/">privacy notice</a>.</p>
 </form>

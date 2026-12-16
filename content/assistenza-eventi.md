@@ -37,7 +37,7 @@ Comuni, parrocchie, associazioni e società sportive, scuole, comitati di festa,
 
 Compila i campi e scegli come inviare: **email** (si apre la tua app di posta con il messaggio già pronto) oppure **WhatsApp** (si apre la chat con il testo già scritto). Ti risponderemo con disponibilità e condizioni. Ti chiediamo di contattarci **con qualche settimana di anticipo**.
 
-<form id="form-eventi" class="prenota-form" novalidate>
+<form id="form-eventi" class="prenota-form" method="post" novalidate>
   <div class="pf-griglia">
     <label class="pf-campo">Nome e cognome <span class="pf-obb">*</span>
       <input type="text" name="nome" autocomplete="name" required>
@@ -67,9 +67,10 @@ Compila i campi e scegli come inviare: **email** (si apre la tua app di posta co
       <textarea name="note" rows="2" placeholder="Esigenze particolari, percorso della gara, presenza di minori…"></textarea>
     </label>
   </div>
+  <p class="pf-senza-js">I pulsanti si attivano quando la pagina è caricata del tutto. Se restano grigi, chiamaci al <a href="tel:+393484068657">348 4068657</a> (anche WhatsApp) o scrivi a <a href="mailto:sede@misericordia-ariccia.it">sede@misericordia-ariccia.it</a>.</p>
   <div class="pf-invio">
-    <button type="submit" class="btn btn-ciano btn-lg">✉️ Invia la richiesta via email</button>
-    <button type="submit" class="btn btn-giallo btn-lg" data-whatsapp>💬 Invia su WhatsApp</button>
+    <button type="submit" disabled class="btn btn-ciano btn-lg">✉️ Invia la richiesta via email</button>
+    <button type="submit" disabled class="btn btn-giallo btn-lg" data-whatsapp>💬 Invia su WhatsApp</button>
   </div>
   <p class="pf-nota"><strong>Privacy:</strong> il sito non salva nulla, il modulo prepara solo il messaggio. Con <strong>email</strong> il testo resta nella tua casella di posta fino a quando lo invii. Con <strong>WhatsApp</strong> il testo viene passato all'app di WhatsApp (Meta) già al clic, come in qualsiasi chat: se preferisci non condividere dettagli sulla salute in quel modo, usa l'email o chiamaci.</p>
 </form>

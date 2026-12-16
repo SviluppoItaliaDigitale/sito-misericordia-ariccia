@@ -139,6 +139,12 @@ jobs:
       - name: Sede legale fuori dai contenuti operativi
         run: python3 scripts/controlli/prova_sede_legale.py
 
+      # Moduli di richiesta senza dati nell'indirizzo (dal 16/12/2026): method="post" e invio attivato solo dallo script.
+      - name: Moduli di richiesta senza dati nell'URL
+        run: |
+          python3 scripts/controlli/prova_moduli.py --autotest
+          python3 scripts/controlli/prova_moduli.py
+
       - name: Materiali per le scuole
         run: python3 scripts/controlli/prova_scuole.py
 

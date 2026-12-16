@@ -58,7 +58,7 @@ Quando ci contatti, tieni pronti questi dati: **data e orario**, **luogo di part
 
 Compila i campi qui sotto e scegli come inviare: **email** (si apre la tua app di posta con il messaggio già pronto) oppure **WhatsApp** (si apre la chat con il nostro numero e il testo già scritto). È il modo più veloce per darci tutte le informazioni in una volta.
 
-<form id="form-prenota" class="prenota-form" novalidate>
+<form id="form-prenota" class="prenota-form" method="post" novalidate>
   <div class="pf-griglia">
     <label class="pf-campo">Nome e cognome <span class="pf-obb">*</span>
       <input type="text" name="nome" autocomplete="name" required>
@@ -99,9 +99,10 @@ Compila i campi qui sotto e scegli come inviare: **email** (si apre la tua app d
     <li><strong>Invia tu</strong> il messaggio dall'app: finché non lo invii, non riceviamo nulla.</li>
     <li>Ti <strong>richiamiamo noi</strong> per confermare disponibilità e contributo, di solito in giornata (di notte e nei festivi può volerci di più). Il trasporto è fissato solo dopo la nostra conferma.</li>
   </ol>
+  <p class="pf-senza-js">I pulsanti si attivano quando la pagina è caricata del tutto. Se restano grigi, chiamaci al <a href="tel:+393484068657">348 4068657</a> (anche WhatsApp) o scrivi a <a href="mailto:sede@misericordia-ariccia.it">sede@misericordia-ariccia.it</a>.</p>
   <div class="pf-invio">
-    <button type="submit" class="btn btn-ciano btn-lg">✉️ Invia la richiesta via email</button>
-    <button type="submit" class="btn btn-giallo btn-lg" data-whatsapp>💬 Invia su WhatsApp</button>
+    <button type="submit" disabled class="btn btn-ciano btn-lg">✉️ Invia la richiesta via email</button>
+    <button type="submit" disabled class="btn btn-giallo btn-lg" data-whatsapp>💬 Invia su WhatsApp</button>
   </div>
   <p class="pf-nota"><strong>Privacy:</strong> il sito non salva nulla, il modulo prepara solo il messaggio. Con <strong>email</strong> il testo resta nella tua casella di posta fino a quando lo invii. Con <strong>WhatsApp</strong> il testo viene passato all'app di WhatsApp (Meta) già al clic, come in qualsiasi chat: se preferisci non condividere dettagli sulla salute in quel modo, usa l'email o chiamaci.</p>
 </form>
