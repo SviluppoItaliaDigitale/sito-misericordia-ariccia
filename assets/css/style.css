@@ -485,6 +485,8 @@ a:hover { color: var(--mise-navy); }
 /* FAQ — accordion */
 .pf-invio { display: flex; flex-wrap: wrap; gap: .6rem; }
 .pf-stato:empty { display: none; }
+.pf-senza-js { margin: .4rem 0 .8rem; font-size: .95rem; }
+.pf-invio button[disabled] { opacity: .55; cursor: not-allowed; }
 .pf-stato { margin: .8rem 0 .4rem; padding: .6rem .9rem; border-left: 4px solid var(--mise-ciano, #00a5dc); background: #eef8fc; font-weight: 600; }
 .pf-testo { font-family: inherit; font-size: 1rem; margin-bottom: .8rem; }
 
