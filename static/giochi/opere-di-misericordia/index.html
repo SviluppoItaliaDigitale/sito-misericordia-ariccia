@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le opere di misericordia: un gioco a scelte · Misericordia di Ariccia</title>
+<meta name="description" content="Un gioco a scelte per ragazzi e famiglie: incontri persone in un paese dei Castelli Romani e scegli come aiutare. Ogni partita è diversa.">
+<link rel="stylesheet" href="gioco.css">
+</head>
+<body>
+<div class="cornice" aria-hidden="true">
+  <span class="c-alto">Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026</span>
+  <span class="c-basso">Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026</span>
+  <span class="c-sx">Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026</span>
+  <span class="c-dx">Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026</span>
+</div>
+
+<header class="testata">
+  <a class="marchio" href="/">Misericordia di Ariccia</a>
+  <span class="sottotitolo">Gioco: Le opere di misericordia</span>
+</header>
+
+<main id="main">
+
+  <section id="intro" class="schermata" aria-labelledby="intro-titolo">
+    <h1 id="intro-titolo">Le opere di misericordia</h1>
+    <p class="lead">Sei un giovane volontario in un paese dei Castelli Romani. Incontri persone e situazioni di ogni giorno: tocca a te scegliere come aiutare.</p>
+    <ul class="come">
+      <li>Una partita dura circa dieci minuti: otto piccoli episodi.</li>
+      <li>Alcune storie parlano di lutto e di malattia: se hai meno di 11 anni, gioca con un adulto.</li>
+      <li>Ogni volta il percorso è diverso: persone, luoghi, stagioni e scelte cambiano.</li>
+      <li>Nessuna risposta ti umilia: se non è la migliore, ti spieghiamo perché.</li>
+      <li>Puoi toccare le scelte oppure premere i tasti 1, 2, 3 o 4.</li>
+    </ul>
+    <button id="btn-inizia" class="bottone" type="button">Comincia</button>
+    <blockquote class="citazione">
+      <p id="cit-testo"></p>
+      <footer id="cit-fonte"></footer>
+    </blockquote>
+    <p class="nota">Personaggi e luoghi sono immaginari. Il gioco salva solo, sul tuo dispositivo, quali storie hai già visto, per proporti storie nuove; non invia nulla e non ti traccia.
+      <button id="btn-azzera" class="testuale" type="button">Dimentica le storie già viste</button> <span id="azzera-msg" role="status"></span></p>
+  </section>
+
+  <section id="game" class="schermata" hidden aria-label="Partita">
+    <div class="stato">
+      <p id="progresso" class="stato-voce">Episodio 1 di 8</p>
+      <p id="fiducia" class="stato-voce">Fiducia nel paese: 0</p>
+    </div>
+    <div class="barra" aria-hidden="true"><div id="barra-riempi" class="barra-riempi"></div></div>
+    <figure id="scena" class="scena" aria-hidden="true"></figure>
+    <article class="episodio">
+      <h2 id="ep-titolo" tabindex="-1"></h2>
+      <p id="ep-quando" class="quando"></p>
+      <div id="ep-ritorno" class="ritorno" hidden></div>
+      <p id="ep-testo" class="testo"></p>
+      <p id="ep-scelta-titolo" class="chiedi">Che cosa fai?</p>
+      <div id="scelte" class="scelte" role="group" aria-labelledby="ep-scelta-titolo"></div>
+      <div id="esito" class="esito" aria-live="polite"></div>
+    </article>
+  </section>
+
+  <section id="end" class="schermata" hidden aria-labelledby="fine-titolo">
+    <h2 id="fine-titolo" tabindex="-1">Fine della partita</h2>
+    <p id="fine-punti" class="lead"></p>
+    <p id="fine-msg"></p>
+    <h3>Le opere che hai incontrato</h3>
+    <ul id="fine-opere" class="fine-opere"></ul>
+    <p>Queste storie sono inventate, ma i gesti sono veri: ascoltare, accompagnare, dare da mangiare, stare vicino. Alla Misericordia di Ariccia li fanno i volontari, e non servono capacità speciali: la formazione si fa insieme.</p>
+    <p><a class="bottone bottone-giallo" href="/diventa-volontario/">Diventa volontario</a></p>
+    <p><button id="btn-ancora" class="bottone bottone-secondario" type="button">Gioca di nuovo, con storie diverse</button></p>
+    <p class="nota">Le 14 opere di misericordia (sette corporali e sette spirituali) sono elencate nel Compendio del Catechismo della Chiesa Cattolica; il Catechismo ne parla al n. 2447. Fonti in FONTI.md.</p>
+  </section>
+
+</main>
+
+<footer class="piede">
+  <p><a href="/">Torna al sito della Misericordia di Ariccia</a></p>
+</footer>
+
+<script src="dati.js"></script>
+<script src="gioco.js"></script>
+</body>
+</html>
