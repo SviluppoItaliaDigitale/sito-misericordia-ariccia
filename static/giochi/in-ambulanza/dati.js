@@ -98,7 +98,7 @@
       problemi: [{ t: 'Mancano i fogli di servizio.', blocca: '', grave: false, fix: 'Prendi una copia dalla sede', min: 2 }] }
   ];
 
-  /* Passaggi dell'igienizzazione, nell'ordine in cui vanno fatti (ordine generale e prudente). */
+  /* Passaggi dell'igienizzazione in un ordine generale di buona pratica (non da una fonte letta: vedi FONTI.md). Il gioco non toglie punti per l'ordine. */
   DATI.IGIENE = [
     'Indossa i guanti monouso',
     'Togli rifiuti e materiali monouso usati',

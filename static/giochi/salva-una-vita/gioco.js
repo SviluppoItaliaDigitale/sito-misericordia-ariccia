@@ -724,17 +724,19 @@
       window.setTimeout(function () { luce.classList.remove("on"); }, 150);
       bip();
     }
-    stato.audioStop = function () { if (lampo) { window.clearInterval(lampo); lampo = null; } };
+    var cd = null;
+    stato.audioStop = function () { if (lampo) { window.clearInterval(lampo); lampo = null; } if (cd) { window.clearInterval(cd); cd = null; } };
 
     vai.addEventListener("click", function () {
       vai.disabled = true;
       var c = 3;
       vai.textContent = String(c);
       annuncia("Tre, due, uno.");
-      var cd = window.setInterval(function () {
+      cd = window.setInterval(function () {
         c--;
         if (c > 0) { vai.textContent = String(c); return; }
         window.clearInterval(cd);
+        cd = null;
         vai.hidden = true;
         premi.hidden = false;
         attivo = true;

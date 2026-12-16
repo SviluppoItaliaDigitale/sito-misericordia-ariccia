@@ -36,4 +36,4 @@ Prima lettura: DA CORREGGERE. Applicato lo stesso giorno:
 - Persona agitata: se chi risponde sta guidando, resta vicino a lei il collega nel vano.
 - Parole: «persona con fragilità», «la dignità di una persona».
 
-**Non verificato:** l'ordine dell'igienizzazione del mezzo (guanti, rifiuti, sporco visibile, disinfezione con tempo di posa, asciugatura, via i guanti e mani) è un ordine generale di buona pratica, non preso da una fonte letta in sessione.
+**Non verificato:** l'ordine dell'igienizzazione del mezzo (guanti, rifiuti, sporco visibile, disinfezione con tempo di posa, asciugatura, via i guanti e mani) è un ordine generale di buona pratica, non preso da una fonte letta in sessione. Per questo il gioco lo presenta come «ordine di buona pratica», rimanda alla procedura scritta dell'associazione e non toglie punti per l'ordine (correzione del 16/12/2026, dopo la revisione automatica della PR #477).
