@@ -145,6 +145,10 @@ jobs:
           python3 scripts/controlli/prova_moduli.py --autotest
           python3 scripts/controlli/prova_moduli.py
 
+      # Motore dei simulatori di guida (dal 17/12/2026): identico a quello del sito della Protezione Civile di Genzano.
+      - name: Motore dei simulatori allineato alle impronte
+        run: python3 scripts/controlla-motore-castelli.py
+
       - name: Materiali per le scuole
         run: python3 scripts/controlli/prova_scuole.py
 
