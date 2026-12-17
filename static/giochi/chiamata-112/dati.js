@@ -17,7 +17,7 @@
 
   var LUOGHI = {
     casa: {
-      glifo: 'casa', tipo: 'indirizzo', esterno: false,
+      sfondo: 'casa', glifo: 'casa', tipo: 'indirizzo', esterno: false,
       scena: 'Sei in un appartamento ad Ariccia: {via}, numero {civ}, scala {scala}, {piano}.',
       giusta: 'Ad Ariccia, {via}, numero {civ}, scala {scala}, {piano}.',
       breve: 'Ariccia, {via} {civ}, scala {scala}, {piano}',
@@ -28,7 +28,7 @@
       ]
     },
     ristorante: {
-      glifo: 'casa', tipo: 'indirizzo', esterno: false,
+      sfondo: 'ristorante', glifo: 'casa', tipo: 'indirizzo', esterno: false,
       scena: 'Sei in un ristorante ad Ariccia, in {via}, numero {civ}. L\'ingresso è sotto un\'insegna verde.',
       giusta: 'Ad Ariccia, in un ristorante, {via}, numero {civ}. L\'ingresso ha un\'insegna verde.',
       breve: 'Ariccia, ristorante in {via} {civ}',
@@ -39,7 +39,7 @@
       ]
     },
     festa: {
-      glifo: 'casa', tipo: 'indirizzo', esterno: false,
+      sfondo: 'giardino', glifo: 'casa', tipo: 'indirizzo', esterno: false,
       scena: 'Sei a una festa nel giardino di una casa ad Ariccia: {via}, numero {civ}. Il cancello è verde.',
       giusta: 'Ad Ariccia, {via}, numero {civ}, in un giardino con il cancello verde.',
       breve: 'Ariccia, giardino in {via} {civ}',
@@ -50,7 +50,7 @@
       ]
     },
     piazza: {
-      glifo: 'edificio', tipo: 'punto', esterno: true,
+      sfondo: 'piazza', glifo: 'edificio', tipo: 'punto', esterno: true,
       scena: 'Sei ad Ariccia, in piazza di Corte, davanti al Palazzo Chigi e di fronte alla chiesa.',
       giusta: 'Ad Ariccia, in piazza di Corte, davanti al Palazzo Chigi, di fronte alla chiesa.',
       breve: 'Ariccia, piazza di Corte, davanti al Palazzo Chigi',
@@ -59,7 +59,7 @@
       pericolo: null
     },
     parco: {
-      glifo: 'albero', tipo: 'punto', esterno: true,
+      sfondo: 'parco', glifo: 'albero', tipo: 'punto', esterno: true,
       scena: 'Sei ad Ariccia, al Parco Chigi, vicino all\'ingresso.',
       giusta: 'Ad Ariccia, al Parco Chigi, vicino all\'ingresso.',
       breve: 'Ariccia, Parco Chigi, vicino all\'ingresso',
@@ -68,7 +68,7 @@
       pericolo: null
     },
     santuario: {
-      glifo: 'edificio', tipo: 'punto', esterno: true,
+      sfondo: 'parrocchia', glifo: 'edificio', tipo: 'punto', esterno: true,
       scena: 'Sei ad Ariccia, nel piazzale del Santuario di Galloro.',
       giusta: 'Ad Ariccia, nel piazzale del Santuario di Galloro.',
       breve: 'Ariccia, piazzale del Santuario di Galloro',
@@ -77,7 +77,7 @@
       pericolo: null
     },
     strada: {
-      glifo: 'strada', tipo: 'punto', esterno: true,
+      sfondo: 'fermata', glifo: 'strada', tipo: 'punto', esterno: true,
       scena: 'Sei ad Ariccia, sulla via Appia Nuova, vicino a una fermata dell\'autobus. Passano auto.',
       giusta: 'Ad Ariccia, sulla via Appia Nuova, vicino a una fermata dell\'autobus.',
       breve: 'Ariccia, via Appia Nuova, vicino a una fermata dell\'autobus',
@@ -86,7 +86,7 @@
       pericolo: 'Siamo vicini alla strada e passano auto.'
     },
     laghi: {
-      glifo: 'strada', tipo: 'punto', esterno: true,
+      sfondo: 'distributore', glifo: 'strada', tipo: 'punto', esterno: true,
       scena: 'Sei ad Ariccia, sulla via dei Laghi, vicino a un distributore di carburante. Passano auto.',
       giusta: 'Ad Ariccia, sulla via dei Laghi, vicino a un distributore di carburante.',
       breve: 'Ariccia, via dei Laghi, vicino a un distributore di carburante',
@@ -95,7 +95,7 @@
       pericolo: 'Siamo vicini alla strada e passano auto.'
     },
     parcheggio: {
-      glifo: 'negozio', tipo: 'punto', esterno: true,
+      sfondo: 'parcheggio', glifo: 'negozio', tipo: 'punto', esterno: true,
       scena: 'Sei ad Ariccia, nel parcheggio di un supermercato, vicino all\'ingresso e ai carrelli.',
       giusta: 'Ad Ariccia, nel parcheggio del supermercato, vicino all\'ingresso e ai carrelli.',
       breve: 'Ariccia, parcheggio del supermercato, vicino all\'ingresso',
@@ -104,7 +104,7 @@
       pericolo: 'Nel parcheggio passano auto che manovrano.'
     },
     campo: {
-      glifo: 'campo', tipo: 'punto', esterno: true,
+      sfondo: 'campo', glifo: 'campo', tipo: 'punto', esterno: true,
       scena: 'Sei ad Ariccia, al campo sportivo comunale, vicino all\'ingresso lato parcheggio.',
       giusta: 'Ad Ariccia, al campo sportivo comunale, vicino all\'ingresso lato parcheggio.',
       breve: 'Ariccia, campo sportivo comunale, ingresso lato parcheggio',

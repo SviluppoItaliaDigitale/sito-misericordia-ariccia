@@ -208,57 +208,19 @@
   /* ----------------------------- Illustrazioni ----------------------------- */
   var C = { cielo: "#DCEBFA", suolo: "#C3D3E6", blu: "#003F85", az: "#009FE3", giallo: "#FCEB0C", muro: "#EEF3F9", pelle: "#E3B48D", bianco: "#FFFFFF", verde: "#1E7B4D" };
 
-  function decoro(id) {
-    var s = "";
-    switch (id) {
-      case "piazza":
-        s += '<rect x="20" y="40" width="110" height="100" fill="#E7D9C3"/><rect x="270" y="30" width="110" height="110" fill="#D8C7AE"/>';
-        s += '<rect x="35" y="55" width="16" height="22" fill="#6E8DB1"/><rect x="65" y="55" width="16" height="22" fill="#6E8DB1"/><rect x="295" y="48" width="16" height="22" fill="#6E8DB1"/><rect x="335" y="48" width="16" height="22" fill="#6E8DB1"/>';
-        s += '<ellipse cx="200" cy="118" rx="30" ry="9" fill="#9FB4CC"/><rect x="196" y="92" width="8" height="26" fill="#9FB4CC"/>';
-        break;
-      case "palestra":
-        s += '<rect x="0" y="30" width="400" height="110" fill="#E8EEF5"/>';
-        for (var k = 0; k < 7; k++) { s += '<rect x="' + (30 + k * 50) + '" y="30" width="5" height="110" fill="#B79A6C"/>'; }
-        s += '<rect x="30" y="60" width="310" height="4" fill="#B79A6C"/><rect x="30" y="95" width="310" height="4" fill="#B79A6C"/>';
-        break;
-      case "ufficio":
-        s += '<rect x="0" y="30" width="400" height="110" fill="#EAF0F7"/><rect x="40" y="95" width="120" height="8" fill="#8C9FB8"/><rect x="50" y="103" width="6" height="35" fill="#8C9FB8"/><rect x="144" y="103" width="6" height="35" fill="#8C9FB8"/><rect x="70" y="68" width="50" height="28" rx="2" fill="#27456E"/>';
-        s += '<rect x="290" y="50" width="70" height="50" fill="#BFD4EC"/>';
-        break;
-      case "mercato":
-        s += '<rect x="30" y="60" width="140" height="14" fill="#003F85"/><rect x="45" y="74" width="110" height="12" fill="#FCEB0C"/><rect x="36" y="86" width="5" height="54" fill="#7C8CA3"/><rect x="159" y="86" width="5" height="54" fill="#7C8CA3"/>';
-        s += '<rect x="240" y="60" width="130" height="14" fill="#009FE3"/><rect x="252" y="74" width="106" height="12" fill="#FFFFFF"/><rect x="246" y="86" width="5" height="54" fill="#7C8CA3"/><rect x="360" y="86" width="5" height="54" fill="#7C8CA3"/>';
-        break;
-      case "casa":
-        s += '<rect x="0" y="30" width="400" height="110" fill="#F2EEE6"/><rect x="40" y="90" width="120" height="40" rx="6" fill="#587CA5"/><rect x="40" y="75" width="120" height="20" rx="6" fill="#6C8EB5"/><rect x="290" y="45" width="60" height="50" fill="#BFD4EC"/>';
-        break;
-      case "camera":
-        s += '<rect x="0" y="30" width="400" height="110" fill="#F2EEE6"/><rect x="100" y="112" width="200" height="22" rx="4" fill="#587CA5"/><rect x="100" y="98" width="200" height="14" rx="4" fill="#E7EEF7"/><rect x="100" y="90" width="26" height="22" rx="6" fill="#FFFFFF"/><rect x="320" y="45" width="50" height="50" fill="#BFD4EC"/>';
-        break;
-      case "campo":
-        s += '<rect x="0" y="40" width="400" height="100" fill="#5E9F6E"/><rect x="40" y="70" width="6" height="50" fill="#FFFFFF"/><rect x="40" y="70" width="46" height="5" fill="#FFFFFF"/><rect x="340" y="70" width="6" height="50" fill="#FFFFFF"/><rect x="300" y="70" width="46" height="5" fill="#FFFFFF"/>';
-        break;
-      case "bar":
-        s += '<rect x="0" y="30" width="400" height="110" fill="#EFE7DC"/><rect x="220" y="86" width="170" height="14" fill="#6B4E3A"/><rect x="226" y="100" width="158" height="38" fill="#8A6A52"/><rect x="40" y="52" width="80" height="40" fill="#BFD4EC"/>';
-        break;
-      case "fermata":
-        s += '<rect x="30" y="60" width="150" height="8" fill="#003F85"/><rect x="34" y="68" width="5" height="70" fill="#7C8CA3"/><rect x="171" y="68" width="5" height="70" fill="#7C8CA3"/><rect x="38" y="76" width="130" height="40" fill="#CFE3F5" opacity=".7"/><rect x="320" y="30" width="6" height="108" fill="#7C8CA3"/><rect x="304" y="30" width="38" height="26" fill="#009FE3"/>';
-        break;
-      case "supermercato":
-        s += '<rect x="0" y="30" width="400" height="110" fill="#F1F4F8"/>';
-        for (var j = 0; j < 3; j++) { s += '<rect x="' + (30 + j * 120) + '" y="60" width="90" height="76" fill="#B8C7DA"/><rect x="' + (36 + j * 120) + '" y="74" width="78" height="8" fill="#FCEB0C"/><rect x="' + (36 + j * 120) + '" y="100" width="78" height="8" fill="#009FE3"/>'; }
-        break;
-      case "parco":
-        s += '<rect x="0" y="40" width="400" height="100" fill="#7DB88C"/><rect x="60" y="68" width="8" height="40" fill="#6B4E3A"/><circle cx="64" cy="58" r="26" fill="#3F8F5A"/><rect x="330" y="68" width="8" height="40" fill="#6B4E3A"/><circle cx="334" cy="58" r="26" fill="#3F8F5A"/><rect x="250" y="102" width="70" height="6" fill="#8A6A52"/>';
-        break;
-      default: break;
-    }
-    return s;
+  // Sfondo dipinto di ogni luogo (stesso nome del campo «scena» in dati.js) e inquadratura sulla parte utile del pavimento.
+  var SFONDI = "/giochi/sfondi/";
+  // [posizione, dimensione]: alla fermata si ingrandisce il marciapiede, perché nessuna figura stia sulla strada
+  var INQUADRATURA = { fermata: ["0% 100%", "210% auto"], bar: ["35% 85%"], camera: ["60% 85%"], campo: ["50% 80%"] };
+
+  // Ombra morbida a terra, per «appoggiare» le figure sullo sfondo
+  function ombra(cx, cy, rx, ry) {
+    return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="#0B1F3A" opacity=".32" filter="url(#sfuma)"/>';
   }
 
   function persona(x, y, colore) {
     // figura in piedi semplice: testa, busto, gambe
-    return '<g><circle cx="' + x + '" cy="' + (y - 52) + '" r="9" fill="' + C.pelle + '"/><rect x="' + (x - 10) + '" y="' + (y - 42) + '" width="20" height="30" rx="6" fill="' + colore + '"/><rect x="' + (x - 9) + '" y="' + (y - 12) + '" width="7" height="22" rx="3" fill="#334A6B"/><rect x="' + (x + 2) + '" y="' + (y - 12) + '" width="7" height="22" rx="3" fill="#334A6B"/></g>';
+    return ombra(x, y + 10, 17, 3.5) + '<g><circle cx="' + x + '" cy="' + (y - 52) + '" r="9" fill="' + C.pelle + '"/><rect x="' + (x - 10) + '" y="' + (y - 42) + '" width="20" height="30" rx="6" fill="' + colore + '"/><rect x="' + (x - 9) + '" y="' + (y - 12) + '" width="7" height="22" rx="3" fill="#334A6B"/><rect x="' + (x + 2) + '" y="' + (y - 12) + '" width="7" height="22" rx="3" fill="#334A6B"/></g>';
   }
 
   // Mano stilizzata con cinque dita (quattro dita e pollice), polso in (0,0); regola delle cinque dita (qualita.md, punto 10)
@@ -279,30 +241,46 @@
   function scenaSvg(sc, n, stato) {
     var luogo = sc.luogo;
     var isEst = luogo.esterno;
-    var s = '<svg viewBox="0 0 400 190" role="img" aria-label="' + descrizioneScena(sc, n) + '" xmlns="http://www.w3.org/2000/svg" focusable="false">';
-    s += '<rect width="400" height="190" fill="' + (isEst ? C.cielo : "#E8EEF5") + '"/>';
-    s += '<rect y="138" width="400" height="52" fill="' + C.suolo + '"/>';
-    s += decoro(luogo.scena);
-    // persona a terra (corpo, testa)
+    var s = '<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMax meet" role="img" aria-label="' + descrizioneScena(sc, n) + '" xmlns="http://www.w3.org/2000/svg" focusable="false">';
+    s += '<defs><filter id="sfuma" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>';
+    // il luogo è lo sfondo dipinto del riquadro (CSS): qui solo le figure, con le loro ombre
+    s += figure();
+    // tratteggio dal centro del torace al riquadro ingrandito: bordo bianco sotto, per leggerlo sopra lo sfondo
+    s += '<g fill="none" stroke-dasharray="3 2"><circle cx="208" cy="149" r="7" stroke="#FFFFFF" stroke-width="3.5" stroke-dasharray="none" opacity=".85"/><circle cx="208" cy="149" r="7" stroke="#003F85" stroke-width="1.5"/><line x1="214" y1="145" x2="328" y2="64" stroke="#FFFFFF" stroke-width="2.6" stroke-dasharray="none" opacity=".7"/><line x1="214" y1="145" x2="328" y2="64" stroke="#003F85" stroke-width="1.2"/></g>';
+    // aiutanti
+    if (n >= 1) { s += persona(330, 138, C.az); }
+    if (n >= 2) { s += persona(85, 138, C.giallo); }
+    if (stato === "dae") {
+      s += ombra(113, 175, 20, 3) + '<g><rect x="96" y="150" width="34" height="24" rx="4" fill="' + C.verde + '"/><rect x="104" y="157" width="18" height="10" rx="2" fill="#FFFFFF"/></g>';
+    }
+    if (isEst && stato === "pioggia") {
+      for (var r = 0; r < 26; r++) { s += '<line x1="' + (r * 16 + 5) + '" y1="' + ((r * 37) % 120) + '" x2="' + (r * 16) + '" y2="' + (((r * 37) % 120) + 12) + '" stroke="#DCEBFA" stroke-width="1.5" opacity=".9"/>'; }
+    }
+    // dettaglio: una mano sul centro del torace (più scura), l'altra sopra, palmo su palmo (vista dall'alto, due braccia)
+    s += '<g id="dettaglio-mani"><circle cx="352" cy="40" r="34" fill="#FFFFFF" stroke="#003F85" stroke-width="2"/>' + '<path d="M339 73 L343 60 L350 62 L347 73 Z" fill="' + C.blu + '"/><path d="M365 73 L361 56 L354 58 L357 73 Z" fill="' + C.az + '"/>' + mano(348, 66, 1.05, -10, false, '#C99872') + mano(355, 59, 1.05, 10, true) + '<rect x="262" y="29" width="55" height="25" rx="4" fill="#FFFFFF" stroke="#003F85" stroke-width="1"/><text x="313" y="40" text-anchor="end" font-size="7" font-weight="700" fill="#003F85"><tspan x="313" dy="0">una mano</tspan><tspan x="313" dy="9">sopra l\'altra</tspan></text></g>';
+    s += "</svg>";
+    return s;
+  }
+
+  // Persona a terra e soccorritore inginocchiato (con le ombre): usati nella scena e nella copertina
+  function figure() {
+    var s = ombra(232, 170, 86, 6) + ombra(212, 149, 30, 4);
     s += '<g id="vittima"><rect x="165" y="150" width="110" height="18" rx="8" fill="#6C85A8"/><rect x="262" y="154" width="42" height="9" rx="4" fill="#334A6B"/><circle cx="154" cy="157" r="11" fill="' + C.pelle + '"/></g>';
     // soccorritore inginocchiato; braccia dritte verso il centro del torace, mani unite (un unico gruppo)
     s += '<g id="soccorritore"><rect x="196" y="98" width="22" height="40" rx="8" fill="' + C.blu + '" transform="rotate(8 207 118)"/><circle cx="214" cy="86" r="10" fill="' + C.pelle + '"/><rect x="190" y="136" width="46" height="12" rx="5" fill="#334A6B"/>';
     // braccia dritte fino al centro del torace; le mani, piccole qui, si vedono ingrandite nel riquadro in alto a destra
     s += '<g id="braccia"><line x1="205" y1="108" x2="208" y2="146" stroke="' + C.blu + '" stroke-width="7" stroke-linecap="round"/></g></g>';
-    s += '<circle cx="208" cy="149" r="7" fill="none" stroke="#003F85" stroke-width="1.5" stroke-dasharray="3 2"/><line x1="214" y1="145" x2="328" y2="64" stroke="#003F85" stroke-width="1.2" stroke-dasharray="3 2"/>';
-    // aiutanti
-    if (n >= 1) { s += persona(330, 138, C.az); }
-    if (n >= 2) { s += persona(85, 138, C.giallo); }
-    if (stato === "dae") {
-      s += '<g><rect x="96" y="150" width="34" height="24" rx="4" fill="' + C.verde + '"/><rect x="104" y="157" width="18" height="10" rx="2" fill="#FFFFFF"/></g>';
-    }
-    if (isEst && stato === "pioggia") {
-      for (var r = 0; r < 18; r++) { s += '<line x1="' + (r * 23 + 5) + '" y1="' + ((r * 37) % 60) + '" x2="' + (r * 23) + '" y2="' + (((r * 37) % 60) + 12) + '" stroke="#5E86B5" stroke-width="1.5"/>'; }
-    }
-    // dettaglio: una mano sul centro del torace (più scura), l'altra sopra, palmo su palmo (vista dall'alto, due braccia)
-    s += '<g id="dettaglio-mani"><circle cx="352" cy="40" r="34" fill="#FFFFFF" stroke="#003F85" stroke-width="2"/>' + '<path d="M339 73 L343 60 L350 62 L347 73 Z" fill="' + C.blu + '"/><path d="M365 73 L361 56 L354 58 L357 73 Z" fill="' + C.az + '"/>' + mano(348, 66, 1.05, -10, false, '#C99872') + mano(355, 59, 1.05, 10, true) + '<text x="313" y="40" text-anchor="end" font-size="7" fill="#003F85"><tspan x="313" dy="0">una mano</tspan><tspan x="313" dy="9">sopra l\'altra</tspan></text></g>';
-    s += "</svg>";
     return s;
+  }
+
+  // Disegna la scena: sfondo dipinto del luogo (con colore di riserva in CSS), figure e didascalia
+  function mostraScena(sc, n, st) {
+    var el = $("scena");
+    el.innerHTML = scenaSvg(sc, n, st) + '<p class="didascalia">Immagine illustrativa<span class="didascalia-coda">, luogo immaginario</span></p>';
+    el.style.backgroundImage = 'url("' + SFONDI + sc.luogo.scena + '.jpg")';
+    var inq = INQUADRATURA[sc.luogo.scena] || ["50% 82%"];
+    el.style.backgroundPosition = inq[0];
+    el.style.backgroundSize = inq[1] || "cover";
   }
 
   function descrizioneScena(sc, n) {
@@ -344,17 +322,42 @@
     var sc = creaScenario();
     document.body.setAttribute("data-scenario", sc.chiave);
     stato = { sc: sc, passi: costruisciPassi(sc), idx: -1, punti: 0, max: 0, risultati: [], timer: null, ritmo: [] };
-    $("scena").innerHTML = scenaSvg(sc, numAiuti(sc), "");
+    mostraScena(sc, numAiuti(sc), "");
     mostra("game");
     prossimo();
   }
 
+  // Voce dell'HUD: etichetta piccola e numero grande (il testo letto resta «Passo 3 di 14», «Punti: 250»)
+  function voceHud(el, etichetta, numero, coda) {
+    pulisci(el);
+    el.appendChild(crea("span", "hud-etichetta", etichetta));
+    el.appendChild(document.createTextNode(" "));
+    el.appendChild(crea("span", "hud-num", String(numero)));
+    if (coda) { el.appendChild(crea("span", "hud-coda", coda)); }
+  }
+
   function aggiornaHud() {
     var n = stato.passi.length;
-    $("hud-passo").textContent = "Passo " + Math.max(1, stato.idx + 1) + " di " + n;
-    $("hud-punti").textContent = "Punti: " + stato.punti;
+    voceHud($("hud-passo"), "Passo", Math.max(1, stato.idx + 1), " di " + n);
+    voceHud($("hud-punti"), "Punti:", stato.punti);
     var p = $("hud-prog");
     p.max = n; p.value = Math.max(0, stato.idx);
+    $("hud-riempi").style.width = (Math.max(0, stato.idx) / n * 100) + "%";
+    var prima = stato.puntiMostrati || 0;
+    if (stato.punti > prima) { guadagno(stato.punti - prima); }
+    stato.puntiMostrati = stato.punti;
+  }
+
+  // «+N» che sale e svanisce accanto ai punti (solo grafica: i lettori di schermo hanno già l'esito)
+  function guadagno(n) {
+    var box = $("hud-punti");
+    var g = crea("span", "piu", "+" + n);
+    g.setAttribute("aria-hidden", "true");
+    box.appendChild(g);
+    box.classList.remove("pop");
+    void box.offsetWidth;
+    box.classList.add("pop");
+    window.setTimeout(function () { if (g.parentNode) { g.parentNode.removeChild(g); } }, 1100);
   }
 
   function prossimo() {
@@ -365,12 +368,11 @@
     var p = stato.passi[stato.idx];
     var palco = $("palco");
     pulisci(palco);
-    var scenaEl = $("scena");
     // l'immagine cambia in base alla situazione
     if (p.tipo === "ordine" || (p.tipo === "ritmo" && p.fase === 2)) {
-      scenaEl.innerHTML = scenaSvg(stato.sc, numAiuti(stato.sc), "dae");
+      mostraScena(stato.sc, numAiuti(stato.sc), "dae");
     } else if (stato.sc.luogo.esterno && p.testo && /piovigginare/.test(p.testo)) {
-      scenaEl.innerHTML = scenaSvg(stato.sc, numAiuti(stato.sc), "pioggia");
+      mostraScena(stato.sc, numAiuti(stato.sc), "pioggia");
     }
     if (p.tipo === "caso") { passoCaso(p, palco); }
     else if (p.tipo === "scelta") { passoScelta_ui(p, palco); }
@@ -401,7 +403,7 @@
       var trascorso = Date.now() - inizio;
       var resto = Math.max(0, stato.durataPasso - trascorso);
       barra.style.width = (resto / stato.durataPasso * 100) + "%";
-      testo.textContent = "Tempo: " + Math.ceil(resto / 1000) + " s";
+      voceHud(testo, "Tempo:", Math.ceil(resto / 1000), " s");
       barra.className = resto < 5000 ? "urgente" : "";
       if (resto <= 0) { window.clearInterval(stato.timer); stato.timer = null; scaduto(); }
     }, 200);
@@ -856,7 +858,7 @@
     pulisci(ul);
     stato.risultati.forEach(function (r) {
       var li = crea("li", r.ok ? "riga-ok" : "riga-no");
-      li.appendChild(crea("strong", null, (r.ok ? "Giusto: " : "Da ripassare: ") + r.titolo + "."));
+      li.appendChild(crea("strong", null, (r.ok ? "Giusto: " : "Da ripassare: ") + r.titolo + (/[.?!]$/.test(r.titolo) ? "" : ".")));
       li.appendChild(crea("span", "riga-spiega", " " + r.w));
       ul.appendChild(li);
     });
@@ -886,6 +888,8 @@
     });
     chkTempo.addEventListener("change", function () { pref.senzaTempo = chkTempo.checked; scrivi(CHIAVE_PREF, pref); });
     $("btn-inizia").addEventListener("click", inizia);
+    $("btn-inizia-copertina").addEventListener("click", inizia);
+    $("copertina-figure").innerHTML = '<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" focusable="false"><defs><filter id="sfuma-c" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>' + figure().replace(/url\(#sfuma\)/g, "url(#sfuma-c)").replace(/ id="[^"]*"/g, "") + persona(330, 138, C.az).replace(/url\(#sfuma\)/g, "url(#sfuma-c)") + "</svg>";
     $("btn-ancora").addEventListener("click", inizia);
     $("btn-esci").addEventListener("click", function () {
       if (window.confirm("Vuoi uscire dalla partita?")) { fermaTimer(); mostra("intro"); }

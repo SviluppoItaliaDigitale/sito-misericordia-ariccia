@@ -54,3 +54,7 @@ Da sottoporre al Correttore della Confraternita: i testi finali degli episodi su
 Episodi «Una coda al caldo» e «Al traguardo della corsa» corretti (IRC 2025 cap. 12 pp. 19-20, la p. 40 è sul colpo di calore da sforzo; ERC/IRC 2021 cap. 8 p. 11; Regione Lazio, Piano operativo ondate di calore 2020, p. 24, non riletto): chi lascia sola o fa ripartire una persona con segni di calore o pallida e barcollante ha ora la risposta «da rivedere»; tolto «a piccoli sorsi» nel primo episodio (nessuna fonte); aggiunti «o sdraiare, se sta per svenire» e il 112 se il presidio non c'è o la persona peggiora. Il primo episodio vale solo d'estate.
 
 Seconda lettura del medico (16/12/2026): in «Una coda al caldo» prima si guarda come sta la persona e l'acqua si dà solo se è lucida; in «Al traguardo della corsa» tolto «a piccoli sorsi». Applicato lo stesso giorno.
+
+## Immagini
+
+Sfondi: illustrazioni generate, luoghi immaginari, 17/12/2026.

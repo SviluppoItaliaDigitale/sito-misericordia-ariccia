@@ -55,6 +55,8 @@ Verifica fatta il 16/12/2026. Le sigle sono quelle usate in `dati.js`.
 
 I luoghi pubblici citati (piazza di Corte e Palazzo Chigi, Parco Chigi, Santuario di Galloro, via Appia Nuova, via dei Laghi) sono reali; gli indirizzi con numero civico sono di fantasia e le vie sono nomi comuni (via Roma, via Garibaldi ecc.). Da controllare con chi conosce Ariccia che i riferimenti dati (per esempio «chiesa di fronte al Palazzo Chigi») siano giusti.
 
+Sfondi: illustrazioni generate, luoghi immaginari, 17/12/2026.
+
 ## Revisione del medico (16/12/2026)
 
 Prima lettura: DA CORREGGERE (punti O1-O9: svenimento, colpo di calore, ustione, anafilassi, posizione laterale, chiusura della chiamata, emorragia e ferita alla testa, soffocamento, fonti). Tutti applicati il 16/12/2026; nuova istruzione «Ferita alla testa che sanguina» per la caduta con ferita alla fronte.

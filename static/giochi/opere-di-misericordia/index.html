@@ -23,8 +23,16 @@
 <main id="main">
 
   <section id="intro" class="schermata" aria-labelledby="intro-titolo">
-    <h1 id="intro-titolo">Le opere di misericordia</h1>
-    <p class="lead">Sei un giovane volontario in un paese dei Castelli Romani. Incontri persone e situazioni di ogni giorno: tocca a te scegliere come aiutare.</p>
+    <div class="copertina">
+      <figure class="cop-figura">
+        <img class="cop-img" src="/giochi/sfondi/piazza.jpg" alt="" width="1280" height="714" decoding="async" fetchpriority="high">
+        <figcaption class="cop-nota">Immagine illustrativa, luogo immaginario</figcaption>
+      </figure>
+      <div class="cop-fascia">
+        <h1 id="intro-titolo">Le opere di misericordia</h1>
+        <p class="lead">Sei un giovane volontario in un paese dei Castelli Romani. Incontri persone e situazioni di ogni giorno: tocca a te scegliere come aiutare.</p>
+      </div>
+    </div>
     <ul class="come">
       <li>Una partita dura circa dieci minuti: otto piccoli episodi.</li>
       <li>Alcune storie parlano di lutto e di malattia: se hai meno di 11 anni, gioca con un adulto.</li>
@@ -32,7 +40,7 @@
       <li>Nessuna risposta ti umilia: se non è la migliore, ti spieghiamo perché.</li>
       <li>Puoi toccare le scelte oppure premere i tasti 1, 2, 3 o 4.</li>
     </ul>
-    <button id="btn-inizia" class="bottone" type="button">Comincia</button>
+    <button id="btn-inizia" class="bottone bottone-grande" type="button">Comincia</button>
     <blockquote class="citazione">
       <p id="cit-testo"></p>
       <footer id="cit-fonte"></footer>
@@ -43,10 +51,10 @@
 
   <section id="game" class="schermata" hidden aria-label="Partita">
     <div class="stato">
-      <p id="progresso" class="stato-voce">Episodio 1 di 8</p>
-      <p id="fiducia" class="stato-voce">Fiducia nel paese: 0</p>
+      <p id="progresso" class="stato-voce hud-episodio">Episodio 1 di 8</p>
+      <p id="fiducia" class="stato-voce hud-fiducia">Fiducia nel paese: 0</p>
     </div>
-    <div class="barra" aria-hidden="true"><div id="barra-riempi" class="barra-riempi"></div></div>
+    <div class="barra" aria-hidden="true"><div id="barra-riempi" class="barra-riempi"></div><div class="barra-tacche"></div></div>
     <figure id="scena" class="scena" aria-hidden="true"></figure>
     <article class="episodio">
       <h2 id="ep-titolo" tabindex="-1"></h2>

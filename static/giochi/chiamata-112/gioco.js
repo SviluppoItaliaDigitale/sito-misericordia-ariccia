@@ -333,10 +333,15 @@
     righe.push(['Sulla persona', fatti.join(' ')]);
 
     el.scena.innerHTML = '';
+    /* Cartolina del luogo: sfondo illustrato e francobollo con il pittogramma */
+    var img = $('cartolina-img');
+    img.style.backgroundImage = s.luogo.sfondo ? 'url("/giochi/sfondi/' + s.luogo.sfondo + '.jpg")' : '';
+    var vecchio = img.querySelector('.scena-glifo');
+    if (vecchio) { img.removeChild(vecchio); }
     var g = document.createElement('div');
     g.className = 'scena-glifo';
     g.innerHTML = svgGlifo(s.luogo.glifo);
-    el.scena.appendChild(g);
+    img.appendChild(g);
     var dl = document.createElement('dl');
     righe.forEach(function (r) {
       var dt = document.createElement('dt'); dt.textContent = r[0];
@@ -348,6 +353,36 @@
 
   function pulisciScelte() { el.scelte.innerHTML = ''; }
 
+  /* ---------- Cronometro e contatori (solo presentazione, non entrano nel punteggio) ---------- */
+  var cronoTimer = null;
+  function due(n) { return (n < 10 ? '0' : '') + n; }
+  function scriviCrono() {
+    if (!st) { return; }
+    var sec = Math.floor((Date.now() - st.inizio) / 1000);
+    $('crono').textContent = due(Math.floor(sec / 60)) + ':' + due(sec % 60);
+  }
+  function avviaCrono() { fermaCrono(); scriviCrono(); cronoTimer = setInterval(scriviCrono, 1000); }
+  function fermaCrono() { if (cronoTimer) { clearInterval(cronoTimer); cronoTimer = null; } }
+  function aggiornaGiuste(conPiu) {
+    var n = st.primoTentativo.filter(function (x) { return x.ok; }).length;
+    $('giuste').textContent = String(n);
+    if (conPiu && !riduci) {
+      var piu = document.createElement('span');
+      piu.className = 'piu';
+      piu.setAttribute('aria-hidden', 'true');
+      piu.textContent = '+1';
+      $('pill-giuste').appendChild(piu);
+      setTimeout(function () { if (piu.parentNode) { piu.parentNode.removeChild(piu); } }, 950);
+    }
+  }
+  function intestazioneTelefono(sanitario) {
+    /* il numero chiamato resta sempre il 112: il passaggio alla centrale sanitaria lo fa
+       l'operatore, il cittadino non chiama un altro numero */
+    $('tel-numero').textContent = '112';
+    $('tel-sotto').textContent = sanitario ? 'Passata alla centrale sanitaria (ARES 118)' : 'Numero Unico di Emergenza';
+    el.game.classList.toggle('sanitaria', !!sanitario);
+  }
+
   function inizia() {
     var scen = nuovoScenario();
     st = {
@@ -357,6 +392,9 @@
     el.log.innerHTML = '';
     pulisciScelte();
     mostraScheda(scen);
+    intestazioneTelefono(false);
+    aggiornaGiuste(false);
+    avviaCrono();
     mostra('game');
     squillo();
     riga('op', 'Linea', 'Chiamata in corso al 112…').classList.add('sistema');
@@ -366,12 +404,14 @@
   function aggiornaAvanzamento() {
     var tot = st.passi.length;
     el.avanza.textContent = 'Domanda ' + Math.min(st.i + 1, tot) + ' di ' + tot;
+    $('barra-riemp').style.width = Math.round(st.i / tot * 100) + '%';
   }
 
   function vaiPasso() {
     if (st.i >= st.passi.length) { return fineChiamata(); }
     var p = st.passi[st.i];
     aggiornaAvanzamento();
+    intestazioneTelefono(p.sanitario);
     var r = riga('op', nomeOp(p), p.op);
     p.riga = r;
     p.sbagliate = 0;
@@ -407,7 +447,7 @@
     riga('tu', 'Tu', o.t);
     if (o.ok) {
       beep(880, 0.15);
-      if (p.sbagliate === 0) { st.primoTentativo.push({ chiave: p.chiave, cat: p.cat, ok: true }); }
+      if (p.sbagliate === 0) { st.primoTentativo.push({ chiave: p.chiave, cat: p.cat, ok: true }); aggiornaGiuste(true); }
       st.tempi.push(dt);
       pulisciScelte();
       var n = nota('ok', 'Giusto.', p.perche + fonteBreve(p.f));
@@ -491,6 +531,7 @@
       st.ordinePunti = frazione;
       st.tempi.push(Date.now() - st.t0);
       st.primoTentativo.push({ chiave: 'ordine', cat: 'ord', ok: giuste === p.passi.length });
+      aggiornaGiuste(giuste === p.passi.length);
       riga('tu', 'Tu', scelti.map(function (x, j) { return (j + 1) + '. ' + x.t; }).join(' '));
       if (giuste === p.passi.length) { beep(880, 0.15); } else { beep(220, 0.25, 'square'); }
       var testo = (giuste === p.passi.length ? 'Ordine giusto. ' : 'Hai messo in ordine giusto ' + giuste + ' passi su ' + p.passi.length + '. L\'ordine corretto: ' +
@@ -521,6 +562,8 @@
     el.scelte.setAttribute('aria-label', 'Fine della chiamata');
     el.scelte.appendChild(b);
     el.avanza.textContent = 'Chiamata conclusa';
+    $('barra-riemp').style.width = '100%';
+    fermaCrono(); scriviCrono();
     b.focus({ preventScroll: true });
     scorri(b);
   }
@@ -544,6 +587,23 @@
     };
   }
 
+  /* Il numero grande sale da 0 al punteggio (spento con «riduci movimento») */
+  function contaSu(r) {
+    if (riduci) { return; }
+    var t0 = null, durata = 700;
+    var num = $('punteggio');
+    num.textContent = '0';
+    function passo(ts) {
+      if (t0 === null) { t0 = ts; }
+      var f = Math.min(1, (ts - t0) / durata);
+      var e = 1 - Math.pow(1 - f, 3);
+      num.textContent = String(Math.round(r.totale * e));
+      $('b-compl').value = r.compl * e; $('b-ord').value = r.ord * e; $('b-tempo').value = r.tempo * e;
+      if (f < 1) { window.requestAnimationFrame(passo); }
+    }
+    window.requestAnimationFrame(passo);
+  }
+
   function giudizio(t) {
     if (t >= 85) { return 'Chiamata ottima'; }
     if (t >= 65) { return 'Buona chiamata'; }
@@ -554,6 +614,7 @@
   function mostraRisultato() {
     var r = calcola();
     $('punteggio').textContent = String(r.totale);
+    contaSu(r);
     $('giudizio').textContent = giudizio(r.totale);
     $('m-compl').textContent = r.compl + ' su 50 (' + r.compOk + ' risposte giuste al primo colpo su ' + r.compTot + ')';
     $('m-ord').textContent = r.ord + ' su 25';
@@ -593,7 +654,7 @@
   /* ---------- Collegamenti ---------- */
   $('btn-inizia').addEventListener('click', inizia);
   $('btn-ancora').addEventListener('click', inizia);
-  $('btn-esci').addEventListener('click', function () { mostra('intro'); });
+  $('btn-esci').addEventListener('click', function () { fermaCrono(); mostra('intro'); });
   el.suoniBtn.addEventListener('click', commutaSuoni);
   el.suoniGioco.addEventListener('click', commutaSuoni);
   aggiornaSuoni();

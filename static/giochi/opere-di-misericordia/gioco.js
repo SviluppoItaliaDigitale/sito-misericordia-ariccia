@@ -106,7 +106,7 @@
     var pelle = PELLI[h % PELLI.length];
     var veste = tu ? GIALLO : VESTI[(h >> 3) % VESTI.length];
     var capelli = (p.k === 'anziano') ? '#e9edf2' : CAPELLI[(h >> 5) % CAPELLI.length];
-    var g = el('g', { transform: 'translate(' + x + ',134) scale(' + s + ')' }, svg);
+    var g = el('g', { transform: 'translate(' + x + ',141) scale(' + (s * 0.9) + ')' }, svg);
     el('rect', { x: -8, y: -30, width: 7, height: 30, rx: 2, fill: '#2d3748' }, g);
     el('rect', { x: 1, y: -30, width: 7, height: 30, rx: 2, fill: '#2d3748' }, g);
     el('line', { x1: -11, y1: -58, x2: -15, y2: -34, stroke: veste, 'stroke-width': 7, 'stroke-linecap': 'round' }, g);
@@ -124,135 +124,42 @@
     }
   }
 
-  function albero(svg, x, stagione, sera) {
-    el('rect', { x: x - 3, y: 82, width: 6, height: 32, fill: sera ? '#4a3a2c' : '#7a5a3a' }, svg);
-    if (stagione === 'inverno') {
-      el('path', { d: 'M' + x + ',90 L' + (x - 14) + ',70 M' + x + ',86 L' + (x + 15) + ',68 M' + x + ',96 L' + (x - 12) + ',84', stroke: '#7a5a3a', 'stroke-width': 3, 'stroke-linecap': 'round', fill: 'none' }, svg);
-      return;
-    }
-    var col = { primavera: '#7cc27a', estate: '#3f9a54', autunno: '#c9a400' }[stagione];
-    el('circle', { cx: x, cy: 72, r: 20, fill: col }, svg);
-    el('circle', { cx: x - 13, cy: 82, r: 14, fill: col }, svg);
-    el('circle', { cx: x + 13, cy: 82, r: 14, fill: col }, svg);
-    if (stagione === 'primavera') { el('circle', { cx: x + 4, cy: 66, r: 3, fill: '#ffffff' }, svg); el('circle', { cx: x - 10, cy: 80, r: 3, fill: '#ffffff' }, svg); }
-  }
-
+  /* La scena: sfondo dipinto del luogo (CSS, classe luogo-NOME), due veli di colore per stagione e momento,
+     personaggi vettoriali con ombra a terra, didascalia su fascia piena. Il viewBox e largo 400: sui telefoni
+     il riquadro e piu stretto e si tagliano i lati, dove non c'e nessuno. */
   function scena(contenitore, luogo, stagione, momento, personaggi) {
     contenitore.textContent = '';
-    var sera = momento === 'sera';
-    var svg = el('svg', { viewBox: '0 0 320 150', 'aria-hidden': 'true', focusable: 'false', preserveAspectRatio: 'xMidYMid slice' });
-    var cielo = { mattina: '#cfe9f7', pomeriggio: '#b9dff4', sera: '#3d5a8c' }[momento];
-    el('rect', { x: 0, y: 0, width: 320, height: 150, fill: cielo }, svg);
-    if (sera) {
-      el('circle', { cx: 270, cy: 28, r: 11, fill: '#f4f1de' }, svg);
-      el('circle', { cx: 60, cy: 20, r: 1.5, fill: '#fff' }, svg);
-      el('circle', { cx: 120, cy: 34, r: 1.5, fill: '#fff' }, svg);
-      el('circle', { cx: 200, cy: 16, r: 1.5, fill: '#fff' }, svg);
-    } else {
-      el('circle', { cx: momento === 'mattina' ? 270 : 60, cy: 28, r: 14, fill: GIALLO }, svg);
-    }
-    var terra = { primavera: '#9ccf8e', estate: '#7fb36d', autunno: '#d2c27a', inverno: '#e7eef5' }[stagione];
-    if (sera) { terra = { primavera: '#5f8d5a', estate: '#4f7d4a', autunno: '#8e8451', inverno: '#a9b6c6' }[stagione]; }
-    var mur = sera ? '#2f4570' : '#d3e0ee';
-    var mur2 = sera ? '#243759' : '#b9cde2';
-    var fin = sera ? GIALLO : '#8fb2d6';
-    var i, x;
-
-    if (luogo === 'piazza') {
-      el('rect', { x: 0, y: 40, width: 90, height: 72, fill: mur }, svg);
-      el('rect', { x: 230, y: 30, width: 90, height: 82, fill: mur2 }, svg);
-      for (i = 0; i < 3; i++) {
-        el('rect', { x: 14 + i * 24, y: 54, width: 12, height: 16, fill: fin }, svg);
-        el('rect', { x: 244 + i * 24, y: 46, width: 12, height: 16, fill: fin }, svg);
-        el('rect', { x: 14 + i * 24, y: 80, width: 12, height: 16, fill: fin }, svg);
-        el('rect', { x: 244 + i * 24, y: 74, width: 12, height: 16, fill: fin }, svg);
-      }
-    } else if (luogo === 'portici') {
-      el('rect', { x: 0, y: 36, width: 320, height: 76, fill: mur }, svg);
-      for (i = 0; i < 5; i++) {
-        x = 18 + i * 62;
-        el('path', { d: 'M' + x + ',112 V76 a22,22 0 0 1 44,0 V112 Z', fill: sera ? '#16233f' : '#6f8bb0' }, svg);
-      }
-      el('rect', { x: 0, y: 30, width: 320, height: 8, fill: mur2 }, svg);
-    } else if (luogo === 'mercato') {
-      for (i = 0; i < 3; i++) {
-        x = 14 + i * 100;
-        el('rect', { x: x + 4, y: 60, width: 4, height: 52, fill: '#5d6b7a' }, svg);
-        el('rect', { x: x + 72, y: 60, width: 4, height: 52, fill: '#5d6b7a' }, svg);
-        for (var s = 0; s < 4; s++) {
-          el('rect', { x: x + s * 20, y: 50, width: 20, height: 16, fill: (s % 2 === 0) ? BLU : '#ffffff' }, svg);
-        }
-        el('rect', { x: x + 8, y: 88, width: 64, height: 24, fill: sera ? '#6b5236' : '#b99a74' }, svg);
-        el('circle', { cx: x + 22, cy: 86, r: 5, fill: '#2e7d4f' }, svg);
-        el('circle', { cx: x + 38, cy: 86, r: 5, fill: GIALLO }, svg);
-        el('circle', { cx: x + 54, cy: 86, r: 5, fill: '#3f9a54' }, svg);
-      }
-    } else if (luogo === 'scuola') {
-      el('rect', { x: 36, y: 36, width: 248, height: 8, fill: mur2 }, svg);
-      el('rect', { x: 40, y: 44, width: 240, height: 68, fill: mur }, svg);
-      for (i = 0; i < 6; i++) {
-        if (i === 2 || i === 3) { continue; }
-        el('rect', { x: 52 + i * 38, y: 54, width: 18, height: 18, fill: fin }, svg);
-        el('rect', { x: 52 + i * 38, y: 84, width: 18, height: 18, fill: fin }, svg);
-      }
-      el('rect', { x: 148, y: 80, width: 24, height: 32, fill: BLU }, svg);
-    } else if (luogo === 'parrocchia') {
-      el('rect', { x: 50, y: 66, width: 140, height: 46, fill: mur }, svg);
-      el('polygon', { points: '44,66 120,34 196,66', fill: mur2 }, svg);
-      el('path', { d: 'M108,112 V92 a12,12 0 0 1 24,0 V112 Z', fill: BLU }, svg);
-      el('rect', { x: 210, y: 36, width: 36, height: 76, fill: mur2 }, svg);
-      el('path', { d: 'M221,66 V56 a7,7 0 0 1 14,0 V66 Z', fill: sera ? '#16233f' : '#6f8bb0' }, svg);
-      el('polygon', { points: '206,36 228,14 250,36', fill: mur }, svg);
-      el('line', { x1: 228, y1: 14, x2: 228, y2: 4, stroke: mur2, 'stroke-width': 2 }, svg);
-      el('line', { x1: 224, y1: 8, x2: 232, y2: 8, stroke: mur2, 'stroke-width': 2 }, svg);
-    } else if (luogo === 'sede') {
-      el('rect', { x: 30, y: 46, width: 260, height: 66, fill: mur }, svg);
-      el('rect', { x: 90, y: 50, width: 140, height: 18, fill: BLU }, svg);
-      var t = el('text', { x: 160, y: 63, 'text-anchor': 'middle', fill: '#ffffff', 'font-size': 10, 'font-family': 'Montserrat, sans-serif', 'font-weight': 600 }, svg);
-      t.textContent = 'Misericordia di Ariccia';
-      el('rect', { x: 148, y: 80, width: 24, height: 32, fill: BLU }, svg);
-      for (i = 0; i < 2; i++) {
-        el('rect', { x: 50 + i * 40, y: 80, width: 20, height: 18, fill: fin }, svg);
-        el('rect', { x: 210 + i * 40, y: 80, width: 20, height: 18, fill: fin }, svg);
-      }
-    } else if (luogo === 'casariposo') {
-      el('rect', { x: 20, y: 56, width: 200, height: 56, fill: mur }, svg);
-      el('rect', { x: 14, y: 50, width: 212, height: 8, fill: mur2 }, svg);
-      for (i = 0; i < 5; i++) { el('rect', { x: 32 + i * 38, y: 70, width: 20, height: 18, fill: fin }, svg); }
-      el('rect', { x: 100, y: 88, width: 20, height: 24, fill: BLU }, svg);
-      el('rect', { x: 240, y: 98, width: 50, height: 6, fill: '#7a5a3a' }, svg);
-      el('rect', { x: 244, y: 104, width: 4, height: 10, fill: '#7a5a3a' }, svg);
-      el('rect', { x: 282, y: 104, width: 4, height: 10, fill: '#7a5a3a' }, svg);
-    } else { /* stazione */
-      el('rect', { x: 0, y: 40, width: 320, height: 6, fill: mur2 }, svg);
-      el('rect', { x: 36, y: 62, width: 200, height: 44, rx: 8, fill: sera ? '#c9d6e6' : '#f3f6fa' }, svg);
-      el('rect', { x: 36, y: 86, width: 200, height: 6, fill: BLU }, svg);
-      for (i = 0; i < 6; i++) { el('rect', { x: 48 + i * 31, y: 68, width: 20, height: 14, fill: sera ? GIALLO : '#8fb2d6' }, svg); }
-      el('rect', { x: 276, y: 56, width: 4, height: 58, fill: '#5d6b7a' }, svg);
-      el('circle', { cx: 278, cy: 54, r: 10, fill: '#ffffff', stroke: BLU, 'stroke-width': 2 }, svg);
-      el('line', { x1: 278, y1: 54, x2: 278, y2: 48, stroke: BLU, 'stroke-width': 1.5 }, svg);
-      el('line', { x1: 278, y1: 54, x2: 283, y2: 56, stroke: BLU, 'stroke-width': 1.5 }, svg);
-    }
-
-    el('rect', { x: 0, y: 112, width: 320, height: 38, fill: luogo === 'stazione' ? '#98a6b5' : terra }, svg);
-    if (luogo === 'piazza') {
-      el('ellipse', { cx: 160, cy: 112, rx: 34, ry: 7, fill: '#9db7d1' }, svg);
-      el('rect', { x: 157, y: 88, width: 6, height: 24, fill: '#9db7d1' }, svg);
-      el('ellipse', { cx: 160, cy: 88, rx: 16, ry: 4, fill: '#b7cde2' }, svg);
-      el('path', { d: 'M160,86 Q148,76 144,98 M160,86 Q172,76 176,98', stroke: AZZ, 'stroke-width': 2, fill: 'none' }, svg);
-    }
-    if (luogo === 'scuola' || luogo === 'parrocchia' || luogo === 'mercato' || luogo === 'casariposo') {
-      albero(svg, luogo === 'casariposo' ? 262 : (luogo === 'mercato' ? 306 : 20), stagione, sera);
-    }
-    if (stagione === 'inverno' && luogo !== 'stazione') {
-      el('ellipse', { cx: 80, cy: 132, rx: 30, ry: 3, fill: '#ffffff', opacity: 0.8 }, svg);
-    }
-
-    figura(svg, 62, { n: 'Tu', k: 'ragazzo' }, true);
-    for (i = 0; i < personaggi.length; i++) {
-      figura(svg, 150 + i * 70, personaggi[i], false);
-    }
-    contenitore.appendChild(svg);
+    contenitore.className = 'scena luogo-' + luogo + ' stagione-' + stagione + ' momento-' + momento;
+    var quadro = document.createElement('div');
+    quadro.className = 'quadro';
+    var v1 = document.createElement('div'); v1.className = 'velo velo-stagione';
+    var v2 = document.createElement('div'); v2.className = 'velo velo-momento';
+    quadro.appendChild(v1); quadro.appendChild(v2);
+    var svg = el('svg', { viewBox: '0 0 400 150', 'class': 'figure', 'aria-hidden': 'true', focusable: 'false', preserveAspectRatio: 'xMidYMax slice' });
+    var defs = el('defs', {}, svg);
+    var gr = el('radialGradient', { id: 'ombra-terra' }, defs);
+    el('stop', { offset: '0', 'stop-color': '#0b1a33', 'stop-opacity': '0.55' }, gr);
+    el('stop', { offset: '1', 'stop-color': '#0b1a33', 'stop-opacity': '0' }, gr);
+    /* Posizioni sul pavimento dello sfondo; alla stazione tutti sulla banchina, lontano dai binari. */
+    var xs = luogo === 'stazione' ? (personaggi.length > 1 ? [84, 136, 184] : [96, 168])
+      : (personaggi.length > 1 ? [118, 214, 280] : [118, 236]);
+    var i;
+    xs.slice(0, personaggi.length + 1).forEach(function (x, n) {
+      var s = n === 0 ? 0.92 : ({ adulto: 1, anziano: 0.94, ragazzo: 0.82, bimbo: 0.58 }[personaggi[n - 1].k] || 1);
+      el('ellipse', { cx: x, cy: 141, rx: 24 * s, ry: 4.5 * s, fill: 'url(#ombra-terra)' }, svg);
+    });
+    figura(svg, xs[0], { n: 'Tu', k: 'ragazzo' }, true);
+    for (i = 0; i < personaggi.length && i < 2; i++) { figura(svg, xs[i + 1], personaggi[i], false); }
+    quadro.appendChild(svg);
+    contenitore.appendChild(quadro);
+    var cap = document.createElement('figcaption');
+    cap.className = 'didascalia';
+    var targa = document.createElement('span'); targa.className = 'targa';
+    targa.textContent = D.luoghi[luogo] ? D.luoghi[luogo].nome : '';
+    var nota = document.createElement('span'); nota.className = 'nota-img';
+    nota.textContent = 'Immagini illustrative, luoghi immaginari';
+    cap.appendChild(targa); cap.appendChild(nota);
+    contenitore.appendChild(cap);
   }
 
   /* ---------- Scelta degli episodi di una partita ---------- */
@@ -348,8 +255,33 @@
     return e;
   }
 
+  /* HUD: episodio e fiducia con numeri grandi; "+N" che sale quando la fiducia cresce. */
+  function hud(id, etichetta, numero, coda) {
+    var n = $(id);
+    svuota(n);
+    n.appendChild(crea('span', 'hud-et', etichetta + ' '));
+    n.appendChild(crea('span', 'hud-num', String(numero)));
+    if (coda) { n.appendChild(crea('span', 'hud-coda', ' ' + coda)); }
+  }
+  var fiduciaMostrata = 0;
+  function mostraFiducia(valore) {
+    hud('fiducia', 'Fiducia nel paese:', valore);
+    var box = $('fiducia');
+    if (valore > fiduciaMostrata) {
+      box.classList.remove('cresce');
+      void box.offsetWidth;
+      box.classList.add('cresce');
+      var piu = crea('span', 'piu', '+' + (valore - fiduciaMostrata));
+      piu.setAttribute('aria-hidden', 'true');
+      box.appendChild(piu);
+      window.setTimeout(function () { if (piu.parentNode) { piu.parentNode.removeChild(piu); } }, 1300);
+    }
+    fiduciaMostrata = valore;
+  }
+
   function inizia() {
     partita = nuovaPartita();
+    fiduciaMostrata = 0;
     mostra('game');
     prossimo();
   }
@@ -362,9 +294,9 @@
     partita.corrente = c;
     if (partita.viste.indexOf(ep.id) < 0) { partita.viste.push(ep.id); scriviViste(partita.viste); }
 
-    $('progresso').textContent = 'Episodio ' + (partita.i + 1) + ' di ' + partita.episodi.length;
+    hud('progresso', 'Episodio', partita.i + 1, 'di ' + partita.episodi.length);
     $('barra-riempi').style.width = Math.round((partita.i / partita.episodi.length) * 100) + '%';
-    $('fiducia').textContent = 'Fiducia nel paese: ' + partita.fiducia;
+    mostraFiducia(partita.fiducia);
     scena($('scena'), c.luogoId, c.stagione, c.momento, c.persone);
 
     var titolo = $('ep-titolo');
@@ -378,7 +310,7 @@
       rit.appendChild(crea('p', 'rit-etichetta', 'Qualche giorno dopo'));
       rit.appendChild(crea('p', '', r.testo));
       partita.fiducia += 1;
-      $('fiducia').textContent = 'Fiducia nel paese: ' + partita.fiducia;
+      mostraFiducia(partita.fiducia);
       rit.hidden = false;
     } else { rit.hidden = true; }
 
@@ -400,7 +332,9 @@
     var es = $('esito');
     svuota(es);
     inAttesa = true;
-    titolo.focus();
+    /* Il fuoco va al titolo senza far scorrere la pagina: si riparte dall'alto, con la scena in vista. */
+    window.scrollTo(0, 0);
+    try { titolo.focus({ preventScroll: true }); } catch (e) { titolo.focus(); }
   }
 
   function etichetta(v) {
@@ -420,7 +354,7 @@
     }
     partita.esiti.push({ opera: ep.opera, v: voce.v, titolo: ep.titolo });
 
-    $('fiducia').textContent = 'Fiducia nel paese: ' + partita.fiducia;
+    mostraFiducia(partita.fiducia);
     $('scelte').hidden = true;
     $('ep-scelta-titolo').hidden = true;
 

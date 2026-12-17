@@ -29,14 +29,23 @@
 
   <!-- Schermata 1: introduzione -->
   <section id="intro" aria-labelledby="titolo-intro">
-    <div class="intro-griglia">
-      <div class="intro-testo">
-        <h1 id="titolo-intro">Chiamata al 112</h1>
-        <p class="lead">Una persona sta male e chiami tu. L'operatore ti fa le domande: scegli che cosa rispondere e in che ordine. Poi la chiamata passa all'emergenza sanitaria e ti dicono come aiutare finché arrivano i soccorsi.</p>
-        <p>Ogni partita è diversa: cambiano il caso, il luogo, chi sei e quello che succede intorno a te.</p>
-        <button type="button" id="btn-inizia" class="btn urgente">Inizia la chiamata</button>
-        <p class="ausilio"><button type="button" id="btn-suoni" class="btn-testo" aria-pressed="false">Suoni: spenti</button></p>
+    <div class="copertina">
+      <div class="cop-img" aria-hidden="true"></div>
+      <p class="didascalia cop-didascalia">Immagine illustrativa, luogo immaginario</p>
+      <div class="cop-fascia">
+        <div class="cop-testo">
+          <h1 id="titolo-intro">Chiamata al 112</h1>
+          <p class="lead">Una persona sta male e chiami tu. L'operatore ti fa le domande: scegli che cosa rispondere e in che ordine. Poi la chiamata passa all'emergenza sanitaria e ti dicono come aiutare finché arrivano i soccorsi.</p>
+          <p>Ogni partita è diversa: cambiano il caso, il luogo, chi sei e quello che succede intorno a te.</p>
+          <div class="cop-azioni">
+            <button type="button" id="btn-inizia" class="btn urgente grande">Inizia la chiamata</button>
+            <button type="button" id="btn-suoni" class="btn-testo chiaro" aria-pressed="false">Suoni: spenti</button>
+          </div>
+        </div>
+        <div class="tastiera" aria-hidden="true"><span>1</span><span>1</span><span>2</span></div>
       </div>
+    </div>
+    <div class="intro-griglia">
       <aside class="intro-regole" aria-labelledby="come">
         <h2 id="come">Come si gioca</h2>
         <ol>
@@ -60,17 +69,33 @@
   <section id="game" aria-labelledby="titolo-game" hidden>
     <div class="barra">
       <h2 id="titolo-game">Chiamata in corso</h2>
-      <p id="avanzamento" class="avanzamento" aria-live="off">Domanda 1</p>
-      <button type="button" id="btn-suoni-gioco" class="btn-testo" aria-pressed="false">Suoni: spenti</button>
-      <button type="button" id="btn-esci" class="btn-testo">Esci dalla chiamata</button>
+      <div class="hud-avanz">
+        <p id="avanzamento" class="avanzamento" aria-live="off">Domanda 1</p>
+        <div class="barra-avanz" aria-hidden="true"><span id="barra-riemp"></span></div>
+      </div>
+      <p class="pill-giuste" id="pill-giuste"><span id="giuste" class="num-hud">0</span> giuste al primo colpo</p>
+      <div class="barra-comandi">
+        <button type="button" id="btn-suoni-gioco" class="btn-testo" aria-pressed="false">Suoni: spenti</button>
+        <button type="button" id="btn-esci" class="btn-testo">Esci dalla chiamata</button>
+      </div>
     </div>
     <div class="campo">
       <aside class="scheda" aria-labelledby="titolo-scheda">
-        <h3 id="titolo-scheda">La tua scheda</h3>
-        <div id="scena"></div>
+        <div class="cartolina-img" id="cartolina-img">
+          <p class="didascalia">Immagine illustrativa</p>
+        </div>
+        <div class="cartolina-corpo">
+          <h3 id="titolo-scheda">La tua scheda</h3>
+          <div id="scena"></div>
+        </div>
       </aside>
       <div class="telefonata">
-        <div id="log" class="log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Trascrizione della telefonata"></div>
+        <div class="tel-testa">
+          <span class="spia" aria-hidden="true"></span>
+          <p class="tel-chi"><strong id="tel-numero">112</strong> <span id="tel-sotto">Numero Unico di Emergenza</span></p>
+          <p class="tel-tempo"><span class="tel-tempo-et">Tempo di chiamata</span> <span id="crono" class="crono">00:00</span></p>
+        </div>
+        <div id="log" class="log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Trascrizione della telefonata" tabindex="0"></div>
         <div id="scelte" class="scelte" role="group" aria-label="Le tue risposte"></div>
       </div>
     </div>

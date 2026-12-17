@@ -84,6 +84,16 @@
   }
   function nome(id) { return id === 'sede' ? 'la sede' : D.LUOGHI[id].nome; }
   function nomeBreve(id) { return D.LUOGHI[id].breve; }
+  /* «dalla sede», «da Genzano di Roma», «dall'Ospedale dei Castelli»; «alla sede», «a Nemi», «all'Ospedale…» */
+  function prep(id, base) {
+    if (id === 'sede') return base + 'lla sede';
+    return (D.LUOGHI[id].tipo === 'ospedale' ? base + 'll\'' : base + ' ') + D.LUOGHI[id].nome;
+  }
+  /* «Sei in sede», «Sei a Genzano di Roma», «Sei all'Ospedale dei Castelli» */
+  function dovesei(id) {
+    if (id === 'sede') return 'in sede';
+    return (D.LUOGHI[id].tipo === 'ospedale' ? 'all\'' : 'a ') + D.LUOGHI[id].nome;
+  }
   function contiene(arr, x) { return arr.indexOf(x) >= 0; }
   function interseca(a, b) { return a.some(function (x) { return contiene(b, x); }); }
 
@@ -325,11 +335,57 @@
     ['s', 'p', 'c'].forEach(function (a) {
       var m = media(S.punti[a]);
       $('h-' + a).textContent = m === null ? '–' : String(m);
+      aggIndicatore(a, m);
     });
+    aggScena();
+  }
+
+  /* ---------- presentazione: indicatori, scena, icone (solo grafica) ---------- */
+  var HUD_PREC = {};
+  function aggIndicatore(a, m) {
+    var barra = $('hb-' + a);
+    if (barra) {
+      barra.style.width = (m === null ? 0 : m) + '%';
+      barra.className = m === null ? '' : m >= 70 ? 'alto' : m >= 45 ? 'medio' : 'basso';
+    }
+    var prima = HUD_PREC[a];
+    HUD_PREC[a] = m;
+    if (prima === undefined || m === null || prima === m) { return; }
+    var box = $('pt-' + a);
+    if (!box) { return; }
+    var d = prima === null ? null : m - prima;
+    var f = h('span', { cl: 'delta' + (d !== null && d < 0 ? ' giu' : ''), 'aria-hidden': 'true',
+      tx: d === null ? String(m) : (d > 0 ? '+' + d : '\u2212' + Math.abs(d)) });
+    box.appendChild(f);
+    window.setTimeout(function () { if (f.parentNode) { f.parentNode.removeChild(f); } }, 1300);
+    box.className = 'punto';
+    void box.offsetWidth;
+    box.className = 'punto pulsa';
+  }
+  var SCENA_DI = { check: 'sede', igiene: 'sede', ripristino: 'sede', lista: 'parcheggio', dettaglio: 'parcheggio', blocco: 'parcheggio', viaggio: 'strada' };
+  function aggScena() {
+    var sc = $('scena');
+    if (!sc || !S) { return; }
+    var l = SCENA_DI[S.modo] || 'sede';
+    if (sc.getAttribute('data-luogo') !== l) { sc.setAttribute('data-luogo', l); }
+  }
+  var ICONA_METEO = { sereno: 'i-sereno', pioggia: 'i-pioggia', nebbia: 'i-nebbia' };
+  function icona(id, cl) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', cl);
+    svg.setAttribute('viewBox', '0 0 32 32');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    var u = document.createElementNS(NS, 'use');
+    u.setAttribute('href', '#' + id);
+    svg.appendChild(u);
+    return svg;
   }
   function titolo(t) {
     var e = $('t-fase');
     e.textContent = t;
+    aggScena();
     fuoco(e);
     annuncia(t);
   }
@@ -439,15 +495,21 @@
       modo: 'check', ripr: {}, chiusuraAvvisata: false
     };
     D.DOTAZIONI.forEach(function (d) { S.stG[d.id] = { stato: 'nuovo' }; });
+    HUD_PREC = {};
     if (!ADJ) { costruisciGrafo(); }
     costruisciMappa();
     mostra('game');
     var meteo = t.meteo;
     var tr = t.trafficoDesc.map(function (x) { return x.testo; }).join('; ');
     svuota($('briefing'));
-    $('briefing').appendChild(h('span', null, [
-      h('strong', { tx: 'Turno n. ' + n + '. ' }),
-      'Meteo: ' + meteo.nome.toLowerCase() + '. ' + meteo.nota + ' Traffico oggi: ' + tr + '.'
+    $('briefing').appendChild(h('p', { cl: 'boll-tit' }, [h('strong', { tx: 'Turno n. ' + n + '. ' }), 'Bollettino']));
+    $('briefing').appendChild(h('p', { cl: 'boll-voce boll-meteo-' + meteo.id }, [
+      icona(ICONA_METEO[meteo.id] || 'i-sereno', 'boll-ic'),
+      h('span', null, [h('strong', { tx: 'Meteo: ' + meteo.nome.toLowerCase() + '. ' }), meteo.nota])
+    ]));
+    $('briefing').appendChild(h('p', { cl: 'boll-voce boll-traffico' }, [
+      icona('i-cono', 'boll-ic'),
+      h('span', null, [h('strong', { tx: 'Traffico oggi: ' }), tr + '.'])
     ]));
     aggHud();
     faseCheck();
@@ -481,10 +543,13 @@
     var b = document.querySelector('.voce[data-id="' + d.id + '"]');
     if (!b) { return; }
     var st = S.stG[d.id].stato;
-    b.className = 'voce ' + ST_CL[st];
+    var prima = b.getAttribute('data-st');
+    b.className = 'voce ' + ST_CL[st] + (prima && prima !== st ? ' cambia' : '');
+    b.setAttribute('data-st', st);
     svuota(b);
-    b.appendChild(h('span', { cl: 'st', tx: ST_TESTO[st] }));
-    b.appendChild(document.createTextNode(d.nome));
+    b.appendChild(icona('i-' + d.id, 'voce-ic'));
+    b.appendChild(h('span', { cl: 'voce-nome', tx: d.nome }));
+    b.appendChild(h('span', { cl: 'st st-' + st, tx: ST_TESTO[st] }));
   }
   function apriVoce(d) {
     var bs = document.querySelectorAll('.voce');
@@ -638,7 +703,7 @@
     svuota(box);
     aggHud();
     box.appendChild(h('p', { cl: 'stato-riga' }, [
-      h('strong', { tx: 'Sei a ' + (S.pos === 'sede' ? 'la sede' : nome(S.pos)) + '. ' }),
+      h('strong', { tx: 'Sei ' + dovesei(S.pos) + '. ' }),
       'Sono le ' + fmt(S.clock) + '. Carburante ' + Math.round(S.fuel) + '%.'
     ]));
 
@@ -729,7 +794,7 @@
     function opzionePerc(id, titolo2, p) {
       var b = h('button', { type: 'button', cl: 'perc', 'data-s': id, 'aria-pressed': 'false' }, [
         h('strong', { tx: titolo2 }), h('br'),
-        document.createTextNode(viaTesto(p) + ', circa ' + p.min + ' min fino a ' + (ritiro ? 'il ritiro' : 'destinazione') + (p.traff ? ' (con rallentamenti)' : ''))
+        document.createTextNode(viaTesto(p) + ', circa ' + p.min + ' min ' + (ritiro ? 'fino al ritiro' : 'fino a destinazione') + (p.traff ? ' (con rallentamenti)' : ''))
       ]);
       clic(b, function () { S.strat = id; disegna(); });
       pc.appendChild(b);
@@ -884,7 +949,7 @@
     var q = v.q;
     var p = percorso(leg.da, leg.a, v.strat);
     aggMappa(leg.da, leg.a, p.nodi);
-    diario('Parti da ' + (leg.da === 'sede' ? 'la sede' : nome(leg.da)) + ' verso ' + nome(leg.a) + ', ' + viaTesto(p) + '. Tempo previsto: ' + p.min + ' minuti.');
+    diario('Parti ' + prep(leg.da, 'da') + ' verso ' + nome(leg.a) + ', ' + viaTesto(p) + '. Tempo previsto: ' + p.min + ' minuti.');
 
     /* imprevisti e decisioni del viaggio */
     var lista = [];
@@ -917,7 +982,7 @@
       S.clock += tempo;
       S.pos = leg.a;
       aggMappa(leg.da, leg.a, p.nodi);
-      diario('Arrivi a ' + nome(leg.a) + ' alle ' + fmt(S.clock) + ' (' + tempo + ' minuti).');
+      diario('Arrivi ' + prep(leg.a, 'a') + ' alle ' + fmt(S.clock) + ' (' + tempo + ' minuti).');
       arrivo(v, leg);
     });
   }

@@ -47,6 +47,7 @@ Data di verifica delle fonti: **16/12/2026** (lette in sessione).
 - **Ventilazioni**: il gioco non le insegna (fatto 13). Il rapporto 30:2 per chi è addestrato è nelle linee guida, ma qui non compare.
 - **Guanti**: non mostrati, perché il gioco ritrae un cittadino laico, non un soccorso organizzato; nella linea guida non c'è un obbligo di guanti per il laico.
 - **Illustrazioni**: disegni schematici fatti a mano nel codice. Le mani del soccorritore sono mostrate in un riquadro ingrandito: una mano sopra l'altra sul centro del torace, ognuna con quattro dita e il pollice (funzione `mano()` in `gioco.js`; regola delle cinque dita, controllata sul fotogramma ingrandito il 16/12/2026). Le figure dei passanti non hanno braccia disegnate.
+- Sfondi: illustrazioni generate, luoghi immaginari, 17/12/2026.
 
 ## Cosa non c'è, di proposito
 
