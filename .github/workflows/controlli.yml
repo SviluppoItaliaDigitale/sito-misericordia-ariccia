@@ -147,7 +147,10 @@ jobs:
 
       # Motore dei simulatori di guida (dal 17/12/2026): identico a quello del sito della Protezione Civile di Genzano.
       - name: Motore dei simulatori allineato alle impronte
-        run: python3 scripts/controlla-motore-castelli.py
+        # --gemello: confronta anche con il sito della Protezione Civile (ramo con lo stesso nome, se c'è, altrimenti main).
+        env:
+          RAMO: ${{ github.head_ref || github.ref_name }}
+        run: python3 scripts/controlla-motore-castelli.py --gemello "$RAMO"
 
       # Simulatori della Misericordia (dal 17/12/2026): turni sempre risolvibili, testi degli errori completi, partite vinte dal pilota automatico.
       - name: Simulatori, prova sui semi
