@@ -11,7 +11,7 @@ Modalità «Servizio» del motore comune dei simulatori (`../motore-castelli/`).
 
 ## Che cosa è provvisorio
 - Misure, masse e prestazioni dei mezzi sono stime di gioco.
-- La livrea del Doblò è provvisoria. Nessuna targa, nessun marchio di aziende; il logo della Misericordia è solo il file originale del sito.
+- Le livree sono ricopiate dalle foto pubblicate dalla Misericordia (inaugurazione del 13/06/2026 e altre), senza i marchi degli sponsor. Nessuna targa, nessun marchio di aziende; il logo della Misericordia è solo il file originale del sito.
 - Soglie di comfort e pesi del punteggio sono regole di gioco dichiarate.
 - Indirizzi privati, strutture non ospedaliere e persone sono di fantasia; gli ospedali sono quelli veri del mondo di gioco.
 - Procedure di servizio (aggancio della carrozzina, consegna al reparto, ricevuta): da confermare con la Misericordia.

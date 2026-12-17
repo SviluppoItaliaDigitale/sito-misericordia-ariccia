@@ -1,17 +1,17 @@
 {
- "_nota": "Mezzi veri della Misericordia di Ariccia (parco indicato da Alessandro il 17/12/2026). Misure e masse sono STIME DI GIOCO dei modelli, non rilevate dai libretti. Nessuna targa, nessuna marca di aziende; logo nazionale solo come file originale del sito.",
- "provvisorio": true,
+ "_nota": "Mezzi veri della Misericordia di Ariccia (parco indicato da Alessandro il 17/12/2026). Livree ricopiate dalle foto pubblicate dall'associazione (inaugurazione del 13/06/2026 e altre), senza i marchi degli sponsor. Misure e masse sono STIME DI GIOCO dei modelli, non rilevate dai libretti. Nessuna targa; logo nazionale solo come file originale del sito.",
+ "provvisorio": false,
  "mezzi": [
   {
    "id": "ambulanza-1",
    "famiglia": "ambulanza",
-   "nome": "Ambulanza 1 (Fiat Ducato, tipo A)",
+   "nome": "Ambulanza 1 (Volkswagen Transporter, tipo A)",
    "sagoma": "ambulanza",
    "luci_blu": true,
    "dae": true,
-   "lunghezza": 5.9,
-   "larghezza": 2.05,
-   "altezza": 2.5,
+   "lunghezza": 5.3,
+   "larghezza": 1.9,
+   "altezza": 2.4,
    "massa_kg": 3500,
    "cg_altezza_m": 1.15,
    "cg_altezza_carico_m": 1.2,
@@ -29,14 +29,9 @@
     "paraurti": "#4a4f55",
     "fasce": [
      {
-      "y0": 0.14,
-      "y1": 0.3,
-      "colore": "#efe3a6"
-     },
-     {
-      "y0": 0.44,
-      "y1": 0.55,
-      "colore": "#ee5a1a"
+      "y0": 0.4,
+      "y1": 0.5,
+      "colore": "#f08a24"
      }
     ],
     "scritte": [],
@@ -44,21 +39,26 @@
      "u": 0.12,
      "v": 0.78,
      "dim": 0.09,
-     "colore": "#35a5d8"
+     "colore": "#2f8fe0"
     },
     "porte": [
      0.62,
      0.7
     ],
+    "frontale": {
+     "testo": "AMBULANZA",
+     "colore": "#d62020",
+     "v": 0.44
+    },
     "logo": {
      "file": "../../../img/loghi/mise-triangolo.png",
-     "u": 0.43,
-     "v": 0.76,
-     "h": 0.5,
+     "u": 0.73,
+     "v": 0.27,
+     "h": 0.26,
      "sfondo": "#f4f5f6",
      "nome": {
       "testo": "Misericordia di Ariccia",
-      "h": 0.11,
+      "h": 0.1,
       "colore": "#003F85"
      }
     }
@@ -182,25 +182,37 @@
    "guado_max_m": 0.2,
    "trazione": "anteriore",
    "livrea": {
-    "base": "#a4a7ab",
-    "tetto": "#a4a7ab",
-    "paraurti": "#55514e",
+    "base": "#8f9397",
+    "tetto": "#8f9397",
+    "paraurti": "#3b3d40",
     "porte": [
      0.4,
      0.62
+    ],
+    "fasce": [
+     {
+      "y0": 0.4,
+      "y1": 0.44,
+      "colore": "#FCEB0C"
+     },
+     {
+      "y0": 0.44,
+      "y1": 0.48,
+      "colore": "#003F85"
+     }
     ]
    }
   },
   {
    "id": "doblo",
    "famiglia": "doblo",
-   "nome": "Fiat Doblò bianco con pedana (livrea provvisoria)",
+   "nome": "Fiat Doblò bianco con pedana",
    "sagoma": "monovolume",
    "luci_blu": true,
    "pedana": true,
-   "lunghezza": 4.4,
+   "lunghezza": 4.75,
    "larghezza": 1.83,
-   "altezza": 1.85,
+   "altezza": 2.1,
    "massa_kg": 1950,
    "cg_altezza_m": 0.75,
    "cg_altezza_carico_m": 0.8,
@@ -213,31 +225,94 @@
    "guado_max_m": 0.2,
    "trazione": "anteriore",
    "livrea": {
-    "base": "#f2f3f4",
+    "base": "#f2f2f2",
     "tetto": "#ffffff",
-    "paraurti": "#c9ced3",
-    "fasce": [
-     {
-      "y0": 0.4,
-      "y1": 0.44,
-      "colore": "#003F85"
-     },
-     {
-      "y0": 0.44,
-      "y1": 0.47,
-      "colore": "#FCEB0C"
-     }
-    ],
+    "paraurti": "#2b2d30",
     "porte": [
      0.4,
      0.62
+    ],
+    "fasce": [
+     {
+      "y0": 0.84,
+      "y1": 0.95,
+      "colore": "#1f5fc0"
+     }
+    ],
+    "visiera": {
+     "colore": "#1f5fc0",
+     "quota": 0.32
+    },
+    "onde": [
+     {
+      "u0": 0.02,
+      "u1": 0.76,
+      "v0": 0.37,
+      "v1": 0.44,
+      "sale": 0.07,
+      "colore": "#e2502f"
+     },
+     {
+      "u0": 0.02,
+      "u1": 0.76,
+      "v0": 0.3,
+      "v1": 0.37,
+      "sale": 0.07,
+      "colore": "#8dc449"
+     }
+    ],
+    "cerchi": [
+     {
+      "u": 0.45,
+      "v": 0.24,
+      "r": 0.05,
+      "colore": "#f2b8c6"
+     },
+     {
+      "u": 0.5,
+      "v": 0.2,
+      "r": 0.04,
+      "colore": "#bfe3f2"
+     },
+     {
+      "u": 0.55,
+      "v": 0.25,
+      "r": 0.035,
+      "colore": "#f7e39a"
+     }
+    ],
+    "carrozzina": {
+     "u": 0.51,
+     "v": 0.48,
+     "dim": 0.13,
+     "colore": "#1f5fb4"
+    }
+   },
+   "vetri": [
+    [
+     0.12,
+     0.34,
+     0.55,
+     0.78
+    ],
+    [
+     0.4,
+     0.62,
+     0.55,
+     0.78
+    ],
+    [
+     0.66,
+     0.74,
+     0.57,
+     0.76
     ]
-   }
+   ]
   },
   {
    "id": "punto",
    "famiglia": "punto",
-   "nome": "Fiat Punto bianca (servizi sociali)",
+   "nome": "Fiat Punto grigia (servizi sociali)",
    "sagoma": "berlina",
    "luci_blu": true,
    "lunghezza": 4.06,
@@ -255,41 +330,46 @@
    "guado_max_m": 0.2,
    "trazione": "anteriore",
    "livrea": {
-    "base": "#f4f5f6",
-    "tetto": "#f4f5f6",
-    "paraurti": "#c9ced3",
-    "fasce": [
-     {
-      "y0": 0.33,
-      "y1": 0.37,
-      "colore": "#003F85"
-     },
-     {
-      "y0": 0.37,
-      "y1": 0.4,
-      "colore": "#FCEB0C"
-     }
-    ],
-    "riquadri_neutri": [
-     {
-      "u0": 0.36,
-      "u1": 0.5,
-      "v0": 0.42,
-      "v1": 0.55,
-      "colore": "#e3e5e8"
-     },
-     {
-      "u0": 0.54,
-      "u1": 0.66,
-      "v0": 0.42,
-      "v1": 0.55,
-      "colore": "#e3e5e8"
-     }
-    ],
+    "base": "#a9b0b8",
+    "tetto": "#a9b0b8",
+    "paraurti": "#3a3d40",
     "porte": [
      0.34,
      0.52
-    ]
+    ],
+    "strisce": [
+     {
+      "u": 0.05,
+      "larg": 0.035,
+      "colore": "#FCEB0C",
+      "y0": 0.3,
+      "y1": 0.62,
+      "inclina": 0.1
+     },
+     {
+      "u": 0.095,
+      "larg": 0.035,
+      "colore": "#003F85",
+      "y0": 0.3,
+      "y1": 0.62,
+      "inclina": 0.1
+     },
+     {
+      "u": 0.14,
+      "larg": 0.035,
+      "colore": "#FCEB0C",
+      "y0": 0.3,
+      "y1": 0.62,
+      "inclina": 0.1
+     }
+    ],
+    "logo": {
+     "file": "../../../img/loghi/mise-triangolo.png",
+     "u": 0.6,
+     "v": 0.48,
+     "h": 0.24,
+     "sfondo": "#a9b0b8"
+    }
    }
   }
  ]
