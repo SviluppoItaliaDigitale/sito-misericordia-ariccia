@@ -1,0 +1,153 @@
+{
+ "_nota": "Combinazioni valide di meteo e ora SOLO da questa tabella. Effetti segnaposto.",
+ "meteo": {
+  "sereno": {
+   "nome": "Sereno",
+   "nebbia_m": 0,
+   "pioggia": 0,
+   "neve": 0,
+   "vento": 0.1,
+   "visibilita": 1.0,
+   "luce": 1.0
+  },
+  "pioggia": {
+   "nome": "Pioggia",
+   "nebbia_m": 700,
+   "pioggia": 1,
+   "neve": 0,
+   "vento": 0.35,
+   "visibilita": 0.75,
+   "luce": 0.75
+  },
+  "nebbia": {
+   "nome": "Nebbia",
+   "nebbia_m": 130,
+   "pioggia": 0,
+   "neve": 0,
+   "vento": 0.05,
+   "visibilita": 0.35,
+   "luce": 0.85
+  },
+  "neve": {
+   "nome": "Neve",
+   "nebbia_m": 320,
+   "pioggia": 0,
+   "neve": 1,
+   "vento": 0.25,
+   "visibilita": 0.55,
+   "luce": 0.9
+  },
+  "vento": {
+   "nome": "Vento",
+   "nebbia_m": 0,
+   "pioggia": 0,
+   "neve": 0,
+   "vento": 1.0,
+   "visibilita": 0.95,
+   "luce": 1.0
+  }
+ },
+ "ore": {
+  "giorno": {
+   "nome": "Giorno",
+   "cielo": "#9cc8ea",
+   "luce": 1.0,
+   "sole": [
+    0.5,
+    0.8,
+    0.3
+   ],
+   "colore_sole": "#fff4d8",
+   "fari": false
+  },
+  "tramonto": {
+   "nome": "Tramonto",
+   "cielo": "#e0a070",
+   "luce": 0.65,
+   "sole": [
+    0.9,
+    0.25,
+    0.2
+   ],
+   "colore_sole": "#ffb070",
+   "fari": false
+  },
+  "notte": {
+   "nome": "Notte",
+   "cielo": "#0e1830",
+   "luce": 0.28,
+   "sole": [
+    -0.4,
+    0.5,
+    0.2
+   ],
+   "colore_sole": "#7f95c8",
+   "fari": true
+  }
+ },
+ "combinazioni": [
+  {
+   "meteo": "sereno",
+   "ore": [
+    "giorno",
+    "tramonto",
+    "notte"
+   ],
+   "peso": 4
+  },
+  {
+   "meteo": "pioggia",
+   "ore": [
+    "giorno",
+    "tramonto",
+    "notte"
+   ],
+   "peso": 2
+  },
+  {
+   "meteo": "nebbia",
+   "ore": [
+    "giorno",
+    "notte"
+   ],
+   "peso": 1
+  },
+  {
+   "meteo": "neve",
+   "ore": [
+    "giorno",
+    "notte"
+   ],
+   "peso": 1
+  },
+  {
+   "meteo": "vento",
+   "ore": [
+    "giorno",
+    "tramonto"
+   ],
+   "peso": 1
+  }
+ ],
+ "superficie_effettiva": {
+  "pioggia": {
+   "asfalto": "bagnato",
+   "vicolo": "bagnato",
+   "sterrato": "fango",
+   "erba": "fango"
+  },
+  "neve": {
+   "asfalto": "neve",
+   "vicolo": "neve",
+   "sterrato": "neve",
+   "erba": "neve"
+  },
+  "neve_notte": {
+   "asfalto": "ghiaccio",
+   "vicolo": "ghiaccio",
+   "sterrato": "neve",
+   "erba": "neve"
+  }
+ },
+ "vento_laterale_ms2": 0.9
+}

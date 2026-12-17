@@ -1,0 +1,8 @@
+/* prova.css: impaginazione della sola pagina di prova. */
+html, body { margin: 0; height: 100%; background: #101820; color: #fff; font-family: Montserrat, Arial, sans-serif; }
+.prova { display: flex; flex-direction: column; }
+.prova-testa { padding: 4px 10px; background: #003F85; }
+.prova-testa h1 { margin: 0; font-size: 15px; }
+.prova-testa p { margin: 0; font-size: 12px; }
+.prova main { flex: 1 1 auto; position: relative; min-height: 0; }
+@media (max-height: 420px) { .prova-testa p { display: none; } }

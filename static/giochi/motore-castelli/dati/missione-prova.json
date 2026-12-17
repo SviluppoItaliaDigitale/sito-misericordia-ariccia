@@ -1,0 +1,109 @@
+{
+ "_nota": "MISSIONE DI PROVA. Testi, luoghi e numeri sono segnaposto marcati PROVA: i contenuti veri arrivano dagli esperti e dalle modalita (Misericordia, Protezione Civile) in file separati.",
+ "id": "prova-1",
+ "nome": "PROVA: tragitto da A a B",
+ "provvisoria": true,
+ "mezzo": "ambulanza-prova",
+ "partenza": {
+  "punto": "sede-misericordia"
+ },
+ "meteo": {
+  "scelta": "seme"
+ },
+ "carico_a_bordo": 0.6,
+ "tempo": {
+  "velocita_media_ms": 9.0,
+  "margine": 1.5,
+  "minimo_s": 120
+ },
+ "obiettivi": [
+  {
+   "id": "prelievo",
+   "tipo": "sosta",
+   "punto": "prelievo-prova",
+   "raggio": 16,
+   "azione": "carico",
+   "durata_s": 3,
+   "testo_hud": "PROVA: raggiungi il punto di prelievo",
+   "passeggero_dopo": true,
+   "risposta_attesa": "sul_posto"
+  },
+  {
+   "id": "consegna",
+   "tipo": "sosta",
+   "punto": "ospedale-castelli",
+   "raggio": 18,
+   "azione": "scarico",
+   "durata_s": 3,
+   "testo_hud": "PROVA: porta la persona alla destinazione",
+   "passeggero_dopo": false,
+   "risposta_attesa": "sul_posto"
+  }
+ ],
+ "messaggi": {
+  "m-inizio": {
+   "chiamato": "Servizio Uno",
+   "chiamante": "Sala radio",
+   "corpo": "PROVA. Servizio di prova: ritirare la persona in [via di prova] e portarla al presidio [PROVA]. Mezzo assegnato, cambio.",
+   "attesa": "ricevuto",
+   "chiusura": "Ricevuto Servizio Uno, buon lavoro, chiudo."
+  },
+  "m-aggiornamento": {
+   "chiamato": "Servizio Uno",
+   "chiamante": "Sala radio",
+   "corpo": "PROVA. Ingresso principale chiuso per lavori, accesso dal lato [PROVA]. Proseguite, cambio.",
+   "attesa": "ricevuto",
+   "chiusura": "Ricevuto, chiudo."
+  }
+ },
+ "eventi": [
+  {
+   "id": "e-inizio",
+   "quando": {
+    "tipo": "inizio"
+   },
+   "azioni": [
+    {
+     "tipo": "radio",
+     "msg": "m-inizio"
+    }
+   ]
+  },
+  {
+   "id": "e-agg",
+   "quando": {
+    "tipo": "obiettivo_completato",
+    "id": "prelievo"
+   },
+   "azioni": [
+    {
+     "tipo": "radio",
+     "msg": "m-aggiornamento"
+    }
+   ]
+  }
+ ],
+ "zone": [
+  {
+   "tipo": "fumo",
+   "punto": "zona-fumo-prova",
+   "raggio": 24
+  },
+  {
+   "tipo": "acqua",
+   "punto": "zona-acqua-prova",
+   "raggio": 20,
+   "profondita": 0.8
+  }
+ ],
+ "strade_chiuse": 1,
+ "azioni_punteggio": [
+  "prelievo",
+  "consegna"
+ ],
+ "esito": {
+  "mezzo_giusto": true
+ },
+ "urgenteConsentito": false,
+ "_nota_urgente": "urgenteConsentito: false = servizio programmato o rientro; sirena/lampeggiante accesi generano l'errore A4. Per la PC si abilita con l'azione abilita_urgente dopo l'evento della sala radio."
+}

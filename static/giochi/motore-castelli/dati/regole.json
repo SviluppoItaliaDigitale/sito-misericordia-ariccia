@@ -1,0 +1,246 @@
+{
+ "_nota": "Regole di gioco del motore. Tutti i numeri sono SEGNAPOSTO di prova (stime) finche gli esperti non li confermano.",
+ "sim": {
+  "dt_max": 0.05,
+  "passo_fisico": 0.0166667
+ },
+ "qualita": {
+  "obiettivo_fps": 30,
+  "finestra_s": 1.5,
+  "soglia_scendi": 1.18,
+  "soglia_sali_ms": 21,
+  "attesa_sali_s": 8,
+  "pausa_dopo_cambio_s": 4,
+  "livelli": {
+   "bassa": {
+    "pixel_max": 0.75,
+    "ombre": false,
+    "traffico": 0.35,
+    "oggetti": 0.3,
+    "vista_m": 240,
+    "precipitazioni": 120,
+    "pedoni": 0.5
+   },
+   "media": {
+    "pixel_max": 1.25,
+    "ombre": false,
+    "traffico": 0.65,
+    "oggetti": 0.65,
+    "vista_m": 420,
+    "precipitazioni": 320,
+    "pedoni": 0.8
+   },
+   "alta": {
+    "pixel_max": 2.0,
+    "ombre": true,
+    "traffico": 1.0,
+    "oggetti": 1.0,
+    "vista_m": 650,
+    "precipitazioni": 700,
+    "pedoni": 1.0
+   }
+  },
+  "iniziale": "media",
+  "max_alberi": 3200,
+  "max_case": 700
+ },
+ "mondo": {
+  "cella_terreno_m": 26,
+  "rumore_quota_m": 2.2,
+  "alberi_ogni_m2": 230,
+  "case_passo_m": 12,
+  "dossi_per_comune": 2,
+  "altezza_strada_m": 0.06
+ },
+ "comfort": {
+  "acc_long_soglia": 2.6,
+  "acc_lat_soglia": 2.2,
+  "scossone_soglia": 2.0,
+  "guadagno": 10,
+  "recupero_s": 60,
+  "interrompe_a": 100,
+  "livelli": [
+   {
+    "fino_a": 25,
+    "etichetta": "Tranquillo"
+   },
+   {
+    "fino_a": 60,
+    "etichetta": "Un po' brusco"
+   },
+   {
+    "fino_a": 101,
+    "etichetta": "Troppo brusco"
+   }
+  ],
+  "frenata_brusca_ms2": 6.0
+ },
+ "punteggio": {
+  "pesi": {
+   "tempo": 0.3,
+   "pulizia": 0.25,
+   "comfort": 0.25,
+   "azioni": 0.2
+  },
+  "tempo": {
+   "pieno_fino_a": 0.6,
+   "minimo_a": 1.0,
+   "minimo": 40
+  },
+  "pulizia": {
+   "urto_lieve": 4,
+   "urto_forte": 10,
+   "frenata_brusca": 3,
+   "fuori_strada": 5,
+   "semaforo_rosso": 12,
+   "mancata_precedenza_soccorso": 8,
+   "mancata_precedenza_pedone": 12,
+   "sirena_non_dovuta": 6,
+   "strada_non_idonea": 5,
+   "emergenza_senza_rallentare": 12
+  },
+  "urto_forte_ms": 4.0,
+  "urto_lieve_ms": 1.2,
+  "medaglie": {
+   "bronzo": 40,
+   "argento": 65,
+   "oro": 85,
+   "oro_comfort_min": 70,
+   "oro_pulizia_min": 70
+  },
+  "medaglie_comportamento": [
+   {
+    "id": "guida-dolce",
+    "comfort_min": 85,
+    "frenate_max": 0
+   },
+   {
+    "id": "mezzo-giusto",
+    "flag": "mezzo_giusto"
+   },
+   {
+    "id": "radio-chiara",
+    "flag": "radio_completa"
+   }
+  ]
+ },
+ "tempo": {
+  "moltiplicatori": [
+   1,
+   2,
+   3,
+   5,
+   10
+  ],
+  "margine": 1.5,
+  "minimo_s": 90,
+  "con_aiuto_moltiplicatore": 0
+ },
+ "modalita": {
+  "con-aiuto": {
+   "sconfitta": false,
+   "cronometro": false,
+   "sirena": false,
+   "suggerimento": true
+  },
+  "libera": {
+   "sconfitta": true,
+   "cronometro": true,
+   "sirena": true,
+   "suggerimento": false
+  }
+ },
+ "fallimenti": {
+  "ribaltamento": true,
+  "acqua": true,
+  "fumo": true,
+  "tempo": true,
+  "comfort": true,
+  "pedone": true
+ },
+ "guida_assistita": {
+  "vel_fattore": 0.6,
+  "sterzo_rate": 1.6,
+  "limite_acc_lat": 3.2,
+  "frenata_aiuto": 1.0
+ },
+ "traffico": {
+  "raggio_spawn_min": 90,
+  "raggio_spawn_max": 210,
+  "raggio_despawn": 260,
+  "max_auto": 26,
+  "max_pedoni": 8,
+  "accel": 2.2,
+  "frenata": 5.0,
+  "distanza_minima": 4.0,
+  "lunghezza_auto": 4.1,
+  "corsia_m": 1.8,
+  "semaforo": {
+   "verde_s": 11,
+   "giallo_s": 2.5,
+   "tutto_rosso_s": 1.5,
+   "distanza_stop_m": 5,
+   "raggio_vista_m": 38
+  },
+  "cantiere": {
+   "verde_s": 9,
+   "pausa_s": 3,
+   "lunghezza_m": 22
+  },
+  "pedoni": {
+   "velocita": 1.3,
+   "attesa_min_s": 3,
+   "attesa_max_s": 9,
+   "raggio_attivo_m": 100,
+   "ogni_s": [
+    5,
+    12
+   ]
+  },
+  "bus": {
+   "sosta_s": [
+    8,
+    14
+   ]
+  },
+  "doppia_fila_per_comune": 1,
+  "soccorso": {
+   "ogni_s": [
+    50,
+    90
+   ],
+   "velocita": 14,
+   "raggio_spawn": 170,
+   "durata_s": 70,
+   "raggio_precedenza": 55,
+   "probabilita_errore": 0.1
+  },
+  "strade_chiuse_max": 2
+ },
+ "camera": {
+  "distanza": 9.5,
+  "altezza": 4.4,
+  "guarda_avanti": 7,
+  "fov": 62,
+  "fov_min": 50,
+  "fov_max": 90,
+  "alto_altezza": 70,
+  "smorzamento": 5.0,
+  "smorzamento_ridotto": 2.2,
+  "scossone": 0.12
+ },
+ "navigatore": {
+  "ricalcolo_dist_m": 28,
+  "ricalcolo_attesa_s": 1.5,
+  "freccia_avanti_m": 30
+ },
+ "ribaltato_arresto_s": 0.2,
+ "urto": {
+  "recupero_vel": 0.45,
+  "attesa_evento_s": 0.5
+ },
+ "emergenza": {
+  "vel_incrocio_ms": 4.0,
+  "_nota": "Anche con sirena e lampeggiante (deroga) si rallenta agli incroci; sopra questa velocita e un errore. Regola di gioco dichiarata."
+ }
+}

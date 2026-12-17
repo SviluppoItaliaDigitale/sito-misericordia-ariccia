@@ -1,0 +1,81 @@
+{
+ "_nota": "Parametri audio da provare all'ascolto (parere tecnico radio del 17/12/2026: sono scelte di sound design, non norme). Suoni indicativi.",
+ "volumi_predefiniti": {
+  "master": 0.8,
+  "sirena": 0.22,
+  "radio": 0.8,
+  "effetti": 0.6
+ },
+ "sirena": {
+  "indicativa": true,
+  "f1": 440,
+  "f2": 586,
+  "periodo_s": 1.1,
+  "forma": "triangle",
+  "filtro_hz": 2200,
+  "doppler": 2.5,
+  "portata_m": 140,
+  "attiva_di_default": false
+ },
+ "radio": {
+  "passa_alto_hz": 300,
+  "passa_basso_hz": 3000,
+  "q": 0.7,
+  "compressore": {
+   "soglia_db": -24,
+   "rapporto": 6,
+   "attacco_s": 0.005,
+   "rilascio_s": 0.15,
+   "ginocchio": 6
+  },
+  "saturazione": 3,
+  "rumore_db": -37,
+  "clic_s": 0.008,
+  "portante_s": 0.12,
+  "cicalino": {
+   "tipo": "singolo",
+   "f1": 1600,
+   "f2": 1000,
+   "f3": 1500,
+   "durata_s": 0.14,
+   "inviluppo_s": 0.005,
+   "livello": 0.35
+  },
+  "squelch_s": 0.18,
+  "parole_al_secondo": 2.6,
+  "voce_normalizzazione": 0.9
+ },
+ "motore": {
+  "f_min": 55,
+  "f_max": 190,
+  "livello": 0.05
+ },
+ "freni": {
+  "livello": 0.05,
+  "soglia_ms2": 4.5
+ },
+ "pioggia": {
+  "livello": 0.06,
+  "filtro_hz": 3500
+ },
+ "vento": {
+  "livello": 0.05,
+  "filtro_hz": 500
+ },
+ "dosso": {
+  "f": 70,
+  "durata_s": 0.12,
+  "livello": 0.25
+ },
+ "urto": {
+  "f": 110,
+  "durata_s": 0.18,
+  "livello": 0.3
+ },
+ "frecce": {
+  "f": 900,
+  "durata_s": 0.02,
+  "ogni_s": 0.55,
+  "livello": 0.05
+ }
+}

@@ -1,0 +1,50 @@
+[hidden] { display: none !important; }
+/* motore.css: stile dell'interfaccia dei simulatori. Nessuno stile inline nelle pagine (CSP).
+   Compatibile con browser datati: niente gap nei flex, niente aspect-ratio. Colori neutri; il rosso puro non si usa. */
+.mc-radice { position: relative; width: 100%; height: 100%; min-height: 240px; background: #1b2530; color: #fff; font-family: Montserrat, Arial, sans-serif; overflow: hidden; }
+.mc-area { position: absolute; top: 0; right: 0; bottom: 0; left: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+.mc-scena { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; }
+.mc-mini { position: absolute; top: 8px; right: 8px; width: 150px; height: 150px; border: 2px solid rgba(255,255,255,.8); border-radius: 50%; background: #9cbf72; }
+.mc-hud { position: absolute; top: 8px; left: 8px; right: 176px; display: flex; justify-content: space-between; pointer-events: none; }
+.mc-hud-sx { display: flex; align-items: center; background: rgba(0,31,66,.78); padding: 6px 10px; border-radius: 6px; margin-right: 8px; }
+.mc-hud-dx { background: rgba(0,31,66,.78); padding: 6px 10px; border-radius: 6px; min-width: 140px; font-size: 14px; }
+.mc-freccia { width: 36px; height: 36px; margin-right: 10px; background: #FCEB0C; border-radius: 50%; color: #003F85; text-align: center; font-size: 22px; line-height: 36px; }
+.mc-freccia span { display: block; }
+.mc-dest { font-size: 14px; font-weight: 600; }
+.mc-barra { height: 8px; background: rgba(255,255,255,.25); border-radius: 4px; margin: 4px 0; }
+.mc-barra-dentro { height: 100%; background: #009FE3; border-radius: 4px; width: 0; }
+.mc-bassa { position: absolute; left: 8px; bottom: 8px; background: rgba(0,31,66,.78); padding: 4px 10px; border-radius: 6px; font-size: 14px; }
+.mc-sottotitoli { position: absolute; left: 10%; right: 10%; bottom: 74px; background: rgba(0,0,0,.78); padding: 8px 12px; border-radius: 6px; font-size: 16px; text-align: center; }
+.mc-sottotitoli[hidden], .mc-annunci:empty { display: none; }
+.mc-annunci { position: absolute; left: 50%; top: 64px; transform: translateX(-50%); max-width: 70%; background: rgba(0,63,133,.92); padding: 8px 14px; border-radius: 6px; font-size: 15px; text-align: center; }
+.mc-pulsanti { position: absolute; right: 8px; bottom: 8px; display: flex; flex-wrap: wrap; justify-content: flex-end; max-width: 60%; }
+.btn { min-width: 48px; min-height: 48px; margin: 3px; padding: 8px 14px; font: 600 14px Montserrat, Arial, sans-serif; color: #fff; background: #003F85; border: 2px solid #fff; border-radius: 8px; cursor: pointer; }
+.btn:hover { background: #0a55ad; } .btn:focus { outline: 3px solid #FCEB0C; outline-offset: 2px; }
+.btn[aria-pressed="true"] { background: #FCEB0C; color: #002a5c; } .btn[disabled] { opacity: .5; cursor: default; }
+.mc-btn-azione { background: #FCEB0C; color: #002a5c; font-size: 16px; } .mc-btn-primario { background: #0a6b3c; }
+.mc-btn-piccolo { min-height: 40px; font-size: 13px; } .mc-btn-radio { text-align: left; }
+.mc-radio { position: absolute; left: 8px; bottom: 56px; width: 300px; max-width: 46%; max-height: 62%; overflow: auto; background: rgba(0,31,66,.92); padding: 8px; border-radius: 8px; font-size: 14px; }
+.mc-radio h3 { margin: 0 0 4px; font-size: 14px; } .mc-radio-log { list-style: none; margin: 0; padding: 0; max-height: 110px; overflow: auto; } .mc-radio-btn { display: flex; flex-direction: column; }
+.mc-radio[hidden], .mc-mappa-grande[hidden], .mc-guida[hidden], .mc-invito[hidden] { display: none; }
+.mc-mappa-grande { position: absolute; top: 10%; left: 10%; width: 80%; height: 80%; border: 3px solid #fff; border-radius: 8px; background: #9cbf72; }
+.mc-touch { position: absolute; left: 0; right: 0; bottom: 0; height: 0; display: none; }
+.mc-pannelli { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: none; align-items: center; justify-content: center; background: rgba(10,20,34,.6); overflow: auto; }
+.mc-pannelli.aperto { display: flex; }
+.mc-pannello { background: #fff; color: #14202e; max-width: 640px; width: 92%; max-height: 92%; overflow: auto; padding: 18px 22px; border-radius: 10px; font-size: 15px; line-height: 1.45; }
+.mc-pannello h2 { margin: 0 0 8px; color: #003F85; font-size: 20px; } .mc-pannello h3 { margin: 10px 0 2px; color: #003F85; font-size: 16px; }
+.mc-pannello p { margin: 6px 0; } .mc-nota { font-size: 13px; color: #44505e; } .mc-prova { font-weight: 700; color: #7a4b00; }
+.mc-azioni { display: flex; flex-wrap: wrap; margin-top: 12px; } .mc-esito { font-size: 17px; font-weight: 700; }
+.mc-scelte { border: 1px solid #b9c3cf; border-radius: 6px; margin: 8px 0; padding: 6px 10px; } .mc-scelte label { margin-left: 6px; }
+.mc-campo { display: flex; align-items: center; justify-content: space-between; margin: 4px 0; } .mc-campo label { margin-right: 10px; }
+.mc-pannello .btn { margin: 3px 6px 3px 0; }
+.mc-tasti { display: flex; flex-wrap: wrap; } .mc-voci { margin: 4px 0; padding-left: 18px; }
+.mc-invito { display: none; position: absolute; left: 50%; top: 96px; transform: translateX(-50%); background: rgba(0,31,66,.9); padding: 10px 14px; border-radius: 8px; text-align: center; }
+.mc-grande .mc-pannello, .mc-grande .mc-annunci, .mc-grande .mc-sottotitoli, .mc-grande .mc-radio { font-size: 120%; } .mc-grande .btn { font-size: 120%; min-height: 56px; }
+@media (max-width: 700px) {
+  .mc-mini { width: 96px; height: 96px; } .mc-hud { right: 112px; } .mc-hud-dx { display: none; }
+  .mc-pulsanti { max-width: 58%; } .mc-radio { width: 240px; max-width: 70%; bottom: 120px; }
+  .mc-touch { display: block; } .mc-tp { position: absolute; width: 64px; height: 64px; font-size: 22px; color: #fff; background: rgba(0,63,133,.65); border: 2px solid #fff; border-radius: 50%; touch-action: none; }
+  .mc-tp-sx { left: 8px; bottom: 74px; bottom: calc(70px - 0px); } .mc-tp-dx { left: 84px; bottom: 74px; } .mc-tp-acc { right: 8px; bottom: 150px; } .mc-tp-freno { right: 84px; bottom: 150px; }
+}
+@media (orientation: portrait) and (max-width: 700px) { .mc-invito { display: block; } }
+@media (prefers-reduced-motion: reduce) { .mc-radice * { transition: none !important; animation: none !important; } }

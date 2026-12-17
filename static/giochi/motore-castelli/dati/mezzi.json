@@ -1,0 +1,441 @@
+{
+ "_nota": "STIME DI PROVA, non misure. Tutti i numeri sono segnaposto di gioco (fonte dei criteri: parere del meccanico dei mezzi del 17/12/2026, valori dichiarati stime). Livree, nomi e numeri veri arrivano dagli esperti e si scrivono qui, mai nel codice.",
+ "provvisorio": true,
+ "predefiniti": {
+  "stima": true,
+  "lunghezza": 5.4,
+  "larghezza": 2.0,
+  "altezza": 2.4,
+  "passo": 3.4,
+  "massa_kg": 3200,
+  "massa_carico_kg": 400,
+  "potenza_kw": 110,
+  "vel_max_ms": 26,
+  "vel_retro_ms": 5,
+  "frenata_ms2": 8.5,
+  "resist_aria": 0.00045,
+  "sterzo_max_rad": 0.62,
+  "sterzo_vel_rif": 6.0,
+  "sterzo_rate": 3.2,
+  "cg_altezza_m": 1.1,
+  "cg_altezza_carico_m": 1.22,
+  "carreggiata_m": 1.7,
+  "aderenza": 1.0,
+  "guado_max_m": 0.3,
+  "scossone_fattore": 1.0,
+  "ribaltamento": {
+   "soglia": 0.72,
+   "guadagno": 2.2,
+   "recupero": 1.6
+  },
+  "trazione": "anteriore",
+  "accesso": {
+   "asfalto": true,
+   "bianca": true,
+   "stretta": false,
+   "vicolo": true
+  },
+  "luci_blu": false,
+  "pedana": false,
+  "livrea": {
+   "base": "#d8dde3",
+   "tetto": "#eef1f4",
+   "paraurti": "#8b939c",
+   "fasce": [],
+   "diagonali": [],
+   "scritte": [],
+   "riquadri": []
+  }
+ },
+ "mezzi": [
+  {
+   "id": "ambulanza-prova",
+   "nome": "Ambulanza di prova (PROVA)",
+   "sagoma": "furgone-alto",
+   "luci_blu": true,
+   "altezza": 2.75,
+   "massa_kg": 3300,
+   "cg_altezza_m": 1.2,
+   "cg_altezza_carico_m": 1.3,
+   "livrea": {
+    "base": "#f4f5f6",
+    "tetto": "#ffffff",
+    "paraurti": "#c9ced3",
+    "fasce": [
+     {
+      "y0": 0.4,
+      "y1": 0.52,
+      "colore": "#f08a00"
+     }
+    ],
+    "diagonali": [
+     {
+      "y0": 0.0,
+      "y1": 0.22,
+      "colore": "#f5d90a",
+      "colore2": "#1c8fd6",
+      "passo": 0.07
+     }
+    ],
+    "scritte": [
+     {
+      "testo": "PROVA",
+      "u": 0.5,
+      "v": 0.78,
+      "dim": 0.16,
+      "colore": "#003F85",
+      "lati": [
+       "sx",
+       "dx"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "furgone-pedana-prova",
+   "nome": "Furgone con pedana (PROVA, livrea provvisoria)",
+   "sagoma": "furgone-pedana",
+   "pedana": true,
+   "luci_blu": false,
+   "altezza": 2.1,
+   "massa_kg": 2100,
+   "potenza_kw": 80,
+   "vel_max_ms": 25,
+   "cg_altezza_m": 1.0,
+   "cg_altezza_carico_m": 1.1,
+   "livrea": {
+    "base": "#f2f3f4",
+    "tetto": "#ffffff",
+    "fasce": [
+     {
+      "y0": 0.36,
+      "y1": 0.46,
+      "colore": "#1c8fd6"
+     }
+    ],
+    "riquadri": [
+     {
+      "u": 0.62,
+      "v": 0.62,
+      "w": 0.22,
+      "h": 0.14,
+      "colore": "#dfe4ea"
+     }
+    ],
+    "scritte": [
+     {
+      "testo": "PROVA",
+      "u": 0.45,
+      "v": 0.74,
+      "dim": 0.13,
+      "colore": "#1c6fb5",
+      "lati": [
+       "sx",
+       "dx"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "utilitaria-prova",
+   "nome": "Utilitaria di prova (PROVA)",
+   "sagoma": "utilitaria",
+   "lunghezza": 4.0,
+   "larghezza": 1.72,
+   "altezza": 1.5,
+   "passo": 2.5,
+   "massa_kg": 1100,
+   "massa_carico_kg": 250,
+   "potenza_kw": 66,
+   "vel_max_ms": 28,
+   "frenata_ms2": 9,
+   "cg_altezza_m": 0.55,
+   "cg_altezza_carico_m": 0.58,
+   "carreggiata_m": 1.48,
+   "accesso": {
+    "asfalto": true,
+    "bianca": true,
+    "stretta": true,
+    "vicolo": true
+   },
+   "livrea": {
+    "base": "#f2f3f4",
+    "fasce": [
+     {
+      "y0": 0.34,
+      "y1": 0.4,
+      "colore": "#f2c200"
+     }
+    ],
+    "scritte": [
+     {
+      "testo": "PROVA",
+      "u": 0.5,
+      "v": 0.7,
+      "dim": 0.17,
+      "colore": "#1c6fb5",
+      "lati": [
+       "sx",
+       "dx"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pickup-prova",
+   "nome": "Pick-up 4x4 di prova (PROVA)",
+   "sagoma": "pickup",
+   "trazione": "integrale",
+   "luci_blu": true,
+   "lunghezza": 5.1,
+   "altezza": 2.0,
+   "passo": 3.1,
+   "massa_kg": 2900,
+   "massa_carico_kg": 700,
+   "potenza_kw": 120,
+   "vel_max_ms": 26,
+   "sterzo_max_rad": 0.66,
+   "cg_altezza_m": 0.95,
+   "cg_altezza_carico_m": 1.1,
+   "carreggiata_m": 1.62,
+   "guado_max_m": 0.6,
+   "aderenza": 1.12,
+   "accesso": {
+    "asfalto": true,
+    "bianca": true,
+    "stretta": true,
+    "vicolo": true
+   },
+   "livrea": {
+    "base": "#3d5a3a",
+    "tetto": "#f1f1ee",
+    "paraurti": "#2c2f2c",
+    "fasce": [],
+    "riquadri": [
+     {
+      "u": 0.72,
+      "v": 0.5,
+      "w": 0.2,
+      "h": 0.2,
+      "colore": "#e0701a"
+     }
+    ],
+    "scritte": [
+     {
+      "testo": "PROVA",
+      "u": 0.3,
+      "v": 0.7,
+      "dim": 0.15,
+      "colore": "#f4f4f4",
+      "lati": [
+       "sx",
+       "dx"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "autobotte-prova",
+   "nome": "Autobotte 4x4 di prova (PROVA)",
+   "sagoma": "camion-autobotte",
+   "trazione": "integrale",
+   "luci_blu": true,
+   "lunghezza": 8.2,
+   "larghezza": 2.5,
+   "altezza": 3.3,
+   "passo": 4.6,
+   "massa_kg": 12000,
+   "massa_carico_kg": 6000,
+   "potenza_kw": 170,
+   "vel_max_ms": 21,
+   "frenata_ms2": 6.2,
+   "resist_aria": 0.0006,
+   "sterzo_max_rad": 0.5,
+   "sterzo_vel_rif": 5.0,
+   "sterzo_rate": 2.4,
+   "cg_altezza_m": 1.55,
+   "cg_altezza_carico_m": 1.85,
+   "carreggiata_m": 2.0,
+   "guado_max_m": 0.5,
+   "scossone_fattore": 1.3,
+   "ribaltamento": {
+    "soglia": 0.62,
+    "guadagno": 2.6,
+    "recupero": 1.2
+   },
+   "accesso": {
+    "asfalto": true,
+    "bianca": true,
+    "stretta": false,
+    "vicolo": false
+   },
+   "livrea": {
+    "base": "#b3262a",
+    "tetto": "#b3262a",
+    "paraurti": "#f2f2f2",
+    "fasce": [
+     {
+      "y0": 0.1,
+      "y1": 0.2,
+      "colore": "#f2f2f2"
+     }
+    ],
+    "scritte": [
+     {
+      "testo": "PROVA",
+      "u": 0.5,
+      "v": 0.6,
+      "dim": 0.14,
+      "colore": "#f2f2f2",
+      "lati": [
+       "sx",
+       "dx"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "autobotte-pesante-prova",
+   "nome": "Autobotte pesante integrale di prova (PROVA)",
+   "sagoma": "camion-autobotte",
+   "trazione": "integrale",
+   "luci_blu": true,
+   "lunghezza": 10.0,
+   "larghezza": 2.55,
+   "altezza": 3.5,
+   "passo": 5.6,
+   "massa_kg": 16000,
+   "massa_carico_kg": 14000,
+   "potenza_kw": 200,
+   "vel_max_ms": 19.5,
+   "frenata_ms2": 5.6,
+   "resist_aria": 0.0007,
+   "sterzo_max_rad": 0.46,
+   "sterzo_vel_rif": 4.5,
+   "sterzo_rate": 2.0,
+   "cg_altezza_m": 1.7,
+   "cg_altezza_carico_m": 2.1,
+   "carreggiata_m": 2.05,
+   "guado_max_m": 0.5,
+   "scossone_fattore": 1.4,
+   "ribaltamento": {
+    "soglia": 0.58,
+    "guadagno": 2.8,
+    "recupero": 1.1
+   },
+   "accesso": {
+    "asfalto": true,
+    "bianca": false,
+    "stretta": false,
+    "vicolo": false
+   },
+   "livrea": {
+    "base": "#f4f5f6",
+    "tetto": "#f4f5f6",
+    "paraurti": "#c9ced3",
+    "fasce": [
+     {
+      "y0": 0.25,
+      "y1": 0.31,
+      "colore": "#1c4fa0"
+     }
+    ],
+    "scritte": [
+     {
+      "testo": "PROVA",
+      "u": 0.5,
+      "v": 0.62,
+      "dim": 0.13,
+      "colore": "#1c4fa0",
+      "lati": [
+       "sx",
+       "dx"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "camion-piccolo-prova",
+   "nome": "Camion piccolo di prova (PROVA)",
+   "sagoma": "camion-piccolo",
+   "luci_blu": true,
+   "lunghezza": 6.0,
+   "altezza": 2.9,
+   "passo": 3.6,
+   "massa_kg": 3400,
+   "massa_carico_kg": 1000,
+   "potenza_kw": 100,
+   "vel_max_ms": 24,
+   "cg_altezza_m": 1.2,
+   "cg_altezza_carico_m": 1.4,
+   "livrea": {
+    "base": "#f2f3f4",
+    "tetto": "#f2f3f4",
+    "fasce": [
+     {
+      "y0": 0.3,
+      "y1": 0.38,
+      "colore": "#1c4fa0"
+     }
+    ],
+    "scritte": [
+     {
+      "testo": "PROVA",
+      "u": 0.5,
+      "v": 0.65,
+      "dim": 0.14,
+      "colore": "#1c4fa0",
+      "lati": [
+       "sx",
+       "dx"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "traffico": [
+  {
+   "id": "auto-a",
+   "sagoma": "utilitaria",
+   "colori": [
+    "#c0392b",
+    "#2a6fb0",
+    "#e6e6e6",
+    "#3a3f46",
+    "#d9b43a",
+    "#4a8a52"
+   ],
+   "peso": 5
+  },
+  {
+   "id": "furgone",
+   "sagoma": "furgone-pedana",
+   "colori": [
+    "#e6e6e6",
+    "#b9c2cc"
+   ],
+   "peso": 1
+  },
+  {
+   "id": "bus",
+   "sagoma": "camion-piccolo",
+   "colori": [
+    "#2a6fb0"
+   ],
+   "peso": 0,
+   "lunghezza": 9.0
+  }
+ ],
+ "soccorso_traffico": {
+  "sagoma": "furgone-alto",
+  "colore": "#f2f2f2",
+  "nome": "Mezzo di soccorso (PROVA)"
+ }
+}
