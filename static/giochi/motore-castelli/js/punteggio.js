@@ -33,7 +33,7 @@ export function calcola(R, s) {
   const sotto = pulizia < (M.minimo_pulizia || 0) || comfort < (M.minimo_comfort || 0); // sotto le soglie nessuna medaglia
   if (!s.nonConclusa && !sotto) {
     if (totale >= M.oro && comfort >= M.oro_comfort_min && pulizia >= M.oro_pulizia_min) medaglia = 'oro';
-    else if (totale >= M.argento) medaglia = 'argento';
+    else if (totale >= M.argento && comfort >= (M.argento_comfort_min || 0) && pulizia >= (M.argento_pulizia_min || 0)) medaglia = 'argento';
     else if (totale >= M.bronzo) medaglia = 'bronzo';
   }
   const comp = [];

@@ -4,7 +4,7 @@
   "con-aiuto": {
    "sconfitta": false,
    "cronometro": false,
-   "sirena": true,
+   "sirena": false,
    "suggerimento": true
   },
   "libera": {

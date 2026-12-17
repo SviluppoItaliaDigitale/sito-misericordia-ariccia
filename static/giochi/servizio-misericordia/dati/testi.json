@@ -1,16 +1,19 @@
 {
  "_nota": "Testi della modalità Servizio. Scritti il 17/12/2026 dopo i pareri tecnici di materia. Sono in italiano semplice; nei testi sugli errori non compare «tu».",
  "provvisorio": true,
- "titolo_prova": "Servizio della Misericordia: simulatore di guida",
- "avviso_iniziale": "È una simulazione: puoi sbagliare e vedere che cosa succede, senza scene forti. Se hai meno di 14 anni, gioca con un adulto e scegli «Con aiuto». Se hai vissuto un lutto, un incidente o un evento difficile, puoi sempre scegliere «Con aiuto». Il gioco può dare un po' di vertigini: puoi ridurre il movimento nelle impostazioni.",
- "guida_reale": "Questa è una simulazione. Nella realtà un mezzo della Misericordia lo guidano adulti con la patente e una formazione specifica, e sirena e lampeggiante si usano solo nei servizi urgenti. Sulla strada vera si guida con prudenza: nessun cronometro vale più di una persona.",
+ "titolo_prova": "Servizio con i nostri mezzi: simulatore di guida",
+ "avviso_iniziale": "È una simulazione: puoi sbagliare e vedere che cosa succede, senza scene forti. Se hai vissuto un lutto, un incidente o un evento difficile, puoi sempre scegliere «Con aiuto». Il gioco può dare un po’ di vertigini: puoi ridurre il movimento nelle impostazioni.",
+ "guida_reale": "Questa è una simulazione. Nella realtà un mezzo della Misericordia lo guidano adulti con la patente adatta e la preparazione richiesta dall’associazione, e sirena e lampeggiante si usano solo nei servizi urgenti. Sulla strada vera si guida con prudenza: nessun cronometro vale più di una persona.",
  "modalita": {
-  "intro": "Libera: c'è il tempo e puoi sbagliare; alla fine scopri che cosa è successo. Con aiuto: nessuna sconfitta e nessun cronometro, il perché ti viene spiegato subito.",
-  "nota_piccoli": "Se giochi con un ragazzo sotto i 14 anni, scegli «Con aiuto» e gioca con un adulto.",
+  "intro": "Libera: c’è il tempo e puoi sbagliare; alla fine scopri che cosa è successo. Con aiuto: nessuna sconfitta e nessun cronometro, il perché ti viene spiegato subito.",
+  "nota_piccoli": "Se hai meno di 14 anni, o giochi con chi li ha, scegli «Con aiuto» e gioca insieme a un adulto.",
   "con-aiuto": "Con aiuto",
   "libera": "Libera"
  },
  "simulazione_radio": "Comunicazioni radio simulate: nessuna frequenza, nominativo o procedura vera. Luoghi dei servizi, indirizzi e strutture diverse dagli ospedali sono di fantasia.",
+ "chiusura": {
+  "comune": "Nella realtà ogni servizio è diverso: il gioco semplifica molte cose."
+ },
  "prova": {
   "avviso": "I servizi sono inventati ogni volta. Mezzi e misure sono stime; la livrea del Doblò è provvisoria.",
   "titolo_mappa": "Mappa dei Castelli Romani (distanze ridotte, dati OpenStreetMap)"
@@ -71,7 +74,7 @@
    "esito": "Sirena o lampeggiante accesi in un servizio programmato.",
    "momento": "Minuto {tempo}, vicino a {luogo}.",
    "diverso": "Tenere spenti sirena e lampeggiante: il servizio è programmato e non urgente.",
-   "perche": "Il dispositivo acustico e il lampeggiante blu si usano solo per servizi urgenti di istituto; in un trasporto programmato l'uso è fuori dai casi consentiti e gli altri utenti non hanno ragione di dare il passo.",
+   "perche": "Il dispositivo acustico e il lampeggiante blu si usano solo per servizi urgenti di istituto. In un trasporto programmato usarli è una violazione (art. 177 c. 4) e porta gli altri utenti a lasciare il passo senza che ce ne sia bisogno.",
    "fonte": "Codice della strada, art. 177 commi 1 e 4 (letto su Normattiva il 17/12/2026)",
    "ricorda": "Nei trasporti programmati sirena e lampeggiante restano spenti."
   },
@@ -80,7 +83,7 @@
    "momento": "Minuto {tempo}, vicino a {luogo}.",
    "diverso": "Tenere distanza dagli ostacoli e guardare lo specchio prima di manovrare.",
    "perche": "Nei vicoli e davanti ai portoni gli spazi sono stretti e un contatto, anche piccolo, scuote chi è a bordo.",
-   "fonte": "regola di gioco dichiarata",
+   "fonte": "Regola di gioco dichiarata",
    "ricorda": "Spazio e calma prima di muovere il mezzo."
   },
   "urto_forte": {
@@ -88,8 +91,8 @@
    "momento": "Minuto {tempo}, vicino a {luogo}.",
    "diverso": "Ridurre la velocità prima degli ostacoli e restare nella corsia.",
    "perche": "Un urto a velocità alta è un colpo per chi è a bordo e può danneggiare il mezzo.",
-   "fonte": "regola di gioco dichiarata",
-   "ricorda": "La velocità si decide prima, non durante l'ostacolo."
+   "fonte": "Regola di gioco dichiarata",
+   "ricorda": "La velocità si decide prima, non durante l’ostacolo."
   },
   "frenata_brusca": {
    "esito": "Frenata brusca con una persona a bordo.",
@@ -104,7 +107,7 @@
    "momento": "Minuto {tempo}, vicino a {luogo}.",
    "diverso": "Restare sulla strada e correggere lo sterzo con calma.",
    "perche": "Fuori dalla carreggiata il mezzo si scuote e può restare impantanato.",
-   "fonte": "regola di gioco dichiarata",
+   "fonte": "Regola di gioco dichiarata",
    "ricorda": "Occhi sulla strada, mani ferme."
   },
   "semaforo_rosso": {
@@ -119,8 +122,8 @@
    "esito": "Precedenza a un pedone non data.",
    "momento": "Minuto {tempo}, vicino a {luogo}.",
    "diverso": "Rallentare e fermarsi davanti alle strisce quando qualcuno attraversa.",
-   "perche": "Il pedone sulle strisce ha la precedenza.",
-   "fonte": "regola di gioco dichiarata",
+   "perche": "Sulle strisce, quando il traffico non è regolato da semafori o agenti, si dà la precedenza rallentando e fermandosi; ci si ferma sempre per una persona in carrozzina.",
+   "fonte": "Codice della strada, art. 191 commi 1 e 3 (letto su Normattiva il 17/12/2026)",
    "ricorda": "Alle strisce si rallenta sempre."
   },
   "mancata_precedenza_soccorso": {
@@ -136,7 +139,7 @@
    "momento": "Minuto {tempo}, vicino a {luogo}.",
    "diverso": "Seguire il percorso della freccia, adatto al mezzo assegnato.",
    "perche": "Il mezzo assegnato dalla sala radio passa solo su strade asfaltate di larghezza adeguata.",
-   "fonte": "regola di gioco dichiarata (valori di stima)",
+   "fonte": "Regola di gioco dichiarata (valori di stima)",
    "ricorda": "Prima il mezzo, poi la strada."
   },
   "carburante_ignorato": {
@@ -144,7 +147,7 @@
    "momento": "Prima della partenza.",
    "diverso": "Fare rifornimento prima di caricare la persona.",
    "perche": "Con poco carburante il mezzo può fermarsi nel mezzo del servizio.",
-   "fonte": "Procedura di servizio della Misericordia",
+   "fonte": "Procedura di servizio scelta per il gioco, da confermare con la Misericordia",
    "ricorda": "Prima si fa il pieno, poi si parte."
   },
   "pedana_ignorata": {
@@ -152,14 +155,14 @@
    "momento": "Prima della partenza.",
    "diverso": "Segnalare la pedana guasta e chiedere un altro mezzo alla sala radio.",
    "perche": "Senza pedana funzionante la persona in carrozzina non può salire in sicurezza.",
-   "fonte": "Procedura di servizio della Misericordia",
+   "fonte": "Procedura di servizio scelta per il gioco, da confermare con la Misericordia",
    "ricorda": "Pedana guasta, mezzo da cambiare."
   },
   "dae_ignorato": {
    "esito": "Partenza con il DAE a elettrodi scaduti.",
    "momento": "Prima della partenza.",
    "diverso": "Sostituire gli elettrodi o chiedere un altro mezzo.",
-   "perche": "Un DAE con elettrodi scaduti non è pronto all'uso: il servizio si sospende finché non è sostituito.",
+   "perche": "Un DAE con elettrodi scaduti non è pronto all’uso: il servizio si sospende finché non è sostituito.",
    "fonte": "Controllo della data degli elettrodi: regola di gioco dichiarata",
    "ricorda": "Il DAE a bordo deve essere pronto."
   },
@@ -168,7 +171,7 @@
    "momento": "Minuto {tempo}, sul posto.",
    "diverso": "Leggere la scheda della sala radio e caricare ciò che serve per gli ostacoli indicati.",
    "perche": "Scalini, un portone lontano o il freddo richiedono sedia portantina, carrozzina in prestito o coperta già a bordo.",
-   "fonte": "Procedura di servizio della Misericordia",
+   "fonte": "Procedura di servizio scelta per il gioco, da confermare con la Misericordia",
    "ricorda": "La scheda dice che cosa caricare."
   },
   "ritenuta_mancante": {
@@ -176,14 +179,14 @@
    "momento": "Minuto {tempo}, al carico.",
    "diverso": "Fissare la barella con lo scatto verificato, oppure agganciare la carrozzina ai punti del pianale e allacciare le cinture.",
    "perche": "In frenata o su un dosso ciò che non è fissato si sposta: il servizio si ferma per un controllo.",
-   "fonte": "Procedura di servizio della Misericordia",
+   "fonte": "Procedura di servizio scelta per il gioco, da confermare con la Misericordia",
    "ricorda": "Prima si fissa, poi si parte."
   },
   "cintura_passeggero_omessa": {
    "esito": "Cintura di sicurezza della persona non allacciata.",
    "momento": "Minuto {tempo}, al carico.",
    "diverso": "Allacciare la cintura alla persona prima di partire.",
-   "perche": "L'obbligo vale in qualsiasi situazione di marcia; l'esenzione prevista per gli interventi di emergenza non vale nei servizi programmati.",
+   "perche": "L’obbligo vale in qualsiasi situazione di marcia; l’esenzione prevista per gli interventi di emergenza non vale nei servizi programmati.",
    "fonte": "Codice della strada, art. 172 comma 1 e comma 8 lettera b (letto il 17/12/2026)",
    "ricorda": "La cintura si allaccia sempre."
   },
@@ -192,7 +195,7 @@
    "momento": "Minuto {tempo}, al carico.",
    "diverso": "Dire alla persona che si parte e che si andrà con gradualità.",
    "perche": "Chi viene trasportato sta più tranquillo se sa che cosa sta per succedere.",
-   "fonte": "regola di gioco dichiarata",
+   "fonte": "Regola di gioco dichiarata",
    "ricorda": "Si spiega prima di partire."
   },
   "consegna_corridoio": {
@@ -200,7 +203,7 @@
    "momento": "Minuto {tempo}, alla consegna.",
    "diverso": "Accompagnare la persona al reparto o allo sportello indicato e consegnarla al personale, con i suoi documenti.",
    "perche": "Dopo la consegna la responsabilità passa alla struttura: lasciare la persona in corridoio la lascia senza nessuno che se ne occupi.",
-   "fonte": "Procedura di servizio della Misericordia",
+   "fonte": "Procedura di servizio scelta per il gioco, da confermare con la Misericordia",
    "ricorda": "Mai in corridoio: si consegna a una persona."
   },
   "ricevuta_omessa": {
@@ -208,7 +211,7 @@
    "momento": "Minuto {tempo}, alla consegna.",
    "diverso": "Chiedere al personale la ricevuta del servizio, come dice la scheda.",
    "perche": "La ricevuta dimostra che la consegna è avvenuta.",
-   "fonte": "Procedura di servizio della Misericordia",
+   "fonte": "Procedura di servizio scelta per il gioco, da confermare con la Misericordia",
    "ricorda": "La consegna si documenta."
   }
  },
@@ -225,15 +228,15 @@
    "esito": "Servizio interrotto. Il mezzo si è fermato su un fianco in curva.",
    "momento": "Minuto {tempo}, vicino a {luogo}: curva affrontata a velocità troppo alta per quel mezzo.",
    "diverso": "Rallentare prima della curva e sterzare con gradualità.",
-   "perche": "Un mezzo alto si ribalta più facilmente di un'auto; i valori del gioco sono stime.",
+   "perche": "Un mezzo alto si ribalta più facilmente di un’auto; i valori del gioco sono stime.",
    "fonte": "Regola di gioco dichiarata (valori di stima)",
    "ricorda": "In curva si rallenta prima, non durante."
   },
   "acqua": {
-   "esito": "Servizio interrotto. Il mezzo non può proseguire nell'acqua.",
+   "esito": "Servizio interrotto. Il mezzo non può proseguire nell’acqua.",
    "momento": "Minuto {tempo}, vicino a {luogo}.",
-   "diverso": "Fermarsi prima, avvisare la sala radio e cercare un'altra strada.",
-   "perche": "Non si può sapere quanto sia profonda l'acqua.",
+   "diverso": "Fermarsi prima, avvisare la sala radio e cercare un’altra strada.",
+   "perche": "Non si può sapere quanto sia profonda l’acqua.",
    "fonte": "Regola di gioco dichiarata",
    "ricorda": "Un sottopasso allagato non si attraversa."
   },
@@ -258,7 +261,7 @@
    "momento": "Minuto {tempo}, vicino a {luogo}.",
    "diverso": "Prima di partire fissare la barella o agganciare la carrozzina ai punti del pianale, con le cinture.",
    "perche": "In frenata o sui dossi ciò che non è fissato si sposta.",
-   "fonte": "Procedura di servizio della Misericordia",
+   "fonte": "Procedura di servizio scelta per il gioco, da confermare con la Misericordia",
    "ricorda": "Prima si fissa, poi si parte."
   },
   "carburante": {
@@ -266,7 +269,7 @@
    "momento": "Minuto {tempo}, vicino a {luogo}.",
    "diverso": "Segnalare la spia accesa e fare rifornimento prima di caricare la persona.",
    "perche": "Con poco carburante il mezzo può fermarsi nel mezzo del servizio.",
-   "fonte": "Procedura di servizio della Misericordia",
+   "fonte": "Procedura di servizio scelta per il gioco, da confermare con la Misericordia",
    "ricorda": "Prima il pieno, poi la persona."
   },
   "pedana": {
@@ -274,22 +277,22 @@
    "momento": "Minuto {tempo}, al carico.",
    "diverso": "Segnalare la pedana guasta prima di partire e chiedere un altro mezzo alla sala radio.",
    "perche": "Senza pedana funzionante la persona in carrozzina non può salire in sicurezza.",
-   "fonte": "Procedura di servizio della Misericordia",
+   "fonte": "Procedura di servizio scelta per il gioco, da confermare con la Misericordia",
    "ricorda": "Pedana guasta, mezzo da cambiare."
   },
   "dae": {
    "esito": "Servizio sospeso: il DAE ha gli elettrodi scaduti.",
    "momento": "Minuto {tempo}, al carico.",
    "diverso": "Controllare la data degli elettrodi prima di partire e chiedere la sostituzione.",
-   "perche": "Un DAE con elettrodi scaduti non è pronto all'uso.",
+   "perche": "Un DAE con elettrodi scaduti non è pronto all’uso.",
    "fonte": "Regola di gioco dichiarata",
    "ricorda": "Il DAE deve essere pronto prima di muovere il mezzo."
   },
   "pedone": {
-   "esito": "Servizio interrotto: contatto con un pedone.",
+   "esito": "Servizio interrotto: precedenza non data a una persona a piedi.",
    "momento": "Minuto {tempo}, vicino a {luogo}.",
    "diverso": "Rallentare nei pressi delle strisce e dove ci sono persone a piedi.",
-   "perche": "Chi è a piedi non ha protezioni.",
+   "perche": "Dove ci sono persone a piedi si rallenta e ci si ferma.",
    "fonte": "Regola di gioco dichiarata",
    "ricorda": "Dove ci sono persone si va piano."
   },

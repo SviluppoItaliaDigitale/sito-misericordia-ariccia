@@ -19,12 +19,12 @@ export function creaUI(radice, T, H) {
   ref.canvas = el('canvas', { classe: 'mc-scena', 'aria-label': T.titolo_prova, role: 'img' });
   ref.mini = el('canvas', { classe: 'mc-mini', 'aria-hidden': 'true' });
   ref.annunci = el('div', { classe: 'mc-annunci', 'aria-live': 'polite', role: 'status' });
-  ref.sottotitoli = el('div', { classe: 'mc-sottotitoli', 'aria-live': 'polite', hidden: '' });
+  ref.sottotitoli = el('div', { classe: 'mc-sottotitoli', 'aria-hidden': 'true', hidden: '' }); // solo visivi: per i lettori di schermo annuncia «mc-annunci»
   ref.hud = el('div', { classe: 'mc-hud' });
   ref.freccia = el('div', { classe: 'mc-freccia', 'aria-hidden': 'true' }, [el('span', { testo: '▲' })]);
   ref.dest = el('div', { classe: 'mc-dest' });
   ref.vel = el('div', { classe: 'mc-vel' });
-  ref.barraTempo = el('div', { classe: 'mc-barra', role: 'progressbar', 'aria-label': U.tempo }); ref.barraTempoDentro = el('div', { classe: 'mc-barra-dentro' }); ref.barraTempo.appendChild(ref.barraTempoDentro);
+  ref.barraTempo = el('div', { classe: 'mc-barra', 'aria-hidden': 'true' }); ref.barraTempoDentro = el('div', { classe: 'mc-barra-dentro' }); ref.barraTempo.appendChild(ref.barraTempoDentro);
   ref.tempoTesto = el('div', { classe: 'mc-tempo' });
   ref.comfort = el('div', { classe: 'mc-comfort' });
   ref.hud.append(el('div', { classe: 'mc-hud-sx' }, [ref.freccia, ref.dest]), el('div', { classe: 'mc-hud-dx' }, [ref.tempoTesto, ref.barraTempo, ref.comfort]));
@@ -43,7 +43,7 @@ export function creaUI(radice, T, H) {
   const stretto = () => !!(window.matchMedia && window.matchMedia('(max-width: 700px)').matches);
   ref.touch = el('div', { classe: 'mc-touch', 'aria-hidden': 'true' });
   for (const k of ['acc', 'freno', 'sx', 'dx']) {
-    const b = el('button', { type: 'button', classe: 'mc-tp mc-tp-' + k, 'aria-label': { acc: 'Accelera', freno: 'Freno', sx: 'Sinistra', dx: 'Destra' }[k], testo: { acc: '▲', freno: '■', sx: '◀', dx: '▶' }[k] });
+    const b = el('button', { type: 'button', tabindex: '-1', classe: 'mc-tp mc-tp-' + k, 'aria-label': { acc: 'Accelera', freno: 'Freno', sx: 'Sinistra', dx: 'Destra' }[k], testo: { acc: '▲', freno: '■', sx: '◀', dx: '▶' }[k] });
     b.addEventListener('pointerdown', (e) => { H.bott[k] = true; e.preventDefault(); }); b.addEventListener('pointerup', () => { H.bott[k] = false; }); b.addEventListener('pointerleave', () => { H.bott[k] = false; }); b.addEventListener('pointercancel', () => { H.bott[k] = false; });
     ref.touch.appendChild(b);
   }
@@ -53,25 +53,47 @@ export function creaUI(radice, T, H) {
   radice.appendChild(area);
 
   // ---- pannelli modali
-  let aperto = null;
+  let aperto = null, focusPrima = null;
+  // con un pannello aperto il resto dell'area non si raggiunge con Tab (inert) e alla chiusura il focus torna dov'era
+  const sfondo = (on) => { for (const c of area.children) if (c !== ref.pannelli && c !== ref.annunci) { if (on) c.setAttribute('inert', ''); else c.removeAttribute('inert'); } };
   function pannello(titolo, corpo, azioni, classe) {
-    chiudiPannello();
+    if (!aperto) { const a = document.activeElement; focusPrima = a && a !== document.body && !ref.pannelli.contains(a) ? a : null; }
+    chiudiPannello(true);
     const p = el('div', { classe: 'mc-pannello ' + (classe || ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': titolo });
     p.append(el('h2', { testo: titolo }), corpo);
     if (azioni) p.appendChild(el('div', { classe: 'mc-azioni' }, azioni));
-    ref.pannelli.appendChild(p); ref.pannelli.classList.add('aperto'); aperto = p;
+    ref.pannelli.appendChild(p); ref.pannelli.classList.add('aperto'); aperto = p; sfondo(true);
+    // Tab e Maiusc+Tab girano dentro il pannello
+    p.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const f = [...p.querySelectorAll('button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])')].filter((x) => !x.disabled && x.getClientRects().length > 0);
+      if (!f.length) return;
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    });
     const primo = p.querySelector('button, input, select'); if (primo) primo.focus();
     return p;
   }
-  function chiudiPannello() { if (aperto) { aperto.remove(); aperto = null; } ref.pannelli.classList.remove('aperto'); }
+  function chiudiPannello(passaggio) {
+    const cera = !!aperto;
+    if (aperto) { aperto.remove(); aperto = null; } ref.pannelli.classList.remove('aperto');
+    if (passaggio === true) return;
+    sfondo(false);
+    if (!cera) return;
+    const visibile = (x) => x && x.isConnected && !x.closest('[hidden]') && x.getClientRects().length > 0;
+    let dest = visibile(focusPrima) ? focusPrima : null;
+    if (!dest) dest = [ref.bAzione, ref.bRadio, ref.bPausa].find(visibile) || null;
+    focusPrima = null;
+    if (dest) dest.focus();
+  }
   const p = (testo, classe) => el('p', { testo, classe });
 
   // ---- radio
   const registro = [];
-  ref.radioPanel = el('div', { classe: 'mc-radio', hidden: '', 'aria-label': U.radio });
-  ref.radioLog = el('ul', { classe: 'mc-radio-log', 'aria-label': U.registro_radio });
+  ref.radioPanel = el('div', { classe: 'mc-radio', hidden: '', role: 'region', 'aria-label': U.radio });
+  ref.radioLog = el('ul', { classe: 'mc-radio-log', 'aria-label': U.registro_radio, tabindex: '0' });
   ref.radioBtn = el('div', { classe: 'mc-radio-btn' });
-  ref.radioPanel.append(el('h3', { testo: U.radio }), ref.radioLog, ref.radioBtn); area.appendChild(ref.radioPanel);
+  ref.radioPanel.append(el('h2', { testo: U.radio }), ref.radioLog, ref.radioBtn); area.appendChild(ref.radioPanel);
   function radioLog(chi, testo) { registro.push([chi, testo]); const li = el('li', null, [el('strong', { testo: chi + ': ' }), testo]); ref.radioLog.appendChild(li); ref.radioLog.scrollTop = 1e6; }
   function radioRisposte(msgId, usate) {
     ref.radioBtn.textContent = '';
@@ -109,7 +131,7 @@ export function creaUI(radice, T, H) {
         p(U.medaglia + ': ' + T.medaglie[ps.medaglia] + (ps.comportamento.length ? ' - ' + ps.comportamento.map((c) => T.medaglie_comportamento[c]).join(', ') : '')),
         p(U.record + ': ' + r.record.migliore)]),
       errori(r),
-      p(T.chiusura.comune, 'mc-nota'), p(T.guida_reale_breve, 'mc-nota')
+      p(T.chiusura.comune, 'mc-nota'), p(T.chiusura.piccolo, 'mc-nota'), p(T.guida_reale_breve, 'mc-nota')
     ]);
     pannello(r.vinta ? T.titolo_prova : U.spiega_titolo, corpo,
       [bottone(U.riprova_stesso, H.riprovaStesso), bottone(U.nuovo_caso, H.nuovoCaso), bottone(U.riprova_aiuto, H.riprovaAiuto)], 'mc-pannello-fine');
@@ -179,5 +201,5 @@ export function creaUI(radice, T, H) {
     if (ref.tSub > 0) { ref.tSub -= dt; if (ref.tSub <= 0) ref.sottotitoli.hidden = true; }
   }
 
-  return { el, p, bottone, ref, pannello, chiudiPannello, inizio, pausa, impostazioni, fine, annuncia, sottotitolo, aggiorna, radioLog, radioRisposte, radioChiudi, registro, aperto: () => !!aperto, mostraGioco(on) { ref.hud.hidden = ref.pulsanti.hidden = ref.bassa.hidden = !on; if (on && !ref.invitoVisto) { ref.invitoVisto = true; ref.invito.hidden = false; setTimeout(() => { ref.invito.hidden = true; }, 4000); } } };
+  return { el, p, bottone, ref, pannello, chiudiPannello, inizio, pausa, impostazioni, fine, annuncia, sottotitolo, aggiorna, radioLog, radioRisposte, radioChiudi, registro, aperto: () => !!aperto, mostraGioco(on) { ref.hud.hidden = ref.pulsanti.hidden = ref.bassa.hidden = !on; if (on && !aperto && (!document.activeElement || document.activeElement === document.body)) ref.bRadio.focus(); if (on && !ref.invitoVisto) { ref.invitoVisto = true; ref.invito.hidden = false; setTimeout(() => { ref.invito.hidden = true; }, 4000); } } };
 }

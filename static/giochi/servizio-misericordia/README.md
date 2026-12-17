@@ -1,4 +1,4 @@
-# Servizio della Misericordia: simulatore di guida
+# Servizio con i nostri mezzi: simulatore di guida
 
 Modalità «Servizio» del motore comune dei simulatori (`../motore-castelli/`). Pagina di prova non collegata al sito: noindex, nessuno script o stile inline, nessuna dipendenza esterna.
 
@@ -12,7 +12,7 @@ Modalità «Servizio» del motore comune dei simulatori (`../motore-castelli/`).
 - Misure, masse e prestazioni dei mezzi sono stime di gioco.
 - La livrea del Doblò è provvisoria. Nessuna targa, nessun marchio di aziende; il logo della Misericordia è solo il file originale del sito.
 - Soglie di comfort e pesi del punteggio sono regole di gioco dichiarate.
-- Indirizzi privati, strutture non ospedaliere e persone sono di fantasia; gli ospedali sono i pronto soccorso veri del mondo di gioco.
+- Indirizzi privati, strutture non ospedaliere e persone sono di fantasia; gli ospedali sono quelli veri del mondo di gioco.
 - Procedure di servizio (aggancio della carrozzina, consegna al reparto, ricevuta): da confermare con la Misericordia.
 
 ## Scelte di gioco dichiarate

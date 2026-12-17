@@ -92,4 +92,9 @@ export function creaMemoria(prefisso) {
 }
 
 export const mmss = (s) => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-export const sostituisci = (t, v) => String(t).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] !== undefined ? v[k] : m));
+export const sostituisci = (t, v) => { // «a» davanti a un comune che comincia per a diventa «ad»; senza luogo si toglie «, vicino a {luogo}»
+  let s = String(t);
+  if (v && 'luogo' in v && !v.luogo) s = s.replace(/,? ?vicino a \{luogo\}/g, '');
+  if (v && typeof v.luogo === 'string' && /^[aA]/.test(v.luogo)) s = s.replace(/\ba \{luogo\}/g, 'ad {luogo}');
+  return s.replace(/\{(\w+)\}/g, (m, k) => (v && v[k] !== undefined ? v[k] : m));
+};

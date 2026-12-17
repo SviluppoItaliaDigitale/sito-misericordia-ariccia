@@ -104,6 +104,8 @@
   "medaglie": {
    "bronzo": 40,
    "argento": 65,
+   "argento_comfort_min": 60,
+   "argento_pulizia_min": 60,
    "oro": 85,
    "oro_comfort_min": 70,
    "oro_pulizia_min": 70,

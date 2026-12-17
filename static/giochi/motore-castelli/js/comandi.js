@@ -18,6 +18,10 @@ export function creaComandi(dCom, memoria, elArea, azioni) {
     if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
     const az = azioneDelTasto(e.code);
     if (!az) return;
+    // con un pannello aperto (dialogo, pausa, fine) i tasti di gioco non agiscono: resta solo la pausa
+    if (azioni.pannelloAperto && azioni.pannelloAperto() && az !== 'pausa') return;
+    // Spazio e Invio su un pulsante devono premere il pulsante, non frenare (WCAG 2.1.1)
+    if (e.target && e.target.closest && e.target.closest('button, a, [role="button"]') && (e.code === 'Space' || e.code === 'Enter' || e.code === 'NumpadEnter')) return;
     if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].indexOf(e.code) >= 0) e.preventDefault();
     if (!stato.tasti[e.code] && aScatto[az] && azioni[az]) azioni[az]();
     stato.tasti[e.code] = true;

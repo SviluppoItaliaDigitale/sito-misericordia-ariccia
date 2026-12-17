@@ -1,7 +1,7 @@
 // generatore.js: costruisce, dal seme, un servizio della Misericordia: sempre nuovo, sempre risolvibile. Nessun disegno e nessun DOM:
 // si prova da Node con 1000 semi (prove/prova-semi.mjs). La sala radio ASSEGNA il mezzo; chi gioca non lo sceglie.
 // Persone: solo nome di battesimo ed età indicativa, nessun dato sanitario. Indirizzi privati: sempre di fantasia, dichiarati tali.
-// Strutture sanitarie: solo i pronto soccorso veri del mondo (ospedali) più strutture generiche DI FANTASIA dichiarate come tali.
+// Strutture sanitarie: solo gli ospedali veri del mondo più strutture generiche DI FANTASIA dichiarate come tali.
 
 import { creaRng } from '../../motore-castelli/js/util.js';
 import { scegliMeteo } from '../../motore-castelli/js/scenario.js';
@@ -78,7 +78,7 @@ function costruisciServizio(M, r, tipoId, mezzo, ospedali, idBase, prefisso, par
   const nome = NOMI[r.intero(0, NOMI.length - 1)], eta = r.intero(6, 9) * 10 + r.intero(-4, 4), sesso = ['Maria', 'Anna', 'Rosa', 'Elena', 'Lucia', 'Carla', 'Giulia', 'Paola', 'Teresa', 'Nadia'].indexOf(nome) >= 0 ? 'f' : 'm';
   // ostacoli sul posto
   const ostacoli = [];
-  if (pose !== 'in-piedi' && r() < 0.5) ostacoli.push('scalini');
+  if (pose === 'carrozzina' && r() < 0.5) ostacoli.push('scalini');
   if (pose === 'in-piedi' && r() < 0.35) ostacoli.push('portone-lontano');
   if (r() < 0.4) ostacoli.push('doppia-fila');
   if (r() < 0.35) ostacoli.push('persona-non-pronta');
@@ -90,7 +90,7 @@ export function firma(m) { return [m.scheda.tipo, m.mezzo, m.scheda.da.nodo, m.s
 
 export function generaServizio(dati, seme, scelte) {
   const M = dati.mondo, r = creaRng((seme ^ 0x51ed270b) >>> 0), fam = mezziDi(dati.mezzi);
-  const ospedali = ['ospedale-castelli', 'ospedale-marino', 'ospedale-frascati', 'ospedale-velletri'].map((id) => ({ id, nome: M.punti[id].nome.replace(/ \(pronto soccorso\)/, '') + ' (pronto soccorso)' }));
+  const ospedali = ['ospedale-castelli', 'ospedale-marino', 'ospedale-frascati', 'ospedale-velletri'].map((id) => ({ id, nome: M.punti[id].nome.replace(/ \(pronto soccorso\)/, '') }));
   const tipoId = r.scegli(Object.keys(TIPI)), T = TIPI[tipoId];
   const famiglia = r.scegli(T.mezzi), mezzo = r.scegli(fam[famiglia]);
   const s1 = costruisciServizio(M, r, tipoId, mezzo, ospedali, 's' + seme + '-1', '1', M.punti['sede-misericordia'].nodo);

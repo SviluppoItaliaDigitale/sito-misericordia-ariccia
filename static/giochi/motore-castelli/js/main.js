@@ -76,7 +76,7 @@ export async function avvia(radice, cfg) {
     sirena: () => { if (sim && sim.alternaSirena()) audio.avvia(); }, lampeggiante: () => { if (sim) sim.alternaLampeggiante(); },
     radio: () => { ui.ref.radioPanel.hidden = !ui.ref.radioPanel.hidden; }, azione: () => { if (sim) sim.azione(); },
     mappa: () => { vistaMappa = !vistaMappa; ui.ref.mappaGrande.hidden = !vistaMappa; if (vistaMappa) { mini2(); } },
-    pausa: () => { if (!inGioco || sim.finita) return; pausa = !pausa; sim.pausa = pausa; if (pausa) ui.pausa(); else ui.chiudiPannello(); },
+    pausa: () => { if (!inGioco || sim.finita) return; if (!pausa && ui.aperto()) return; pausa = !pausa; sim.pausa = pausa; if (pausa) ui.pausa(); else ui.chiudiPannello(); },
     vista: () => { if (rend) rend.cambiaVista(); },
     impostazioniAttuali: () => ({ suoni: audio.attivo, volumi: audio.volumi, qualita: qual.scelta, ridotto: S.ridotto, assistita: S.assistita, fov: S.fov, grande: S.grande, tempoX: S.tempoX }),
     suoni: (b) => audio.imposta(b), volume: (n, v) => audio.volume(n, v), qualita: (s) => qual.imposta(s),
@@ -91,7 +91,7 @@ export async function avvia(radice, cfg) {
   ui = creaUI(radice, T, H);
   radice.classList.toggle('mc-grande', S.grande);
   com = creaComandi(D.comandi, mem, ui.ref.canvas.parentNode, {
-    _bott: H.bott, sirena: H.sirena, lampeggiante: H.lampeggiante, radio: H.radio, azione: H.azione, mappa: H.mappa, pausa: H.pausa, camera: H.vista
+    _bott: H.bott, sirena: H.sirena, lampeggiante: H.lampeggiante, radio: H.radio, azione: H.azione, mappa: H.mappa, pausa: H.pausa, camera: H.vista, pannelloAperto: () => ui.aperto()
   });
   ui.mostraGioco(false);
 
@@ -124,7 +124,7 @@ export async function avvia(radice, cfg) {
       const m = e.msg, testo = m.chiamato + ' da ' + m.chiamante + ', ' + m.corpo;
       ui.radioLog(T.radio.sala, testo); ui.sottotitolo(T.radio.sala, testo, 9); ui.annuncia(T.radio.sala + ': ' + m.corpo, 8); audio.radio(testo); ui.radioRisposte(e.id);
     });
-    sim.su('radio_risposta', (e) => { if (e.chiusura) { ui.radioLog(T.radio.sala, e.chiusura); ui.sottotitolo(T.radio.sala, e.chiusura, 5); } });
+    sim.su('radio_risposta', (e) => { if (e.chiusura) { ui.radioLog(T.radio.sala, e.chiusura); ui.sottotitolo(T.radio.sala, e.chiusura, 5); ui.annuncia(T.radio.sala + ': ' + e.chiusura, 5); } });
     sim.su('obiettivo', (e) => { ui.annuncia(sostituisciT(T.eventi_diario.obiettivo, { nome: e.nome }), 4); audio.effetto('ok'); });
     sim.su('urto', () => audio.effetto('urto')); sim.su('dosso', () => audio.effetto('dosso'));
     sim.su('spiegazione', (e) => { const t = T.fine[e.causa]; ui.annuncia((T.aiuto.ripristino) + ' ' + t.perche, 10); });

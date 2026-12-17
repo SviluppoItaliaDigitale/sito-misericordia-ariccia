@@ -1,16 +1,16 @@
 {
- "_nota": "Tutti i testi del motore. Quelli marcati PROVA sono segnaposto. Le etichette dell'interfaccia sono quelle decise nei documenti di progetto; il tono della fine missione segue il parere dello psicologo (nessun rosso, nessun 'hai fallito', nessun replay).",
+ "_nota": "Tutti i testi del motore. Quelli marcati PROVA sono segnaposto. Le etichette dell’interfaccia sono quelle decise nei documenti di progetto; il tono della fine missione segue il parere dello psicologo (nessun rosso, nessun ’hai fallito’, nessun replay).",
  "titolo_prova": "PROVA del motore dei simulatori",
- "avviso_iniziale": "È una simulazione: puoi sbagliare e vedere che cosa succede, senza scene forti. Se hai meno di 14 anni, gioca con un adulto e scegli \"Con aiuto\". Se hai vissuto un lutto, un incidente o un evento difficile, puoi sempre scegliere \"Con aiuto\". Il gioco può dare un po' di vertigini: puoi ridurre il movimento nelle impostazioni.",
+ "avviso_iniziale": "È una simulazione: puoi sbagliare e vedere che cosa succede, senza scene forti. Se hai meno di 14 anni, gioca con un adulto e scegli «Con aiuto». Se hai vissuto un lutto, un incidente o un evento difficile, puoi sempre scegliere «Con aiuto». Il gioco può dare un po’ di vertigini: puoi ridurre il movimento nelle impostazioni.",
  "guida_reale": "Questa è una simulazione. Nella realtà un mezzo di soccorso lo guidano adulti con la patente e una formazione specifica, e la sirena si usa solo in emergenza vera. Sulla strada vera si guida con prudenza: nessun cronometro vale più di una persona.",
  "guida_reale_breve": "Nella realtà non si guida così: si guida con prudenza.",
  "modalita": {
   "intro": "Libera: puoi sbagliare e scopri alla fine che cosa è successo. Con aiuto: nessuna sconfitta, ti spiego subito il perché.",
-  "nota_piccoli": "Se giochi con un bambino sotto gli 11 anni, scegli \"Con aiuto\".",
+  "nota_piccoli": "Se giochi con un bambino sotto i 14 anni, scegli «Con aiuto».",
   "con-aiuto": "Con aiuto",
   "libera": "Libera"
  },
- "nota_docenti": "In classe, per gruppi giovani o sensibili, si usa \"Con aiuto\"; nessuno è obbligato a partecipare.",
+ "nota_docenti": "In classe, per gruppi giovani o sensibili, si usa «Con aiuto»; nessuno è obbligato a partecipare.",
  "suono_indicativo": "Suono indicativo, non quello ufficiale.",
  "simulazione_radio": "Comunicazioni radio simulate: nessuna frequenza né nominativo veri.",
  "ruota_telefono": "Gira il telefono per guidare meglio. Puoi comunque giocare in verticale.",
@@ -89,12 +89,12 @@
   "avviso_titolo": "Prima di cominciare",
   "spiega_titolo": "Che cosa è successo",
   "leggi_testi": "Leggi",
-  "senza_webgl": "Versione 2D: il tuo dispositivo non usa il 3D, si gioca dall'alto.",
+  "senza_webgl": "Versione 2D: il tuo dispositivo non usa il 3D, si gioca dall’alto.",
   "pausa_titolo": "Gioco in pausa"
  },
  "comfort": {
   "Tranquillo": "Tranquillo",
-  "Un po' brusco": "Un po' brusco",
+  "Un po' brusco": "Un po’ brusco",
   "Troppo brusco": "Troppo brusco"
  },
  "radio": {
@@ -174,15 +174,15 @@
    "esito": "PROVA: missione interrotta. Il mezzo si è fermato su un fianco in curva.",
    "momento": "Minuto {tempo}, vicino a {luogo}: curva affrontata a velocità troppo alta per quel mezzo.",
    "diverso": "Rallentare prima della curva e sterzare con gradualità.",
-   "perche": "Un mezzo alto e carico si ribalta più facilmente di un'auto (stima di gioco).",
+   "perche": "Un mezzo alto e carico si ribalta più facilmente di un’auto (stima di gioco).",
    "fonte": "PROVA: fonte da inserire (regola di gioco dichiarata)",
    "ricorda": "In curva si rallenta prima, non durante."
   },
   "acqua": {
-   "esito": "PROVA: missione interrotta. Il mezzo non può proseguire nell'acqua.",
+   "esito": "PROVA: missione interrotta. Il mezzo non può proseguire nell’acqua.",
    "momento": "Minuto {tempo}, vicino a {luogo}: ingresso in una zona allagata.",
-   "diverso": "Fermarsi prima, segnalare alla sala radio e cercare un'altra strada.",
-   "perche": "Non si può sapere quanto sia profonda l'acqua.",
+   "diverso": "Fermarsi prima, segnalare alla sala radio e cercare un’altra strada.",
+   "perche": "Non si può sapere quanto sia profonda l’acqua.",
    "fonte": "PROVA: fonte da inserire (regola di gioco dichiarata)",
    "ricorda": "Un tratto allagato non si attraversa."
   },
@@ -195,7 +195,7 @@
    "ricorda": "Nel fumo non si entra."
   },
   "tempo": {
-   "esito": "PROVA: il tempo previsto è finito prima dell'arrivo.",
+   "esito": "PROVA: il tempo previsto è finito prima dell’arrivo.",
    "momento": "Minuto {tempo}, vicino a {luogo}: il tempo previsto è terminato.",
    "diverso": "Leggere bene la richiesta e scegliere con calma il percorso.",
    "perche": "Il tempo previsto è una regola di gioco dichiarata.",
@@ -236,7 +236,7 @@
   }
  },
  "chiusura": {
-  "comune": "Nella realtà l'esito dipende da molte cose, non solo da chi aiuta.",
+  "comune": "Nella realtà l’esito dipende da molte cose, non solo da chi aiuta.",
   "piccolo": "Se questo ti ha fatto pensare a qualcosa che ti è successo, parlane con un adulto di cui ti fidi."
  },
  "prova": {
@@ -260,5 +260,5 @@
   "comfort": "Comfort di chi è a bordo",
   "azioni": "Azioni sul posto"
  },
- "_nota_comfort": "Soglie di comfort = regole di gioco dichiarate, mai dati clinici (parere medico dell'emergenza, 17/12/2026)."
+ "_nota_comfort": "Soglie di comfort = regole di gioco dichiarate, mai dati clinici (parere medico dell’emergenza, 17/12/2026)."
 }

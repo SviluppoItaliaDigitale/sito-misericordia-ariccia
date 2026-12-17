@@ -15,11 +15,13 @@
 .mc-barra-dentro { height: 100%; background: #009FE3; border-radius: 4px; width: 0; }
 .mc-bassa { position: absolute; left: 8px; bottom: 8px; background: rgba(0,31,66,.78); padding: 4px 10px; border-radius: 6px; font-size: 14px; }
 .mc-sottotitoli { position: absolute; left: 10%; right: 10%; bottom: 74px; background: rgba(0,0,0,.78); padding: 8px 12px; border-radius: 6px; font-size: 16px; text-align: center; }
-.mc-sottotitoli[hidden], .mc-annunci:empty { display: none; }
+.mc-sottotitoli[hidden] { display: none; }
+.mc-annunci:empty { padding: 0; background: none; } /* resta nel documento: la regione deve esistere prima del primo annuncio */
 .mc-annunci { position: absolute; left: 50%; top: 64px; transform: translateX(-50%); max-width: 70%; background: rgba(0,63,133,.92); padding: 8px 14px; border-radius: 6px; font-size: 15px; text-align: center; }
 .mc-pulsanti { position: absolute; right: 8px; bottom: 8px; display: flex; flex-wrap: wrap; justify-content: flex-end; max-width: 60%; }
 .btn { min-width: 48px; min-height: 48px; margin: 3px; padding: 8px 14px; font: 600 14px Montserrat, Arial, sans-serif; color: #fff; background: #003F85; border: 2px solid #fff; border-radius: 8px; cursor: pointer; }
 .btn:hover { background: #0a55ad; } .btn:focus { outline: 3px solid #FCEB0C; outline-offset: 2px; }
+.mc-pannello .btn:focus, .mc-pannello input:focus, .mc-pannello select:focus, .mc-radio-log:focus { outline: 3px solid #003F85; outline-offset: 2px; box-shadow: 0 0 0 6px #FCEB0C; }
 .btn[aria-pressed="true"] { background: #FCEB0C; color: #002a5c; } .btn[disabled] { opacity: .5; cursor: default; }
 .mc-btn-azione { background: #FCEB0C; color: #002a5c; font-size: 16px; } .mc-btn-primario { background: #0a6b3c; }
 .mc-btn-piccolo { min-height: 40px; font-size: 13px; } .mc-btn-radio { text-align: left; }
@@ -53,3 +55,15 @@
 @media (max-width: 700px) { .mc-sottotitoli { left: 170px; right: 8px; bottom: 74px; padding: 4px 8px; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mc-radio { bottom: 150px; max-height: 50%; } }
 @media (max-width: 700px) and (orientation: portrait) { .mc-sottotitoli { left: 8px; bottom: 222px; } }
 @media (prefers-reduced-motion: reduce) { .mc-radice * { transition: none !important; animation: none !important; } }
+/* schermi bassi (telefono in orizzontale, zoom 200-400%): pulsanti su una riga che scorre, sottotitoli in alto, minimappa nascosta (resta il pulsante Mappa) */
+@media (max-height: 420px) {
+  .mc-mini { display: none; } .mc-hud { right: 8px; }
+  .mc-pulsanti { left: 8px; right: 8px; max-width: none; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+  .mc-hud { font-size: 13px; padding: 4px 8px; }
+  .mc-bassa { bottom: 66px; left: 152px; }
+  .mc-sottotitoli { bottom: auto; top: 62px; left: 8px; right: 8px; font-size: 13px; padding: 3px 8px; }
+  .mc-annunci { top: 100px; max-width: calc(100% - 16px); font-size: 13px; padding: 3px 8px; }
+  .mc-radio { bottom: 62px; max-height: calc(100% - 80px); }
+  .mc-tp-sx, .mc-tp-dx { bottom: 66px; } .mc-tp-acc, .mc-tp-freno { bottom: 66px; }
+  .mc-tp-sx { left: 8px; } .mc-tp-dx { left: 80px; } .mc-tp-acc { right: 8px; } .mc-tp-freno { right: 80px; }
+}

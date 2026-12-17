@@ -19,3 +19,13 @@ html { height: 100%; }
 .sv-testa { flex: 0 0 auto; }
 @media (max-height: 420px) { .sv-testa p { display: none; } .sv-testa { padding: 4px 10px; } .sv-testa h1 { font-size: 0.95rem; } }
 @media (max-width: 480px) { .sv-testa p { display: none; } .sv-testa { padding: 6px 10px; } .sv-testa h1 { font-size: 0.95rem; } }
+/* pubblicazione: salto al contenuto, marchio, ritorno ai giochi, cornice di microtesto */
+.sv-salta { position: absolute; left: -999px; top: 4px; z-index: 20; background: #FCEB0C; color: #003F85; padding: 8px 12px; font-weight: 700; }
+.sv-salta:focus { left: 8px; }
+.sv-marchio { margin: 0 0 2px; font-weight: 700; font-size: 0.8rem; letter-spacing: .02em; }
+.sv-testa a { color: #fff; font-weight: 600; }
+.sv-testa a:focus { outline: 3px solid #FCEB0C; outline-offset: 2px; }
+.sv-cornice { flex: 0 0 auto; height: 14px; padding: 1px 8px; font-size: 9px; line-height: 12px; white-space: nowrap; overflow: hidden; color: #2E4C78; background: #f3f5f8; }
+@media (max-height: 420px), (max-width: 480px) { .sv-marchio { display: none; } }
+.sv-testa { position: relative; } .sv-torna { position: absolute; right: 12px; top: 10px; font-size: 0.85rem; }
+@media (max-width: 480px) { .sv-testa h1 { padding-right: 96px; } }

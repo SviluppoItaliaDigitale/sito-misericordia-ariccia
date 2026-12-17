@@ -72,9 +72,9 @@ function dopoCreazione(sim, scelte) {
   const S = sim.miss.scheda, C = S.controlli, sc = scelte.controlli || {}, at = scelte.attrezzatura || {};
   sim.flag.mezzo_giusto = true; sim.flag.attrezzatura = [];
   // controlli: una segnalazione costa tempo di servizio (rifornimento, cambio mezzo) ma non punti; un guasto dato per buono ha conseguenze
-  if (C.carburante === 'basso') { if (sc.carburante === 'segnala') sim.tempoUtile += 30; else { sim.errore('carburante_ignorato'); sim.flag.carburante = true; } }
-  if (C.pedana === 'guasta') { if (sc.pedana === 'segnala') sim.tempoUtile += 45; else { sim.errore('pedana_ignorata'); sim.flag.pedana = true; } }
-  if (C.dae === 'elettrodi-scaduti') { if (sc.dae === 'segnala') sim.tempoUtile += 45; else { sim.errore('dae_ignorato'); sim.flag.dae = true; } }
+  if (C.carburante === 'basso') { if (sc.carburante === 'segnala') sim.limite += 30; else { sim.errore('carburante_ignorato'); sim.flag.carburante = true; } }
+  if (C.pedana === 'guasta') { if (sc.pedana === 'segnala') sim.limite += 45; else { sim.errore('pedana_ignorata'); sim.flag.pedana = true; } }
+  if (C.dae === 'elettrodi-scaduti') { if (sc.dae === 'segnala') sim.limite += 45; else { sim.errore('dae_ignorato'); sim.flag.dae = true; } }
   for (const k of ['portantina', 'carrozzina', 'coperta']) if (S.serve[k] && !at[k]) sim.flag.attrezzatura.push(k);
   // carburante non rifornito: il mezzo si ferma a metà del giro
   if (sim.flag.carburante) { const f0 = sim._regole.bind(sim); sim._regole = function (h) { f0(h); if (!this.finita && this.tempoUtile > this.limite * 0.45) this._fallimento('carburante'); }; }
