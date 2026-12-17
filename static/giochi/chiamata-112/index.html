@@ -29,27 +29,44 @@
 
   <!-- Schermata 1: introduzione -->
   <section id="intro" aria-labelledby="titolo-intro">
-    <div class="intro-griglia">
-      <div class="intro-testo">
-        <h1 id="titolo-intro">Chiamata al 112</h1>
-        <p class="lead">Una persona sta male e chiami tu. L'operatore ti fa le domande: scegli che cosa rispondere e in che ordine. Poi la chiamata passa all'emergenza sanitaria e ti dicono come aiutare finché arrivano i soccorsi.</p>
-        <p>Ogni partita è diversa: cambiano il caso, il luogo, chi sei e quello che succede intorno a te.</p>
-        <button type="button" id="btn-inizia" class="btn urgente">Inizia la chiamata</button>
-        <p class="ausilio"><button type="button" id="btn-suoni" class="btn-testo" aria-pressed="false">Suoni: spenti</button></p>
+    <div class="copertina">
+      <div class="cop-img" aria-hidden="true"></div>
+      <p class="didascalia cop-didascalia">Immagine illustrativa, luogo immaginario</p>
+      <div class="cop-fascia">
+        <div class="cop-testo">
+          <h1 id="titolo-intro">Chiamata al 112</h1>
+          <p class="lead">Una persona sta male e chiami tu. L'operatore ti fa le domande: scegli che cosa rispondere e in che ordine. Poi la chiamata passa all'emergenza sanitaria e ti dicono come aiutare finché arrivano i soccorsi.</p>
+          <p>Ogni partita è diversa: cambiano il caso, il luogo, chi sei e quello che succede intorno a te.</p>
+          <p class="avviso-gioco">Il gioco parla di una chiamata di emergenza per una persona che sta male, che a volte può non salvarsi. Se hai perso una persona cara o ti pesa, puoi non giocare, giocare con un adulto o smettere in ogni momento. Non devi giocare.</p>
+          <div class="cop-azioni">
+            <button type="button" id="btn-inizia" class="btn urgente grande">Inizia la chiamata</button>
+            <button type="button" id="btn-suoni" class="btn-testo chiaro" aria-pressed="false">Suoni: spenti</button>
+          </div>
+        </div>
+        <div class="tastiera" aria-hidden="true"><span>1</span><span>1</span><span>2</span></div>
       </div>
+    </div>
+    <div class="intro-griglia">
       <aside class="intro-regole" aria-labelledby="come">
         <h2 id="come">Come si gioca</h2>
         <ol>
           <li>Leggi la <strong>scheda</strong>: dice chi sei, dove sei e che cosa vedi.</li>
-          <li>L'operatore fa una domanda. <strong>Tocca la risposta</strong> migliore (o premi 1, 2, 3, 4).</li>
-          <li>Una risposta sbagliata si rifà: costa tempo, come nella realtà.</li>
+          <li>L'operatore fa una domanda. <strong>Tocca la risposta</strong> che ti sembra migliore (o premi 1, 2, 3, 4).</li>
+          <li>Ogni risposta ha una conseguenza, che si vede nella scena. Il tempo della scena avanza a ogni risposta, non con l'orologio: puoi pensare con calma. Il tasto Esc mette in pausa.</li>
         </ol>
-        <h2 id="punti">Il punteggio</h2>
-        <ul>
-          <li><strong>Completezza</strong> (50): risposte giuste al primo colpo.</li>
-          <li><strong>Ordine</strong> (25): come apri la chiamata e come metti in fila i gesti.</li>
-          <li><strong>Tempo</strong> (25): risposte pronte, ma senza fretta di sbagliare.</li>
-        </ul>
+        <h2 id="modi">Due modalità</h2>
+        <div class="modi">
+          <fieldset class="modalita">
+            <legend>Modalità</legend>
+            <p class="mod-riga">Con aiuto: nessuna sconfitta, ti spiego subito il perché. Libera: puoi sbagliare e scopri alla fine che cosa è successo.</p>
+            <div class="mod-scelte">
+              <label class="mod-voce"><input type="radio" name="modo" value="aiuto" checked> Con aiuto</label>
+              <label class="mod-voce"><input type="radio" name="modo" value="libera"> Libera</label>
+            </div>
+            <p class="mod-piccolo">Sotto i 14 anni gioca con un adulto vicino e scegli «Con aiuto».</p>
+          </fieldset>
+          <p class="avviso-sim">È una simulazione: puoi sbagliare e vedere che cosa succede, senza scene forti.</p>
+        </div>
         <p class="piccolo">Il gioco ricorda sul tuo dispositivo gli ultimi scenari per non ripeterli. Non invia nulla e non ti traccia.</p>
       </aside>
     </div>
@@ -60,44 +77,96 @@
   <section id="game" aria-labelledby="titolo-game" hidden>
     <div class="barra">
       <h2 id="titolo-game">Chiamata in corso</h2>
-      <p id="avanzamento" class="avanzamento" aria-live="off">Domanda 1</p>
-      <button type="button" id="btn-suoni-gioco" class="btn-testo" aria-pressed="false">Suoni: spenti</button>
-      <button type="button" id="btn-esci" class="btn-testo">Esci dalla chiamata</button>
+      <div class="hud-avanz">
+        <p id="avanzamento" class="avanzamento" aria-live="off">Domanda 1</p>
+        <div class="barra-avanz" aria-hidden="true"><span id="barra-riemp"></span></div>
+      </div>
+      <div class="hud-stato">
+        <p class="hud-voce">Soccorsi: <strong id="soccorsi" class="hud-val">non ancora partiti</strong></p>
+        <p class="hud-voce"><span id="persona-et">Come sta</span>: <strong id="persona" class="hud-val lv0">stabile</strong></p>
+        <p id="modo-hud" class="hud-modo">Modalità: Libera</p>
+      </div>
+      <p id="annuncio" class="solo-lettori" role="status" aria-live="polite"></p>
+      <div class="barra-comandi">
+        <button type="button" id="btn-aiuto" class="btn-testo">Aiuto</button>
+        <button type="button" id="btn-pausa" class="btn-testo" aria-keyshortcuts="Escape">Pausa</button>
+        <button type="button" id="btn-suoni-gioco" class="btn-testo" aria-pressed="false">Suoni: spenti</button>
+        <button type="button" id="btn-esci-barra" class="btn-testo">Esci dalla chiamata</button>
+      </div>
     </div>
     <div class="campo">
       <aside class="scheda" aria-labelledby="titolo-scheda">
-        <h3 id="titolo-scheda">La tua scheda</h3>
-        <div id="scena"></div>
+        <div class="cartolina-piano">
+          <div class="cartolina-img" id="cartolina-img">
+            <p class="didascalia">Immagine illustrativa</p>
+          </div>
+        </div>
+        <div class="cartolina-corpo">
+          <h3 id="titolo-scheda">La tua scheda</h3>
+          <div id="scena"></div>
+        </div>
       </aside>
       <div class="telefonata">
-        <div id="log" class="log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Trascrizione della telefonata"></div>
+        <div class="tel-schermo">
+        <div class="tel-testa">
+          <span class="spia" aria-hidden="true"></span>
+          <p class="tel-chi"><strong id="tel-numero">112</strong> <span id="tel-sotto">Numero Unico di Emergenza</span></p>
+          <p class="tel-tempo"><span class="tel-tempo-et">Tempo della scena</span> <span id="crono" class="crono">00:00</span></p>
+        </div>
+        <div id="log" class="log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Trascrizione della telefonata" tabindex="0"></div>
         <div id="scelte" class="scelte" role="group" aria-label="Le tue risposte"></div>
+        </div>
       </div>
     </div>
+    <dialog id="pausa" class="finestra" aria-labelledby="pausa-titolo">
+      <h2 id="pausa-titolo">Pausa</h2>
+      <p>Il gioco è fermo. Il tempo della scena avanza solo quando rispondi: si riprende quando si vuole.</p>
+      <fieldset class="modalita">
+        <legend>Modalità</legend>
+        <p class="mod-riga">Con aiuto: nessuna sconfitta, ti spiego subito il perché. Libera: puoi sbagliare e scopri alla fine che cosa è successo.</p>
+        <div class="mod-scelte">
+          <label class="mod-voce"><input type="radio" name="modo-g" value="aiuto" checked> Con aiuto</label>
+          <label class="mod-voce"><input type="radio" name="modo-g" value="libera"> Libera</label>
+        </div>
+        <p class="mod-piccolo">La modalità cambia dalla prossima risposta, senza perdere la chiamata.</p>
+      </fieldset>
+      <p class="finestra-bottoni"><button id="btn-riprendi" class="btn primario" type="button">Riprendi</button>
+        <button id="btn-esci" class="btn secondario" type="button">Torna alla copertina</button></p>
+    </dialog>
+
+    <dialog id="aiuto" class="finestra" aria-labelledby="aiuto-titolo">
+      <h2 id="aiuto-titolo">Aiuto: come si gioca</h2>
+      <ul class="come">
+        <li>Chi chiama il 112 risponde alle domande dell'operatore; poi la chiamata passa alla centrale sanitaria (ARES 118), che dà le istruzioni fino all'arrivo dei soccorsi. Il numero da chiamare è sempre il 112.</li>
+        <li>I soccorsi partono quando l'operatore sa dove siete e che cosa è successo.</li>
+        <li>Ogni risposta fa avanzare il tempo della scena. Una risposta che non aiuta fa perdere tempo o ritarda i soccorsi, e la scena lo mostra.</li>
+        <li>Con una persona che non respira normalmente, che soffoca, che perde molto sangue o con una reazione allergica grave, in «Libera» la simulazione può finire male: conta quanto presto inizia l'aiuto giusto.</li>
+        <li>Negli altri casi la persona può stare peggio, ma la chiamata continua sempre fino all'arrivo dei soccorsi.</li>
+        <li>In «Con aiuto» non c'è sconfitta: dopo una risposta che non aiuta arriva subito il perché e si riprova.</li>
+        <li>Tasti: 1, 2, 3 o 4 per scegliere, Esc per la pausa.</li>
+        <li>Sono regole del gioco: i minuti e le «possibilità di farcela» non sono dati clinici.</li>
+      </ul>
+      <p class="finestra-bottoni"><button id="btn-chiudi-aiuto" class="btn primario" type="button">Chiudi</button></p>
+    </dialog>
   </section>
 
   <!-- Schermata 3: risultato -->
   <section id="end" aria-labelledby="titolo-end" hidden>
     <h2 id="titolo-end">Chiamata conclusa</h2>
-    <div class="esito">
-      <div class="esito-punti">
-        <p class="num-grande"><span id="punteggio">0</span><span class="su">su 100</span></p>
-        <p id="giudizio" class="giudizio"></p>
-        <p class="scenario">Scenario: <span id="scenario-fatto"></span></p>
-      </div>
-      <div class="esito-barre">
-        <p><label for="b-compl">Completezza</label> <span id="m-compl"></span></p>
-        <progress id="b-compl" max="50" value="0"></progress>
-        <p><label for="b-ord">Ordine</label> <span id="m-ord"></span></p>
-        <progress id="b-ord" max="25" value="0"></progress>
-        <p><label for="b-tempo">Tempo</label> <span id="m-tempo"></span></p>
-        <progress id="b-tempo" max="25" value="0"></progress>
-      </div>
+    <div id="fine-blocco" class="fine-blocco"></div>
+    <div id="fine-medico" class="fine-medico" hidden></div>
+    <p class="scenario">Scenario: <span id="scenario-fatto"></span></p>
+    <div class="azioni fine-bottoni">
+      <button type="button" id="btn-stesso" class="btn primario">Riprova lo stesso caso</button>
+      <button type="button" id="btn-nuovo" class="btn secondario">Nuovo caso</button>
+      <button type="button" id="btn-aiuto-fine" class="btn secondario">Riprova con aiuto</button>
     </div>
-    <h3>Da ripassare</h3>
-    <ul id="da-ripassare" class="ripasso"></ul>
-    <div class="memo">
-      <h3>Da ricordare</h3>
+    <details class="fine-dettagli"><summary>Altri errori</summary><ul id="fine-altri"></ul></details>
+    <details class="fine-dettagli"><summary>Cose fatte bene</summary><ul id="fine-bene"></ul></details>
+    <details class="fine-dettagli"><summary>Diario completo della chiamata</summary><ol id="fine-diario" class="fine-diario"></ol></details>
+    <details class="fine-dettagli"><summary>Linea del tempo</summary><ol id="fine-linea" class="linea"></ol></details>
+    <details class="fine-dettagli memo">
+      <summary>Le regole della chiamata</summary>
       <ul>
         <li>Rispondi con calma a tutte le domande: servono a valutare la situazione.</li>
         <li>Di' dove sei: Comune, via, numero civico e punti di riferimento.</li>
@@ -105,9 +174,18 @@
         <li>Resta in linea e chiudi solo quando te lo dice l'operatore; poi tieni libero il telefono: la centrale potrebbe richiamare.</li>
       </ul>
       <p class="piccolo">Fonti: ARES 118, «Quando chiamare il 118 e cosa dire»; Ministero dell'Interno, Disciplinare tecnico NUE 112.</p>
-    </div>
+    </details>
+    <div id="fine-chiusura" class="fine-chiusura"></div>
+    <p class="piccolo">Per imparare davvero i gesti c'è la formazione della Misericordia di Ariccia: <a href="/servizi/formazione/">scopri i corsi</a>.</p>
+    <section class="attestato" aria-labelledby="att-titolo">
+      <h3 id="att-titolo">Attestato di partecipazione</h3>
+      <p>Una chiamata nel gioco «Chiamata al 112» della Misericordia di Ariccia, giocata fino in fondo il <span id="att-data"></span>.</p>
+      <p id="att-caso"></p>
+      <p class="att-nota">È uguale per ogni esito: conta avere partecipato e imparato.</p>
+      <p class="att-firma">Misericordia di Ariccia · misericordia-ariccia.it</p>
+      <button id="btn-stampa" class="btn secondario" type="button">Stampa l'attestato</button>
+    </section>
     <div class="azioni">
-      <button type="button" id="btn-ancora" class="btn urgente">Gioca di nuovo con un caso nuovo</button>
       <a class="btn secondario" href="/primo-soccorso/">Primo soccorso: cosa fare</a>
       <a class="btn secondario" href="/numeri-utili/">Numeri utili</a>
     </div>
@@ -117,6 +195,7 @@
 
 <footer class="piede">
   <p>Misericordia di Ariccia · misericordia-ariccia.it · 2026. Luoghi e indirizzi del gioco sono di esempio e non indicano persone reali. Il gioco non sostituisce un corso di primo soccorso: <a href="/servizi/formazione/">scopri la formazione</a>.</p>
+  <p class="nota-docenti">Per i docenti: in classe usa «Con aiuto» con i più piccoli. Nessuno è obbligato a giocare e ognuno può smettere. Non confrontare gli esiti e non usarli come voto. Dopo il gioco lascia qualche minuto per parlarne; se qualcuno è turbato, parlane con lui da solo e avvisa la famiglia.</p>
 </footer>
 
 <script src="dati.js"></script>

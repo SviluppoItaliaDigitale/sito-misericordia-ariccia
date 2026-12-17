@@ -21,7 +21,7 @@
       legame: 'La Misericordia di Ariccia offre assistenza a eventi e manifestazioni, con presidio sanitario a gare, feste e sagre del territorio.' },
     { nome: 'Vestire gli ignudi', tipo: 'corporale',
       frase: 'Dare ciò che serve per ripararsi dal freddo, senza mettere nessuno in imbarazzo.',
-      legame: 'Il Centro di Ascolto della Misericordia di Ariccia offre aiuti materiali e sostegno umano a chi si rivolge alla sede.' },
+      legame: 'Il Centro di Ascolto della Misericordia di Ariccia offre aiuto alimentare e ascolto a chi si rivolge alla sede.' },
     { nome: 'Alloggiare i pellegrini', tipo: 'corporale',
       frase: 'Accogliere chi è di passaggio e non conosce il posto: una porta aperta, un’indicazione, un ascolto.',
       legame: 'Nella storia delle Misericordie c’è sempre stato l’accogliere i forestieri; oggi, ad Ariccia, si comincia da una sede aperta e da un ascolto.' },
@@ -54,7 +54,7 @@
       legame: 'Nell’accompagnamento nella vita di ogni giorno (la spesa, la posta, il medico) i volontari prendono a casa la persona, la aspettano e la riportano indietro, con calma.' },
     { nome: 'Pregare Dio per i vivi e per i morti', tipo: 'spirituale',
       frase: 'Ricordare gli altri davanti a Dio, accanto all’aiuto concreto e mai al suo posto.',
-      legame: 'La Misericordia di Ariccia ha un Correttore Spirituale; sul sito ci sono la liturgia del giorno e dei libretti per pregare. Il motto antico delle Misericordie è «Che Iddio te ne renda merito».' }
+      legame: 'La Misericordia di Ariccia ha un Correttore Spirituale; sul sito ci sono la liturgia del giorno e dei libretti per pregare. Il motto delle Misericordie è «Che Iddio te ne renda merito».' }
   ];
 
   /* Personaggi: nomi comuni inventati, nessuna persona reale. g = m/f, e = età, k = tipo di disegno. */
@@ -244,7 +244,7 @@
     titolo: 'Ricominciare da capo',
     intro: '{A} ha finito di scontare una pena e cerca lavoro. Entra e dice a bassa voce che teme che nessuno {A:lo} prenda quando saprà da dove viene.',
     scelte: [
-      ['{A:Lo} ascolti senza giudicare e {A:gli} presenti il responsabile del Centro di Ascolto, che aiuta nelle pratiche.', 2, 'Chi esce dal carcere ha bisogno di una porta aperta. Ascoltare e indicare chi può aiutare è un modo concreto di esser{A:gli} vicini.'],
+      ['{A:Lo} ascolti senza giudicare e {A:gli} presenti il responsabile del Centro di Ascolto, che può ascoltare e orientare.', 2, 'Chi esce dal carcere ha bisogno di una porta aperta. Ascoltare e indicare chi può aiutare è un modo concreto di esser{A:gli} vicini.'],
       ['{A:Gli} dai una pacca e {A:gli} dici «in bocca al lupo».', 1, 'Le parole d’incoraggiamento fanno bene, ma {A} chiedeva un aiuto per trovare la strada.'],
       ['Ti allontani e avverti gli altri di stare attenti.', 0, 'La diffidenza chiude la porta a chi cerca di ricominciare. Giudicare in anticipo non aiuta nessuno, nemmeno la sicurezza di tutti.']
     ],
@@ -259,7 +259,7 @@
     scelte: [
       ['Ti fermi, abbassi la voce, e alla fine, a distanza giusta, dici a {A} due parole di vicinanza.', 2, 'La Chiesa chiede di trattare i defunti con rispetto e carità (Catechismo, n. 2300): il rispetto passa anche da chi li piange. Poche parole, sobrie, bastano.'],
       ['Ti fermi in silenzio senza avvicinarti a nessuno.', 1, 'Il rispetto c’è, ma una parola di vicinanza a chi è solo avrebbe aggiunto qualcosa.'],
-      ['Fai una foto per ricordare il momento e la mandi agli amici.', 0, 'Un funerale non si fotografa: è un momento intimo e delicato. Il rispetto per il lutto viene prima di tutto.']
+      ['Fai una foto per ricordare il momento e la mandi agli amici.', 0, 'Di solito un funerale non si fotografa: è un momento intimo e delicato. Il rispetto per il lutto viene prima di tutto.']
     ],
     ritorno: '{A} ti ha ringraziato per la vicinanza di quel giorno: «Mi ha fatto sentire meno sol{A:o}».'
   });
@@ -268,7 +268,7 @@
     titolo: 'Il ricordo di chi non c’è più',
     intro: '{A} ti confida che non c’è più nessuno che ricordi la persona con cui ha condiviso la vita, scomparsa da qualche anno, e che non riesce più ad andare al cimitero da sé.',
     scelte: [
-      ['{A:Gli} proponi di accompagnar{A:lo} a portare un fiore e, se {A:gli} fa piacere, a una messa in ricordo, e {A:gli} fai compagnia.', 2, 'La cura dei defunti, dalla sepoltura al ricordo, è un’opera di misericordia (Catechismo, n. 2300). Accompagnare chi non può andare da solo è un servizio concreto.'],
+      ['{A:Gli} proponi di accompagnar{A:lo} a portare un fiore e, se {A:gli} fa piacere, a una messa in ricordo, e {A:gli} fai compagnia.', 2, 'La sepoltura dei morti è un’opera di misericordia corporale e i defunti vanno trattati con rispetto e carità (Catechismo, n. 2300). Accompagnare chi non può andare da solo è un servizio concreto.'],
       ['{A:Gli} dici: «Il tempo guarisce tutto».', 1, 'Le frasi fatte consolano poco. Una proposta concreta, come accompagnar{A:lo}, vale molto di più.'],
       ['Cambi discorso: l’argomento è triste.', 0, 'Cambiare discorso lascia {A} sol{A:o} con il suo ricordo. Ascoltare un lutto è parte del servizio.']
     ],
@@ -292,7 +292,7 @@
     titolo: 'La lettera incomprensibile',
     intro: '{A} ha ricevuto una lettera con una cifra da pagare e non capisce di che cosa si tratti. Ha paura di sbagliare e non sa a chi chiedere.',
     scelte: [
-      ['Leggi con calma insieme a {A:lui} e, siccome non è la tua materia, {A:lo} accompagni al Centro di Ascolto, che aiuta con bollette e questioni legali.', 2, 'Hai ammesso di non sapere e hai indicato chi sa. Consigliare bene vuol dire anche non fingere di sapere tutto.'],
+      ['Leggi con calma insieme a {A:lui} e, siccome non è la tua materia, {A:lo} accompagni al Centro di Ascolto, che aiuta a orientarsi tra bollette e questioni legali.', 2, 'Hai ammesso di non sapere e hai indicato chi sa. Consigliare bene vuol dire anche non fingere di sapere tutto.'],
       ['{A:Gli} dici di fare come ha fatto il vicino, che ha avuto una lettera simile.', 1, 'Il vicino può aver avuto una situazione diversa. Per le cose importanti serve chi conosce davvero la materia.'],
       ['{A:Gli} dici di firmare e pagare: «Per sicurezza».', 0, 'Pagare o firmare senza capire può portare a errori. Meglio fermarsi e farsi aiutare.']
     ],
@@ -436,15 +436,92 @@
     titolo: 'Una candela per tutti',
     intro: 'Nei giorni in cui si ricordano i defunti, la comunità si raduna. {A} accende una candela per ogni nome che ricorda, e poi un’ultima «per quelli che nessuno ricorda più».',
     scelte: [
-      ['Ti fermi un minuto con {A} e metti anche tu un nome, o un pensiero, per qualcuno che hai perso o che vuoi ricordare.', 2, 'Pregare per i morti è affidarli a Dio con amore (Catechismo, n. 1032), e ricordare anche chi è stato dimenticato. Farlo insieme fa sentire parte di una comunità.'],
-      ['Guardi da lontano, in rispetto, senza avvicinarti.', 1, 'Il rispetto c’è. Un minuto con {A} però avrebbe reso il gesto più pieno.'],
+      ['Ti fermi un minuto con {A} e metti anche tu un nome, o un pensiero, per qualcuno che hai perso o che vuoi ricordare.', 2, 'La Chiesa prega per i defunti e offre per loro suffragi (Catechismo, n. 1032); ricordare anche chi è stato dimenticato è un gesto di carità. Farlo insieme fa sentire parte di una comunità.'],
+      ['Guardi da lontano, con rispetto, senza avvicinarti.', 1, 'Il rispetto c’è. Un minuto con {A} però avrebbe reso il gesto più pieno.'],
       ['Controlli il telefono mentre gli altri sono raccolti.', 0, 'In momenti così ci si ferma tutti insieme. Mettere via il telefono è anche un gesto di rispetto.']
     ],
     ritorno: '{A} ti ha fatto accendere con {A:lui} una candela per un nome che non avevi mai detto ad alta voce.'
   });
 
+  /* ---- Gioco libero (17/12/2026): testi nuovi, da rivedere con la guida spirituale e il Correttore;
+     quelli del caldo anche con il medico dell'emergenza. Il soggetto delle frasi è il gesto, mai «tu».
+     {X} è la persona dell'episodio. ---- */
+
+  /* «Che cosa fare di diverso»: il gesto più utile in breve, per la schermata di fine. */
+  var MEGLIO = {
+    'mangiare-1': 'Sorridere, salutare e dire a voce bassa che in sede c’è chi ascolta e spiega il Banco Alimentare.',
+    'mangiare-2': 'Dividere la propria merenda, come una cosa tra amici, senza farlo notare agli altri.',
+    'bere-1': 'Far sedere {A} all’ombra, togliere ciò che è di troppo e restare accanto: acqua solo se è lucid{A:o}; se è confus{A:o}, non risponde bene o peggiora, il 112.',
+    'bere-2': 'Far sedere {A} all’ombra e avvisare subito il presidio sanitario (o il 112 se non c’è o se peggiora); acqua solo se è lucid{A:o}.',
+    'vestire-1': 'Offrire la sciarpa e invitare {A} in sede, dove il Centro di Ascolto può ascoltar{A:lo}.',
+    'vestire-2': 'Proporre al gruppo uno scambio di giubbotti per tutti, così nessuno resta al centro dell’attenzione.',
+    'pellegrini-1': 'Ascoltare {A}, offrire di caricare il telefono e accompagnar{A:lo} da un adulto della sede o della parrocchia.',
+    'pellegrini-2': 'Riempire la borraccia, indicare una panchina all’ombra e fermarsi due minuti a chiacchierare.',
+    'infermi-1': 'Sedersi alla sua altezza, presentarsi e chiedere a {A} una storia di quando era giovane.',
+    'infermi-2': 'Mandare a {A} i compiti e un disegno del gruppo, e chiedere ai genitori quando passare a trovar{A:lo}.',
+    'carcerati-1': 'Salutare {A} con naturalezza, chiedere come sta e offrire aiuto per scrivere una lettera al figlio.',
+    'carcerati-2': 'Ascoltare {A} senza giudicare e presentar{A:gli} il responsabile del Centro di Ascolto.',
+    'morti-1': 'Fermarsi, abbassare la voce e alla fine dire a {A}, a distanza giusta, due parole di vicinanza.',
+    'morti-2': 'Accompagnare {A} a portare un fiore e fare compagnia, senza frasi fatte sul dolore.',
+    'dubbi-1': 'Ascoltare, fare qualche domanda e lasciare a {A} la scelta, invitando{A:lo} a parlarne con genitori e insegnanti.',
+    'dubbi-2': 'Leggere la lettera insieme a {A} e accompagnar{A:lo} al Centro di Ascolto, che aiuta a orientarsi tra bollette e questioni legali.',
+    'insegnare-1': 'Sedersi accanto a {A}, spiegare un passo alla volta e lasciare che sia {A:lui} a toccare lo schermo.',
+    'insegnare-2': 'Insegnare a {A} qualche parola ogni giorno, con gesti e disegni, senza correggere ogni errore.',
+    'ammonire-1': 'Dire a {A} con calma, a voce bassa, che quel posto serve a chi fatica a muoversi.',
+    'ammonire-2': 'Dire subito, con calma, che la battuta non fa ridere; poi chiedere a {B} come sta.',
+    'consolare-1': 'Sedersi vicino a {A} senza fretta, ascoltare e dire che è normale essere tristi quando manca qualcuno.',
+    'consolare-2': 'Sedersi vicino a {A}, aspettare e ascoltare, senza dare subito consigli.',
+    'perdonare-1': 'Accettare le scuse di {A} e proporre di sistemare lo zaino insieme.',
+    'perdonare-2': 'Parlare con {A} in privato, con calma, dire come ci si è sentiti e poi ascoltare.',
+    'pazienza-1': 'Ascoltare {A} per qualche minuto, poi salutare con gentilezza promettendo di risentire la storia un’altra volta.',
+    'pazienza-2': 'Rispondere alle domande che si sanno e per le altre dire: «Non lo so, ma cerchiamo insieme!»',
+    'preghiera-1': 'Promettere solo ciò che si farà davvero: pregare per la persona cara, se si prega, oppure starle vicino con un pensiero sincero; e offrire a {A} un aiuto concreto.',
+    'preghiera-2': 'Fermarsi un minuto con {A} e ricordare anche un nome, nella preghiera o nel silenzio, per qualcuno da ricordare.'
+  };
+
+  /* «Perché» propri di alcuni episodi: caldo (testi del medico, 17/12/2026, IRC 2025 cap. 12 pp. 19 e 40); morti-2 e preghiera-2 (testi della guida spirituale, 17/12/2026). */
+  var PERCHE = {
+    'bere-1': 'Al caldo, confusione o difficoltà a rispondere possono essere un colpo di calore, che è un’emergenza: ombra, 112 e qualcuno accanto (IRC 2025, cap. 12, pp. 19 e 40).',
+    'bere-2': 'Dopo uno sforzo al caldo, chi barcolla o è confuso va fermato e fatto vedere subito da chi è formato: l’ipertermia da sforzo è un’emergenza (IRC 2025, cap. 12, pp. 19 e 40).',
+    'morti-2': 'La sepoltura dei morti è un’opera di misericordia corporale e i defunti vanno trattati con rispetto e carità (Catechismo, n. 2300). Stare vicino a chi li ricorda ne è un modo concreto.',
+    'preghiera-2': 'La Chiesa prega per i defunti e offre per loro suffragi (Catechismo, n. 1032): ricordare anche chi è stato dimenticato è un gesto di carità. Farlo insieme fa sentire parte di una comunità.'
+  };
+  /* Frase in più dopo quella dell'opera, nel «Perché» di fine giornata (parere della guida spirituale, 17/12/2026). */
+  var PERCHE_AGGIUNTA = {
+    'perdonare-1': 'Anche quando nessuno chiede scusa, si può scegliere di non serbare rancore.'
+  };
+
+  var LIBERO = {
+    /* Conseguenza che si vede subito, senza verdetto: una frase per valore, scelta a semi. */
+    reazioni: {
+      2: ['{X} si rilassa e risponde con un sorriso.', '{X} alza lo sguardo: la tensione si scioglie.', '{X} ringrazia a voce bassa e resta volentieri a parlare.'],
+      1: ['{X} ringrazia, ma resta un po’ a disagio.', '{X} accetta l’aiuto, con lo sguardo un po’ basso.'],
+      0: ['{X} abbassa lo sguardo e si allontana da sol{X:o}.', '{X} resta da sol{X:o}, in silenzio.']
+    },
+    reazioneSpeciale: '{X} accetta l’aiuto di {R} e di chi si è fermato: insieme è più facile.',
+    /* Il caldo è un evento, non una sconfitta: la giornata continua. */
+    caldo: {
+      'bere-1': 'Più tardi {X} si è sentit{X:o} male: qualcuno ha chiamato il 112.',
+      'bere-2': 'Poco dopo {X} si è sentit{X:o} male: qualcuno ha chiamato il 112.'
+    },
+    esitoBene: 'È stata una buona giornata in paese.',
+    esitoNo: 'Per {X} la giornata è finita senza nessuno accanto.',
+    riprova: 'Ci riprovi con un altro gesto?',
+    peso: 'Nessuno può aiutare tutti da solo: ci si aiuta insieme, in comunità.',
+    momento: '{Quando}, {luogo}, con {X}: «{gesto}».',
+    momentoNo: '{Quando}, {luogo}: «{gesto}».',
+    momentoRiuscito: '{Quando}, {luogo}, con {X}.',
+    nienteDaCambiare: 'Niente da cambiare: un’altra giornata porterà storie nuove.',
+    percheOpera: 'È una delle opere di misericordia elencate nel Compendio del Catechismo: «{nome}».',
+    ricorda: 'Prima la persona: guardarla, ascoltarla, restarle accanto.',
+    ricordaCaldo: 'Se è confus{A:o}, non risponde bene o sviene: 112, ombra, abiti in meno, restare accanto.',
+    adulto: 'Se questo ti ha fatto pensare a qualcosa che ti è successo, parlane con un adulto di cui ti fidi.'
+  };
+
+  E.forEach(function (e) { e.meglio = MEGLIO[e.id]; if (PERCHE[e.id]) { e.perche = PERCHE[e.id]; } if (PERCHE_AGGIUNTA[e.id]) { e.percheAggiunta = PERCHE_AGGIUNTA[e.id]; } });
+
   window.DATI = {
-    opere: OPERE, persone: PERSONE, luoghi: LUOGHI, stagioni: STAGIONI, momenti: MOMENTI, episodi: E,
+    libero: LIBERO, opere: OPERE, persone: PERSONE, luoghi: LUOGHI, stagioni: STAGIONI, momenti: MOMENTI, episodi: E,
     speciale: {
       t: 'Coinvolgi {R}, che hai aiutato nei giorni scorsi: ti dà volentieri una mano.',
       x: 'Il bene fatto una volta torna e si moltiplica: con {R} accanto la cosa riesce meglio e con meno fatica per tutti. Nelle Misericordie si lavora sempre in squadra.'
