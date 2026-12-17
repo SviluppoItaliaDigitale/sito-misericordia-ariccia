@@ -1,0 +1,2 @@
+/* emergenza.css: solo ciò che distingue la modalità Emergenza simulata dal Servizio (il resto viene da ../servizio-misericordia/servizio.css). */
+.em-dichiarazione { border-left: 6px solid #D7261E; background: #fff4f3; color: #1c1c1c; padding: .6rem .8rem; font-weight: 600; }

@@ -6,8 +6,8 @@
 import { creaRng } from '../../motore-castelli/js/util.js';
 import { scegliMeteo } from '../../motore-castelli/js/scenario.js';
 
-const NOMI = ['Maria', 'Giuseppe', 'Anna', 'Luigi', 'Rosa', 'Franco', 'Elena', 'Pietro', 'Lucia', 'Mario', 'Carla', 'Antonio', 'Giulia', 'Sergio', 'Paola', 'Bruno', 'Teresa', 'Aldo', 'Nadia', 'Renato'];
-const VIE = ['Via dei Castagni', 'Via delle Ginestre', 'Via del Poggio', 'Vicolo del Forno', 'Via Piana', 'Via dei Lecci', 'Via delle Fontane', 'Largo dell\u2019Olmo', 'Via dei Pini', 'Via della Cerreta', 'Via Collinare', 'Via dei Tigli', 'Via del Mandorlo', 'Via delle Rose', 'Via del Ciliegio'];
+export const NOMI = ['Maria', 'Giuseppe', 'Anna', 'Luigi', 'Rosa', 'Franco', 'Elena', 'Pietro', 'Lucia', 'Mario', 'Carla', 'Antonio', 'Giulia', 'Sergio', 'Paola', 'Bruno', 'Teresa', 'Aldo', 'Nadia', 'Renato'];
+export const VIE = ['Via dei Castagni', 'Via delle Ginestre', 'Via del Poggio', 'Vicolo del Forno', 'Via Piana', 'Via dei Lecci', 'Via delle Fontane', 'Largo dell\u2019Olmo', 'Via dei Pini', 'Via della Cerreta', 'Via Collinare', 'Via dei Tigli', 'Via del Mandorlo', 'Via delle Rose', 'Via del Ciliegio'];
 const STRUTTURE = {
   dialisi: ['Centro dialisi', 'Reparto di dialisi, accoglienza al piano terra'],
   ambulatorio: ['Ambulatorio specialistico', 'Sportello accettazione, piano terra'],
@@ -31,7 +31,7 @@ export const TIPI = {
 function mezziDi(dMezzi) { const m = {}; for (const x of dMezzi.mezzi) m[x.famiglia] = (m[x.famiglia] || []).concat(x); return m; }
 
 /** Nodi del grafo adatti a un indirizzo: raggiungibili dalla sede con l'accesso del mezzo, lontani dalla sede e vicini a un centro abitato. Calcolati una volta per mondo e per classe di accesso. */
-function candidati(M, mezzo) {
+export function candidati(M, mezzo) {
   const chiave = JSON.stringify(mezzo.accesso);
   M._cand = M._cand || {};
   if (M._cand[chiave]) return M._cand[chiave];
@@ -53,10 +53,10 @@ function candidati(M, mezzo) {
 
 /** Il comune si scrive solo se il nome del luogo non lo contiene già (es. «Ospedale San Giuseppe, Marino»). */
 function s_non_in(nome, comune) { return nome.indexOf(comune) >= 0 ? '' : comune; }
-const dove = (L) => L.nome.split(' (')[0] + (L.comune ? ', ' + L.comune : '');
+export const dove = (L) => L.nome.split(' (')[0] + (L.comune ? ', ' + L.comune : '');
 
-function creaPunto(M, id, c, nome) { M.punti[id] = { id, nome, x: c.x, z: c.z, nodo: c.nodo, psi: c.psi, comune: c.comune }; return M.punti[id]; }
-const indirizzo = (r) => r.scegli(VIE) + ' ' + r.intero(2, 58);
+export function creaPunto(M, id, c, nome) { M.punti[id] = { id, nome, x: c.x, z: c.z, nodo: c.nodo, psi: c.psi, comune: c.comune }; return M.punti[id]; }
+export const indirizzo = (r) => r.scegli(VIE) + ' ' + r.intero(2, 58);
 
 /** Un servizio: da dove, a dove, con chi. */
 function costruisciServizio(M, r, tipoId, mezzo, ospedali, idBase, prefisso, partenzaNodo) {
