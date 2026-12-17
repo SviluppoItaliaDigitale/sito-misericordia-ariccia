@@ -47,8 +47,15 @@
 @media (max-width: 700px) {
   .mc-mini { width: 96px; height: 96px; } .mc-hud { right: 112px; } .mc-hud-dx { display: none; }
   .mc-pulsanti { max-width: 58%; } .mc-radio { width: 240px; max-width: 70%; bottom: 120px; }
-  .mc-touch { display: block; } .mc-tp { position: absolute; width: 64px; height: 64px; font-size: 22px; color: #fff; background: rgba(0,63,133,.65); border: 2px solid #fff; border-radius: 50%; touch-action: none; }
+  .mc-tp { position: absolute; width: 64px; height: 64px; font-size: 22px; color: #fff; background: rgba(0,63,133,.65); border: 2px solid #fff; border-radius: 50%; touch-action: none; }
   .mc-tp-sx { left: 8px; bottom: 74px; bottom: calc(70px - 0px); } .mc-tp-dx { left: 84px; bottom: 74px; } .mc-tp-acc { right: 8px; bottom: 150px; } .mc-tp-freno { right: 84px; bottom: 150px; }
+}
+/* comandi a tocco anche su LIM e tablet larghi: schermo a tocco (media query) o primo tocco registrato da comandi.js */
+@media (max-width: 700px), (any-pointer: coarse) { .mc-touch { display: block; } }
+.mc-tocco .mc-touch { display: block; }
+@media (min-width: 701px) {
+  .mc-tp { position: absolute; width: 72px; height: 72px; font-size: 24px; color: #fff; background: rgba(0,63,133,.65); border: 2px solid #fff; border-radius: 50%; touch-action: none; }
+  .mc-tp-sx { left: 12px; bottom: 90px; } .mc-tp-dx { left: 96px; bottom: 90px; } .mc-tp-acc { right: 12px; bottom: 170px; } .mc-tp-freno { right: 96px; bottom: 170px; }
 }
 @media (orientation: portrait) and (max-width: 700px) { .mc-invito { display: flex; } }
 /* telefono stretto: l'ultima frase della radio in una riga sopra i comandi di guida, senza coprirli */
