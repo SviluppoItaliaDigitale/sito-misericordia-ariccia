@@ -7,6 +7,7 @@ Modalità «Servizio» del motore comune dei simulatori (`../motore-castelli/`).
 - `js/generatore.js`: genera un servizio dal seme (sempre nuovo, sempre risolvibile). Non usa il DOM: si prova da Node.
 - `dati/mezzi.json`, `dati/regole.json`, `dati/testi.json`: dati propri della modalità, fusi sopra quelli comuni.
 - `prove/prova-semi.mjs`: prova da Node. `node prove/prova-semi.mjs [semi=1000] [partite=12]` genera i servizi, controlla risolvibilità e varietà, poi gioca alcune partite complete con un pilota automatico.
+- `prove/prova-accessibilita.cjs`: prova con Playwright (serve `static/` in locale). Controlla Spazio sui pulsanti, Esc e Tab nei dialoghi, focus che torna al suo posto, tasti di gioco fermi con un pannello aperto e una sola regione di annuncio; esce con errore se qualcosa non va.
 
 ## Che cosa è provvisorio
 - Misure, masse e prestazioni dei mezzi sono stime di gioco.
