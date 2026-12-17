@@ -155,12 +155,6 @@ jobs:
           node static/giochi/servizio-misericordia/prove/prova-semi.mjs 300 2
           node static/giochi/emergenza-misericordia/prove/prova-semi.mjs 300 2
 
-      # Mezzi in 3D nel browser (dal 17/12/2026): ogni pezzo al suo posto e ogni scritta della livrea dentro il mezzo, non ridotta sotto il 70%.
-      - name: Simulatori, mezzi e scritte nel browser
-        run: |
-          mkdir -p /tmp/pw && (cd /tmp/pw && npm init -y >/dev/null && npm install --silent playwright@1.56.0 && npx playwright install --with-deps chromium)
-          (python3 -m http.server 8882 -d static >/dev/null 2>&1 &) && sleep 2
-          PLAYWRIGHT=/tmp/pw/node_modules/playwright node static/giochi/servizio-misericordia/prove/prova-mezzi.cjs
 
       - name: Materiali per le scuole
         run: python3 scripts/controlli/prova_scuole.py
@@ -282,3 +276,19 @@ jobs:
       - name: Prova di stampa delle schede
         if: steps.tocca.outputs.si == '1'
         run: python3 scripts/controlli/controlla_fogli_kit.py --da-git HEAD^1
+
+  # Mezzi dei simulatori in 3D nel browser (dal 17/12/2026): ogni pezzo al suo posto e ogni scritta della livrea dentro il mezzo,
+  # non ridotta sotto il 70%. Ubuntu 24.04 perché Playwright 1.56 non installa Chromium su Ubuntu 26.04.
+  mezzi-simulatori:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Simulatori, mezzi e scritte nel browser
+        run: |
+          mkdir -p /tmp/pw && (cd /tmp/pw && npm init -y >/dev/null && npm install --silent playwright@1.56.0 && npx playwright install --with-deps chromium)
+          (python3 -m http.server 8882 -d static >/dev/null 2>&1 &) && sleep 2
+          PLAYWRIGHT=/tmp/pw/node_modules/playwright node static/giochi/servizio-misericordia/prove/prova-mezzi.cjs
