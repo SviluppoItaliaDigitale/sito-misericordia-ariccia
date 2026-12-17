@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Salva una vita: gioco sull'arresto cardiaco | Misericordia di Ariccia</title>
-  <meta name="description" content="Gioco educativo della Misericordia di Ariccia: chiama il 112, comprimi il torace a tempo, usa il DAE. Ogni partita è un caso nuovo.">
+  <meta name="description" content="Gioco educativo della Misericordia di Ariccia: chiama il 112, comprimi il torace a tempo, usa il DAE. Si gioca liberamente: alla fine si vede che cosa è andato bene e che cosa fare di diverso.">
   <meta name="theme-color" content="#003F85">
   <link rel="stylesheet" href="gioco.css">
 </head>
@@ -38,17 +38,28 @@
 
       <h2>Come si gioca</h2>
       <ol class="come">
-        <li>Ogni partita è un <strong>caso nuovo</strong>: luogo, persone e imprevisti cambiano sempre.</li>
-        <li>Scegli cosa fare. Hai pochi secondi per ogni scelta.</li>
-        <li>Le compressioni si giocano <strong>toccando a tempo</strong>, tra 100 e 120 al minuto.</li>
-        <li>Alla fine vedi cosa è andato bene e cosa ripassare.</li>
+        <li>Ogni partita è un <strong>caso nuovo</strong>: luogo, persone, imprevisti e distanza del DAE cambiano sempre.</li>
+        <li>Puoi scegliere <strong>qualunque azione</strong>, in qualunque ordine. Ogni azione fa passare il tempo della scena.</li>
+        <li>Le compressioni si giocano <strong>toccando a tempo</strong>, tra 100 e 120 al minuto: un giro vale 2 minuti di scena.</li>
+        <li>La simulazione finisce all'arrivo dei soccorsi. Alla fine vedi il momento decisivo e che cosa fare di diverso.</li>
       </ol>
 
       <fieldset class="opzioni-gioco">
-        <legend>Impostazioni</legend>
-        <label class="spunta"><input type="checkbox" id="opt-tempo"> Senza limite di tempo nelle scelte</label>
-        <label class="spunta"><input type="checkbox" id="opt-suono"> Suono del ritmo (metronomo)</label>
+        <legend>Modalità</legend>
+        <p class="nota">Libera: puoi sbagliare e scopri alla fine che cosa è successo. Con aiuto: nessuna sconfitta, ti spiego subito il perché.</p>
+        <label class="spunta"><input type="radio" name="modo" id="modo-libera" value="libera"> Libera</label>
+        <label class="spunta"><input type="radio" name="modo" id="modo-aiuto" value="aiuto" checked> Con aiuto</label>
+        <p class="nota">Sotto i 14 anni gioca con un adulto vicino e scegli «Con aiuto».</p>
       </fieldset>
+
+      <fieldset class="opzioni-gioco">
+        <legend>Impostazioni</legend>
+        <label class="spunta"><input type="checkbox" id="opt-suono"> Suono del ritmo (metronomo)</label>
+        <label class="spunta"><input type="checkbox" id="opt-auto"> Compressioni automatiche, per chi non può toccare a tempo</label>
+        <p class="piccolo">Con le compressioni automatiche il ritmo conta sempre come giusto; il punto delle mani e il modo di premere contano lo stesso. Il tempo della scena scorre solo quando si sceglie un'azione: si può fare una pausa in ogni momento, anche con il tasto Esc.</p>
+      </fieldset>
+
+      <p class="avviso-sim" role="note">Il gioco parla di un arresto cardiaco, in cui una persona può non salvarsi. Se hai perso una persona cara o ti pesa, puoi non giocare, giocare con un adulto o smettere in ogni momento. Non devi giocare.</p>
 
       <button type="button" id="btn-inizia" class="bottone bottone-primo grande">Inizia</button>
       <p class="nota">Combinazioni di casi che il gioco può generare: più di <span id="n-scenari">…</span>. Tutto resta nel tuo dispositivo: nessun dato viene inviato.</p>
@@ -57,15 +68,15 @@
     <!-- Partita -->
     <section id="game" hidden aria-label="Partita">
       <div class="hud">
-        <p id="hud-passo" class="hud-badge">Passo 1</p>
-        <div class="hud-barra" aria-hidden="true"><div id="hud-riempi" class="hud-riempi"></div></div>
-        <progress id="hud-prog" class="solo-lettori" value="0" max="10" aria-label="Avanzamento della partita"></progress>
-        <p id="hud-punti" class="hud-badge hud-punti">Punti: 0</p>
-        <button type="button" id="btn-esci" class="bottone bottone-sec piccolo">Esci</button>
-      </div>
-      <div id="barra-tempo-box" class="tempo" hidden>
-        <p id="tempo-testo" class="tempo-testo">Tempo</p>
-        <div class="barra-fondo"><div id="barra-tempo"></div></div>
+        <p id="hud-ora" class="hud-badge">Tempo della scena 0:00</p>
+        <p id="hud-poss" class="hud-badge hud-poss">Possibilità di farcela: buone</p>
+        <p id="hud-soccorsi" class="hud-badge">Soccorsi: non chiamati</p>
+        <div class="hud-comandi">
+          <button type="button" id="btn-pausa" class="bottone bottone-sec piccolo">Pausa</button>
+          <button type="button" id="btn-regole" class="bottone bottone-sec piccolo">Aiuto e regole</button>
+          <button type="button" id="btn-modo" class="bottone bottone-sec piccolo">Modalità: Libera</button>
+          <button type="button" id="btn-esci" class="bottone bottone-sec piccolo">Esci</button>
+        </div>
       </div>
       <div id="scena" class="scena"></div>
       <div id="palco" class="palco"></div>
@@ -73,28 +84,96 @@
 
     <!-- Fine -->
     <section id="end" hidden aria-labelledby="fine-titolo">
-      <h2 id="fine-titolo" class="titolo-fine">Fine</h2>
-      <p id="fine-testo"></p>
-      <p id="fine-punti" class="punti-fine"></p>
-      <p id="fine-ritmo"></p>
-      <h3>Cosa è andato bene e cosa ripassare</h3>
-      <ul id="fine-elenco" class="elenco-fine"></ul>
-      <div class="azioni">
-        <button type="button" id="btn-ancora" class="bottone bottone-primo grande">Gioca di nuovo</button>
-        <a class="bottone bottone-sec grande" href="/servizi/formazione/">Vai ai corsi</a>
+      <h2 id="fine-titolo" class="titolo-fine">Fine della simulazione</h2>
+      <p id="fine-esito" class="fine-esito"></p>
+      <p id="fine-chiusura1" class="chiusura"></p>
+      <p id="fine-sostegno" class="chiusura"></p>
+      <div class="fine-principale">
+        <h3>Il momento decisivo</h3>
+        <p id="fine-momento"></p>
+        <h3>Che cosa fare di diverso</h3>
+        <p id="fine-diverso"></p>
+        <h3>Perché</h3>
+        <p id="fine-perche"></p>
+        <h3>Da ricordare</h3>
+        <p id="fine-ricorda" class="ricorda"></p>
       </div>
+      <div class="azioni">
+        <button type="button" id="btn-stesso" class="bottone bottone-primo grande">Riprova lo stesso caso</button>
+        <button type="button" id="btn-nuovo" class="bottone bottone-sec grande">Nuovo caso</button>
+        <button type="button" id="btn-con-aiuto" class="bottone bottone-sec grande" hidden>Riprova con aiuto</button>
+      </div>
+      <details id="fine-errori" class="apri">
+        <summary>Altri punti da ripassare</summary>
+        <ul id="fine-errori-elenco" class="elenco-fine"></ul>
+      </details>
+      <details id="fine-bene" class="apri">
+        <summary>Cose fatte bene</summary>
+        <ul id="fine-bene-elenco" class="elenco-fine"></ul>
+      </details>
+      <details class="apri">
+        <summary>Linea del tempo</summary>
+        <div id="fine-linea" class="linea"></div>
+        <ol id="fine-segni" class="segni"></ol>
+      </details>
+      <details class="apri">
+        <summary>Che cosa è successo, minuto per minuto</summary>
+        <p class="nota">È il racconto della scena, non un giudizio.</p>
+        <p id="fine-ritmo" class="nota"></p>
+        <ol id="fine-diario" class="diario-elenco diario-fine"></ol>
+      </details>
+      <p id="fine-chiusura2" class="chiusura"></p>
+      <section id="attestato" class="attestato" aria-labelledby="attestato-titolo">
+        <p class="attestato-ente">Misericordia di Ariccia</p>
+        <h3 id="attestato-titolo">Attestato di partecipazione</h3>
+        <p id="attestato-testo"></p>
+        <button type="button" id="btn-stampa" class="bottone bottone-sec piccolo">Stampa l'attestato</button>
+      </section>
+      <p class="nota"><a href="/servizi/formazione/">Corsi di primo soccorso e BLSD della Misericordia di Ariccia</a></p>
       <p id="fine-caso" class="nota"></p>
     </section>
+
+    <dialog id="pausa" class="dialogo" aria-labelledby="pausa-titolo">
+      <h2 id="pausa-titolo">Pausa</h2>
+      <p>La simulazione è ferma: il tempo della scena non scorre.</p>
+      <div class="azioni">
+        <button type="button" id="btn-riprendi" class="bottone bottone-primo">Riprendi</button>
+        <button type="button" id="btn-pausa-regole" class="bottone bottone-sec">Aiuto e regole</button>
+      </div>
+    </dialog>
+
+    <dialog id="regole" class="dialogo" aria-labelledby="regole-titolo">
+      <h2 id="regole-titolo">Aiuto e regole</h2>
+      <h3>Come funziona la simulazione</h3>
+      <ul>
+        <li>Il tempo della scena avanza solo quando si sceglie un'azione: ogni azione ha una durata.</li>
+        <li>Un giro di compressioni vale 2 minuti di scena.</li>
+        <li>Le possibilità di farcela scendono più in fretta senza compressioni, più piano con compressioni fatte bene.</li>
+        <li>I soccorsi partono solo dopo la chiamata al 112 e arrivano dopo un tempo scelto dal caso.</li>
+        <li>La simulazione finisce all'arrivo dei soccorsi, quando le possibilità finiscono, oppure dopo 15 minuti di scena.</li>
+      </ul>
+      <h3>Chi fa che cosa</h3>
+      <ul>
+        <li>Chi trova la persona: controlla che sia sicuro avvicinarsi, chiama il 112 e comprime il torace.</li>
+        <li>Chi è vicino: può andare a prendere il DAE e portarlo.</li>
+        <li>L'operatore del 112: guida le compressioni e dice dove si trova il DAE più vicino.</li>
+        <li>Il DAE: con la sua voce dice che cosa fare. Le sue istruzioni si seguono sempre.</li>
+      </ul>
+      <p class="piccolo">Sono regole del gioco: i numeri della simulazione non sono dati clinici.</p>
+      <button type="button" id="btn-chiudi-regole" class="bottone bottone-primo">Chiudi</button>
+    </dialog>
 
     <div id="annuncio" class="solo-lettori" role="status" aria-live="polite"></div>
   </main>
 
   <footer class="piede">
     <p><strong>In emergenza chiama sempre il 112.</strong> Questo è solo un gioco: non sostituisce un corso né il parere di un medico.</p>
+    <p class="nota-docenti"><strong>Per chi insegna.</strong> In classe usa «Con aiuto» con i più piccoli. Nessuno è obbligato a giocare e ognuno può smettere. Non confrontare gli esiti e non usarli come voto. Dopo il gioco lascia qualche minuto per parlarne; se qualcuno è turbato, parlane con lui da solo e avvisa la famiglia.</p>
     <p class="piccolo">Fonti: linee guida ERC 2025 (traduzione dell'Italian Resuscitation Council, capitolo 4) e Regione Lazio. Elenco completo nel file FONTI.md.</p>
   </footer>
 
   <script src="dati.js"></script>
+  <script src="motore.js"></script>
   <script src="gioco.js"></script>
 </body>
 </html>

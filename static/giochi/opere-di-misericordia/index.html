@@ -35,11 +35,21 @@
     </div>
     <ul class="come">
       <li>Una partita dura circa dieci minuti: otto piccoli episodi.</li>
-      <li>Alcune storie parlano di lutto e di malattia: se hai meno di 11 anni, gioca con un adulto.</li>
+      <li>Alcune storie parlano di lutto e di malattia: sotto i 14 anni gioca con un adulto vicino.</li>
       <li>Ogni volta il percorso è diverso: persone, luoghi, stagioni e scelte cambiano.</li>
-      <li>Nessuna risposta ti umilia: se non è la migliore, ti spieghiamo perché.</li>
-      <li>Puoi toccare le scelte oppure premere i tasti 1, 2, 3 o 4.</li>
+      <li>Nessuna risposta ti umilia: ogni gesto ha una conseguenza, e il perché arriva alla fine oppure subito, se scegli «Con aiuto».</li>
+      <li>Puoi toccare le scelte oppure premere i tasti 1, 2, 3 o 4. Il tasto Esc mette in pausa.</li>
     </ul>
+    <fieldset class="modalita">
+      <legend>Come vuoi giocare?</legend>
+      <p class="mod-riga">Libera: puoi sbagliare e scopri alla fine che cosa è successo. Con aiuto: nessuna sconfitta, ti spiego subito il perché.</p>
+      <div class="mod-scelte">
+        <label class="mod-voce"><input type="radio" name="modo" value="libera"> Libera</label>
+        <label class="mod-voce"><input type="radio" name="modo" value="aiuto" checked> Con aiuto</label>
+      </div>
+      <p class="mod-piccolo">Sotto i 14 anni gioca con un adulto vicino e scegli «Con aiuto».</p>
+    </fieldset>
+    <p class="avviso">È una simulazione: puoi sbagliare e vedere che cosa succede, senza scene forti. Se hai vissuto un lutto o un evento difficile, puoi scegliere «Con aiuto».</p>
     <button id="btn-inizia" class="bottone bottone-grande" type="button">Comincia</button>
     <blockquote class="citazione">
       <p id="cit-testo"></p>
@@ -50,6 +60,11 @@
   </section>
 
   <section id="game" class="schermata" hidden aria-label="Partita">
+    <div class="comandi">
+      <span id="modo-hud" class="modo-hud">Modalità: Libera</span>
+      <button id="btn-aiuto" class="bottone bottone-secondario bottone-piccolo" type="button">Aiuto</button>
+      <button id="btn-pausa" class="bottone bottone-secondario bottone-piccolo" type="button" aria-keyshortcuts="Escape">Pausa</button>
+    </div>
     <div class="stato">
       <p id="progresso" class="stato-voce hud-episodio">Episodio 1 di 8</p>
       <p id="fiducia" class="stato-voce hud-fiducia">Fiducia nel paese: 0</p>
@@ -65,23 +80,75 @@
       <div id="scelte" class="scelte" role="group" aria-labelledby="ep-scelta-titolo"></div>
       <div id="esito" class="esito" aria-live="polite"></div>
     </article>
+    <section class="diario-box" aria-labelledby="diario-titolo">
+      <h2 id="diario-titolo" class="diario-titolo">Diario della giornata</h2>
+      <p id="diario-vuoto" class="nota">Ancora nessun incontro.</p>
+      <ol id="diario" class="diario"></ol>
+    </section>
+
+    <dialog id="pausa" class="finestra" aria-labelledby="pausa-titolo">
+      <h2 id="pausa-titolo">Pausa</h2>
+      <p>Il gioco è fermo. Qui non ci sono tempi da rispettare: si riprende quando si vuole.</p>
+      <fieldset class="modalita">
+        <legend>Modalità</legend>
+        <p class="mod-riga">Libera: puoi sbagliare e scopri alla fine che cosa è successo. Con aiuto: nessuna sconfitta, ti spiego subito il perché.</p>
+        <div class="mod-scelte">
+          <label class="mod-voce"><input type="radio" name="modo-g" value="libera"> Libera</label>
+          <label class="mod-voce"><input type="radio" name="modo-g" value="aiuto" checked> Con aiuto</label>
+        </div>
+        <p class="mod-piccolo">La modalità cambia dal prossimo gesto, senza perdere la giornata.</p>
+      </fieldset>
+      <p class="finestra-bottoni"><button id="btn-riprendi" class="bottone" type="button">Riprendi</button>
+        <button id="btn-esci" class="bottone bottone-secondario" type="button">Torna alla copertina</button></p>
+    </dialog>
+
+    <dialog id="aiuto" class="finestra" aria-labelledby="aiuto-titolo">
+      <h2 id="aiuto-titolo">Aiuto: come si gioca</h2>
+      <ul class="come">
+        <li>In ogni momento della giornata incontri una persona: scegli il gesto che ti sembra giusto.</li>
+        <li>Ogni gesto ha una conseguenza: si vede nella scena e resta scritta nel diario della giornata.</li>
+        <li>La fiducia nel paese cresce con i gesti che fanno sentire accolti. La giornata continua comunque.</li>
+        <li>Alla fine della giornata c’è il perché, con le opere di misericordia incontrate.</li>
+        <li>Le opere di misericordia sono 14, sette corporali e sette spirituali: sono elencate nel Compendio del Catechismo della Chiesa Cattolica.</li>
+        <li>Tasti: 1, 2, 3 o 4 per scegliere, Esc per la pausa.</li>
+      </ul>
+      <p class="finestra-bottoni"><button id="btn-chiudi-aiuto" class="bottone" type="button">Chiudi</button></p>
+    </dialog>
   </section>
 
   <section id="end" class="schermata" hidden aria-labelledby="fine-titolo">
-    <h2 id="fine-titolo" tabindex="-1">Fine della partita</h2>
-    <p id="fine-punti" class="lead"></p>
-    <p id="fine-msg"></p>
-    <h3>Le opere che hai incontrato</h3>
-    <ul id="fine-opere" class="fine-opere"></ul>
+    <figure id="fine-scena" class="scena fine-scena" aria-hidden="true"></figure>
+    <h2 id="fine-titolo" tabindex="-1">Fine della giornata</h2>
+    <div id="fine-blocco" class="fine-blocco"></div>
+    <p id="fine-peso" class="fine-peso"></p>
+    <p id="fine-riprova" class="fine-riprova" hidden></p>
+    <div class="fine-bottoni">
+      <button id="btn-stesso" class="bottone" type="button">Riprova lo stesso caso</button>
+      <button id="btn-nuovo" class="bottone bottone-secondario" type="button">Nuovo caso</button>
+      <button id="btn-aiuto-fine" class="bottone bottone-secondario" type="button">Riprova con aiuto</button>
+    </div>
+    <details class="fine-dettagli"><summary>Altri gesti da riprovare</summary><ul id="fine-altri"></ul></details>
+    <details class="fine-dettagli"><summary>Gesti riusciti</summary><ul id="fine-bene"></ul></details>
+    <details class="fine-dettagli"><summary>Diario della giornata</summary><ol id="fine-diario"></ol></details>
+    <details class="fine-dettagli"><summary>Le opere incontrate</summary><ul id="fine-opere" class="fine-opere"></ul></details>
+    <section class="attestato" aria-labelledby="att-titolo">
+      <h3 id="att-titolo">Attestato di partecipazione</h3>
+      <p>Una giornata nel gioco «Le opere di misericordia» della Misericordia di Ariccia, giocata fino in fondo il <span id="att-data"></span>.</p>
+      <p id="att-numeri"></p>
+      <p class="att-nota">L’attestato vale per la partecipazione, qualunque sia l’esito della giornata.</p>
+      <p class="att-firma">Misericordia di Ariccia · misericordia-ariccia.it</p>
+      <button id="btn-stampa" class="bottone bottone-secondario" type="button">Stampa l’attestato</button>
+    </section>
     <p>Queste storie sono inventate, ma i gesti sono veri: ascoltare, accompagnare, dare da mangiare, stare vicino. Alla Misericordia di Ariccia li fanno i volontari, e non servono capacità speciali: la formazione si fa insieme.</p>
     <p><a class="bottone bottone-giallo" href="/diventa-volontario/">Diventa volontario</a></p>
-    <p><button id="btn-ancora" class="bottone bottone-secondario" type="button">Gioca di nuovo, con storie diverse</button></p>
-    <p class="nota">Le 14 opere di misericordia (sette corporali e sette spirituali) sono elencate nel Compendio del Catechismo della Chiesa Cattolica; il Catechismo ne parla al n. 2447. Fonti in FONTI.md.</p>
+    <p id="fine-adulto" class="nota"></p>
+    <p class="nota">Le 14 opere di misericordia (sette corporali e sette spirituali) sono elencate nel Compendio del Catechismo della Chiesa Cattolica, nell’appendice «Formule di dottrina cattolica»; il Catechismo ne parla al n. 2447. Fonti in FONTI.md.</p>
   </section>
 
 </main>
 
 <footer class="piede">
+  <p class="nota-docenti">Per i docenti: in classe, per gruppi giovani o sensibili, si usa «Con aiuto»; nessuno è obbligato a partecipare.</p>
   <p><a href="/">Torna al sito della Misericordia di Ariccia</a></p>
 </footer>
 

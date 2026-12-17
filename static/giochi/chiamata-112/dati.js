@@ -115,7 +115,8 @@
   };
 
   /* ---------- Insiemi di istruzioni prima dell'arrivo ----------
-     passi: ordine giusto. sbagliati: azioni da evitare. */
+     passi: ordine giusto. sbagliati: azioni da evitare. eff: conseguenza di ogni azione sbagliata
+     (parere del medico del 17/12/2026: solo «tempo perso», «non migliora» o l'effetto con la sua fonte). */
   var ISTRUZIONI = {
     arresto: {
       titolo: 'Persona che non risponde e non respira normalmente',
@@ -129,7 +130,12 @@
         'Lo metto seduto contro un muro.',
         'Aspetto i soccorsi senza fare nulla: ci pensano loro.'
       ],
-      perche: 'Vivavoce, compressioni al centro del petto e DAE con le sue istruzioni vocali: è la sequenza delle linee guida per chi non è addestrato.',
+      eff: [
+        'Nessuna compressione sul torace: tempo perso.',
+        'Nessuna compressione efficace: tempo perso.',
+        'Il ritardo della rianimazione pesa.'
+      ],
+      perche: 'Vivavoce, compressioni al centro del petto e DAE con le sue istruzioni vocali. È la sequenza delle linee guida per chi non è addestrato.',
       f: 'BLS'
     },
     plsicurezza: {
@@ -144,7 +150,12 @@
         'La scuoto con forza per farla svegliare.',
         'La lascio sola e mi allontano a fare altro.'
       ],
-      perche: 'Se non risponde ma respira normalmente e non c\'è stato un trauma, si mette su un fianco e si ricontrolla il respiro (posizione laterale di sicurezza). In caso di trauma o di respiro anomalo non si usa.',
+      eff: [
+        'Il respiro non è controllato: la persona peggiora.',
+        'Non si sveglia: tempo perso.',
+        'Nessuno ricontrolla il respiro: la persona peggiora senza che si noti.'
+      ],
+      perche: 'Se non risponde ma respira normalmente, senza trauma, si mette su un fianco e si ricontrolla il respiro. È la posizione laterale di sicurezza. In caso di trauma o di respiro anomalo non si usa.',
       f: 'IRC'
     },
     soffocamento: {
@@ -158,6 +169,11 @@
         'Le do da bere per mandare giù il cibo.',
         'Le infilo le dita in gola per tirare fuori il boccone.',
         'Le faccio sdraiare e aspetto che passi.'
+      ],
+      eff: [
+        'L\'ostruzione non si risolve.',
+        'L\'ostruzione può peggiorare: mai le dita in bocca alla cieca.',
+        'La persona perde conoscenza: ora serve la rianimazione.'
       ],
       perche: 'Si alternano colpi tra le scapole e compressioni sulla pancia; mai le dita in bocca alla cieca. Nei bambini sotto un anno è diverso: colpi sulla schiena e compressioni sul torace. Chi ha ricevuto compressioni sulla pancia va poi visto da un medico.',
       f: 'IRC'
@@ -174,7 +190,12 @@
         'Spalmo olio o burro per calmare il dolore.',
         'Rompo le bolle per far uscire il liquido.'
       ],
-      perche: 'Si mette la parte sotto acqua fresca o fredda (non ghiacciata) per almeno 20 minuti, poi la si copre con pellicola trasparente o una medicazione pulita. Con ustioni estese, neonati e bambini piccoli si raffredda la parte ustionata con attenzione, perché non si raffreddino troppo, e si segue l\'operatore. Il ghiaccio non si usa.',
+      eff: [
+        'Il raffreddamento è troppo intenso e la lesione non migliora: serve acqua fresca o fredda, non ghiacciata.',
+        'Il raffreddamento è ritardato.',
+        'La ferita resta esposta e peggiora.'
+      ],
+      perche: 'Si mette la parte sotto acqua fresca o fredda, non ghiacciata, per almeno 20 minuti. Poi la si copre con pellicola trasparente o una medicazione pulita. Con ustioni estese, neonati e bambini piccoli si raffredda la parte ustionata con attenzione, perché non si raffreddino troppo, e si segue l\'operatore. Il ghiaccio non si usa.',
       f: 'ERC'
     },
     emorragia: {
@@ -189,7 +210,12 @@
         'Lascio la ferita scoperta, così respira.',
         'Premo solo ogni tanto, per non fare male.'
       ],
-      perche: 'Pressione diretta sulla ferita, senza mollare e senza togliere il panno; il laccio solo su un braccio o una gamba, se la pressione non basta.',
+      eff: [
+        'Il sangue riprende a uscire e la perdita aumenta.',
+        'La perdita di sangue continua.',
+        'La perdita di sangue continua.'
+      ],
+      perche: 'Pressione diretta sulla ferita, senza mollare e senza togliere il panno. Il laccio solo su un braccio o una gamba, se la pressione non basta.',
       f: 'IRC'
     },
     ferita_testa: {
@@ -204,14 +230,19 @@
         'Lo faccio alzare e camminare per vedere come sta.',
         'Lascio la ferita scoperta, così respira.'
       ],
-      perche: 'Pressione diretta sulla ferita senza togliere il panno; dopo una caduta non si fa alzare la persona e si resta con lei.',
+      eff: [
+        'Il sangue riprende a uscire e la perdita aumenta.',
+        'La persona si sente peggio e rischia di cadere di nuovo.',
+        'La perdita di sangue continua.'
+      ],
+      perche: 'Pressione diretta sulla ferita senza togliere il panno. Dopo una caduta non si fa alzare la persona e si resta con lei.',
       f: 'IRC'
     },
     calore: {
       titolo: 'Colpo di calore',
       passi: [
         'La porto all\'ombra o in un posto fresco e le tolgo i vestiti in eccesso.',
-        'La raffreddo subito: la bagno tutta con acqua fresca (teli o spugne bagnati, rinfrescati di continuo) e le faccio aria finché arrivano i soccorsi.',
+        'La raffreddo subito: la bagno tutta con acqua fresca (teli o spugne bagnati, rinfrescati di continuo) e le faccio aria finché arrivano i soccorsi o me lo dice l\'operatore.',
         'Solo se è ben sveglia, non ha nausea e riesce a deglutire, le do un po\' d\'acqua.'
       ],
       sbagliati: [
@@ -219,7 +250,12 @@
         'La copro con una coperta perché non prenda freddo.',
         'La faccio camminare per farla riprendere.'
       ],
-      perche: 'Si raffredda subito con acqua fresca e aria, e si continua finché arrivano i soccorsi: il raffreddamento rapido è la cosa più importante.',
+      eff: [
+        'La situazione peggiora: la persona è confusa.',
+        'Con la coperta il corpo non si raffredda e il calore non si disperde: la persona è più confusa.',
+        'Lo sforzo di camminare produce altro calore: la persona peggiora ed è più confusa.'
+      ],
+      perche: 'Si raffredda subito con acqua fresca e aria e si continua finché arrivano i soccorsi o lo dice l\'operatore. Il raffreddamento rapido è la cosa più importante.',
       f: 'IRC'
     },
     convulsioni: {
@@ -234,7 +270,12 @@
         'La tengo ferma con forza finché smette.',
         'Le do da bere per calmarla.'
       ],
-      perche: 'Si protegge la persona dagli urti, senza immobilizzarla e senza mettere nulla in bocca; alla fine si controlla il respiro e, se respira normalmente, si mette su un fianco.',
+      eff: [
+        'Un oggetto in bocca può ferire denti o mascella.',
+        'Tenerla ferma con forza potrebbe ferire lei o chi la tiene.',
+        'Bere prima di essere del tutto sveglia può farla soffocare.'
+      ],
+      perche: 'Si protegge la persona dagli urti, senza immobilizzarla e senza mettere nulla in bocca. Alla fine si controlla il respiro e, se respira normalmente, si mette su un fianco.',
       f: 'CDC'
     },
     anafilassi: {
@@ -249,7 +290,12 @@
         'Aspetto qualche minuto per vedere se passa da sola.',
         'Le do da mangiare qualcosa per farla stare meglio.'
       ],
-      perche: 'Persona seduta o sdraiata; adrenalina intramuscolare il prima possibile nella parte esterna della coscia, con l\'autoiniettore della persona; seconda dose se i sintomi restano dopo 5 minuti dalla prima. Si usa quando la persona ha l\'autoiniettore, da lei stessa o da chi è addestrato, e si segue l\'operatore.',
+      eff: [
+        'Alzarsi e camminare può aggravare il quadro.',
+        'Il ritardo dell\'adrenalina pesa.',
+        'Non migliora: tempo perso.'
+      ],
+      perche: 'Adrenalina intramuscolare il prima possibile, con l\'autoiniettore della persona, nella parte esterna della coscia. Persona seduta o sdraiata; seconda dose se i sintomi restano dopo 5 minuti dalla prima. Si usa quando la persona ha l\'autoiniettore, da lei stessa o da chi è addestrato, e si segue l\'operatore.',
       f: 'IRC'
     },
     trauma: {
@@ -264,7 +310,12 @@
         'La sposto sul letto da sola.',
         'Le faccio provare a camminare per vedere se riesce.'
       ],
-      perche: 'Dopo un trauma non si sposta la persona se non è in pericolo immediato; si resta con lei e si controlla il respiro.',
+      eff: [
+        'La persona si sente peggio: tempo perso.',
+        'La persona si sente peggio: tempo perso.',
+        'La persona si sente peggio: tempo perso.'
+      ],
+      perche: 'Dopo un trauma non si sposta la persona, se non è in pericolo immediato. Si resta con lei e si controlla il respiro.',
       f: 'IRC'
     },
     svenimento: {
@@ -279,7 +330,12 @@
         'Le faccio bere subito molta acqua.',
         'La faccio rialzare di scatto per vedere come sta.'
       ],
-      perche: 'Si sdraia la persona e, se è pallida, si possono sollevare le gambe; con dolore al petto o fatica a respirare si lascia nella posizione in cui sta meglio, senza sollevare le gambe. Non la si fa rialzare finché non arrivano i soccorsi e si controlla il respiro. Se perde conoscenza e non respira normalmente, si iniziano le compressioni.',
+      eff: [
+        'La persona rischia di svenire di nuovo e si sente peggio.',
+        'La persona rischia di svenire di nuovo e si sente peggio.',
+        'La persona rischia di svenire di nuovo e si sente peggio.'
+      ],
+      perche: 'Si sdraia la persona e, se è pallida, si possono sollevare le gambe. Con dolore al petto o fatica a respirare si lascia nella posizione in cui sta meglio, senza sollevare le gambe. Non la si fa rialzare finché non arrivano i soccorsi e si controlla il respiro. Se perde conoscenza e non respira normalmente, si iniziano le compressioni.',
       f: 'IRC'
     }
   };
@@ -736,17 +792,114 @@
     numero: ['Il recapito telefonico serve per richiamarti. Lascia libero il telefono: la centrale potrebbe richiamare in qualsiasi momento.', 'ARES'],
     trasferimento: ['Resta in linea: la chiamata e la scheda con i tuoi dati passano insieme all\'operatore sanitario. Non devi chiamare di nuovo.', 'DTO'],
     san_luogo: ['L\'operatore sanitario chiede solo di confermare dove sei. Rispondi in breve e con calma.', 'DTO'],
-    clin: ['Per l\'emergenza sanitaria servono le condizioni della persona: se risponde, se respira, se sanguina, se ha dolore, e le situazioni particolari.', 'ARES'],
-    chiusura: ['Resta in linea e chiudi solo quando te lo dice l\'operatore; poi tieni libero il telefono: la centrale potrebbe richiamare.', 'NUE_ARES']
+    clin: ['Servono le condizioni della persona: se risponde, se respira, se sanguina, se ha dolore. Contano anche le situazioni particolari.', 'ARES'],
+    chiusura: ['Resta in linea e chiudi solo quando te lo dice l\'operatore. Poi tieni libero il telefono: la centrale potrebbe richiamare.', 'NUE_ARES']
+  };
+
+  /* ---------- Gioco libero (17/12/2026): conseguenze, esiti e frasi di chiusura ----------
+     I minuti e i punti sono regole di gioco, dichiarate in FONTI.md («Conseguenze e sconfitte»).
+     Testi da far rivedere al medico e al correttore di bozze. Il soggetto è l'azione, mai «tu». */
+  var LIBERO = {
+    /* conseguenza mostrata nella scena dopo una risposta che non aiuta */
+    conseguenze: {
+      apertura: 'L\'operatore deve fare altre domande per capire: tempo perso.',
+      luogo: 'Il luogo non è preciso: i soccorsi dovranno cercare il posto e arriveranno più tardi.',
+      cosa: 'L\'operatore non sa ancora che cosa è successo: i soccorsi partono più tardi.',
+      persone: 'L\'operatore deve chiedere di nuovo: tempo perso.',
+      pericoli_si: 'Il pericolo non è stato detto: i soccorritori dovranno mettere in sicurezza il posto prima di avvicinarsi.',
+      pericoli_no: 'L\'operatore deve chiedere di nuovo: tempo perso.',
+      numero: 'Senza un numero sicuro, se la linea cade richiamare è più difficile.',
+      numero_rete: 'La linea cade e, senza un numero sicuro, la richiamata arriva più tardi: tempo perso.',
+      evento_riattacco: 'La linea è stata chiusa: la chiamata riparte da capo, tempo perso.',
+      evento: 'L\'operatore fatica a capire: tempo perso.',
+      trasferimento_riattacco: 'La chiamata è stata chiusa prima del passaggio: le istruzioni arrivano più tardi.',
+      trasferimento_tasca: 'L\'operatore sanitario non riesce a parlare con chi chiama: tempo perso.',
+      san_luogo: 'L\'operatore sanitario deve chiedere di nuovo: tempo perso.',
+      clin: 'L\'operatore sanitario non ha l\'informazione che serve: tempo perso.',
+      clin_contraria: 'L\'operatore sanitario ha un\'informazione sbagliata sulle condizioni della persona.',
+      respira_contraria: 'L\'operatore sanitario crede che la persona respiri normalmente: le istruzioni saranno per un altro quadro.',
+      ordine: 'I passi non sono nell\'ordine giusto: si perde tempo.',
+      chiusura: 'La linea è stata chiusa prima del tempo: l\'operatore non può più guidare fino all\'arrivo dei soccorsi.'
+    },
+    /* il caso diventa arresto (regola di gioco, solo per posizione laterale e svenimento) */
+    peggiora_arresto: 'Nella scena: la persona non risponde più e non respira normalmente.',
+    op_arresto: 'La persona non risponde e non respira normalmente. Che cosa fa adesso?',
+    peggiora: 'Nella scena: la persona sta peggio.',
+    soccorsi_partiti: 'I soccorsi sono partiti.',
+    soccorsi_arrivati: 'I soccorsi sono arrivati.',
+    aiuto_titolo: 'Con aiuto:',
+    /* esiti */
+    sconfitta: 'Questa simulazione finisce male: le possibilità di farcela sono finite prima dell\'arrivo dei soccorsi. Nella realtà il risultato non dipende solo da chi aiuta.',
+    vita_ok: 'I soccorsi sono arrivati al minuto {t} e hanno preso in carico la persona.',
+    altro_ok: 'I soccorsi sono arrivati al minuto {t}: la persona è stata aiutata nel modo giusto fino al loro arrivo.',
+    altro_errori: 'I soccorsi sono arrivati al minuto {t}: la persona non è peggiorata.',
+    altro_peggio: 'I soccorsi sono arrivati al minuto {t}. La persona sta peggio di prima.',
+    vita_errori: 'All\'arrivo dei soccorsi, al minuto {t}, le possibilità di farcela erano {l}.',
+    vita_perfetta: 'La persona è stata aiutata nel modo giusto fino all\'arrivo dei soccorsi.',
+    /* nella sconfitta: che cosa avrebbe aiutato di più (mai come colpa al passato; psicologo, 17/12/2026) */
+    causa: {
+      arresto: 'iniziare prima la rianimazione',
+      soffocamento: 'iniziare prima i colpi tra le scapole e le compressioni sulla pancia',
+      emorragia: 'tenere una pressione continua sulla ferita',
+      anafilassi: 'iniziare prima i gesti giusti: tenerla seduta o sdraiata e, se c\'è l\'autoiniettore, usarlo subito',
+      respira: 'dire che la persona non respirava normalmente: così sarebbe iniziata la rianimazione',
+      luogo: 'dare subito ai soccorsi il posto giusto',
+      linea: 'restare in linea fino alle istruzioni dell\'operatore',
+      tempo: 'perdere meno tempo durante la chiamata'
+    },
+    causa_pre: 'Che cosa avrebbe aiutato di più: ',
+    /* regole di gioco dichiarate a chi gioca (medico, 17/12/2026) */
+    regole_gioco: 'Sono regole del gioco: i minuti e le «possibilità di farcela» non sono dati clinici.',
+    /* sotto l'esito, sempre, in corpo normale (psicologo, 17/12/2026) */
+    sostegno: 'Non è colpa di nessuno: è una simulazione, serve a imparare. Se ti ha colpito, fai una pausa o parlane con un adulto di cui ti fidi.',
+    /* effetto in breve, nel momento decisivo */
+    effetto_breve: {
+      tempo: 'Servivano più risposte: i soccorsi sono partiti più tardi.',
+      luogo: 'Il luogo era meno preciso: i soccorsi hanno impiegato più tempo a trovarlo.',
+      linea: 'Così la guida dell\'operatore si è interrotta.',
+      respira: 'Così le istruzioni erano per un altro quadro.',
+      aiuto: 'Così l\'aiuto giusto è iniziato più tardi.'
+    },
+    nessun_errore: 'Le risposte sono state chiare e i soccorsi non hanno perso tempo.',
+    /* cose fatte bene */
+    bene: {
+      prima_mossa: 'La prima mossa era quella giusta.',
+      luogo: 'Il luogo è stato detto con precisione.',
+      trasferimento: 'La linea è rimasta aperta nel passaggio alla centrale sanitaria.',
+      ordine: 'I passi sono stati fatti nell\'ordine giusto.',
+      cosa: 'L\'accaduto è stato raccontato nel dettaglio.',
+      chiusura: 'Il telefono è rimasto libero fino alla fine.',
+      pericoli: 'I pericoli intorno sono stati detti.',
+      numero: 'Il numero per richiamare è stato dato.'
+    },
+    /* una sola regola da ricordare, per tipo di passo */
+    ricorda: {
+      luogo: 'Di\' dove sei: Comune, via, numero civico e punti di riferimento.',
+      luogo_ignoto: 'Non inventare un indirizzo.',
+      domande: 'Rispondi con calma a ogni domanda: serve a valutare la situazione.',
+      pericoli: 'Prima metti in sicurezza te e la persona; ci si avvicina solo se è sicuro.',
+      cosa: 'Racconta i fatti nel dettaglio.',
+      persone: 'Di\' quante persone sono coinvolte, anche se è una sola, e rispondi con calma alle altre domande.',
+      riattacco: 'Non riattaccare prima che te lo dica l\'operatore.',
+      linea: 'Chiudi solo quando te lo dice l\'operatore, poi tieni libero il telefono.'
+    },
+    /* frasi di chiusura (corrette dal medico il 17/12/2026) */
+    chiusura_arresto: [
+      'Iniziare subito la rianimazione è meglio che non fare nulla. L\'esito dipende da molti fattori, non solo da chi aiuta.',
+      'Anche quando si fa tutto bene, nella realtà il risultato non è garantito: la rianimazione e il defibrillatore aumentano le probabilità di sopravvivenza, non le assicurano.'
+    ],
+    chiusura_altri: ['Nella realtà i soccorritori fanno tutto il possibile. Non sempre basta. L\'esito dipende da molti fattori, non solo da chi aiuta.'],
+    livelli_vita: ['buone', 'in calo', 'molto basse'],
+    livelli_altri: ['stabile', 'sta peggio', 'sta peggio ancora']
   };
 
   window.DATI112 = {
     VIE: VIE, PIANI: PIANI, LUOGHI: LUOGHI, ISTRUZIONI: ISTRUZIONI, CASI: CASI,
-    OPERATORE: OPERATORE, EVENTI: EVENTI, PERCHE: PERCHE,
+    OPERATORE: OPERATORE, EVENTI: EVENTI, PERCHE: PERCHE, LIBERO: LIBERO,
     PERSONE_SBAGLIATE: PERSONE_SBAGLIATE, PERICOLI_SBAGLIATE_SI: PERICOLI_SBAGLIATE_SI,
     PERICOLI_SBAGLIATE_NO: PERICOLI_SBAGLIATE_NO, NUMERO_SBAGLIATE: NUMERO_SBAGLIATE,
     CLIN_GENERICHE: CLIN_GENERICHE, APERTURE_SBAGLIATE: APERTURE_SBAGLIATE,
-    FONTI_BREVI: { ARES: 'ARES 118', DTO: 'Disciplinare NUE 112', DTO_ARES: 'Disciplinare NUE 112 e ARES 118', NUE_ARES: 'prassi dei servizi NUE 112 e ARES 118', PS: 'pagina Primo soccorso del sito', IRC: 'linee guida IRC 2025', BLS: 'linee guida IRC 2025, BLS adulto', ERC: 'linee guida ERC/IRC 2021', CDC: 'CDC, primo soccorso nelle crisi convulsive' },
+    FONTI_BREVI: { ARES: 'ARES 118', DTO: 'Disciplinare NUE 112', DTO_ARES: 'Disciplinare NUE 112 e ARES 118', NUE_ARES: 'prassi NUE 112 e ARES 118', PS: 'pagina Primo soccorso del sito', IRC: 'linee guida IRC 2025', BLS: 'linee guida IRC 2025, BLS adulto', ERC: 'linee guida ERC/IRC 2021', CDC: 'CDC, primo soccorso nelle crisi convulsive' },
     FONTI: {
       ARES: 'ARES 118, «Quando chiamare il 118 e cosa dire»',
       DTO: 'Ministero dell\'Interno, Disciplinare tecnico NUE 112',

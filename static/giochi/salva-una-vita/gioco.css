@@ -117,7 +117,8 @@ a:focus, button:focus, input:focus, .bottone:focus {
   background: #C9D9C2 url("/giochi/sfondi/parco.jpg") 50% 78% / cover no-repeat;
   box-shadow: inset 0 0 70px rgba(11, 31, 58, .35);
 }
-.copertina-figure { position: absolute; left: 0; right: 0; bottom: 2%; height: 92%; }
+.copertina-figure { position: absolute; inset: 0; }
+.copertina-scena::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 70px rgba(11, 31, 58, .35); pointer-events: none; }
 .copertina-figure svg { display: block; width: 100%; height: 100%; }
 .copertina-fascia { background: var(--blu); color: #FFFFFF; padding: 16px 20px 22px; }
 .copertina-fascia h1 { color: #FFFFFF; margin: 0 0 4px; font-size: 3rem; letter-spacing: -.01em; }
@@ -133,7 +134,7 @@ a:focus, button:focus, input:focus, .bottone:focus {
 
 /* HUD */
 .hud {
-  display: grid; grid-template-columns: auto 1fr auto auto; gap: 12px; align-items: center;
+  display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center;
   padding: 10px 12px; margin-bottom: 10px;
   background: var(--blu); border-radius: 14px; box-shadow: 0 5px 0 var(--blu-scuro);
 }
@@ -173,14 +174,16 @@ a:focus, button:focus, input:focus, .bottone:focus {
 /* Scena: luogo dipinto (sfondo dal JS), figure vettoriali sopra */
 .scena {
   position: relative; margin: 6px 0 14px; overflow: hidden;
-  aspect-ratio: 2.1 / 1; max-height: 42vh; width: 100%;
+  /* rapporto fisso uguale al disegno (400:190): sfondo dipinto e figure restano nella stessa prospettiva */
+  aspect-ratio: 400 / 190; width: 100%; max-width: calc(42vh * 400 / 190); margin-left: auto; margin-right: auto;
   border: 3px solid var(--blu); border-radius: 14px;
   background-color: var(--pannello); background-size: cover; background-repeat: no-repeat; background-position: 50% 82%;
   box-shadow: inset 0 0 60px rgba(11, 31, 58, .35), 0 5px 0 var(--blu-scuro);
 }
 .scena svg { display: block; width: 100%; height: 100%; }
-#braccia { transition: transform .08s; }
-.premi-giu { transform: translateY(5px); }
+/* compressione: il busto ruota sulle anche (perno e angolo dal JS) */
+#braccia { transition: transform .08s; transform-box: view-box; transform-origin: var(--perno, 50% 50%); }
+.premi-giu { transform: translateY(1.2px) rotate(var(--giro, 0deg)); }
 
 .palco { min-height: 240px; }
 .titolo-passo { margin: 6px 0 6px; font-size: 1.35rem; }
@@ -288,12 +291,12 @@ a:focus, button:focus, input:focus, .bottone:focus {
   .copertina-fascia h1 { font-size: 2.2rem; }
   .copertina-fascia { padding: 12px 14px 18px; }
   .copertina-scena { aspect-ratio: 16 / 9; }
-  .hud { grid-template-columns: auto 1fr auto; gap: 8px; padding: 8px 10px; }
-  .hud-barra { grid-column: 1 / -1; order: 3; }
+  .hud { gap: 6px; padding: 8px 10px; }
+  .hud-comandi { width: 100%; }
   .hud-badge { padding: 3px 10px; }
   .hud-num { font-size: 1.25rem; }
   .premi { width: 150px; height: 150px; }
-  .scena { max-height: 32vh; aspect-ratio: 16 / 9; }
+  .scena { max-width: calc(32vh * 400 / 190); }
   .didascalia-coda { display: none; }
   .didascalia { font-size: .68rem; left: 6px; top: 6px; }
 }
@@ -306,3 +309,70 @@ a:focus, button:focus, input:focus, .bottone:focus {
   .piu { display: none; }
 }
 .premi.giu { border-color: var(--giallo); }
+
+/* ------------------------------ Gioco libero (17/12/2026) ------------------------------ */
+.hud-comandi { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.hud-comandi .bottone.piccolo { min-height: 44px; padding: 4px 10px; font-size: .9rem; box-shadow: 0 3px 0 #6F8FB8; }
+.hud-badge .hud-num { font-size: 1.15rem; }
+.hud-parola { text-transform: none; }
+.tacche { display: inline-flex; gap: 3px; vertical-align: middle; margin-right: 6px; }
+.tacca { width: 10px; height: 16px; border-radius: 3px; border: 2px solid var(--blu); background: #FFFFFF; }
+.livello-3 .tacca.piena { background: var(--azzurro); }
+.livello-2 .tacca.piena { background: var(--giallo); }
+.livello-1 .tacca.piena { background: #5C7393; }
+
+.avviso-sim { border-left: 6px solid var(--azzurro); background: var(--pannello); padding: 10px 14px; margin: 12px 0 16px; border-radius: 0 10px 10px 0; }
+
+.novita { border-left: 6px solid var(--blu); background: var(--pannello); padding: 8px 12px; margin: 0 0 12px; border-radius: 0 10px 10px 0; }
+.novita p { margin: 3px 0; }
+.ora { display: inline-block; min-width: 3.2em; font-weight: 800; color: var(--blu); font-variant-numeric: tabular-nums; }
+.telefono { border: 3px solid var(--blu); border-radius: 12px; padding: 8px 12px; margin: 0 0 12px; background: #FFFFFF; }
+.telefono p { margin: 3px 0; font-weight: 600; }
+.suggerimento { margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; background: #FFF9C2; border: 2px solid #A89C00; font-weight: 700; }
+.gruppo { margin: 0 0 6px; }
+.gruppo-titolo { margin: 10px 0 6px; font-size: 1rem; }
+.azioni-lista { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.opzione.azione { min-height: 52px; padding: 10px 14px; }
+.diario { margin-top: 16px; }
+.diario h3 { margin: 0 0 6px; font-size: 1rem; }
+.diario-elenco { list-style: none; margin: 0; padding: 8px 12px; max-height: 11em; overflow-y: auto; border: 2px solid var(--bordo); border-radius: 10px; background: #FFFFFF; font-size: .92rem; }
+.diario-elenco li { margin: 2px 0; }
+.diario-fine { max-height: none; }
+.aiuto-box { border-color: #A89C00; background: #FFFDE6; }
+
+.scena-ferma { filter: saturate(.55) brightness(.96); } /* colori attenuati, mai bianco e nero: il bianco e nero è solo per il lutto */
+.pannello-fine { border: 3px solid #5C7393; background: #EEF2F7; border-radius: 14px; padding: 12px 16px 18px; }
+.pannello-fine .titolo-passo { color: var(--inchiostro); }
+
+.fine-esito { font-size: 1.15rem; font-weight: 700; padding: 12px 16px; border-radius: 12px; margin: 0 0 12px; }
+.fine-perso { background: #EEF2F7; border: 3px solid #5C7393; }
+.fine-ok { background: var(--pannello); border: 3px solid var(--blu); }
+.fine-principale { border: 3px solid var(--blu); border-radius: 14px; padding: 4px 16px 10px; margin: 0 0 12px; }
+.fine-principale h3 { margin: 12px 0 2px; }
+.fine-principale p { margin: 0 0 6px; }
+.ricorda { font-weight: 800; color: var(--blu); }
+.apri { border: 2px solid var(--bordo); border-radius: 10px; padding: 0 12px; margin: 8px 0; }
+.apri summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--blu); cursor: pointer; }
+.apri .elenco-fine li { border-left-color: var(--azzurro); }
+.linea svg { display: block; width: 100%; max-width: 560px; height: auto; }
+.segni { margin: 4px 0 12px; padding-left: 1.5em; }
+.chiusura { margin: 12px 0; font-weight: 600; }
+.attestato { border: 3px double var(--blu); border-radius: 12px; padding: 12px 16px; margin: 16px 0; text-align: center; background: #FFFFFF; }
+.attestato h3 { margin: 4px 0 8px; font-size: 1.3rem; }
+.attestato-ente { margin: 0; font-weight: 800; color: var(--blu); }
+
+.dialogo { max-width: 560px; width: calc(100% - 24px); border: 3px solid var(--blu); border-radius: 14px; padding: 16px 20px; color: var(--inchiostro); }
+.dialogo::backdrop { background: rgba(11, 31, 58, .55); }
+.dialogo h2 { margin-top: 0; }
+.dialogo ul { padding-left: 1.2em; }
+
+@media print {
+  body * { visibility: hidden; }
+  .attestato, .attestato * { visibility: visible; }
+  .attestato { position: absolute; left: 0; top: 0; width: 100%; border-width: 4px; }
+  #btn-stampa { display: none; }
+}
+
+/* Avvisi dello psicologo (17/12/2026): in vista, in carattere normale */
+.nota-docenti { font-size: 1rem; line-height: 1.5; margin: 12px 0; padding: 10px 14px; border-left: 6px solid var(--azzurro); background: var(--pannello); border-radius: 0 10px 10px 0; }
+.piede .nota-docenti { margin: 12px 0; }

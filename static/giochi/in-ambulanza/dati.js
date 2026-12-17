@@ -140,30 +140,30 @@
     { id: 'presentazione', quando: 'ritiro', per: T,
       testo: 'Arrivi dalla persona che devi accompagnare. Come ti presenti?',
       opz: [
-        { t: 'Ti presenti con il nome e dici che sei della Misericordia, spieghi cosa farete e chiedi come preferisce essere aiutata.', c: 100, fb: 'Spiegare e chiedere mette la persona a suo agio: è il primo passo della cura.' },
-        { t: 'Prendi subito la barella o la carrozzina e cominci, per fare presto.', c: 20, min: -2, fb: 'Risparmi due minuti ma la persona si sente trattata come se non fosse una persona.' },
+        { t: 'Ti presenti con il nome e dici che sei della Misericordia, spieghi cosa farete e chiedi come preferisce essere aiutata o aiutato.', c: 100, d: 'Presentarsi, spiegare che cosa si farà e chiedere come preferisce essere aiutata o aiutato.', fb: 'Spiegare e chiedere mette la persona a suo agio: è il primo passo della cura.' },
+        { t: 'Prendi subito la barella o la carrozzina e cominci, per fare presto.', c: 20, min: -2, fb: 'Spiegare e chiedere mette la persona al centro: risparmiare due minuti qui costa in fiducia.' },
         { t: 'Parli solo con il familiare, come se la persona non ci fosse.', c: 0, fb: 'La persona trasportata è lei: si parla con lei, prima di tutto.' }
       ] },
     { id: 'identita', quando: 'ritiro', per: T,
       testo: 'Prima di caricare vuoi essere sicuro di accompagnare la persona giusta nel posto giusto.',
       opz: [
         { t: 'Controlli nome e destinazione sul foglio di servizio e chiedi alla persona di confermarli.', s: 100, c: 80, min: 1, fb: 'Un controllo di un minuto evita errori di persona e di destinazione.' },
-        { t: 'Dai per scontato: c\'è una sola persona che aspetta.', s: 30, fb: 'Dare per scontato è come si sbaglia persona o destinazione.' },
-        { t: 'Chiedi al familiare cosa ha la persona, "per capire meglio".', c: 15, fb: 'Per il trasporto ti servono i dati del foglio di servizio, non la storia clinica.' }
+        { t: 'Dai per scontato: c\'è una sola persona che aspetta.', s: 30, fb: 'Un controllo di un minuto aiuta a non confondere persona o destinazione.' },
+        { t: 'Chiedi al familiare cosa ha la persona, "per capire meglio".', c: 15, fb: 'Per il trasporto servono i dati del foglio di servizio, non la storia clinica.' }
       ] },
     { id: 'ascensore', quando: 'ritiro', per: ['dimissione', 'dialisi', 'visita', 'trasferimento'], serve: ['barella', 'sedia'],
       testo: 'L\'ascensore è fuori servizio e la persona è al secondo piano.',
       opz: [
-        { t: 'Chiami la sede per avere un altro volontario e usi la sedia portantina o gli ausili adatti per le scale.', s: 100, c: 80, min: 10, fb: 'Con più persone e gli ausili giusti si evitano cadute e dolori. Costa tempo, ma è la scelta corretta.' },
-        { t: 'Scendete in due con la barella per le scale senza ausili, per non perdere tempo.', s: 0, c: 20, min: 2, fb: 'Senza ausili adatti si rischia di far cadere la persona e di farvi male.' },
-        { t: 'Dici alla persona di scendere a piedi appoggiandosi al corrimano.', s: 10, c: 0, fb: 'Chi viene accompagnato con un mezzo sanitario non va fatto camminare per recuperare tempo.' }
+        { t: 'Chiami la sede per avere un altro volontario e usi la sedia portantina o gli ausili adatti per le scale.', s: 100, c: 80, min: 10, d: 'Chiedere alla sede un altro volontario e usare la sedia portantina o gli ausili adatti.', fb: 'Con più persone e gli ausili giusti si evitano cadute e dolori. Costa tempo, ma è la scelta corretta.' },
+        { t: 'Scendete in due con la barella per le scale senza ausili, per non perdere tempo.', s: 0, c: 20, min: 2, rischio: 'A2', fb: 'Senza ausili adatti si rischia di far cadere la persona e di farvi male.' },
+        { t: 'Dici alla persona di scendere a piedi appoggiandosi al corrimano.', s: 10, c: 0, rischio: 'A2', fb: 'Chi viene accompagnato con un mezzo sanitario non va fatto camminare per recuperare tempo.' }
       ] },
     { id: 'nonpronto', quando: 'ritiro', per: ['dimissione', 'trasferimento'],
       testo: 'Sei in reparto: la dimissione non è ancora pronta, mancano ancora dei documenti.',
       opz: [
         { t: 'Chiedi al personale quanto servirà, avvisi la sede e aspetti senza intralciare.', s: 80, c: 100, min: 15, fb: 'Aspettare e avvisare è giusto: la persona non si porta via senza i documenti.' },
         { t: 'Porti via la persona senza i documenti, per non perdere tempo.', s: 0, c: 20, fb: 'Senza documenti la destinazione non può accoglierla in modo corretto.' },
-        { t: 'Vai a fare un altro servizio e torni più tardi, senza dire niente.', s: 40, c: 10, min: 25, fb: 'Sparire senza avvisare lascia la persona e il reparto senza risposte.' }
+        { t: 'Vai a fare un altro servizio e torni più tardi, senza dire niente.', s: 40, c: 10, min: 25, fb: 'Avvisare lascia la persona e il reparto con una risposta.' }
       ] },
     { id: 'familiare', quando: 'ritiro', per: T,
       testo: 'Un familiare chiede di venire con voi sull\'ambulanza.',
@@ -176,15 +176,15 @@
       testo: 'Una persona che dice di essere un conoscente ti chiede in quale ospedale va e perché.',
       opz: [
         { t: 'Spieghi con gentilezza che non puoi dare informazioni: può chiedere alla persona o ai suoi familiari.', c: 100, fb: 'Dove si va e perché riguarda la salute della persona: non spetta a te dirlo.' },
-        { t: 'Gli dici ospedale e motivo: tanto è un conoscente.', c: 0, fb: 'Non puoi sapere chi è davvero. La riservatezza vale con tutti.' },
+        { t: 'Gli dici ospedale e motivo: tanto è un conoscente.', c: 0, fb: 'Non si può sapere chi è davvero. La riservatezza vale con tutti.' },
         { t: 'Fingi di non aver sentito e vai avanti.', c: 45, fb: 'Meglio rispondere con gentilezza che ignorare.' }
       ] },
     { id: 'aggancio', quando: 'ritiro', per: T, serve: ['barella'],
       testo: 'Carichi la barella: non senti lo scatto dell\'aggancio.',
       opz: [
         { t: 'Ti fermi, riapri, riagganci e verifichi lo scatto prima di partire.', s: 100, min: 3, fb: 'Prima di partire la barella deve essere ben fissata: ogni volta.' },
-        { t: 'Parti piano: dovrebbe tenere.', s: 0, fb: 'Una barella non bloccata in frenata diventa un pericolo per tutti.' },
-        { t: 'Chiedi alla persona se sente movimenti strani.', s: 20, fb: 'Non è la persona a dover controllare la sicurezza.' }
+        { t: 'Parti piano: dovrebbe tenere.', s: 0, rischio: 'A1', fb: 'Una barella non bloccata in frenata diventa un pericolo per tutti.' },
+        { t: 'Chiedi alla persona se sente movimenti strani.', s: 20, rischio: 'A1', fb: 'Non è la persona a dover controllare la sicurezza.' }
       ] },
     { id: 'partenza', quando: 'ritiro', per: T,
       testo: 'La persona è sistemata. Cosa controlli prima di muovere il mezzo?',
@@ -197,21 +197,21 @@
       testo: 'Hai appena aiutato la persona a sistemarsi. Ora tocchi volante e radio.',
       opz: [
         { t: 'Cambi i guanti e igienizzi le mani prima di toccare altre superfici.', s: 100, fb: 'Le superfici del posto di guida devono restare pulite.' },
-        { t: 'Continui con gli stessi guanti: li hai appena messi.', s: 20, fb: 'I guanti usati sul paziente non vanno su volante e radio.' }
+        { t: 'Continui con gli stessi guanti: li hai appena messi.', s: 20, fb: 'I guanti usati sulla persona non vanno su volante e radio.' }
       ] },
     { id: 'ansia', quando: 'viaggio', per: T,
       testo: 'Durante il viaggio la persona è agitata e preoccupata.',
       opz: [
-        { t: 'Con voce calma le dici dove siete e quanto manca, le chiedi se ha bisogno di qualcosa; se sei alla guida, fai restare vicino a lei il collega nel vano.', c: 100, fb: 'Informare con calma toglie molta paura.' },
-        { t: 'Le dici "stia tranquilla" e continui a guidare.', c: 35, fb: 'Una frase non basta: serve ascoltare e spiegare.' },
+        { t: 'Con voce calma le dici dove siete e quanto manca, le chiedi se ha bisogno di qualcosa; se sei alla guida, fai restare vicino a lei il collega nel vano.', c: 100, d: 'Dirle con calma dove siete e quanto manca, e chiederle se ha bisogno di qualcosa.', r: 'Informare con calma dove si è e quanto manca toglie molta paura a chi viaggia.', fb: 'Informare con calma toglie molta paura.' },
+        { t: 'Le chiedi come sta e continui a guidare.', c: 35, fb: 'Una frase non basta: serve ascoltare e spiegare.' },
         { t: 'Alzi la radio per coprire il silenzio.', c: 0, fb: 'Il silenzio può pesare: meglio ascoltare e rispondere con calma.' }
       ] },
     { id: 'peggiora', quando: 'viaggio', per: T,
       testo: 'Durante il viaggio la persona trasportata dice di sentirsi molto male e diventa pallida.',
       opz: [
-        { t: 'Accosti in un posto sicuro, chiami subito il 112, avvisi la sede e resti con lei seguendo le indicazioni dell\'operatore.', s: 100, c: 100, fb: 'Se la persona peggiora ci si ferma in sicurezza e si chiama il 112: i gesti sanitari li decide chi è formato per farli.' },
-        { t: 'Le dai una medicina che hai con te.', s: 0, c: 10, fb: 'Nei trasporti i volontari non danno farmaci: ci si ferma e si chiama il 112.' },
-        { t: 'Acceleri per arrivare prima a destinazione.', s: 10, c: 20, fb: 'Correre è pericoloso e non aiuta la persona: ci si ferma in sicurezza e si chiama il 112.' }
+        { t: 'Accosti in un posto sicuro, chiami subito il 112, avvisi la sede e resti con lei seguendo le indicazioni dell\'operatore.', s: 100, c: 100, d: 'Accostare in sicurezza, chiamare subito il 112, avvisare la sede e restare con la persona.', r: 'Se la persona peggiora, ci si ferma in sicurezza e si chiama il 112.', fb: 'Se la persona peggiora ci si ferma in sicurezza e si chiama il 112: i gesti sanitari li decide chi è formato per farli.' },
+        { t: 'Le dai una medicina che hai con te.', s: 0, c: 10, rischio: 'A3', pq: 'Si usano solo i medicinali per cui si è ricevuta una formazione specifica.', fb: 'Si usano solo l\'attrezzatura e i medicinali per i quali si è ricevuta una formazione specifica; se la persona peggiora ci si ferma in sicurezza e si chiama il 112.' },
+        { t: 'Acceleri per arrivare prima a destinazione.', s: 10, c: 20, rischio: 'A3', pq: 'Correre aumenta il pericolo per tutti e non sostituisce la chiamata al 112.', fb: 'Correre è pericoloso e non aiuta la persona: ci si ferma in sicurezza e si chiama il 112.' }
       ] },
     { id: 'telefono', quando: 'viaggio', per: T.concat(['evento']),
       testo: 'Il telefono di servizio squilla mentre guidi: è la sede.',
@@ -223,9 +223,9 @@
     { id: 'ricordo', quando: 'viaggio', per: T,
       testo: 'Durante il viaggio la persona ti racconta una cosa molto personale.',
       opz: [
-        { t: 'La ascolti con rispetto e non ne parli con nessuno.', c: 100, fb: 'Quello che senti a bordo resta a bordo.' },
+        { t: 'La ascolti con rispetto e non ne parli con nessuno.', c: 100, r: 'Quello che si sente a bordo resta a bordo, anche fra volontari e anche dopo il turno.', fb: 'Quello che senti a bordo resta a bordo.' },
         { t: 'La racconti dopo agli altri volontari: è divertente.', c: 0, fb: 'Sono confidenze: non si raccontano, nemmeno fra volontari.' },
-        { t: 'La interrompi: stai guidando.', c: 40, fb: 'Guidare è giusto, ma puoi ascoltare in modo gentile senza distrarti.' }
+        { t: 'La interrompi: stai guidando.', c: 40, fb: 'Guidare è giusto, ma si può ascoltare in modo gentile senza distrarsi.' }
       ] },
     { id: 'coda', quando: 'viaggio', per: T.concat(['evento', 'attivazione']),
       testo: 'Una coda improvvisa blocca la strada: lavori non segnalati.',
@@ -238,7 +238,7 @@
       testo: 'Un\'auto in doppia fila ti blocca il passaggio e tu hai un servizio programmato.',
       opz: [
         { t: 'Aspetti un momento, chiedi con calma di spostarsi e se serve cerchi un\'altra via.', s: 100, c: 60, min: 3, fb: 'Pazienza e prudenza: il servizio è programmato, non urgente.' },
-        { t: 'Accendi sirena e lampeggianti per farti dare strada.', s: 0, fb: 'Sirena e lampeggianti si usano solo per servizi urgenti di istituto (art. 177 del Codice della strada), non per un servizio programmato.' },
+        { t: 'Accendi sirena e lampeggianti per farti dare strada.', s: 0, rischio: 'A4', fb: 'Sirena e lampeggianti si usano solo per servizi urgenti di istituto (art. 177 del Codice della strada), non per un servizio programmato.' },
         { t: 'Spingi l\'auto con il paraurti dell\'ambulanza.', s: 0, fb: 'Si danneggia il mezzo e si rischia di non poterlo più usare.' }
       ] },
     { id: 'meteo', quando: 'viaggio', per: T.concat(['evento', 'attivazione']), solo: ['pioggia', 'nebbia'],
@@ -252,14 +252,14 @@
       testo: 'Sei in ritardo per un trasporto programmato e la strada è lenta.',
       opz: [
         { t: 'Avvisi la destinazione del ritardo e guidi con prudenza, rispettando il codice e senza sirena.', s: 100, c: 80, fb: 'Il ritardo si comunica. Il trasporto programmato non è un servizio urgente.' },
-        { t: 'Accendi sirena e lampeggianti per recuperare tempo.', s: 0, c: 10, fb: 'Sirena e lampeggianti solo per servizi urgenti di istituto (art. 177 del Codice della strada): un trasporto programmato in ritardo non lo è.' },
+        { t: 'Accendi sirena e lampeggianti per recuperare tempo.', s: 0, c: 10, rischio: 'A4', fb: 'Sirena e lampeggianti solo per servizi urgenti di istituto (art. 177 del Codice della strada): un trasporto programmato in ritardo non lo è.' },
         { t: 'Superi i limiti di velocità per recuperare.', s: 0, c: 20, fb: 'Il codice della strada vale anche per le ambulanze quando non sono in servizio urgente.' }
       ] },
     { id: 'foto', quando: 'arrivo', per: T,
       testo: 'Davanti all\'ospedale un passante filma con il telefono la persona sulla barella.',
       opz: [
         { t: 'Ti metti in modo da proteggerla e chiedi con gentilezza di non riprendere. Non pubblichi nulla.', c: 100, fb: 'La persona va protetta: non ha scelto di essere ripresa.' },
-        { t: 'Sorridi: è pubblicità per la Misericordia!', c: 0, fb: 'Nessuna pubblicità vale la dignità di una persona.' },
+        { t: 'Sorridi: è pubblicità per la Misericordia!', c: 0, fb: 'La riservatezza e la dignità della persona vengono prima di ogni immagine.' },
         { t: 'Strappi il telefono dalle mani del passante.', s: 0, c: 15, fb: 'La gentilezza e la fermezza bastano. Mai con la forza.' }
       ] },
     { id: 'consegna', quando: 'arrivo', per: T,
@@ -267,7 +267,7 @@
       opz: [
         { t: 'Dai le informazioni essenziali alla persona incaricata, a voce bassa e lontano dagli altri.', c: 100, fb: 'La consegna riguarda chi deve curare la persona, non chi passa.' },
         { t: 'Racconti tutto ad alta voce in corridoio.', c: 10, fb: 'In corridoio ascoltano tutti: la riservatezza vale anche a voce.' },
-        { t: 'Lasci la persona in corridoio e vai via: il turno è lungo.', s: 20, c: 0, fb: 'La persona non si lascia sola finché non è presa in carico.' }
+        { t: 'Lasci la persona in corridoio e vai via: il turno è lungo.', s: 20, c: 0, rischio: 'A7', fb: 'La persona non si lascia sola finché non è presa in carico.' }
       ] },
     { id: 'rifiutiamb', quando: 'arrivo', per: T,
       testo: 'Mentre scarichi noti sul sedile un guanto usato e una garza.',
@@ -281,14 +281,14 @@
       opz: [
         { t: 'Controlli attrezzatura, DAE e via di accesso e fai il punto con l\'organizzatore.', s: 100, fb: 'Prima dell\'inizio si controlla tutto e ci si accorda con l\'organizzatore.' },
         { t: 'Ti metti in attesa in cabina e controlli il telefono.', s: 40, fb: 'In cabina non si vede nulla: meglio girare e controllare.' },
-        { t: 'Vai a vedere lo spettacolo.', s: 5, c: 10, fb: 'Sei lì per essere pronto, non per lo spettacolo.' }
+        { t: 'Vai a vedere lo spettacolo.', s: 5, c: 10, fb: 'L\'equipaggio è lì per essere pronto, non per lo spettacolo.' }
       ] },
     { id: 'eventoposto', quando: 'evento', per: ['evento'],
       testo: 'L\'organizzatore vuole parcheggiare l\'ambulanza dietro il palco, in un vicolo stretto.',
       opz: [
         { t: 'Spieghi che serve un accesso libero verso la strada e concordi un\'altra posizione.', s: 100, fb: 'Il mezzo deve poter uscire subito: si concorda un posto con via libera.' },
-        { t: 'Accetti: l\'organizzatore sa meglio di te.', s: 20, fb: 'La sicurezza dell\'uscita è affare tuo, non dell\'organizzatore.' },
-        { t: 'Ti metti davanti all\'ingresso principale, bloccandolo.', s: 30, c: 20, fb: 'Non devi bloccare gli accessi di nessuno.' }
+        { t: 'Accetti: l\'organizzatore sa meglio di te.', s: 20, fb: 'La sicurezza dell\'uscita spetta all\'equipaggio, non all\'organizzatore.' },
+        { t: 'Ti metti davanti all\'ingresso principale, bloccandolo.', s: 30, c: 20, fb: 'Gli accessi non vanno bloccati a nessuno.' }
       ] },
     { id: 'eventobimbo', quando: 'evento', per: ['evento'],
       testo: 'Un bambino si avvicina all\'ambulanza e vuole salire a vedere.',
@@ -300,9 +300,9 @@
     { id: 'eventocurioso', quando: 'evento', per: ['evento'],
       testo: 'Hai dato un breve aiuto a una persona. Un curioso ti chiede cos\'aveva.',
       opz: [
-        { t: 'Rispondi gentilmente che non puoi parlarne.', c: 100, fb: 'Nessun dettaglio sulla persona soccorsa: né nome né motivo.' },
-        { t: 'Gli racconti cos\'è successo: tanto lo sanno tutti.', c: 0, fb: 'Se "lo sanno tutti" è perché qualcuno ha parlato: tu no.' },
-        { t: 'Gli dici di chiedere agli organizzatori.', c: 55, fb: 'Meglio dire chiaro che non è informazione da condividere.' }
+        { t: 'Rispondi gentilmente che non puoi parlarne.', c: 100, r: 'Nessun dettaglio sulla persona soccorsa, con nessuno: né il nome né il motivo dell\'aiuto.', fb: 'Nessun dettaglio sulla persona soccorsa: né nome né motivo.' },
+        { t: 'Gli racconti cos\'è successo: tanto lo sanno tutti.', c: 0, fb: 'Chi soccorre non diffonde dettagli: la riservatezza protegge la persona.' },
+        { t: 'Gli dici di chiedere agli organizzatori.', c: 55, pq: 'Rimandare agli organizzatori lascia aperta la domanda: meglio dire chiaro che non si può parlarne.', fb: 'Meglio dire chiaro che non è informazione da condividere.' }
       ] },
     { id: 'attivazione', quando: 'attivazione', per: ['attivazione'],
       testo: 'Sei in marcia per un servizio urgente. La centrale operativa del 118 ti ha attivato con l\'ambulanza per un intervento urgente: puoi usare sirena e lampeggianti. Arrivi a un incrocio con il semaforo rosso.',
@@ -328,6 +328,71 @@
     { id: 'carburante', t: 'Fai rifornimento', min: 10, quando: 'carburante', s: true },
     { id: 'ossigeno', t: 'Segnala la bombola da ricaricare o sostituire', min: 2, quando: 'ossigeno', s: true },
     { id: 'segnala', t: 'Segnala in sede i problemi non risolti', min: 3, quando: 'segnala', s: true }
+  ];
+
+  /* Modalità «Libera»: conseguenze delle scelte rischiose (A1-A7). Sono REGOLE DI GIOCO, approvate dal medico
+     il 17/12/2026 con queste formulazioni (vedi FONTI.md, «Conseguenze e sconfitte: regole di gioco»).
+     La persona non si vede mai farsi male: il servizio si ferma o viene sospeso.
+     sanitario: true = esito sulla salute della persona (formula «Non è andata bene. In questa simulazione…»).
+     diverso, perche, ricorda: testi della schermata di fine; f: fonte breve. */
+  var BP = 'buona pratica';
+  DATI.CONSEGUENZE = {
+    A1: { esito: 'Servizio interrotto: in frenata la barella si è spostata. Il servizio si ferma per un controllo.',
+          diverso: 'Prima di partire, verificare lo scatto della barella e le cinture. Se qualcosa non tiene, si sistema.',
+          perche: 'In frenata una barella non bloccata è un pericolo per chi è a bordo.', f: BP,
+          ricorda: 'Si parte solo con la barella agganciata e le cinture chiuse.' },
+    A2: { esito: 'Servizio interrotto: sulle scale, senza ausili, la persona ha perso l\'equilibrio. Il servizio si ferma.',
+          diverso: 'Chiedere alla sede un altro volontario e usare la sedia portantina o gli ausili adatti.',
+          perche: 'Più persone e ausili adatti evitano scivolamenti e squilibri.', f: BP,
+          ricorda: 'Sulle scale servono ausili adatti e abbastanza persone, mai la fretta.' },
+    A3: { sanitario: true,
+          esito: 'Non è andata bene: in questa simulazione la persona peggiora e il servizio si ferma.',
+          diverso: 'Accostare in sicurezza, chiamare subito il 112 e restare con la persona.',
+          perche: 'Si usano solo i medicinali per cui si è ricevuta una formazione specifica.', f: 'IRC 2025, cap. 12, p. 6',
+          ricorda: 'Se la persona peggiora: fermarsi in sicurezza e chiamare il 112.' },
+    A4: { esito: 'Servizio interrotto: sirena e lampeggianti in un servizio programmato. La sede richiama il mezzo.',
+          diverso: 'Avvisare del ritardo e aspettare con calma o cercare un\'altra via, senza sirena.',
+          perche: 'Sirena e lampeggianti servono solo per i servizi urgenti di istituto.', f: 'Codice della strada, art. 177',
+          ricorda: 'Nei servizi programmati si guida senza sirena, nel rispetto del codice.' },
+    A5: { esito: 'Servizio interrotto: al controllo prima dell\'evento il DAE non era pronto. Servizio sospeso finché non si sostituisce.',
+          diverso: 'Sostituire subito elettrodi scaduti o batteria con quelli di scorta, prima di partire.',
+          perche: 'Il DAE deve essere pronto prima che serva.', f: BP,
+          ricorda: 'Il DAE si controlla secondo la procedura dell\'associazione: stato dell\'apparecchio, elettrodi in corso di validità, batteria.' },
+    A6: { esito: 'Servizio interrotto: il carburante è finito con la persona a bordo e il ritardo è diventato troppo lungo.',
+          diverso: 'Guardare il livello prima di partire e fare rifornimento quando la stima lo dà insufficiente.',
+          perche: 'Il carburante si controlla prima di accettare un servizio, non a metà strada.', f: 'regola di gioco',
+          ricorda: 'Prima di partire: carburante sufficiente per tutto il servizio.' },
+    A7: { esito: 'Servizio interrotto per mancata presa in carico.',
+          diverso: 'Restare con la persona e dare le informazioni essenziali a chi la prende in carico.',
+          perche: 'La persona non si lascia sola finché non è presa in carico.', f: BP,
+          ricorda: 'Il servizio finisce quando la persona è presa in carico, non prima.' }
+  };
+  /* Soglie di gioco (inventate, dichiarate in FONTI.md). */
+  DATI.SOGLIA_A6 = 20;      /* minuti di ritardo all'arrivo oltre i quali il carburante finito interrompe il servizio */
+  DATI.SERVIZI_MINIMI = 2;  /* sotto questo numero, con richieste senza risposta (o con zero servizi), il turno si chiude «da rivedere» (non è una sconfitta) */
+
+  /* Testi della schermata di fine per le richieste rimaste senza risposta (momento decisivo se non ci sono altri errori)
+     e per il turno chiuso con troppo pochi servizi («da rivedere», non è una sconfitta). */
+  DATI.DA_RIVEDERE = {
+    scadute: { diverso: 'Se una richiesta non si può fare, si rifiuta subito avvisando la centrale.',
+               perche: 'Chi aspetta un trasporto deve sapere presto se arriva qualcuno, per organizzarsi in altro modo.', f: 'buona pratica',
+               ricorda: 'Ogni richiesta ha una risposta: sì, oppure no avvisando subito.' },
+    pochi:   { diverso: 'Accettare i servizi che si riescono a fare in orario, pianificando strade e carburante.',
+               perche: 'Il turno serve alle persone che aspettano un trasporto: ogni richiesta rifiutata passa a un altro mezzo.', f: 'buona pratica',
+               ricorda: 'Ogni servizio fatto bene è una persona accompagnata.' }
+  };
+
+  /* Regole sempre consultabili con il pulsante «Aiuto»: sono regole, non correzioni. */
+  DATI.REGOLE = [
+    'Prima di partire: barella agganciata con lo scatto, cinture integre, porte chiuse.',
+    'Il DAE si controlla secondo la procedura dell\'associazione: stato dell\'apparecchio, elettrodi in corso di validità, batteria.',
+    'Il carburante si controlla prima di accettare un servizio.',
+    'Scale senza ascensore: si chiama la sede per un altro volontario e si usano gli ausili adatti.',
+    'Nei servizi programmati niente sirena e lampeggianti: si rispetta il codice della strada (art. 177).',
+    'Si usano solo l\'attrezzatura e i medicinali per i quali si è ricevuta una formazione specifica; se la persona peggiora ci si ferma in sicurezza e si chiama il 112.',
+    'All\'arrivo la persona resta con l\'equipaggio finché non è presa in carico.',
+    'Dati e confidenze della persona restano riservati.',
+    'Una richiesta che non si può fare si rifiuta subito, avvisando la centrale.'
   ];
 
   g.DATI = DATI;

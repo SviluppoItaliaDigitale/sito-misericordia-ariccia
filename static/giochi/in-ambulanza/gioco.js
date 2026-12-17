@@ -12,6 +12,9 @@
   var S = null;         /* stato della partita */
   var ADJ = null;       /* grafo delle strade */
   var seedProve = null; /* ?seme=N, solo per i test */
+  var MODO = 'aiuto';   /* 'libera' (si può sbagliare, conseguenze e fine anticipata) o 'aiuto' (nessuna sconfitta, il perché subito) */
+  var SOSTEGNO = 'Non è colpa di nessuno: è una simulazione, serve a imparare. Nella realtà chi soccorre fa del suo meglio. Se ti ha colpito, fai una pausa o parlane con un adulto di cui ti fidi.';
+  var RISCHIO_GUASTO = { barella: 'A1', cinture: 'A1', dae: 'A5' }; /* guasti con «Parti lo stesso» e la loro conseguenza */
 
   /* ---------- utilità ---------- */
   function $(id) { return document.getElementById(id); }
@@ -83,6 +86,22 @@
     window.setTimeout(function () { a.textContent = t; }, 30);
   }
   function nome(id) { return id === 'sede' ? 'la sede' : D.LUOGHI[id].nome; }
+  /* «in sede», «ad Albano Laziale», «a Nemi», «all'Ospedale dei Castelli» */
+  function aNome(id) {
+    if (id === 'sede') return 'in sede';
+    var n = D.LUOGHI[id].nome;
+    if (D.LUOGHI[id].tipo === 'ospedale') return 'all\'' + n;
+    return (/^[AEIOU]/.test(n) ? 'ad ' : 'a ') + n;
+  }
+  /* il posto preciso di una tappa, per quando partenza e arrivo sono nello stesso luogo della mappa */
+  function postoPreciso(q, leg) {
+    if (q.tipo === 'evento') { return 'il luogo dell\'evento'; }
+    if (q.tipo === 'attivazione') { return 'il luogo dell\'intervento'; }
+    var desc = leg.fase === 'ritiro' ? q.daDesc : q.aDesc;
+    if (/^casa/.test(desc || '')) { return 'la casa della persona'; }
+    if (/^struttura/.test(desc || '')) { return 'la struttura sanitaria'; }
+    return leg.fase === 'ritiro' ? 'il reparto dove si trova la persona' : 'il reparto di destinazione';
+  }
   function nomeBreve(id) { return D.LUOGHI[id].breve; }
   /* «dalla sede», «da Genzano di Roma», «dall'Ospedale dei Castelli»; «alla sede», «a Nemi», «all'Ospedale…» */
   function prep(id, base) {
@@ -368,7 +387,73 @@
     if (!sc || !S) { return; }
     var l = SCENA_DI[S.modo] || 'sede';
     if (sc.getAttribute('data-luogo') !== l) { sc.setAttribute('data-luogo', l); }
+    posizionaFigure();
   }
+  /* Figure nella stessa prospettiva dello sfondo dipinto (immagini 1280x714, misure in pixel dell'immagine):
+     oriz = linea dell'orizzonte, occhio = altezza dell'occhio della scena in metri (dalla porta, 2,2 m, e dal tavolo, 0,76 m),
+     piedi = punto d'appoggio a terra; l'altezza a schermo segue (piedi - oriz) / occhio, come nel dipinto. */
+  var SFONDO = { w: 1280, h: 714 };
+  var VISTE = {
+    sede: { oriz: 380, occhio: 1.04, v1: [790, 548], v2: [960, 556] },
+    parcheggio: { oriz: 330, occhio: 1.47, amb: [300, 494], v3piedi: 498 }
+  };
+  /* Misure dei disegni (unità del simbolo): persona alta 1,75 m = 110 unità, piedi a y 113,2 e x 30;
+     furgone alto 2,6 m sul fianco = 54,6 unità, ruota posteriore a terra in (30, 80,6); mano sul portellone a x 64,4. */
+  var FIG = { pU: 62.9, pPiedi: [30, 113.2], aU: 21, aRuota: [30, 80.6], aPorta: 64.4, pMano: 0.6 };
+  function varianteFigure() {
+    var h = Math.imul((S && S.t ? S.t.seme : 1) | 0, 2654435761) >>> 0;
+    return { b: (h >>> 16) & 1, dx: ((h >>> 8) & 31) - 16 };
+  }
+  function usaFig(el, id) {
+    var u = el.querySelector('use');
+    if (u && u.getAttribute('href') !== '#' + id) { u.setAttribute('href', '#' + id); }
+  }
+  function mettiFig(el, x, y, w, h, piedi, ombraH) {
+    el.style.left = Math.round(x) + 'px';
+    el.style.top = Math.round(y) + 'px';
+    el.style.width = Math.round(w) + 'px';
+    el.style.height = Math.round(h) + 'px';
+    var o = el.querySelector('.ombra');
+    if (o) { o.style.height = Math.round(ombraH) + 'px'; o.style.bottom = Math.round(h - piedi - ombraH / 2) + 'px'; }
+  }
+  function posizionaFigure() {
+    var sc = $('scena');
+    if (!sc || !S) { return; }
+    var l = sc.getAttribute('data-luogo'), v = VISTE[l];
+    if (!v) { return; }
+    var q = sc.querySelector('.scena-quadro');
+    var W = q.clientWidth, H = q.clientHeight;
+    if (!W || !H) { return; }
+    var pos = window.getComputedStyle(q).backgroundPosition.split(' ');
+    function perc(t) { var n = parseFloat(t); return isNaN(n) ? 0.5 : n / 100; }
+    var px = perc(pos[0]), py = perc(pos[1]);
+    var k = Math.max(W / SFONDO.w, H / SFONDO.h);
+    var ox = (W - SFONDO.w * k) * px, oy = (H - SFONDO.h * k) * py;
+    var va = varianteFigure();
+    function persona(el, id, xf, yf) {
+      var u = (yf - v.oriz) / v.occhio * k / FIG.pU;
+      usaFig(el, id);
+      mettiFig(el, ox + xf * k - FIG.pPiedi[0] * u, oy + yf * k - FIG.pPiedi[1] * u, 80 * u, 120 * u, FIG.pPiedi[1] * u, 7 * u);
+    }
+    if (l === 'sede') {
+      persona(sc.querySelector('.fig-v1'), va.b ? 'volontaria-foglio' : 'volontario-foglio', v.v1[0] + va.dx, v.v1[1]);
+      persona(sc.querySelector('.fig-v2'), va.b ? 'volontario-borsa-sx' : 'volontaria-borsa-sx', v.v2[0] - va.dx, v.v2[1]);
+    } else {
+      var xr = v.amb[0] + va.dx * 2, yr = v.amb[1];
+      var ua = (yr - v.oriz) / v.occhio * k / FIG.aU;
+      var ax = ox + xr * k - FIG.aRuota[0] * ua;
+      mettiFig(sc.querySelector('.fig-amb'), ax, oy + yr * k - FIG.aRuota[1] * ua, 160 * ua, 84 * ua, FIG.aRuota[1] * ua, 9 * ua);
+      var up = (v.v3piedi - v.oriz) / v.occhio * k / FIG.pU;
+      var el3 = sc.querySelector('.fig-v3');
+      usaFig(el3, va.b ? 'volontaria-portellone' : 'volontario-portellone');
+      mettiFig(el3, ax + FIG.aPorta * ua - FIG.pMano * up, oy + v.v3piedi * k - FIG.pPiedi[1] * up, 80 * up, 120 * up, FIG.pPiedi[1] * up, 7 * up);
+    }
+  }
+  var attesaFig = 0;
+  window.addEventListener('resize', function () {
+    if (attesaFig) { return; }
+    attesaFig = window.requestAnimationFrame(function () { attesaFig = 0; posizionaFigure(); });
+  });
   var ICONA_METEO = { sereno: 'i-sereno', pioggia: 'i-pioggia', nebbia: 'i-nebbia' };
   function icona(id, cl) {
     var NS = 'http://www.w3.org/2000/svg';
@@ -395,68 +480,169 @@
   }
 
   /* ---------- mappa ---------- */
+  /* Vista in prospettiva: il piano della mappa si inclina e si allontana verso l'alto.
+     Le coordinate dei dati (0-100) passano da proj(); edifici, alberi e mezzo restano in piedi. */
+  function proj(x, y) {
+    var t = y / 100;
+    var s = 0.76 + 0.24 * t;
+    return { x: 50 + (x - 50) * s, y: 16 + 76 * t * (0.7 + 0.3 * t), s: 0.78 + 0.32 * t };
+  }
+  function pl(x, y) { var p = proj(x, y); return p.x.toFixed(2) + ',' + p.y.toFixed(2); }
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function sv(tag, a) {
+    var e = document.createElementNS(SVGNS, tag);
+    Object.keys(a).forEach(function (k) { e.setAttribute(k, a[k]); });
+    return e;
+  }
+  /* colline, laghi vulcanici (Albano e Nemi), vigne e alberi: solo disegno, non in scala */
+  var COLLINE = [[72, 30, 17, 10], [12, 12, 13, 7], [91, 12, 11, 6], [6, 62, 10, 7], [60, 92, 15, 6], [24, 92, 11, 5], [94, 70, 7, 6], [46, 58, 8, 4]];
+  var BOSCHI = [[78, 22, 7, 4], [18, 16, 6, 3], [5, 74, 5, 4], [66, 84, 6, 3]];
+  var LAGHI = [[44, 28.5, 8, 4.4], [82, 64, 5, 3.4]];
+  var VIGNE = [[16, 40, 8, 6], [60, 76, 9, 6], [92, 30, 6, 7]];
+  var ALBERI = [[4, 14, 'pino'], [19, 8, 'tondo'], [74, 10, 'pino'], [96, 22, 'tondo'], [50, 46, 'pino'], [28, 44, 'tondo'],
+    [8, 52, 'pino'], [64, 40, 'tondo'], [96, 58, 'pino'], [48, 70, 'tondo'], [18, 72, 'pino'], [8, 92, 'tondo'], [56, 96, 'pino'], [76, 80, 'tondo']];
+  var EDIFICIO = { comune: 'm-paese', ospedale: 'm-ospedale', sede: 'm-sede' };
+  /* posizione del nome dove sotto all'edificio si sovrapporrebbe ai vicini (Rocca di Papa, la sede) */
+  var NOME_POS = { frascati: ' a-dx', gandolfo: ' su-stretto' };
+  function ellisse(g, c, cl, dy) {
+    var p = proj(c[0], c[1]);
+    var p2 = proj(c[0], c[1] + c[3]);
+    g.appendChild(sv('ellipse', { cx: p.x.toFixed(2), cy: (p.y + (dy || 0)).toFixed(2), rx: (c[2] * (0.76 + 0.24 * c[1] / 100)).toFixed(2), ry: Math.max(0.5, p2.y - p.y).toFixed(2), 'class': cl }));
+  }
+  function usa(id, vb, cl) {
+    var s = document.createElementNS(SVGNS, 'svg');
+    s.setAttribute('viewBox', vb);
+    s.setAttribute('focusable', 'false');
+    s.setAttribute('aria-hidden', 'true');
+    if (cl) { s.setAttribute('class', cl); }
+    var u = document.createElementNS(SVGNS, 'use');
+    u.setAttribute('href', '#' + id);
+    s.appendChild(u);
+    return s;
+  }
   function mappaVisibile(on) {
     $('blocco-mappa').hidden = !on;
     $('layout').className = 'layout' + (on ? ' con-mappa' : '');
   }
+  function classeLuogo(id) {
+    var t = D.LUOGHI[id].tipo;
+    return 'luogo' + (t === 'ospedale' ? ' osp' : t === 'sede' ? ' sede' : '');
+  }
+  var MZ = { pos: null, timer: null };
   function costruisciMappa() {
     var m = $('mappa');
     svuota(m);
-    var NS = 'http://www.w3.org/2000/svg';
-    var svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('class', 'strade');
-    svg.setAttribute('viewBox', '0 0 100 100');
-    svg.setAttribute('preserveAspectRatio', 'none');
-    svg.setAttribute('aria-hidden', 'true');
-    D.STRADE.forEach(function (e) {
-      var l = document.createElementNS(NS, 'line');
-      l.setAttribute('x1', D.LUOGHI[e[0]].x); l.setAttribute('y1', D.LUOGHI[e[0]].y);
-      l.setAttribute('x2', D.LUOGHI[e[1]].x); l.setAttribute('y2', D.LUOGHI[e[1]].y);
-      svg.appendChild(l);
+    if (MZ.timer) { window.clearTimeout(MZ.timer); MZ.timer = null; }
+    MZ.pos = null;
+    var svg = sv('svg', { 'class': 'strade', viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' });
+    svg.appendChild(sv('rect', { x: 0, y: 0, width: 100, height: 100, 'class': 'terra' }));
+    svg.appendChild(sv('rect', { x: 0, y: 0, width: 100, height: 9, 'class': 'cielo' }));
+    svg.appendChild(sv('path', { d: 'M0 9.5 Q8 5.2 16 7.4 T34 6.2 Q42 3.6 50 6.8 T68 5.6 Q78 3.2 88 6.4 T100 7 L100 12 L0 12 Z', 'class': 'crinale' }));
+    var g = sv('g', {});
+    VIGNE.forEach(function (v) {
+      var a = [pl(v[0], v[1]), pl(v[0] + v[2], v[1]), pl(v[0] + v[2], v[1] + v[3]), pl(v[0], v[1] + v[3])].join(' ');
+      g.appendChild(sv('polygon', { points: a, 'class': 'campo' }));
+      for (var k = 1; k < 6; k++) {
+        var yy = v[1] + v[3] * k / 6;
+        g.appendChild(sv('line', { x1: proj(v[0] + 0.6, yy).x, y1: proj(v[0], yy).y, x2: proj(v[0] + v[2] - 0.6, yy).x, y2: proj(v[0], yy).y, 'class': 'filare' }));
+      }
     });
-    var pl = document.createElementNS(NS, 'polyline');
-    pl.setAttribute('id', 'rotta');
-    svg.appendChild(pl);
+    COLLINE.forEach(function (c) { ellisse(g, c, 'collina-ombra', 1.4); ellisse(g, c, 'collina'); });
+    BOSCHI.forEach(function (c) { ellisse(g, c, 'bosco'); });
+    LAGHI.forEach(function (c) {
+      ellisse(g, [c[0], c[1], c[2] * 1.45, c[3] * 1.5], 'cratere');
+      ellisse(g, c, 'lago');
+      ellisse(g, [c[0] - c[2] * 0.25, c[1] - c[3] * 0.3, c[2] * 0.45, c[3] * 0.18], 'riflesso');
+    });
+    svg.appendChild(g);
+    svg.appendChild(sv('rect', { x: 0, y: 0, width: 100, height: 18, 'class': 'foschia' }));
+    var gs = sv('g', {});
+    ['bordo', 'asfalto', 'luce', 'mezzeria'].forEach(function (cl) {
+      D.STRADE.forEach(function (e) {
+        var a = D.LUOGHI[e[0]], b = D.LUOGHI[e[1]];
+        var pa = proj(a.x, a.y), pb = proj(b.x, b.y);
+        var w = 4 + 4 * ((a.y + b.y) / 200);
+        var sp = { bordo: w + 3, asfalto: w, luce: Math.max(1, w * 0.3), mezzeria: 1 }[cl];
+        var dy = cl === 'bordo' ? 0.7 : cl === 'luce' ? -0.25 : 0;
+        gs.appendChild(sv('line', { x1: pa.x.toFixed(2), y1: (pa.y + dy).toFixed(2), x2: pb.x.toFixed(2), y2: (pb.y + dy).toFixed(2), 'class': cl, 'stroke-width': sp.toFixed(1) }));
+      });
+    });
+    svg.appendChild(gs);
+    svg.appendChild(sv('polyline', { id: 'rotta-ombra', 'class': 'rotta-ombra' }));
+    svg.appendChild(sv('polyline', { id: 'rotta' }));
     m.appendChild(svg);
+    ALBERI.forEach(function (a) {
+      var p = proj(a[0], a[1]);
+      var e = h('span', { cl: 'albero', 'aria-hidden': 'true' });
+      e.appendChild(usa('albero-' + a[2], '0 0 24 30'));
+      e.style.left = p.x + '%';
+      e.style.top = p.y + '%';
+      e.style.zIndex = String(20 + Math.round(p.y * 2));
+      e.style.setProperty('--s', p.s.toFixed(2));
+      m.appendChild(e);
+    });
     Object.keys(D.LUOGHI).forEach(function (k) {
       var L = D.LUOGHI[k];
-      var b = h('button', { type: 'button', cl: 'luogo ' + (L.tipo === 'ospedale' ? 'osp' : L.tipo === 'sede' ? 'sede' : ''),
-        'data-id': k, 'aria-label': L.nome }, [h('span', { cl: 'pt' }), h('span', { cl: 'et', tx: L.breve })]);
-      b.style.left = L.x + '%';
-      b.style.top = L.y + '%';
+      var p = proj(L.x, L.y);
+      var b = h('button', { type: 'button', cl: classeLuogo(k),
+        'data-id': k, 'aria-label': L.breve === L.nome ? L.nome : L.breve + ', ' + L.nome }, [h('span', { cl: 'pt' }), h('span', { cl: 'ed' }, [usa(EDIFICIO[L.tipo] || 'm-paese', '0 0 48 52')]), h('span', { cl: 'et' + (NOME_POS[k] || ''), tx: L.breve })]);
+      b.style.left = p.x + '%';
+      b.style.top = p.y + '%';
+      b.style.setProperty('--s', p.s.toFixed(2));
+      b.childNodes[0].style.zIndex = String(19 + Math.round(p.y * 2));
+      b.childNodes[1].style.zIndex = String(21 + Math.round(p.y * 2));
       clic(b, function () { infoLuogo(k); });
       m.appendChild(b);
     });
-    var mz = h('div', { cl: 'mezzo', id: 'mezzo', 'aria-hidden': 'true' });
-    var svg2 = document.createElementNS(NS, 'svg');
-    svg2.setAttribute('viewBox', '0 0 160 84');
-    svg2.setAttribute('focusable', 'false');
-    var us = document.createElementNS(NS, 'use');
-    us.setAttribute('href', '#ambulanza');
-    svg2.appendChild(us);
-    mz.appendChild(svg2);
+    var mz = h('div', { cl: 'mezzo', id: 'mezzo', 'aria-hidden': 'true' }, [h('span', { cl: 'mezzo-ombra' })]);
+    mz.appendChild(usa('ambulanza', '0 0 160 84'));
     m.appendChild(mz);
     aggMappa(null, null, null);
   }
-  function aggMappa(ritiro, arrivo, rotta) {
+  /* l'ambulanza segue le strade del percorso, un tratto per volta */
+  function piazzaMezzo(id) {
     var mz = $('mezzo');
-    if (mz && S) {
-      mz.style.left = D.LUOGHI[S.pos].x + '%';
-      mz.style.top = D.LUOGHI[S.pos].y + '%';
+    if (!mz) { return; }
+    var p = proj(D.LUOGHI[id].x, D.LUOGHI[id].y);
+    if (MZ.pos && MZ.pos !== id) {
+      var q = proj(D.LUOGHI[MZ.pos].x, D.LUOGHI[MZ.pos].y);
+      if (Math.abs(p.x - q.x) > 0.5) { mz.className = 'mezzo' + (p.x < q.x ? ' verso-sx' : ''); }
     }
+    mz.style.left = p.x + '%';
+    mz.style.top = p.y + '%';
+    mz.style.setProperty('--s', p.s.toFixed(2));
+    MZ.pos = id;
+  }
+  function muoviMezzo(rotta) {
+    if (MZ.timer) { window.clearTimeout(MZ.timer); MZ.timer = null; }
+    var dest = S.pos;
+    var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var i = rotta ? rotta.indexOf(MZ.pos) : -1;
+    var j = rotta ? rotta.lastIndexOf(dest) : -1;
+    if (calmo || !MZ.pos || i < 0 || j <= i) { piazzaMezzo(dest); return; }
+    var tappe = rotta.slice(i + 1, j + 1);
+    (function passo() {
+      MZ.timer = null;
+      if (!tappe.length || !$('mezzo')) { return; }
+      piazzaMezzo(tappe.shift());
+      if (tappe.length) { MZ.timer = window.setTimeout(passo, 520); }
+    }());
+  }
+  function aggMappa(ritiro, arrivo, rotta) {
+    if (S && $('mezzo')) { muoviMezzo(rotta); }
     var bs = $('mappa').querySelectorAll('.luogo');
     for (var i = 0; i < bs.length; i++) {
       var id = bs[i].getAttribute('data-id');
-      var c = 'luogo ' + (D.LUOGHI[id].tipo === 'ospedale' ? 'osp ' : D.LUOGHI[id].tipo === 'sede' ? 'sede ' : '');
+      var c = classeLuogo(id) + ' ';
       if (S && moltNodo(id) > 1 && D.LUOGHI[id].tipo === 'comune') { c += 'traffico '; }
       if (id === ritiro) { c += 'ritiro '; }
       if (id === arrivo) { c += 'arrivo '; }
       bs[i].className = c;
     }
-    var pl = $('rotta');
-    if (pl) {
-      pl.setAttribute('points', (rotta || []).map(function (n) { return D.LUOGHI[n].x + ',' + D.LUOGHI[n].y; }).join(' '));
-    }
+    var punti = (rotta || []).map(function (n) { return pl(D.LUOGHI[n].x, D.LUOGHI[n].y); }).join(' ');
+    var r1 = $('rotta'), r2 = $('rotta-ombra');
+    if (r1) { r1.setAttribute('points', punti); }
+    if (r2) { r2.setAttribute('points', punti); }
   }
   function infoLuogo(id) {
     var L = D.LUOGHI[id];
@@ -474,26 +660,41 @@
   }
 
   /* ---------- avvio del turno ---------- */
-  function nuovoTurno() {
-    var base;
-    if (seedProve !== null) { base = seedProve; seedProve = seedProve + 1; }
-    else {
-      var a = new Uint32Array(1);
-      if (window.crypto && window.crypto.getRandomValues) { window.crypto.getRandomValues(a); base = a[0]; }
-      else { base = Math.floor(Math.random() * 4294967296); }
+  /* opz (solo da «Riprova»): { seme, n, tentativo, errorePrima }. Riprova rifà lo stesso caso con lo stesso seme,
+     rimescola l'ordine delle risposte e non tocca lo storico né il conteggio dei turni. */
+  function nuovoTurno(opz) {
+    if (!opz || opz.seme === undefined) { opz = null; }
+    var t, n;
+    if (opz) {
+      t = generaTurno(opz.seme >>> 0);
+      n = opz.n;
+    } else {
+      var base;
+      if (seedProve !== null) { base = seedProve; seedProve = seedProve + 1; }
+      else {
+        var a = new Uint32Array(1);
+        if (window.crypto && window.crypto.getRandomValues) { window.crypto.getRandomValues(a); base = a[0]; }
+        else { base = Math.floor(Math.random() * 4294967296); }
+      }
+      t = sceltaTurno(base >>> 0);
+      var st = leggiStorico();
+      st.push(t.firma);
+      salvaStorico(st);
+      n = leggiN() + 1;
+      salvaN(n);
     }
-    var t = sceltaTurno(base >>> 0);
-    var st = leggiStorico();
-    st.push(t.firma);
-    salvaStorico(st);
-    var n = leggiN() + 1;
-    salvaN(n);
+    var tent = opz ? opz.tentativo : 0;
     S = {
       t: t, n: n, clock: D.TURNO.inizio, pos: 'sede', fuel: t.carb, r: creaRng(t.seme ^ 0x5bd1e995),
+      ro: creaRng((t.seme ^ 0x2545f491 ^ Math.imul(tent + 1, 0x9e3779b1)) >>> 0),
+      tentativo: tent, errorePrima: opz ? opz.errorePrima : null,
       punti: { s: [], p: [], c: [] }, usati: {}, stG: {}, req: t.richieste, att: t.att,
       guasti: t.guasti, servizi: 0, rifiutate: 0, scadute: 0, ossigeno: false, strat: 'rapido',
-      modo: 'check', ripr: {}, chiusuraAvvisata: false
+      modo: 'check', ripr: {}, chiusuraAvvisata: false,
+      rischi: {}, reg: [], log: [], esito: null, dove: 'in sede', qCorr: null, primaScaduta: null
     };
+    $('game').classList.remove('fermo');
+    applicaModo();
     D.DOTAZIONI.forEach(function (d) { S.stG[d.id] = { stato: 'nuovo' }; });
     HUD_PREC = {};
     if (!ADJ) { costruisciGrafo(); }
@@ -608,7 +809,7 @@
       if (st === 'risolto') { punto('s', 100, 'Trovato e sistemato: «' + d.nome + '».', testo); }
       else if (st === 'segnalato') { punto('s', g.grave ? 25 : 70, 'Segnalare senza sistemare un problema che pesa sulla sicurezza non basta: «' + d.nome + '».', testo); }
       else if (st === 'problema') { punto('s', g.grave ? 10 : 50, 'Trovato ma lasciato lì: «' + d.nome + '».', testo); }
-      else { punto('s', g.grave ? 0 : 50, 'Non l\'hai controllato: «' + d.nome + '». ' + g.t, testo); }
+      else { punto('s', g.grave ? 0 : 50, 'Non controllato: «' + d.nome + '». ' + g.t, testo); }
     });
     faseIgiene();
   }
@@ -622,7 +823,7 @@
     S.ig = { prossimo: 0, errori: 0 };
     box.appendChild(h('p', { tx: S.t.sporco + ' Tocca i passaggi in un ordine di buona pratica: nella realtà si segue la procedura scritta della propria associazione.' }));
     var ul = h('ul', { cl: 'passi' });
-    mescola(S.r, D.IGIENE.map(function (t, i) { return i; })).forEach(function (i) {
+    mescola(S.ro, D.IGIENE.map(function (t, i) { return i; })).forEach(function (i) {
       var b = h('button', { type: 'button', cl: 'passo', 'data-i': String(i), tx: D.IGIENE[i] });
       clic(b, function () { tocca(b, i); });
       ul.appendChild(h('li', null, [b]));
@@ -667,7 +868,8 @@
       if (!q.stato && S.clock > q.entro) {
         q.stato = 'scaduta';
         S.scadute++;
-        punto('p', 45, 'La richiesta «' + titoloReq(q) + '» è scaduta senza una risposta: se non puoi farla, rifiutala subito avvisando la centrale.', 'Richiesta senza risposta');
+        if (!S.primaScaduta) { S.primaScaduta = { t: q.entro, q: q }; }
+        punto('p', 45, 'La richiesta «' + titoloReq(q) + '» è scaduta senza risposta: se non si può fare, si rifiuta subito avvisando la centrale.', 'Richiesta senza risposta');
         punto('c', 40, 'Chi aspettava un trasporto non ha avuto risposta e la centrale ha dovuto riassegnarlo.', 'Richiesta senza risposta');
       }
     });
@@ -836,7 +1038,7 @@
     q.stato = 'rifiutata';
     S.rifiutate++;
     punto('p', 60, 'Rifiutare avvisando la centrale va bene, ma ogni servizio fatto bene vale di più.', 'Richiesta rifiutata');
-    punto('c', 85, 'Hai avvisato la centrale, così la persona può essere aiutata da un altro mezzo.', 'Richiesta rifiutata');
+    punto('c', 85, 'La centrale è stata avvisata: la persona può essere aiutata da un altro mezzo.', 'Richiesta rifiutata');
     annuncia('Richiesta rifiutata. Centrale avvisata.');
     listaServizi();
   }
@@ -858,7 +1060,7 @@
     var tag = q.needs.concat(['guida']);
     return D.DOTAZIONI.filter(function (d) {
       var g = S.guasti[d.id];
-      return g && g.blocca && contiene(tag, g.blocca) && S.stG[d.id].stato !== 'risolto';
+      return g && g.blocca && contiene(tag, g.blocca) && S.stG[d.id].stato !== 'risolto' && !(q.ignora && q.ignora[d.id]);
     });
   }
   function accetta(q, urgente) {
@@ -875,7 +1077,8 @@
     var g = S.guasti[d.id];
     var visto = S.stG[d.id].stato !== 'nuovo';
     box.appendChild(h('p', { tx: (visto ? 'Lo sai già: ' : 'Controllando prima di partire, ti accorgi di un problema che non avevi visto: ') + d.nome + '. ' + g.t }));
-    box.appendChild(h('p', { tx: 'Questo servizio non si può fare così. Devi sistemarlo.' }));
+    var rischio = MODO === 'libera' ? RISCHIO_GUASTO[d.id] : null;
+    box.appendChild(h('p', { tx: rischio ? 'Si può sistemare adesso oppure partire lo stesso.' : 'Questo servizio non si può fare così. Devi sistemarlo.' }));
     var az = h('div', { cl: 'riga-btn' });
     az.appendChild(btn(g.fix + ' (' + g.min + ' min)', 'btn-primario', function () {
       S.clock += g.min;
@@ -884,15 +1087,27 @@
       aggHud();
       accetta(q, urgente);
     }));
+    if (rischio) {
+      az.appendChild(btn('Parti lo stesso', '', function () {
+        q.ignora = q.ignora || {};
+        q.ignora[d.id] = true;
+        S.rischi[rischio] = { q: q, t: S.clock, dove: aNome(S.pos),
+          azione: 'è stato scelto «Parti lo stesso» con «' + d.nome + '» da sistemare' };
+        accetta(q, urgente);
+      }));
+    }
     if (!urgente) { az.appendChild(btn('Torna alle richieste', '', function () { listaServizi(); })); }
     box.appendChild(az);
   }
 
   /* ---------- viaggio ---------- */
-  function diario(t) {
+  /* ora: facoltativa, per un fatto che avviene durante il viaggio (non alla partenza) */
+  function diario(t, ora) {
     var d = $('diario');
+    var riga = fmt(ora === undefined ? S.clock : ora) + '  ' + t;
+    S.log.push(riga);
     if (!d) { return; }
-    d.appendChild(h('li', { tx: fmt(S.clock) + '  ' + t }));
+    d.appendChild(h('li', { tx: riga }));
     d.scrollTop = d.scrollHeight;
     aggHud();
   }
@@ -901,12 +1116,13 @@
     var box = $('fase');
     svuota(box);
     titolo('In servizio: ' + (q.tipo === 'attivazione' ? 'attivazione della centrale' : titoloReq(q)));
-    box.appendChild(h('ul', { cl: 'diario', id: 'diario', 'aria-label': 'Diario del servizio' }));
+    box.appendChild(h('ul', { cl: 'diario', id: 'diario', tabindex: '0', 'aria-label': 'Diario del servizio' }));
     box.appendChild(h('div', { id: 'azione' }));
     var v = { q: q, strat: S.strat, i: 0, meteoFatto: false, ritFatto: false, legs: [] };
     if (q.tipo === 'evento' || q.tipo === 'attivazione') { v.legs = [{ da: S.pos, a: q.a, fase: 'andata' }]; }
     else { v.legs = [{ da: S.pos, a: q.da, fase: 'ritiro' }, { da: q.da, a: q.a, fase: 'consegna' }]; }
     if (contiene(q.needs, 'ossigeno')) { S.ossigeno = true; }
+    S.qCorr = q;
     diario('Accetti il servizio.');
     eseguiLeg(v);
   }
@@ -947,9 +1163,17 @@
   function eseguiLeg(v) {
     var leg = v.legs[v.i];
     var q = v.q;
+    /* A1: la barella non fissata si fa sentire alla prima frenata con la persona a bordo */
+    if (leg.fase === 'consegna' && conseguenza('A1', q)) { return; }
     var p = percorso(leg.da, leg.a, v.strat);
+    S.dove = leg.fase === 'consegna' ? 'in viaggio con la persona a bordo' : 'in viaggio verso ' + (leg.da === leg.a ? postoPreciso(q, leg) + ' ' + aNome(leg.a) : nome(leg.a));
     aggMappa(leg.da, leg.a, p.nodi);
-    diario('Parti ' + prep(leg.da, 'da') + ' verso ' + nome(leg.a) + ', ' + viaTesto(p) + '. Tempo previsto: ' + p.min + ' minuti.');
+    if (leg.da === leg.a) {
+      /* partenza e arrivo nello stesso luogo della mappa: si nomina il posto preciso, non «da X verso X» */
+      diario('Parti verso ' + postoPreciso(q, leg) + ', sempre ' + aNome(leg.a) + '. Tempo previsto: ' + p.min + ' minuti.');
+    } else {
+      diario('Parti ' + prep(leg.da, 'da') + ' verso ' + nome(leg.a) + ', ' + viaTesto(p) + '. Tempo previsto: ' + p.min + ' minuti.');
+    }
 
     /* imprevisti e decisioni del viaggio */
     var lista = [];
@@ -961,7 +1185,7 @@
     if (leg.fase === 'consegna' && q.tipo !== 'evento' && S.clock + p.min > q.entro + 4 && !v.ritFatto) {
       lista.push(trova('ritardo')); v.ritFatto = true;
     }
-    if (leg.fase === 'consegna' && S.r() < 0.55) { lista = lista.concat(prendi(idonei('viaggio', q).filter(function (s) { return s.id === 'ansia' || s.id === 'ricordo'; }), 1)); }
+    if (leg.fase === 'consegna' && S.r() < 0.55) { lista = lista.concat(prendi(idonei('viaggio', q).filter(function (s) { return s.id === 'ansia' || s.id === 'ricordo' || s.id === 'peggiora'; }), 1)); }
     var pb = (v.strat === 'rapido' ? 0.3 : 0.12) + (p.traff ? 0.12 : 0);
     if (S.r() < pb) {
       lista = lista.concat(prendi(idonei('viaggio', q).filter(function (s) { return s.id === 'coda' || s.id === 'doppiafila' || s.id === 'telefono'; }), 1));
@@ -971,13 +1195,22 @@
     catena(lista, ctx, function (extra) {
       var tempo = Math.max(1, p.min + extra);
       var consumo = tempo * CONSUMO;
+      var fuelPrima = S.fuel;
       S.fuel -= consumo;
       if (S.fuel <= 0) {
+        var tVuoto = S.clock + Math.max(0, Math.round(fuelPrima / CONSUMO));
         S.fuel = 12;
         tempo += 25;
-        diario('Il serbatoio si svuota: resti fermo e aspetti il soccorso stradale (25 minuti).');
-        punto('s', 0, 'Sei rimasto senza carburante: il livello va controllato prima di partire.', 'Carburante esaurito');
-        punto('p', 40, 'Il carburante finito ti ha fatto perdere tempo.', 'Carburante esaurito');
+        diario('Il serbatoio si svuota: il mezzo resta fermo in attesa del soccorso stradale (25 minuti).', tVuoto);
+        punto('s', 0, 'Il carburante è finito: il livello va controllato prima di partire.', 'Carburante esaurito');
+        punto('p', 40, 'Il carburante finito ha fatto perdere tempo.', 'Carburante esaurito');
+        /* A6: con la persona a bordo, oltre la soglia di gioco il servizio si interrompe */
+        if (MODO === 'libera' && leg.fase === 'consegna' && S.clock + tempo - q.entro > D.SOGLIA_A6) {
+          S.clock += tempo;
+          aggHud();
+          interrompiTurno('A6', { t: tVuoto, dove: S.dove, azione: 'il serbatoio si è svuotato' });
+          return;
+        }
       }
       S.clock += tempo;
       S.pos = leg.a;
@@ -993,6 +1226,7 @@
   function arrivo(v, leg) {
     var q = v.q;
     if (leg.fase === 'ritiro') {
+      S.dove = 'al ritiro ' + aNome(q.da);
       if (S.clock < q.dal) {
         diario('La persona non è ancora pronta: attendi fino alle ' + fmt(q.dal) + '.');
         S.clock = q.dal;
@@ -1008,6 +1242,7 @@
       });
     } else if (leg.fase === 'consegna') {
       var arrDest = S.clock;
+      S.dove = 'all\'arrivo ' + aNome(q.a);
       var sc2 = prendi(idonei('arrivo', q), S.r() < 0.5 ? 2 : 1);
       catena(sc2, etichettaTipo(q) + ' · arrivo', function (extra) {
         S.clock += D.TIPI[q.tipo].scarico + extra;
@@ -1016,6 +1251,9 @@
       });
     } else if (q.tipo === 'evento') {
       var arrEv = S.clock;
+      /* A5: il DAE non pronto si scopre al controllo prima dell'evento */
+      if (conseguenza('A5', q)) { return; }
+      S.dove = 'all\'evento ' + aNome(q.a);
       if (S.clock < q.entro) { diario('Sei in anticipo: attendi l\'inizio alle ' + fmt(q.entro) + '.'); S.clock = q.entro; }
       var sce = prendi(idonei('evento', q), 2);
       catena(sce, 'Evento · ' + q.nomeEvento, function () {
@@ -1036,7 +1274,7 @@
     var late = Math.round(arrivoDest - q.entro);
     var val = late <= 0 ? 100 : late <= 5 ? 80 : late <= 10 ? 60 : late <= 20 ? 35 : 10;
     var testo = (q.tipo === 'attivazione' ? 'Attivazione' : titoloReq(q)) + ': ' + (late <= 0 ? 'arrivo in orario' : 'arrivo con ' + late + ' minuti di ritardo');
-    punto('p', val, late <= 0 ? 'In orario.' : 'Ritardo di ' + late + ' minuti: più avanti pianifica meglio o avvisa prima.', testo);
+    punto('p', val, late <= 0 ? 'In orario.' : 'Ritardo di ' + late + ' minuti: serve pianificare meglio o avvisare prima.', testo);
   }
   function concludi(v) {
     var q = v.q;
@@ -1054,41 +1292,71 @@
     fuoco(ok);
   }
 
-  /* situazione con scelta */
+  /* situazione con scelta.
+     «Libera»: nessun verdetto; la scelta va nel diario e, se è rischiosa, porta alla sua conseguenza.
+     «Con aiuto»: il perché arriva subito; dopo un errore il passo si ripropone con le altre risposte. */
   function chiedi(sc, ctxTesto, cb) {
     var az = $('azione');
     if (!az) { az = h('div', { id: 'azione' }); $('fase').appendChild(az); }
     svuota(az);
-    var opz = mescola(S.r, sc.opz);
+    var opz = mescola(S.ro, sc.opz);
     var migliore = sc.opz.slice().sort(function (a, b) { return valore(b) - valore(a); })[0];
+    var vMax = valore(migliore);
     var wrap = h('div', { cl: 'scelta', role: 'group', 'aria-labelledby': 'sc-t' });
     wrap.appendChild(h('p', { cl: 'ctx', tx: ctxTesto }));
     var tit = h('h3', { id: 'sc-t', tabindex: '-1', tx: sc.testo });
     wrap.appendChild(tit);
     var ul = h('ul', { cl: 'opzioni' });
     var bottoni = [];
+    var primo = true;
+    var es = null;
     opz.forEach(function (o) {
       var b = h('button', { type: 'button', cl: 'opz', tx: o.t });
       bottoni.push(b);
       clic(b, function () {
-        bottoni.forEach(function (x) { x.setAttribute('disabled', ''); });
         var v = valore(o);
-        b.className = 'opz ' + (v >= 80 ? 'scelta-ok' : v >= 45 ? 'scelta-md' : 'scelta-ko');
-        if (o.s !== undefined) { punto('s', o.s, o.fb, sc.testo); }
-        if (o.c !== undefined) { punto('c', o.c, o.fb, sc.testo); }
-        var min = o.min || 0;
-        var tt = v >= 80 ? 'Ottima scelta' : v >= 45 ? 'Si poteva fare meglio' : 'Scelta rischiosa';
-        var es = h('div', { cl: 'esito ' + (v >= 80 ? 'bene' : v >= 45 ? 'medio' : 'male'), role: 'status' }, [
-          h('span', { cl: 'tit', tx: tt }), o.fb
-        ]);
-        if (min) { es.appendChild(h('p', { tx: (min > 0 ? 'Costa ' : 'Risparmi ') + Math.abs(min) + ' minuti.' })); }
-        if (valore(migliore) > v + 10) {
-          es.appendChild(h('p', { tx: 'La scelta migliore era: «' + migliore.t + '»' }));
+        var giusta = v >= vMax - 10;
+        if (primo) {
+          primo = false;
+          S.reg.push({ t: S.clock, dove: S.dove, sc: sc, o: o, migliore: migliore, v: v, giusta: giusta });
+          if (o.s !== undefined) { punto('s', o.s, o.fb, sc.testo); }
+          if (o.c !== undefined) { punto('c', o.c, o.fb, sc.testo); }
         }
+        var min = o.min || 0;
+        if (MODO === 'libera') {
+          bottoni.forEach(function (x) { x.setAttribute('disabled', ''); });
+          diario(o.t + (min > 0 ? ' (' + min + ' min)' : ''));
+          svuota(az);
+          if (o.rischio === 'A1') {
+            S.rischi.A1 = { q: S.qCorr, t: S.clock, dove: S.dove, o: o };
+          } else if (o.rischio) {
+            interrompiTurno(o.rischio, { t: S.clock, dove: S.dove, o: o });
+            return;
+          }
+          cb(min);
+          return;
+        }
+        if (es) { wrap.removeChild(es); es = null; }
+        if (!giusta) {
+          b.setAttribute('disabled', '');
+          b.className = 'opz scelta-no';
+          es = h('div', { cl: 'esito aiuto', role: 'status' }, [
+            h('span', { cl: 'tit', tx: 'Fermiamoci un momento' }), o.fb,
+            h('p', { tx: 'Scegli di nuovo: le altre risposte sono ancora lì.' })
+          ]);
+          wrap.appendChild(es);
+          annuncia('Fermiamoci un momento. ' + o.fb + ' Scegli di nuovo.');
+          fuoco(tit);
+          return;
+        }
+        bottoni.forEach(function (x) { x.setAttribute('disabled', ''); });
+        b.className = 'opz scelta-ok';
+        es = h('div', { cl: 'esito bene', role: 'status' }, [h('span', { cl: 'tit', tx: 'Così va bene' }), o.fb]);
+        if (min) { es.appendChild(h('p', { tx: (min > 0 ? 'Costa ' : 'Si risparmiano ') + Math.abs(min) + ' minuti.' })); }
         var cont = btn('Continua', 'btn-primario', function () { svuota(az); cb(min); });
         es.appendChild(cont);
         wrap.appendChild(es);
-        annuncia(tt + '. ' + o.fb);
+        annuncia('Così va bene. ' + o.fb);
         fuoco(cont);
       });
       ul.appendChild(h('li', null, [b]));
@@ -1098,6 +1366,56 @@
     fuoco(tit);
     annuncia(sc.testo);
   }
+
+  /* ---------- conseguenze e turno interrotto (solo «Libera») ---------- */
+  function conseguenza(id, q) {
+    var r = S.rischi[id];
+    if (!r || (q && r.q !== q)) { return false; }
+    delete S.rischi[id];
+    if (MODO !== 'libera') {
+      diario('Con aiuto: ' + D.CONSEGUENZE[id].diverso);
+      return false;
+    }
+    interrompiTurno(id, r);
+    return true;
+  }
+  function interrompiTurno(id, info) {
+    var C = D.CONSEGUENZE[id];
+    S.esito = { tipo: 'interrotto', id: id, info: info, ora: S.clock };
+    S.modo = 'fermo';
+    diario(C.esito);
+    $('game').classList.add('fermo');
+    var az = $('azione');
+    if (!az) { az = h('div', { id: 'azione' }); $('fase').appendChild(az); }
+    svuota(az);
+    var t = h('h3', { id: 'fermo-t', tabindex: '-1', tx: C.sanitario ? 'Fine della simulazione' : 'Turno interrotto' });
+    az.appendChild(h('div', { cl: 'pannello-fermo', role: 'group', 'aria-labelledby': 'fermo-t' }, [
+      t,
+      h('p', { tx: C.esito }),
+      h('p', { cl: 'sostegno', tx: SOSTEGNO }),
+      h('p', { tx: 'La scena si ferma qui. Nella pagina che segue ci sono il momento decisivo e il modo di rifarlo.' }),
+      btn('Leggi com\'è andata', 'btn-primario', fine)
+    ]));
+    fuoco(t);
+    annuncia(C.esito);
+  }
+
+  /* ---------- modalità, pausa, aiuto ---------- */
+  function applicaModo() {
+    var g = $('game');
+    g.classList.remove('modo-libera', 'modo-aiuto');
+    g.classList.add('modo-' + MODO);
+    var rr = document.querySelectorAll('input[name="modo"], input[name="modo-p"]');
+    for (var i = 0; i < rr.length; i++) { rr[i].checked = rr[i].value === MODO; }
+  }
+  function apriFinestra(d) {
+    if (d.open) { return; }
+    if (typeof d.showModal === 'function') { d.showModal(); } else { d.setAttribute('open', ''); }
+  }
+  function chiudiFinestra(d) {
+    if (typeof d.close === 'function') { d.close(); } else { d.removeAttribute('open'); }
+  }
+
   function valore(o) {
     var n = 0, s = 0;
     if (o.s !== undefined) { s += o.s; n++; }
@@ -1113,7 +1431,7 @@
       var box = $('fase');
       svuota(box);
       titolo('Rientro in sede');
-      box.appendChild(h('ul', { cl: 'diario', id: 'diario' }));
+      box.appendChild(h('ul', { cl: 'diario', id: 'diario', tabindex: '0', 'aria-label': 'Diario del rientro' }));
       box.appendChild(h('div', { id: 'azione' }));
       aggMappa(S.pos, 'sede', p.nodi);
       diario('Rientri in sede, ' + viaTesto(p) + '. Tempo previsto: ' + p.min + ' minuti.');
@@ -1134,6 +1452,7 @@
 
   function faseRipristino() {
     S.modo = 'ripristino';
+    S.dove = 'in sede, a fine turno';
     mappaVisibile(false);
     titolo('Fine turno: rimetti a posto il mezzo');
     var box = $('fase');
@@ -1188,7 +1507,7 @@
     var msg = $('rip-msg');
     if (mancano.length && !S.chiusuraAvvisata) {
       S.chiusuraAvvisata = true;
-      msg.textContent = 'Mancano ancora dei compiti (' + mancano.length + '). Se chiudi adesso li lasci a chi viene dopo di te. Tocca di nuovo "Chiudi il turno" per chiudere comunque.';
+      msg.textContent = 'Mancano ancora dei compiti (' + mancano.length + '). Se chiudi adesso li lasci a chi viene dopo di te. Tocca di nuovo «Chiudi il turno» per chiudere comunque.';
       annuncia(msg.textContent);
       return;
     }
@@ -1199,58 +1518,236 @@
   }
 
   /* ---------- fine ---------- */
+  function senzaPunto(x) { return x.replace(/[.\s]+$/, ''); }
+  function maiusc(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
+  function momento(t, dove, azione) {
+    return 'Alle ' + fmt(t) + ', ' + dove + '. ' + maiusc(azione) + '.';
+  }
+  function plurale(n, uno, molti) { return n === 1 ? uno : n + ' ' + molti; }
+
+  /* esito del turno e testi del blocco principale della schermata di fine */
+  function bloccoFine() {
+    var es = S.esito, C, info, x;
+    if (es && es.tipo === 'interrotto') {
+      C = D.CONSEGUENZE[es.id];
+      info = es.info;
+      return {
+        tipo: 'interrotto', id: es.id, t: info.t, esito: C.esito,
+        momento: momento(info.t, info.dove, info.o ? 'è stata scelta «' + senzaPunto(info.o.t) + '»' : info.azione),
+        diverso: C.diverso, perche: (info.o && info.o.pq) || C.perche, f: C.f, ricorda: C.ricorda
+      };
+    }
+    /* «da rivedere» (non è una sconfitta): pochi servizi e richieste lasciate senza risposta, oppure nessun servizio */
+    if (S.servizi < D.SERVIZI_MINIMI && (S.servizi === 0 || S.scadute > 0)) {
+      x = D.DA_RIVEDERE.pochi;
+      return {
+        tipo: 'rivedere', t: S.clock,
+        esito: 'Turno chiuso senza interruzioni, ma con ' + (S.servizi ? 'un solo servizio fatto' : 'nessun servizio fatto') + '.',
+        momento: 'Alle ' + fmt(S.clock) + ' il turno è stato chiuso: servizi fatti ' + S.servizi + ' su ' + S.req.length + ' richieste.',
+        diverso: x.diverso, perche: x.perche, f: x.f, ricorda: x.ricorda
+      };
+    }
+    var esito = 'Turno chiuso senza interruzioni: ' + S.servizi + ' servizi fatti su ' + S.req.length + ' richieste.';
+    var errori = S.reg.filter(function (r) { return r.o && !r.giusta; }).sort(function (a, b) { return a.v - b.v; });
+    if (errori.length) {
+      x = errori[0];
+      C = x.o.rischio ? D.CONSEGUENZE[x.o.rischio] : null;
+      return {
+        tipo: 'chiuso', t: x.t, esito: esito, reg: x,
+        momento: momento(x.t, x.dove, 'è stata scelta «' + senzaPunto(x.o.t) + '»'),
+        diverso: C ? C.diverso : (x.migliore.d || 'Scegliere: «' + senzaPunto(x.migliore.t) + '».'),
+        perche: senzaPunto(x.o.pq || (C ? C.perche : x.o.fb)) + '.', f: C ? C.f : 'buona pratica',
+        ricorda: C ? C.ricorda : (x.migliore.r || x.migliore.fb)
+      };
+    }
+    if (S.scadute > 0) {
+      x = D.DA_RIVEDERE.scadute;
+      return {
+        tipo: 'chiuso', t: S.primaScaduta.t, esito: esito,
+        momento: 'Alle ' + fmt(S.primaScaduta.t) + ' la richiesta «' + titoloReq(S.primaScaduta.q) + '» è scaduta senza risposta.',
+        diverso: x.diverso, perche: x.perche, f: x.f, ricorda: x.ricorda
+      };
+    }
+    /* nessun errore: si mostra un momento fatto bene, con una risposta abbastanza breve da stare in una frase */
+    var buone = S.reg.filter(function (r) { return r.o && r.v === 100 && r.o.t.split(/\s+/).length <= 14; });
+    var critiche = buone.filter(function (r) { return r.sc.opz.some(function (o) { return o.rischio; }); });
+    x = critiche[0] || buone[0];
+    if (x) {
+      var ris = x.sc.opz.filter(function (o) { return o.rischio; })[0];
+      return {
+        tipo: 'chiuso', t: x.t, esito: esito, reg: x,
+        momento: momento(x.t, x.dove, 'è stata scelta «' + senzaPunto(x.o.t) + '»'),
+        diverso: 'Niente: lo stesso metodo vale per il prossimo turno.',
+        perche: senzaPunto(x.o.fb) + '.', f: 'buona pratica',
+        ricorda: ris ? D.CONSEGUENZE[ris.rischio].ricorda : 'Controllo, prudenza e rispetto per la persona: dall\'inizio alla fine del turno.'
+      };
+    }
+    return {
+      tipo: 'chiuso', t: S.clock, esito: esito,
+      momento: 'Alle ' + fmt(S.clock) + ' il turno si è chiuso in sede con ' + S.servizi + ' servizi fatti.',
+      diverso: 'Niente: lo stesso metodo vale per il prossimo turno.',
+      perche: 'Il controllo del mezzo e la cura della persona tengono insieme tutto il turno.', f: 'buona pratica',
+      ricorda: 'Controllo, prudenza e rispetto per la persona: dall\'inizio alla fine del turno.'
+    };
+  }
+
+  function sezione(titoloSez, kids) {
+    return h('details', { cl: 'apri' }, [h('summary', { tx: titoloSez })].concat(kids));
+  }
+
+  /* linea del tempo: al massimo 6 marcatori, sempre con l'elenco testuale accanto */
+  function lineaTempo(bf) {
+    var fineT = S.esito ? S.esito.ora : S.clock;
+    var m = [{ t: D.TURNO.inizio, l: 'Inizio turno, in sede' }];
+    S.req.filter(function (q) { return q.stato === 'fatta'; }).slice(0, 3).forEach(function (q) {
+      m.push({ t: q.fattaAlle, l: 'Servizio concluso: ' + titoloReq(q) });
+    });
+    m.push({ t: bf.t, l: 'Il momento decisivo', dec: true });
+    m.push({ t: fineT, l: bf.tipo === 'interrotto' ? 'Turno interrotto' : 'Turno chiuso' });
+    m.sort(function (a, b) { return a.t - b.t; });
+    var t0 = D.TURNO.inizio, t1 = Math.max(D.TURNO.fine, fineT);
+    var svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 600 64');
+    svg.setAttribute('class', 'tempo-svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    svg.appendChild(sv('line', { x1: 20, y1: 40, x2: 580, y2: 40, 'class': 'tempo-asse' }));
+    [t0, D.TURNO.fine].forEach(function (tt) {
+      var xx = 20 + 560 * (tt - t0) / (t1 - t0);
+      var et = sv('text', { x: xx, y: 60, 'text-anchor': 'middle', 'class': 'tempo-ora' });
+      et.textContent = fmt(tt);
+      svg.appendChild(et);
+    });
+    var ol = h('ol', { cl: 'tempo-elenco' });
+    m.forEach(function (k, i) {
+      var xx = 20 + 560 * (k.t - t0) / (t1 - t0);
+      svg.appendChild(sv('circle', { cx: xx, cy: 40, r: k.dec ? 9 : 7, 'class': k.dec ? 'tempo-dec' : 'tempo-pt' }));
+      var n = sv('text', { x: xx, y: 24 - (i % 2) * 10, 'text-anchor': 'middle', 'class': 'tempo-n' });
+      n.textContent = String(i + 1);
+      svg.appendChild(n);
+      ol.appendChild(h('li', { tx: fmt(k.t) + ': ' + k.l }));
+    });
+    return h('div', { cl: 'tempo' }, [svg, ol]);
+  }
+
+  function attestato() {
+    var oggi = new Date();
+    var data = (oggi.getDate() < 10 ? '0' : '') + oggi.getDate() + '/' + (oggi.getMonth() < 9 ? '0' : '') + (oggi.getMonth() + 1) + '/' + oggi.getFullYear();
+    var nomeEl = h('strong', { tx: 'Chi ha giocato questo turno' });
+    var inp = h('input', { type: 'text', id: 'att-nome', maxlength: '60', autocomplete: 'off' });
+    inp.addEventListener('input', function () { nomeEl.textContent = inp.value.trim() || 'Chi ha giocato questo turno'; });
+    return h('section', { cl: 'attestato-box', 'aria-labelledby': 'att-t' }, [
+      h('h3', { id: 'att-t', tx: 'Attestato di partecipazione' }),
+      h('p', { tx: 'L\'attestato non dipende dall\'esito: vale per aver giocato un turno simulato.' }),
+      h('p', { cl: 'campo' }, [h('label', { 'for': 'att-nome', tx: 'Nome sull\'attestato (facoltativo: non viene salvato né inviato)' }), inp]),
+      h('div', { id: 'attestato', cl: 'attestato' }, [
+        h('p', { cl: 'att-tit', tx: 'Attestato di partecipazione' }),
+        h('p', null, [nomeEl, ' ha partecipato a «In ambulanza», un turno simulato da volontario della Misericordia di Ariccia.']),
+        h('p', { tx: 'Data: ' + data }),
+        h('p', { cl: 'att-nota', tx: 'Gioco educativo: non sostituisce la formazione dei volontari.' })
+      ]),
+      btn('Stampa l\'attestato', '', function () {
+        document.body.classList.add('stampa-att');
+        window.print();
+        window.setTimeout(function () { document.body.classList.remove('stampa-att'); }, 500);
+      })
+    ]);
+  }
+
+  function riprova(conAiuto) {
+    if (conAiuto) { MODO = 'aiuto'; }
+    nuovoTurno({ seme: S.t.seme, n: S.n, tentativo: S.tentativo + 1, errorePrima: S.esito ? S.esito.id : null });
+  }
+
   function fine() {
+    $('game').classList.remove('fermo');
+    var bf = bloccoFine();
     var s = media(S.punti.s), p = media(S.punti.p), c = media(S.punti.c);
     var vs = s === null ? 0 : s, vp = p === null ? 0 : p, vc = c === null ? 0 : c;
-    var m = Math.round((vs + vp + vc) / 3);
-    var verdetto = m >= 85 ? 'Equipaggio affidabile' : m >= 70 ? 'Buon turno' : m >= 50 ? 'Turno da rivedere' : 'Serve più esercizio';
-    if (S.servizi < 2 && m >= 50) { verdetto = 'Turno da rivedere: hai fatto pochi servizi'; }
     mostra('end');
+    $('end').setAttribute('data-esito', bf.tipo);
+    var C = bf.id ? D.CONSEGUENZE[bf.id] : null;
+    $('t-fine').textContent = bf.tipo === 'interrotto' ? (C.sanitario ? 'Fine della simulazione' : 'Turno interrotto') : 'Turno chiuso';
     var e = $('fine-contenuto');
     svuota(e);
-    e.appendChild(h('p', { cl: 'verdetto', tx: verdetto }));
+    e.appendChild(h('p', { cl: 'verdetto' + (bf.tipo === 'chiuso' ? '' : ' neutro'), tx: bf.esito }));
+    var sostegno = bf.tipo !== 'chiuso';
+    if (sostegno) { e.appendChild(h('p', { cl: 'sostegno', tx: SOSTEGNO })); }
+
+    var box = h('div', { cl: 'decisivo' });
+    [['Il momento decisivo', bf.momento], ['Che cosa fare di diverso', bf.diverso],
+     ['Perché', senzaPunto(bf.perche) + ' (' + bf.f + ').'], ['Da ricordare', bf.ricorda]].forEach(function (x, i) {
+      box.appendChild(h('h3', { tx: x[0] }));
+      box.appendChild(h('p', { cl: i === 3 ? 'ricorda' : null, tx: x[1] }));
+    });
+    e.appendChild(box);
+
+    var ripetuto = bf.tipo === 'interrotto' && S.errorePrima === bf.id;
+    if (ripetuto) { e.appendChild(h('p', { cl: 'nota-aiuto', tx: 'Lo stesso momento si è ripetuto. Con aiuto il perché arriva subito, a ogni passo.' })); }
+    var az = h('div', { cl: 'riga-btn' });
+    az.appendChild(btn('Riprova lo stesso caso', ripetuto ? '' : 'btn-primario', function () { riprova(false); }));
+    if (bf.tipo !== 'chiuso' && MODO === 'libera') {
+      az.appendChild(btn('Riprova con aiuto', ripetuto ? 'btn-primario' : '', function () { riprova(true); }));
+    }
+    az.appendChild(btn('Nuovo caso', '', function () { nuovoTurno(); }));
+    e.appendChild(az);
+
+    /* con il sostegno già sotto il verdetto non si ripetono le stesse idee (meglio possibile, adulto di fiducia) */
+    e.appendChild(h('p', { cl: 'chiusura', tx: sostegno ? 'Non sempre basta: l\'esito dipende da molti fattori, non solo da chi aiuta.' : 'Nella realtà i soccorritori fanno tutto il possibile. Non sempre basta. Non è mai colpa di chi ha aiutato. L\'esito dipende da molti fattori, non solo da chi aiuta.' }));
+    e.appendChild(h('p', { cl: 'piccolo' }, [
+      (sostegno ? '' : 'Se questo ti ha fatto pensare a qualcosa che ti è successo, parlane con un adulto di cui ti fidi. ') + 'Per imparare davvero: ',
+      h('a', { href: '/servizi/formazione/', tx: 'i corsi di primo soccorso e BLSD della Misericordia di Ariccia' }), '.'
+    ]));
+
+    /* sezioni da aprire */
+    var tutti = S.punti.s.concat(S.punti.p, S.punti.c);
+    var altri = [];
+    var visti = {};
+    if (bf.reg) { visti[bf.reg.o.fb] = 1; }
+    S.reg.filter(function (r) { return r.o && !r.giusta && r !== bf.reg; }).sort(function (a, b) { return a.v - b.v; }).forEach(function (r) {
+      if (altri.length < 3 && !visti[r.o.fb] && !(bf.tipo === 'interrotto' && r.o.rischio === bf.id)) {
+        visti[r.o.fb] = 1;
+        altri.push(fmt(r.t) + ', ' + r.dove + ': «' + senzaPunto(r.o.t) + '». ' + r.o.fb);
+      }
+    });
+    tutti.filter(function (x) { return x.v <= 40 && x.fb; }).sort(function (a, b) { return a.v - b.v; }).forEach(function (x) {
+      if (altri.length < 3 && !visti[x.fb]) { visti[x.fb] = 1; altri.push((x.testo ? x.testo + ': ' : '') + x.fb); }
+    });
+    if (altri.length) {
+      var ul = h('ul', { cl: 'elenco' });
+      altri.forEach(function (x) { ul.appendChild(h('li', { tx: x })); });
+      e.appendChild(sezione('Altri momenti da rivedere (' + altri.length + ')', [ul]));
+    }
+    var bene = mescola(S.ro, tutti.filter(function (x) { return x.v === 100 && x.testo && x.fb; }));
+    var visti2 = {}, elencoBene = [];
+    bene.forEach(function (x) { if (elencoBene.length < 3 && !visti2[x.fb]) { visti2[x.fb] = 1; elencoBene.push(x); } });
+    if (elencoBene.length) {
+      var ul2 = h('ul', { cl: 'elenco' });
+      elencoBene.forEach(function (x) { ul2.appendChild(h('li', { tx: x.testo + ': ' + x.fb })); });
+      e.appendChild(sezione('Cose fatte bene (' + elencoBene.length + ')', [ul2]));
+    }
+    e.appendChild(sezione('Linea del tempo', [lineaTempo(bf)]));
+    var ul3 = h('ul', { cl: 'diario diario-tutto' });
+    S.log.forEach(function (x) { ul3.appendChild(h('li', { tx: x })); });
+    e.appendChild(sezione('Diario completo del turno', [ul3]));
     var gr = h('div', { cl: 'fine-griglia' });
     [['Sicurezza', vs], ['Puntualità', vp], ['Cura della persona', vc]].forEach(function (x) {
       var b = h('div', { cl: 'b' }, [h('div')]);
       b.firstChild.style.width = x[1] + '%';
       gr.appendChild(h('div', { cl: 'pagella' }, [h('span', { cl: 'hud-et', tx: x[0] }), h('span', { cl: 'n', tx: String(x[1]) + ' / 100' }), b]));
     });
-    e.appendChild(gr);
-    e.appendChild(h('p', { tx: 'Servizi completati: ' + S.servizi + ' su ' + S.req.length + ' richieste' + (S.att && S.att.stato === 'accettata' ? ', più l\'attivazione della centrale' : '') + '. Rifiutate avvisando: ' + S.rifiutate + '. Scadute senza risposta: ' + S.scadute + '. Turno chiuso alle ' + fmt(S.clock) + '.' }));
+    e.appendChild(sezione(MODO === 'aiuto' ? 'Il turno in numeri' : 'Pagella del turno', [gr, h('p', { tx: 'Servizi completati: ' + S.servizi + ' su ' + S.req.length + ' richieste. Rifiutate avvisando: ' + S.rifiutate + '. Scadute senza risposta: ' + S.scadute + '. Turno chiuso alle ' + fmt(S.esito ? S.esito.ora : S.clock) + '.' })]));
 
-    var tutti = S.punti.s.concat(S.punti.p, S.punti.c);
-    var male = tutti.filter(function (x) { return x.v <= 40 && x.fb; }).sort(function (a, b) { return a.v - b.v; });
-    var visti = {};
-    var elencoMale = [];
-    male.forEach(function (x) { if (!visti[x.fb] && elencoMale.length < 5) { visti[x.fb] = 1; elencoMale.push(x); } });
-    var bene = tutti.filter(function (x) { return x.v === 100 && x.testo && x.fb; });
-    var elencoBene = mescola(S.r, bene).slice(0, 3);
-    e.appendChild(h('h3', { tx: 'Da migliorare' }));
-    if (elencoMale.length) {
-      var ul = h('ul', { cl: 'elenco' });
-      elencoMale.forEach(function (x) { ul.appendChild(h('li', { tx: (x.testo ? x.testo + ' — ' : '') + x.fb })); });
-      e.appendChild(ul);
-    } else { e.appendChild(h('p', { tx: 'Niente di grave: ottimo lavoro.' })); }
-    if (elencoBene.length) {
-      e.appendChild(h('h3', { tx: 'Ben fatto' }));
-      var ul2 = h('ul', { cl: 'elenco' });
-      elencoBene.forEach(function (x) { ul2.appendChild(h('li', { tx: x.testo + ' — ' + x.fb })); });
-      e.appendChild(ul2);
-    }
-    e.appendChild(h('p', { tx: 'Il prossimo turno sarà diverso: guasti, richieste, traffico e meteo cambiano a ogni partita.' }));
-    var inv = h('div', { cl: 'invito' }, [
+    e.appendChild(attestato());
+    e.appendChild(h('div', { cl: 'invito' }, [
       h('h3', { tx: 'Vuoi farlo davvero?' }),
       h('p', { tx: 'Nella vita vera i volontari della Misericordia sono persone comuni: non serve nessuna competenza particolare, la formazione la facciamo insieme.' }),
       h('p', null, [h('a', { href: '/diventa-volontario/', tx: 'Scopri come diventare volontario' })])
-    ]);
-    e.appendChild(inv);
-    var az = h('div', { cl: 'riga-btn' });
-    az.appendChild(btn('Gioca di nuovo', 'btn-primario', nuovoTurno));
-    az.appendChild(h('a', { cl: 'btn', href: '/', tx: 'Torna al sito' }));
-    e.appendChild(az);
+    ]));
+    e.appendChild(h('p', null, [h('a', { cl: 'btn', href: '/', tx: 'Torna al sito' })]));
     var t = $('t-fine');
     fuoco(t);
-    annuncia('Turno chiuso. ' + verdetto);
+    annuncia($('t-fine').textContent + '. ' + bf.esito);
   }
 
   /* ---------- avvio ---------- */
@@ -1259,7 +1756,34 @@
     if (qs) { seedProve = parseInt(qs[1], 10) >>> 0; }
     var n = leggiN();
     $('turni-giocati').textContent = n ? 'Turni giocati finora su questo dispositivo: ' + n + '.' : '';
-    clic($('b-inizia'), nuovoTurno);
+    clic($('b-inizia'), function () {
+      var r = document.querySelector('input[name="modo"]:checked');
+      MODO = r && r.value === 'libera' ? 'libera' : 'aiuto';
+      nuovoTurno();
+    });
+    /* pausa e aiuto: sempre disponibili durante il turno; Esc apre la pausa */
+    var dp = $('d-pausa'), da = $('d-aiuto');
+    var ul = $('regole');
+    D.REGOLE.forEach(function (x) { ul.appendChild(h('li', { tx: x })); });
+    clic($('b-pausa'), function () { applicaModo(); apriFinestra(dp); });
+    clic($('b-aiuto'), function () { apriFinestra(da); });
+    clic($('b-riprendi'), function () { chiudiFinestra(dp); });
+    clic($('b-chiudi-aiuto'), function () { chiudiFinestra(da); });
+    var rr = document.querySelectorAll('input[name="modo-p"]');
+    for (var i = 0; i < rr.length; i++) {
+      rr[i].addEventListener('change', function (ev) {
+        MODO = ev.target.value === 'aiuto' ? 'aiuto' : 'libera';
+        applicaModo();
+        annuncia(MODO === 'aiuto' ? 'Modalità con aiuto.' : 'Modalità libera.');
+      });
+    }
+    document.addEventListener('keydown', function (ev) {
+      if ((ev.key === 'Escape' || ev.key === 'Esc') && !$('game').hidden && !dp.open && !da.open) {
+        ev.preventDefault();
+        applicaModo();
+        apriFinestra(dp);
+      }
+    });
   }
   init();
 }());
