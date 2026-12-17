@@ -78,6 +78,9 @@ jobs:
         # Scrive data/liturgia_cei.json per /liturgia-del-giorno/; se la CEI non
         # risponde la pagina usa da sola il testo Evangelizo (CEI 1974).
         continue-on-error: true
+        # Limite di tempo: il 17/12/2026 la pagina CEI ha tenuto aperta la connessione
+        # senza rispondere e il deploy è rimasto fermo qui; scaduto il limite si va avanti.
+        timeout-minutes: 3
         run: python3 scripts/liturgia_cei.py
 
       - name: Le parole dei Papi del giorno
@@ -85,6 +88,7 @@ jobs:
         # sezione non si legge la pagina non la mostra. Il guasto persistente lo segnala
         # il controllo settimanale «Parole dei Papi» in controllo-link.yml.
         continue-on-error: true
+        timeout-minutes: 3
         run: python3 scripts/liturgia_cei.py --papi
 
       - name: Pacchetti ZIP dei materiali per le scuole
