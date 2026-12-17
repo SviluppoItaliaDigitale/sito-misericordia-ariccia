@@ -1,5 +1,5 @@
 // veicolo3d.js: mezzi low-poly parametrici. La forma dipende da «sagoma», le misure e la livrea vengono dai dati (mezzi.json).
-// Sagome: furgone-alto, furgone-pedana, utilitaria, pickup, autobotte, camion-piccolo. Fiancate texturizzate con la livrea (fasce, diagonali, scritte).
+// Sagome a scatole (prove): furgone-alto, furgone-pedana, utilitaria, pickup, autobotte, camion-piccolo; sagome a profilo (mezzi veri): ambulanza, monovolume, berlina, pickup, camion, autobotte. Fiancate texturizzate con la livrea (fasce, diagonali, scritte).
 
 import * as THREE from '../vendor/three.module.min.js';
 
@@ -31,7 +31,13 @@ const PROFILI = {
   ambulanza: { p: [[0, 0.17], [0, 0.97], [0.66, 0.97], [0.72, 0.9], [0.78, 0.66], [0.9, 0.6], [1, 0.52], [1, 0.19], [0.95, 0.15]], vetri: [[0.7, 0.78, 0.62, 0.9]], parabrezza: [[0.725, 0.9], [0.785, 0.66]], tetto: 0.97, ruote: [0.2, 0.78] },
   monovolume: { p: [[0, 0.22], [0, 0.93], [0.08, 0.99], [0.62, 0.99], [0.76, 0.7], [0.9, 0.62], [1, 0.54], [1, 0.22], [0.95, 0.17]], vetri: [[0.12, 0.34, 0.6, 0.93], [0.4, 0.62, 0.6, 0.93], [0.66, 0.74, 0.64, 0.9]], parabrezza: [[0.64, 0.97], [0.77, 0.69]], tetto: 0.99, ruote: [0.2, 0.76] },
   // utilitaria a due volumi (portellone posteriore inclinato), come una piccola berlina compatta
-  berlina: { p: [[0, 0.3], [0, 0.62], [0.05, 0.72], [0.15, 0.97], [0.58, 0.97], [0.78, 0.7], [0.94, 0.64], [1, 0.5], [1, 0.26], [0.95, 0.2]], vetri: [[0.18, 0.38, 0.72, 0.94, 14, 0], [0.41, 0.6, 0.72, 0.94]], parabrezza: [[0.58, 0.97], [0.79, 0.7]], tetto: 0.97, ruote: [0.2, 0.76] }
+  berlina: { p: [[0, 0.3], [0, 0.62], [0.05, 0.72], [0.15, 0.97], [0.58, 0.97], [0.78, 0.7], [0.94, 0.64], [1, 0.5], [1, 0.26], [0.95, 0.2]], vetri: [[0.18, 0.38, 0.72, 0.94, 14, 0], [0.41, 0.6, 0.72, 0.94]], parabrezza: [[0.58, 0.97], [0.79, 0.7]], tetto: 0.97, ruote: [0.2, 0.76] },
+  // pick-up a doppia cabina con cassone aperto dietro (il carico del cassone si aggiunge con «carico» nella livrea)
+  pickup: { p: [[0, 0.24], [0, 0.56], [0.4, 0.56], [0.4, 0.97], [0.63, 0.97], [0.74, 0.64], [0.9, 0.6], [1, 0.54], [1, 0.24], [0.96, 0.18]], vetri: [[0.42, 0.52, 0.64, 0.93], [0.53, 0.63, 0.64, 0.93, 0, 6]], parabrezza: [[0.63, 0.96], [0.74, 0.65]], tetto: 0.97, ruote: [0.2, 0.78], raggio: 0.38, cassone: [0.02, 0.39] },
+  // autocarro con cabina avanzata e allestimento a cassa (polivalente, cestello): la cabina è la parte davanti, alta e quasi verticale
+  camion: { p: [[0, 0.13], [0, 0.9], [0.74, 0.9], [0.75, 0.97], [0.975, 0.97], [1, 0.945], [1, 0.16], [0.97, 0.12]], vetri: [[0.79, 0.93, 0.6, 0.88]], parabrezza: [[0.99, 0.93], [0.99, 0.6]], tetto: 0.97, ruote: [0.2, 0.84], raggio: 0.5, muso_verticale: true },
+  // autobotte: cabina avanzata e telaio basso; la cisterna si aggiunge con «cisterna» nella livrea
+  autobotte: { p: [[0, 0.13], [0, 0.3], [0.78, 0.3], [0.79, 0.97], [0.975, 0.97], [1, 0.945], [1, 0.16], [0.97, 0.12]], vetri: [[0.82, 0.94, 0.6, 0.88]], parabrezza: [[0.99, 0.93], [0.99, 0.6]], tetto: 0.97, ruote: [0.14, 0.3, 0.68, 0.87], raggio: 0.52, muso_verticale: true }
 };
 function texFianco(L, S, Ln, H, sp) {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const g = c.getContext('2d'), W = 1024, Hh = 256;
@@ -48,6 +54,13 @@ function texFianco(L, S, Ln, H, sp) {
     g.restore();
   }
   for (const r of (L.riquadri_neutri || [])) { g.fillStyle = r.colore; g.fillRect(W * r.u0, Hh * (1 - r.v1), W * (r.u1 - r.u0), Hh * (r.v1 - r.v0)); g.strokeStyle = '#8a9096'; g.lineWidth = 3; g.strokeRect(W * r.u0, Hh * (1 - r.v1), W * (r.u1 - r.u0), Hh * (r.v1 - r.v0)); }
+  for (const q of (L.serrande || [])) { // serrande avvolgibili d'alluminio degli allestimenti: riquadro grigio con le doghe orizzontali
+    const x = W * q.u0, w = W * (q.u1 - q.u0), y = Hh * (1 - q.v1), h = Hh * (q.v1 - q.v0);
+    g.fillStyle = q.colore || '#b9bec3'; g.fillRect(x, y, w, h); g.strokeStyle = 'rgba(70,76,82,.55)'; g.lineWidth = 1.5;
+    for (let yy = y + 5; yy < y + h; yy += 7) { g.beginPath(); g.moveTo(x, yy); g.lineTo(x + w, yy); g.stroke(); }
+    g.strokeStyle = '#7c8389'; g.lineWidth = 3; g.strokeRect(x, y, w, h);
+  }
+  for (const q of (L.passaruota || [])) { g.fillStyle = q.colore; g.beginPath(); g.arc(W * q.u, Hh - (S.raggio || 0.34) * pxm, (S.raggio || 0.34) * pxm * 1.45, Math.PI, 0); g.fill(); } // passaruota colorati (sotto l'arco nero)
   for (const st of (L.strisce || [])) { // strisce oblique a tutta altezza (come sulla fiancata della seconda ambulanza)
     const x0 = W * st.u, w = W * st.larg, sl = Hh * (st.inclina || 0.3), y0 = Hh * (1 - (st.y1 || 0.9)), y1 = Hh * (1 - (st.y0 || 0.12));
     g.fillStyle = st.colore; g.beginPath(); g.moveTo(x0, y1); g.lineTo(x0 + w, y1); g.lineTo(x0 + w + sl, y0); g.lineTo(x0 + sl, y0); g.closePath(); g.fill();
@@ -85,7 +98,7 @@ function texFianco(L, S, Ln, H, sp) {
   for (const q of S.vetri) { const x0 = W * q[0], x1 = W * q[1], y0 = Hh * (1 - q[3]), y1 = Hh * (1 - q[2]); g.beginPath(); g.moveTo(x0, y1); g.lineTo(x0 + (q[4] || 0), y0); g.lineTo(x1 - (q[5] || 0), y0); g.lineTo(x1, y1); g.closePath(); g.fill(); }
   g.strokeStyle = 'rgba(20,24,28,.55)'; g.lineWidth = 3; // linee delle porte
   for (const u of (L.porte || [])) { g.beginPath(); g.moveTo(W * u, Hh * 0.2); g.lineTo(W * u, Hh * 0.86); g.stroke(); }
-  g.fillStyle = '#0b0d0f'; for (const r of S.ruote) { g.beginPath(); g.arc(W * r, Hh * 0.88, Hh * 0.17, Math.PI, 0); g.fill(); } // archi ruota
+  g.fillStyle = '#0b0d0f'; const ra = (S.raggio || 0.34) * pxm * 1.15; for (const r of S.ruote) { g.beginPath(); g.arc(W * r, Hh - (S.raggio || 0.34) * pxm, ra, Math.PI, 0); g.fill(); } // archi ruota
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   // il logo non si specchia mai: si disegna senza il ribaltamento della fiancata destra
   if (LG && logoPos) { const im = new Image(); im.onload = () => { g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(im, sp ? W - logoPos.x - logoPos.w : logoPos.x, logoPos.y, logoPos.w, logoPos.h); t.needsUpdate = true; }; im.src = new URL(LG.file, import.meta.url).href; }
@@ -97,7 +110,7 @@ const GCERCHIONE = new THREE.CylinderGeometry(0.2, 0.2, 0.28, 8); GCERCHIONE.rot
 const MPNEU = new THREE.MeshLambertMaterial({ color: '#17191c' }), MCERCH = new THREE.MeshLambertMaterial({ color: '#b8bec4' });
 
 function creaConProfilo(m, sagoma) {
-  const L = m.livrea || {}, W = m.larghezza, Ln = m.lunghezza, H = m.altezza, S = m.vetri ? Object.assign({}, PROFILI[sagoma], { vetri: m.vetri }) : PROFILI[sagoma];
+  const L = m.livrea || {}, W = m.larghezza, Ln = m.lunghezza, H = m.altezza, S = Object.assign({}, PROFILI[sagoma], m.profilo || {}, m.vetri ? { vetri: m.vetri } : {}); // un mezzo può correggere ruote, raggio e finestrini della sua sagoma
   const g = new THREE.Group(), ruote = [], luci = [], alt0 = 0.0;
   const pts = S.p.map((q) => new THREE.Vector2((q[0] - 0.5) * Ln, q[1] * H));
   const geo = new THREE.ExtrudeGeometry(new THREE.Shape(pts), { depth: W - 0.1, bevelEnabled: false });
@@ -118,18 +131,25 @@ function creaConProfilo(m, sagoma) {
   const [a, b] = S.parabrezza, za = (a[0] - 0.5) * Ln, zb = (b[0] - 0.5) * Ln, ya = a[1] * H, yb = b[1] * H;
   const lp = Math.hypot(zb - za, yb - ya), pb = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.88, lp), new THREE.MeshLambertMaterial({ color: '#2a3b4d', side: THREE.DoubleSide }));
   pb.position.set(0, 0.08 + (ya + yb) / 2, (za + zb) / 2 + 0.02); pb.rotation.x = Math.atan2(za - zb, ya - yb); g.add(pb);
+  if (S.muso_verticale) { pb.rotation.x = 0; pb.geometry = new THREE.PlaneGeometry(W * 0.86, Math.abs(ya - yb)); pb.position.set(0, 0.06 + (ya + yb) / 2, Ln * 0.5 + 0.02); } // cabina avanzata: il parabrezza è sulla faccia davanti
+  for (const q of [].concat(L.calandra || [])) { const cl = new THREE.Mesh(new THREE.PlaneGeometry(W * (q.larg || 0.6), H * (q.v1 - q.v0)), new THREE.MeshLambertMaterial({ color: q.colore })); cl.position.set(0, 0.06 + H * (q.v0 + q.v1) / 2, Ln * 0.5 + 0.022); g.add(cl); } // calandra e pannelli del muso (anche più d'uno)
+  if (L.retro) { // scritta sul retro (sponda del pick-up, coda dei camion)
+    const cr2 = document.createElement('canvas'); cr2.width = 512; cr2.height = 64; const gr3 = cr2.getContext('2d'); gr3.fillStyle = L.retro.colore; gr3.font = 'bold 46px sans-serif'; gr3.textAlign = 'center'; gr3.textBaseline = 'middle'; gr3.fillText(L.retro.testo, 256, 34);
+    const trr = new THREE.CanvasTexture(cr2); trr.colorSpace = THREE.SRGBColorSpace;
+    const pr = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.86, W * 0.11), new THREE.MeshBasicMaterial({ map: trr, transparent: true })); pr.position.set(0, 0.06 + H * (L.retro.v || 0.45), -Ln * 0.5 - 0.02); pr.rotation.y = Math.PI; g.add(pr);
+  }
   if (L.visiera) { // parte alta del parabrezza coperta dalla fascia colorata (tetto alto)
     const f = L.visiera.quota || 0.3, zv = za + (zb - za) * f / 2, yv = ya + (yb - ya) * f / 2;
     const vi = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.9, lp * f), new THREE.MeshLambertMaterial({ color: L.visiera.colore, side: THREE.DoubleSide })); vi.position.set(0, 0.08 + yv, zv + 0.03); vi.rotation.x = pb.rotation.x; g.add(vi);
   }
-  if (L.frontale) { // scritta sul muso, a specchio perché si legga negli specchietti di chi precede
+  if (L.frontale) { // scritta sul muso: a specchio sull'ambulanza («AMBULANZA», da leggere negli specchietti), dritta se specchio: false
     const cf = document.createElement('canvas'); cf.width = 512; cf.height = 64; const gf = cf.getContext('2d');
-    gf.translate(512, 0); gf.scale(-1, 1); gf.fillStyle = L.frontale.colore; gf.font = 'bold 50px sans-serif'; gf.textAlign = 'center'; gf.textBaseline = 'middle'; gf.fillText(L.frontale.testo, 256, 34);
+    if (L.frontale.specchio !== false) { gf.translate(512, 0); gf.scale(-1, 1); } gf.fillStyle = L.frontale.colore; gf.font = 'bold ' + (L.frontale.righe ? 26 : 50) + 'px sans-serif'; gf.textAlign = 'center'; gf.textBaseline = 'middle'; const righe = L.frontale.righe || [L.frontale.testo]; righe.forEach((rg, i) => gf.fillText(rg, 256, 34 + (i - (righe.length - 1) / 2) * 30 * (righe.length > 1 ? 1 : 0)));
     const tf = new THREE.CanvasTexture(cf); tf.colorSpace = THREE.SRGBColorSpace;
     const fr = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.72, W * 0.09), new THREE.MeshBasicMaterial({ map: tf, transparent: true })); fr.position.set(0, 0.06 + H * (L.frontale.v || 0.48), Ln * 0.5 + 0.025); g.add(fr);
   }
-  // luna posteriore (non sull'ambulanza, che ha le porte cieche): inclinata sull'utilitaria, verticale sul monovolume
-  if (sagoma !== 'ambulanza') {
+  // luna posteriore solo su monovolume e utilitaria (l'ambulanza ha le porte cieche; pick-up e camion non hanno lunotto dietro la cassa): inclinata sull'utilitaria, verticale sul monovolume
+  if (sagoma === 'monovolume' || sagoma === 'berlina') {
     const mv = new THREE.MeshLambertMaterial({ color: '#2a3b4d', side: THREE.DoubleSide });
     if (sagoma === 'berlina') {
       const za2 = (0.05 - 0.5) * Ln, ya2 = 0.72 * H, zb2 = (0.15 - 0.5) * Ln, yb2 = 0.97 * H, lp2 = Math.hypot(zb2 - za2, yb2 - ya2);
@@ -144,13 +164,13 @@ function creaConProfilo(m, sagoma) {
     const fa = new THREE.Mesh(new THREE.BoxGeometry(0.14, sagoma === 'ambulanza' ? 0.5 : 0.22, 0.05), MFANALE); fa.position.set(lx * (W / 2 - 0.12), 0.1 + H * (sagoma === 'ambulanza' ? 0.45 : 0.5), -Ln * 0.5 - 0.02); g.add(fa);
     const sp = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.18, 0.12), MPNEU); sp.position.set(lx * (W / 2 + 0.08), 0.1 + H * 0.66, Ln * 0.24); g.add(sp);
   }
-  const pa = new THREE.Mesh(new THREE.BoxGeometry(W * 0.96, 0.2, 0.14), MCROMO); pa.position.set(0, 0.34, Ln * 0.5); g.add(pa);
+  const pa = new THREE.Mesh(new THREE.BoxGeometry(W * 0.96, 0.2, 0.14), L.paraurti_colore ? mat(L.paraurti_colore) : MCROMO); pa.position.set(0, 0.34, Ln * 0.5); g.add(pa); // paraurti cromato, o del colore della livrea (bianco sull'Atego)
   const pp = pa.clone(); pp.position.z = -Ln * 0.5; g.add(pp);
   const gr = new THREE.Mesh(new THREE.BoxGeometry(W * 0.5, 0.12, 0.04), MPNEU); gr.position.set(0, 0.1 + H * 0.34, Ln * 0.5 + 0.045); g.add(gr);
   // ruote con cerchio
-  const raggio = 0.34;
+  const raggio = S.raggio || 0.34, kr = raggio / 0.34;
   for (const fz of S.ruote) for (const lx of [-1, 1]) {
-    const r = new THREE.Group(); r.position.set(lx * (W / 2 - 0.1), raggio, (fz - 0.5) * Ln);
+    const r = new THREE.Group(); r.position.set(lx * (W / 2 - 0.1), raggio, (fz - 0.5) * Ln); r.scale.set(1, kr, kr);
     r.add(new THREE.Mesh(GRUOTA2, MPNEU)); const ce = new THREE.Mesh(GCERCHIONE, MCERCH); ce.position.x = lx * 0.02; r.add(ce);
     g.add(r); ruote.push(r);
   }
@@ -180,8 +200,35 @@ function creaConProfilo(m, sagoma) {
     const rampa = new THREE.Mesh(new THREE.BoxGeometry(W * 0.74, 0.05, 0.62), new THREE.MeshLambertMaterial({ color: '#9aa2a8' })); rampa.position.set(0, 0.36, -Ln * 0.5 - 0.3); rampa.rotation.x = 0.12; g.add(rampa);
     const sim = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.34), new THREE.MeshBasicMaterial({ map: texSimboloCarrozzina() })); sim.position.set(0, 0.1 + H * 0.4, -Ln * 0.5 - 0.03); sim.rotation.y = Math.PI; g.add(sim);
   }
-  if (m.luci_blu && sagoma !== 'ambulanza') { // barra lampeggianti sul tetto, dietro il parabrezza
-    const zt = -Ln * 0.02, yt = 0.06 + H * (sagoma === 'berlina' ? 0.97 : 0.99);
+  // tratto di tetto: i punti del profilo alla quota del tetto (serve per tetto di colore diverso e lampeggianti)
+  const tt = S.p.filter((q) => q[1] >= S.tetto - 0.035), tu0 = Math.min.apply(null, tt.map((q) => q[0])), tu1 = Math.max.apply(null, tt.map((q) => q[0]));
+  if (L.tetto && L.tetto !== L.base) { const tp = new THREE.Mesh(new THREE.BoxGeometry(W - 0.08, 0.03, (tu1 - tu0) * Ln), new THREE.MeshLambertMaterial({ color: L.tetto })); tp.position.set(0, 0.06 + H * S.tetto + 0.015, ((tu0 + tu1) / 2 - 0.5) * Ln); g.add(tp); }
+  for (const k of (L.carico || [])) { // carico sul cassone o sul pianale: serbatoi, motopompe, roll-bar (telaio di tubi), naspi (rulli), cestello
+    const zc = ((k.u0 + k.u1) / 2 - 0.5) * Ln, yb = 0.06 + H * k.v0, yh = 0.06 + H * k.v1, mk = new THREE.MeshLambertMaterial({ color: k.colore });
+    if (k.tipo === 'telaio') { // gabbia di tubi: montanti ai quattro angoli e correnti in alto
+      const wx = W * (k.larg || 0.9) / 2, z0 = (k.u0 - 0.5) * Ln, z1 = (k.u1 - 0.5) * Ln, tb = 0.05;
+      for (const x of [-wx, wx]) for (const z of [z0, z1]) { const t = new THREE.Mesh(new THREE.BoxGeometry(tb, yh - yb, tb), mk); t.position.set(x, (yb + yh) / 2, z); g.add(t); }
+      for (const z of [z0, z1]) { const t = new THREE.Mesh(new THREE.BoxGeometry(wx * 2, tb, tb), mk); t.position.set(0, yh, z); g.add(t); }
+      for (const x of [-wx, wx]) { const t = new THREE.Mesh(new THREE.BoxGeometry(tb, tb, z1 - z0), mk); t.position.set(x, yh, (z0 + z1) / 2); g.add(t); const t2 = t.clone(); t2.position.y = (yb + yh) / 2; g.add(t2); }
+      continue;
+    }
+    if (k.tipo === 'rullo') { const rr = H * (k.v1 - k.v0) / 2, cy = new THREE.Mesh(new THREE.CylinderGeometry(rr, rr, W * (k.larg || 0.4), 14), mk); cy.rotation.z = Math.PI / 2; cy.position.set((k.x || 0) * W, (yb + yh) / 2, zc); g.add(cy); continue; }
+    if (k.tipo === 'cilindro') { const rr = W * (k.larg || 0.3) / 2, cy = new THREE.Mesh(new THREE.CylinderGeometry(rr, rr, yh - yb, 14), mk); cy.position.set((k.x || 0) * W, (yb + yh) / 2, zc); g.add(cy); continue; }
+    const bx = new THREE.Mesh(new THREE.BoxGeometry(W * (k.larg || 0.8), H * (k.v1 - k.v0), Ln * (k.u1 - k.u0)), new THREE.MeshLambertMaterial({ color: k.colore }));
+    bx.position.set((k.x || 0) * W, 0.06 + H * (k.v0 + k.v1) / 2, ((k.u0 + k.u1) / 2 - 0.5) * Ln); if (k.inclina) bx.rotation.x = k.inclina; g.add(bx);
+  }
+  if (L.cisterna) { // cisterna dell'autobotte, con la sua fascia e la scritta sui due fianchi
+    const C = L.cisterna, lc = (C.u1 - C.u0) * Ln, rc = H * C.r, yc = 0.06 + H * C.v;
+    // texture: larghezza = giro della cisterna, altezza = lunghezza; le scritte si allargano di 1/kc per tornare alle proporzioni vere
+    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 1024; const gc = cv.getContext('2d'); gc.fillStyle = C.colore; gc.fillRect(0, 0, 512, 1024);
+    const kc = (lc / 1024) / (2 * Math.PI * rc / 512);
+    if (C.scritta) { gc.fillStyle = C.scritta.colore; gc.font = 'bold 26px sans-serif'; gc.textAlign = 'center'; gc.textBaseline = 'middle'; for (const ang of [0.25, 0.75]) { gc.save(); gc.translate(512 * ang, 512); gc.rotate(ang < 0.5 ? Math.PI / 2 : -Math.PI / 2); gc.scale(1 / kc, 1); C.scritta.righe.forEach((rg, i) => gc.fillText(rg, 0, (i - (C.scritta.righe.length - 1) / 2) * 30)); gc.restore(); } }
+    const tc = new THREE.CanvasTexture(cv); tc.colorSpace = THREE.SRGBColorSpace;
+    const ci = new THREE.Mesh(new THREE.CylinderGeometry(rc, rc, lc, 20, 1, false), [new THREE.MeshLambertMaterial({ map: tc, emissive: '#ffffff', emissiveMap: tc, emissiveIntensity: 0.3 }), mat(C.colore), mat(C.colore)]);
+    ci.rotation.x = Math.PI / 2; ci.position.set(0, yc, ((C.u0 + C.u1) / 2 - 0.5) * Ln); g.add(ci);
+  }
+  if (m.luci_blu && sagoma !== 'ambulanza') { // barra lampeggianti sul tetto, dietro il parabrezza (sulla cabina nei pick-up e nei camion)
+    const zt = PROFILI[sagoma].cassone || sagoma === 'camion' || sagoma === 'autobotte' ? ((tu1 - 0.05) - 0.5) * Ln : -Ln * 0.02, yt = 0.06 + H * (sagoma === 'berlina' ? 0.97 : S.tetto);
     const barra = new THREE.Mesh(new THREE.BoxGeometry(W * 0.62, 0.05, 0.2), MPNEU); barra.position.set(0, yt + 0.025, zt); g.add(barra);
     for (const lx of [-1, 1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(W * 0.26, 0.1, 0.17), new THREE.MeshBasicMaterial({ color: '#1c7bd6' })); b.position.set(lx * W * 0.17, yt + 0.09, zt); g.add(b); luci.push(b); }
   }
