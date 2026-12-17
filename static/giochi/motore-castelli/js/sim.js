@@ -133,23 +133,25 @@ export class Simulazione {
     N.ricalcola += dt;
     if (N.ricalcola < 0.25) return;
     N.ricalcola = 0;
-    let best = Infinity, bi = 0;
+    let best = Infinity, bi = 0, bt = 0;
     const P = N.punti;
     for (let i = 0; i + 1 < P.length; i++) {
       const ax = P[i][0], az = P[i][1], bx = P[i + 1][0], bz = P[i + 1][1];
       const l2 = (bx - ax) ** 2 + (bz - az) ** 2 || 1;
       const t = clamp(((v.x - ax) * (bx - ax) + (v.z - az) * (bz - az)) / l2, 0, 1);
       const d = Math.hypot(v.x - (ax + (bx - ax) * t), v.z - (az + (bz - az) * t));
-      if (d < best) { best = d; bi = i; }
+      if (d < best) { best = d; bi = i; bt = t; }
     }
     N.fuori = best > this.R.navigatore.ricalcolo_dist_m ? N.fuori + 0.25 : 0;
     if (N.fuori >= this.R.navigatore.ricalcolo_attesa_s || !P.length) { this._navCalcola(); return; }
     let resto = this.R.navigatore.freccia_avanti_m, mx = o.punto.x, mz = o.punto.z, rimasto = 0;
+    // la distanza in avanti si misura dalla proiezione del mezzo sul percorso, non dal nodo d'inizio del tratto
     for (let i = bi; i + 1 < P.length; i++) {
       const seg = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]);
-      rimasto += seg;
-      if (resto > 0 && resto <= seg) { const t = resto / seg; mx = P[i][0] + (P[i + 1][0] - P[i][0]) * t; mz = P[i][1] + (P[i + 1][1] - P[i][1]) * t; resto = -1; }
-      else if (resto > 0) resto -= seg;
+      const t0 = i === bi ? bt : 0, utile = seg * (1 - t0);
+      rimasto += utile;
+      if (resto > 0 && resto <= utile) { const t = t0 + resto / (seg || 1); mx = P[i][0] + (P[i + 1][0] - P[i][0]) * t; mz = P[i][1] + (P[i + 1][1] - P[i][1]) * t; resto = -1; }
+      else if (resto > 0) resto -= utile;
     }
     N.freccia = diffAng(Math.atan2(mx - v.x, mz - v.z), v.psi);
     N.dist = rimasto; N.mira = { x: mx, z: mz };

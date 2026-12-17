@@ -1,5 +1,5 @@
 // render3d.js: disegno 3D con Three.js (r160, locale). Terreno, strade, case e alberi istanziati, laghi, traffico, pedoni, meteo, camere.
-// Lavora solo in lettura sulla simulazione. Tutto ciò che dipende dalla qualità (pixel, ombre, oggetti, vista, precipitazioni) si cambia a caldo con qualita().
+// Lavora solo in lettura sulla simulazione. Tutto ciò che dipende dalla qualità (pixel, ombre, vista, precipitazioni) si cambia a caldo con qualita().
 // Convenzioni: x est, z sud, y alto; modelli rivolti a +z, rotation.y = psi.
 
 import * as THREE from '../vendor/three.module.min.js';
@@ -164,8 +164,8 @@ export function creaRender3d(canvas, sim, opz) {
     q.L = L;
     rend.setPixelRatio(Math.min(window.devicePixelRatio || 1, L.pixel_max));
     rend.shadowMap.enabled = !!L.ombre; sole.castShadow = !!L.ombre;
-    const nc = Math.floor(nCase * L.oggetti), na = Math.floor(nAlb * L.oggetti);
-    iCase.count = nc; iTetto.count = nc; iChioma.count = Math.floor(pini.length * L.oggetti); iLat.count = Math.floor(lat.length * L.oggetti); iTronco.count = na;
+    // case e alberi si urtano: restano tutti visibili a ogni qualità (sono istanze, costano poco); la qualità cambia ombre, distanza e pioggia
+    iCase.count = nCase; iTetto.count = nCase; iChioma.count = pini.length; iLat.count = lat.length; iTronco.count = nAlb;
     iCase.castShadow = iTetto.castShadow = !!L.ombre;
     cam.far = L.vista_m; cam.updateProjectionMatrix(); cupola.scale.setScalar(L.vista_m * 0.97 / 700); disco.scale.setScalar(L.vista_m / 700);
     const nebb = meteo.nebbia_m > 0 ? Math.min(meteo.nebbia_m, L.vista_m) : L.vista_m * 0.95;

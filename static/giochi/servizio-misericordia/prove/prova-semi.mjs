@@ -66,9 +66,11 @@ function gioca(seme, scelgoGiusto, modalita) {
   const pil = pilota;
   let T = 0; const dt = 1 / 30;
   let fermo = 0, retro = 0, ultimo = 0, iUlt = 0, salti = 0;
+  let miraMax = 0, ultimaMira = null; const avanti = s.R.navigatore.freccia_avanti_m + s.R.navigatore.ricalcolo_dist_m - 15; // fino a 28 m fuori dal percorso il mezzo non ricalcola: il punto può stare a 30 + 28 m // il punto della freccia non deve mai restare indietro
   while (!s.finita && T < 4000) { if (process.env.TRACCIA && Math.round(T * 30) % 900 === 0) console.log(T | 0, s.v.x | 0, s.v.z | 0, 'v', s.v.vel.toFixed(1), 'dist', s.nav.dist | 0, 'obj', s.iObj, s.tipoSup, s.inCorso ? 'inCorso' : ''); if (s.iObj !== iUlt) { iUlt = s.iObj; ultimo = T; }
     if (T - ultimo > 500 && s.obiettivi[s.iObj]) { const o = s.obiettivi[s.iObj]; s.v.x = o.punto.x; s.v.z = o.punto.z; s.v.vel = 0; ultimo = T; salti++; }
-    let c = pil(); fermo = s.v.vel < 0.4 && !s.inCorso ? fermo + dt : 0; if (fermo > 6) { retro = 2.5; fermo = 0; } if (retro > 0) { retro -= dt; c = { acc: -1, freno: 0, sterzo: 0.6 }; } if (s.vicinoObiettivo()) { s.azione(); c.acc = 0; c.freno = 1; } s.passo(dt, c); T += dt; }
+    let c = pil(); fermo = s.v.vel < 0.4 && !s.inCorso ? fermo + dt : 0; if (fermo > 6) { retro = 2.5; fermo = 0; } if (retro > 0) { retro -= dt; c = { acc: -1, freno: 0, sterzo: 0.6 }; } if (s.vicinoObiettivo()) { s.azione(); c.acc = 0; c.freno = 1; } s.passo(dt, c); T += dt; if (s.nav.mira && s.nav.mira !== ultimaMira) { ultimaMira = s.nav.mira; if (s.nav.fuori === 0) miraMax = Math.max(miraMax, Math.hypot(s.nav.mira.x - s.v.x, s.nav.mira.z - s.v.z)); } }
+  if (miraMax > avanti + 15) falli('seme ' + seme + ': la freccia del navigatore punta ' + Math.round(miraMax) + ' m lontano (atteso al massimo ' + (avanti + 15) + ')');
   return { salti, causa: s.risultato && s.risultato.causa, t: T | 0, medaglia: s.risultato && s.risultato.punteggio.medaglia, obiettivi: s.iObj, errori: Object.entries(s.reg.lista.reduce((o, e) => (o[e.tipo] = (o[e.tipo] || 0) + 1, o), {})).map((x) => x.join('x')).join(',') , errlista: s.reg.lista.map((e) => e.tipo) };
 }
 let vinte = 0;
