@@ -38,6 +38,7 @@ export function creaComandi(dCom, memoria, elArea, azioni) {
   // touch: joystick sinistro (sterzo) e destro (acceleratore/freno), oppure pulsanti
   const dita = {};
   const TJ = dCom.touch.joystick_raggio_px;
+  elArea.addEventListener('touchstart', () => document.documentElement.classList.add('mc-tocco'), { passive: true, once: true }); // mostra i pulsanti a tocco anche sugli schermi larghi (LIM)
   elArea.addEventListener('touchstart', (e) => {
     if (e.target.tagName === 'BUTTON') return;
     for (const t of e.changedTouches) { const sx = t.clientX < window.innerWidth / 2 ? 'sx' : 'dx'; dita[t.identifier] = { lato: sx, x: t.clientX, y: t.clientY, dx: 0, dy: 0 }; }

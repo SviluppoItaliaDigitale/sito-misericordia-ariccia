@@ -187,7 +187,7 @@ export function creaUI(radice, T, H) {
     const v = sim.v, o = sim.obiettivi[sim.iObj];
     ref.vel.textContent = U.velocita + ': ' + Math.round(Math.abs(v.vel) * 3.6) + ' km/h';
     ref.dest.textContent = o ? (o.testo_hud + ' - ' + Math.round(sim.nav.dist) + ' m') : '';
-    ref.freccia.firstChild.style.transform = 'rotate(' + (sim.nav.freccia || 0) + 'rad)';
+    ref.freccia.firstChild.style.transform = 'rotate(' + (-(sim.nav.freccia || 0)) + 'rad)'; // psi cresce girando a sinistra: angolo positivo = a sinistra, quindi rotazione antioraria
     ref.freccia.style.visibility = o && sim.regoleModalita.suggerimento ? 'visible' : o ? 'visible' : 'hidden';
     const cr = sim.regoleModalita.cronometro;
     ref.tempoTesto.textContent = cr ? U.tempo + ': ' + mmss(sim.tempoUtile) : U.senza_tempo;

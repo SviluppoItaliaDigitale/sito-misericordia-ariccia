@@ -15,10 +15,43 @@ function texLivrea(L, W, H) {
     for (let x = -h; x < 512 + h; x += p * 2) { g.fillStyle = d.colore; g.beginPath(); g.moveTo(x, y0 + h); g.lineTo(x + p, y0 + h); g.lineTo(x + p + h, y0); g.lineTo(x + h, y0); g.fill(); g.fillStyle = d.colore2 || d.colore; g.beginPath(); g.moveTo(x + p, y0 + h); g.lineTo(x + 2 * p, y0 + h); g.lineTo(x + 2 * p + h, y0); g.lineTo(x + p + h, y0); g.fill(); }
     g.restore();
   }
-  for (const s of (L.scritte || [])) { g.fillStyle = s.colore; g.font = 'bold ' + Math.round(128 * s.dim) + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s.testo, 512 * s.u, 128 * (1 - s.v)); }
+  for (const s of (L.scritte || [])) { g.fillStyle = s.colore; adatta(g, s.testo, 128 * s.dim, 512 * 2 * (Math.min(s.u, 1 - s.u) - 0.02), 'fiancata'); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s.testo, 512 * s.u, 128 * (1 - s.v)); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 2; return t;
 }
 
+// Scritte sempre dentro il mezzo (Alessandro, 17/12/2026: «Le scritte sulle vetture falle entrare tutte sulla vettura»): ogni testo si misura e,
+// se non entra nello spazio che ha (profilo della carrozzeria a quell'altezza, pannello del retro o del muso, cisterna), il carattere si riduce.
+// SCRITTE registra ogni misura: la prova dei mezzi (prove/prova-mezzi.cjs) controlla che tutte entrino e che restino leggibili.
+export const SCRITTE = [];
+let mezzoCorrente = '';
+function adatta(g, testo, px, maxW, dove) {
+  let f = Math.round(px); g.font = 'bold ' + f + 'px sans-serif';
+  while (f > 6 && g.measureText(testo).width > maxW) { f -= 1; g.font = 'bold ' + f + 'px sans-serif'; }
+  SCRITTE.push({ mezzo: mezzoCorrente, testo, dove, px: Math.round(px), font: f, larghezza: Math.round(g.measureText(testo).width), spazio: Math.round(maxW), entra: maxW > 0 && g.measureText(testo).width <= maxW + 0.5 });
+  return f;
+}
+/** Tratto orizzontale della carrozzeria (frazioni di lunghezza) all'altezza v del profilo p. */
+function trattoA(p, v) {
+  const xs = [];
+  for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length]; if ((a[1] - v) * (b[1] - v) <= 0 && a[1] !== b[1]) xs.push(a[0] + (b[0] - a[0]) * (v - a[1]) / (b[1] - a[1])); }
+  return xs.length >= 2 ? [Math.min(...xs), Math.max(...xs)] : [0.5, 0.5];
+}
+/** Tratto libero [x0, x1] (frazioni di lunghezza) attorno a u per una scritta centrata in v, alta hv (frazioni di altezza): dentro il profilo
+ *  della carrozzeria e senza coprire finestrini e archi delle ruote, con un margine di 0,02. null se un ostacolo sta proprio sotto u. */
+function liberoA(S, H, u, v, hv) {
+  let x0 = 0, x1 = 1; const va = v - hv / 2, vb = v + hv / 2;
+  for (const vv of [va, v, vb]) { const [a, b] = trattoA(S.p, Math.max(0.001, Math.min(0.999, vv))); x0 = Math.max(x0, a); x1 = Math.min(x1, b); }
+  const ostacoli = (S.vetri || []).map((q) => [q[0], q[1], q[2], q[3]]);
+  const rg = S.raggio || 0.34, Ln = S._Ln || 5, ra = rg * 1.15, hb = va * H; // arco della ruota: semicerchio di raggio ra con centro all'altezza del mozzo
+  if (hb < rg + ra) for (const r of (S.ruote || [])) { const mz = (hb <= rg ? ra : Math.sqrt(ra * ra - (hb - rg) ** 2)) / Ln; ostacoli.push([r - mz, r + mz, 0, (rg + ra) / H]); }
+  for (const [o0, o1, ov0, ov1] of ostacoli) {
+    if (ov1 < va || ov0 > vb) continue; // non è alla stessa altezza della scritta
+    if (o1 <= u) x0 = Math.max(x0, o1); else if (o0 >= u) x1 = Math.min(x1, o0); else return null;
+  }
+  return [x0 + 0.02, x1 - 0.02];
+}
+/** Metà dello spazio libero attorno a u, per le scritte centrate in u. */
+function spazioScritta(S, H, u, v, hv) { const t = liberoA(S, H, u, v, hv); return t ? Math.max(0, Math.min(u - t[0], t[1] - u)) : 0; }
 const matCache = new Map();
 const mat = (c) => { if (!matCache.has(c)) matCache.set(c, new THREE.MeshLambertMaterial({ color: c })); return matCache.get(c); };
 const MRUOTA = new THREE.MeshLambertMaterial({ color: '#1d1f22' });
@@ -45,6 +78,7 @@ function texFianco(L, S, Ln, H, sp) {
   if (sp) { g.translate(W, 0); g.scale(-1, 1); }
   // la texture è più compressa in altezza che in lunghezza: kx riporta le forme alle proporzioni vere (metri)
   const pxm = Hh / H, kx = (W / Ln) / pxm; // pixel per metro in verticale; rapporto orizzontale/verticale
+  S._Ln = Ln;
   g.fillStyle = L.base; g.fillRect(0, 0, W, Hh);
   for (const f of (L.fasce || [])) { g.fillStyle = f.colore; g.fillRect(0, Hh * (1 - f.y1), W, Hh * (f.y1 - f.y0)); }
   for (const d of (L.diagonali || [])) {
@@ -79,15 +113,21 @@ function texFianco(L, S, Ln, H, sp) {
     g.beginPath(); g.moveTo(q * 0.42, q * 0.4); g.lineTo(q * 0.6, q * 0.4); g.stroke();
     g.beginPath(); g.arc(q * 0.42, q * 0.66, q * 0.2, Math.PI * 0.6, Math.PI * 2.2); g.stroke(); g.restore();
   }
-  const scrivi = (testo, u, v, hm, colore) => { g.save(); g.translate(W * u, Hh * (1 - v)); if (sp) g.scale(-1, 1); g.scale(kx, 1); g.fillStyle = colore; g.font = 'bold ' + Math.round(hm * pxm) + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(testo, 0, 0); g.restore(); };
+  // la scritta si disegna allargata di kx: per entrare nel tratto di carrozzeria largo 2·mezzo·W pixel deve misurare al massimo 2·mezzo·W/kx
+  const scrivi = (testo, u, v, hm, colore) => { const mz = spazioScritta(S, H, u, v, hm * 0.8 / H); g.save(); g.translate(W * u, Hh * (1 - v)); if (sp) g.scale(-1, 1); g.scale(kx, 1); g.fillStyle = colore; adatta(g, testo, hm * pxm, 2 * mz * W / kx, sp ? 'fiancata destra' : 'fiancata sinistra'); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(testo, 0, 0); g.restore(); };
   for (const st of (L.scritte || [])) scrivi(st.testo, st.u, st.v, st.dim * H, st.colore);
   const LG = L.logo; let logoPos = null;
   if (LG) { // logo nazionale come file originale (proporzioni 568x472, nessun ritaglio), con area di rispetto libera da altro e nome staccato
     const hl = LG.h, wl = hl * 568 / 472, gap = hl * 0.6, nm = LG.nome;
-    g.font = 'bold ' + Math.round((nm ? nm.h : 0.2) * pxm) + 'px sans-serif'; const wn = nm ? g.measureText(nm.testo).width / pxm : 0; // il testo si disegna allargato di kx: in metri vale larghezza/pxm
-    const tot = wl + (nm ? gap + wn : 0), rs = hl * 0.25, xm = LG.u * W / (W / Ln) - tot / 2, ym = (1 - LG.v) * H; // metri dal retro e dall'alto
+    // il nome accanto al logo: il blocco logo + nome deve entrare nel tratto di carrozzeria all'altezza del logo (in metri la scritta vale larghezza/pxm)
+    const rs = hl * 0.25, lib = liberoA(S, H, LG.u, LG.v, (hl + 2 * rs) / H) || [LG.u, LG.u]; // logo e nome stanno insieme nel tratto libero, anche non centrati su u
+    const disp = (lib[1] - lib[0]) * Ln - 2 * rs;
+    if (!nm) SCRITTE.push({ mezzo: mezzoCorrente, testo: '(logo)', dove: 'logo', px: 1, font: 1, larghezza: Math.round(wl * pxm), spazio: Math.round(disp * pxm), entra: wl <= disp });
+    const fn = nm ? adatta(g, nm.testo, nm.h * pxm, (disp - wl - gap) * pxm, sp ? 'nome sul logo, destra' : 'nome sul logo, sinistra') : 0;
+    const wn = nm ? g.measureText(nm.testo).width / pxm : 0;
+    const tot = wl + (nm ? gap + wn : 0), xc = Math.min(Math.max(LG.u * Ln, lib[0] * Ln + rs + tot / 2), lib[1] * Ln - rs - tot / 2), xm = xc - tot / 2, ym = (1 - LG.v) * H; // metri dal retro e dall'alto
     g.fillStyle = LG.sfondo || L.base; g.fillRect((xm - rs) * (W / Ln), (ym - hl / 2 - rs) * pxm, (tot + 2 * rs) * (W / Ln), (hl + 2 * rs) * pxm);
-    if (nm) scrivi(nm.testo, (xm + wl + gap + wn / 2) / Ln, 1 - ym / H, nm.h, nm.colore);
+    if (nm) { g.save(); g.translate(W * (xm + wl + gap + wn / 2) / Ln, ym * pxm); if (sp) g.scale(-1, 1); g.scale(kx, 1); g.fillStyle = nm.colore; g.font = 'bold ' + fn + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(nm.testo, 0, 0); g.restore(); }
     logoPos = { x: xm * (W / Ln), y: (ym - hl / 2) * pxm, w: wl * (W / Ln), h: hl * pxm };
   }
   if (L.stella) { // stella della vita: sei bracci a croce, stilizzata
@@ -134,7 +174,7 @@ function creaConProfilo(m, sagoma) {
   if (S.muso_verticale) { pb.rotation.x = 0; pb.geometry = new THREE.PlaneGeometry(W * 0.86, Math.abs(ya - yb)); pb.position.set(0, 0.06 + (ya + yb) / 2, Ln * 0.5 + 0.02); } // cabina avanzata: il parabrezza è sulla faccia davanti
   for (const q of [].concat(L.calandra || [])) { const cl = new THREE.Mesh(new THREE.PlaneGeometry(W * (q.larg || 0.6), H * (q.v1 - q.v0)), new THREE.MeshLambertMaterial({ color: q.colore })); cl.position.set(0, 0.06 + H * (q.v0 + q.v1) / 2, Ln * 0.5 + 0.022); g.add(cl); } // calandra e pannelli del muso (anche più d'uno)
   if (L.retro) { // scritta sul retro (sponda del pick-up, coda dei camion)
-    const cr2 = document.createElement('canvas'); cr2.width = 512; cr2.height = 64; const gr3 = cr2.getContext('2d'); gr3.fillStyle = L.retro.colore; gr3.font = 'bold 46px sans-serif'; gr3.textAlign = 'center'; gr3.textBaseline = 'middle'; gr3.fillText(L.retro.testo, 256, 34);
+    const cr2 = document.createElement('canvas'); cr2.width = 512; cr2.height = 64; const gr3 = cr2.getContext('2d'); gr3.fillStyle = L.retro.colore; adatta(gr3, L.retro.testo, 46, 512 * 0.92, 'retro'); gr3.textAlign = 'center'; gr3.textBaseline = 'middle'; gr3.fillText(L.retro.testo, 256, 34);
     const trr = new THREE.CanvasTexture(cr2); trr.colorSpace = THREE.SRGBColorSpace;
     const pr = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.86, W * 0.11), new THREE.MeshBasicMaterial({ map: trr, transparent: true })); pr.position.set(0, 0.06 + H * (L.retro.v || 0.45), -Ln * 0.5 - 0.02); pr.rotation.y = Math.PI; g.add(pr);
   }
@@ -144,7 +184,7 @@ function creaConProfilo(m, sagoma) {
   }
   if (L.frontale) { // scritta sul muso: a specchio sull'ambulanza («AMBULANZA», da leggere negli specchietti), dritta se specchio: false
     const cf = document.createElement('canvas'); cf.width = 512; cf.height = 64; const gf = cf.getContext('2d');
-    if (L.frontale.specchio !== false) { gf.translate(512, 0); gf.scale(-1, 1); } gf.fillStyle = L.frontale.colore; gf.font = 'bold ' + (L.frontale.righe ? 26 : 50) + 'px sans-serif'; gf.textAlign = 'center'; gf.textBaseline = 'middle'; const righe = L.frontale.righe || [L.frontale.testo]; righe.forEach((rg, i) => gf.fillText(rg, 256, 34 + (i - (righe.length - 1) / 2) * 30 * (righe.length > 1 ? 1 : 0)));
+    if (L.frontale.specchio !== false) { gf.translate(512, 0); gf.scale(-1, 1); } gf.fillStyle = L.frontale.colore; const righe = L.frontale.righe || [L.frontale.testo]; const ff = Math.min(...righe.map((rg) => adatta(gf, rg, L.frontale.righe ? 26 : 50, 512 * 0.92, 'muso'))); gf.font = 'bold ' + ff + 'px sans-serif'; gf.textAlign = 'center'; gf.textBaseline = 'middle'; righe.forEach((rg, i) => gf.fillText(rg, 256, 34 + (i - (righe.length - 1) / 2) * 30 * (righe.length > 1 ? 1 : 0)));
     const tf = new THREE.CanvasTexture(cf); tf.colorSpace = THREE.SRGBColorSpace;
     const fr = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.72, W * 0.09), new THREE.MeshBasicMaterial({ map: tf, transparent: true })); fr.position.set(0, 0.06 + H * (L.frontale.v || 0.48), Ln * 0.5 + 0.025); g.add(fr);
   }
@@ -222,7 +262,7 @@ function creaConProfilo(m, sagoma) {
     // texture: larghezza = giro della cisterna, altezza = lunghezza; le scritte si allargano di 1/kc per tornare alle proporzioni vere
     const cv = document.createElement('canvas'); cv.width = 512; cv.height = 1024; const gc = cv.getContext('2d'); gc.fillStyle = C.colore; gc.fillRect(0, 0, 512, 1024);
     const kc = (lc / 1024) / (2 * Math.PI * rc / 512);
-    if (C.scritta) { gc.fillStyle = C.scritta.colore; gc.font = 'bold 26px sans-serif'; gc.textAlign = 'center'; gc.textBaseline = 'middle'; for (const ang of [0.25, 0.75]) { gc.save(); gc.translate(512 * ang, 512); gc.rotate(ang < 0.5 ? Math.PI / 2 : -Math.PI / 2); gc.scale(1 / kc, 1); C.scritta.righe.forEach((rg, i) => gc.fillText(rg, 0, (i - (C.scritta.righe.length - 1) / 2) * 30)); gc.restore(); } }
+    if (C.scritta) { gc.fillStyle = C.scritta.colore; const fc = Math.min(...C.scritta.righe.map((rg) => adatta(gc, rg, 26, 1024 * 0.9 * kc, 'cisterna'))); gc.font = 'bold ' + fc + 'px sans-serif'; gc.textAlign = 'center'; gc.textBaseline = 'middle'; for (const ang of [0.25, 0.75]) { gc.save(); gc.translate(512 * ang, 512); gc.rotate(ang < 0.5 ? Math.PI / 2 : -Math.PI / 2); gc.scale(1 / kc, 1); C.scritta.righe.forEach((rg, i) => gc.fillText(rg, 0, (i - (C.scritta.righe.length - 1) / 2) * 30)); gc.restore(); } }
     const tc = new THREE.CanvasTexture(cv); tc.colorSpace = THREE.SRGBColorSpace;
     const ci = new THREE.Mesh(new THREE.CylinderGeometry(rc, rc, lc, 20, 1, false), [new THREE.MeshLambertMaterial({ map: tc, emissive: '#ffffff', emissiveMap: tc, emissiveIntensity: 0.3 }), mat(C.colore), mat(C.colore)]);
     ci.rotation.x = Math.PI / 2; ci.position.set(0, yc, ((C.u0 + C.u1) / 2 - 0.5) * Ln); g.add(ci);
@@ -246,6 +286,7 @@ function texSimboloCarrozzina() {
 
 /** Crea il gruppo del mezzo, rivolto verso +z. Restituisce {gruppo, luciBlu[], ruote[]}. */
 export function creaVeicolo3d(m, sagoma, colore) {
+  mezzoCorrente = m.id || m.nome || "";
   if (PROFILI[sagoma]) return creaConProfilo(m, sagoma);
   const L = m.livrea || {}, W = m.larghezza, Ln = m.lunghezza, H = m.altezza;
   const g = new THREE.Group(), ruote = [], luci = [];

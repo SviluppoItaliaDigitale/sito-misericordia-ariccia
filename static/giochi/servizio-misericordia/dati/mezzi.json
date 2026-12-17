@@ -52,7 +52,7 @@
     },
     "logo": {
      "file": "../../../img/loghi/mise-triangolo.png",
-     "u": 0.73,
+     "u": 0.45,
      "v": 0.27,
      "h": 0.26,
      "sfondo": "#f4f5f6",
@@ -149,8 +149,8 @@
     "logo": {
      "file": "../../../img/loghi/mise-triangolo.png",
      "u": 0.42,
-     "v": 0.27,
-     "h": 0.42,
+     "v": 0.3,
+     "h": 0.4,
      "sfondo": "#f4dc3a",
      "nome": {
       "testo": "Misericordia di Ariccia",
