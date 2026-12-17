@@ -11,7 +11,9 @@ let falliti = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'NO  ') + m); 
   await page.evaluate(() => { const c=document.getElementById('sv-cint'); c.checked=true; c.dispatchEvent(new Event('change')); document.querySelectorAll('input[id^="sv-c-"][id$="-va"]').forEach(r => { r.checked = true; r.dispatchEvent(new Event('change')); }); });
   await page.click('.sv-pannello .mc-btn-primario'); await page.waitForTimeout(1200);
   ok(await page.evaluate(() => document.activeElement !== document.body), 'dopo «Parti» il focus non è perso: ' + await page.evaluate(() => document.activeElement.textContent.trim().slice(0,30)));
-  await page.evaluate(() => { const s = window.motoreCastelli.sim; const o = s.obiettivi[s.iObj]; s.v.x = o.punto.x; s.v.z = o.punto.z; s.v.vel = 0; s.azione(); }); await page.waitForTimeout(400);
+  // i servizi sono casuali: si va al primo obiettivo che ha un dialogo; un guasto lasciato passare nei controlli (pedana, DAE) fermerebbe il servizio al ritiro, come previsto dal gioco, e qui si toglie
+  await page.evaluate(() => { const s = window.motoreCastelli.sim; s.flag.pedana = false; s.flag.dae = false; let j = s.iObj; while (j < s.obiettivi.length - 1 && !s.obiettivi[j].dialogo) j++; s.iObj = j; const o = s.obiettivi[j]; s.v.x = o.punto.x; s.v.z = o.punto.z; s.v.vel = 0; s.azione(); });
+  await page.waitForSelector('.mc-pannello', { timeout: 3000 }).catch(() => {});
   ok(await page.evaluate(() => !!document.querySelector('.mc-pannello')), 'dialogo aperto');
   let fuori = 0; for (let i = 0; i < 15; i++) { await page.keyboard.press('Tab'); if (!(await page.evaluate(() => !!document.activeElement.closest('.mc-pannello')))) fuori++; }
   ok(fuori === 0, 'Tab resta nel dialogo (uscite: ' + fuori + ')');
