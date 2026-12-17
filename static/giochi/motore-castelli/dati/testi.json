@@ -1,0 +1,264 @@
+{
+ "_nota": "Tutti i testi del motore. Quelli marcati PROVA sono segnaposto. Le etichette dell’interfaccia sono quelle decise nei documenti di progetto; il tono della fine missione segue il parere dello psicologo (nessun rosso, nessun ’hai fallito’, nessun replay).",
+ "titolo_prova": "PROVA del motore dei simulatori",
+ "avviso_iniziale": "È una simulazione: puoi sbagliare e vedere che cosa succede, senza scene forti. Se hai meno di 14 anni, gioca con un adulto e scegli «Con aiuto». Se hai vissuto un lutto, un incidente o un evento difficile, puoi sempre scegliere «Con aiuto». Il gioco può dare un po’ di vertigini: puoi ridurre il movimento nelle impostazioni.",
+ "guida_reale": "Questa è una simulazione. Nella realtà un mezzo di soccorso lo guidano adulti con la patente e una formazione specifica, e la sirena si usa solo in emergenza vera. Sulla strada vera si guida con prudenza: nessun cronometro vale più di una persona.",
+ "guida_reale_breve": "Nella realtà non si guida così: si guida con prudenza.",
+ "modalita": {
+  "intro": "Libera: puoi sbagliare e scopri alla fine che cosa è successo. Con aiuto: nessuna sconfitta, ti spiego subito il perché.",
+  "nota_piccoli": "Se giochi con un bambino sotto i 14 anni, scegli «Con aiuto».",
+  "con-aiuto": "Con aiuto",
+  "libera": "Libera"
+ },
+ "nota_docenti": "In classe, per gruppi giovani o sensibili, si usa «Con aiuto»; nessuno è obbligato a partecipare.",
+ "suono_indicativo": "Suono indicativo, non quello ufficiale.",
+ "simulazione_radio": "Comunicazioni radio simulate: nessuna frequenza né nominativo veri.",
+ "ruota_telefono": "Gira il telefono per guidare meglio. Puoi comunque giocare in verticale.",
+ "ui": {
+  "inizia": "Inizia",
+  "pausa": "Pausa",
+  "riprendi": "Riprendi",
+  "impostazioni": "Impostazioni",
+  "chiudi": "Chiudi",
+  "suoni": "Suoni",
+  "suoni_on": "Suoni attivi",
+  "suoni_off": "Suoni spenti",
+  "radio": "Radio",
+  "mappa": "Mappa",
+  "sirena": "Sirena",
+  "azione": "Azione",
+  "tempo": "Tempo",
+  "senza_tempo": "Senza tempo",
+  "comfort": "Comfort a bordo",
+  "velocita": "Velocità",
+  "registro_radio": "Registro radio",
+  "sottotitoli": "Sottotitoli",
+  "riprova_stesso": "Riprova lo stesso caso",
+  "nuovo_caso": "Nuovo caso",
+  "riprova_aiuto": "Riprova con aiuto",
+  "il_momento": "Il momento decisivo",
+  "che_fare": "Che cosa fare di diverso",
+  "perche": "Perché",
+  "da_ricordare": "Da ricordare",
+  "voci": "Il riepilogo",
+  "medaglia": "Medaglia",
+  "record": "Il tuo miglior risultato",
+  "nessun_record": "Ancora nessun risultato salvato.",
+  "guida_assistita": "Guida assistita (sterzo semplificato, velocità limitata)",
+  "movimento_ridotto": "Movimento ridotto (camera stabile)",
+  "campo_visivo": "Campo visivo",
+  "qualita": "Qualità grafica",
+  "auto": "Automatica",
+  "bassa": "Bassa",
+  "media": "Media",
+  "alta": "Alta",
+  "comandi_touch": "Comandi touch",
+  "joystick": "Joystick virtuale",
+  "pulsanti": "Pulsanti",
+  "testo_grande": "Testo grande (LIM)",
+  "rimappa": "Cambia tasto",
+  "premi_tasto": "Premi un tasto…",
+  "vista": "Cambia vista",
+  "destinazione": "Destinazione",
+  "verso_meta": "metri",
+  "volume_master": "Volume generale",
+  "volume_sirena": "Volume sirena",
+  "volume_radio": "Volume radio",
+  "volume_effetti": "Volume effetti",
+  "tempo_x": "Tempo a disposizione",
+  "versione_2d": "Versione 2D (senza WebGL)",
+  "seme": "Seme del caso",
+  "missione_non_completata": "Missione non completata: riprova.",
+  "mezzo": "Mezzo",
+  "pannello_comandi": "Comandi",
+  "aiuto_pulsanti": "Mouse: tieni premuto sul gioco e trascina. Su touch: pollice sinistro per sterzare, destro per acceleratore e freno.",
+  "cinture": "Cinture allacciate",
+  "controllo_partenza": "Prima di partire",
+  "lampeggiante": "Lampeggiante",
+  "esci": "Esci dalla missione",
+  "mappa_grande": "Mappa grande",
+  "nessuna": "Nessuna",
+  "gioca": "Gioca",
+  "modalita": "Modalità",
+  "proseguendo": "Segui la freccia",
+  "fermo": "Fermo",
+  "medaglie_comp": "Riconoscimenti di comportamento",
+  "rischio_zero": "",
+  "comandi_titolo": "Comandi",
+  "mezzi_controlli": "Controlli prima della partenza",
+  "avviso_titolo": "Prima di cominciare",
+  "spiega_titolo": "Che cosa è successo",
+  "leggi_testi": "Leggi",
+  "senza_webgl": "Versione 2D: il tuo dispositivo non usa il 3D, si gioca dall’alto.",
+  "pausa_titolo": "Gioco in pausa"
+ },
+ "comfort": {
+  "Tranquillo": "Tranquillo",
+  "Un po' brusco": "Un po’ brusco",
+  "Troppo brusco": "Troppo brusco"
+ },
+ "radio": {
+  "risposte": {
+   "avanti": {
+    "pulsante": "Avanti, Sala radio",
+    "parlato": "Avanti Sala radio, Servizio Uno, cambio."
+   },
+   "ricevuto": {
+    "pulsante": "Ricevuto",
+    "parlato": "Ricevuto, cambio."
+   },
+   "in_movimento": {
+    "pulsante": "In movimento",
+    "parlato": "In movimento, cambio."
+   },
+   "sul_posto": {
+    "pulsante": "Sul posto",
+    "parlato": "Sul posto, cambio."
+   },
+   "rifornimento": {
+    "pulsante": "Chiedo rifornimento",
+    "parlato": "Chiedo rifornimento, cambio."
+   },
+   "non_idoneo": {
+    "pulsante": "Mezzo non idoneo, chiedo supporto",
+    "parlato": "Mezzo non idoneo, chiedo supporto, cambio."
+   },
+   "concluso": {
+    "pulsante": "Intervento concluso, squadra libera",
+    "parlato": "Intervento concluso, squadra libera, cambio."
+   },
+   "ripetere": {
+    "pulsante": "Ripetere, prego",
+    "parlato": "Ripetere, prego, cambio."
+   }
+  },
+  "nessun_messaggio": "Nessun messaggio dalla Sala radio.",
+  "squadra": "Squadra",
+  "sala": "Sala radio",
+  "ripetizione": "Ripetizione"
+ },
+ "aiuto": {
+  "vai_a": "PROVA: segui la freccia fino a «{dest}».",
+  "ripristino": "PROVA: il mezzo è stato rimesso sulla strada. Si riparte con calma.",
+  "sosta_azione": "Fermati e premi «{azione}»",
+  "in_corso": "In corso…"
+ },
+ "azioni": {
+  "carico": "Carico della persona",
+  "scarico": "Consegna della persona"
+ },
+ "eventi_diario": {
+  "urto": "Contatto con un ostacolo.",
+  "frenata_brusca": "Frenata brusca.",
+  "fuori_strada": "Il mezzo è uscito dalla carreggiata.",
+  "semaforo_rosso": "Semaforo rosso non rispettato.",
+  "soccorso_ok": "Strada lasciata a un mezzo di soccorso.",
+  "soccorso_no": "Un mezzo di soccorso non ha trovato strada libera.",
+  "pedone": "Precedenza ai pedoni non data.",
+  "sirena_non_dovuta": "Sirena o lampeggiante accesi senza che il servizio lo prevedesse.",
+  "strada_non_idonea": "Strada non adatta a questo mezzo.",
+  "dosso": "Dosso preso forte.",
+  "obiettivo": "Tappa completata: {nome}.",
+  "emergenza_senza_rallentare": "Anche con sirena e lampeggiante agli incroci si rallenta."
+ },
+ "fine": {
+  "vittoria": {
+   "esito": "PROVA: missione conclusa.",
+   "momento": "Arrivo alla destinazione, minuto {tempo}.",
+   "diverso": "PROVA: testo da inserire dalla modalità.",
+   "perche": "PROVA: motivo da inserire.",
+   "fonte": "PROVA: fonte da inserire",
+   "ricorda": "PROVA: regola da ricordare."
+  },
+  "ribaltamento": {
+   "esito": "PROVA: missione interrotta. Il mezzo si è fermato su un fianco in curva.",
+   "momento": "Minuto {tempo}, vicino a {luogo}: curva affrontata a velocità troppo alta per quel mezzo.",
+   "diverso": "Rallentare prima della curva e sterzare con gradualità.",
+   "perche": "Un mezzo alto e carico si ribalta più facilmente di un’auto (stima di gioco).",
+   "fonte": "PROVA: fonte da inserire (regola di gioco dichiarata)",
+   "ricorda": "In curva si rallenta prima, non durante."
+  },
+  "acqua": {
+   "esito": "PROVA: missione interrotta. Il mezzo non può proseguire nell’acqua.",
+   "momento": "Minuto {tempo}, vicino a {luogo}: ingresso in una zona allagata.",
+   "diverso": "Fermarsi prima, segnalare alla sala radio e cercare un’altra strada.",
+   "perche": "Non si può sapere quanto sia profonda l’acqua.",
+   "fonte": "PROVA: fonte da inserire (regola di gioco dichiarata)",
+   "ricorda": "Un tratto allagato non si attraversa."
+  },
+  "fumo": {
+   "esito": "PROVA: missione interrotta. Il mezzo è entrato nel fumo.",
+   "momento": "Minuto {tempo}, vicino a {luogo}: ingresso in una zona di fumo.",
+   "diverso": "Avvicinarsi dal lato libero dal fumo, con la via di fuga alle spalle.",
+   "perche": "Dentro il fumo non si vede dove si va.",
+   "fonte": "PROVA: fonte da inserire (regola di gioco dichiarata)",
+   "ricorda": "Nel fumo non si entra."
+  },
+  "tempo": {
+   "esito": "PROVA: il tempo previsto è finito prima dell’arrivo.",
+   "momento": "Minuto {tempo}, vicino a {luogo}: il tempo previsto è terminato.",
+   "diverso": "Leggere bene la richiesta e scegliere con calma il percorso.",
+   "perche": "Il tempo previsto è una regola di gioco dichiarata.",
+   "fonte": "PROVA: fonte da inserire (regola di gioco dichiarata)",
+   "ricorda": "La scelta giusta fa risparmiare più tempo della velocità."
+  },
+  "comfort": {
+   "esito": "PROVA: la persona a bordo chiede di fermarsi. Il servizio si ferma per un controllo.",
+   "momento": "Minuto {tempo}, vicino a {luogo}: frenate e curve brusche.",
+   "diverso": "Partire e frenare con gradualità, prendere i dossi piano.",
+   "perche": "Chi viene trasportato sente ogni brusca variazione di velocità e direzione.",
+   "fonte": "PROVA: fonte da inserire (regola di gioco dichiarata)",
+   "ricorda": "Conta come si arriva, non solo quando."
+  },
+  "pedone": {
+   "esito": "PROVA: missione interrotta. Il mezzo si è fermato sulle strisce pedonali.",
+   "momento": "Minuto {tempo}, vicino a {luogo}: precedenza ai pedoni non data.",
+   "diverso": "Rallentare e fermarsi prima delle strisce se qualcuno sta attraversando.",
+   "perche": "Ai pedoni sulle strisce si dà sempre la precedenza.",
+   "fonte": "PROVA: fonte da inserire (regola di gioco dichiarata)",
+   "ricorda": "Prima le persone a piedi."
+  },
+  "annullata": {
+   "esito": "Missione chiusa.",
+   "momento": "",
+   "diverso": "",
+   "perche": "",
+   "fonte": "",
+   "ricorda": ""
+  },
+  "urti": {
+   "esito": "Servizio interrotto. Dopo tre urti forti il mezzo va controllato e il servizio passa a un altro equipaggio.",
+   "momento": "Minuto {tempo}, vicino a {luogo}: terzo urto forte.",
+   "diverso": "Tenere la distanza, rallentare agli incroci e nelle strade strette.",
+   "perche": "Con una persona a bordo ogni urto è un rischio; dopo un urto il mezzo si ferma e si controlla.",
+   "fonte": "Regola di gioco dichiarata",
+   "ricorda": "Meglio arrivare un minuto dopo che urtare."
+  }
+ },
+ "chiusura": {
+  "comune": "Nella realtà l’esito dipende da molte cose, non solo da chi aiuta.",
+  "piccolo": "Se questo ti ha fatto pensare a qualcosa che ti è successo, parlane con un adulto di cui ti fidi."
+ },
+ "prova": {
+  "avviso": "PROVA: pagina di prova del motore. Mezzo, mappa, testi e numeri sono segnaposto e non sono dati veri.",
+  "titolo_mappa": "Mappa provvisoria dei Castelli Romani (PROVA)"
+ },
+ "medaglie": {
+  "bronzo": "Bronzo",
+  "argento": "Argento",
+  "oro": "Oro",
+  "nessuna": "Nessuna medaglia"
+ },
+ "medaglie_comportamento": {
+  "guida-dolce": "Guida dolce",
+  "mezzo-giusto": "Mezzo giusto al primo colpo",
+  "radio-chiara": "Comunicazione radio chiara"
+ },
+ "voci": {
+  "tempo": "Tempo",
+  "pulizia": "Guida",
+  "comfort": "Comfort di chi è a bordo",
+  "azioni": "Azioni sul posto"
+ },
+ "_nota_comfort": "Soglie di comfort = regole di gioco dichiarate, mai dati clinici (parere medico dell’emergenza, 17/12/2026)."
+}

@@ -1,0 +1,98 @@
+{
+ "azioni": {
+  "avanti": {
+   "etichetta": "Accelera",
+   "tasti": [
+    "KeyW",
+    "ArrowUp"
+   ]
+  },
+  "indietro": {
+   "etichetta": "Frena / retromarcia",
+   "tasti": [
+    "KeyS",
+    "ArrowDown"
+   ]
+  },
+  "sinistra": {
+   "etichetta": "Sterza a sinistra",
+   "tasti": [
+    "KeyA",
+    "ArrowLeft"
+   ]
+  },
+  "destra": {
+   "etichetta": "Sterza a destra",
+   "tasti": [
+    "KeyD",
+    "ArrowRight"
+   ]
+  },
+  "freno": {
+   "etichetta": "Freno",
+   "tasti": [
+    "Space"
+   ]
+  },
+  "sirena": {
+   "etichetta": "Sirena",
+   "tasti": [
+    "KeyH"
+   ]
+  },
+  "radio": {
+   "etichetta": "Radio",
+   "tasti": [
+    "KeyR"
+   ]
+  },
+  "azione": {
+   "etichetta": "Azione sulla scena",
+   "tasti": [
+    "KeyE"
+   ]
+  },
+  "mappa": {
+   "etichetta": "Mappa",
+   "tasti": [
+    "KeyM"
+   ]
+  },
+  "pausa": {
+   "etichetta": "Pausa",
+   "tasti": [
+    "Escape",
+    "KeyP"
+   ]
+  },
+  "camera": {
+   "etichetta": "Cambia vista",
+   "tasti": [
+    "KeyV"
+   ]
+  },
+  "lampeggiante": {
+   "etichetta": "Lampeggiante",
+   "tasti": [
+    "KeyL"
+   ]
+  }
+ },
+ "gamepad": {
+  "sterzo_asse": 0,
+  "acceleratore": 7,
+  "freno": 6,
+  "freno_alt": 0,
+  "sirena": 1,
+  "azione": 2,
+  "radio": 3,
+  "pausa": 9,
+  "mappa": 8,
+  "zona_morta": 0.15
+ },
+ "touch": {
+  "schema_predefinito": "joystick",
+  "pulsante_min_px": 48,
+  "joystick_raggio_px": 60
+ }
+}

@@ -1,0 +1,31 @@
+html { height: 100%; }
+/* Stili della modalità Servizio: solo ciò che il motore non ha già (scheda di servizio e passi sul posto). Colori della Misericordia: blu #003F85, giallo #FCEB0C, azzurro #009FE3. */
+.sv-corpo { display: flex; flex-direction: column; height: 100%; margin: 0; font-family: Montserrat, system-ui, sans-serif; background: #f3f5f8; color: #12202e; }
+.sv-testa { padding: 12px 16px; background: #003F85; color: #fff; }
+.sv-testa h1 { margin: 0 0 4px; font-size: 1.25rem; }
+.sv-testa p { margin: 0; font-size: 0.85rem; opacity: 0.92; }
+.sv-scheda { list-style: none; margin: 6px 0 10px; padding: 8px 10px; border-left: 5px solid #FCEB0C; background: #eef3f9; }
+.sv-voce { margin: 3px 0; line-height: 1.35; }
+.sv-controlli { margin: 4px 0 10px; }
+.sv-ctrl { margin: 4px 0; }
+.sv-pannello h3 { margin: 12px 0 4px; font-size: 1rem; color: #003F85; }
+.sv-dialogo p { font-weight: 600; }
+.sv-scelta { display: block; width: 100%; text-align: left; margin: 4px 0; }
+.mc-errori { list-style: none; margin: 0; padding: 0; }
+.mc-errore { margin: 0 0 10px; padding: 8px 10px; background: #eef3f9; border-left: 4px solid #009FE3; }
+.mc-errore p { margin: 3px 0; }
+
+.sv-corpo main { flex: 1 1 auto; position: relative; min-height: 0; }
+.sv-testa { flex: 0 0 auto; }
+@media (max-height: 420px) { .sv-testa p { display: none; } .sv-testa { padding: 4px 10px; } .sv-testa h1 { font-size: 0.95rem; } }
+@media (max-width: 480px) { .sv-testa p { display: none; } .sv-testa { padding: 6px 10px; } .sv-testa h1 { font-size: 0.95rem; } }
+/* pubblicazione: salto al contenuto, marchio, ritorno ai giochi, cornice di microtesto */
+.sv-salta { position: absolute; left: -999px; top: 4px; z-index: 20; background: #FCEB0C; color: #003F85; padding: 8px 12px; font-weight: 700; }
+.sv-salta:focus { left: 8px; }
+.sv-marchio { margin: 0 0 2px; font-weight: 700; font-size: 0.8rem; letter-spacing: .02em; }
+.sv-testa a { color: #fff; font-weight: 600; }
+.sv-testa a:focus { outline: 3px solid #FCEB0C; outline-offset: 2px; }
+.sv-cornice { flex: 0 0 auto; height: 14px; padding: 1px 8px; font-size: 9px; line-height: 12px; white-space: nowrap; overflow: hidden; color: #2E4C78; background: #f3f5f8; }
+@media (max-height: 420px), (max-width: 480px) { .sv-marchio { display: none; } }
+.sv-testa { position: relative; } .sv-torna { position: absolute; right: 12px; top: 10px; font-size: 0.85rem; }
+@media (max-width: 480px) { .sv-testa h1 { padding-right: 96px; } }
