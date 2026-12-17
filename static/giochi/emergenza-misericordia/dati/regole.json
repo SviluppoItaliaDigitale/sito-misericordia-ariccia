@@ -1,0 +1,52 @@
+{
+ "_nota": "Regole della modalità Emergenza (simulata): sovrascrivono quelle comuni. Pesi, soglie e legame codice-sirena sono regole di gioco dichiarate, non dati clinici né limiti di legge.",
+ "modalita": {
+  "con-aiuto": {
+   "sconfitta": false,
+   "cronometro": false,
+   "sirena": false,
+   "suggerimento": true
+  },
+  "libera": {
+   "sconfitta": true,
+   "cronometro": true,
+   "sirena": true,
+   "suggerimento": false
+  }
+ },
+ "punteggio": {
+  "pesi": {
+   "tempo": 0.3,
+   "pulizia": 0.3,
+   "comfort": 0.25,
+   "azioni": 0.15
+  },
+  "pulizia": {
+   "ritenuta_mancante": 10,
+   "consegna_corridoio": 10,
+   "persona_non_avvisata": 3,
+   "carburante_ignorato": 6,
+   "dae_ignorato": 8,
+   "scena_non_sicura": 8,
+   "guanti_omessi": 6,
+   "mezzo_non_ripristinato": 6,
+   "radio_non_ascoltata": 6,
+   "ossigeno_ignorato": 8,
+   "sirena_non_dovuta": 4
+  },
+  "medaglie": {
+   "oro_pulizia_min": 95,
+   "minimo_pulizia": 40,
+   "minimo_comfort": 40
+  }
+ },
+ "fallimenti": {
+  "ribaltamento": true,
+  "acqua": true,
+  "fumo": false,
+  "tempo": true,
+  "comfort": true,
+  "pedone": true,
+  "urti_forti_max": 3
+ }
+}

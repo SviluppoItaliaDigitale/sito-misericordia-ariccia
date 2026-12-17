@@ -149,6 +149,12 @@ jobs:
       - name: Motore dei simulatori allineato alle impronte
         run: python3 scripts/controlla-motore-castelli.py
 
+      # Simulatori della Misericordia (dal 17/12/2026): turni sempre risolvibili, testi degli errori completi, partite vinte dal pilota automatico.
+      - name: Simulatori, prova sui semi
+        run: |
+          node static/giochi/servizio-misericordia/prove/prova-semi.mjs 300 2
+          node static/giochi/emergenza-misericordia/prove/prova-semi.mjs 300 2
+
       - name: Materiali per le scuole
         run: python3 scripts/controlli/prova_scuole.py
 

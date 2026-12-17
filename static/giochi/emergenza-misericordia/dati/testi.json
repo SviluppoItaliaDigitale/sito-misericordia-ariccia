@@ -1,0 +1,311 @@
+{
+ "_nota": "Testi della modalità Emergenza (simulata). Scritti il 17/12/2026 sul parere del medico dell’emergenza (codici di invio del DM 15/05/1992, mai diagnosi) e sulla decisione di Alessandro: la Misericordia di Ariccia non fa soccorso di emergenza, le missioni sono inventate e dichiarate come simulazione. Nei testi sugli errori non compare «tu».",
+ "provvisorio": true,
+ "titolo_prova": "Emergenza simulata: tre missioni in fila",
+ "avviso_iniziale": "È una simulazione: puoi sbagliare e vedere che cosa succede, senza scene forti. Se hai vissuto un lutto, un incidente o un evento difficile, puoi sempre scegliere «Con aiuto». Il gioco può dare un po’ di vertigini: puoi ridurre il movimento nelle impostazioni.",
+ "guida_reale": "Questa è una simulazione. Nella realtà le ambulanze le guidano adulti con la patente adatta e la preparazione richiesta. Anche in emergenza si guida con prudenza: la sirena si usa solo quando serve davvero e chi guida resta responsabile di quello che succede. Nessun cronometro vale più di una persona. Se nella vita vera vedi una persona in pericolo, chiama il 112: sono loro a mandare i soccorsi.",
+ "modalita": {
+  "intro": "Libera: c’è un tempo a disposizione e puoi sbagliare; alla fine scopri che cosa è successo. Con aiuto: nessuna sconfitta e nessun cronometro, il perché ti viene spiegato subito.",
+  "nota_piccoli": "Se hai meno di 14 anni, o giochi con qualcuno che li ha, scegli «Con aiuto» e gioca insieme a un adulto.",
+  "con-aiuto": "Con aiuto",
+  "libera": "Libera"
+ },
+ "simulazione_radio": "Comunicazioni radio simulate: la «Centrale operativa (simulata)» non è una centrale vera e non usa frequenze, nominativi o procedure vere. Luoghi e indirizzi sono di fantasia; gli ospedali sono quelli veri con pronto soccorso.",
+ "chiusura": {
+  "comune": "Nella realtà ogni servizio è diverso e l’esito dipende da molte cose, non solo da chi aiuta. In un’emergenza vera si chiama il 112."
+ },
+ "prova": {
+  "avviso": "Le missioni sono inventate ogni volta. Le livree sono ricopiate dalle foto dei mezzi veri; misure e masse sono stime.",
+  "titolo_mappa": "Mappa dei Castelli Romani (distanze ridotte, dati OpenStreetMap)"
+ },
+ "aiuto": {
+  "vai_a": "Segui la freccia fino a «{dest}».",
+  "ripristino": "Il mezzo è stato rimesso sulla strada. Si riparte con calma."
+ },
+ "azioni": {
+  "carico": "Arrivo sul posto",
+  "scarico": "Consegna al pronto soccorso",
+  "rientro": "Fine turno"
+ },
+ "radio": {
+  "squadra": "Ambulanza Uno",
+  "sala": "Centrale operativa (simulata)",
+  "risposte": {
+   "avanti": {
+    "pulsante": "Avanti, Centrale",
+    "parlato": "Avanti Centrale, Ambulanza Uno, cambio."
+   },
+   "ricevuto": {
+    "pulsante": "Ricevuto",
+    "parlato": "Ricevuto, cambio."
+   },
+   "in_movimento": {
+    "pulsante": "In movimento",
+    "parlato": "In movimento, cambio."
+   },
+   "sul_posto": {
+    "pulsante": "Sul posto",
+    "parlato": "Sul posto, cambio."
+   },
+   "rifornimento": {
+    "pulsante": "Persona a bordo",
+    "parlato": "Persona a bordo, cambio."
+   },
+   "non_idoneo": {
+    "pulsante": "Problema sul posto, chiedo indicazioni",
+    "parlato": "Problema sul posto, chiedo indicazioni, cambio."
+   },
+   "concluso": {
+    "pulsante": "Persona consegnata, mezzo libero",
+    "parlato": "Persona consegnata, mezzo libero, cambio."
+   },
+   "ripetere": {
+    "pulsante": "Ripetere, prego",
+    "parlato": "Ripetere, prego, cambio."
+   }
+  }
+ },
+ "ui": {
+  "da_rivedere": "Da rivedere",
+  "inizia": "Parti"
+ },
+ "errori": {
+  "sirena_non_dovuta": {
+   "esito": "Sirena o lampeggiante accesi in una tappa senza urgenza.",
+   "momento": "Minuto {tempo}, vicino a {luogo}.",
+   "diverso": "Tenerli spenti con il codice bianco o verde e al rientro alla sede.",
+   "perche": "La sirena e il lampeggiante blu si usano solo nei servizi urgenti: accesi senza urgenza fanno fermare gli altri senza motivo. Nel gioco l’urgenza c’è solo con il codice giallo o rosso.",
+   "fonte": "Codice della strada, art. 177 commi 1 e 4 (letto su Normattiva il 17/12/2026); legame con i colori: regola di gioco",
+   "ricorda": "Bianco, verde e rientro: dispositivi spenti."
+  },
+  "urto_lieve": {
+   "esito": "Contatto lieve con un ostacolo.",
+   "momento": "Minuto {tempo}, vicino a {luogo}.",
+   "diverso": "Tenere distanza dagli ostacoli e guardare lo specchio prima di manovrare.",
+   "perche": "Nei vicoli e davanti ai portoni gli spazi sono stretti e un contatto, anche piccolo, scuote chi è a bordo.",
+   "fonte": "Regola di gioco dichiarata",
+   "ricorda": "Spazio e calma prima di muovere il mezzo."
+  },
+  "urto_forte": {
+   "esito": "Urto deciso contro un ostacolo.",
+   "momento": "Minuto {tempo}, vicino a {luogo}.",
+   "diverso": "Ridurre la velocità prima degli ostacoli e restare nella corsia.",
+   "perche": "Un urto a velocità alta è un colpo per chi è a bordo e può danneggiare il mezzo.",
+   "fonte": "Regola di gioco dichiarata",
+   "ricorda": "La velocità si decide prima, non durante l’ostacolo."
+  },
+  "frenata_brusca": {
+   "esito": "Frenata brusca con una persona a bordo.",
+   "momento": "Minuto {tempo}, vicino a {luogo}.",
+   "diverso": "Guardare lontano e rallentare con gradualità.",
+   "perche": "Chi viene trasportato sente ogni brusca variazione di velocità. Il gioco misura il comfort con soglie inventate, che non sono limiti di legge né dati clinici.",
+   "fonte": "Soglie di comfort: regola di gioco dichiarata (non esistono soglie ufficiali)",
+   "ricorda": "Nel trasporto conta come si arriva, non solo quando."
+  },
+  "fuori_strada": {
+   "esito": "Il mezzo è uscito dalla carreggiata.",
+   "momento": "Minuto {tempo}, vicino a {luogo}.",
+   "diverso": "Restare sulla strada e correggere lo sterzo con calma.",
+   "perche": "Fuori dalla carreggiata il mezzo si scuote e può restare impantanato.",
+   "fonte": "Regola di gioco dichiarata",
+   "ricorda": "Occhi sulla strada, mani ferme."
+  },
+  "semaforo_rosso": {
+   "esito": "Semaforo rosso non rispettato.",
+   "momento": "Minuto {tempo}, vicino a {luogo}.",
+   "diverso": "Fermarsi alla linea con il rosso.",
+   "perche": "Senza servizio urgente e senza sirena e lampeggiante accesi insieme non c’è nessuna deroga: al rosso ci si ferma. Anche con i dispositivi accesi in una tappa urgente si rallenta e si passa solo quando è sicuro, con la massima prudenza.",
+   "fonte": "Codice della strada, art. 177 commi 1 e 2 (letto su Normattiva il 17/12/2026): la deroga vale solo con sirena e lampeggiante insieme, in servizio urgente, sempre con prudenza",
+   "ricorda": "Senza urgenza al rosso ci si ferma; con la sirena si rallenta e si passa solo quando è sicuro."
+  },
+  "mancata_precedenza_pedone": {
+   "esito": "Precedenza a un pedone non data.",
+   "momento": "Minuto {tempo}, vicino a {luogo}.",
+   "diverso": "Rallentare e fermarsi davanti alle strisce quando qualcuno attraversa.",
+   "perche": "Sulle strisce, quando il traffico non è regolato da semafori o agenti, si dà la precedenza rallentando e fermandosi; ci si ferma sempre per una persona in carrozzina.",
+   "fonte": "Codice della strada, art. 191 commi 1 e 3 (letto su Normattiva il 17/12/2026)",
+   "ricorda": "Alle strisce si rallenta sempre."
+  },
+  "mancata_precedenza_soccorso": {
+   "esito": "Passo non dato a un mezzo di soccorso con sirena.",
+   "momento": "Minuto {tempo}, vicino a {luogo}.",
+   "diverso": "Accostare e lasciare libero il passo.",
+   "perche": "Chi sente il segnale acustico deve lasciare libero il passo e, se serve, fermarsi.",
+   "fonte": "Codice della strada, art. 177 comma 3 (letto il 17/12/2026)",
+   "ricorda": "Con la sirena degli altri si accosta."
+  },
+  "strada_non_idonea": {
+   "esito": "Strada non adatta a questo mezzo.",
+   "momento": "Minuto {tempo}, vicino a {luogo}.",
+   "diverso": "Seguire il percorso della freccia, adatto al mezzo assegnato.",
+   "perche": "Il mezzo assegnato dalla centrale passa solo su strade asfaltate di larghezza adeguata.",
+   "fonte": "Regola di gioco dichiarata (valori di stima)",
+   "ricorda": "Prima il mezzo, poi la strada."
+  },
+  "carburante_ignorato": {
+   "esito": "Partenza con il carburante in riserva.",
+   "momento": "Prima della partenza.",
+   "diverso": "Fare rifornimento prima di caricare la persona.",
+   "perche": "Con poco carburante il mezzo può fermarsi a metà servizio.",
+   "fonte": "Procedura di servizio scelta per il gioco, da confermare con la Misericordia",
+   "ricorda": "Prima si fa il pieno, poi si parte."
+  },
+  "dae_ignorato": {
+   "esito": "Partenza con il DAE a elettrodi scaduti.",
+   "momento": "Prima della partenza.",
+   "diverso": "Sostituire gli elettrodi o chiedere un altro mezzo.",
+   "perche": "Un DAE con elettrodi scaduti non è pronto all’uso: il turno si sospende finché non è sostituito.",
+   "fonte": "Si seguono le istruzioni del produttore del DAE, che indicano la scadenza degli elettrodi (IRC/ERC 2025, cap. 4, p. 30); presenza del DAE sull’ambulanza da confermare con la Misericordia",
+   "ricorda": "Il DAE a bordo deve essere pronto."
+  },
+  "ritenuta_mancante": {
+   "esito": "Persona, barella o carrozzina non fissata prima di partire.",
+   "momento": "Minuto {tempo}, al carico.",
+   "diverso": "Chiudere le cinghie sulla persona e poi fissare la barella al pianale, con lo scatto verificato.",
+   "perche": "In frenata o su un dosso ciò che non è fissato si sposta: il servizio si ferma per un controllo.",
+   "fonte": "Procedura di servizio scelta per il gioco, da confermare con la Misericordia",
+   "ricorda": "Prima si fissa, poi si parte."
+  },
+  "persona_non_avvisata": {
+   "esito": "La persona non è stata avvisata della partenza.",
+   "momento": "Minuto {tempo}, al carico.",
+   "diverso": "Dire alla persona che si parte e che si andrà con gradualità.",
+   "perche": "Chi viene trasportato sta più tranquillo se sa che cosa sta per succedere.",
+   "fonte": "Regola di gioco dichiarata",
+   "ricorda": "Si spiega prima di partire."
+  },
+  "consegna_corridoio": {
+   "esito": "La persona non è stata consegnata a chi la riceve.",
+   "momento": "Minuto {tempo}, alla consegna.",
+   "diverso": "Accompagnare la persona al triage o all’accettazione del pronto soccorso e consegnarla al personale sanitario, con i suoi documenti.",
+   "perche": "Dopo la consegna è il personale della struttura a prendersi cura della persona: per questo la si consegna a qualcuno del personale, che la prende in carico.",
+   "fonte": "Procedura di servizio scelta per il gioco, da confermare con la Misericordia",
+   "ricorda": "Mai in corridoio: si consegna a una persona."
+  },
+  "scena_non_sicura": {
+   "esito": "Ci si è avvicinati alla persona senza guardare se il posto era sicuro.",
+   "momento": "Minuto {tempo}, all’arrivo sul posto.",
+   "diverso": "Fermare il mezzo in un punto sicuro e visibile, guardare traffico, animali, fumo o altri pericoli e solo poi avvicinarsi.",
+   "perche": "Se chi soccorre si fa male, non può più aiutare. Prima si guarda, poi ci si avvicina.",
+   "fonte": "IRC/ERC 2025, cap. 12 Primo soccorso, p. 6, principio 1 «Verificare la sicurezza della scena» e tab. 3 «S – Sicurezza» (letto il 17/12/2026); fermare il mezzo in un punto sicuro e visibile è procedura scelta per il gioco, da confermare con la Misericordia",
+   "ricorda": "Prima la sicurezza di chi soccorre."
+  },
+  "guanti_omessi": {
+   "esito": "Si è toccata la persona senza guanti.",
+   "momento": "Minuto {tempo}, sul posto.",
+   "diverso": "Indossare i guanti monouso prima di toccare la persona.",
+   "perche": "I guanti monouso proteggono chi soccorre e chi è soccorso dal passaggio di germi.",
+   "fonte": "Procedura scelta per il gioco, da confermare con la Misericordia",
+   "ricorda": "Guanti prima di toccare."
+  },
+  "mezzo_non_ripristinato": {
+   "esito": "Il mezzo è stato dato per libero senza pulirlo né rimettere a posto il materiale.",
+   "momento": "Minuto {tempo}, al pronto soccorso.",
+   "diverso": "Pulire e disinfettare barella e vano sanitario secondo la procedura dell’associazione, rimettere a posto il materiale usato e solo allora comunicare «mezzo libero».",
+   "perche": "Il mezzo deve essere pulito e pronto per la persona successiva.",
+   "fonte": "Procedura scelta per il gioco, da confermare con la Misericordia",
+   "ricorda": "Libero vuol dire pulito e pronto."
+  },
+  "radio_non_ascoltata": {
+   "esito": "Il cambio di priorità della centrale non è stato confermato.",
+   "momento": "Minuto {tempo}.",
+   "diverso": "Ascoltare il messaggio e rispondere «Ricevuto», poi andare alla nuova missione.",
+   "perche": "La centrale aveva affidato la missione a un altro mezzo e mandato l’ambulanza altrove. Senza la conferma la centrale non sa che il messaggio è arrivato e può mandare due mezzi nello stesso posto.",
+   "fonte": "Regola di gioco dichiarata",
+   "ricorda": "Un messaggio della centrale si conferma sempre."
+  },
+  "ossigeno_ignorato": {
+   "esito": "La bombola dell’ossigeno di bordo quasi vuota è stata data per buona.",
+   "momento": "All’inizio del turno, ai controlli.",
+   "diverso": "Segnalarla: si cambia la bombola prima di partire.",
+   "perche": "Il materiale di bordo si controlla a inizio turno perché in missione è meglio avere già tutto pronto e a posto.",
+   "fonte": "Controllo del manometro a inizio turno: buona pratica; l’ambulanza di tipo A è attrezzata per il pronto soccorso (DM 17/12/1987 n. 553, art. 1); norma del Lazio sulle dotazioni non letta; da confermare con la Misericordia",
+   "ricorda": "Ogni turno comincia dai controlli."
+  }
+ },
+ "fine": {
+  "vittoria": {
+   "esito": "Turno concluso. Le persone sono state consegnate al pronto soccorso e il mezzo è rientrato alla sede.",
+   "momento": "Rientro alla sede al minuto {tempo}.",
+   "diverso": "Il turno è andato come voleva la centrale: si può migliorare guidando con ancora più gradualità.",
+   "perche": "Anche in emergenza conta come la persona arriva, non solo quando; il tempo pesa al massimo un terzo del risultato.",
+   "fonte": "Regola di gioco dichiarata",
+   "ricorda": "Si consegna al personale del pronto soccorso, mai in corridoio."
+  },
+  "ribaltamento": {
+   "esito": "Servizio interrotto. Il mezzo si è fermato su un fianco in curva.",
+   "momento": "Minuto {tempo}, vicino a {luogo}: curva affrontata a velocità troppo alta per quel mezzo.",
+   "diverso": "Rallentare prima della curva e sterzare con gradualità.",
+   "perche": "Un mezzo alto si ribalta più facilmente di un’auto; i valori del gioco sono stime.",
+   "fonte": "Regola di gioco dichiarata (valori di stima)",
+   "ricorda": "In curva si rallenta prima, non durante."
+  },
+  "acqua": {
+   "esito": "Servizio interrotto. Il mezzo non può proseguire nell’acqua.",
+   "momento": "Minuto {tempo}, vicino a {luogo}.",
+   "diverso": "Fermarsi prima, avvisare la sala radio e cercare un’altra strada.",
+   "perche": "Non si può sapere quanto sia profonda l’acqua.",
+   "fonte": "Regola di gioco dichiarata",
+   "ricorda": "Un sottopasso allagato non si attraversa."
+  },
+  "tempo": {
+   "esito": "Il tempo previsto è finito prima della conclusione delle missioni.",
+   "momento": "Minuto {tempo}, vicino a {luogo}.",
+   "diverso": "Leggere bene la scheda e seguire il percorso con calma e continuità.",
+   "perche": "Il tempo previsto è una regola di gioco: lascia un margine ampio a chi guida con attenzione.",
+   "fonte": "Regola di gioco dichiarata",
+   "ricorda": "Il tempo è un margine di lavoro, non una gara."
+  },
+  "comfort": {
+   "esito": "Il viaggio è stato interrotto: frenate e curve brusche hanno messo a disagio la persona a bordo e il mezzo si è fermato per un controllo.",
+   "momento": "Minuto {tempo}, vicino a {luogo}: frenate e curve brusche.",
+   "diverso": "Partire e frenare con gradualità, prendere i dossi piano.",
+   "perche": "Chi viene trasportato sente ogni brusca variazione di velocità e direzione. Le soglie di comfort sono inventate dal gioco.",
+   "fonte": "Regola di gioco dichiarata (nessuna soglia ufficiale)",
+   "ricorda": "Conta come si arriva, non solo quando."
+  },
+  "ritenuta": {
+   "esito": "Servizio fermo per un controllo: ciò che non era fissato si è mosso in frenata.",
+   "momento": "Minuto {tempo}, vicino a {luogo}.",
+   "diverso": "Prima di partire fissare la barella o agganciare la carrozzina ai punti del pianale, con le cinture.",
+   "perche": "In frenata o sui dossi ciò che non è fissato si sposta.",
+   "fonte": "Procedura di servizio scelta per il gioco, da confermare con la Misericordia",
+   "ricorda": "Prima si fissa, poi si parte."
+  },
+  "carburante": {
+   "esito": "Servizio fermo: il mezzo ha esaurito il carburante di riserva.",
+   "momento": "Minuto {tempo}, vicino a {luogo}.",
+   "diverso": "Segnalare la spia accesa e fare rifornimento prima di caricare la persona.",
+   "perche": "Con poco carburante il mezzo può fermarsi a metà servizio.",
+   "fonte": "Procedura di servizio scelta per il gioco, da confermare con la Misericordia",
+   "ricorda": "Prima il pieno, poi la persona."
+  },
+  "dae": {
+   "esito": "Turno sospeso: il DAE ha gli elettrodi scaduti.",
+   "momento": "Minuto {tempo}, alla prima missione.",
+   "diverso": "Controllare la data degli elettrodi ai controlli di inizio turno e chiedere la sostituzione.",
+   "perche": "Un DAE con elettrodi scaduti non è pronto all’uso.",
+   "fonte": "Regola di gioco dichiarata",
+   "ricorda": "Il DAE deve essere pronto prima di muovere il mezzo."
+  },
+  "pedone": {
+   "esito": "Servizio interrotto: precedenza non data a una persona a piedi.",
+   "momento": "Minuto {tempo}, vicino a {luogo}.",
+   "diverso": "Rallentare nei pressi delle strisce e dove ci sono persone a piedi.",
+   "perche": "Dove ci sono persone a piedi si rallenta e ci si ferma.",
+   "fonte": "Regola di gioco dichiarata",
+   "ricorda": "Dove ci sono persone si va piano."
+  },
+  "urti": {
+   "esito": "Servizio interrotto. Dopo tre urti forti il mezzo va controllato e il servizio passa a un altro equipaggio.",
+   "momento": "Minuto {tempo}, vicino a {luogo}: terzo urto forte.",
+   "diverso": "Tenere la distanza, rallentare agli incroci e nelle strade strette.",
+   "perche": "Con una persona a bordo ogni urto è un rischio; dopo un urto il mezzo si ferma e si controlla.",
+   "fonte": "Regola di gioco dichiarata",
+   "ricorda": "Meglio arrivare un minuto dopo che urtare."
+  }
+ },
+ "dichiarazione": "Simulazione di gioco: la Misericordia di Ariccia fa trasporti programmati e servizi sociali, non il soccorso sanitario di emergenza: in un’emergenza vera si chiama il 112. Le missioni con codice sono inventate per il gioco.",
+ "regola_sirena": "nel gioco si accendono solo con il codice giallo o rosso, sempre con prudenza; con bianco, verde e al rientro restano spenti (regola di gioco)",
+ "codici_spiegati": "Il colore è il codice che la centrale dà alla chiamata (codice di invio): dice quanto è critico l’evento, non che cosa ha la persona, e non è una diagnosi (bianco: non critico; verde: poco critico; giallo: mediamente critico; rosso: molto critico). Fonte: DM 15 maggio 1992, allegato A, punto 2.1. In pronto soccorso il personale sanitario valuta la persona e le dà una propria priorità (numeri da 1 a 5): è un’altra cosa e non dipende dal codice di invio. Il legame fra colore e sirena non è nel decreto: è una regola di questo gioco."
+}
