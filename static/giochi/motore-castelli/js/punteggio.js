@@ -30,7 +30,8 @@ export function calcola(R, s) {
   const totale = Math.round(tempo * W.tempo + pulizia * W.pulizia + comfort * W.comfort + azioni * W.azioni);
   let medaglia = 'nessuna';
   const M = PR.medaglie;
-  if (!s.nonConclusa) {
+  const sotto = pulizia < (M.minimo_pulizia || 0) || comfort < (M.minimo_comfort || 0); // sotto le soglie nessuna medaglia
+  if (!s.nonConclusa && !sotto) {
     if (totale >= M.oro && comfort >= M.oro_comfort_min && pulizia >= M.oro_pulizia_min) medaglia = 'oro';
     else if (totale >= M.argento) medaglia = 'argento';
     else if (totale >= M.bronzo) medaglia = 'bronzo';

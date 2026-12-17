@@ -1,0 +1,296 @@
+{
+ "_nota": "Mezzi veri della Misericordia di Ariccia (parco indicato da Alessandro il 17/12/2026). Misure e masse sono STIME DI GIOCO dei modelli, non rilevate dai libretti. Nessuna targa, nessuna marca di aziende; logo nazionale solo come file originale del sito.",
+ "provvisorio": true,
+ "mezzi": [
+  {
+   "id": "ambulanza-1",
+   "famiglia": "ambulanza",
+   "nome": "Ambulanza 1 (Fiat Ducato, tipo A)",
+   "sagoma": "ambulanza",
+   "luci_blu": true,
+   "dae": true,
+   "lunghezza": 5.9,
+   "larghezza": 2.05,
+   "altezza": 2.5,
+   "massa_kg": 3500,
+   "cg_altezza_m": 1.15,
+   "cg_altezza_carico_m": 1.2,
+   "accesso": {
+    "asfalto": true,
+    "bianca": false,
+    "stretta": false,
+    "vicolo": true
+   },
+   "guado_max_m": 0.2,
+   "trazione": "anteriore",
+   "livrea": {
+    "base": "#f4f5f6",
+    "tetto": "#ffffff",
+    "paraurti": "#4a4f55",
+    "fasce": [
+     {
+      "y0": 0.14,
+      "y1": 0.3,
+      "colore": "#efe3a6"
+     },
+     {
+      "y0": 0.44,
+      "y1": 0.55,
+      "colore": "#ee5a1a"
+     }
+    ],
+    "scritte": [],
+    "stella": {
+     "u": 0.12,
+     "v": 0.78,
+     "dim": 0.09,
+     "colore": "#35a5d8"
+    },
+    "porte": [
+     0.62,
+     0.7
+    ],
+    "logo": {
+     "file": "../../../img/loghi/mise-triangolo.png",
+     "u": 0.43,
+     "v": 0.76,
+     "h": 0.5,
+     "sfondo": "#f4f5f6",
+     "nome": {
+      "testo": "Misericordia di Ariccia",
+      "h": 0.11,
+      "colore": "#003F85"
+     }
+    }
+   }
+  },
+  {
+   "id": "ambulanza-2",
+   "famiglia": "ambulanza",
+   "nome": "Ambulanza 2 (Fiat Ducato, tipo A)",
+   "sagoma": "ambulanza",
+   "luci_blu": true,
+   "dae": true,
+   "lunghezza": 5.9,
+   "larghezza": 2.05,
+   "altezza": 2.5,
+   "massa_kg": 3500,
+   "cg_altezza_m": 1.15,
+   "cg_altezza_carico_m": 1.2,
+   "accesso": {
+    "asfalto": true,
+    "bianca": false,
+    "stretta": false,
+    "vicolo": true
+   },
+   "guado_max_m": 0.2,
+   "trazione": "anteriore",
+   "livrea": {
+    "base": "#f4f5f6",
+    "tetto": "#ffffff",
+    "paraurti": "#4a4f55",
+    "fasce": [
+     {
+      "y0": 0.14,
+      "y1": 0.42,
+      "colore": "#f4dc3a"
+     },
+     {
+      "y0": 0.44,
+      "y1": 0.54,
+      "colore": "#ee6a1a"
+     }
+    ],
+    "scritte": [
+     {
+      "testo": "UNITÀ MOBILE DI SOCCORSO",
+      "u": 0.5,
+      "v": 0.8,
+      "dim": 0.045,
+      "colore": "#2a6fb0"
+     }
+    ],
+    "stella": {
+     "u": 0.12,
+     "v": 0.68,
+     "dim": 0.09,
+     "colore": "#35a5d8"
+    },
+    "porte": [
+     0.62,
+     0.7
+    ],
+    "strisce": [
+     {
+      "u": 0.06,
+      "larg": 0.03,
+      "colore": "#2a7fd0",
+      "y0": 0.14,
+      "y1": 0.95,
+      "inclina": 0.12
+     },
+     {
+      "u": 0.82,
+      "larg": 0.03,
+      "colore": "#2a7fd0",
+      "y0": 0.14,
+      "y1": 0.95,
+      "inclina": 0.12
+     },
+     {
+      "u": 0.9,
+      "larg": 0.03,
+      "colore": "#2a7fd0",
+      "y0": 0.14,
+      "y1": 0.95,
+      "inclina": 0.12
+     }
+    ],
+    "logo": {
+     "file": "../../../img/loghi/mise-triangolo.png",
+     "u": 0.42,
+     "v": 0.27,
+     "h": 0.42,
+     "sfondo": "#f4dc3a",
+     "nome": {
+      "testo": "Misericordia di Ariccia",
+      "h": 0.14,
+      "colore": "#003F85"
+     }
+    }
+   }
+  },
+  {
+   "id": "berlingo",
+   "famiglia": "berlingo",
+   "nome": "Citroën Berlingo grigio topo con pedana",
+   "sagoma": "monovolume",
+   "luci_blu": true,
+   "pedana": true,
+   "lunghezza": 4.4,
+   "larghezza": 1.85,
+   "altezza": 1.85,
+   "massa_kg": 1900,
+   "cg_altezza_m": 0.75,
+   "cg_altezza_carico_m": 0.8,
+   "accesso": {
+    "asfalto": true,
+    "bianca": false,
+    "stretta": false,
+    "vicolo": true
+   },
+   "guado_max_m": 0.2,
+   "trazione": "anteriore",
+   "livrea": {
+    "base": "#a4a7ab",
+    "tetto": "#a4a7ab",
+    "paraurti": "#55514e",
+    "porte": [
+     0.4,
+     0.62
+    ]
+   }
+  },
+  {
+   "id": "doblo",
+   "famiglia": "doblo",
+   "nome": "Fiat Doblò bianco con pedana (livrea provvisoria)",
+   "sagoma": "monovolume",
+   "luci_blu": true,
+   "pedana": true,
+   "lunghezza": 4.4,
+   "larghezza": 1.83,
+   "altezza": 1.85,
+   "massa_kg": 1950,
+   "cg_altezza_m": 0.75,
+   "cg_altezza_carico_m": 0.8,
+   "accesso": {
+    "asfalto": true,
+    "bianca": false,
+    "stretta": false,
+    "vicolo": true
+   },
+   "guado_max_m": 0.2,
+   "trazione": "anteriore",
+   "livrea": {
+    "base": "#f2f3f4",
+    "tetto": "#ffffff",
+    "paraurti": "#c9ced3",
+    "fasce": [
+     {
+      "y0": 0.4,
+      "y1": 0.44,
+      "colore": "#003F85"
+     },
+     {
+      "y0": 0.44,
+      "y1": 0.47,
+      "colore": "#FCEB0C"
+     }
+    ],
+    "porte": [
+     0.4,
+     0.62
+    ]
+   }
+  },
+  {
+   "id": "punto",
+   "famiglia": "punto",
+   "nome": "Fiat Punto bianca (servizi sociali)",
+   "sagoma": "berlina",
+   "luci_blu": true,
+   "lunghezza": 4.06,
+   "larghezza": 1.69,
+   "altezza": 1.49,
+   "massa_kg": 1250,
+   "cg_altezza_m": 0.55,
+   "cg_altezza_carico_m": 0.58,
+   "accesso": {
+    "asfalto": true,
+    "bianca": false,
+    "stretta": false,
+    "vicolo": true
+   },
+   "guado_max_m": 0.2,
+   "trazione": "anteriore",
+   "livrea": {
+    "base": "#f4f5f6",
+    "tetto": "#f4f5f6",
+    "paraurti": "#c9ced3",
+    "fasce": [
+     {
+      "y0": 0.33,
+      "y1": 0.37,
+      "colore": "#003F85"
+     },
+     {
+      "y0": 0.37,
+      "y1": 0.4,
+      "colore": "#FCEB0C"
+     }
+    ],
+    "riquadri_neutri": [
+     {
+      "u0": 0.36,
+      "u1": 0.5,
+      "v0": 0.42,
+      "v1": 0.55,
+      "colore": "#e3e5e8"
+     },
+     {
+      "u0": 0.54,
+      "u1": 0.66,
+      "v0": 0.42,
+      "v1": 0.55,
+      "colore": "#e3e5e8"
+     }
+    ],
+    "porte": [
+     0.34,
+     0.52
+    ]
+   }
+  }
+ ]
+}

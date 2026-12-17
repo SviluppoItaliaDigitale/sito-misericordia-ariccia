@@ -106,7 +106,9 @@
    "argento": 65,
    "oro": 85,
    "oro_comfort_min": 70,
-   "oro_pulizia_min": 70
+   "oro_pulizia_min": 70,
+   "minimo_pulizia": 40,
+   "minimo_comfort": 40
   },
   "medaglie_comportamento": [
    {
@@ -156,7 +158,8 @@
   "fumo": true,
   "tempo": true,
   "comfort": true,
-  "pedone": true
+  "pedone": true,
+  "urti_forti_max": 3
  },
  "guida_assistita": {
   "vel_fattore": 0.6,

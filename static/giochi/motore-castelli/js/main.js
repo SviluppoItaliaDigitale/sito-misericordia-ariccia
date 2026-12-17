@@ -15,37 +15,62 @@ import { creaRender2d } from './render2d.js';
 
 const FILE = ['mondo', 'superfici', 'mezzi', 'regole', 'meteo', 'audio', 'comandi', 'testi'];
 
-async function carica(base, missione) {
+// unione di un file «proprio» di una modalità sopra quello comune: gli oggetti si fondono, gli elenchi si sostituiscono
+function fondi(a, b) {
+  if (Array.isArray(b) || b === null || typeof b !== 'object' || a === null || typeof a !== 'object' || Array.isArray(a)) return b;
+  const o = Object.assign({}, a);
+  for (const k of Object.keys(b)) o[k] = k in a ? fondi(a[k], b[k]) : b[k];
+  return o;
+}
+
+async function carica(base, missione, proprio) {
   const out = {};
-  await Promise.all(FILE.map(async (f) => { const r = await fetch(base + 'dati/' + f + '.json'); if (!r.ok) throw new Error(f + ': ' + r.status); out[f] = await r.json(); }));
-  const r = await fetch(missione); if (!r.ok) throw new Error('missione: ' + r.status);
-  out.missione = await r.json();
+  const leggi = async (b, f) => { const r = await fetch(b + 'dati/' + f + '.json'); if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); };
+  await Promise.all(FILE.map(async (f) => {
+    out[f] = await leggi(base, f);
+    // una modalità può avere i suoi regole.json, mezzi.json, testi.json (e gli altri) accanto ai comuni: si fondono sopra
+    if (proprio && proprio.indexOf(f) >= 0) out[f] = fondi(out[f], await leggi(proprio.base, f));
+  }));
+  if (missione) { const r = await fetch(missione); if (!r.ok) throw new Error('missione: ' + r.status); out.missione = await r.json(); }
   return out;
 }
 
-export async function avvia(radice) {
+/**
+ * cfg (facoltativo, per le modalità): {
+ *   propri: ['mezzi','regole','testi'],            file in dati/ della modalità, fusi sopra i comuni (data-base-proprio = cartella della modalità)
+ *   generatore(dati, seme, scelte) -> missione,     missione costruita dal seme (sempre nuova, sempre risolvibile)
+ *   nuovoSeme(mem, dati) -> numero,                 scelta del seme (evita i casi uguali ai recenti)
+ *   inizio(ctx),                                    pannello iniziale della modalità al posto di quello di prova (ctx: ui, H, T, dati, seme, stato, rigenera(seme))
+ *   dopoCreazione(sim, scelte), dialogo(sim, id, ui, fine), titolo }
+ */
+export async function avvia(radice, cfg) {
+  cfg = cfg || {};
   const base = radice.getAttribute('data-base') || './';
-  const D = await carica(base, radice.getAttribute('data-missione') || base + 'dati/missione-prova.json');
+  const proprio = cfg.propri ? Object.assign(cfg.propri.slice(), { base: radice.getAttribute('data-base-proprio') || './' }) : null;
+  const D = await carica(base, cfg.generatore ? null : (radice.getAttribute('data-missione') || base + 'dati/missione-prova.json'), proprio);
   const T = D.testi, R = D.regole;
   const mem = creaMemoria('motore-castelli.');
   const mondo = costruisciMondo(D.mondo, D.superfici, R);
   const dati = { mondo, superfici: D.superfici, mezzi: D.mezzi, regole: R, meteo: D.meteo, testi: T, missione: D.missione };
+  const crea = (s) => { if (cfg.generatore) { dati.missione = cfg.generatore(dati, s >>> 0, scelte); } return dati.missione; };
+  let scelte = {};
   const senzaWebgl = !haWebGL();
   const ridottoSistema = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const S = Object.assign({ ridotto: ridottoSistema, assistita: false, fov: R.camera.fov, grande: false, tempoX: 1 }, mem.leggi('impostazioni', {}));
   const salva = () => mem.scrivi('impostazioni', S);
   const audio = creaAudio(D.audio, mem);
 
+  const nuovo = () => (cfg.nuovoSeme ? cfg.nuovoSeme(mem, dati) : nuovoSeme(dati.missione.id, D.meteo, R, mem));
   let sim = null, rend = null, mini = null, cont = true, inGioco = false, pausa = false, ultimo = 0, tempoTot = 0, seme = 0, modalita = 'con-aiuto', cinture = false;
   let ui = null, com = null, qual = null, vistaMappa = false;
 
   const H = {
     bott: null, moltiplicatori: R.tempo.moltiplicatori, comandiDati: D.comandi,
-    inizia: (o) => { modalita = o.modalita; cinture = o.cinture; ui.chiudiPannello(); partenza(seme || nuovoSeme(D.missione.id, D.meteo, R, mem), modalita); },
+    inizia: (o) => { modalita = o.modalita; cinture = o.cinture; scelte = o.scelte || {}; ui.chiudiPannello(); partenza(seme || nuovo(), modalita); },
     riprendi: () => { ui.chiudiPannello(); pausa = false; sim.pausa = false; },
     esci: () => { ui.chiudiPannello(); if (sim) sim.annulla(); },
-    riprovaStesso: () => { ui.chiudiPannello(); partenza(seme, modalita); },
-    nuovoCaso: () => { ui.chiudiPannello(); partenza(nuovoSeme(D.missione.id, D.meteo, R, mem), modalita); },
+    riprovaStesso: () => { ui.chiudiPannello(); if (cfg.inizio) { crea(seme); cfg.inizio(ctx()); } else partenza(seme, modalita); },
+    nuovoCaso: () => { ui.chiudiPannello(); if (cfg.inizio) { seme = nuovo(); crea(seme); ui.chiudiPannello(); cfg.inizio(ctx()); } else partenza(nuovo(), modalita); },
     riprovaAiuto: () => { ui.chiudiPannello(); modalita = 'con-aiuto'; partenza(seme, 'con-aiuto'); },
     rispondi: (id, k) => { const parl = T.radio.risposte[k].parlato; ui.radioLog(T.radio.squadra, parl); ui.sottotitolo(T.radio.squadra, parl, 4); audio.radio(parl); sim.rispondiRadio(id, k); ui.radioChiudi(); },
     sirena: () => { if (sim && sim.alternaSirena()) audio.avvia(); }, lampeggiante: () => { if (sim) sim.alternaLampeggiante(); },
@@ -90,7 +115,11 @@ export async function avvia(radice) {
 
   async function partenza(s, mod) {
     seme = s >>> 0; modalita = mod; pausa = false; inGioco = false;
+    crea(seme);
     sim = new Simulazione(dati, { seme, modalita: mod, qualita: qual.dati(), assistita: S.assistita, tempoX: S.tempoX, memoria: mem, cinture: true });
+    if (cfg.dopoCreazione) cfg.dopoCreazione(sim, scelte);
+    sim.su('dialogo', (e) => { if (cfg.dialogo) cfg.dialogo(sim, e.id, ui, () => { ui.chiudiPannello(); sim.completaDialogo(); }); else sim.completaDialogo(); });
+    sim.su('errore', () => audio.effetto('urto'));
     sim.su('radio', (e) => {
       const m = e.msg, testo = m.chiamato + ' da ' + m.chiamante + ', ' + m.corpo;
       ui.radioLog(T.radio.sala, testo); ui.sottotitolo(T.radio.sala, testo, 9); ui.annuncia(T.radio.sala + ': ' + m.corpo, 8); audio.radio(testo); ui.radioRisposte(e.id);
@@ -109,6 +138,7 @@ export async function avvia(radice) {
     ui.ref.radioPanel.hidden = true; ui.ref.radioLog.textContent = '';
     sim.avvia();
     ui.mostraGioco(true); ui.annuncia(T.aiuto.vai_a.replace('{dest}', sim.obiettivi[0].testo_hud), 6);
+    if (cfg.titolo) radice.setAttribute('data-servizio', String(seme));
     audio.avvia(); inGioco = true; ultimo = performance.now();
   }
   const sostituisciT = (t, v) => String(t).replace(/\{(\w+)\}/g, (m, k) => (v[k] !== undefined ? v[k] : m));
@@ -134,12 +164,13 @@ export async function avvia(radice) {
     if (rend && sim) { rend.disegna(dt, tempoTot); if (mini) mini.disegna(); if (vistaMappa) mini2(); }
   }
 
-  window.motoreCastelli = { get sim() { return sim; }, get vista() { return rend && rend.tipo; }, get qualita() { return qual.livello; }, ui, partenza, H, mem, dati, get rend() { return rend; } };
-  seme = nuovoSeme(D.missione.id, D.meteo, R, mem);
+  window.motoreCastelli = { get sim() { return sim; }, get vista() { return rend && rend.tipo; }, get qualita() { return qual.livello; }, ui, partenza, H, mem, dati, get rend() { return rend; }, get seme() { return seme; } };
+  const ctx = () => ({ ui, H, T, dati, seme, stato: { senzaWebgl }, mem, rigenera: (s) => { seme = s >>> 0; crea(seme); if (sim) { sim = new Simulazione(dati, { seme, modalita: 'con-aiuto', qualita: qual.dati(), cinture: false }); } return dati.missione; } });
+  if (cfg.generatore) { seme = nuovo(); crea(seme); } else seme = nuovoSeme(D.missione.id, D.meteo, R, mem);
   // il primo disegno serve già a mostrare la scena dietro il pannello di inizio
   sim = new Simulazione(dati, { seme, modalita: 'con-aiuto', qualita: qual.dati(), cinture: false });
   await creaScena();
-  ui.inizio({ senzaWebgl });
+  if (cfg.inizio) cfg.inizio(ctx()); else ui.inizio({ senzaWebgl });
   radice.setAttribute('data-pronto', '1');
   requestAnimationFrame((t) => { ultimo = t; ciclo(t); });
 }

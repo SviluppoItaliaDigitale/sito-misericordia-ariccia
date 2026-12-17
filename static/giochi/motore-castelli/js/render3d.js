@@ -4,6 +4,7 @@
 
 import * as THREE from '../vendor/three.module.min.js';
 import { creaVeicolo3d } from './veicolo3d.js';
+import { creaPersona, animaPersona } from './persone3d.js';
 import { clamp, lerp } from './util.js';
 
 const col = (c) => new THREE.Color(c);
@@ -19,6 +20,15 @@ export function creaRender3d(canvas, sim, opz) {
   const cielo = col(luce.cielo);
   scena.background = cielo.clone().lerp(col('#a8b0b8'), meteo.pioggia || meteo.neve || meteo.nebbia_m > 100 ? 0.5 : 0);
   scena.fog = new THREE.Fog(scena.background, 30, 400);
+  // cielo: cupola con gradiente dall'orizzonte (colore della nebbia) allo zenit, più il disco del sole; segue la camera
+  const cupola = new THREE.Mesh((() => {
+    const geo = new THREE.SphereGeometry(700, 20, 12), p = geo.attributes.position, cl = new Float32Array(p.count * 3), zen = col(luce.cielo).multiplyScalar(0.72), oriz = scena.background.clone();
+    for (let i = 0; i < p.count; i++) { const t = Math.pow(Math.max(0, p.getY(i) / 700), 0.55), c = oriz.clone().lerp(zen, t); cl[i * 3] = c.r; cl[i * 3 + 1] = c.g; cl[i * 3 + 2] = c.b; }
+    geo.setAttribute('color', new THREE.BufferAttribute(cl, 3)); return geo;
+  })(), new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
+  cupola.renderOrder = -2; scena.add(cupola);
+  const disco = new THREE.Mesh(new THREE.CircleGeometry(24, 18), new THREE.MeshBasicMaterial({ color: col(luce.colore_sole), fog: false, depthWrite: false, transparent: true, opacity: luce.fari ? 0 : 0.85 }));
+  disco.renderOrder = -1; scena.add(disco);
   const hemi = new THREE.HemisphereLight(col('#dfe8f5'), col('#6a7058'), 0.85 * luce.luce * (0.6 + 0.4 * meteo.luce));
   scena.add(hemi);
   const sole = new THREE.DirectionalLight(col(luce.colore_sole), 1.0 * luce.luce * meteo.luce);
@@ -43,7 +53,7 @@ export function creaRender3d(canvas, sim, opz) {
   }
   // ---- laghi
   for (const l of M.laghi) {
-    const me = new THREE.Mesh(new THREE.CircleGeometry(l.r, 40), new THREE.MeshLambertMaterial({ color: '#3d86ad', transparent: true, opacity: 0.85 }));
+    const me = new THREE.Mesh(new THREE.CircleGeometry(l.r, 40), new THREE.MeshPhongMaterial({ color: col('#3d86ad').lerp(col(luce.cielo), 0.35), specular: col('#dfeaf2'), shininess: 120, transparent: true, opacity: 0.9 }));
     me.rotation.x = -Math.PI / 2; me.position.set(l.x, l.livello + 0.05, l.z); scena.add(me);
   }
   // ---- strade: nastri sudivisi ogni 12 m che seguono il terreno
@@ -66,23 +76,40 @@ export function creaRender3d(canvas, sim, opz) {
   }
   // ---- case e alberi istanziati
   const nCase = M.case.length, nAlb = M.alberi.length;
-  const iCase = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ color: '#ffffff' }), Math.max(1, nCase));
+  const facciata = (() => { // facciata di centro storico: intonaco chiaro, finestre con cornice e persiane, portone
+    const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+    g.fillStyle = '#fbf8f1'; g.fillRect(0, 0, 128, 128);
+    for (let riga = 0; riga < 2; riga++) for (let colo = 0; colo < 3; colo++) {
+      const x = 14 + colo * 38, y = 14 + riga * 48;
+      g.fillStyle = '#e8e1d2'; g.fillRect(x - 3, y - 3, 26, 36); g.fillStyle = '#26384a'; g.fillRect(x, y, 20, 30);
+      g.fillStyle = '#6e5a3c'; g.fillRect(x - 8, y, 6, 30); g.fillRect(x + 22, y, 6, 30); g.fillStyle = '#9fb7c9'; g.fillRect(x + 2, y + 2, 7, 12);
+    }
+    g.fillStyle = '#e8e1d2'; g.fillRect(0, 112, 128, 16);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 2; return t;
+  })();
+  const iCase = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ color: '#ffffff', map: facciata }), Math.max(1, nCase));
   const iTetto = new THREE.InstancedMesh(new THREE.ConeGeometry(0.75, 1, 4), new THREE.MeshLambertMaterial({ color: '#ffffff' }), Math.max(1, nCase));
   { const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
     M.case.forEach((h, i) => {
-      q.setFromAxisAngle(up, h.rot); p.set(h.x, h.y + h.h / 2, h.z); s.set(h.w, h.h, h.p); m4.compose(p, q, s); iCase.setMatrixAt(i, m4); iCase.setColorAt(i, col(h.colore));
+      q.setFromAxisAngle(up, h.rot);
+      // la casa poggia sul punto più basso dei quattro angoli (e scende un po' sotto terra): sui pendii non resta sospesa
+      let yMin = h.y; for (const [ax, az] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const lx = ax * h.w / 2, lz = az * h.p / 2, wx = h.x + lx * Math.cos(h.rot) + lz * Math.sin(h.rot), wz = h.z - lx * Math.sin(h.rot) + lz * Math.cos(h.rot); yMin = Math.min(yMin, M.altezza(wx, wz)); }
+      const base = yMin - 0.4, alt = h.y + h.h - base;
+      p.set(h.x, base + alt / 2, h.z); s.set(h.w, alt, h.p); m4.compose(p, q, s); iCase.setMatrixAt(i, m4); iCase.setColorAt(i, col(h.colore));
       const q2 = q.clone().multiply(new THREE.Quaternion().setFromAxisAngle(up, Math.PI / 4)); p.set(h.x, h.y + h.h + 1.1, h.z); s.set(h.w * 1.38, 2.2, h.p * 1.38); m4.compose(p, q2, s); iTetto.setMatrixAt(i, m4); iTetto.setColorAt(i, col(h.tetto));
     }); }
   scena.add(iCase, iTetto);
-  const iChioma = new THREE.InstancedMesh(new THREE.ConeGeometry(1.5, 5, 7), new THREE.MeshLambertMaterial({ color: '#ffffff' }), Math.max(1, nAlb));
+  // alberi: pini (cono) quando k è alto, castagni e altre latifoglie (chioma tondeggiante a facce piatte) altrimenti
+  const pini = M.alberi.filter((t) => t.k >= 0.5), lat = M.alberi.filter((t) => t.k < 0.5);
+  const iChioma = new THREE.InstancedMesh(new THREE.ConeGeometry(1.5, 5, 7), new THREE.MeshLambertMaterial({ color: '#ffffff' }), Math.max(1, pini.length));
+  const geoLat = new THREE.IcosahedronGeometry(2.1, 0); geoLat.scale(1, 0.85, 1);
+  const iLat = new THREE.InstancedMesh(geoLat, new THREE.MeshLambertMaterial({ color: '#ffffff', flatShading: true }), Math.max(1, lat.length));
   const iTronco = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.2, 0.28, 1.6, 6), new THREE.MeshLambertMaterial({ color: '#5a4630' }), Math.max(1, nAlb));
-  { const m4 = new THREE.Matrix4();
-    M.alberi.forEach((t, i) => {
-      m4.compose(new THREE.Vector3(t.x, t.y + 3.3 * t.s, t.z), new THREE.Quaternion(), new THREE.Vector3(t.s, t.s, t.s)); iChioma.setMatrixAt(i, m4);
-      iChioma.setColorAt(i, col('#3f7036').lerp(col('#5c8a3e'), t.k));
-      m4.compose(new THREE.Vector3(t.x, t.y + 0.8 * t.s, t.z), new THREE.Quaternion(), new THREE.Vector3(t.s, t.s, t.s)); iTronco.setMatrixAt(i, m4);
-    }); }
-  scena.add(iChioma, iTronco);
+  { const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v1 = new THREE.Vector3(), v2 = new THREE.Vector3();
+    pini.forEach((t, i) => { m4.compose(v1.set(t.x, t.y + 3.3 * t.s, t.z), q, v2.set(t.s, t.s, t.s)); iChioma.setMatrixAt(i, m4); iChioma.setColorAt(i, col('#2f5f34').lerp(col('#3f7036'), t.k)); });
+    lat.forEach((t, i) => { m4.compose(v1.set(t.x, t.y + 3.4 * t.s, t.z), q, v2.set(t.s * 1.15, t.s, t.s * 1.15)); iLat.setMatrixAt(i, m4); iLat.setColorAt(i, col('#5b8a37').lerp(col('#8a9a3a'), t.k * 1.4)); });
+    M.alberi.forEach((t, i) => { m4.compose(v1.set(t.x, t.y + 0.8 * t.s, t.z), q, v2.set(t.s, t.s, t.s)); iTronco.setMatrixAt(i, m4); }); }
+  scena.add(iChioma, iLat, iTronco);
 
   // ---- elementi della scena: strisce, dossi, fermate, semafori, coni, barriere, marcatori
   const dinamici = new THREE.Group(); scena.add(dinamici);
@@ -112,7 +139,13 @@ export function creaRender3d(canvas, sim, opz) {
   // ---- mezzo del giocatore, traffico, pedoni
   const mio = creaVeicolo3d(sim.mezzo, sim.mezzo.sagoma, null); scena.add(mio.gruppo);
   const agenti = new Map(), pedoni = new Map();
-  const GPED = new THREE.CapsuleGeometry(0.22, 0.9, 3, 6), MPED = ['#c2453a', '#2e6fa8', '#d9b43a', '#4a8a52', '#8a5aa0'].map((c) => new THREE.MeshLambertMaterial({ color: c }));
+  const GIACCHE = ['#c2453a', '#2e6fa8', '#d9b43a', '#4a8a52', '#8a5aa0', '#7a7f86'];
+  // persone da prendere in carico e personale del reparto: figure vere dalla scheda del servizio
+  const gente = [];
+  for (const o of sim.obiettivi) if (o.persona) {
+    const pp = o.persona, fig = creaPersona({ id: pp.id || 0, pose: pp.pose, giacca: pp.giacca, fluo: pp.fluo, alt: pp.alt }), nx = Math.cos(o.punto.psi), nz = -Math.sin(o.punto.psi);
+    fig.position.set(o.punto.x + nx * 4.2, M.altezza(o.punto.x + nx * 4.2, o.punto.z + nz * 4.2), o.punto.z + nz * 4.2); fig.rotation.y = Math.atan2(-nx, -nz); scena.add(fig); gente.push([o, fig]);
+  }
 
   // ---- precipitazioni
   let prec = null;
@@ -132,9 +165,9 @@ export function creaRender3d(canvas, sim, opz) {
     rend.setPixelRatio(Math.min(window.devicePixelRatio || 1, L.pixel_max));
     rend.shadowMap.enabled = !!L.ombre; sole.castShadow = !!L.ombre;
     const nc = Math.floor(nCase * L.oggetti), na = Math.floor(nAlb * L.oggetti);
-    iCase.count = nc; iTetto.count = nc; iChioma.count = na; iTronco.count = na;
+    iCase.count = nc; iTetto.count = nc; iChioma.count = Math.floor(pini.length * L.oggetti); iLat.count = Math.floor(lat.length * L.oggetti); iTronco.count = na;
     iCase.castShadow = iTetto.castShadow = !!L.ombre;
-    cam.far = L.vista_m; cam.updateProjectionMatrix();
+    cam.far = L.vista_m; cam.updateProjectionMatrix(); cupola.scale.setScalar(L.vista_m * 0.97 / 700); disco.scale.setScalar(L.vista_m / 700);
     const nebb = meteo.nebbia_m > 0 ? Math.min(meteo.nebbia_m, L.vista_m) : L.vista_m * 0.95;
     scena.fog.near = nebb * 0.1; scena.fog.far = nebb;
     creaPrec(Math.floor(L.precipitazioni)); ridimensiona();
@@ -166,10 +199,12 @@ export function creaRender3d(canvas, sim, opz) {
     const vp = new Set();
     for (const p of sim.traffico.pedoni) {
       vp.add(p.id);
-      const o = ensure(pedoni, p.id, () => { const me = new THREE.Mesh(GPED, MPED[p.id % MPED.length]); return { gruppo: me }; });
-      o.gruppo.position.set(p.x, M.altezza(p.x, p.z) + 0.9, p.z);
+      const o = ensure(pedoni, p.id, () => ({ gruppo: creaPersona({ id: p.id, pose: 'cammina', giacca: GIACCHE[p.id % GIACCHE.length], alt: 1.55 + (p.id % 5) * 0.06 }) }));
+      o.gruppo.position.set(p.x, M.altezza(p.x, p.z), p.z); if (p.dx !== undefined) o.gruppo.rotation.y = Math.atan2(p.dx, p.dz); animaPersona(o.gruppo, t + p.id, 1);
     }
     for (const [id, o] of pedoni) if (!vp.has(id)) { scena.remove(o.gruppo); pedoni.delete(id); }
+    for (const [o, fig] of gente) fig.visible = !(o.fatto && o.azione === 'carico');
+    cupola.position.set(v.x, 0, v.z); { const dd = (q.L ? q.L.vista_m : 400) * 0.9; disco.position.set(v.x + luce.sole[0] * dd, luce.sole[1] * dd, v.z + luce.sole[2] * dd); } disco.lookAt(cam.position);
     // semafori e marcatore dell'obiettivo
     for (const [s, lam] of lampade) { const st = sim.traffico.statoSegnale(s); lam.material.color.set(st === 'verde' ? '#00aa44' : st === 'giallo' ? '#e8b800' : '#d03030'); }
     const ob = sim.obiettivi[sim.iObj];

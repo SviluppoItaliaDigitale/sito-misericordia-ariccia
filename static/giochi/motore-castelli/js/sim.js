@@ -197,9 +197,19 @@ export class Simulazione {
   azione() {
     const o = this.obiettivi[this.iObj];
     if (!o || this.inCorso || this.finita || !this.vicinoObiettivo()) return false;
+    // obiettivo con passi da scegliere (es. fissare la carrozzina, consegnare al reparto): il tempo e il mezzo restano fermi finché il gioco chiama completaDialogo()
+    if (o.dialogo && !o._dialogoFatto) { this.inCorso = { t: 0, durata: 1e9, obj: o, attesa: true }; this.emetti('dialogo', { id: o.dialogo, obiettivo: o }); return true; }
     this.inCorso = { t: 0, durata: o.durata_s || 2, obj: o };
     return true;
   }
+  /** Chiusura del dialogo di un obiettivo: poi parte l'azione vera (durata dell'obiettivo). */
+  completaDialogo() {
+    const c = this.inCorso;
+    if (!c || !c.attesa) return;
+    c.obj._dialogoFatto = true; c.attesa = false; c.t = 0; c.durata = c.obj.durata_s || 2;
+  }
+  /** Errore del giocatore deciso dal gioco (non dalla fisica): entra nel punteggio e nel riepilogo con la sua spiegazione. */
+  errore(tipo, info) { annota(this.reg, tipo, this.R, this.tempoUtile, info); this.emetti('errore', { tipo, info }); }
   vicinoObiettivo() {
     const o = this.obiettivi[this.iObj], v = this.v;
     return !!o && dist(v.x, v.z, o.punto.x, o.punto.z) <= o.raggio && Math.abs(v.vel) < 1.0;
@@ -274,6 +284,7 @@ export class Simulazione {
         const U = this.R.punteggio;
         const tipo = vrel >= U.urto_forte_ms ? 'urto_forte' : vrel >= U.urto_lieve_ms ? 'urto_lieve' : null;
         if (tipo) this._evento('urto', { forza: vrel, tipo, x: v.x, z: v.z }, tipo);
+        if (tipo === 'urto_forte' && this.R.fallimenti.urti_forti_max) { this._urtiForti = (this._urtiForti || 0) + 1; if (this._urtiForti >= this.R.fallimenti.urti_forti_max) this._fallimento('urti'); }
         v.bump = Math.max(v.bump, Math.min(6, vrel));
       }
     }
@@ -355,6 +366,8 @@ export class Simulazione {
     if (v.fermoAcqua) { this._tAcq = (this._tAcq || 0) + h; if (this._tAcq > 2.5 && R.fallimenti.acqua) this._fallimento('acqua'); } else this._tAcq = 0;
     for (const z of this.zone) if (z.tipo === 'fumo' && R.fallimenti.fumo && dist(v.x, v.z, z.p.x, z.p.z) < z.raggio * 0.7) this._fallimento('fumo');
     if (this.regoleModalita.cronometro && this.tempoUtile > this.limite && R.fallimenti.tempo) this._fallimento('tempo');
+    // ritenuta mancante (barella o carrozzina non fissata): alla prima frenata decisa o al primo dosso il servizio si ferma per un controllo
+    if (this.flag.ritenuta_mancante && v.aBordo && (v.accLong < -3.2 || v.bump > 1.6) && this._puo('ritenuta', 3)) this._fallimento('ritenuta');
   }
 
   _fallimento(causa) {
@@ -369,6 +382,7 @@ export class Simulazione {
     if (!this._puo('ripristino', 3)) return;
     v.x = s.x; v.z = s.z; v.psi = s.psi; v.vel = 0; v.latVel = 0; v.sterzo = 0; v.rischio = 0; v.ribaltato = false; v.fermoAcqua = false; v.inAcqua = false;
     this.comfort.disagio = 0; this.comfort.interrotto = false; this._tRib = 0; this._tAcq = 0;
+    if (causa === 'ritenuta') this.flag.ritenuta_mancante = false;
     this.spiegazioni.push({ causa, t: this.tempoUtile });
     this.emetti('ripristino', { causa });
     this.emetti('spiegazione', { causa });

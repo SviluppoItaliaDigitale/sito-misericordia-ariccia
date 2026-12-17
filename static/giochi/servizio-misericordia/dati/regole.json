@@ -1,0 +1,50 @@
+{
+ "_nota": "Regole della modalità Servizio: sovrascrivono quelle comuni. Le soglie di comfort e il peso del tempo sono regole di gioco dichiarate, non dati clinici né limiti di legge.",
+ "modalita": {
+  "con-aiuto": {
+   "sconfitta": false,
+   "cronometro": false,
+   "sirena": true,
+   "suggerimento": true
+  },
+  "libera": {
+   "sconfitta": true,
+   "cronometro": true,
+   "sirena": true,
+   "suggerimento": false
+  }
+ },
+ "punteggio": {
+  "pesi": {
+   "tempo": 0.3,
+   "pulizia": 0.3,
+   "comfort": 0.25,
+   "azioni": 0.15
+  },
+  "pulizia": {
+   "attrezzatura_mancante": 6,
+   "ritenuta_mancante": 10,
+   "consegna_corridoio": 10,
+   "persona_non_avvisata": 3,
+   "cintura_passeggero_omessa": 8,
+   "ricevuta_omessa": 2,
+   "carburante_ignorato": 6,
+   "pedana_ignorata": 8,
+   "dae_ignorato": 8
+  },
+  "medaglie": {
+   "oro_pulizia_min": 95,
+   "minimo_pulizia": 40,
+   "minimo_comfort": 40
+  }
+ },
+ "fallimenti": {
+  "ribaltamento": true,
+  "acqua": true,
+  "fumo": false,
+  "tempo": true,
+  "comfort": true,
+  "pedone": true,
+  "urti_forti_max": 3
+ }
+}

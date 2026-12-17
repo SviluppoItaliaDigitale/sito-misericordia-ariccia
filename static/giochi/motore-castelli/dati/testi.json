@@ -225,6 +225,14 @@
    "perche": "",
    "fonte": "",
    "ricorda": ""
+  },
+  "urti": {
+   "esito": "Servizio interrotto. Dopo tre urti forti il mezzo va controllato e il servizio passa a un altro equipaggio.",
+   "momento": "Minuto {tempo}, vicino a {luogo}: terzo urto forte.",
+   "diverso": "Tenere la distanza, rallentare agli incroci e nelle strade strette.",
+   "perche": "Con una persona a bordo ogni urto è un rischio; dopo un urto il mezzo si ferma e si controlla.",
+   "fonte": "Regola di gioco dichiarata",
+   "ricorda": "Meglio arrivare un minuto dopo che urtare."
   }
  },
  "chiusura": {

@@ -37,7 +37,10 @@ export function creaUI(radice, T, H) {
   ref.bAzione.hidden = true;
   ref.pulsanti = el('div', { classe: 'mc-pulsanti' }, [ref.bAzione, ref.bRadio, ref.bSirena, ref.bLamp, ref.bMappa, ref.bVista, ref.bPausa]);
   ref.guida = el('div', { classe: 'mc-guida', hidden: '' });
-  ref.invito = el('div', { classe: 'mc-invito', testo: T.ruota_telefono });
+  ref.invito = el('div', { classe: 'mc-invito', hidden: '' }); // avviso piccolo: sparisce da solo dopo 4 s, oppure col tasto di chiusura
+  { const chiudi = el('button', { type: 'button', classe: 'mc-invito-x', 'aria-label': 'Chiudi l\u2019avviso', testo: '\u00d7' }); chiudi.addEventListener('click', () => { ref.invito.hidden = true; });
+    ref.invito.append(el('span', { testo: T.ruota_telefono }), chiudi); }
+  const stretto = () => !!(window.matchMedia && window.matchMedia('(max-width: 700px)').matches);
   ref.touch = el('div', { classe: 'mc-touch', 'aria-hidden': 'true' });
   for (const k of ['acc', 'freno', 'sx', 'dx']) {
     const b = el('button', { type: 'button', classe: 'mc-tp mc-tp-' + k, 'aria-label': { acc: 'Accelera', freno: 'Freno', sx: 'Sinistra', dx: 'Destra' }[k], testo: { acc: '▲', freno: '■', sx: '◀', dx: '▶' }[k] });
@@ -76,9 +79,22 @@ export function creaUI(radice, T, H) {
       const b = bottone(T.radio.risposte[k].pulsante, () => H.rispondi(msgId, k), 'btn mc-btn-radio');
       ref.radioBtn.appendChild(b);
     }
-    ref.radioPanel.hidden = false;
+    // su telefono stretto il pannello resta chiuso (non copre i comandi): si apre col pulsante Radio, che segnala la risposta attesa
+    if (stretto()) { ref.bRadio.classList.add('mc-attesa'); } else ref.radioPanel.hidden = false;
   }
-  function radioChiudi() { ref.radioBtn.textContent = ''; }
+  function radioChiudi() { ref.radioBtn.textContent = ''; ref.bRadio.classList.remove('mc-attesa'); if (stretto()) ref.radioPanel.hidden = true; }
+
+  // ---- errori spiegati: per ogni tipo di errore registrato, se il gioco ha il testo (T.errori), esito, momento, che cosa fare di diverso, perché con la fonte, da ricordare
+  function errori(r) {
+    const E = T.errori; if (!E) return null;
+    const visti = {}, blocchi = [];
+    for (const ev of r.eventi) {
+      const d = E[ev.tipo]; if (!d || visti[ev.tipo]) continue; visti[ev.tipo] = 1;
+      blocchi.push(el('li', { classe: 'mc-errore' }, [el('strong', { testo: d.esito }), p(sostituisci(d.momento || '', { tempo: mmss(ev.t), luogo: r.luogo })), p(U.che_fare + ': ' + d.diverso), p(U.perche + ': ' + d.perche + (d.fonte ? ' (' + d.fonte + ')' : '')), p(U.da_ricordare + ': ' + d.ricorda)]));
+    }
+    if (!blocchi.length) return null;
+    return el('section', { classe: 'mc-fine-sez' }, [el('h3', { testo: U.da_rivedere || 'Da rivedere' }), el('ul', { classe: 'mc-errori' }, blocchi)]);
+  }
 
   // ---- fine missione
   function fine(r) {
@@ -92,6 +108,7 @@ export function creaUI(radice, T, H) {
       el('section', { classe: 'mc-fine-sez' }, [el('h3', { testo: U.voci }), voci,
         p(U.medaglia + ': ' + T.medaglie[ps.medaglia] + (ps.comportamento.length ? ' - ' + ps.comportamento.map((c) => T.medaglie_comportamento[c]).join(', ') : '')),
         p(U.record + ': ' + r.record.migliore)]),
+      errori(r),
       p(T.chiusura.comune, 'mc-nota'), p(T.guida_reale_breve, 'mc-nota')
     ]);
     pannello(r.vinta ? T.titolo_prova : U.spiega_titolo, corpo,
@@ -162,5 +179,5 @@ export function creaUI(radice, T, H) {
     if (ref.tSub > 0) { ref.tSub -= dt; if (ref.tSub <= 0) ref.sottotitoli.hidden = true; }
   }
 
-  return { ref, pannello, chiudiPannello, inizio, pausa, impostazioni, fine, annuncia, sottotitolo, aggiorna, radioLog, radioRisposte, radioChiudi, registro, aperto: () => !!aperto, mostraGioco(on) { ref.hud.hidden = ref.pulsanti.hidden = ref.bassa.hidden = !on; } };
+  return { el, p, bottone, ref, pannello, chiudiPannello, inizio, pausa, impostazioni, fine, annuncia, sottotitolo, aggiorna, radioLog, radioRisposte, radioChiudi, registro, aperto: () => !!aperto, mostraGioco(on) { ref.hud.hidden = ref.pulsanti.hidden = ref.bassa.hidden = !on; if (on && !ref.invitoVisto) { ref.invitoVisto = true; ref.invito.hidden = false; setTimeout(() => { ref.invito.hidden = true; }, 4000); } } };
 }
