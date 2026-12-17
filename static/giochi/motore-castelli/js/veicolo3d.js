@@ -135,7 +135,16 @@ function creaConProfilo(m, sagoma) {
       const th = Math.atan2(0.08 * H, 0.1 * Ln), st = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.55), new THREE.MeshLambertMaterial({ map: ts, transparent: true }));
       st.position.set(0, 0.06 + H * 0.56 + 0.015, (0.95 - 0.5) * Ln); st.rotation.x = th - Math.PI / 2; g.add(st);
     }
-    const p = new THREE.Mesh(new THREE.BoxGeometry(W * 0.9, H * 0.5, 0.04), new THREE.MeshLambertMaterial({ color: L.base })); p.position.set(0, 0.1 + H * 0.5, -Ln * 0.5 - 0.005); g.add(p);
+    // ante posteriori: stesse fasce della fiancata e stella della vita (fascia arancione e simbolo di soccorso vanno anche dietro: DM 9/9/2008, p. 2.2-2.3, sul modello del DM 553/1987)
+    const v0 = 0.06, v1 = 0.94, cr = document.createElement('canvas'); cr.width = cr.height = 256; const gr2 = cr.getContext('2d');
+    gr2.fillStyle = L.base || '#ffffff'; gr2.fillRect(0, 0, 256, 256);
+    const yPx = (v) => 256 * (1 - (v - v0) / (v1 - v0));
+    for (const f of (L.fasce || [])) { const a = yPx(Math.min(f.y1, v1)), b = yPx(Math.max(f.y0, v0)); gr2.fillStyle = f.colore; gr2.fillRect(0, a, 256, b - a); }
+    if (L.stella) { gr2.save(); gr2.translate(128, yPx(0.76)); gr2.fillStyle = L.stella.colore; for (let k = 0; k < 3; k++) { gr2.save(); gr2.rotate(k * Math.PI / 3); gr2.fillRect(-6, -38, 12, 76); gr2.restore(); } gr2.restore(); }
+    gr2.fillStyle = 'rgba(0,0,0,0.35)'; gr2.fillRect(127, 0, 2, 256); // fessura fra le due ante
+    const tr = new THREE.CanvasTexture(cr); tr.colorSpace = THREE.SRGBColorSpace;
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.92, H * (v1 - v0)), new THREE.MeshLambertMaterial({ map: tr, emissive: '#ffffff', emissiveMap: tr, emissiveIntensity: 0.35 }));
+    p.position.set(0, 0.06 + H * (v0 + v1) / 2, -Ln * 0.5 - 0.012); p.rotation.y = Math.PI; g.add(p);
   }
   if (m.pedana) { // pedana posteriore: piano ribassato con rampa, simbolo della sedia a rotelle sul portellone
     const rampa = new THREE.Mesh(new THREE.BoxGeometry(W * 0.74, 0.05, 0.62), new THREE.MeshLambertMaterial({ color: '#9aa2a8' })); rampa.position.set(0, 0.36, -Ln * 0.5 - 0.3); rampa.rotation.x = 0.12; g.add(rampa);
