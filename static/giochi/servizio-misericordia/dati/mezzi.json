@@ -163,7 +163,7 @@
   {
    "id": "berlingo",
    "famiglia": "berlingo",
-   "nome": "Citroën Berlingo grigio topo con pedana",
+   "nome": "Citroën Berlingo color caffè con pedana (servizi sociali)",
    "sagoma": "monovolume",
    "luci_blu": true,
    "pedana": true,
@@ -182,25 +182,44 @@
    "guado_max_m": 0.2,
    "trazione": "anteriore",
    "livrea": {
-    "base": "#8f9397",
-    "tetto": "#8f9397",
+    "base": "#a89c8a",
+    "tetto": "#a89c8a",
     "paraurti": "#3b3d40",
     "porte": [
      0.4,
      0.62
     ],
-    "fasce": [
+    "strisce": [
      {
-      "y0": 0.4,
-      "y1": 0.44,
-      "colore": "#FCEB0C"
+      "u": 0.33,
+      "larg": 0.012,
+      "colore": "#1f6fc0",
+      "y0": 0.2,
+      "y1": 0.88,
+      "inclina": -0.35
      },
      {
-      "y0": 0.44,
-      "y1": 0.48,
-      "colore": "#003F85"
+      "u": 0.342,
+      "larg": 0.045,
+      "colore": "#f2d43a",
+      "y0": 0.2,
+      "y1": 0.88,
+      "inclina": -0.35
+     },
+     {
+      "u": 0.387,
+      "larg": 0.012,
+      "colore": "#1f6fc0",
+      "y0": 0.2,
+      "y1": 0.88,
+      "inclina": -0.35
      }
-    ]
+    ],
+    "retro": {
+     "testo": "MISERICORDIA DI ARICCIA",
+     "colore": "#1f8fd8",
+     "v": 0.27
+    }
    }
   },
   {
