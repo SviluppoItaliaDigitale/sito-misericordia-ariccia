@@ -1,0 +1,45 @@
+{
+  "data": "2026-12-25",
+  "titolo": "La Parola della festa",
+  "giorno_liturgico": "Natale del Signore (Messa del giorno)",
+  "opera": {
+    "autore": "Guido Reni",
+    "titolo": "L'adorazione dei pastori",
+    "anno": "1640 circa",
+    "luogo": "National Gallery, Londra",
+    "licenza": "Pubblico dominio",
+    "fonte": "https://commons.wikimedia.org/wiki/File:The_Adoration_of_the_Shepherds_by_Guido_Reni.jpg",
+    "illustra": "Vangelo, Gv 1,1-18",
+    "scena": "Maria e Giuseppe vegliano il Bambino nella mangiatoia, mentre i pastori si avvicinano e gli angeli cantano la gloria di Dio."
+  },
+  "pagine": [
+    {
+      "lettura": "Prima lettura",
+      "fonte_lettura": "Dal libro del profeta Isaia",
+      "riferimento": "Is 52,7",
+      "versetto": "Come sono belli sui monti i piedi del messaggero che annuncia la pace, del messaggero di buone notizie che annuncia la salvezza, che dice a Sion: Regna il tuo Dio.",
+      "evidenza": "annuncia la pace"
+    },
+    {
+      "lettura": "Vangelo",
+      "fonte_lettura": "Dal Vangelo secondo Giovanni",
+      "riferimento": "Gv 1,4-5",
+      "versetto": "In lui era la vita e la vita era la luce degli uomini; la luce splende nelle tenebre e le tenebre non l'hanno vinta.",
+      "evidenza": "la luce splende nelle tenebre"
+    },
+    {
+      "lettura": "Vangelo",
+      "fonte_lettura": "Dal Vangelo secondo Giovanni",
+      "riferimento": "Gv 1,14",
+      "versetto": "E il Verbo si fece carne e venne ad abitare in mezzo a noi.",
+      "evidenza": "venne ad abitare in mezzo a noi"
+    }
+  ],
+  "parole_papi": {
+    "testo": "Nel bambino Gesù, Dio dà al mondo una vita nuova: la sua, per tutti. Non un’idea risolutiva per ogni problema, ma una storia d’amore che ci coinvolge. (…) Mentre l’uomo vuole diventare Dio per dominare sul prossimo, Dio vuole diventare uomo per liberarci da ogni schiavitù.",
+    "fonte": "Leone XIV - Omelia nella Santa Messa della Notte, 24 dicembre 2025"
+  },
+  "testo_social": "Oggi è Natale: Dio sceglie di nascere piccolo e di abitare in mezzo a noi. Quella luce splende ancora nelle nostre notti e ci chiama a farci vicini a chi è solo, a chi soffre, a chi ha bisogno di una mano. È ciò che proviamo a fare ogni giorno con il nostro servizio. Buon Natale!",
+  "preparata_da": "Alessandro Cuollo, 2026-12-18",
+  "traduzione": "CEI 2008 (chiesacattolica.it)"
+}
