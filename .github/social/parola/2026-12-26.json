@@ -1,0 +1,45 @@
+{
+  "data": "2026-12-26",
+  "titolo": "La Parola della festa",
+  "giorno_liturgico": "Santo Stefano, primo martire",
+  "opera": {
+    "autore": "Apollonio de' Bonfratelli",
+    "titolo": "Iniziale E istoriata dal Messale Colonna: il martirio di santo Stefano",
+    "anno": "1532 circa",
+    "luogo": "Cleveland Museum of Art",
+    "licenza": "CC0 (pubblico dominio)",
+    "fonte": "https://clevelandart.org/art/1985.140",
+    "illustra": "Prima lettura, At 7,54-60",
+    "scena": "Stefano viene lapidato fuori dalla città mentre prega; nei nastri dell'iniziale si legge la sua preghiera: «Signore, non imputare loro questo peccato»."
+  },
+  "pagine": [
+    {
+      "lettura": "Prima lettura",
+      "fonte_lettura": "Dagli Atti degli Apostoli",
+      "riferimento": "At 7,55-56",
+      "versetto": "Ma egli, pieno di Spirito Santo, fissando il cielo, vide la gloria di Dio e Gesù che stava alla destra di Dio e disse: Ecco, contemplo i cieli aperti e il Figlio dell'uomo che sta alla destra di Dio.",
+      "evidenza": "contemplo i cieli aperti"
+    },
+    {
+      "lettura": "Prima lettura",
+      "fonte_lettura": "Dagli Atti degli Apostoli",
+      "riferimento": "At 7,60",
+      "versetto": "Poi piegò le ginocchia e gridò a gran voce: Signore, non imputare loro questo peccato.",
+      "evidenza": "non imputare loro questo peccato"
+    },
+    {
+      "lettura": "Vangelo",
+      "fonte_lettura": "Dal Vangelo secondo Matteo",
+      "riferimento": "Mt 10,19-20",
+      "versetto": "Non siete voi a parlare, ma è lo Spirito del Padre vostro che parla in voi.",
+      "evidenza": "lo Spirito del Padre vostro"
+    }
+  ],
+  "parole_papi": {
+    "testo": "Il martirio è nascita al cielo: uno sguardo di fede, infatti, persino nella morte non vede più soltanto il buio. (…) Tutto ciò che Stefano fa e dice ripresenta l’amore divino apparso in Gesù, la Luce brillata nelle nostre tenebre.",
+    "fonte": "Leone XIV - Angelus, 26 dicembre 2025"
+  },
+  "testo_social": "Il giorno dopo il Natale la Chiesa ricorda Stefano, il primo martire: fissa lo sguardo sul cielo e, mentre lo colpiscono, prega per chi lo uccide. Una luce che nemmeno il buio vince. È la stessa che cerchiamo di portare nel servizio di ogni giorno, accanto a chi ha bisogno, con gratuità e senza giudicare. Buona festa!",
+  "preparata_da": "Alessandro Cuollo, 2026-12-19",
+  "traduzione": "CEI 2008 (chiesacattolica.it)"
+}

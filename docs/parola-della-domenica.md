@@ -179,6 +179,18 @@ essere pronto entro la mattina presto del suo giorno):
 
 ## Se qualcosa va storto
 
+- **Una fonte che non risponde non ferma il lavoro: si cerca altrove (Alessandro, 19/12/2026).** Se
+  Wikimedia Commons risponde 429 o non si apre (il 19/12/2026 per oltre 40 minuti, con il ritentativo
+  automatico di `opera.py` fermo a 10 minuti per volta), non si aspetta e non si salta l'opera: si passa
+  subito a un'altra fonte di pubblico dominio o CC0 con API aperte e si controlla la licenza sulla sua
+  pagina. Provate e funzionanti il 19/12/2026: Art Institute of Chicago (`api.artic.edu/api/v1/artworks/search`,
+  immagini su `www.artic.edu/iiif/2/ID/full/843,/0/default.jpg`; la larghezza 1600 è bloccata), Metropolitan
+  Museum (`collectionapi.metmuseum.org/public/collection/v1.1/search?...&isPublicDomain=true`, poi `/v1/objects/ID`),
+  Cleveland Museum of Art (`openaccess-api.clevelandart.org/api/artworks/?q=...&cc0=1&has_image=1`; per Santo Stefano
+  la miniatura di Bonfratelli). Vale anche per le letture e i Papi: se una fonte è guasta si prova la
+  successiva (CEI, poi Evangelizo) e si dice nel riepilogo. Resta valido: l'opera intera, senza timbri, con
+  autore vero e scena riconoscibile; uno schizzo o un'opera con timbro del museo non va bene, si cambia.
+
 - Le fonti delle letture hanno errori passeggeri: il feed Evangelizo risponde a volte 403
   senza testo (circa una richiesta su dieci) e la pagina CEI a volte chiude la connessione.
   `letture.py` e `liturgia_cei.py` riprovano da soli fino a cinque volte, con attese di 3, 6, 12
