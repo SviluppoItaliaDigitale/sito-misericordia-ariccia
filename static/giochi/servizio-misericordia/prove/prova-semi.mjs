@@ -32,8 +32,8 @@ for (let i = 0; i < N; i++) {
   if (m.tempo_previsto_s < m.lunghezza_m / 9 * 1.3) falli('seme ' + seme + ': tempo ' + m.tempo_previsto_s + ' s per ' + m.lunghezza_m + ' m');
   // nessun uso di nomi vietati nei testi della sala radio
   const testo = JSON.stringify(m.messaggi);
-  if (/118|codice (rosso|giallo|verde)|chiudo\.? ?cambio|sirena/i.test(testo.replace(/chiudo\./g, ''))) falli('seme ' + seme + ': parole vietate nei messaggi radio');
-  for (const k of Object.keys(m.messaggi)) { const c = m.messaggi[k].corpo; if (!/cambio\.$/i.test(c)) falli('seme ' + seme + ': messaggio ' + k + ' non finisce con «cambio»'); }
+  if (/118|codice (rosso|giallo|verde)|chiudo\.? ?passo|cambio\b|sirena/i.test(testo.replace(/chiudo\./g, ''))) falli('seme ' + seme + ': parole vietate nei messaggi radio');
+  for (const k of Object.keys(m.messaggi)) { const c = m.messaggi[k].corpo; if (!/passo\.$/i.test(c)) falli('seme ' + seme + ': messaggio ' + k + ' non finisce con «passo»'); }
   if (m.meteo.ora === 'notte') falli('seme ' + seme + ': servizio programmato di notte');
   const hh = +m.scheda.ora.slice(0, 2); if ((m.meteo.ora === 'tramonto') !== (hh >= 16 && m.scheda.ora >= '16:30')) falli('seme ' + seme + ': ora ' + m.scheda.ora + ' non coerente con la luce ' + m.meteo.ora);
   meteo[m.meteo.meteo + '/' + m.meteo.ora] = (meteo[m.meteo.meteo + '/' + m.meteo.ora] || 0) + 1;

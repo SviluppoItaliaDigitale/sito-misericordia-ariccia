@@ -113,14 +113,14 @@ export function generaServizio(dati, seme, scelte) {
   azioni.push('rientro');
   const fraseOst = (s) => s.ostacoli.map((o) => ({ 'scalini': 'ingresso con scalini', 'portone-lontano': 'portone a circa 80 metri dal punto in cui si ferma il mezzo', 'doppia-fila': 'auto ferma davanti al portone: fermarsi poco prima', 'persona-non-pronta': 'la persona ha bisogno di qualche minuto per prepararsi' }[o])).join('; ') || 'nessun ostacolo segnalato';
   const aggiornamenti = [
-    'Il reparto ha spostato l\u2019accoglienza: andate al banco indicato nella scheda. Proseguite, cambio.',
-    'Ingresso principale chiuso per lavori: accesso dal lato indicato dai cartelli. Proseguite, cambio.',
-    'Orario di accoglienza posticipato di dieci minuti. Nessuna fretta, cambio.'
+    'Il reparto ha spostato l\u2019accoglienza: andate al banco indicato nella scheda. Proseguite, passo.',
+    'Ingresso principale chiuso per lavori: accesso dal lato indicato dai cartelli. Proseguite, passo.',
+    'Orario di accoglienza posticipato di dieci minuti. Nessuna fretta, passo.'
   ];
-  messaggi.m1 = { chiamato: 'Servizio Uno', chiamante: 'Sala radio', corpo: 'servizio programmato, ' + s1.T.nome.toLowerCase() + '. Ritiro: ' + dove(s1.A) + ', alle ' + ora + '. Destinazione: ' + dove(s1.B) + '. Mezzo assegnato: ' + mezzo.nome.replace(/ \(livrea provvisoria\)/, '') + '. Cambio.', attesa: 'ricevuto', chiusura: 'Ricevuto Servizio Uno, buon lavoro, chiudo.' };
+  messaggi.m1 = { chiamato: 'Servizio Uno', chiamante: 'Sala radio', corpo: 'servizio programmato, ' + s1.T.nome.toLowerCase() + '. Ritiro: ' + dove(s1.A) + ', alle ' + ora + '. Destinazione: ' + dove(s1.B) + '. Mezzo assegnato: ' + mezzo.nome.replace(/ \(livrea provvisoria\)/, '') + '. Passo.', attesa: 'ricevuto', chiusura: 'Ricevuto Servizio Uno, buon lavoro, chiudo.' };
   messaggi.m2 = { chiamato: 'Servizio Uno', chiamante: 'Sala radio', corpo: r.scegli(aggiornamenti), attesa: 'ricevuto', chiusura: 'Ricevuto, chiudo.' };
-  messaggi.m3 = { chiamato: 'Servizio Uno', chiamante: 'Sala radio', corpo: 'secondo servizio al rientro: ' + s2.T.nome.toLowerCase() + '. Ritiro: ' + dove(s2.A) + '. Destinazione: ' + dove(s2.B) + '. Stesso mezzo. Cambio.', attesa: 'ricevuto', chiusura: 'Ricevuto Servizio Uno, chiudo.' };
-  messaggi.m4 = { chiamato: 'Servizio Uno', chiamante: 'Sala radio', corpo: 'servizi conclusi, rientrate alla sede. Cambio.', attesa: 'in_movimento', chiusura: 'Ricevuto, buon rientro, chiudo.' };
+  messaggi.m3 = { chiamato: 'Servizio Uno', chiamante: 'Sala radio', corpo: 'secondo servizio al rientro: ' + s2.T.nome.toLowerCase() + '. Ritiro: ' + dove(s2.A) + '. Destinazione: ' + dove(s2.B) + '. Stesso mezzo. Passo.', attesa: 'ricevuto', chiusura: 'Ricevuto Servizio Uno, chiudo.' };
+  messaggi.m4 = { chiamato: 'Servizio Uno', chiamante: 'Sala radio', corpo: 'servizi conclusi, rientrate alla sede. Passo.', attesa: 'in_movimento', chiusura: 'Ricevuto, buon rientro, chiudo.' };
   eventi.push({ id: 'e1', quando: { tipo: 'inizio' }, azioni: [{ tipo: 'radio', msg: 'm1' }] });
   eventi.push({ id: 'e2', quando: { tipo: 'obiettivo_completato', id: 'prelievo1' }, azioni: [{ tipo: 'radio', msg: 'm2' }] });
   eventi.push({ id: 'e3', quando: { tipo: 'obiettivo_completato', id: 'consegna1' }, azioni: [{ tipo: 'radio', msg: 'm3' }] });

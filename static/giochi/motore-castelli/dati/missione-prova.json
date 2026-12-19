@@ -44,14 +44,14 @@
   "m-inizio": {
    "chiamato": "Servizio Uno",
    "chiamante": "Sala radio",
-   "corpo": "PROVA. Servizio di prova: ritirare la persona in [via di prova] e portarla al presidio [PROVA]. Mezzo assegnato, cambio.",
+   "corpo": "PROVA. Servizio di prova: ritirare la persona in [via di prova] e portarla al presidio [PROVA]. Mezzo assegnato, passo.",
    "attesa": "ricevuto",
    "chiusura": "Ricevuto Servizio Uno, buon lavoro, chiudo."
   },
   "m-aggiornamento": {
    "chiamato": "Servizio Uno",
    "chiamante": "Sala radio",
-   "corpo": "PROVA. Ingresso principale chiuso per lavori, accesso dal lato [PROVA]. Proseguite, cambio.",
+   "corpo": "PROVA. Ingresso principale chiuso per lavori, accesso dal lato [PROVA]. Proseguite, passo.",
    "attesa": "ricevuto",
    "chiusura": "Ricevuto, chiudo."
   }
