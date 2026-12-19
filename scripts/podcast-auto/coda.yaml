@@ -320,7 +320,10 @@ puntate:
   fonti:
   - content/news/2026-12-01-primo-soccorso-freddo.md
   parole: []
-  stato: da-fare
+  stato: programmata
+  file: content/podcast/2026-12-19-ipotermia-congelamento.md
+  data: '2026-12-19'
+  social_data: '2026-12-26'
 - id: monossido
   tema: primo-soccorso
   titolo: 'Monossido di carbonio: il pericolo che non si sente'
@@ -337,7 +340,7 @@ puntate:
   stato: da-fare
 - id: batterie-calamite
   tema: primo-soccorso
-  titolo: 'Batterie a bottone e calamite'
+  titolo: Batterie a bottone e calamite
   fonti:
   - content/news/2026-12-11-primo-soccorso-batterie.md
   parole: []
