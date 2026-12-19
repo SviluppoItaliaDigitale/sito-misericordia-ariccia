@@ -340,7 +340,10 @@ puntate:
   fonti:
   - content/news/2026-12-08-primo-soccorso-asma.md
   parole: []
-  stato: da-fare
+  stato: programmata
+  file: content/podcast/2026-12-19-crisi-asma.md
+  data: '2026-12-19'
+  social_data: '2027-01-02'
 - id: batterie-calamite
   tema: primo-soccorso
   titolo: Batterie a bottone e calamite
