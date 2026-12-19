@@ -330,7 +330,10 @@ puntate:
   fonti:
   - content/news/2026-12-04-primo-soccorso-monossido.md
   parole: []
-  stato: da-fare
+  stato: programmata
+  file: content/podcast/2026-12-19-monossido.md
+  data: '2026-12-19'
+  social_data: '2026-12-30'
 - id: crisi-asma
   tema: primo-soccorso
   titolo: 'Crisi d''asma: che cosa fare'
