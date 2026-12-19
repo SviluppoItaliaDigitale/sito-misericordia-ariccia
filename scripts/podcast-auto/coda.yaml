@@ -314,3 +314,48 @@ puntate:
   file: content/podcast/2026-11-29-fratture-distorsioni.md
   data: '2026-11-29'
   social_data: '2026-12-23'
+- id: ipotermia-congelamento
+  tema: primo-soccorso
+  titolo: 'Ipotermia e congelamento: che cosa fare'
+  fonti:
+  - content/news/2026-12-01-primo-soccorso-freddo.md
+  parole: []
+  stato: programmata
+  file: content/podcast/2026-12-19-ipotermia-congelamento.md
+  data: '2026-12-19'
+  social_data: '2026-12-26'
+- id: monossido
+  tema: primo-soccorso
+  titolo: 'Monossido di carbonio: il pericolo che non si sente'
+  fonti:
+  - content/news/2026-12-04-primo-soccorso-monossido.md
+  parole: []
+  stato: da-fare
+- id: crisi-asma
+  tema: primo-soccorso
+  titolo: 'Crisi d''asma: che cosa fare'
+  fonti:
+  - content/news/2026-12-08-primo-soccorso-asma.md
+  parole: []
+  stato: da-fare
+- id: batterie-calamite
+  tema: primo-soccorso
+  titolo: Batterie a bottone e calamite
+  fonti:
+  - content/news/2026-12-11-primo-soccorso-batterie.md
+  parole: []
+  stato: da-fare
+- id: cadute-anziani
+  tema: primo-soccorso
+  titolo: 'Se un anziano cade: che cosa fare'
+  fonti:
+  - content/news/2026-12-15-primo-soccorso-cadute-anziani.md
+  parole: []
+  stato: da-fare
+- id: botti-capodanno
+  tema: primo-soccorso
+  titolo: 'Botti di Capodanno: prevenzione e primo soccorso'
+  fonti:
+  - content/news/2026-12-18-primo-soccorso-botti.md
+  parole: []
+  stato: da-fare
