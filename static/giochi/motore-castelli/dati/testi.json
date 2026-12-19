@@ -101,35 +101,35 @@
   "risposte": {
    "avanti": {
     "pulsante": "Avanti, Sala radio",
-    "parlato": "Avanti Sala radio, Servizio Uno, cambio."
+    "parlato": "Avanti Sala radio, Servizio Uno, passo."
    },
    "ricevuto": {
     "pulsante": "Ricevuto",
-    "parlato": "Ricevuto, cambio."
+    "parlato": "Ricevuto, passo."
    },
    "in_movimento": {
     "pulsante": "In movimento",
-    "parlato": "In movimento, cambio."
+    "parlato": "In movimento, passo."
    },
    "sul_posto": {
     "pulsante": "Sul posto",
-    "parlato": "Sul posto, cambio."
+    "parlato": "Sul posto, passo."
    },
    "rifornimento": {
     "pulsante": "Chiedo rifornimento",
-    "parlato": "Chiedo rifornimento, cambio."
+    "parlato": "Chiedo rifornimento, passo."
    },
    "non_idoneo": {
     "pulsante": "Mezzo non idoneo, chiedo supporto",
-    "parlato": "Mezzo non idoneo, chiedo supporto, cambio."
+    "parlato": "Mezzo non idoneo, chiedo supporto, passo."
    },
    "concluso": {
     "pulsante": "Intervento concluso, squadra libera",
-    "parlato": "Intervento concluso, squadra libera, cambio."
+    "parlato": "Intervento concluso, squadra libera, passo."
    },
    "ripetere": {
     "pulsante": "Ripetere, prego",
-    "parlato": "Ripetere, prego, cambio."
+    "parlato": "Ripetere, prego, passo."
    }
   },
   "nessun_messaggio": "Nessun messaggio dalla Sala radio.",

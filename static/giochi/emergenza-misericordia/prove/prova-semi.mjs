@@ -37,7 +37,7 @@ for (let i = 0; i < N; i++) {
   if (m.urgenza.rientro !== false) falli('seme ' + seme + ': rientro con urgenza');
   const testo = JSON.stringify(m.messaggi);
   if (/ARES|118|diagnos|ferit|sangue|morto|incoscien/i.test(testo)) falli('seme ' + seme + ': parole vietate nei messaggi radio');
-  for (const k of Object.keys(m.messaggi)) { const c = m.messaggi[k].corpo; if (/\. [a-zàèéìòù]/.test(c)) falli('seme ' + seme + ': messaggio ' + k + ' con minuscola dopo il punto: ' + c); if (!/cambio\.$/i.test(c)) falli('seme ' + seme + ': messaggio ' + k + ' non finisce con «cambio»'); if (m.messaggi[k].chiamante !== 'Centrale operativa (simulata)') falli('seme ' + seme + ': chiamante non dichiarato simulato'); }
+  for (const k of Object.keys(m.messaggi)) { const c = m.messaggi[k].corpo; if (/\. [a-zàèéìòù]/.test(c)) falli('seme ' + seme + ': messaggio ' + k + ' con minuscola dopo il punto: ' + c); if (!/passo\.$/i.test(c)) falli('seme ' + seme + ': messaggio ' + k + ' non finisce con «passo»'); if (m.messaggi[k].chiamante !== 'Centrale operativa (simulata)') falli('seme ' + seme + ': chiamante non dichiarato simulato'); }
   ore[m.meteo.ora] = (ore[m.meteo.ora] || 0) + 1; mezzi[m.mezzo] = (mezzi[m.mezzo] || 0) + 1;
   const f = firma(m);
   if (firme.slice(-5).indexOf(f) >= 0) falli('seme ' + seme + ': turno uguale a uno dei 5 precedenti');

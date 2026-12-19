@@ -33,35 +33,35 @@
   "risposte": {
    "avanti": {
     "pulsante": "Avanti, Centrale",
-    "parlato": "Avanti Centrale, Ambulanza Uno, cambio."
+    "parlato": "Avanti Centrale, Ambulanza Uno, passo."
    },
    "ricevuto": {
     "pulsante": "Ricevuto",
-    "parlato": "Ricevuto, cambio."
+    "parlato": "Ricevuto, passo."
    },
    "in_movimento": {
     "pulsante": "In movimento",
-    "parlato": "In movimento, cambio."
+    "parlato": "In movimento, passo."
    },
    "sul_posto": {
     "pulsante": "Sul posto",
-    "parlato": "Sul posto, cambio."
+    "parlato": "Sul posto, passo."
    },
    "rifornimento": {
     "pulsante": "Persona a bordo",
-    "parlato": "Persona a bordo, cambio."
+    "parlato": "Persona a bordo, passo."
    },
    "non_idoneo": {
     "pulsante": "Problema sul posto, chiedo indicazioni",
-    "parlato": "Problema sul posto, chiedo indicazioni, cambio."
+    "parlato": "Problema sul posto, chiedo indicazioni, passo."
    },
    "concluso": {
     "pulsante": "Persona consegnata, mezzo libero",
-    "parlato": "Persona consegnata, mezzo libero, cambio."
+    "parlato": "Persona consegnata, mezzo libero, passo."
    },
    "ripetere": {
     "pulsante": "Ripetere, prego",
-    "parlato": "Ripetere, prego, cambio."
+    "parlato": "Ripetere, prego, passo."
    }
   }
  },

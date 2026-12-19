@@ -58,7 +58,7 @@ export function generaEmergenza(dati, seme) {
   const mt = scegliMeteo(dati.meteo, seme, null);
   const obiettivi = [], messaggi = {}, eventi = [], azioni = [], urgenza = {};
   const raggio = 16;
-  const fraseMiss = (m) => 'missione ' + NUMERI[+m.k - 1] + ', codice di invio ' + m.codice + ': ' + m.luogo + '. Persona che ha chiesto soccorso. Cambio.';
+  const fraseMiss = (m) => 'missione ' + NUMERI[+m.k - 1] + ', codice di invio ' + m.codice + ': ' + m.luogo + '. Persona che ha chiesto soccorso. Passo.';
   for (const m of mis) {
     if (m.k === '2' && mA) {
       obiettivi.push({ id: 'annullata', tipo: 'sosta', punto: mA.punto.id, raggio, azione: 'carico', durata_s: 3, testo_hud: 'Missione due, codice di invio ' + mA.codice + ': ' + mA.luogo.split(' (')[0], passeggero_dopo: false, risposta_attesa: 'sul_posto', dialogo: 'annullata' });
@@ -71,12 +71,12 @@ export function generaEmergenza(dati, seme) {
   }
   obiettivi.push({ id: 'rientro', tipo: 'sosta', punto: 'sede-misericordia', raggio: 20, azione: 'rientro', durata_s: 2, testo_hud: 'Rientra alla sede, Piazzale Aldo Moro, Ariccia', risposta_attesa: 'concluso' });
   urgenza.rientro = false; azioni.push('rientro');
-  // radio della centrale (simulata): ogni messaggio finisce con «cambio»
+  // radio della centrale (simulata): ogni messaggio finisce con «passo»
   const chi = { chiamato: 'Ambulanza Uno', chiamante: 'Centrale operativa (simulata)' };
   messaggi.m1 = Object.assign({}, chi, { corpo: 'inizio turno con ' + mezzo.nome.replace(/ \(livrea provvisoria\)/, '') + ': ' + fraseMiss(mis[0]), attesa: 'ricevuto', chiusura: 'Ricevuto Ambulanza Uno, chiudo.' });
   eventi.push({ id: 'e1', quando: { tipo: 'inizio' }, azioni: [{ tipo: 'radio', msg: 'm1' }] });
   for (const m of mis) {
-    messaggi['b' + m.k] = Object.assign({}, chi, { corpo: 'quando la persona è a bordo, confermate. Destinazione: pronto soccorso, ' + m.psNome + '. Cambio.', attesa: 'rifornimento', chiusura: 'Ricevuto, chiudo.' });
+    messaggi['b' + m.k] = Object.assign({}, chi, { corpo: 'quando la persona è a bordo, confermate. Destinazione: pronto soccorso, ' + m.psNome + '. Passo.', attesa: 'rifornimento', chiusura: 'Ricevuto, chiudo.' });
     eventi.push({ id: 'eb' + m.k, quando: { tipo: 'obiettivo_completato', id: 'posto' + m.k }, azioni: [{ tipo: 'radio', msg: 'b' + m.k }] });
   }
   // dopo la consegna: la missione successiva arriva via radio, senza rientrare (purché il mezzo sia libero e pronto)
@@ -89,7 +89,7 @@ export function generaEmergenza(dati, seme) {
   }
   messaggi.n3 = Object.assign({}, chi, { corpo: 'ricevuto mezzo libero. Nuova ' + fraseMiss(mis[2]), attesa: 'ricevuto', chiusura: 'Ricevuto, chiudo.' });
   eventi.push({ id: 'en3', quando: { tipo: 'obiettivo_completato', id: 'ps2' }, azioni: [{ tipo: 'radio', msg: 'n3' }] });
-  messaggi.fine = Object.assign({}, chi, { corpo: 'turno concluso, rientrate alla sede a dispositivi spenti. Cambio.', attesa: 'in_movimento', chiusura: 'Ricevuto, buon rientro, chiudo.' });
+  messaggi.fine = Object.assign({}, chi, { corpo: 'turno concluso, rientrate alla sede a dispositivi spenti. Passo.', attesa: 'in_movimento', chiusura: 'Ricevuto, buon rientro, chiudo.' });
   eventi.push({ id: 'efine', quando: { tipo: 'obiettivo_completato', id: 'ps3' }, azioni: [{ tipo: 'radio', msg: 'fine' }] });
   // tempo: stessa formula del motore
   const G = M.grafo, a = mezzo.accesso, ammesso = (e) => (e.tipo === 'bianca' ? (e.stretta ? !!a.stretta : !!a.bianca) : e.tipo === 'vicolo' ? !!a.vicolo : !!a.asfalto);
