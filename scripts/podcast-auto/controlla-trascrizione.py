@@ -54,6 +54,11 @@ VIETATE = [
     # rispettare nell'ordine esatto», regola delle istruzioni letta ad alta voce e obbligo d'ordine
     # che le schede non contengono; «questo per l'ingestione», precisazione che la scheda non fa.
     r"ordine esatto", r"divieti da rispettare", r"questo per l['’ ]?ingestione",
+    # Dal 19/12/2026 (crisi-asma, generazione 1, e rianimazione-bambino del 29/11/2026): «nata nel
+    # 1994», regola delle istruzioni letta ad alta voce (la pagina dice solo «attiva dal 1994», nel
+    # piè di pagina). Dal 19/12/2026 (ipotermia-congelamento, generazione 1): «si parte sempre da
+    # lì» dopo il 112, ordine dei passi che la scheda non dà.
+    r"nata nel 1994", r"si parte (sempre |proprio )?da l[ìi]\b",
 ]
 # Dal 21/11/2026 (puntate ritirate al ricontrollo): parole che le fonti precisano sempre.
 # Se la fonte ha la forma completa e la trascrizione dice la parola senza, è un errore:
