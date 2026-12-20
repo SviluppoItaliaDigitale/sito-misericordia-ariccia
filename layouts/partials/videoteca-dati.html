@@ -45,7 +45,7 @@
   {{- $d := . -}}
   {{- range $d.Params.argomenti -}}
     {{- if eq .revisione "da fare" }}{{ continue }}{{ end -}}
-    {{- $chiave := printf "primo-soccorso-%s" .id -}}
+    {{- $chiave := .file | default (printf "primo-soccorso-%s" .id) -}}
     {{- $src := printf "video/%s.mp4" $chiave -}}
     {{- if or (index $video $chiave) (not (fileExists (printf "static/%s" $src))) }}{{ continue }}{{ end -}}
     {{- $poster := printf "img/video/%s.jpg" $chiave -}}

@@ -128,6 +128,8 @@ RedirectMatch 301 ^/formazione/?$ https://www.misericordia-ariccia.it/servizi/fo
 RedirectMatch 301 ^/telesoccorso/?$ https://www.misericordia-ariccia.it/progetti/
 RedirectMatch 301 ^/servizio-civile-nazionale/?$ https://www.misericordia-ariccia.it/servizio-civile/
 RedirectMatch 301 ^/portale-trasparenza/?$ https://www.misericordia-ariccia.it/trasparenza/
+# Video rifatti con un nome nuovo (i browser tengono i video in cache un mese): il vecchio indirizzo porta al nuovo.
+RedirectMatch 301 ^/video/primo-soccorso-freddo\.(mp4|vtt)$ https://www.misericordia-ariccia.it/video/primo-soccorso-freddo-2.$1
 RedirectMatch 301 ^/i-nostri-progetti/?$ https://www.misericordia-ariccia.it/progetti/
 RedirectMatch 301 ^/informativa-sui-cookie/?$ https://www.misericordia-ariccia.it/privacy/
 RedirectMatch 301 ^/login/?$ https://www.misericordia-ariccia.it/

@@ -233,6 +233,7 @@ argomenti:
       - "Non raddrizzare l'arto e non farlo muovere."
       - "Non spingere dentro l'osso e non mettere il ghiaccio direttamente sulla pelle."
   - id: "freddo"
+    file: "primo-soccorso-freddo-2"
     titolo: "Ipotermia e congelamento"
     motto: "Al caldo, con delicatezza"
     dal: "2026-12-01"
