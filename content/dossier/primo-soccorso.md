@@ -246,7 +246,7 @@ argomenti:
     nonfare:
       - "Niente alcol: fa perdere ancora più calore."
       - "Sul congelamento non strofinare e non scaldare con fuoco o stufe."
-      - "Se non puoi andare subito in ospedale, scalda la parte in **acqua tiepida, tra 37 e 39 gradi**, per circa 30 minuti, ma solo se non rischia di congelarsi di nuovo."
+      - "Se le cure sono lontane, a più di due ore, scalda la parte in **acqua tiepida, tra 37 e 39 gradi**, per circa 30 minuti, ma solo se non rischia di congelarsi di nuovo."
   - id: "monossido"
     titolo: "Monossido di carbonio"
     motto: "Il gas che non si sente"

@@ -237,7 +237,7 @@ argomenti:
     nonfare:
       - "No alcohol: it makes the body lose even more heat."
       - "On frostbite, don't rub and don't warm it with fire or heaters."
-      - "If you can't get to hospital straight away, warm the part in **lukewarm water, 37–39 °C**, for about 30 minutes, but only if it won't freeze again."
+      - "If medical care is more than two hours away, warm the part in **lukewarm water, 37–39 °C**, for about 30 minutes, but only if it won't freeze again."
   - id: "monossido"
     titolo: "Carbon monoxide"
     motto: "The gas you can't detect"

@@ -209,6 +209,10 @@ FORME_SBAGLIATE = [
     (re.compile(r"bambini\s+piccoli[^\n]{0,40}?(?:tecnica|manovre)[^\n]{0,20}?divers|young\s+children[^\n]{0,40}?technique\s+is\s+different", re.I),
      "soffocamento: la tecnica è diversa solo nei lattanti, sotto l'anno di età; dall'anno in su colpi tra le scapole e "
      "compressioni addominali come nell'adulto (IRC 2025, cap. 9, p. 29; corretto il 20/11/2026)"),
+    # Congelamento (19/12/2026): scaldare la parte solo se non rischia di ricongelarsi e se non ritarda le cure
+    # (IFRC, linee guida 2025, «Frostbite», pp. 467-468); la frase secca diceva di scaldarla e basta.
+    (re.compile(r"[Ss]calda\s+con\s+il\s+calore\s+del\s+corpo\s+e\s+vai\s+in\s+ospedale"),
+     "sul congelamento: scaldare solo se la parte non rischia di ricongelarsi e senza ritardare le cure (IFRC 2025, pp. 467-468; 19/12/2026)"),
 ]
 # La prova di queste regole (esempi da segnalare e forme giuste) è scripts/controlli/prova_forme.py.
 # Dove si cercano: sorgenti del sito, sottotitoli e pagine in static/, generatori di video, grafiche e post
@@ -302,6 +306,16 @@ def news_programmate(giorni=14):
 VIDEO_OUT = REPO / "scripts/video-rubrica/out"
 
 
+# File che ripetono una forma sbagliata solo perché trascrivono un audio già pubblicato e da rifare: restano
+# esclusi finché l'audio nuovo non c'è, con la nota di correzione nella pagina. Si tolgono a lavoro finito.
+FORME_ECCEZIONI = {
+    "content/podcast/2026-12-19-ipotermia-congelamento.md":
+        "audio del 19/12/2026 da rifare (coda podcast, voce ipotermia-congelamento); nota di correzione nella pagina",
+    "static/video/primo-soccorso-freddo.vtt":
+        "video rifatto il 20/12/2026 con la scena corretta, in attesa dell'ascolto di Alessandro: poi si copia (copia.sh) e si toglie questa voce",
+}
+
+
 def forme_sbagliate():
     file = [REPO / nome for nome in FILE_TESTI]
     for cartella in CARTELLE_TESTI:
@@ -311,6 +325,7 @@ def forme_sbagliate():
         if not f.is_file() or f.suffix not in ESTENSIONI_TESTI or "node_modules" in f.parts: continue
         # out/ del generatore dei video: file di lavoro non versionati (.gitignore), rifatti a ogni montaggio
         if VIDEO_OUT in f.parents: continue
+        if str(f.relative_to(REPO)) in FORME_ECCEZIONI: continue
         testo = f.read_text(encoding="utf-8", errors="replace")
         for rx, regola in FORME_SBAGLIATE:
             for m in rx.finditer(testo):

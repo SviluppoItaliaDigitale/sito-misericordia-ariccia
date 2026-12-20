@@ -61,6 +61,8 @@ Chiaro.
 
 Scalda con il calore del corpo e vai in ospedale.
 
+> **Correzione del 19 dicembre 2026.** Su questo punto la puntata è incompleta e la stiamo rifacendo. Con il congelamento la prima cosa sono le cure: chiama il 112 o porta la persona in ospedale. Scalda la parte solo se dopo non può congelarsi di nuovo e se non ritardi le cure, mai con fuoco o stufe. Tutti i passaggi sono nella [scheda sul freddo](/news/primo-soccorso-freddo/#congelamento) (linee guida IFRC 2025, «Frostbite», pp. 467-468).
+
 Chi sono i soggetti a rischio?
 
 Diciamo anziani soli, persone senza casa o chi ha bevuto.
