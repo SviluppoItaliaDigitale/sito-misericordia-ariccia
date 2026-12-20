@@ -1,15 +1,15 @@
 ---
-title: "Misericordie d'Italia: una sola famiglia, tante Misericordie"
+title: "128 anni fa, a Pistoia: Misericordie d'Italia, una sola famiglia"
 titoloSeo: "La Confederazione nazionale delle Misericordie d'Italia: che cos'è e perché anche la Misericordia di Ariccia ne fa parte"
-date: 2027-06-07
+date: 2027-09-25
 canale: "misericordia"
 slug: "misericordie-d-italia-una-famiglia"
-description: "Più di 770 Misericordie in tutta Italia, unite nella Confederazione nazionale nata dal congresso di Pistoia del 1899. Che cosa vuol dire, per Ariccia, far parte di questa rete."
-immagine: "/img/news/2027-06-07-misericordie-d-italia-una-famiglia-grafica.jpg"
+description: "Il 24 e 25 settembre 1899, a Pistoia, il primo congresso delle Misericordie: da lì la rete che oggi unisce più di 770 Misericordie. Che cosa vuol dire, per Ariccia, farne parte."
+immagine: "/img/news/2027-09-25-misericordie-d-italia-una-famiglia-grafica.jpg"
 social_testo: |-
-  💛💙 Una sola famiglia, tante Misericordie.
+  💛💙 Il 24 e 25 settembre 1899, a Pistoia, le Misericordie si riunirono per la prima volta tutte insieme. Sono passati 128 anni.
 
-  Ogni Misericordia ha la sua storia, la sua piazza, i suoi volontari. Ma nessuna cammina da sola: in Italia sono più di 770, unite nella Confederazione nazionale delle Misericordie d'Italia, che ha sede a Firenze e nasce dal primo congresso di Pistoia, nel settembre del 1899.
+  Ogni Misericordia ha la sua storia, la sua piazza, i suoi volontari. Ma nessuna cammina da sola: in Italia sono più di 770, unite nella Confederazione nazionale delle Misericordie d'Italia, che ha sede a Firenze ed è nata da quel primo congresso.
 
   Per noi vuol dire la formazione dei volontari, il Servizio Civile, le emergenze e la protezione civile affrontate insieme e un modo di servire che si riconosce dal giallo e dal ciano delle divise, da Firenze ad Ariccia.
 
@@ -28,15 +28,15 @@ italianoSemplice: |
   Insieme le Misericordie aiutano meglio le persone.
 ---
 
-![Grafica della Misericordia di Ariccia, fascia «Misericordie d'Italia»: la sede storica della Misericordia di Firenze, in piazza del Duomo, vista dall'alto con le ambulanze parcheggiate davanti, e la scritta «Una sola famiglia: tante Misericordie. Insieme dal 1899, al servizio di chi ha bisogno. Anche ad Ariccia».](/img/news/2027-06-07-misericordie-d-italia-una-famiglia-grafica.jpg)
+![Grafica della Misericordia di Ariccia, fascia «Misericordie d'Italia»: la sede storica della Misericordia di Firenze, in piazza del Duomo, vista dall'alto con le ambulanze parcheggiate davanti, e la scritta «Una sola famiglia: tante Misericordie. Insieme dal 1899, al servizio di chi ha bisogno. Anche ad Ariccia».](/img/news/2027-09-25-misericordie-d-italia-una-famiglia-grafica.jpg)
 
-Ogni Misericordia ha la sua piazza, il suo campanile, i suoi volontari. La nostra ha le strade di Ariccia e dei Castelli Romani. **Ma nessuna Misericordia cammina da sola.**
+Il **24 e 25 settembre 1899**, 128 anni fa, a Pistoia si tenne il primo congresso delle Misericordie. Ogni Misericordia ha la sua piazza, il suo campanile, i suoi volontari. La nostra ha le strade di Ariccia e dei Castelli Romani. **Ma nessuna Misericordia cammina da sola.**
 
 ## Che cos'è la Confederazione
 
 La **Confederazione nazionale delle Misericordie d'Italia** riunisce **più di 770 Misericordie** in tutta Italia e ha sede a Firenze, la città dove la prima Misericordia è nata nel 1244. Tiene insieme le Misericordie associate e parla a nome di tutte.
 
-È nata da un incontro: il **primo congresso delle Misericordie**, a Pistoia, il **24 e 25 settembre 1899**. Lì confraternite antichissime, abituate a fare ognuna da sé, decisero di unirsi. Te lo abbiamo raccontato in **[Lo sapevi che… Un movimento nazionale nato in due giorni](/news/lo-sapevi-che-28-pistoia-1899-in-due-giorni/)**.
+È nata da quell'incontro di Pistoia. Lì confraternite antichissime, abituate a fare ognuna da sé, decisero di unirsi. Te lo abbiamo raccontato in **[Lo sapevi che… Un movimento nazionale nato in due giorni](/news/lo-sapevi-che-28-pistoia-1899-in-due-giorni/)**.
 
 ## Che cosa vuol dire per noi
 
