@@ -1,0 +1,14 @@
+{
+  "modello": "post-giornata",
+  "lutto": false,
+  "campi": {
+    "giornata": "Prima domenica",
+    "giornata-resto": "\ndi Avvento",
+    "evidenziato": "Aspettare il Natale:",
+    "titolo": "con la porta aperta",
+    "sottotitolo": "Quattro settimane, un gesto di misericordia alla settimana.",
+    "foto": "../../scripts/grafica-brand/opere-misericordia/alkmaar-alloggiare-i-pellegrini.jpg",
+    "foto-posizione": "60% 62%",
+    "foto-alt": "«Alloggiare i pellegrini», pannello del Maestro di Alkmaar (1504)"
+  }
+}

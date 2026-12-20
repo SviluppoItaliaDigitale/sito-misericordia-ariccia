@@ -1,0 +1,14 @@
+{
+  "modello": "post-giornata",
+  "lutto": false,
+  "campi": {
+    "giornata": "San Francesco",
+    "giornata-resto": "\nd'Assisi",
+    "evidenziato": "Pace e fraternità:",
+    "titolo": "una festa per tutti",
+    "sottotitolo": "Dal 2026 è di nuovo festa nazionale.",
+    "foto": "../../static/img/news/assisi-2026-volontari.jpg",
+    "foto-posizione": "40% 50%",
+    "foto-alt": "Volontarie e volontari delle Misericordie cantano davanti alle mura di Assisi"
+  }
+}

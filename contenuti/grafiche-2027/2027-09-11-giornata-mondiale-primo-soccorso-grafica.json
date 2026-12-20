@@ -1,0 +1,14 @@
+{
+  "modello": "post-giornata",
+  "lutto": false,
+  "campi": {
+    "giornata": "Giornata mondiale",
+    "giornata-resto": "\ndel primo soccorso",
+    "evidenziato": "Chi c'è può fare la differenza:",
+    "titolo": "impara i primi gesti con noi",
+    "sottotitolo": "Corsi aperti a tutti: 328 8105399.",
+    "foto": "../../static/img/news/2026-10-25-corso-blsd-pblsd-disostruzione-lezione.jpg",
+    "foto-posizione": "50% 50%",
+    "foto-alt": "Volontarie della Misericordia di Ariccia seguono una lezione in aula davanti allo schermo"
+  }
+}

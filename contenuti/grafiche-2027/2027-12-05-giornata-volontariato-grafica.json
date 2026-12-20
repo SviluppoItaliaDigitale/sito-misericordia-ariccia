@@ -1,0 +1,14 @@
+{
+  "modello": "post-giornata",
+  "lutto": false,
+  "campi": {
+    "giornata": "Giornata internazionale",
+    "giornata-resto": "\ndel volontariato",
+    "evidenziato": "Il tempo regalato:",
+    "titolo": "torna sempre indietro",
+    "sottotitolo": "Grazie a chi c'è. Vuoi unirti a noi? Chiama il 328 8105399.",
+    "foto": "../../static/img/news/camminata-2026-via-sacra-volontarie.jpg",
+    "foto-posizione": "40% 60%",
+    "foto-alt": "Tre volontarie della Misericordia di Ariccia in divisa camminano su un'antica strada lastricata in mezzo al bosco"
+  }
+}

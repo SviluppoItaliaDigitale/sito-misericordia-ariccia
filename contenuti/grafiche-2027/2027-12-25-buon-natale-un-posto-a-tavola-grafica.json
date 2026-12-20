@@ -1,0 +1,14 @@
+{
+  "modello": "post-giornata",
+  "lutto": false,
+  "campi": {
+    "giornata": "Natale",
+    "giornata-resto": "\ndel Signore",
+    "evidenziato": "Buon Natale:",
+    "titolo": "c'è un posto anche per te",
+    "sottotitolo": "Un piatto in più per chi è solo a Natale.",
+    "foto": "../../scripts/grafica-brand/opere-misericordia/alkmaar-dar-da-mangiare.jpg",
+    "foto-posizione": "50% 60%",
+    "foto-alt": "«Dar da mangiare agli affamati», pannello del Maestro di Alkmaar (1504)"
+  }
+}
