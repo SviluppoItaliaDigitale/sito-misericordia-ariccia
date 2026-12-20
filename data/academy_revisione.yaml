@@ -28,7 +28,7 @@ insegnanti:
 nonni-e-caregiver:
   fonti:
     scheda:cadute-anziani: df56374b4135d5e6
-    scheda:freddo: 63a87980327b1b96
+    scheda:freddo: d72bd4430a4f3b7a
     scheda:ictus: babaa1b680cc9e93
     scheda:infarto: 77b12dc4274178d4
     scheda:ipoglicemia: 49d62188fdbddc76
@@ -36,7 +36,7 @@ nonni-e-caregiver:
     scheda:rianimazione: 5924437dcdbca16b
     scheda:svenimento: 1127358e63994b40
   quiz: 23e6c523f770de50
-  rivisto: '2026-12-06'
+  rivisto: '2026-12-20'
 per-tutti:
   fonti:
     scheda:dae: 1e66ae8635e62cc2

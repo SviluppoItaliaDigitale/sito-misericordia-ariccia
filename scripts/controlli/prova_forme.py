@@ -23,6 +23,9 @@ def firma(valore):
 
 
 CASI = [  # (testo, deve essere segnalato)
+    # congelamento (19/12/2026)
+    ("Non strofinare. Scalda con il calore del " + "corpo e vai in ospedale.", True),
+    ("Scalda la parte solo se dopo non può congelarsi di nuovo: con il calore del corpo.", False),
     # Papi e Misericordie (6/12/2026)
     ("«civiltà dell'amore» (Giovanni Paolo II), «premurosa " + "concretezza», «vangelo vissuto» (Benedetto XVI)", True),
     ("«civiltà dell'amore» e «premurosa concretezza» (Giovanni Paolo II), «vangelo vissuto» (Benedetto XVI)", False),

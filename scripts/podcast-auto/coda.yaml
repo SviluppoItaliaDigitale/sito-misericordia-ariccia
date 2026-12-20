@@ -324,6 +324,7 @@ puntate:
   file: content/podcast/2026-12-19-ipotermia-congelamento.md
   data: '2026-12-19'
   social_data: '2026-12-26'
+  nota: 'Da rifare (19/12/2026): sul congelamento l''audio dice di scaldare la parte con il calore del corpo, senza la cautela IFRC 2025 (pp. 467-468). Nuova registrazione con NotebookLM dalla scheda corretta, che sostituisce audio, trascrizione e durata della stessa pagina; poi togliere la nota di correzione e la voce in FORME_ECCEZIONI di controlla_sito.py. Se non è pronta entro il 25/12, spostare social_data.'
 - id: monossido
   tema: primo-soccorso
   titolo: 'Monossido di carbonio: il pericolo che non si sente'
