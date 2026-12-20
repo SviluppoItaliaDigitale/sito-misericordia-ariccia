@@ -1,0 +1,45 @@
+{
+  "data": "2026-12-27",
+  "titolo": "La Parola della festa",
+  "giorno_liturgico": "Santa Famiglia di Gesù, Maria e Giuseppe, festa",
+  "opera": {
+    "autore": "Nicolas Poussin",
+    "titolo": "La Sacra Famiglia sui gradini",
+    "anno": "1648",
+    "luogo": "Cleveland Museum of Art, Cleveland",
+    "licenza": "CC0 (pubblico dominio)",
+    "fonte": "https://clevelandart.org/art/1981.18",
+    "illustra": "Vangelo, Lc 2,22-40",
+    "scena": "Maria con il Bambino in braccio e Giuseppe accanto: Gesù cresce nella sua famiglia, circondato di cura e di affetto."
+  },
+  "pagine": [
+    {
+      "lettura": "Prima lettura",
+      "fonte_lettura": "Dal libro della Genesi",
+      "riferimento": "Gen 15,1",
+      "versetto": "Non temere, Abram. Io sono il tuo scudo; la tua ricompensa sarà molto grande.",
+      "evidenza": "Io sono il tuo scudo"
+    },
+    {
+      "lettura": "Seconda lettura",
+      "fonte_lettura": "Dalla lettera agli Ebrei",
+      "riferimento": "Eb 11,8",
+      "versetto": "Per fede, Abramo, chiamato da Dio, obbedì partendo per un luogo che doveva ricevere in eredità, e partì senza sapere dove andava.",
+      "evidenza": "Per fede, Abramo, chiamato da Dio, obbedì"
+    },
+    {
+      "lettura": "Vangelo",
+      "fonte_lettura": "Dal Vangelo secondo Luca",
+      "riferimento": "Lc 2,40",
+      "versetto": "Il bambino cresceva e si fortificava, pieno di sapienza, e la grazia di Dio era su di lui.",
+      "evidenza": "pieno di sapienza"
+    }
+  ],
+  "parole_papi": {
+    "testo": "La capacità di stupore è un segreto per andare avanti bene in famiglia. Non abituarsi all’ordinarietà delle cose. Sapersi anzitutto stupire di Dio, che ci accompagna. E poi, stupirsi in famiglia.",
+    "fonte": "Francesco - Angelus, 31 dicembre 2023"
+  },
+  "testo_social": "Oggi la Chiesa celebra la Santa Famiglia di Nazaret. Dalla promessa fatta ad Abramo alla crescita del Bambino «pieno di sapienza», la Parola ci mostra una fiducia che passa di generazione in generazione. Una famiglia è il primo luogo in cui si impara a prendersi cura gli uni degli altri, come proviamo a fare ogni giorno con il nostro servizio. Buona festa!",
+  "preparata_da": "Alessandro Cuollo, 2026-12-20",
+  "traduzione": "CEI 2008 (chiesacattolica.it)"
+}
