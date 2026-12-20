@@ -33,7 +33,7 @@ italianoSemplice: |
 
 ## Prima dell'ambulanza c'è qualcuno
 
-Un malore, una caduta, un boccone andato di traverso: quasi sempre accanto alla persona c'è un familiare, un amico, un collega o qualcuno che passava di lì. È quella persona che chiama il 112 e che, nei minuti dell'attesa, può fare molto. Per chi trova una persona che non risponde, le linee guida riassumono tutto in tre passaggi: **controlla, chiama, comprimi il torace**. Poi, appena arriva un defibrillatore, lo si collega e si seguono le sue istruzioni. Sono gesti semplici, se li hai provati almeno una volta.
+Un malore, una caduta, un boccone andato di traverso: quasi sempre accanto alla persona c'è un familiare, un amico, un collega o qualcuno che passava di lì. È quella persona che chiama il 112 e che, nei minuti dell'attesa, può fare molto. Per chi trova una persona che non risponde, le linee guida riassumono tutto in tre passaggi: **controlla, chiama, comprimi il torace**. Controlli se risponde e se respira normalmente, chiami il 112 e, se non respira normalmente (non respira, oppure fa respiri rari e rumorosi), inizi a comprimere il torace; appena arriva un defibrillatore, lo colleghi e segui le sue istruzioni. Se invece respira normalmente, la metti su un fianco, in posizione laterale di sicurezza, e resti con lei fino all'arrivo dei soccorsi. Sono gesti semplici, se li hai provati almeno una volta.
 
 ## Da dove cominciare
 
@@ -45,4 +45,4 @@ Per informazioni e iscrizioni chiama il **[328 8105399](tel:+393288105399)** o i
 
 **In ogni emergenza, chiama sempre il [112](tel:112).**
 
-*Fonti: British Red Cross, [World First Aid Day](https://www.redcross.org.uk/first-aid/world-first-aid-day) (la giornata si tiene il secondo sabato di settembre ed è stata lanciata nel 2000 dalle Società di Croce Rossa e Mezzaluna Rossa); Italian Resuscitation Council, [Linee guida RCP 2025, cap. 4 «Basic Life Support (Adulto)»](https://www.ircouncil.it/wp-content/uploads/2026/02/CAPITOLO_4-BLS-ADULTO.pdf), pp. 5-6 («Controlla, chiama, comprimi il torace»: chiamare subito il 112, iniziare la RCP, collegare il DAE appena disponibile). Informazioni verificate il 20 dicembre 2026.*
+*Fonti: British Red Cross, [World First Aid Day](https://www.redcross.org.uk/first-aid/world-first-aid-day) (la giornata si tiene il secondo sabato di settembre ed è stata lanciata nel 2000 dalle Società di Croce Rossa e Mezzaluna Rossa); Italian Resuscitation Council, [Linee guida RCP 2025, cap. 4 «Basic Life Support (Adulto)»](https://www.ircouncil.it/wp-content/uploads/2026/02/CAPITOLO_4-BLS-ADULTO.pdf), pp. 5-6 («Controlla, chiama, comprimi il torace»: chiamare subito il 112, valutare il respiro, iniziare la RCP se la persona non risponde e non respira normalmente, collegare il DAE appena disponibile). Informazioni verificate il 20 dicembre 2026.*
