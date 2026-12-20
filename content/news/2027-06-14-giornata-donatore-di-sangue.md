@@ -41,7 +41,7 @@ Quel sangue non si compra e non si fabbrica. C'è perché qualcuno, qualche gior
 
 ## I donatori delle Misericordie
 
-Le Misericordie hanno una loro famiglia di donatori: i **Fratres**. Il nome completo è Consociazione nazionale dei gruppi donatori di sangue Fratres delle Misericordie d'Italia. Il loro statuto dice che «trae la propria origine dalla Confederazione nazionale delle Misericordie d'Italia» ed è stata fondata a **Lucca il 19 giugno 1971**. Promuove la donazione «anonima, gratuita, periodica e responsabile» del sangue. Il gruppo Fratres più vicino si cerca sul [sito nazionale dei Fratres](https://www.fratres.it/sedi-locali).
+Le Misericordie hanno una loro famiglia di donatori: i **Fratres**. Il nome completo è Consociazione nazionale dei gruppi donatori di sangue Fratres delle Misericordie d'Italia. Il loro statuto dice che «trae la propria origine dalla Confederazione nazionale delle Misericordie d'Italia» ed è stata fondata a **Lucca il 19 e 20 giugno 1971**. Promuove la donazione «anonima, gratuita, periodica e responsabile» del sangue. Il gruppo Fratres più vicino si cerca sul [sito nazionale dei Fratres](https://www.fratres.it/sedi-locali).
 
 ## Se vuoi donare
 
