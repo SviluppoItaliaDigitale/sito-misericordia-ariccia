@@ -1,0 +1,14 @@
+{
+  "modello": "post-giornata",
+  "lutto": false,
+  "campi": {
+    "giornata": "Giornata mondiale",
+    "giornata-resto": "\ndel donatore di sangue",
+    "evidenziato": "Donare il sangue:",
+    "titolo": "anonimo, gratuito, prezioso",
+    "sottotitolo": "Grazie a chi tende il braccio per chi non conosce. Scopri come e dove donare.",
+    "foto": "../../static/img/storia/sangue-aferesi.jpg",
+    "foto-posizione": "50% 50%",
+    "foto-alt": "Il braccio di un donatore collegato con un tubicino a un separatore cellulare durante una donazione in aferesi"
+  }
+}

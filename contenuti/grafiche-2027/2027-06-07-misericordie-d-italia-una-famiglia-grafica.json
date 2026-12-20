@@ -1,0 +1,12 @@
+{
+  "modello": "post-con-fascia",
+  "campi": {
+    "fascia": "Misericordie d'Italia",
+    "evidenziato": "Una sola famiglia:",
+    "titolo": "tante Misericordie",
+    "sottotitolo": "Insieme dal 1899, al servizio di chi ha bisogno. Anche ad Ariccia.",
+    "foto": "../../static/img/storia/misericordia-firenze-sede.jpg",
+    "foto-posizione": "50% 50%",
+    "foto-alt": "La sede storica della Misericordia di Firenze, in piazza del Duomo, dove le Misericordie sono nate nel 1244"
+  }
+}
