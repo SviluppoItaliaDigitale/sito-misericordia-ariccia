@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- /* Dossier Primo soccorso: schede da front matter "argomenti" (id, titolo, motto,
      riconosci, fare[], nonfare[], opzionali riconosci_tit e dal); il video di ogni scheda è
-     static/video/primo-soccorso-<id>.mp4 e compare appena il file c'è (Alessandro, 7/12/2026: «I video sul
+     static/video/primo-soccorso-<id>.mp4 (o il nome scritto in "file", per un video rifatto: es. "primo-soccorso-freddo-2", perché i browser tengono i video in cache un mese) e compare appena il file c'è (Alessandro, 7/12/2026: «I video sul
      sito devono andare tutti immediatamente online, sui social come da calendario»). "dal" è la data della
      news e del post social: da quel giorno, a mezzanotte italiana, accanto al video compare il link all'articolo. */ -}}
 {{ $en := eq (partial "lingua.html" .) "en" }}
@@ -11,7 +11,7 @@
 {{ $s2 := .Params.serie2_da }}
 {{ $s3 := .Params.serie3_da }}
 {{ $nvideo := 0 }}
-{{ range $arg }}{{ if fileExists (printf "static/video/primo-soccorso-%s.mp4" .id) }}{{ $nvideo = add $nvideo 1 }}{{ end }}{{ end }}
+{{ range $arg }}{{ if fileExists (printf "static/video/%s.mp4" (.file | default (printf "primo-soccorso-%s" .id))) }}{{ $nvideo = add $nvideo 1 }}{{ end }}{{ end }}
 <article class="dossier dossier-ps" data-dossier>
 
   <header class="dsr-cover">
@@ -54,9 +54,10 @@
   <section id="schede" class="ps-schede">
     <div class="container">
       {{ range $i, $a := $arg }}
-      {{ $video := printf "video/primo-soccorso-%s.mp4" $a.id }}
-      {{ $poster := printf "img/video/primo-soccorso-%s.jpg" $a.id }}
-      {{ $posterWebp := printf "img/video/primo-soccorso-%s.webp" $a.id }}
+      {{ $base := $a.file | default (printf "primo-soccorso-%s" $a.id) }}
+      {{ $video := printf "video/%s.mp4" $base }}
+      {{ $poster := printf "img/video/%s.jpg" $base }}
+      {{ $posterWebp := printf "img/video/%s.webp" $base }}
       {{ $articolo := and $a.dal (not ((time.AsTime $a.dal "Europe/Rome").After now)) }}
       {{ if eq $a.id $s2 }}<h2 class="ps-gruppo">{{ cond $en "More emergencies: from newborns to older people" "Altre emergenze: dai neonati agli anziani" }}</h2>{{ end }}
       {{ if eq $a.id $s3 }}<h2 class="ps-gruppo">{{ cond $en "Even more: from the defibrillator to summer emergencies" "Ancora di più: dal defibrillatore alle emergenze d'estate" }}</h2>{{ end }}
@@ -118,8 +119,9 @@
      Data del video: quella della news «primo-soccorso-<id>» se è uscita, altrimenti quella del dossier. */ -}}
 {{- $video := slice -}}
 {{- range $arg -}}
-  {{- $file := printf "video/primo-soccorso-%s.mp4" .id -}}
-  {{- $cop := printf "img/video/primo-soccorso-%s.jpg" .id -}}
+  {{- $base := .file | default (printf "primo-soccorso-%s" .id) -}}
+  {{- $file := printf "video/%s.mp4" $base -}}
+  {{- $cop := printf "img/video/%s.jpg" $base -}}
   {{- if and (fileExists (printf "static/%s" $file)) (fileExists (printf "static/%s" $cop)) -}}
     {{- $data := $.Lastmod.Format "2006-01-02" -}}
     {{- with index (where site.RegularPages "Params.slug" (printf "primo-soccorso-%s" .id)) 0 }}{{ $data = .Date.Format "2006-01-02" }}{{ end -}}

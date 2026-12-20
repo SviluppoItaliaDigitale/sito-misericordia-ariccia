@@ -224,6 +224,7 @@ argomenti:
       - "Don't straighten the limb and don't let them move it."
       - "Don't push the bone back in and don't put ice directly on the skin."
   - id: "freddo"
+    file: "primo-soccorso-freddo-2"
     titolo: "Hypothermia and frostbite"
     motto: "Into the warm, gently"
     dal: "2026-12-01"
