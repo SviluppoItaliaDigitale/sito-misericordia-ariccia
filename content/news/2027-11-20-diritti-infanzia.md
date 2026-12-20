@@ -6,7 +6,7 @@ canale: "informazioni"
 slug: "diritti-infanzia-2027"
 description: "Il 20 novembre 1989 l'ONU adottò a New York la Convenzione sui diritti dell'infanzia, che l'Italia ha ratificato nel 1991. Che cosa possono fare gli adulti per la sicurezza dei più piccoli: il 114 Emergenza infanzia e i gesti di primo soccorso pediatrico."
 immagine: "/img/news/2027-11-20-diritti-infanzia-grafica.jpg"
-social_alt: "Volontarie della Misericordia di Ariccia, di spalle, seguono una lezione in aula davanti allo schermo. Scritta: «Giornata internazionale per i diritti dell'infanzia. Proteggere i più piccoli: un dovere dei grandi. Il primo soccorso per bambini e lattanti si impara: corsi P-BLSD»."
+social_alt: "Volontarie della Misericordia di Ariccia, di spalle, seguono una lezione in aula davanti allo schermo. Scritta: «Giornata internazionale per i diritti dell'infanzia. Proteggere i più piccoli: un dovere dei grandi. Nei nostri corsi si impara il primo soccorso, anche per bambini e lattanti»."
 social_testo: |-
   🧒 Oggi è la Giornata internazionale per i diritti dell'infanzia e dell'adolescenza. Il 20 novembre 1989, a New York, fu adottata alle Nazioni Unite la Convenzione sui diritti del fanciullo; l'Italia l'ha ratificata con la legge 176 del 1991.
 
@@ -27,7 +27,7 @@ italianoSemplice: |
   Se un bambino sta male, chiama il **112**.
 ---
 
-![Grafica della Misericordia di Ariccia, fascia «Giornata internazionale per i diritti dell'infanzia»: volontarie della Misericordia di Ariccia, di spalle, seguono una lezione in aula davanti allo schermo, e la scritta «Proteggere i più piccoli: un dovere dei grandi. Il primo soccorso per bambini e lattanti si impara: corsi P-BLSD».](/img/news/2027-11-20-diritti-infanzia-grafica.jpg)
+![Grafica della Misericordia di Ariccia, fascia «Giornata internazionale per i diritti dell'infanzia»: volontarie della Misericordia di Ariccia, di spalle, seguono una lezione in aula davanti allo schermo, e la scritta «Proteggere i più piccoli: un dovere dei grandi. Nei nostri corsi si impara il primo soccorso, anche per bambini e lattanti».](/img/news/2027-11-20-diritti-infanzia-grafica.jpg)
 
 **Oggi, 20 novembre, è la Giornata internazionale per i diritti dell'infanzia e dell'adolescenza.** In questo giorno, nel 1989, fu adottata a New York, alle Nazioni Unite, la **Convenzione sui diritti del fanciullo**. L'Italia l'ha ratificata con la legge 27 maggio 1991, n. 176.
 

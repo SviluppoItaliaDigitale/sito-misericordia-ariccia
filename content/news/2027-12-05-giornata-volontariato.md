@@ -6,7 +6,7 @@ canale: "misericordia"
 slug: "giornata-volontariato-2027"
 description: "Il 5 dicembre è la Giornata internazionale del volontariato, voluta dall'ONU nel 1985. Il grazie della Misericordia di Ariccia a chi dona il suo tempo e le strade per cominciare: trasporti, ascolto, eventi, formazione."
 immagine: "/img/news/2027-12-05-giornata-volontariato-grafica.jpg"
-social_alt: "Volontarie e volontari della Misericordia di Ariccia, in divisa gialla e blu, in posa in una piazza insieme ai soccorritori di altre associazioni, in divisa rossa e blu. Scritta: «Giornata internazionale del volontariato. Il tempo regalato: torna sempre indietro. Grazie a chi c'è. Vuoi unirti a noi? Chiama il 328 8105399»."
+social_alt: "Tre volontarie della Misericordia di Ariccia in divisa camminano su un'antica strada lastricata nel bosco. Scritta: «Giornata internazionale del volontariato. Il tempo regalato: torna sempre indietro. Grazie a chi c'è. Vuoi unirti a noi? Chiama il 328 8105399»."
 social_testo: |-
   💛💙 Oggi, 5 dicembre, è la Giornata internazionale del volontariato: l'Assemblea generale delle Nazioni Unite la istituì nel 1985 per far conoscere quanto vale il lavoro di chi si offre volontario.
 
@@ -29,7 +29,7 @@ italianoSemplice: |
   Per iscriverti chiama il **328 8105399**.
 ---
 
-![Grafica della Misericordia di Ariccia, fascia «Giornata internazionale del volontariato»: volontarie e volontari della Misericordia di Ariccia, in divisa gialla e blu, in posa in una piazza insieme ai soccorritori di altre associazioni, e la scritta «Il tempo regalato: torna sempre indietro. Grazie a chi c'è. Vuoi unirti a noi? Chiama il 328 8105399».](/img/news/2027-12-05-giornata-volontariato-grafica.jpg)
+![Grafica della Misericordia di Ariccia, fascia «Giornata internazionale del volontariato»: tre volontarie della Misericordia di Ariccia in divisa camminano su un'antica strada lastricata nel bosco, e la scritta «Il tempo regalato: torna sempre indietro. Grazie a chi c'è. Vuoi unirti a noi? Chiama il 328 8105399».](/img/news/2027-12-05-giornata-volontariato-grafica.jpg)
 
 **Oggi, 5 dicembre, è la Giornata internazionale del volontariato.** L'ha voluta l'Assemblea generale delle Nazioni Unite con la risoluzione 40/212 del 17 dicembre 1985, invitando i governi a celebrarla ogni anno per far conoscere il contributo dei volontari e spingere più persone a offrire il loro servizio.
 
