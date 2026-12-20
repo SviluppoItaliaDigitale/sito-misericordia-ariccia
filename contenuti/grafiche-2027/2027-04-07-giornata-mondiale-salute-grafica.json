@@ -1,0 +1,14 @@
+{
+  "modello": "post-giornata",
+  "lutto": false,
+  "campi": {
+    "giornata": "Giornata mondiale",
+    "giornata-resto": "\ndella salute",
+    "evidenziato": "La salute si costruisce:",
+    "titolo": "un passo alla volta",
+    "sottotitolo": "Trasporti, corsi di primo soccorso, ascolto: vicino a casa, ad Ariccia.",
+    "foto": "../../static/img/news/camminata-2026-flora-volontaria.jpg",
+    "foto-posizione": "50% 60%",
+    "foto-alt": "Una volontaria della Misericordia in divisa sul sentiero verso Monte Cavo, accanto a una grande scultura in legno, durante la camminata «Un passo alla volta»"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "modello": "post-giornata",
+  "lutto": false,
+  "campi": {
+    "giornata": "Domenica",
+    "giornata-resto": "\ndi Pasqua",
+    "evidenziato": "Buona Pasqua:",
+    "titolo": "a chi fa festa e a chi è solo",
+    "sottotitolo": "Una telefonata o una visita a chi passa la festa da solo: anche questo è Pasqua.",
+    "foto": "../../static/img/opere/piero-resurrezione.jpg",
+    "foto-posizione": "50% 40%",
+    "foto-alt": "Piero della Francesca, Resurrezione (1463-1465 circa): Cristo esce dal sepolcro reggendo il vessillo, ai suoi piedi i soldati addormentati"
+  }
+}
