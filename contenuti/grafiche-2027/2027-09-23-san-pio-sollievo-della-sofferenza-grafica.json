@@ -1,0 +1,14 @@
+{
+  "modello": "post-giornata",
+  "lutto": false,
+  "campi": {
+    "giornata": "San Pio",
+    "giornata-resto": "\nda Pietrelcina",
+    "evidenziato": "Sollievo per chi soffre:",
+    "titolo": "la carità che si fa cura",
+    "sottotitolo": "Volle un ospedale accanto al suo convento.",
+    "foto": "../../static/img/news/san-pio-statua.jpg",
+    "foto-posizione": "50% 40%",
+    "foto-alt": "La statua in bronzo di San Pio da Pietrelcina con le braccia aperte"
+  }
+}

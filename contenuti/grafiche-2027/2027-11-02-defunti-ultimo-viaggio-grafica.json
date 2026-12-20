@@ -1,0 +1,14 @@
+{
+  "modello": "post-giornata",
+  "lutto": false,
+  "campi": {
+    "giornata": "Commemorazione",
+    "giornata-resto": "\ndei defunti",
+    "evidenziato": "Accanto fino all'ultimo:",
+    "titolo": "e accanto a chi resta",
+    "sottotitolo": "L'ultimo viaggio: un desiderio esaudito, con la famiglia vicina.",
+    "foto": "../../static/img/news/camminata-2026-ambulanza.jpg",
+    "foto-posizione": "62% 50%",
+    "foto-alt": "Un'ambulanza della Misericordia di Ariccia parcheggiata su un prato"
+  }
+}

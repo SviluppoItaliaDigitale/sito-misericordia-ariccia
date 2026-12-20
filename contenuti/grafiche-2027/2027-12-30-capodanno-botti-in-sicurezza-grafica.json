@@ -1,0 +1,14 @@
+{
+  "modello": "post-giornata",
+  "lutto": false,
+  "campi": {
+    "giornata": "Capodanno",
+    "giornata-resto": "\nsicuro",
+    "evidenziato": "Botti e petardi:",
+    "titolo": "mai riaccendere quelli inesplosi",
+    "sottotitolo": "Solo fuochi con marchio CE, lontano da persone e case.",
+    "foto": "../../static/img/news/2026-10-31-halloween-genzano-presidio-sanitario-mezzi.jpg",
+    "foto-posizione": "88% 50%",
+    "foto-alt": "Mezzi di soccorso, tra cui un'ambulanza della Misericordia di Ariccia, in una piazza"
+  }
+}

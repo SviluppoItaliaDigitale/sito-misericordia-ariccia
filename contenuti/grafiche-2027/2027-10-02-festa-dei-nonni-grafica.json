@@ -1,0 +1,14 @@
+{
+  "modello": "post-giornata",
+  "lutto": false,
+  "campi": {
+    "giornata": "Festa nazionale",
+    "giornata-resto": "\ndei nonni",
+    "evidenziato": "Grazie, nonni:",
+    "titolo": "le vostre storie ci fanno crescere",
+    "sottotitolo": "Per chi sta con i nipoti, il primo soccorso si impara anche online.",
+    "foto": "../../static/img/dossier/anziani-anker-il-nonno-racconta.jpg",
+    "foto-posizione": "75% 50%",
+    "foto-alt": "Albert Anker, «Il nonno racconta una storia» (1884): un anziano racconta una storia a un gruppo di bambini"
+  }
+}

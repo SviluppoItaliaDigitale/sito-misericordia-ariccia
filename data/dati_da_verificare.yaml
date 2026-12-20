@@ -206,6 +206,7 @@ dati:
   cosa: "Il 1522, numero antiviolenza e stalking del Dipartimento per le Pari Opportunità, è gratuito da fisso e da cellulare, attivo 24 ore su 24 tutti i giorni, anche via chat e con un'app gratuita; garantisce l'anonimato; risponde in italiano, inglese, francese, spagnolo, arabo e tedesco, altre lingue su appuntamento."
   valore: "1522"
   dove:
+  - "content/news/2027-11-25-violenza-contro-le-donne.md"
   - ".github/social/giornate/2026-11-25.json"
   - "content/en/numeri-utili.md"
   - "content/news/2026-11-25-violenza-contro-le-donne.md"
@@ -220,6 +221,7 @@ dati:
   cosa: "Il 114 Emergenza infanzia è gratuito, attivo 24 ore su 24, anche in chat, per segnalare bambini e ragazzi in pericolo."
   valore: "114"
   dove:
+  - "content/news/2027-11-20-diritti-infanzia.md"
   - "content/bambini-e-scuole.md"
   - "content/en/numeri-utili.md"
   - "content/news/2027-02-11-giornata-europea-112-bambini.md"
@@ -2607,3 +2609,80 @@ dati:
   frequenza: "mensile"
   verificato: "2026-12-06"
   note: "La pagina ASL Roma 6 «Prenotare una visita» (tessera sanitaria e impegnativa) non rispondeva il 6/12/2026: rileggerla e, se dice altro, allineare la checklist."
+- id: "festa-nazionale-nonni"
+  cosa: "Festa nazionale dei nonni: 2 ottobre di ogni anno, istituita dalla legge 31 luglio 2005, n. 159 (art. 1)."
+  valore: "2 ottobre; legge 159/2005"
+  dove:
+  - "content/news/2027-10-02-festa-dei-nonni.md"
+  fonte: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2005-07-31;159"
+  tipo: "legge"
+  delicato: false
+  frequenza: "annuale"
+  verificato: "2026-12-20"
+  note: ""
+- id: "festa-nazionale-san-francesco"
+  cosa: "Festa nazionale di San Francesco d'Assisi il 4 ottobre, istituita dalla legge 8 ottobre 2025, n. 151, in vigore dal 1° gennaio 2026; nel 2026 il 4 ottobre era domenica, nel 2027 è lunedì."
+  valore: "4 ottobre; legge 151/2025; dal 2026"
+  dove:
+  - "content/news/2027-10-04-san-francesco-festa-nazionale.md"
+  fonte: "https://www.normattiva.it/eli/id/2025/10/10/25G00153/ORIGINAL"
+  tipo: "legge"
+  delicato: false
+  frequenza: "annuale"
+  verificato: "2026-12-20"
+  note: "Il Presidente della Repubblica aveva chiesto chiarimenti sulla sovrapposizione con Santa Caterina da Siena (co-patrona): prima del 4/10/2027 ricontrollare su Normattiva che la legge non sia stata modificata."
+- id: "giornata-mondiale-primo-soccorso"
+  cosa: "Giornata mondiale del primo soccorso: secondo sabato di settembre (11 settembre 2027), lanciata nel 2000 dalle Società di Croce Rossa e Mezzaluna Rossa."
+  valore: "secondo sabato di settembre; 2000"
+  dove:
+  - "content/news/2027-09-11-giornata-mondiale-primo-soccorso.md"
+  fonte: "https://www.redcross.org.uk/first-aid/world-first-aid-day"
+  tipo: "evento"
+  delicato: false
+  frequenza: "annuale"
+  verificato: "2026-12-20"
+  note: "La pagina IFRC (ifrc.org) risponde 403 alle letture automatiche: verificato sulla British Red Cross, Società nazionale del Movimento."
+- id: "giornata-internazionale-volontariato"
+  cosa: "Giornata internazionale del volontariato: 5 dicembre, risoluzione ONU A/RES/40/212 del 17 dicembre 1985."
+  valore: "5 dicembre; A/RES/40/212 (1985)"
+  dove:
+  - "content/news/2027-12-05-giornata-volontariato.md"
+  fonte: "https://documents.un.org/api/symbol/access?s=A/RES/40/212&l=en&t=pdf"
+  tipo: "evento"
+  delicato: false
+  frequenza: "annuale"
+  verificato: "2026-12-20"
+  note: ""
+- id: "convenzione-diritti-infanzia"
+  cosa: "Convenzione sui diritti del fanciullo, fatta a New York il 20 novembre 1989, ratificata dall'Italia con la legge 27 maggio 1991, n. 176."
+  valore: "20/11/1989; legge 176/1991"
+  dove:
+  - "content/news/2027-11-20-diritti-infanzia.md"
+  fonte: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1991-05-27;176"
+  tipo: "legge"
+  delicato: false
+  frequenza: "annuale"
+  verificato: "2026-12-20"
+  note: ""
+- id: "botti-consigli-polizia"
+  cosa: "Botti di Capodanno: fuochi con marchio CE da rivenditori autorizzati, accensione all'aperto lontano da bambini, case e alberi, mai riaccendere o raccogliere quelli inesplosi (segnalarli al 112), ordinanze comunali, protezione degli animali."
+  valore: "consigli Polizia di Stato 29/12/2025"
+  dove:
+  - "content/news/2027-12-30-capodanno-botti-in-sicurezza.md"
+  fonte: "https://www.poliziadistato.it/articolo/botti-di-capodanno--i-consigli-degli-esperti-della-polizia"
+  tipo: "sanita"
+  delicato: true
+  frequenza: "annuale"
+  verificato: "2026-12-20"
+  note: "A dicembre 2027 cercare i consigli aggiornati della Polizia di Stato o del Ministero dell'Interno e allineare la news prima del 30/12."
+- id: "colpo-calore-issalute"
+  cosa: "Colpo di calore: temperatura del corpo a 40-41 °C in 10-15 minuti; persone a rischio, segnali, primo soccorso e prevenzione secondo ISSalute (ISS)."
+  valore: "40-41 °C in 10-15 minuti; uscire prima delle 11 e dopo le 18; ventilatore non sopra i 32 °C"
+  dove:
+  - "content/news/2027-07-01-caldo-quando-fa-male.md"
+  fonte: "https://www.issalute.it/index.php/la-salute-dalla-a-alla-z-menu/c/colpo-di-calore-e-insolazione"
+  tipo: "sanita"
+  delicato: true
+  frequenza: "annuale"
+  verificato: "2026-12-20"
+  note: "Pagina aggiornata il 4/11/2025, prossima revisione prevista il 4/11/2027. A giugno 2027 confrontare anche con le linee di indirizzo caldo 2027 del Ministero della Salute."
