@@ -311,8 +311,6 @@ VIDEO_OUT = REPO / "scripts/video-rubrica/out"
 FORME_ECCEZIONI = {
     "content/podcast/2026-12-19-ipotermia-congelamento.md":
         "audio del 19/12/2026 da rifare (coda podcast, voce ipotermia-congelamento); nota di correzione nella pagina",
-    "static/video/primo-soccorso-freddo.vtt":
-        "video rifatto il 20/12/2026 con la scena corretta, in attesa dell'ascolto di Alessandro: poi si copia (copia.sh) e si toglie questa voce",
 }
 
 
