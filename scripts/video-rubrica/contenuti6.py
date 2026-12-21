@@ -33,7 +33,7 @@ CALENDARIO6 = {
 NUOVI_DISEGNI6 = ['ape', 'pungiglione', 'pelle-scottata', 'impacco-freddo', 'medusa', 'medusa-tessera', 'tracina', 'tracina-acqua', 'tuffo',
                   'tuffo-piedi', 'testa-ferma', 'fulmine', 'fulmine-riparo', 'fulmine-gruppo', 'morso-cane',
                   'bimbo-cane', 'borraccia', 'sport-ombra', 'occhio-granello', 'occhio-sciacqua', 'fungo',
-                  'fungo-cesto', 'fungo-avanzi', 'ascolto-panchina', 'mano-spalla']
+                  'fungo-cesto', 'fungo-avanzi', 'ascolto-panchina', 'ascolto-tavolo', 'mano-spalla', 'telefono-amico']
 
 V6 = {
 'api-vespe': E('Punture di api e vespe', 1, [
@@ -157,15 +157,19 @@ V6 = {
   S('Niente latte', ['Il latte','*non* è un antidoto.'], 'Non curarti da solo: il latte non è un antidoto, e non provocare il vomito.', 'no-latte', [['Il latte non serve', .35], ['Non provocare il vomito', .8]]),
   FINE]),
 'ascolto-suicidio': E('Se qualcuno pensa di farsi del male', 10, [
-  S('Parlarne aiuta', ['Chiedere','*aiuta*.'], 'Se temi che qualcuno pensi di farsi del male, parlarne con lui non gli mette in testa l\'idea. Anzi: può aiutarlo.', 'ascolto-panchina'),
+  S('Parlarne aiuta', ['Chiedere','*aiuta*.'], 'Se temi che qualcuno pensi di farsi del male, parlarne con lui non aumenta il rischio. Può aiutarlo.', 'ascolto-panchina'),
   S('I segnali', ['Ascolta','i *segnali*.'], 'Fai attenzione se una persona parla o scrive della morte o di farla finita, minaccia di farsi del male o sembra prepararsi a farlo.', 'ascolto', [['Parla della morte', .25], ['Minaccia di farsi del male', .55], ['Sembra prepararsi', .85]]),
-  S('Chiedi', ['Come','*stai*?'], 'Avvicinati con calma, in un posto tranquillo, e chiedi: come stai? Come ti senti, e perché?', 'ascolto-panchina', [['Con calma', .3], ['Come ti senti?', .75]]),
+  S('Chiedi', ['Come','*stai*?'], 'Avvicinati con calma, in un posto tranquillo, e chiedi: come stai? Come ti senti, e perché?', 'ascolto-tavolo', [['Con calma', .3], ['Come ti senti?', .75]]),
   S('Chiedilo', ['Chiedilo','*apertamente*.'], 'Se il dubbio resta, chiedi in modo diretto se sta pensando di togliersi la vita, e se ha già pensato a come.', 'domande', [['Domanda diretta', .4], ['Ha un piano?', .8]]),
   S('Ascolta', ['Ascolta','*senza giudicare*.'], 'Ascolta senza giudicare e senza minimizzare. Ripeti con parole tue quello che hai capito: così sente che lo hai compreso.', 'ascolto', [['Senza giudicare', .3], ['Ripeti con parole tue', .75]]),
   S('Non è solo', ['Non sei','*solo*.'], 'Ricordagli che non è solo, che si può stare meglio e che chiedere aiuto è la cosa giusta.', 'mano-spalla', [['Non sei solo', .3], ['Si può stare meglio', .75]]),
-  S('Pericolo subito', ['Pericolo?','Chiama il *112*.'], 'Se ha un piano preciso o minaccia di farlo adesso, digli che chiamerai aiuto e chiama subito '+U12+'. Non lasciarlo solo finché l\'aiuto arriva, se puoi farlo senza correre rischi.', 'telefono', [['Piano preciso', .25], ['Chiama il 112', .55, 1], ['Non lasciarlo solo', .85]],
-    sub='Se ha un piano preciso o minaccia di farlo adesso, digli che chiamerai aiuto e chiama subito il 112. Non lasciarlo solo finché l\'aiuto arriva, se puoi farlo senza correre rischi.'),
-  S('Un professionista', ['Un aiuto','*professionale*.'], 'Se non c\'è un pericolo immediato, aiutalo a parlare con il suo medico o con uno specialista, e offriti di accompagnarlo.', 'medico', [['Medico o specialista', .4], ['Offriti di accompagnarlo', .85]]),
+  S('Pericolo subito', ['Pericolo?','Chiama il *112*.'], 'Se ha un piano preciso o minaccia di farlo adesso, digli che chiamerai aiuto e chiama subito '+U12+'. Non lasciarlo solo finché l\'aiuto arriva, se puoi farlo senza correre rischi. Chiama '+U12+' anche se si è già fatto del male.', 'telefono', [['Piano preciso', .25], ['Chiama il 112', .55, 1], ['Non lasciarlo solo', .85]],
+    sub='Se ha un piano preciso o minaccia di farlo adesso, digli che chiamerai aiuto e chiama subito il 112. Non lasciarlo solo finché l\'aiuto arriva, se puoi farlo senza correre rischi. Chiama il 112 anche se si è già fatto del male.'),
+  S('Un professionista', ['Un aiuto','*professionale*.'], 'Se non c\'è un pericolo immediato, aiutalo a parlare con il suo medico, con uno specialista o con un servizio di ascolto, e offriti di accompagnarlo.', 'medico', [['Medico, specialista, ascolto', .4], ['Offriti di accompagnarlo', .85]]),
   S('Anche tu', ['E poi,','*parlane* anche tu.'], 'Stare vicino a chi soffre pesa. Dopo, parlane anche tu con qualcuno di cui ti fidi.', 'mani-strette', [['Pesa anche a te', .35], ['Parlane con qualcuno', .8]]),
-  FINE]),
+  # Al posto della scheda dei corsi (parere psicologo-emergenza, 21/12/2026): un messaggio per chi guarda e sta male;
+  # l'invito ai corsi va solo nel testo del post. Il numero si legge a schermo, la voce non lo detta.
+  S('Stai male tu?', ['Stai male *tu*?','Parlane.'], 'Se i pensieri sono i tuoi, non restare da solo: parlane con qualcuno di cui ti fidi o chiama il Telefono Amico, ogni giorno, a ogni ora. Il numero è sullo schermo. Se sei in pericolo adesso, chiama '+U12+'.', 'telefono-amico', [['Telefono Amico 02 2327 2327 (24 ore su 24)', .45], ['Pericolo adesso: 112', .85, 1]],
+    sub='Se i pensieri sono i tuoi, non restare da solo: parlane con qualcuno di cui ti fidi o chiama il Telefono Amico, ogni giorno, a ogni ora. Il numero è sullo schermo. Se sei in pericolo adesso, chiama il 112.'),
+  ]),
 }

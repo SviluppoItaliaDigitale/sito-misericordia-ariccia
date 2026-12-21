@@ -4,7 +4,7 @@ Documento di lavoro, non pubblicato (la cartella `docs/` non entra nel sito). Pr
 
 - Testi in codice: `scripts/video-rubrica/contenuti6.py` (stesso formato della 3ª serie; **non** ancora importato in `contenuti.py`, così pipeline, articoli e controlli non vedono le chiavi nuove finché la voce non è approvata).
 - Voce prevista: **Damien** (gratuita), poi Serena e Paola; nessuna voce a pagamento. Il 112 si dice «uno, uno, due»; nei sottotitoli resta «112».
-- Disegni nuovi da fare (in un `ill8.js`): `ape`, `pungiglione`, `pelle-scottata`, `impacco-freddo`, `medusa`, `medusa-tessera`, `tracina`, `tracina-acqua`, `tuffo`, `tuffo-piedi`, `testa-ferma`, `fulmine`, `fulmine-riparo`, `fulmine-gruppo`, `morso-cane`, `bimbo-cane`, `borraccia`, `sport-ombra`, `occhio-granello`, `occhio-sciacqua`, `fungo`, `fungo-cesto`, `fungo-avanzi`, `ascolto-panchina`, `mano-spalla`. Gli altri disegni esistono già in `ill*.js`.
+- Disegni nuovi da fare (in un `ill8.js`): `ape`, `pungiglione`, `pelle-scottata`, `impacco-freddo`, `medusa`, `medusa-tessera`, `tracina`, `tracina-acqua`, `tuffo`, `tuffo-piedi`, `testa-ferma`, `fulmine`, `fulmine-riparo`, `fulmine-gruppo`, `morso-cane`, `bimbo-cane`, `borraccia`, `sport-ombra`, `occhio-granello`, `occhio-sciacqua`, `fungo`, `fungo-cesto`, `fungo-avanzi`, `ascolto-panchina`, `ascolto-tavolo`, `mano-spalla`, `telefono-amico`. Gli altri disegni esistono già in `ill*.js`.
 
 ## Come sono stati scelti gli argomenti
 
@@ -564,20 +564,20 @@ Scheda di verità: 8 voci, da verificare sui fotogrammi dopo il render.
 
 | Scena | Titolo a schermo | Voce | Sottotitolo (se diverso) | Disegno |
 |---|---|---|---|---|
-| Parlarne aiuta | Chiedere **aiuta**. | Se temi che qualcuno pensi di farsi del male, parlarne con lui non gli mette in testa l'idea. Anzi: può aiutarlo. |  | `ascolto-panchina` |
+| Parlarne aiuta | Chiedere **aiuta**. | Se temi che qualcuno pensi di farsi del male, parlarne con lui non aumenta il rischio. Può aiutarlo. |  | `ascolto-panchina` |
 | I segnali | Ascolta i **segnali**. | Fai attenzione se una persona parla o scrive della morte o di farla finita, minaccia di farsi del male o sembra prepararsi a farlo. |  | `ascolto` |
-| Chiedi | Come **stai**? | Avvicinati con calma, in un posto tranquillo, e chiedi: come stai? Come ti senti, e perché? |  | `ascolto-panchina` |
+| Chiedi | Come **stai**? | Avvicinati con calma, in un posto tranquillo, e chiedi: come stai? Come ti senti, e perché? |  | `ascolto-tavolo` |
 | Chiedilo | Chiedilo **apertamente**. | Se il dubbio resta, chiedi in modo diretto se sta pensando di togliersi la vita, e se ha già pensato a come. |  | `domande` |
 | Ascolta | Ascolta **senza giudicare**. | Ascolta senza giudicare e senza minimizzare. Ripeti con parole tue quello che hai capito: così sente che lo hai compreso. |  | `ascolto` |
 | Non è solo | Non sei **solo**. | Ricordagli che non è solo, che si può stare meglio e che chiedere aiuto è la cosa giusta. |  | `mano-spalla` |
-| Pericolo subito | Pericolo? Chiama il **112**. | Se ha un piano preciso o minaccia di farlo adesso, digli che chiamerai aiuto e chiama subito il uno, uno, due. Non lasciarlo solo finché l'aiuto arriva, se puoi farlo senza correre rischi. | Se ha un piano preciso o minaccia di farlo adesso, digli che chiamerai aiuto e chiama subito il 112. Non lasciarlo solo finché l'aiuto arriva, se puoi farlo senza correre rischi. | `telefono` |
-| Un professionista | Un aiuto **professionale**. | Se non c'è un pericolo immediato, aiutalo a parlare con il suo medico o con uno specialista, e offriti di accompagnarlo. |  | `medico` |
+| Pericolo subito | Pericolo? Chiama il **112**. | Se ha un piano preciso o minaccia di farlo adesso, digli che chiamerai aiuto e chiama subito il uno, uno, due. Non lasciarlo solo finché l'aiuto arriva, se puoi farlo senza correre rischi. Chiama il uno, uno, due anche se si è già fatto del male. | Se ha un piano preciso o minaccia di farlo adesso, digli che chiamerai aiuto e chiama subito il 112. Non lasciarlo solo finché l'aiuto arriva, se puoi farlo senza correre rischi. Chiama il 112 anche se si è già fatto del male. | `telefono` |
+| Un professionista | Un aiuto **professionale**. | Se non c'è un pericolo immediato, aiutalo a parlare con il suo medico, con uno specialista o con un servizio di ascolto, e offriti di accompagnarlo. |  | `medico` |
 | Anche tu | E poi, **parlane** anche tu. | Stare vicino a chi soffre pesa. Dopo, parlane anche tu con qualcuno di cui ti fidi. |  | `mani-strette` |
-| Impara con noi | Le manovre si **imparano** provando. | Le manovre si imparano davvero provando, con un istruttore. Vieni ai corsi della Misericordia di Ariccia. |  | `fine` |
+| Stai male tu? | Stai male **tu**? Parlane. | Se i pensieri sono i tuoi, non restare da solo: parlane con qualcuno di cui ti fidi o chiama il Telefono Amico, ogni giorno, a ogni ora. Il numero è sullo schermo. Se sei in pericolo adesso, chiama il uno, uno, due. | Se i pensieri sono i tuoi, non restare da solo: parlane con qualcuno di cui ti fidi o chiama il Telefono Amico, ogni giorno, a ogni ora. Il numero è sullo schermo. Se sei in pericolo adesso, chiama il 112. A schermo: «Telefono Amico 02 2327 2327 (24 ore su 24)» e «Pericolo adesso: 112». | `telefono-amico` (nuovo: un telefono con il numero del Telefono Amico, senza la scheda dei corsi) |
 
 **Testo per la voce con gli accenti** (dizionario `pronuncia.tsv` e DiPI; i sottotitoli restano senza accenti):
 
-> Se temi che qualcuno pensi di farsi del male, parlarne con lui non gli métte in tèsta l'idèa. Anzi: può aiutarlo.
+> Se temi che qualcuno pensi di farsi del male, parlarne con lui non aumenta il rischio. Può aiutarlo.
 >
 > Fai attenziône se una persóna parla o scrive della mòrte o di farla finita, minaccia di farsi del male o sémbra prepararsi a farlo.
 >
@@ -589,13 +589,13 @@ Scheda di verità: 8 voci, da verificare sui fotogrammi dopo il render.
 >
 > Ricordagli che non è sôlo, che si può stare mèglio e che chièdere aiuto è la còsa giusta.
 >
-> Se ha un piano preciso o minaccia di farlo adèsso, digli che chiamerai aiuto e chiama sùbito il uno, uno, due. Non lasciarlo sôlo finché l'aiuto arriva, se puoi farlo sènza córrere rischi.
+> Se ha un piano preciso o minaccia di farlo adèsso, digli che chiamerai aiuto e chiama sùbito il uno, uno, due. Non lasciarlo sôlo finché l'aiuto arriva, se puoi farlo sènza córrere rischi. Chiama il uno, uno, due anche se si è già fatto del male.
 >
-> Se non c'è un perìcolo immediato, aiùtalo a parlare con il suo mèdico o con uno specialista, e offriti di accompagnarlo.
+> Se non c'è un perìcolo immediato, aiùtalo a parlare con il suo mèdico, con uno specialista o con un servizio di ascolto, e offriti di accompagnarlo.
 >
 > Stare vicino a chi soffre pésa. Dópo, pàrlane anche tu con qualcuno di cui ti fidi.
 >
-> Le manòvre si impàrano davvéro provando, con un istruttore. Vieni ai córsi della Misericòrdia di Arìccia.
+> Se i pensièri sono i tuoi, non restare da sôlo: pàrlane con qualcuno di cui ti fidi o chiama il Telèfono Amico, ogni giórno, a ógni ora. Il nùmero è sullo schermo. Se sei in perìcolo adèsso, chiama il uno, uno, due.
 
 ### Scheda di verità
 
@@ -613,11 +613,18 @@ Che cosa deve essere vero in scena (disegno, voce e sottotitoli); la si controll
 
 **Revisione sanitaria:** APPROVATO SANITARIAMENTE (testi), da far rileggere a uno psicologo. Tema nuovo nelle linee guida IRC 2025 (cap. 12, p. 14). Testo senza mezzi né luoghi. Prima del render: parere dell'agente psicologo-emergenza e scelta di Alessandro sul tono e sull'uscita vicino alla Giornata mondiale della salute mentale (10 ottobre).
 
-Scheda di verità: 9 voci, da verificare sui fotogrammi dopo il render.
+10. Numeri a schermo corretti e attivi: 112 per il pericolo immediato; Telefono Amico Italia 02 2327 2327, ogni giorno, 24 ore su 24 (verificato su telefonoamico.it il 21/12/2026, registro `telefono-amico`). Samaritans non si usa finché non è confermato su un canale ufficiale.
+11. Nessun mezzo, luogo o metodo in nessun fotogramma (niente ponti, balconi, finestre, binari, farmaci, corde, armi o attrezzi); volti non tragici, luce e colori caldi.
+
+**Decisione di Alessandro (21/12/2026):** il tema resta, con il parere dello psicologo («Ok va bene»).
+
+**Parere dell'agente psicologo-emergenza (21/12/2026): APPROVATO CON CORREZIONI**, applicate qui e in `contenuti6.py`: nella scena 1 si afferma il fatto («non aumenta il rischio») invece di ripetere il mito; nella scena 7 il 112 anche se la persona si è già fatta del male; nella scena 8 anche «un servizio di ascolto»; la scheda dei corsi è sostituita da una scena per chi guarda e sta male, con il Telefono Amico a schermo; la scena 3 ha un disegno diverso dalla 1 (`ascolto-tavolo`, da disegnare). Da fare prima della pubblicazione: leggere il PDF integrale OMS 2023 «Preventing suicide: a resource for media professionals» e citarne la pagina; rileggere IFRC 2020 p. 372; rilettura di uno psicologo sul posto. Nel post e nella descrizione: avviso breve («Parliamo di pensieri di farsi del male. Se ti riguarda, in fondo trovi un numero di aiuto»), i numeri (112, Telefono Amico 02 2327 2327, Telefono Azzurro 19696 per i minori), l'invito ai corsi, nessuna parola «suicidio» e hashtag neutri (#SaluteMentale #Ascolto); commenti seguiti per qualche giorno, rispondendo con i numeri. Musica calma, senza effetti sonori.
+
+Scheda di verità: 11 voci, da verificare sui fotogrammi dopo il render.
 
 ## Contrasti trovati con il dossier (non corretti qui)
 
-- **Colpo di calore** (`content/dossier/primo-soccorso.md`, scheda `colpo-calore`, «Cosa non fare»): «Se non viene da uno sforzo … niente vasca, doccia fredda o ghiaccio: bastano acqua fresca e aria». IRC 2025 (cap. 12, p. 41) dice invece che le evidenze sostengono il raffreddamento rapido con modalità analoghe anche nel colpo di calore non da sforzo e nei bambini. Stessa formula nel registro dei dati (voce `colpo-calore`) e nel blocco di `FORME_SBAGLIATE` di `scripts/controlli/controlla_sito.py`, che oggi ferma la frase opposta. Alessandro ha già detto «Ok» all'aggiornamento ad «acqua fredda» in tutto il sito: va fatto in un lavoro a parte, insieme al controllo.
+- **Colpo di calore** (`content/dossier/primo-soccorso.md`, scheda `colpo-calore`, «Cosa non fare»): «Se non viene da uno sforzo … niente vasca, doccia fredda o ghiaccio: bastano acqua fresca e aria». IRC 2025 (cap. 12, p. 41) dice invece che le evidenze sostengono il raffreddamento rapido con modalità analoghe anche nel colpo di calore non da sforzo e nei bambini. Stessa formula nel registro dei dati (voce `colpo-calore`) e nel blocco di `FORME_SBAGLIATE` di `scripts/controlli/controlla_sito.py`, che oggi ferma la frase opposta. Risolto il 21/12/2026 (PR #504): sul PDF del Ministero di luglio 2026 l'acqua fredda «non è ottimale» ed è «preferibile» l'evaporazione, quindi il divieto è diventato una preferenza; dopo uno sforzo resta l'immersione (IRC 2025).
 - **Ferite** (scheda `ferite`, «Niente alcol»): ISSalute «Rabbia» indica per i morsi anche disinfettanti a base di alcol o di iodio. Non è un errore del dossier (vale per i tagli), ma per il video dei morsi il tipo di disinfettante non si nomina.
 
 ## Pronuncia
@@ -666,5 +673,5 @@ Controllo fatto il 21/12/2026 con `assistente-personale/strumenti/voce-riserva/c
 1. Voce (Damien) e ascolto di Alessandro; poi disegni nuovi, `prova_impaginazione.py`, render, revisione video (skill `revisore-video`) e scheda di verità sui fotogrammi, con l'agente `medico-emergenza`.
 2. Ricontrollo delle pagine IFRC sull'edizione 2025 e delle pagine ISSalute con la revisione scaduta (medusa, tracina, rabbia).
 3. News, schede del dossier (anche in inglese se si decide), crediti della voce Damien e della musica in `data/musica_video.json`, registro dei dati.
-4. Il video 10 («Se qualcuno pensa di farsi del male»): parere dell'agente `psicologo-emergenza` e decisione di Alessandro.
+4. Il video 10 («Se qualcuno pensa di farsi del male»): tema confermato da Alessandro e parere dello psicologo applicato il 21/12/2026; restano la lettura del PDF OMS 2023, IFRC p. 372 e la rilettura di uno psicologo sul posto.
 
