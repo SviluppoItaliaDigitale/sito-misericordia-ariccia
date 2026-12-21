@@ -1,0 +1,52 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Montserrat;src:url(../../grafica-brand/modelli-nazionali/font/montserrat-latin.woff2) format('woff2'),url(../../grafica-brand/modelli-nazionali/font/montserrat-latin-ext.woff2) format('woff2');font-weight:100 900;font-display:block}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0e1422}
+#scena{position:absolute;z-index:0;left:0;top:0;width:1080px;height:1370px;overflow:hidden;background:#0e1422}
+#scena img{position:absolute;left:0;top:-80px;width:1080px;height:1920px;object-fit:cover;opacity:0;will-change:transform,opacity}
+#sfuma{position:absolute;z-index:2;left:0;top:1170px;width:1080px;height:200px;background:linear-gradient(to bottom,rgba(14,20,34,0),#0e1422)}
+#tag{position:absolute;z-index:3;left:92px;top:288px;max-width:860px;background:#f5ab16;color:#1a1a1a;font:700 25px/1.3 Montserrat;padding:12px 24px;border-radius:30px}
+#titolo{position:absolute;z-index:3;left:92px;top:1096px;width:896px;box-sizing:border-box;padding:30px 40px 30px 42px;background:rgba(20,26,40,.82);border-left:7px solid #3b82f6;border-radius:0 26px 26px 0;opacity:0}
+#titolo h1{margin:0;font:800 74px/1.05 Montserrat;color:#fff;letter-spacing:-1px}
+#titolo p{margin:14px 0 0;font:700 33px 'JetBrains Mono',monospace;color:#5ea0ff;letter-spacing:3px}
+#linea{position:absolute;left:92px;top:1360px;width:896px;height:3px;background:#3b82f6}
+#didascalia{position:absolute;left:160px;top:1400px;width:760px;text-align:center;font:600 35px/1.36 Montserrat;color:rgba(255,255,255,.42)}
+#didascalia b{font-weight:600;color:#fff}
+#firma{position:absolute;left:324px;top:1690px;width:536px;height:80px;background:#003F85;border-top:5px solid #FCEB0C;display:flex;align-items:center;justify-content:center;gap:20px;box-sizing:border-box}
+#firma img{height:56px}
+#firma span{font:700 36px Montserrat;color:#fff}
+#fine{position:absolute;z-index:3;left:108px;top:1090px;width:864px;box-sizing:border-box;padding:28px 20px 26px;background:#003F85;border-top:6px solid #FCEB0C;text-align:center;opacity:0}
+#fine h2{margin:0;font:800 62px Montserrat;color:#fff}
+#fine div{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:14px;font:700 26px Montserrat;color:#FCEB0C;letter-spacing:1.5px}
+#fine div img{height:44px}
+</style></head><body>
+<div id="scena"></div><div id="sfuma"></div>
+<div id="tag"></div>
+<div id="titolo"><h1></h1><p></p></div>
+<div id="fine"><h2>La Bibbia a passo lento</h2><div><img src="../../grafica-brand/modelli-nazionali/loghi/stemma-misericordie.png" alt="">MISERICORDIA DI ARICCIA</div></div>
+<div id="linea"></div>
+<div id="didascalia"></div>
+<div id="firma" data-firma><img src="../../grafica-brand/modelli-nazionali/loghi/stemma-misericordie.png" alt=""><span>Misericordia di Ariccia</span></div>
+<script>
+let P=null, imgs={}, ultima=-1;
+window.prepara=(piano)=>{P=piano;const s=document.getElementById('scena');
+  const h=document.querySelector('#titolo h1');h.textContent=P.titolo;if(P.titolo.length>21)h.style.fontSize='56px';document.querySelector('#titolo p').textContent=P.sotto;
+  for(const n of new Set(P.clip.map(c=>c.img))){const i=document.createElement('img');i.src='img/'+n+'.jpg';s.appendChild(i);imgs[n]=i;}
+  return Promise.all(Object.values(imgs).map(i=>i.decode())).then(()=>document.fonts.ready).then(()=>true);};
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+window.render=(t)=>{
+  // immagini: dissolvenza di 0,8 s fra una clip e l'altra, zoom lento
+  for(const i of Object.values(imgs)) i.style.opacity=0;
+  P.clip.forEach((c,k)=>{const im=imgs[c.img];
+    if(t>=c.da&&t<c.a+0.8){const p=cl((t-c.da)/(c.a-c.da+0.8),0,1);
+      im.style.transformOrigin=c.o||'50% 50%';
+      im.style.transform=`translate(${c.dx*p}px,${c.dy*p}px) scale(${1+0.07*p})`;
+      im.style.opacity=k?cl((t-c.da)/0.8,0,1):1; im.style.zIndex=k;
+      if(t>=c.da+0.4||!k) document.getElementById('tag').textContent=c.credito;}});
+  const tit=document.getElementById('titolo');tit.style.opacity=cl(Math.min(t/0.6,(P.titoloFino-t)/0.6),0,1);
+  const fine=document.getElementById('fine');fine.style.opacity=cl((t-P.fineDa)/0.7,0,1);
+  // didascalie parola per parola
+  let h='';for(const f of P.frasi){if(t>=f.da-0.05&&t<f.a){h=f.parole.map((w,j)=>{const v=w.replace(/~$/,'');return (j?(f.parole[j-1].endsWith('~')?'&nbsp;':' '):'')+(t>=f.da+f.t[j]?`<b>${v}</b>`:v)}).join('');}}
+  document.getElementById('didascalia').innerHTML=h;
+  return true;};
+</script></body></html>
