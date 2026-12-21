@@ -87,7 +87,7 @@ Se la persona **tossisce**, incoraggiala a continuare. Se **non riesce a respira
 1. Metti subito la parte ustionata **sotto acqua corrente fresca** (non ghiacciata) per **almeno 20 minuti**.
 2. **Togli** anelli, orologi o vestiti solo se **non sono attaccati** alla pelle.
 3. **Non** applicare ghiaccio, burro, olio, creme o altri rimedi casalinghi, e non rompere le bolle.
-4. Copri senza stringere con **pellicola trasparente per alimenti** o una medicazione pulita. Chiama il **112** se l'ustione è grande o profonda, se è sul viso, sulle mani, sui piedi o sui genitali, se è da fiamme, elettrica o chimica, o se riguarda un bambino. Per un anziano, o se hai dubbi, falla vedere da un medico.
+4. Copri senza stringere con **pellicola trasparente per alimenti** o una medicazione pulita; sul viso niente pellicola, solo garza pulita. Chiama il **112** se l'ustione è grande o profonda, se è sul viso, sulle mani, sui piedi o sui genitali, se è da fiamme, elettrica o chimica, o se riguarda un bambino. Per un anziano, o se hai dubbi, falla vedere da un medico.
 
 </details>
 
