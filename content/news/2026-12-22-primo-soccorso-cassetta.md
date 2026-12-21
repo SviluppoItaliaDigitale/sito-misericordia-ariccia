@@ -4,6 +4,7 @@ titoloSeo: "La cassetta di primo soccorso: cosa fare passo passo (linee guida ER
 date: 2026-12-22
 canale: "approfondimenti"
 slug: "primo-soccorso-cassetta"
+controllo_editoriale: "2026-12-21"
 description: "Cosa mettere nella cassetta di primo soccorso, cosa tenere in auto, dove tenerla, le scadenze, e gli auguri di buone feste."
 immagine: "/img/news/primo-soccorso-cassetta-grafica.jpg"
 social_video: "/video/primo-soccorso-cassetta.mp4"

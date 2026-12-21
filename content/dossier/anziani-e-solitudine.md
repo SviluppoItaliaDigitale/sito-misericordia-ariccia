@@ -85,7 +85,7 @@ tappe:
   - anno: "Al telefono"
     epoca: "Numeri utili"
     titolo: "Una voce amica, a qualsiasi ora"
-    testo: "Per chi ha bisogno di parlare con qualcuno c'è **Telefono Amico Italia**: risponde al **[02 2327 2327](tel:+390223272327)** **tutti i giorni, 24 ore su 24**, gratis e in modo riservato: risponde un volontario disposto ad ascoltare. Per un'**emergenza** sanitaria o se una persona è in pericolo il numero è sempre il **[112](tel:112)**; per le cure mediche non urgenti, di notte e nei festivi, il **[116117](tel:116117)**, gratuito. Gli altri recapiti sono nella pagina dei [numeri utili](/numeri-utili/)."
+    testo: "Per chi ha bisogno di parlare con qualcuno c'è **Telefono Amico Italia**: risponde al **[02 2327 2327](tel:+390223272327)** **tutti i giorni, 24 ore su 24**; il servizio è gratuito e riservato: risponde un volontario disposto ad ascoltare. Per un'**emergenza** sanitaria o se una persona è in pericolo il numero è sempre il **[112](tel:112)**; per le cure mediche non urgenti, di notte e nei festivi, il **[116117](tel:116117)**, gratuito. Gli altri recapiti sono nella pagina dei [numeri utili](/numeri-utili/)."
   - anno: "Noi"
     epoca: "La Misericordia di Ariccia"
     titolo: "Ti prendiamo a casa, ti aspettiamo, ti riportiamo"

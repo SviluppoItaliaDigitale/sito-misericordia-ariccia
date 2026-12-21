@@ -1,6 +1,6 @@
 # Inventario dei dati del sito che invecchiano (numeri, norme, importi, date, recapiti, link ufficiali).
 # Lo usa l'agente automatico che ogni giorno li ricontrolla sulla fonte ufficiale e aggiorna il sito o apre una segnalazione.
-aggiornato: "2026-12-14"
+aggiornato: "2026-12-21"
 dati:
 - id: "nue-112-lazio"
   cosa: "Il 112 è il Numero Unico di Emergenza nel Lazio: gratuito, 24 ore su 24, per ambulanza, forze dell'ordine e vigili del fuoco; i vecchi 113, 115, 118 rispondono tramite la centrale del 112."
@@ -53,7 +53,7 @@ dati:
   tipo: "emergenza"
   delicato: true
   frequenza: "settimanale"
-  verificato: "2026-12-14"
+  verificato: "2026-12-21"
   note: "Voce generale: compare in quasi tutte le pagine (anche annunci e layout). Cambia solo se cambia l'organizzazione regionale dell'emergenza."
 - id: "nue-112-attivo-dal"
   cosa: "Nel Lazio il 112 è attivo dal 18 novembre 2015."
@@ -173,7 +173,7 @@ dati:
   tipo: "emergenza"
   delicato: true
   frequenza: "settimanale"
-  verificato: "2026-12-14"
+  verificato: "2026-12-21"
   note: "Confermato sul comunicato regionale (attivo dal 24/08/2026, risponde ARES 118, h24, anche multilingue)."
 - id: "guardia-medica-orari"
   cosa: "La guardia medica (continuità assistenziale) è attiva tutte le notti dalle 20 alle 8 e nei giorni prefestivi e festivi."
@@ -255,8 +255,8 @@ dati:
   tipo: "emergenza"
   delicato: false
   frequenza: "mensile"
-  verificato: "2026-11-20"
-  note: "20/11/2026: numero letto sulla home di telefonoamico.it. Il servizio si dichiara gratuito, ma un numero 02 può costare come una telefonata normale: la scheda per le superiori non scrive «gratis»; il dossier anziani sì, da ricontrollare alla prossima verifica."
+  verificato: "2026-12-21"
+  note: "20/11/2026: numero letto sulla home di telefonoamico.it. Il servizio si dichiara gratuito, ma un numero 02 può costare come una telefonata normale: la scheda per le superiori non scrive «gratis»; il dossier anziani sì, da ricontrollare alla prossima verifica. 21/12/2026: la home dice che il servizio è «completamente gratuito», non che la chiamata sia gratis; nel dossier anziani «gratis» è diventato «il servizio è gratuito e riservato». C'è anche WhatsApp 324 011 72 52 (18-21), non usato sul sito."
 - id: "team-tessera-europea"
   cosa: "La Tessera europea di assicurazione malattia (TEAM), sul retro della tessera sanitaria, copre le cure medicalmente necessarie nell'Unione europea, in Islanda, Liechtenstein, Norvegia e Svizzera; la Commissione europea indica anche il Regno Unito. Non sostituisce l'assicurazione di viaggio."
   valore: "UE + Islanda, Liechtenstein, Norvegia, Svizzera (Regno Unito secondo la Commissione europea)"
@@ -290,7 +290,7 @@ dati:
   tipo: "emergenza"
   delicato: true
   frequenza: "mensile"
-  verificato: "2026-11-16"
+  verificato: "2026-12-21"
   note: "Ricontrollato il 16/11/2026 sulle pagine dei tre ospedali: Gemelli «H24» (policlinicogemelli.it/en/centers/poison-center/), Bambino Gesù «24 ore su 24, 7 giorni su 7» (ospedalebambinogesu.it/centro-antiveleni-pediatrico-94801/), Umberto I «dalle 08.00 alle 20.00 dei giorni feriali (attualmente in fase di rimodulazione)». La pagina ISS che li dava tutti h24 non è aggiornata: per gli orari vale la pagina dell'ospedale. Il 16/11/2026 rifatti con le stesse regole il video (voce e schermo: solo Gemelli e, per i bambini, Bambino Gesù; niente Umberto I) e la riga su pelle e occhi (acqua tiepida per almeno 10-15 minuti, Bambino Gesù, pagina «le cose da sapere»). Prima: confermato 9/10/2026 sulla pagina ISS «Centri antiveleni e intossicazioni»: CAV pediatrico Bambino Gesù 06 6859 3726, Umberto I 06 4997 8000, Gemelli 06 305 4343, tutti h24. La vecchia pagina iss.it/centri-antiveleni non risponde più."
 - id: "centri-antiveleni-generico"
   cosa: "In caso di avvelenamento si chiama il 112 o un Centro Antiveleni; il foglio dei numeri utili nella cassetta deve contenere il Centro Antiveleni."
@@ -453,7 +453,7 @@ dati:
   tipo: "legge"
   delicato: true
   frequenza: "settimanale"
-  verificato: "2026-12-14"
+  verificato: "2026-12-21"
   note: "Confermato: terza fase sperimentale dal 1/3/2026 con Roma (art. 7 DL 19/2026; messaggio INPS 637/2026). 9/11/2026: per chi ha 70 anni o più, anche a Roma, vale ancora la procedura precedente fino al 31/12/2027 al massimo (art. 28, c. 7, d.lgs. 29/2024 come modificato dal DL 19/2026, citato nel messaggio INPS 1377 del 23/4/2026; istruzioni operative nel messaggio INPS 1750 del 27/5/2026, in vigore dal 1/6/2026): domanda amministrativa entro 90 giorni se ci sono patologie croniche e perdita di autonomia. Il sito non lo dice: proposta nella issue #147."
 - id: "invalidita-riforma-nazionale-2027"
   cosa: "Dal 1° gennaio 2027 la riforma della disabilità vale in tutta Italia."
@@ -464,7 +464,7 @@ dati:
   tipo: "legge"
   delicato: true
   frequenza: "settimanale"
-  verificato: "2026-12-14"
+  verificato: "2026-12-21"
   note: "Confermato (DL 202/2024: sperimentazione fino al 31/12/2026). A gennaio 2027 riscrivere la scheda: non più «sperimentazione» ma regola nazionale; controllare eventuali nuovi rinvii. 14/12/2026: notizia INPS del 10/12/2026 (messaggio 9/12/2026 n. 4115) conferma la nuova modalità su tutto il territorio dal 1° gennaio 2027, nessun rinvio."
 - id: "invalidita-tempi"
   cosa: "Tempi previsti per la valutazione di base: 90 giorni, 15 per le malattie oncologiche, 30 per i minori."
@@ -787,7 +787,7 @@ dati:
   tipo: "sanita"
   delicato: true
   frequenza: "mensile"
-  verificato: "2026-11-20"
+  verificato: "2026-12-21"
   note: ""
 - id: "rcp-pediatrica-parametri"
   cosa: "Rianimazione nel bambino (IRC 2025, cap. 9, pp. 21-28): 5 soffi iniziali, compressioni di almeno un terzo del torace, mai più di 6 cm, 100-120/min, 30:2 (15:2 se formati PBLS), DAE in modalità pediatrica sotto i 25 kg se c'è, altrimenti in quella per adulti, con piastre davanti e dietro."
@@ -822,7 +822,7 @@ dati:
   tipo: "sanita"
   delicato: true
   frequenza: "mensile"
-  verificato: "2026-11-20"
+  verificato: "2026-12-21"
   note: "Corretto il 9/10/2026 con l'ok di Alessandro (issue #147). content/primo-soccorso.md ora dice «con i due pollici», come il dossier e ERC/IRC 2025 cap. 9 PBLS. 20/11/2026: riletto su IRC 2025 cap. 9 p. 29 e cap. 12 p. 28 per le slide dei corsi: la tecnica cambia solo sotto l'anno; corretto «bambini piccoli» nel dossier IT/EN, nella news del 20/10, nelle slide per le scuole (il video del sito rifatto il 20/11/2026 con la frase giusta; i video già usciti sui social restano come sono, scelta di Alessandro del 20/11/2026)."
 - id: "ustioni-20-minuti"
   cosa: "Ustioni: raffreddare sotto acqua corrente fresca per almeno 20 minuti; niente ghiaccio, burro, olio, creme o altri rimedi casalinghi (CRI, Ustioni; NHS, Burns and scalds, 31/03/2026; IFRC 2025, pp. 290 e 292); 112 per ustioni grandi o profonde, su viso, mani, piedi o genitali, da fiamme, elettriche o chimiche, o in un bambino (IFRC 2025, pp. 289-291; CRI); per un anziano o nel dubbio, dal medico."
@@ -1125,7 +1125,7 @@ dati:
   tipo: "vaccini"
   delicato: true
   frequenza: "settimanale"
-  verificato: "2026-12-14"
+  verificato: "2026-12-21"
   note: "Confermato: circolare del Ministero della Salute del 23/06/2026 (offerta gratuita dai 60 anni, gravidanza, 6 mesi-6 anni, cronici). Verificare la data di avvio della campagna nel Lazio e a settembre 2027 sostituire con la circolare 2027-2028."
 - id: "bollettino-ondate-calore"
   cosa: "Il Ministero della Salute pubblica d'estate il bollettino sulle ondate di calore per 27 città (Roma compresa), livelli 0-3; nel 2026 dal 25 maggio al 20 settembre, lunedì-venerdì."
@@ -1507,7 +1507,7 @@ dati:
   tipo: "evento"
   delicato: false
   frequenza: "settimanale"
-  verificato: "2026-12-14"
+  verificato: "2026-12-21"
   note: "Al 9/10/2026 aperto solo il bando straordinario (agricolo, ambientale, digitale; 3.767 posti, scadenza 6/11/2026): non riguarda l'assistenza. Controllare ogni settimana l'uscita del bando ordinario 2027."
 - id: "scu-tabella-bandi"
   cosa: "Tabella dei giovani impiegati per bando e totale «oltre 35» giovani dal 2015."
@@ -1728,7 +1728,7 @@ dati:
   tipo: "link"
   delicato: false
   frequenza: "settimanale"
-  verificato: "2026-12-14"
+  verificato: "2026-12-21"
   note: "Controllato ogni sera dal workflow. Al 9/10/2026 il n. 3/2023 sul sito nazionale punta ancora al PDF del 2/2023: resta il rimando all'archivio."
 - id: "vestizione-20-gennaio"
   cosa: "Molte Misericordie celebrano la vestizione dei nuovi confratelli nella festa del proprio patrono, spesso San Sebastiano (20 gennaio)."
@@ -2031,7 +2031,7 @@ dati:
   tipo: "link"
   delicato: false
   frequenza: "mensile"
-  verificato: "2026-11-09"
+  verificato: "2026-12-21"
   note: "I link rispondono (le pagine chiedono il login ai controlli automatici)."
 - id: "runts-iscrizione"
   cosa: "Iscritta al RUNTS dal 28 marzo 2023; ODV nel registro regionale dal 1998, personalità giuridica dal 2011; statuto vigente registrato il 28 maggio 2022."
@@ -2234,7 +2234,7 @@ dati:
   tipo: "evento"
   delicato: false
   frequenza: "settimanale"
-  verificato: "2026-12-14"
+  verificato: "2026-12-21"
   note: "Corretto il 9/10/2026 con l'ok di Alessandro (issue #147). Date dalla stampa (La Nazione, gonews), manca una pagina ufficiale dell'Archivio (cultura.gov.it risponde 503 al 2/11/2026). Gonews, nel programma, indica il finissage il 5/2/2027: se una fonte ufficiale dà il 5, correggere la data. Dal 7/2/2027 volgere la frase al passato."
 - id: "speciale-volontariato-dicembre-2026"
   cosa: "Video e news della Giornata internazionale del volontariato (5 dicembre 2026) e callout in home dal 5 al 31 dicembre 2026."
@@ -2410,7 +2410,7 @@ dati:
   verificato: "2026-11-18"
   note: "Se cambiano i requisiti di guida o il formatore, aggiornare la domanda sulla patente dell'assistente."
 - id: "rcp-video-3d-fisiologia"
-  cosa: "Video 3D «Rianimazione: come funziona» (IRC 2025): le compressioni sono il mezzo più semplice per mantenere la perfusione cerebrale e d'organo e le pause la interrompono (cap. 4, p. 19); 5-6 cm, 100-120 al minuto, rilascio completo (cap. 4, p. 8); con un ritmo defibrillabile ogni minuto di ritardo della scarica riduce del 3-6% la sopravvivenza (cap. 4, p. 26); placche sotto la clavicola destra accanto allo sterno e sul fianco sinistro sotto l'ascella (cap. 4, p. 30); lesioni da RCP frequenti in chi è in arresto, soprattutto fratture di costole e sterno, e meno di 1 su 100 in chi non lo era (cap. 12, p. 24). Il cervello «in pochi minuti» comincia a danneggiarsi: nessun numero di minuti, perché non verificato su una fonte primaria."
+  cosa: "Video 3D «Rianimazione: come funziona» (IRC 2025): le compressioni sono il mezzo più semplice per mantenere la perfusione cerebrale e d'organo e le pause la interrompono (cap. 4, p. 19); 5-6 cm, 100-120 al minuto, rilascio completo (cap. 4, p. 8); con un ritmo defibrillabile ogni minuto di ritardo della scarica riduce del 3-6% la sopravvivenza (cap. 4, p. 26); placche sotto la clavicola destra accanto allo sterno e sul fianco sinistro sotto l'ascella (cap. 4, p. 30); lesioni da RCP frequenti in chi è in arresto, soprattutto fratture di costole e sterno, e meno di 1 su 100 in chi non lo era (cap. 12, p. 23). Il cervello «in pochi minuti» comincia a danneggiarsi: nessun numero di minuti, perché non verificato su una fonte primaria."
   valore: "5-6 cm; 100-120/min; -3-6% al minuto; fratture frequenti; <1% di lesioni senza arresto"
   dove:
   - "scripts/video-3d-rcp/voce/frasi.txt"
@@ -2421,7 +2421,7 @@ dati:
   tipo: "sanita"
   delicato: true
   frequenza: "mensile"
-  verificato: "2026-11-20"
+  verificato: "2026-12-21"
   note: "Testi dentro il video: se cambiano le linee guida, il video va rifatto (scripts/video-3d-rcp/LEGGIMI.md)."
 - id: "infarto-video-3d"
   cosa: "Video 3D «Infarto: che cosa succede nel cuore»: coronarie che portano il sangue al cuore, placca di grasso nella parete, la placca che si rompe e il coagulo che chiude l'arteria, il muscolo senza ossigeno, in ospedale arteria riaperta con palloncino o farmaci (ISSalute, «Infarto del miocardio», aggiornata il 17/12/2025); dolore al centro del petto con irradiazioni, segni sfumati in donne, anziani e diabetici, 112 subito, seduta o sdraiata, aspirina da masticare se non allergica e non già presa, niente auto (IRC 2025 cap. 12 pp. 12 e 30; IFRC 2025 pp. 358-359; NHS)."
@@ -2437,7 +2437,7 @@ dati:
   tipo: "sanita"
   delicato: true
   frequenza: "mensile"
-  verificato: "2026-11-20"
+  verificato: "2026-12-21"
   note: "Testi dentro il video: se cambiano le linee guida, il video va rifatto (scripts/video-3d-infarto/LEGGIMI.md)."
 - id: "disostruzione-video-3d"
   cosa: "Video 3D «Soffocamento: come si libera la gola» e news del 22/11/2026 (IRC 2025): riepilogo «Soffocamento in un adulto» (cap. 12, p. 11) e figura 5 (p. 12); ostruzione completa, la tosse genera pressioni elevate, fino a 5 colpi tra le scapole al centro della schiena, fino a 5 compressioni addominali con il pugno tra ombelico e margine delle costole, in dentro e in su, persona inclinata in avanti (cap. 12, p. 28); alternare 5 e 5, rianimazione se perde conoscenza (le compressioni toraciche generano pressioni più alte di quelle addominali), mai le dita alla cieca (cap. 12, p. 29); valutazione di un medico dopo le compressioni (cap. 12, pp. 11 e 30); 112 con il vivavoce (cap. 4, p. 7); lattante: pacche a pancia in giù e compressioni con i due pollici, dall'anno in su come nell'adulto (cap. 9, pp. 25 e 29). L'epiglottide impedisce al cibo di entrare nelle vie respiratorie (ISSalute, «Tumore della laringe»). Alimenti tondi in pezzi di circa 5 mm (Ministero della Salute, linee di indirizzo 2017, Tabella 1, p. 9)."
@@ -2453,7 +2453,7 @@ dati:
   tipo: "sanita"
   delicato: true
   frequenza: "mensile"
-  verificato: "2026-11-21"
+  verificato: "2026-12-21"
   note: "Testi dentro il video: se cambiano le linee guida, il video va rifatto (scripts/video-3d-disostruzione/LEGGIMI.md). Il 21/11/2026 corretta nella scheda di verità la pagina del riepilogo dell'adulto (p. 11, non p. 13). Il PDF del Ministero della Salute non si apre dalle sessioni automatiche (verifica anti-bot): letto sulla copia integrale del Comune di Firenze."
 - id: "lattante-video-3d"
   cosa: "Video 3D «Lattante: soffocamento e rianimazione» e news del 23/11/2026 (IRC 2025, cap. 9): non riesce a piangere con forza, 112 appena possibile, fino a 5 pacche tra le scapole a pancia in giù sull'avambraccio con la testa più in basso, fino a 5 compressioni toraciche con i due pollici più decise che nella RCP, alternare, fermarsi a tosse, respiro rumoroso o pianto, mai le dita alla cieca, 5 ventilazioni se perde coscienza (p. 29); algoritmo con «Necessaria visita medica urgente» (fig. 22, p. 28); vivavoce (p. 22); 30:2, 15:2 per chi è addestrato al PBLS, DAE in tutte le età (pp. 21 e 24); piano rigido, testa neutra, soffio di circa 1 secondo su bocca e naso, metà inferiore dello sterno, due pollici, almeno un terzo del torace, 100-120 al minuto, con un solo soccorritore chiamare e rianimare prima del DAE (p. 25); modalità pediatrica sotto i 25 kg, placche davanti e dietro (p. 26). Riquadro «Se hai fatto il corso prima del 2025»: prima si considerava la tecnica a due dita per il soccorritore solo e la si raccomandava nel soffocamento, dal 2025 due pollici in tutte le situazioni (pp. 6-7), perché danno compressioni più profonde e costanti e meno affaticamento (p. 63)."
@@ -2469,11 +2469,11 @@ dati:
   tipo: "sanita"
   delicato: true
   frequenza: "mensile"
-  verificato: "2026-11-21"
+  verificato: "2026-12-21"
   note: "Testi dentro il video: se cambiano le linee guida, il video va rifatto (scripts/video-3d-lattante/LEGGIMI.md)."
 - id: "piano-pandemico-2025-2029"
   cosa: "Piano strategico operativo di preparazione e risposta ad una pandemia da patogeni a trasmissione respiratoria a maggiore potenziale pandemico 2025-2029: accordo Conferenza Stato-Regioni Rep. atti n. 50/CSR del 30/04/2026, GU Serie generale n. 136 del 15/06/2026, S.O. n. 25; fasi operative (prevenzione e preparazione, allerta, risposta-contenimento, risposta-controllo, recupero; pp. 129-130); recepimento regionale entro 90 giorni; fondi L. 207/2024 art. 1 c. 308 (50 M€ 2025, 150 M€ 2026, 300 M€ annui dal 2027); volontariato alle pp. 30, 33, 58, 124 e 191 del Supplemento. Delibera di recepimento della Regione Lazio non trovata al 21/11/2026: quando esce, aggiornare la news."
-  valore: "Piano pandemico 2025-2029, GU n. 136 del 15/06/2026 S.O. 25; Lazio: recepimento non trovato"
+  valore: "Piano pandemico 2025-2029, GU n. 136 del 15/06/2026 S.O. 25; Lazio: recepito con DGR n. 624 del 30/07/2026"
   dove:
   - "content/news/2026-11-21-piano-pandemico-2025-2029.md"
   - "content/dossier/protezione-civile.md"
@@ -2482,8 +2482,8 @@ dati:
   tipo: "legge"
   delicato: false
   frequenza: "mensile"
-  verificato: "2026-11-21"
-  note: "Controllare ogni mese se la Regione Lazio ha pubblicato la delibera di recepimento (BURL, sito della Regione) e se il piano è stato modificato."
+  verificato: "2026-12-21"
+  note: "21/12/2026: la delibera di recepimento c'è, DGR n. 624 del 30/07/2026 (recepimento dell'accordo Rep. atti n. 50/CSR e cronoprogramma delle azioni regionali), letta nell'elenco ufficiale degli atti della Giunta (regione.lazio.it/sites/default/files/2026-12/atti-giunta-2026-01122026.pdf); il testo della delibera e la pubblicazione sul BURL non sono stati trovati. Fondi statali iscritti in bilancio con DGR n. 962 del 15/10/2026. Dossier aggiornato; la news del 21/11 resta com'era (news passate mai modificate). Controllare ogni mese se il piano nazionale è stato modificato e se il testo della DGR 624 è pubblicato."
 - id: "pandemie-storia-1918-2020"
   cosa: "Dossier sul piano pandemico: influenza del 1918-1919 con circa 500 milioni di contagiati (un terzo della popolazione mondiale) e almeno 50 milioni di morti (CDC); Covid-19 definito pandemia dall'OMS l'11/03/2020."
   valore: "1918: ~500 milioni di contagi, ≥50 milioni di morti; OMS 11/03/2020"

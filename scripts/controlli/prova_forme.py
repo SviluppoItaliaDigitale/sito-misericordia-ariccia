@@ -23,6 +23,9 @@ def firma(valore):
 
 
 CASI = [  # (testo, deve essere segnalato)
+    # Lc 2,8 nella CEI 2008 (21/12/2026)
+    ("«e vegliando " + "facevano la guardia al loro gregge»", True),
+    ("«vegliavano tutta la notte facendo la guardia al loro gregge» (Lc 2,8)", False),
     # congelamento (19/12/2026)
     ("Non strofinare. Scalda con il calore del " + "corpo e vai in ospedale.", True),
     ("Scalda la parte solo se dopo non può congelarsi di nuovo: con il calore del corpo.", False),

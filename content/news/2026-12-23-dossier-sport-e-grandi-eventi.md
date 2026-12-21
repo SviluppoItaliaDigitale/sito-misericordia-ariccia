@@ -4,6 +4,7 @@ titoloSeo: "Le Misericordie al Palio, al Calcio storico, alle Olimpiadi e al Giu
 date: 2026-12-23
 canale: "approfondimenti"
 slug: "dossier-sport-e-grandi-eventi"
+controllo_editoriale: "2026-12-21"
 description: "Il soccorso ai fantini del Palio di Siena in 15 secondi, il Calcio storico fiorentino, il Mugello, la 100 km del Passatore, le Olimpiadi di Milano-Cortina e il Giubileo: le Misericordie in servizio ai grandi eventi."
 immagine: "/img/news/dossier-sport-eventi-grafica.jpg"
 social_testo: "🏟️ Nuovo dossier: Le Misericordie, lo sport e i grandi eventi. Al Palio di Siena i volontari devono portare via un fantino caduto prima che i cavalli ripassino: ci riescono in 15 secondi. Sul sabbione del Calcio storico fiorentino la Misericordia è presente «da decenni». E poi il Mugello, la 100 km del Passatore, le Olimpiadi di Milano-Cortina, il Giubileo. Anche la Misericordia di Ariccia fa assistenza agli eventi: organizzi una festa, una gara, uno spettacolo? Contattaci."

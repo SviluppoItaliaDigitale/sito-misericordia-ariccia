@@ -48,7 +48,7 @@ Linee guida RCP 2025 di Italian Resuscitation Council: cap. 4 «BLS adulto» (co
 rilascio completo, p. 8; le compressioni mantengono la perfusione cerebrale e le pause portano al danno ischemico,
 p. 19; ogni minuto di ritardo della scarica riduce del 3-6% la sopravvivenza, p. 26; posizione delle piastre,
 p. 30) e cap. 12 «Primo soccorso» (lesioni da RCP frequenti in chi è in arresto, soprattutto fratture di costole e
-sterno; meno dell'1% di lesioni in chi non era in arresto, p. 24).
+sterno; meno dell'1% di lesioni in chi non era in arresto, p. 23).
 
 ## Errori da non ripetere
 - **20/11/2026, placca del DAE sul braccio.** Nel modello il braccio sinistro è disteso lungo il corpo e copre il
