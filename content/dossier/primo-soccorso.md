@@ -468,7 +468,7 @@ argomenti:
       - "Previeni: ore fresche, bere anche senza sete, una telefonata agli anziani soli."
     nonfare:
       - "Non aspettare l'ambulanza per iniziare a raffreddare."
-      - "Niente farmaci per la febbre e niente alcol sulla pelle. Se non viene da uno sforzo (per esempio una persona anziana in casa durante un'ondata di calore), niente vasca, doccia fredda o ghiaccio: bastano acqua fresca e aria."
+      - "Niente farmaci per la febbre e niente alcol sulla pelle. Se non viene da uno sforzo (per esempio una persona anziana in casa durante un'ondata di calore), l'acqua fredda non è il metodo indicato: il Ministero della Salute indica come preferibili acqua fresca, teli bagnati e aria."
       - "Mai lasciare nessuno in auto al sole, nemmeno per pochi minuti."
   - id: "annegamento"
     titolo: "Annegamento"

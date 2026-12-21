@@ -61,7 +61,7 @@ Per prevenire: esci nelle ore più fresche, bevi anche senza sete e telefona agl
 
 ### Dopo uno sforzo
 
-Se il colpo di calore arriva dopo uno sforzo intenso (una corsa, una gara, una partita, un lavoro pesante al sole) e c'è una vasca o una piscinetta con acqua fredda, il modo più rapido per raffreddarlo è **immergerlo dal collo in giù**, con qualcuno che lo sorregge e gli tiene la testa fuori dall'acqua, per **15 minuti** o finché passa la confusione, se succede prima. Nelle gare organizzate la vasca la preparano i soccorritori. Se la vasca non c'è, acqua fresca, teli bagnati e aria, come nel video. Se invece il colpo di calore non viene da uno sforzo, per esempio in una persona anziana a casa durante un'ondata di calore, niente vasca, doccia fredda o ghiaccio.
+Se il colpo di calore arriva dopo uno sforzo intenso (una corsa, una gara, una partita, un lavoro pesante al sole) e c'è una vasca o una piscinetta con acqua fredda, il modo più rapido per raffreddarlo è **immergerlo dal collo in giù**, con qualcuno che lo sorregge e gli tiene la testa fuori dall'acqua, per **15 minuti** o finché passa la confusione, se succede prima. Nelle gare organizzate la vasca la preparano i soccorritori. Se la vasca non c'è, acqua fresca, teli bagnati e aria, come nel video. Se invece il colpo di calore non viene da uno sforzo, per esempio in una persona anziana a casa durante un'ondata di calore, il Ministero della Salute indica come preferibili acqua fresca, teli bagnati e aria, come nel video: l'acqua fredda non è il metodo indicato.
 
 Trovi la scheda riassuntiva, insieme alle altre 32, nel dossier **[Primo soccorso passo passo](/dossier/primo-soccorso/#colpo-calore)**.
 

@@ -95,8 +95,8 @@ CASI = [  # (testo, deve essere segnalato)
     ("o se mano o piede " + "sono freddi e senza sensibilità", True),
     ("or a hand or foot " + "that is cold and numb", True),
     ("una luce notturna verso il bagno, pantofole chiuse", False),
-    # colpo di calore (1/11/2026, Ministero della Salute luglio 2026): raffreddamento per evaporazione, niente immersione
-    # né doccia fredda; restano libere le ustioni («non ghiacciata») e il divieto «Niente vasca, doccia fredda o ghiaccio»
+    # colpo di calore (1/11/2026, Ministero della Salute luglio 2026): senza sforzo è preferibile il raffreddamento per
+    # evaporazione, senza consigliare immersione o doccia fredda; restano libere le ustioni («non ghiacciata»)
     ("bagnala con acqua fredda su tutto " + "il corpo, testa esclusa", True),
     ("Il modo più veloce è l'acqua fredda su tutto " + "il\n\n00:00:41.000 --> 00:00:44.000\ncorpo, dal collo in giù", True),
     ("(meglio una doccia o una " + "vasca fredda)", True),
@@ -106,8 +106,17 @@ CASI = [  # (testo, deve essere segnalato)
     ("cool the whole body except the head with cold " + "water (a cold " + "shower or bath is best)", True),
     ("Immerse them in cold " + "water up to the neck.", True),
     ("bagnala tutta con acqua fresca o avvolgila in teli bagnati e falle aria di continuo", False),
-    ("Niente vasca, doccia fredda o ghiaccio.", False),
-    ("No bath, cold shower or ice.", False),
+    # colpo di calore (21/12/2026): il divieto assoluto diventa una preferenza; restano libere le citazioni fra «»,
+    # l'immersione dopo uno sforzo e la puntura di tracina («niente acqua fredda» con l'acqua calda)
+    ("Se non ha fatto sforzi, niente " + "vasca, doccia fredda o ghiaccio.", True),
+    ("Niente vasca " + "né doccia fredda.", True),
+    ("If the heatstroke did not follow exercise, no " + "bath, cold shower or ice.", True),
+    ("bagnatelo con acqua fresca o teli bagnati e fategli aria; niente " + "acqua fredda.", True),
+    ("Nella puntata il raffreddamento è detto come un divieto («niente vasca, doccia fredda o ghiaccio»).", False),
+    ("il Ministero della Salute indica come preferibili acqua fresca, teli bagnati e aria: l'acqua fredda non è il metodo indicato.", False),
+    ("cold water is not the recommended method", False),
+    ("Dopo uno sforzo intenso, se c'è una vasca con acqua fredda, immergila dal collo in giù, sorretta.", False),
+    ("Immergi il piede in acqua molto calda. Niente ghiaccio e niente acqua fredda: peggiorano il dolore.", False),
     ("l'acqua fredda non è ottimale, è preferibile il raffreddamento per evaporazione", False),
     ("sotto acqua corrente fresca (non ghiacciata) per almeno 20 minuti", False),
     ("rinfrescala con acqua fresca (non gelata) e panni bagnati", False),

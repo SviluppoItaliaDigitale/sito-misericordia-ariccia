@@ -88,20 +88,32 @@ FORME_SBAGLIATE = [
     (re.compile(r"mano\s+o\s+piede\s+(?:sono\s+)?freddi|hand\s+or\s+foot\s+that\s+is\s+cold", re.I),
      "fratture: le estremità fredde non sono un motivo per il 112 nelle fonti (per l'NHS il formicolio è da 111); "
      "si chiama per frattura esposta, anca, femore, schiena, collo o dolore fortissimo"),
-    # Colpo di calore: il Ministero della Salute (Linee di indirizzo caldo, luglio 2026, p. 14) scrive che l'acqua fredda
-    # «non è ottimale» e preferisce il raffreddamento per evaporazione. Si bloccano l'immersione e la doccia fredda come
-    # consiglio ai cittadini; restano libere le ustioni («acqua corrente fresca, non ghiacciata») e il divieto
-    # «Niente vasca, doccia fredda o ghiaccio». Il gruppo (?:\s|\d|:|\.|-->)+ salta il passaggio fra due sottotitoli.
+    # Colpo di calore senza sforzo: il Ministero della Salute (Linee di indirizzo caldo, luglio 2026, p. 14 a stampa)
+    # scrive che l'acqua fredda «non è ottimale» e che è «preferibile» il raffreddamento per evaporazione. Si bloccano
+    # l'immersione e la doccia fredda come consiglio ai cittadini senza il caso dello sforzo; restano libere le ustioni
+    # («acqua corrente fresca, non ghiacciata») e l'immersione dopo uno sforzo con le parole della scheda. Il gruppo
+    # (?:\s|\d|:|\.|-->)+ salta il passaggio fra due sottotitoli.
     (re.compile(r"acqua(?:\s|\d|:|\.|-->)+fredda(?:\s|\d|:|\.|-->)+su(?:\s|\d|:|\.|-->)+tutto(?:\s|\d|:|\.|-->)+il(?:\s|\d|:|\.|-->)+corpo"
                 r"|(?:vasca|doccia),?(?:\s|\d|:|\.|-->)+o(?:\s|\d|:|\.|-->)+(?:sotto\s+)?(?:una\s+)?(?:vasca|doccia)\s+fredda"
                 r"|immergil[oa]\s+(?:\w+\s+){0,2}in\s+acqua\s+fredda|\['Vasca\s+o\s+doccia'|'vasca-fredd[a]'"
                 r"|cold\s+(?:shower|bath)\s+or\s+(?:shower|bath)|(?:with|in)\s+cold\s+water\s+\((?:a\s+)?cold"
                 r"|whole\s+body\s+except\s+the\s+head\s+with\s+cold\s+water|immerse\s+(?:them|the\s+person)\s+in\s+cold\s+water", re.I),
-     "colpo di calore: si raffredda per evaporazione, bagnando il corpo con acqua fresca o avvolgendolo in teli bagnati e "
-     "facendo aria di continuo; niente vasca, doccia fredda o ghiaccio, perché l'acqua fredda «non è ottimale» (Ministero "
-     "della Salute, Linee di indirizzo per la prevenzione degli effetti del caldo, luglio 2026, p. 14; corretto il 1/11/2026). "
-     "Solo dopo uno sforzo intenso si scrive l'immersione dal collo in giù in acqua fredda, con le parole della scheda "
-     "«Colpo di calore» (IRC 2025, cap. 12, p. 20; scelta di Alessandro del 7/12/2026)"),
+     "colpo di calore: per quello senza sforzo il Ministero della Salute indica come preferibile il raffreddamento per "
+     "evaporazione (acqua fresca o teli bagnati e aria di continuo) e scrive che l'acqua fredda non è ottimale (Linee di "
+     "indirizzo caldo, luglio 2026, p. 14; corretto il 1/11/2026). Solo dopo uno sforzo intenso si scrive l'immersione dal "
+     "collo in giù in acqua fredda, con le parole della scheda «Colpo di calore» (IRC 2025, cap. 12, p. 20; scelta di "
+     "Alessandro del 7/12/2026)"),
+    # Colpo di calore: il Ministero preferisce l'evaporazione ma non vieta l'acqua fredda, e IRC 2025 (cap. 12, p. 20)
+    # elenca doccia fredda e ghiaccio fra le alternative. Il divieto assoluto di vasca, doccia fredda o ghiaccio si
+    # scrive come preferenza (Alessandro, 21/12/2026: «Metti sempre le ultime raccomandazioni aggiornate»). Una frase
+    # fra virgolette «…» resta libera, perché è una citazione (note di correzione, registro).
+    (re.compile(r"(?<!«)\bniente\s+vasca,\s+doccia\s+fredda|(?<!«)\bniente\s+vasca\s+n[ée]\s+doccia"
+                r"|(?:acqua\s+fresca|teli\s+bagnati|colpo\s+di\s+calore)[^\n]{0,200}?niente\s+acqua\s+fredda"
+                r"|(?<!«)\bno\s+bath,\s+cold\s+shower\s+or\s+ice", re.I),
+     "colpo di calore: non è un divieto. Per quello senza sforzo si scrive che il Ministero della Salute indica come "
+     "preferibile il raffreddamento per evaporazione (acqua fresca o teli bagnati e aria) e che l'acqua fredda non è il "
+     "metodo indicato (Linee di indirizzo caldo, luglio 2026, p. 14); dopo uno sforzo l'immersione in acqua fredda "
+     "(IRC 2025, cap. 12, p. 20). Correzione del 21/12/2026"),
     # Altre correzioni della 3ª serie del 1/11/2026, sulle fonti statali più aggiornate.
     (re.compile(r"chiunque\s+può\s+usarlo|può\s+usarlo\s+chiunque|anyone\s+can\s+use\s+it|\['Chiunque',\s*'può", re.I),
      "DAE: la legge 116/2021 (art. 3) lo consente a chi non è formato se non c'è personale formato, in caso di sospetto "
@@ -309,6 +321,9 @@ VIDEO_OUT = REPO / "scripts/video-rubrica/out"
 # File che ripetono una forma sbagliata solo perché trascrivono un audio già pubblicato e da rifare: restano
 # esclusi finché l'audio nuovo non c'è, con la nota di correzione nella pagina. Si tolgono a lavoro finito.
 FORME_ECCEZIONI = {
+    "content/podcast/2026-11-21-prevenzione-stagionale.md":
+        "trascrizione dell'audio del 21/11/2026, che dice il raffreddamento del colpo di calore come un divieto; "
+        "nota di aggiornamento del 21/12/2026 in cima alla pagina",
     "content/podcast/2026-12-19-ipotermia-congelamento.md":
         "audio del 19/12/2026 da rifare (coda podcast, voce ipotermia-congelamento); nota di correzione nella pagina",
 }

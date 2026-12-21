@@ -312,7 +312,7 @@ menu), feed `/podcast/index.xml`, issue automatica se il magazzino si svuota
   possibilmente»): prima le fonti statali italiane più recenti (Ministero della Salute, ISS, AIFA, Gazzetta Ufficiale,
   Ministero dell'Interno e Vigili del Fuoco, Regione Lazio, ARES 118, Centri Antiveleni di ospedali pubblici), poi
   ERC/IRC 2025 e IFRC 2025 dove lo Stato non tratta il tema; ogni decisione con fonte, data e pagina nella news
-  e nel registro dei dati. Tutte le serie e la guida rapida verificate così il 1/11/2026. Dal 21/10/2026 i video in uscita (dal 23/10)
+  e nel registro dei dati. Tutte le serie e la guida rapida verificate così il 1/11/2026. Dal 21/12/2026 (Alessandro: «Metti sempre le ultime raccomandazioni aggiornate») si usa la raccomandazione ufficiale più recente, verificata sul documento con data e pagina (prima applicazione: colpo di calore, voce `colpo-calore` del registro). Dal 21/10/2026 i video in uscita (dal 23/10)
   sono nello stile nazionale (fascia blu con filo giallo e stemma, Montserrat, colori del
   kit), con la firma «Misericordia di Ariccia» e la cornice di microtesto in ogni
   fotogramma: `prova_impaginazione.py` le controlla, `copia.sh` mette nella copertina il
