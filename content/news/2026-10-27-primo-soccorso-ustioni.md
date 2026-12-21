@@ -41,7 +41,7 @@ Togli anelli, orologi e braccialetti prima che la parte si gonfi. Non staccare i
 
 ### Copri
 
-Poi copri con pellicola trasparente per alimenti, senza stringere, o con una garza pulita che non si attacca.
+Poi copri con pellicola trasparente per alimenti, senza stringere, o con una garza pulita che non si attacca. Sul viso niente pellicola: usa solo la garza.
 
 ### Cosa non fare
 

@@ -19,6 +19,8 @@ italianoSemplice: |
 draft: false
 ---
 
+> **Aggiornamento del 21 dicembre 2026.** Nella puntata, dopo l'acqua per l'ustione, si dice «copri con pellicola o garza pulita» senza aggiungere che **la pellicola non va sul viso**: sul viso si usa una garza o un panno pulito che non lascia pelucchi. Per un'ustione sul viso o sulla mano, o estesa, **chiama il 112** ([Queen Victoria Hospital, NHS, primo soccorso per le ustioni](https://www.qvh.nhs.uk/our-services/plastic-surgery-and-burns/burns/burns-first-aid-and-prevention/)).
+
 Allora, questo è il podcast della Misericordia di Ariccia, rivolto alle persone di Ariccia e dei Castelli Romani. E oggi parliamo di botti di Capodanno, cioè prevenzione e primo soccorso.
 
 Quindi, cosa fare per l'acquisto?

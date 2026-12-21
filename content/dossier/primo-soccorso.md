@@ -110,7 +110,7 @@ argomenti:
     fare:
       - "Raffredda subito sotto **acqua corrente fresca** (non ghiacciata) per **almeno 20 minuti**."
       - "Togli anelli, braccialetti e orologi prima che la parte si gonfi."
-      - "Copri con una medicazione pulita o con pellicola trasparente per alimenti, senza stringere."
+      - "Copri con una medicazione pulita o con pellicola trasparente per alimenti, senza stringere; sul viso niente pellicola, solo garza pulita."
       - "Ustioni grandi o profonde, sul viso, sulle mani, sui piedi o sui genitali, da fiamme, elettriche o chimiche, o in un bambino: chiama il **112**. Per un anziano, o se hai dubbi, fallo vedere da un medico."
     nonfare:
       - "Niente ghiaccio, burro, olio, creme o altri rimedi casalinghi."
@@ -312,7 +312,7 @@ argomenti:
     riconosci: "Ogni anno ustioni, ferite alle mani e lesioni agli occhi, spesso da petardi illegali o inesplosi."
     fare:
       - "Solo fuochi con **marchio CE**, comprati nei negozi autorizzati."
-      - "Ustione: **acqua corrente fresca per almeno 20 minuti**, poi pellicola o garza pulita; se è sulla mano o sul viso, o è estesa, chiama il **112**."
+      - "Ustione: **acqua corrente fresca per almeno 20 minuti**, poi pellicola o garza pulita (sul viso solo garza); se è sulla mano o sul viso, o è estesa, chiama il **112**."
       - "Mano che sanguina: **premi forte** e chiama il **112**."
       - "Dito staccato: avvolto in una **garza bagnata**, in un **sacchetto chiuso** dentro un altro sacchetto con acqua e ghiaccio; va in ospedale con il ferito. Scrivi sul sacchetto nome e ora."
       - "Occhio colpito: non toccarlo e chiama il **112**."

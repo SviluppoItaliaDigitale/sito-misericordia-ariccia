@@ -35,7 +35,7 @@ Non raccogliere mai un petardo inesploso e non riaccenderlo: può scoppiare in m
 
 ### Ustione
 
-Per un'ustione, acqua corrente fresca per almeno 20 minuti, poi copri con pellicola o garza pulita. Se è sulla mano o sul viso, o è estesa, chiama il 112.
+Per un'ustione, acqua corrente fresca per almeno 20 minuti, poi copri con pellicola o garza pulita; sul viso niente pellicola, solo garza. Se è sulla mano o sul viso, o è estesa, chiama il 112.
 
 ### Mano ferita
 

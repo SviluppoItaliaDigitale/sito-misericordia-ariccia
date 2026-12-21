@@ -101,7 +101,7 @@ argomenti:
     fare:
       - "Cool immediately under **cool running water** (not ice-cold) for **at least 20 minutes**."
       - "Remove rings, bracelets and watches before the area swells."
-      - "Cover with a clean dressing or with cling film, without wrapping it tightly."
+      - "Cover with a clean dressing or with cling film, without wrapping it tightly; no cling film on the face, only clean gauze."
       - "Large or deep burns, burns to the face, hands, feet or genitals, burns from flames, electricity or chemicals, or burns in a child: call **112**. For an older person, or if in doubt, have it seen by a doctor."
     nonfare:
       - "No ice, butter, oil, creams or other home remedies."
@@ -303,7 +303,7 @@ argomenti:
     riconosci: "Every year burns, hand injuries and eye injuries, often from illegal or unexploded firecrackers."
     fare:
       - "Only fireworks with the **CE mark**, bought from authorised shops."
-      - "Burn: **cool running water for at least 20 minutes**, then cling film or clean gauze; if it is on the hand or face, or large, call **112**."
+      - "Burn: **cool running water for at least 20 minutes**, then cling film or clean gauze (only gauze on the face); if it is on the hand or face, or large, call **112**."
       - "Bleeding hand: **press hard** and call **112**."
       - "Severed finger: wrapped in **damp gauze**, in a **sealed bag** placed inside another bag with water and ice; it goes to hospital with the injured person. Write the name and time on the bag."
       - "Injured eye: don't touch it, and call **112**."
