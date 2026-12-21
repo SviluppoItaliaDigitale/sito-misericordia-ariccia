@@ -225,6 +225,9 @@ FORME_SBAGLIATE = [
     # (IFRC, linee guida 2025, «Frostbite», pp. 467-468); la frase secca diceva di scaldarla e basta.
     (re.compile(r"[Ss]calda\s+con\s+il\s+calore\s+del\s+corpo\s+e\s+vai\s+in\s+ospedale"),
      "sul congelamento: scaldare solo se la parte non rischia di ricongelarsi e senza ritardare le cure (IFRC 2025, pp. 467-468; 19/12/2026)"),
+    # Lc 2,8 (21/12/2026): la news del 24/12 sui pastori citava fra virgolette un testo che non è quello della CEI 2008.
+    (re.compile(r"vegliando\s+facevano\s+la\s+guardia", re.I),
+     "Lc 2,8 nella Bibbia CEI 2008: «vegliavano tutta la notte facendo la guardia al loro gregge» (bibbiaedu.it; corretto il 21/12/2026)"),
 ]
 # La prova di queste regole (esempi da segnalare e forme giuste) è scripts/controlli/prova_forme.py.
 # Dove si cercano: sorgenti del sito, sottotitoli e pagine in static/, generatori di video, grafiche e post

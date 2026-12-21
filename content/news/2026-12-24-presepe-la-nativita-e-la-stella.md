@@ -4,6 +4,7 @@ titoloSeo: "Vigilia di Natale 2026: la Natività e la stella, Dio si fa piccolo 
 date: 2026-12-24
 canale: "approfondimenti"
 slug: "presepe-la-nativita-e-la-stella"
+controllo_editoriale: "2026-12-21"
 description: "Stasera è la Vigilia di Natale. La quinta locandina «Il senso del Presepe» delle Misericordie guarda al cuore del presepe: un Bambino povero, una famiglia che non trova posto, una stella che non si spegne. Con il Vangelo della Vigilia e alcuni pensieri per stasera."
 immagine: "/img/news/2026-12-24-presepe-la-nativita-e-la-stella-grafica.jpg"
 social_alt: "Grafica della Misericordia di Ariccia con la «Natività mistica» di Sandro Botticelli: sotto la capanna Maria, Giuseppe e il Bambino, e in cielo un cerchio di angeli in danza. Testo: «Avvento e Natale. La Natività: Dio si fa piccolo. La stella brilla ancora: fermati un momento, è qui il Natale»."

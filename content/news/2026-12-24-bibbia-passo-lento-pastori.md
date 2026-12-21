@@ -5,6 +5,7 @@ date: 2026-12-24
 bibbia_argomento: "pastori"
 canale: "approfondimenti"
 slug: "bibbia-passo-lento-pastori"
+controllo_editoriale: "2026-12-21"
 description: "Un video di un minuto per la vigilia di Natale sui pastori nel Vangelo di Luca: la notte, l'angelo, il segno del bambino nella mangiatoia, la corsa «senza indugio» e le parole di Papa Francesco."
 immagine: "/img/news/2026-12-24-bibbia-passo-lento-pastori-grafica.jpg"
 social_alt: "Grafica della Misericordia di Ariccia con un'immagine illustrativa: tre pastori inginocchiati davanti a una grotta illuminata da una lucerna, dove Maria e Giuseppe vegliano il bambino nella mangiatoia. Testo: «La Bibbia a passo lento. Come ci arrivano i pastori? Il Vangelo di Luca, letto con calma»."
@@ -45,7 +46,7 @@ Stanotte, alla Messa della notte di Natale, ascolteremo il racconto della nascit
 
 ## Una notte all'aperto
 
-Nel presepe i pastori sono in ginocchio da sempre. Il Vangelo di Luca racconta che quella notte erano all'aperto, «e vegliando facevano la guardia al loro gregge» (Lc 2,8). Un angelo si presenta a loro e «la gloria del Signore li avvolse di luce. Essi furono presi da grande timore» (Lc 2,9).
+Nel presepe i pastori sono in ginocchio da sempre. Il Vangelo di Luca racconta che quella notte erano all'aperto e «vegliavano tutta la notte facendo la guardia al loro gregge» (Lc 2,8). Un angelo si presenta a loro e «la gloria del Signore li avvolse di luce. Essi furono presi da grande timore» (Lc 2,9).
 
 ## Un segno semplice
 
