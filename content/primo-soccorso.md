@@ -52,7 +52,7 @@ Se la persona **tossisce**, incoraggiala a continuare. Se **non riesce a respira
 
 1. **Chiama subito il 112** (o fallo chiamare da chi è vicino) e metti il vivavoce.
 2. Dai **fino a 5 colpi tra le scapole** con il palmo della mano, inclinando la persona in avanti.
-3. Se non basta, esegui la **manovra di Heimlich**: fino a 5 compressioni decise sulla pancia, tra ombelico e sterno.
+3. Se non basta, esegui la **manovra di Heimlich**: fino a 5 compressioni decise sulla pancia, tra l'ombelico e le costole.
 4. **Alterna** 5 colpi dorsali e 5 compressioni finché l'ostruzione si libera. Non infilare le dita in bocca alla cieca.
 5. Se la persona perde coscienza, accompagnala a terra e inizia le compressioni toraciche; se nessuno ha ancora chiamato il **112**, chiamalo subito.
 6. Dopo le compressioni sulla pancia la persona va **sempre fatta vedere da un medico**.
