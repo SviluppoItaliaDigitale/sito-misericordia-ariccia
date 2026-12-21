@@ -81,6 +81,8 @@
             </figure>
             {{ end }}
             <div class="dsr-tl-testo">{{ $t.testo | markdownify }}</div>
+            {{- /* Riquadro temporaneo: `avviso` con `avviso_fino: "AAAA-MM-GG"`, visibile fino a quel giorno compreso (ora italiana); sparisce da solo con la pubblicazione notturna del giorno dopo. */ -}}
+            {{ with $t.avviso }}{{ if lt now ((time.AsTime $t.avviso_fino "Europe/Rome").AddDate 0 0 1) }}<aside class="dsr-tl-avviso">{{ . | markdownify }}</aside>{{ end }}{{ end }}
           </div>
         </li>
         {{ end }}

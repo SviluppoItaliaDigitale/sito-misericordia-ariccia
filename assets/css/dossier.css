@@ -340,6 +340,12 @@
 .dsr-tl-foto .dsr-arte-credit { display: block; color: #9aa0b0; font-size: .72rem; }
 .dsr-tl-testo { color: #414861; line-height: 1.7; }
 .dsr-tl-testo strong { color: var(--mise-navy); }
+.dsr-tl-avviso {
+  margin: 1rem 0 0; padding: .85rem 1rem; color: #414861; line-height: 1.65;
+  background: #fffbd6; border-inline-start: 4px solid var(--mise-giallo, #f2e433); border-radius: 3px;
+}
+.dsr-tl-avviso strong { color: var(--mise-navy); }
+.dsr-tl-avviso p { margin: 0; }
 
 .dsr-oggi-nota { text-align: center; max-width: 44rem; margin: 2.2rem auto 0; color: rgba(255,255,255,.82); line-height: 1.6; }
 .dsr-oggi-nota a { color: var(--mise-giallo); }
