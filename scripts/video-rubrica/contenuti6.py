@@ -33,7 +33,7 @@ CALENDARIO6 = {
 NUOVI_DISEGNI6 = ['ape', 'pungiglione', 'pelle-scottata', 'impacco-freddo', 'medusa', 'medusa-tessera', 'tracina', 'tracina-acqua', 'tuffo',
                   'tuffo-piedi', 'testa-ferma', 'fulmine', 'fulmine-riparo', 'fulmine-gruppo', 'morso-cane',
                   'bimbo-cane', 'borraccia', 'sport-ombra', 'occhio-granello', 'occhio-sciacqua', 'fungo',
-                  'fungo-cesto', 'fungo-avanzi', 'ascolto-panchina', 'mano-spalla']
+                  'fungo-cesto', 'fungo-avanzi', 'ascolto-panchina', 'ascolto-tavolo', 'mano-spalla', 'telefono-amico']
 
 V6 = {
 'api-vespe': E('Punture di api e vespe', 1, [
@@ -169,7 +169,7 @@ V6 = {
   S('Anche tu', ['E poi,','*parlane* anche tu.'], 'Stare vicino a chi soffre pesa. Dopo, parlane anche tu con qualcuno di cui ti fidi.', 'mani-strette', [['Pesa anche a te', .35], ['Parlane con qualcuno', .8]]),
   # Al posto della scheda dei corsi (parere psicologo-emergenza, 21/12/2026): un messaggio per chi guarda e sta male;
   # l'invito ai corsi va solo nel testo del post. Il numero si legge a schermo, la voce non lo detta.
-  S('Stai male tu?', ['Stai male *tu*?','Parlane.'], 'Se i pensieri sono i tuoi, non restare da solo: parlane con qualcuno di cui ti fidi o chiama il Telefono Amico, ogni giorno, a ogni ora. Il numero è sullo schermo. Se sei in pericolo adesso, chiama '+U12+'.', 'fine', [['Telefono Amico 02 2327 2327 (24 ore su 24)', .45], ['Pericolo adesso: 112', .85, 1]],
+  S('Stai male tu?', ['Stai male *tu*?','Parlane.'], 'Se i pensieri sono i tuoi, non restare da solo: parlane con qualcuno di cui ti fidi o chiama il Telefono Amico, ogni giorno, a ogni ora. Il numero è sullo schermo. Se sei in pericolo adesso, chiama '+U12+'.', 'telefono-amico', [['Telefono Amico 02 2327 2327 (24 ore su 24)', .45], ['Pericolo adesso: 112', .85, 1]],
     sub='Se i pensieri sono i tuoi, non restare da solo: parlane con qualcuno di cui ti fidi o chiama il Telefono Amico, ogni giorno, a ogni ora. Il numero è sullo schermo. Se sei in pericolo adesso, chiama il 112.'),
   ]),
 }
