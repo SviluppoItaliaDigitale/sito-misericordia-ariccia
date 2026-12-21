@@ -365,7 +365,10 @@ puntate:
   fonti:
   - content/news/2026-12-15-primo-soccorso-cadute-anziani.md
   parole: []
-  stato: da-fare
+  stato: programmata
+  file: content/podcast/2026-12-21-cadute-anziani.md
+  data: '2026-12-21'
+  social_data: '2027-01-09'
 - id: botti-capodanno
   tema: primo-soccorso
   titolo: 'Botti di Capodanno: prevenzione e primo soccorso'
