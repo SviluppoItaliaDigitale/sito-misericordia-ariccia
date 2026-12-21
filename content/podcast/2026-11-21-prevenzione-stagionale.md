@@ -19,6 +19,8 @@ italianoSemplice: |
 draft: false
 ---
 
+> **Aggiornamento del 21 dicembre 2026.** Nella puntata il raffreddamento nel colpo di calore è detto come un divieto («niente vasca, doccia fredda o ghiaccio»), ma il Ministero della Salute non lo vieta: indica come preferibile il raffreddamento per evaporazione. Con un sospetto colpo di calore **chiama subito il 112 e segui le istruzioni dell'operatore**. Intanto porta la persona all'ombra o in un luogo fresco, togli i vestiti in più e **raffreddala subito**, senza aspettare l'ambulanza: bagnala tutta con acqua fresca o avvolgila in teli bagnati e falle aria di continuo, finché arrivano i soccorsi; l'acqua fredda non è il metodo indicato. **Dopo uno sforzo intenso** (corsa, gara, partita), se c'è una vasca o una piscinetta con acqua fredda, il modo più rapido è immergerla dal collo in giù, sorretta e con la testa fuori dall'acqua, per 15 minuti o finché passa la confusione. Fonti: [Ministero della Salute, linee di indirizzo sul caldo, luglio 2026, p. 14](https://www.salute.gov.it/new/sites/default/files/2026-07/LG%20CALDO%20INQUINAMENTO%20AGG%202026_0.pdf) e [linee guida IRC 2025, capitolo 12 «Primo soccorso», p. 20](https://www.ircouncil.it/wp-content/uploads/2026/04/CAPITOLO_12-PRIMO-SOCCORSO_15.04.2026.pdf#page=20). Tutti i passaggi sono nella scheda [Colpo di calore](/dossier/primo-soccorso/#colpo-calore).
+
 Questo è il podcast della Misericordia di Ariccia, dedicato alle persone di Ariccia e dei Castelli Romani, sul tema della prevenzione stagionale.
 
 Sì, e partiamo subito dal bollettino di Roma sulle ondate di calore, che va da 0 a 3. Con il livello 2 o 3 si evita il sole tra le 11 e le 18.
@@ -43,7 +45,7 @@ Si chiama il 112 e intanto si raffredda subito la persona. Niente vasca, doccia 
 
 Sì. Solo se è sveglia, non ha nausea e riesce a deglutire, le si dà acqua a piccoli sorsi.
 
-*Aggiornamento del 7 dicembre 2026, dopo la registrazione: il divieto di vasca, doccia fredda e ghiaccio vale per il colpo di calore che non viene da uno sforzo, come quello di una persona anziana in casa durante un'ondata di calore. **Dopo uno sforzo intenso** (corsa, gara, partita), se c'è una vasca o una piscinetta con acqua fredda, il modo più rapido è immergere la persona dal collo in giù, sorretta e con la testa fuori dall'acqua, per 15 minuti o finché passa la confusione (linee guida IRC 2025, cap. 12, p. 20). I dettagli sono nella scheda [Colpo di calore](/dossier/primo-soccorso/#colpo-calore).*
+*Aggiornamento del 7 dicembre 2026, dopo la registrazione (riscritto il 21 dicembre 2026): per il colpo di calore che non viene da uno sforzo, come quello di una persona anziana in casa durante un'ondata di calore, il Ministero della Salute indica come preferibile il raffreddamento con acqua fresca o teli bagnati e aria; l'acqua fredda non è il metodo indicato. **Dopo uno sforzo intenso** (corsa, gara, partita), se c'è una vasca o una piscinetta con acqua fredda, il modo più rapido è immergere la persona dal collo in giù, sorretta e con la testa fuori dall'acqua, per 15 minuti o finché passa la confusione (linee guida IRC 2025, cap. 12, p. 20). I dettagli sono nella scheda [Colpo di calore](/dossier/primo-soccorso/#colpo-calore).*
 
 Passando invece alla stagione invernale, il vaccino antinfluenzale si può fare in qualsiasi momento della stagione. Ed è gratuito dai 60 anni in su e per i bambini da 6 mesi a 6 anni.
 
