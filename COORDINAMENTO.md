@@ -186,6 +186,8 @@ Dal 13/10/2026 vale solo per i compiti già aperti in `bacheca/compiti/`: le imm
 
 ## Archiviati
 
+- **22/12/2026 — Auguri di Natale e per il 2027 — fatto da ChatGPT, PR #516.** Su richiesta di Alessandro, messaggio delle volontarie e dei volontari con il biglietto natalizio in `/news/buone-feste-2026/`. Solo sito (`social: false`). Redazione, revisione del testo, italiano semplice, controllo della grafica e prova locale della pagina completati. Il biglietto è disponibile in JPEG e WebP.
+
 - **25/10/2026 — Corso BLSD, PBLSD e disostruzione — fatto da ChatGPT, PR #229.** Articolo di cronaca sul corso per alcuni volontari e tutti i giovani del Servizio Civile Universale; due fotografie della giornata, grafica nazionale, copie WebP e testo per la condivisione automatica su Facebook e Instagram. Superati compilazione Hugo 0.154.5, controllo del sito, prova dei testi alternativi e simulazione dei post; pagina verificata su telefono e desktop. Non introduce istruzioni sanitarie. Pubblicazione tramite il deploy automatico della PR; verifica di pagina e registro dei post alla sua conclusione.
 
 - **21/10/2026 — Claude — Video della rubrica «Primo soccorso passo passo» nello stile nazionale.** Esito: PR #222. I 19 video in programma dal 23/10 al 22/12/2026 sono rifatti con gli elementi del kit nazionale, la firma «Misericordia di Ariccia» e la cornice di microtesto in ogni fotogramma; audio, sottotitoli, testi, disegni e durate restano quelli già approvati (PR #214 e #217). Le copertine portano il segno della cornice e «Controlli del sito» lo cerca in quelle dei video in uscita. I video usciti fino al 20/10/2026 restano come sono.
