@@ -1,7 +1,7 @@
 ---
 title: "Ipotermia e congelamento: che cosa fare"
 date: 2026-12-19T21:33:22+01:00
-social_data: "2026-12-26"
+social_data: "2027-01-13"
 description: "Ipotermia e congelamento: i segni da riconoscere, quando chiamare il 112, come mettere al riparo e scaldare la persona, che cosa non fare."
 episodio: 11
 audio: "/podcast/episodi/2026-12-19-ipotermia-congelamento-podcast.m4a"

@@ -323,12 +323,17 @@ puntate:
   stato: programmata
   file: content/podcast/2026-12-19-ipotermia-congelamento.md
   data: '2026-12-19'
-  social_data: '2026-12-26'
+  social_data: '2027-01-13'
   nota: 'Da rifare (19/12/2026): sul congelamento l''audio dice di scaldare la parte
     con il calore del corpo, senza la cautela IFRC 2025 (pp. 467-468). Nuova registrazione
     con NotebookLM dalla scheda corretta, che sostituisce audio, trascrizione e durata
     della stessa pagina; poi togliere la nota di correzione e la voce in FORME_ECCEZIONI
-    di controlla_sito.py. Se non è pronta entro il 25/12, spostare social_data.'
+    di controlla_sito.py. 22/12/2026, due generazioni non pubblicate: la prima dice
+    «confuso, sonnolento, non trema più» senza la «o» (sembra che servano tutti i
+    segni); la seconda salta «Se pensi che sia in ipotermia, chiama il 112» e risponde
+    «scaldare con panni» alla domanda su che cosa somministrare. Social spostati dal
+    26/12/2026 al 13/1/2027, scambiando la data con botti-capodanno. Se non è pronta
+    entro il 12/1, spostare ancora social_data.'
 - id: monossido
   tema: primo-soccorso
   titolo: 'Monossido di carbonio: il pericolo che non si sente'
@@ -378,7 +383,7 @@ puntate:
   stato: programmata
   file: content/podcast/2026-12-21-botti-capodanno.md
   data: '2026-12-21'
-  social_data: '2027-01-13'
+  social_data: '2026-12-26'
 - id: cassetta-primo-soccorso
   tema: primo-soccorso
   titolo: La cassetta di primo soccorso di casa e auto
