@@ -1,7 +1,7 @@
 ---
 title: "Botti di Capodanno: prevenzione e primo soccorso"
 date: 2026-12-21T09:39:49+01:00
-social_data: "2027-01-13"
+social_data: "2026-12-26"
 description: "Botti di Capodanno: come comprarli, i petardi inesplosi, ustioni, mano ferita, dito staccato, occhio colpito e bambini."
 episodio: 16
 audio: "/podcast/episodi/2026-12-21-botti-capodanno-podcast.m4a"
