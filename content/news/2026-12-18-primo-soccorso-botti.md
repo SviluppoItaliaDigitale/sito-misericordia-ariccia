@@ -23,6 +23,8 @@ italianoSemplice: |
 
 {{< video src="video/primo-soccorso-botti.mp4" poster="img/video/primo-soccorso-botti.jpg" verticale="si" titolo="Botti di Capodanno: primo soccorso passo passo" descrizione="Fuochi solo a norma CE, mai raccogliere petardi inesplosi, e cosa fare per ustioni, ferite alla mano, dita staccate e lesioni agli occhi." data="2026-12-18" didascalia="Il video dura circa 1 minuto e 15 secondi, con disegni animati, voce narrante e sottotitoli." >}}
 
+**Una precisazione sul video:** sul **viso** niente pellicola, solo una garza o un panno pulito.
+
 ## Passo passo
 
 ### Solo a norma

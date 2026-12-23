@@ -230,7 +230,7 @@ argomenti:
     dal: "2026-12-01"
     riconosci: "Intense shivering, cold pale skin, clumsy hands, then confusion and drowsiness. **If they stop shivering, it is serious.** Frostbite: white, numb fingers, ears or nose."
     fare:
-      - "If you think they have hypothermia, call **112**. If they are confused, drowsy or no longer shivering, it is serious: move them as little as possible. If they are not breathing normally, start CPR."
+      - "If you think they have hypothermia, call **112**. If they are confused, drowsy or no longer shivering, it is serious: move them as little as possible. If they are unresponsive and not breathing normally, start CPR and follow the 112 call handler's instructions."
       - "Get them out of the wind and somewhere warm, **moving them gently**."
       - "Remove wet clothing, dry them and cover them with dry blankets, **including the head**."
       - "If you can, also warm them with **lukewarm cloths**, no warmer than the body (37 °C)."

@@ -24,6 +24,8 @@ italianoSemplice: |
 
 {{< video src="video/primo-soccorso-freddo-2.mp4" poster="img/video/primo-soccorso-freddo-2.jpg" verticale="si" titolo="Ipotermia e congelamento: primo soccorso passo passo" descrizione="I segni dell'ipotermia, come scaldare una persona in modo sicuro, perché niente alcol, il congelamento e chi rischia di più." data="2026-12-01" didascalia="Il video dura circa 1 minuto e 25 secondi, con disegni animati, voce narrante e sottotitoli." >}}
 
+**Una precisazione sul video:** la rianimazione si inizia se la persona **non risponde** e non respira normalmente.
+
 ## Passo passo
 
 ### I segni
@@ -32,7 +34,7 @@ Brividi forti, pelle fredda e pallida, mani impacciate. Poi confusione e sonnole
 
 ### Quando chiamare
 
-Se pensi che sia in ipotermia, chiama il 112. Se è confuso, sonnolento o non trema più, è grave: muovilo il meno possibile. Se non respira normalmente, inizia la rianimazione.
+Se pensi che sia in ipotermia, chiama il 112. Se è confuso, sonnolento o non trema più, è grave: muovilo il meno possibile. Se non risponde e non respira normalmente, inizia la rianimazione seguendo le istruzioni dell'operatore del 112.
 
 ### Al riparo
 

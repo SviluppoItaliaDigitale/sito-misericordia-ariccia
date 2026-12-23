@@ -28,6 +28,12 @@ FREQ = {"giornaliera": 1, "settimanale": 7, "mensile": 30, "annuale": 365}
 oggi = dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).date()  # data italiana (± l'ora legale basta)
 # Errori già corretti che non devono tornare (regola qualità, punto 5): espressione e forma giusta.
 FORME_SBAGLIATE = [
+    # Audit del 23/12/2026: la rianimazione si inizia se la persona «non risponde e non respira normalmente»
+    # (IRC 2025, cap. 4, p. 15); la pellicola sulle ustioni non va sul viso (Queen Victoria Hospital, NHS).
+    (re.compile(r"meno\s+possibile\.\s+Se\s+non\s+respira", re.I),
+     "scrivere «Se non risponde e non respira normalmente» (IRC 2025, cap. 4, p. 15; 23/12/2026)"),
+    (re.compile(r"pellicola\s+o\s+garza\s+pulita\.\s+Se", re.I),
+     "aggiungere che sul viso la pellicola non va (Queen Victoria Hospital, NHS; 23/12/2026)"),
     # Dossier e news sui Papi (6/12/2026): «premurosa concretezza» è di Giovanni Paolo II (15/6/1996), non di
     # Benedetto XVI; Paolo VI all'Angelus del 5/10/1969 disse «celebri “Misericordie”» (con le virgolette interne).
     (re.compile(r"premurosa\s+concretezza»,\s+«vangelo\s+vissuto»\s+\(Benedetto", re.I),
@@ -324,6 +330,8 @@ VIDEO_OUT = REPO / "scripts/video-rubrica/out"
 # File che ripetono una forma sbagliata solo perché trascrivono un audio già pubblicato e da rifare: restano
 # esclusi finché l'audio nuovo non c'è, con la nota di correzione nella pagina. Si tolgono a lavoro finito.
 FORME_ECCEZIONI = {
+    "content/podcast/2026-12-19-ipotermia-congelamento.md":
+        "trascrizione dell'audio del 19/12/2026; nota di aggiornamento del 23/12/2026 in cima alla pagina",
     "content/podcast/2026-11-21-prevenzione-stagionale.md":
         "trascrizione dell'audio del 21/11/2026, che dice il raffreddamento del colpo di calore come un divieto; "
         "nota di aggiornamento del 21/12/2026 in cima alla pagina",

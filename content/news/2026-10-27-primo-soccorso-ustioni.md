@@ -25,6 +25,8 @@ italianoSemplice: |
 
 {{< video src="video/primo-soccorso-ustioni.mp4" poster="img/video/primo-soccorso-ustioni.jpg" verticale="si" titolo="Ustioni: primo soccorso passo passo" descrizione="Fermare il fuoco, 20 minuti di acqua corrente, togliere anelli, coprire con la pellicola, i rimedi da evitare e quando chiamare il 112." data="2026-10-27" didascalia="Il video dura circa 1 minuto e 10 secondi, con disegni animati, voce narrante e sottotitoli." >}}
 
+**Una precisazione sul video:** sul **viso** niente pellicola, solo una garza o un panno pulito.
+
 ## Passo passo
 
 ### Ferma il fuoco
