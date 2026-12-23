@@ -23,6 +23,12 @@ def firma(valore):
 
 
 CASI = [  # (testo, deve essere segnalato)
+    # Video di primo soccorso (23/12/2026): pellicola mai sul viso, anche quando la frase è nel sottotitolo dopo
+    ("o con una garza pulita che non si " + "attacca.", True),
+    ("o con una garza pulita che non si " + "attacca. Sul viso niente pellicola, solo garza.", False),
+    ("garza pulita che non si " + "attacca.\n\n00:00:35.891 --> 00:00:39.032\nSul viso niente pellicola, solo garza.", False),
+    ("muovilo il meno " + "possibile. Se non respira, inizia la rianimazione.", True),
+    ("muovilo il meno possibile. Se non risponde e non respira normalmente, inizia la rianimazione.", False),
     # Lc 2,8 nella CEI 2008 (21/12/2026)
     ("«e vegliando " + "facevano la guardia al loro gregge»", True),
     ("«vegliavano tutta la notte facendo la guardia al loro gregge» (Lc 2,8)", False),

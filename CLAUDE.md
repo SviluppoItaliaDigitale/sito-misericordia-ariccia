@@ -321,7 +321,7 @@ menu), feed `/podcast/index.xml`, issue automatica se il magazzino si svuota
   --audio-da <video.mp4>`. Restano come sono i video già pubblicati, quelli dei servizi e
   il video del 5×1000 (la sua copertina ha firma e cornice, come la grafica delle sue news).
 - **Dossier** `content/dossier/primo-soccorso.md` (33 schede; la pagina inglese ne ha 23, senza la serie 3): ogni scheda può avere
-  `dal: "AAAA-MM-GG"`, la data della sua news: il video (`static/video/primo-soccorso-<id>.mp4`, oppure il nome scritto in `file:` per un video rifatto, es. `primo-soccorso-freddo-2`, dal 20/12/2026) è
+  `dal: "AAAA-MM-GG"`, la data della sua news: il video (`static/video/primo-soccorso-<id>.mp4`, oppure il nome scritto in `file:` per un video rifatto, es. `primo-soccorso-freddo-3`, dal 23/12/2026) è
   online appena il file c'è, il link all'articolo compare da quella data (Alessandro, 7/12/2026: «I video sul
   sito devono andare tutti immediatamente online, sui social come da calendario»; anche la videoteca li mostra subito).
   `riconosci_tit` cambia il titolo «Come riconoscerlo».

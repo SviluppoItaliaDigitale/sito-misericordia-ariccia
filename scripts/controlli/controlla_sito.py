@@ -34,6 +34,11 @@ FORME_SBAGLIATE = [
      "scrivere «Se non risponde e non respira normalmente» (IRC 2025, cap. 4, p. 15; 23/12/2026)"),
     (re.compile(r"pellicola\s+o\s+garza\s+pulita\.\s+Se", re.I),
      "aggiungere che sul viso la pellicola non va (Queen Victoria Hospital, NHS; 23/12/2026)"),
+    # Stesse due regole nei testi dei video (frase finita senza il viso; etichetta a schermo del freddo).
+    (re.compile(r"garza\s+pulita\s+che\s+non\s+si\s+attacca\.(?!\s+(?:[\d:.]+ --> [\d:.]+\s+)?Sul\s+viso)", re.I),
+     "aggiungere «Sul viso niente pellicola, solo garza» (Queen Victoria Hospital, NHS; 23/12/2026)"),
+    (re.compile(r"Confuso: è grave', [\d.]+\], \['Non respira", re.I),
+     "etichetta «Non risponde, non respira: rianimazione» (IRC 2025, cap. 4, p. 15; 23/12/2026)"),
     # Dossier e news sui Papi (6/12/2026): «premurosa concretezza» è di Giovanni Paolo II (15/6/1996), non di
     # Benedetto XVI; Paolo VI all'Angelus del 5/10/1969 disse «celebri “Misericordie”» (con le virgolette interne).
     (re.compile(r"premurosa\s+concretezza»,\s+«vangelo\s+vissuto»\s+\(Benedetto", re.I),
