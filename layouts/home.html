@@ -1,4 +1,28 @@
 {{ define "main" }}
+<!-- ============ Auguri della Governatrice ============
+     Fino all'Epifania compresa: dalla mezzanotte italiana del 7 gennaio 2027 sparisce da solo, col rebuild notturno.
+     L'articolo /news/buone-feste-2026/ resta. -->
+{{- if lt now (time.AsTime "2027-01-07" "Europe/Rome") }}
+<section class="auguri-home" aria-label="Gli auguri della Governatrice">
+  <div class="container">
+    <a class="auguri-foto" href="{{ "/news/buone-feste-2026/" | relURL }}">
+      <picture>
+        <source srcset="{{ "img/news/2026-12-22-buone-feste-grafica.webp" | relURL }}" type="image/webp">
+        <img src="{{ "img/news/2026-12-22-buone-feste-grafica.jpg" | relURL }}" width="1586" height="992" fetchpriority="high" decoding="async"
+             alt="Buone Feste. Il Natale non è quello che riceviamo ma quello che doniamo. Auguri! Biglietto della Misericordia di Ariccia: leggi l'articolo">
+      </picture>
+    </a>
+    <figure class="auguri-testo">
+      <blockquote>
+        <p>Il nostro dono più grande non è ciò che facciamo, ma il tempo, l’umanità e il cuore che scegliamo di mettere in quello che facciamo.</p>
+        <p>A tutti i volontari, alle loro famiglie e a chi cammina al nostro fianco, auguro di trovare sotto l’albero qualcosa di prezioso: la consapevolezza di aver fatto la differenza nella vita di qualcuno.</p>
+        <p>Perché il Natale passa in un giorno, ma la Misericordia è un modo di esserci, ogni giorno.</p>
+      </blockquote>
+      <figcaption><strong>Maddalena Basili</strong>, Governatrice della Misericordia di Ariccia</figcaption>
+    </figure>
+  </div>
+</section>
+{{- end }}
 <!-- ============ HERO: foto con Ken Burns + parallasse + particelle ============ -->
 <section class="hero">
   <div class="hero-foto" data-parallax="0.16" aria-hidden="true"></div>

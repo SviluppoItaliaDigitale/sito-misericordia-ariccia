@@ -332,6 +332,7 @@ menu), feed `/podcast/index.xml`, issue automatica se il magazzino si svuota
   rianimazione bambino 24/11–4/12, speciale volontariato 5–31/12.
 - **Home**: dal 5 al 31/12/2026 il callout volontari diventa lo speciale con il video
   (date in `layouts/home.html`, blocco «Callout: diventa volontario»).
+  Fino al 6/1/2027 in cima alla home ci sono gli auguri della Governatrice (biglietto di `/news/buone-feste-2026/` e testo): spariscono da soli il 7/1/2027, l'articolo resta (Alessandro, 23/12/2026).
 - Tutte le date contano dalla **mezzanotte italiana** (`time.AsTime … "Europe/Rome"`):
   il cambio avviene col rebuild notturno, senza toccare nulla.
 - **5x1000 ricorrente**: video `static/video/5x1000.mp4` (anche in `/sostienici/`) e
