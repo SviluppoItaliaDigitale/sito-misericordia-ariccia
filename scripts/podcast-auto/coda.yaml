@@ -324,16 +324,11 @@ puntate:
   file: content/podcast/2026-12-19-ipotermia-congelamento.md
   data: '2026-12-19'
   social_data: '2027-01-13'
-  nota: 'Da rifare (19/12/2026): sul congelamento l''audio dice di scaldare la parte
-    con il calore del corpo, senza la cautela IFRC 2025 (pp. 467-468). Nuova registrazione
-    con NotebookLM dalla scheda corretta, che sostituisce audio, trascrizione e durata
-    della stessa pagina; poi togliere la nota di correzione e la voce in FORME_ECCEZIONI
-    di controlla_sito.py. 22/12/2026, due generazioni non pubblicate: la prima dice
-    «confuso, sonnolento, non trema più» senza la «o» (sembra che servano tutti i
-    segni); la seconda salta «Se pensi che sia in ipotermia, chiama il 112» e risponde
-    «scaldare con panni» alla domanda su che cosa somministrare. Social spostati dal
-    26/12/2026 al 13/1/2027, scambiando la data con botti-capodanno. Se non è pronta
-    entro il 12/1, spostare ancora social_data.'
+  nota: 'Rifatta il 23/12/2026 dalla scheda corretta (cautela sul congelamento, IFRC
+    2025 pp. 467-468): audio, trascrizione e durata nuovi sulla stessa pagina. Tolti
+    dall''audio «Castelli dei Romani», la domanda «E se respira a fatica?» prima di «inizia
+    la rianimazione» e «per strada», che la scheda non dice. Prima, tre generazioni
+    non pubblicate (due il 22/12, una il 23/12).'
 - id: monossido
   tema: primo-soccorso
   titolo: 'Monossido di carbonio: il pericolo che non si sente'

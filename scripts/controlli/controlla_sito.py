@@ -327,8 +327,6 @@ FORME_ECCEZIONI = {
     "content/podcast/2026-11-21-prevenzione-stagionale.md":
         "trascrizione dell'audio del 21/11/2026, che dice il raffreddamento del colpo di calore come un divieto; "
         "nota di aggiornamento del 21/12/2026 in cima alla pagina",
-    "content/podcast/2026-12-19-ipotermia-congelamento.md":
-        "audio del 19/12/2026 da rifare (coda podcast, voce ipotermia-congelamento); nota di correzione nella pagina",
 }
 
 
