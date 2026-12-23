@@ -85,7 +85,8 @@ Una puntata alla volta: si chiude fino alla messa in calendario prima di cominci
    riempiono il tempo con spiegazioni che le fonti non contengono: lezione della Protezione Civile
    del 15/11/2026) → nel campo «Su cosa dovrebbero concentrarsi…» il testo di `istruzioni.txt`
    → «Genera ora». Se il campo taglia il testo, si accorcia `istruzioni.txt` togliendo la parte sul
-   tono, mai le regole. Attendere (5-20 minuti). Cercare i pulsanti per nome (strumento `find`),
+   tono, mai le regole. Il campo accetta 5.000 caratteri (23/12/2026):
+   le regole aggiunte a mano su una puntata vanno in testa e il totale resta sotto il limite. Attendere (5-20 minuti). Cercare i pulsanti per nome (strumento `find`),
    non per coordinate.
    **Scaricare senza «Scarica»** (Chrome chiede dove salvare e quella finestra non si comanda): si
    avvia `~/.podcast-venv/bin/python scripts/podcast-auto/ricevitore.py <id>` (in background, ascolta

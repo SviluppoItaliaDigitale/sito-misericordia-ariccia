@@ -19,6 +19,7 @@ import yaml
 RADICE = Path(__file__).resolve().parents[2]
 CODA = Path(__file__).with_name("coda.yaml")
 LAVORO = Path.home() / "podcast-lavoro-misericordia"
+MAX_ISTRUZIONI = 5000  # maxlength del campo di personalizzazione, letto il 23/12/2026
 
 # Dal 12/12/2026: niente indirizzo internet nella puntata. Le voci lo leggevano male
 # («misericordia sara punto it», puntate 6 e 8), cioè l'invito a seguire un'altra Misericordia;
@@ -67,6 +68,8 @@ def main() -> int:
     print(f"ID={voce['id']}")
     print(f"CARTELLA={dest}")
     print(f"CARATTERI_ISTRUZIONI={len(istruzioni)}")
+    if len(istruzioni) > MAX_ISTRUZIONI:
+        print(f"ATTENZIONE: oltre {MAX_ISTRUZIONI} caratteri, il campo di NotebookLM non le accetta tutte", file=sys.stderr)
     return 0
 
 

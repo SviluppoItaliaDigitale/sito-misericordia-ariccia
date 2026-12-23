@@ -6,8 +6,8 @@ description: "Ipotermia e congelamento: i segni da riconoscere, quando chiamare 
 episodio: 11
 audio: "/podcast/episodi/2026-12-19-ipotermia-congelamento-podcast.m4a"
 immagine: "/img/podcast/post/2026-12-19-ipotermia-congelamento.jpg"
-durata: "1 min 46 s"
-durata_secondi: 106
+durata: "2 min 25 s"
+durata_secondi: 145
 italianoSemplice: |
   **Questa è una puntata del podcast della Misericordia di Ariccia.**
 
@@ -19,59 +19,75 @@ italianoSemplice: |
 draft: false
 ---
 
-Questo è il podcast della Misericordia di Ariccia, per le persone di Ariccia e dei Castelli Romani: ipotermia e congelamento, che cosa fare.
+Salve, questo è il podcast della Misericordia di Ariccia, su ipotermia e congelamento e che cosa fare.
 
-Queste informazioni non sostituiscono un corso: le manovre si imparano davvero provando, con un istruttore accanto. In caso di emergenza chiama sempre il 112.
+Ciao. E diciamo subito che queste informazioni non sostituiscono un corso e le manovre si imparano davvero provando, con un istruttore accanto. E in caso di emergenza chiama sempre il 112.
 
-Quali sono i segni dell'ipotermia?
+Cosa si nota nel corpo?
 
-Allora: brividi forti, pelle fredda e pallida e mani impacciate. Poi confusione e sonnolenza. E se smette di tremare, è grave.
+Brividi forti, pelle fredda e pallida, mani impacciate.
 
-Dunque, quando bisogna chiamare i soccorsi?
+Ok. E in seguito?
+
+Poi confusione e sonnolenza.
+
+E se la persona smette di tremare?
+
+Se smette di tremare, è grave.
+
+In quali casi bisogna chiamare i soccorsi?
 
 Se pensi che sia in ipotermia, chiama il 112.
 
-Chiaro.
+E se si presentano gli altri segni di cui parlavamo?
 
-Se è confuso, sonnolento o…
+Se è confuso, oppure sonnolento, oppure non trema più, è grave: muovilo il meno possibile. Se non respira normalmente, inizia la rianimazione.
 
-Ecco.
+Chiaro. Dove va portata la persona?
 
-…non trema più, è grave: muovilo il meno possibile. E se non respira normalmente, inizia la rianimazione.
+Portalo al riparo dal vento, al caldo, spostandolo con delicatezza.
 
-Capisco. E come si deve agire per il riparo?
-
-Portalo al riparo dal vento, al caldo, ma spostandolo con delicatezza.
-
-E che cosa bisogna fare con gli indumenti?
+Cosa facciamo con i vestiti bagnati?
 
 Togli i vestiti bagnati, asciugalo e coprilo con coperte asciutte, anche la testa.
 
-Ok.
+Anche la testa, ok. E per il contatto col terreno?
 
-Isola il corpo dal pavimento freddo. E se puoi, scaldalo anche con panni tiepidi, non più caldi del corpo.
+Isola il corpo dal pavimento freddo.
 
-Certo. Che cosa è possibile somministrare da bere?
+Si possono usare dei panni?
 
-Allora, se è sveglio e riesce a deglutire, dagli una bevanda calda e zuccherata. Però niente alcol: fa perdere ancora più calore.
+Se puoi, scaldalo anche con panni tiepidi, non più caldi del corpo.
 
-Dita, orecchie o naso bianchi e insensibili? Non strofinare e non scaldare con fuoco o stufe: si rischiano ustioni.
+Si può dare qualcosa da bere?
 
-Chiaro.
+Se è sveglio e riesce a deglutire, dagli una bevanda calda e zuccherata.
 
-Scalda con il calore del corpo e vai in ospedale.
+E gli alcolici?
 
-> **Correzione del 19 dicembre 2026.** Su questo punto la puntata è incompleta e la stiamo rifacendo. Con il congelamento la prima cosa sono le cure: chiama il 112 o porta la persona in ospedale. Scalda la parte solo se dopo non può congelarsi di nuovo e se non ritardi le cure, mai con fuoco o stufe. Tutti i passaggi sono nella [scheda sul freddo](/news/primo-soccorso-freddo/#congelamento) (linee guida IFRC 2025, «Frostbite», pp. 467-468).
+Niente alcol: fa perdere ancora più calore.
 
-Chi sono i soggetti a rischio?
+Passando al congelamento, a cosa facciamo attenzione?
 
-Diciamo anziani soli, persone senza casa o chi ha bevuto.
+Dita, orecchie o naso bianchi e insensibili. Porta la persona al riparo e chiama il 112 o portala in ospedale: il congelamento va sempre visto da un medico.
 
-Certo.
+Si può strofinare la parte o usare una stufa?
 
-Se vedi qualcuno in difficoltà al freddo, non tirare dritto: chiama il 112.
+Non strofinare e non scaldare con fuoco o stufe: si rischiano ustioni.
 
-Invitiamo a leggere le pagine sul sito della Misericordia di Ariccia.
+In quali casi si può scaldare la zona colpita?
+
+Scalda la parte solo se dopo non può congelarsi di nuovo e se non ritardi le cure: con il calore del corpo, per esempio, se sono colpite le mani, tenendole sotto le ascelle.
+
+E se le cure sono lontane?
+
+Se le cure sono lontane, a più di due ore, usa acqua tiepida, tra 37 e 39 gradi, per circa 30 minuti.
+
+Ok. Ci sono persone più a rischio?
+
+Anziani soli, persone senza casa, chi ha bevuto. Se vedi qualcuno in difficoltà al freddo, non tirare dritto: chiama il 112.
+
+Vi invitiamo a leggere le pagine sul sito della Misericordia di Ariccia.
 
 ## Per approfondire sul nostro sito
 
