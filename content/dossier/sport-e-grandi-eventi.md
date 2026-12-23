@@ -82,7 +82,7 @@ tappe:
   - anno: "2021"
     epoca: "Toscana"
     titolo: "Un patto con lo sport"
-    testo: "Nel gennaio 2021 la **Federazione delle Misericordie della Toscana** e il **Centro Sportivo Italiano** della Toscana hanno firmato due protocolli. Con il primo, le società del CSI possono chiedere alle Misericordie un'ambulanza con un soccorritore abilitato al defibrillatore per partite e manifestazioni. Con il secondo, possono chiedere corsi per imparare a usare il **defibrillatore**, con al massimo sei persone per corso, perché un DAE serve solo se a bordo campo c'è chi lo sa usare."
+    testo: "Nel gennaio 2021 la **Federazione delle Misericordie della Toscana** e il **Centro Sportivo Italiano** della Toscana hanno firmato due protocolli. Con il primo, le società del CSI possono chiedere alle Misericordie un'ambulanza con un soccorritore abilitato al defibrillatore per partite e manifestazioni. Con il secondo, possono chiedere corsi per imparare a usare il **defibrillatore**, con al massimo sei persone per corso. Chi è formato interviene prima e meglio. Ma se a bordo campo non c'è una persona formata, in caso di sospetto arresto cardiaco chiama subito il **112** e prendi il DAE: **puoi usarlo anche tu**, seguendo la voce dell'apparecchio e le istruzioni dell'operatore. Lo consente la [legge 116/2021, articolo 3](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2021-08-04;116~art3)."
   - anno: "Noi"
     epoca: "La Misericordia di Ariccia"
     titolo: "Anche ai Castelli, dove c'è festa"
