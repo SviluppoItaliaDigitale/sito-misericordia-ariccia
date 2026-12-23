@@ -6,7 +6,7 @@ canale: "approfondimenti"
 slug: "primo-soccorso-botti"
 description: "Fuochi solo a norma CE, mai raccogliere petardi inesplosi, e cosa fare per ustioni, ferite alla mano, dita staccate e lesioni agli occhi."
 immagine: "/img/news/primo-soccorso-botti-grafica.jpg"
-social_video: "/video/primo-soccorso-botti.mp4"
+social_video: "/video/primo-soccorso-botti-2.mp4"
 social_video_copertina: 1
 social_testo: "🩺 Primo soccorso passo passo · 2ª serie 12/13 — Botti di Capodanno. Fuochi solo a norma CE, mai raccogliere petardi inesplosi, e cosa fare per ustioni, ferite alla mano, dita staccate e lesioni agli occhi. 📞 In ogni emergenza chiama il 112. Per imparare davvero, vieni ai corsi di primo soccorso, BLSD e P-BLSD: 328 8105399."
 italianoSemplice: |
@@ -21,9 +21,7 @@ italianoSemplice: |
 
 **Primo soccorso passo passo** torna con la **seconda serie**: tredici video di approfondimento con disegni animati, fino a Natale. Oggi il numero **12 di 13**: **botti di capodanno**.
 
-{{< video src="video/primo-soccorso-botti.mp4" poster="img/video/primo-soccorso-botti.jpg" verticale="si" titolo="Botti di Capodanno: primo soccorso passo passo" descrizione="Fuochi solo a norma CE, mai raccogliere petardi inesplosi, e cosa fare per ustioni, ferite alla mano, dita staccate e lesioni agli occhi." data="2026-12-18" didascalia="Il video dura circa 1 minuto e 15 secondi, con disegni animati, voce narrante e sottotitoli." >}}
-
-**Una precisazione sul video:** sul **viso** niente pellicola, solo una garza o un panno pulito.
+{{< video src="video/primo-soccorso-botti-2.mp4" poster="img/video/primo-soccorso-botti-2.jpg" verticale="si" titolo="Botti di Capodanno: primo soccorso passo passo" descrizione="Fuochi solo a norma CE, mai raccogliere petardi inesplosi, e cosa fare per ustioni, ferite alla mano, dita staccate e lesioni agli occhi." data="2026-12-18" didascalia="Il video dura circa 1 minuto e 15 secondi, con disegni animati, voce narrante e sottotitoli." >}}
 
 ## Passo passo
 

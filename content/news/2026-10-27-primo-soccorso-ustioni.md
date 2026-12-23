@@ -6,7 +6,7 @@ canale: "approfondimenti"
 slug: "primo-soccorso-ustioni"
 description: "Fermare il fuoco, 20 minuti di acqua corrente, togliere anelli, coprire con la pellicola, i rimedi da evitare e quando chiamare il 112."
 immagine: "/img/news/primo-soccorso-ustioni-grafica.jpg"
-social_video: "/video/primo-soccorso-ustioni.mp4"
+social_video: "/video/primo-soccorso-ustioni-2.mp4"
 social_video_copertina: 1
 social_testo: "🩺 Primo soccorso passo passo · 7/10 — Ustioni. Fermare il fuoco, 20 minuti di acqua corrente, togliere anelli, coprire con la pellicola, i rimedi da evitare e quando chiamare il 112. 📞 In ogni emergenza chiama il 112. Tutte le schede nel nostro dossier sul sito; per imparare davvero, vieni ai corsi di primo soccorso e BLSD: 328 8105399."
 italianoSemplice: |
@@ -23,9 +23,7 @@ italianoSemplice: |
 
 **Primo soccorso passo passo** è la nostra rubrica: dieci video di approfondimento con disegni animati, uno per ogni emergenza tra le più comuni. Oggi il numero **7 di 10**: **ustioni**. *20 minuti di acqua.*
 
-{{< video src="video/primo-soccorso-ustioni.mp4" poster="img/video/primo-soccorso-ustioni.jpg" verticale="si" titolo="Ustioni: primo soccorso passo passo" descrizione="Fermare il fuoco, 20 minuti di acqua corrente, togliere anelli, coprire con la pellicola, i rimedi da evitare e quando chiamare il 112." data="2026-10-27" didascalia="Il video dura circa 1 minuto e 10 secondi, con disegni animati, voce narrante e sottotitoli." >}}
-
-**Una precisazione sul video:** sul **viso** niente pellicola, solo una garza o un panno pulito.
+{{< video src="video/primo-soccorso-ustioni-2.mp4" poster="img/video/primo-soccorso-ustioni-2.jpg" verticale="si" titolo="Ustioni: primo soccorso passo passo" descrizione="Fermare il fuoco, 20 minuti di acqua corrente, togliere anelli, coprire con la pellicola, i rimedi da evitare e quando chiamare il 112." data="2026-10-27" didascalia="Il video dura circa 1 minuto e 10 secondi, con disegni animati, voce narrante e sottotitoli." >}}
 
 ## Passo passo
 

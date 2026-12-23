@@ -7,7 +7,7 @@ slug: "primo-soccorso-freddo"
 controllo_editoriale: "2026-11-30"
 description: "I segni dell'ipotermia, come scaldare una persona in modo sicuro, perché niente alcol, il congelamento e chi rischia di più."
 immagine: "/img/news/primo-soccorso-freddo-grafica.jpg"
-social_video: "/video/primo-soccorso-freddo-2.mp4"
+social_video: "/video/primo-soccorso-freddo-3.mp4"
 social_video_copertina: 1
 social_testo: "🩺 Primo soccorso passo passo · 2ª serie 7/13 — Ipotermia e congelamento. I segni dell'ipotermia, come scaldare una persona in modo sicuro, perché niente alcol, il congelamento e chi rischia di più. 📞 In ogni emergenza chiama il 112. Per imparare davvero, vieni ai corsi di primo soccorso, BLSD e P-BLSD: 328 8105399."
 italianoSemplice: |
@@ -22,9 +22,7 @@ italianoSemplice: |
 
 **Primo soccorso passo passo** torna con la **seconda serie**: tredici video di approfondimento con disegni animati, fino a Natale. Oggi il numero **7 di 13**: **ipotermia e congelamento**.
 
-{{< video src="video/primo-soccorso-freddo-2.mp4" poster="img/video/primo-soccorso-freddo-2.jpg" verticale="si" titolo="Ipotermia e congelamento: primo soccorso passo passo" descrizione="I segni dell'ipotermia, come scaldare una persona in modo sicuro, perché niente alcol, il congelamento e chi rischia di più." data="2026-12-01" didascalia="Il video dura circa 1 minuto e 25 secondi, con disegni animati, voce narrante e sottotitoli." >}}
-
-**Una precisazione sul video:** la rianimazione si inizia se la persona **non risponde** e non respira normalmente.
+{{< video src="video/primo-soccorso-freddo-3.mp4" poster="img/video/primo-soccorso-freddo-3.jpg" verticale="si" titolo="Ipotermia e congelamento: primo soccorso passo passo" descrizione="I segni dell'ipotermia, come scaldare una persona in modo sicuro, perché niente alcol, il congelamento e chi rischia di più." data="2026-12-01" didascalia="Il video dura circa 1 minuto e 25 secondi, con disegni animati, voce narrante e sottotitoli." >}}
 
 ## Passo passo
 
