@@ -1,4 +1,28 @@
 {{ define "main" }}
+<!-- ============ Auguri della Governatrice ============
+     Fino all'Epifania compresa: dalla mezzanotte italiana del 7 gennaio 2027 sparisce da solo, col rebuild notturno.
+     L'articolo /news/buone-feste-2026/ resta. -->
+{{- if lt now (time.AsTime "2027-01-07" "Europe/Rome") }}
+<section class="auguri-home" aria-label="Gli auguri della Governatrice">
+  <div class="container">
+    <a class="auguri-foto" href="{{ "/news/buone-feste-2026/" | relURL }}">
+      <picture>
+        <source srcset="{{ "img/news/2026-12-22-buone-feste-grafica.webp" | relURL }}" type="image/webp">
+        <img src="{{ "img/news/2026-12-22-buone-feste-grafica.jpg" | relURL }}" width="1586" height="992" fetchpriority="high" decoding="async"
+             alt="Buone Feste. Il Natale non è quello che riceviamo ma quello che doniamo. Auguri! Biglietto della Misericordia di Ariccia: leggi l'articolo">
+      </picture>
+    </a>
+    <figure class="auguri-testo">
+      <blockquote>
+        <p>Il nostro dono più grande non è ciò che facciamo, ma il tempo, l’umanità e il cuore che scegliamo di mettere in quello che facciamo.</p>
+        <p>A tutti i volontari, alle loro famiglie e a chi cammina al nostro fianco, auguro di trovare sotto l’albero qualcosa di prezioso: la consapevolezza di aver fatto la differenza nella vita di qualcuno.</p>
+        <p>Perché il Natale passa in un giorno, ma la Misericordia è un modo di esserci, ogni giorno.</p>
+      </blockquote>
+      <figcaption><strong>Maddalena Basili</strong>, Governatrice della Misericordia di Ariccia</figcaption>
+    </figure>
+  </div>
+</section>
+{{- end }}
 <!-- ============ HERO: foto con Ken Burns + parallasse + particelle ============ -->
 <section class="hero">
   <div class="hero-foto" data-parallax="0.16" aria-hidden="true"></div>
@@ -256,7 +280,6 @@
       <button type="button" data-bs-target="#galleria" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Foto 1"></button>
       <button type="button" data-bs-target="#galleria" data-bs-slide-to="1" aria-label="Foto 2"></button>
       <button type="button" data-bs-target="#galleria" data-bs-slide-to="2" aria-label="Foto 3"></button>
-      <button type="button" data-bs-target="#galleria" data-bs-slide-to="3" aria-label="Foto 4"></button>
     </div>
     <div class="carousel-inner rounded">
       <div class="carousel-item active">
@@ -280,13 +303,6 @@
           <img src="{{ "img/ambulanza.jpg" | relURL }}" class="d-block w-100" data-skeleton alt="L'ambulanza della Misericordia di Ariccia con i volontari in divisa giallo-ciano" width="1200" height="788" loading="lazy" decoding="async">
         </picture>
         <div class="carousel-caption"><p>Il soccorso e i trasporti sanitari</p></div>
-      </div>
-      <div class="carousel-item">
-        <picture>
-          <source srcset="{{ "img/trenta-anni-1994.webp" | relURL }}" type="image/webp">
-          <img src="{{ "img/trenta-anni-1994.jpg" | relURL }}" class="d-block w-100" data-skeleton alt="Grafica per i trent'anni della Misericordia di Ariccia (1994–2024): il logo delle Misericordie tra due mani aperte" width="1200" height="915" loading="lazy" decoding="async">
-        </picture>
-        <div class="carousel-caption"><p>Trent'anni al fianco della comunità</p></div>
       </div>
     </div>
     <button class="carousel-control-prev" type="button" data-bs-target="#galleria" data-bs-slide="prev">
