@@ -239,7 +239,7 @@ argomenti:
     dal: "2026-12-01"
     riconosci: "Brividi forti, pelle fredda e pallida, mani impacciate, poi confusione e sonnolenza. **Se smette di tremare è grave.** Congelamento: dita, orecchie o naso bianchi e insensibili."
     fare:
-      - "Se pensi che sia in ipotermia, chiama il **112**. Se è confusa, sonnolenta o non trema più è grave: muovila il meno possibile. Se non respira normalmente, rianimazione."
+      - "Se pensi che sia in ipotermia, chiama il **112**. Se è confusa, sonnolenta o non trema più è grave: muovila il meno possibile. Se non risponde e non respira normalmente, rianimazione: segui l'operatore del 112."
       - "Portala al riparo dal vento e al caldo, **spostandola con delicatezza**."
       - "Togli i vestiti bagnati, asciugala e coprila con coperte asciutte, **anche la testa**."
       - "Se puoi, scaldala anche con **panni tiepidi**, non più caldi del corpo (37 gradi)."

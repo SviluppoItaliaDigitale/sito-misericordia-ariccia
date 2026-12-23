@@ -19,6 +19,8 @@ italianoSemplice: |
 draft: false
 ---
 
+> **Aggiornamento del 23 dicembre 2026.** Nella puntata si dice «se non respira normalmente, inizia la rianimazione». La frase completa è: se la persona **non risponde** e non respira normalmente, inizia la rianimazione seguendo le istruzioni dell'operatore del **112** ([Linee guida RCP 2025, Italian Resuscitation Council, cap. 4, p. 15](https://www.ircouncil.it/wp-content/uploads/2026/02/CAPITOLO_4-BLS-ADULTO.pdf)).
+
 Salve, questo è il podcast della Misericordia di Ariccia, su ipotermia e congelamento e che cosa fare.
 
 Ciao. E diciamo subito che queste informazioni non sostituiscono un corso e le manovre si imparano davvero provando, con un istruttore accanto. E in caso di emergenza chiama sempre il 112.
