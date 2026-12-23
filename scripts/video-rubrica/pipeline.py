@@ -19,10 +19,18 @@ NUM = 'uno due tre quattro cinque sei sette otto nove dieci undici dodici tredic
 b64 = lambda p: base64.b64encode(Path(p).read_bytes()).decode()
 SR = 22050
 # Parole che la voce legge con l'accento sbagliato: si correggono solo nell'audio, i sottotitoli restano giusti.
-PRONUNCIA = {'Iddio': 'Iddìo', 'CAF': 'Caf'}
+# Accenti verificati sul DiPI (dipionline.it) il 23/12/2026; «venti» solo come numero: i venti dell'aria sono «vènti».
+PRONUNCIA = {'Iddio': 'Iddìo', 'CAF': 'Caf', 'il uno uno due': "l'uno, uno, due", 'il uno, uno, due': "l'uno, uno, due",
+             'venti minuti': 'vénti minuti', 'è': 'hè', 'soli': 'sóli', 'piedi': 'pièdi', 'fuochi': 'fuòchi', 'orologi': 'orològi',
+             'prendono': 'prèndono', 'togli': 'tògli', 'riesce': 'rièsce', 'inesploso': 'inesplòso', 'scaldalo': 'scàldalo',
+             'sdraiati': 'sdràiati', 'raffredda': 'raffrédda', 'avvolgilo': 'avvòlgilo'}
 def pron(text):
-    for k, v in PRONUNCIA.items(): text = text.replace(k, v)
-    return text
+    def cambia(m):
+        v = PRONUNCIA.get(m[0]) or PRONUNCIA[m[0].lower()]
+        return v[0].upper() + v[1:] if m[0][0].isupper() else v
+    # parole intere, anche a inizio frase; «CAF» e «Iddio» solo scritti così
+    chiavi = '|'.join(re.escape(k) if k[0].isupper() else f'(?i:{re.escape(k)})' for k in sorted(PRONUNCIA, key=len, reverse=True))
+    return re.sub(rf'(?<!\w)(?:{chiavi})(?!\w)', cambia, text)
 # Voce: 'nicola' o 'sara' (Kokoro, scelte da Alessandro) oppure 'paola' (Piper). Si sceglie col campo «voce» del video.
 VOCE = 'nicola'
 KOKORO_PY = os.environ.get('KOKORO_PY', str(W / 'kokoro' / 'venv' / 'bin' / 'python'))

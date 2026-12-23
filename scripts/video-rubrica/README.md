@@ -59,6 +59,15 @@ curl -L -o /tmp/if_sara.bin $H/voices/if_sara.bin && curl -L -o /tmp/im_nicola.b
 python3 -c "import numpy as n; n.savez('kokoro/voci-it.npz', **{k: n.fromfile(f'/tmp/{k}.bin', n.float32).reshape(-1,1,256) for k in ['if_sara','im_nicola']})"
 ```
 
+Sul PC di casa (dal 23/12/2026) non si scarica niente: il modello delle release di kokoro-onnx e le voci sono in
+`~/voci/`, e la libreria (0.4.7) è in `~/.podcast-venv`. `kokoro_voce.py` riconosce da solo i due modelli:
+
+```bash
+mkdir -p kokoro && ln -sf ~/voci/kokoro-v1.0.onnx kokoro/
+~/.podcast-venv/bin/python -c "import numpy as n, os; v=n.load(os.path.expanduser('~/voci/voices-v1.0.bin')); n.savez('kokoro/voci-it.npz', **{k: v[k] for k in ('if_sara','im_nicola')})"
+export KOKORO_PY=~/.podcast-venv/bin/python
+```
+
 Se la voce si ferma con «Error processing file '…/phontab'», la cartella dei dati di
 espeak ha un percorso troppo lungo per espeak (succede nelle copie di lavoro con
 percorsi lunghi): si crea un collegamento corto e lo si indica a espeak.

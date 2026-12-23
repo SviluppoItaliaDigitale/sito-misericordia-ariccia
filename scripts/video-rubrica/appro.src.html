@@ -30,7 +30,7 @@ canvas{position:absolute;left:0;top:0}
 .tag.sos{background:#fff;color:#003F85;border-color:#fff;font-weight:700}.tag.sos::before{background:#003F85}
 #sub{position:absolute;left:96px;width:820px;top:1300px;display:flex;justify-content:center}
 /* corpi scelti perché righe ed etichette vadano a capo come prima (Montserrat è più larga di Jost): stessi spazi */
-#sub span{background:rgba(0,22,54,.92);padding:16px 28px;font:500 35px/1.3 Montserrat;text-align:center;color:#fff}
+#sub span{background:rgba(0,22,54,.92);padding:16px 28px;font:500 35px/1.3 Montserrat;text-align:center;text-wrap:balance;color:#fff}
 /* scheda finale sul modello del biglietto da visita nazionale: logo triangolare, nome e recapiti in blu, filo giallo */
 #card{position:absolute;left:96px;top:556px;width:888px;height:400px;background:#fff;color:#233B74;overflow:hidden}
 #card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:#FCEB0C}
@@ -169,7 +169,7 @@ function render(t){
   $('title').style.opacity=out;
   const s=SCENE[k]; const Dk = s.conta? CONTA.voce : DUR[k];
   document.querySelectorAll('#tags .tag').forEach((el,i)=>{ const tt = s.conta && s.tags[i][1]>.5 ? CONTA.at : PRE+s.tags[i][1]*Dk; const p=outBack(prog(u,tt-.15,.35)); el.style.opacity=clamp(p)*out; el.style.transform=`scale(${.5+.5*p})`; });
-  const st=subAt(k,u); $('sub').firstElementChild.textContent=st.replace(/(\d) (?=\d)/g,'$1\u00a0');   // numeri di telefono mai spezzati a capo (16/11/2026)
+  const st=subAt(k,u); $('sub').firstElementChild.textContent=st.replace(/(\d) (?=\d|minut)/g,'$1\u00a0');   // numeri di telefono mai spezzati a capo (16/11/2026)
   $('sub').style.opacity=st?out:0;   // pannello nascosto quando non c'è testo (20/11/2026: era finito dentro il commento qui sopra)
   // Frase lunga: sottotitolo ed etichette salgono insieme (stessa distanza fra loro) invece di finire sotto i comandi.
   { const hs=st?$('sub').offsetHeight:0, su=Math.max(0,SUBTOP+hs-SUBMAX); $('sub').style.top=(SUBTOP-su)+'px'; $('tags').style.top=(1196-su)+'px'; }
@@ -180,7 +180,8 @@ function render(t){
   $('tags').style.display=last?'none':'flex';
   ctx.clearRect(0,0,1080,1920);
   if(!last){ const ip=k===0?1:outBack(prog(u,.1,.55));
-    ctx.save(); ctx.globalAlpha=out*clamp(ip*1.3); ctx.translate(CX,CY); const sc=(.82+.18*ip)*1.08; ctx.scale(sc,sc);
+    cv.style.opacity=out*clamp(ip*1.3);   // il disegno sfuma tutto insieme, non un pezzo per volta (23/12/2026)
+    ctx.save(); ctx.translate(CX,CY); const sc=(.82+.18*ip)*1.08; ctx.scale(sc,sc);
     const A = f => outBack(prog(u, PRE + f*Dk - .12, .4));  // comparsa sincronizzata con la voce
     try { (ILL[s.ill]||(()=>{}))({u, p:clamp((u-PRE)/Dk), D:Dk, A, k}); } catch(e){ console.error(s.ill, e); }
     ctx.restore();

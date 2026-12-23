@@ -17,7 +17,9 @@ class KokoroIt(Kokoro):
     def _create_audio(self, phonemes, voice, speed):
         tokens = np.array(self.tokenizer.tokenize(phonemes[:510]), dtype=np.int64)
         style = np.array(voice[len(tokens)], dtype=np.float32)
-        audio = self.sess.run(None, {'input_ids': [[0, *tokens, 0]], 'style': style,
+        # Il modello delle release di kokoro-onnx chiama «tokens» l'ingresso che onnx-community chiama «input_ids».
+        nome = next(i.name for i in self.sess.get_inputs() if i.name in ('input_ids', 'tokens'))
+        audio = self.sess.run(None, {nome: [[0, *tokens, 0]], 'style': style,
                                      'speed': np.array([speed], dtype=np.float32)})[0]
         return audio, SR
 
