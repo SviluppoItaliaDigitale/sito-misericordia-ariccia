@@ -8,41 +8,77 @@ const f = Math.fround, RILIEVO = 1, MINIMO = 4;       // sotto 4 mm il tratto de
 const ZONE = {
   incarico: { largo: 80, centro: -0.2, alto: 25, incarico: 10, nome: 7 },
   chiaveincarico: { largo: 59, centro: 0, alto: 18.6, incarico: 7, nome: 5.6 },
+  'chiaveincarico-grande': { largo: 75, centro: 0, alto: 22.6, incarico: 8, nome: 6.4 },
 };
 const larga = (t, l) => [...t].reduce((s, c) => s + l[c][0], 0) / 1000 * 100 / 72;
 
 // quanto una riga sale e scende davvero (accenti, coda della Q), in proporzione all'altezza
 const estremi = (t, l) => { const y = [...t].flatMap(c => l[c][1].flatMap(g => g[0].filter((_, i) => i % 2))); return [Math.max(...y) / 720, -Math.min(0, ...y) / 720]; };
 
-/* Righe da scrivere, con altezza e posizione; lancia un errore leggibile se non ci stanno. */
+const STRETTO = 0.8;   // un cognome lunghissimo si può stringere fino all'80%: il tratto resta sopra 0,6 mm
+
+/* Tutti i modi di mandare a capo un nome su una, due o tre righe */
+function aCapo(nome) {
+  const parole = nome.split(' '), modi = [];
+  const prova = (da, righe) => {
+    if (da === parole.length) { modi.push(righe); return; }
+    if (righe.length < 3) for (let a = da + 1; a <= parole.length; a++) prova(a, [...righe, parole.slice(da, a).join(' ')]);
+  };
+  prova(0, []);
+  return modi;
+}
+
+/* impagina: righe da scrivere, con altezza, larghezza e posizione. Prova ogni modo di andare a capo e tiene il nome più
+   grande, a parità su meno righe; lancia un errore leggibile solo se non ci sta in nessun modo. */
 export function impagina(tipo, incarico, nome, lettere) {
-  const z = ZONE[tipo], righe = incarico.map(t => ({ t: t.toUpperCase(), c: z.incarico }));
-  righe.push({ t: nome.trim().replace(/\s+/g, ' ').toUpperCase(), c: z.nome });
-  for (const r of righe) {
-    const strano = [...r.t].find(c => !lettere[c]);
-    if (strano) throw new Error('Il segno «' + strano + '» non si può stampare: usa solo lettere, spazi, apostrofi e trattini.');
-    r.c = Math.min(r.c, z.largo / larga(r.t, lettere));
+  const z = ZONE[tipo];
+  nome = nome.trim().replace(/\s+/g, ' ').toUpperCase();
+  const strano = [...nome].find(c => !lettere[c]);
+  if (strano) throw new Error('Il segno «' + strano + '» non si può stampare: usa solo lettere, spazi, apostrofi e trattini.');
+  let scelta = null;
+  for (const parti of aCapo(nome)) for (const stacco of [0.34, 0.2]) {
+    const righe = [...incarico.map(t => ({ t: t.toUpperCase(), c: z.incarico })), ...parti.map(t => ({ t, c: z.nome, nome: true }))];
+    for (const r of righe) {
+      const piena = larga(r.t, lettere);
+      r.c = Math.min(r.c, Math.max(z.largo / piena, Math.min(MINIMO, z.largo / piena / STRETTO)));
+      [r.su, r.giu] = estremi(r.t, lettere);
+    }
+    const alta = c => righe.reduce((s, r, i) => s + c(r) * (r.su + r.giu + (i ? stacco : 0)), 0);
+    if (alta(() => MINIMO) > z.alto || righe.some(r => r.c < MINIMO - 1e-6)) continue;
+    // se in altezza non ci stanno si riducono insieme, mai sotto il minimo
+    let k = 1;
+    while (alta(r => Math.max(MINIMO, r.c * k)) > z.alto + 1e-6) k -= 0.01;
+    righe.forEach(r => { r.c = Math.max(MINIMO, r.c * k); r.stretta = Math.min(1, z.largo / (larga(r.t, lettere) * r.c)); });
+    const nomi = righe.filter(r => r.nome), voto = Math.min(...nomi.map(r => r.c * r.stretta)) - 0.5 * (parti.length - 1);
+    if (!scelta || voto > scelta.voto + 1e-6) scelta = { voto, righe, stacco };
   }
-  const stacco = 0.34;
-  righe.forEach(r => { [r.su, r.giu] = estremi(r.t, lettere); });
-  const somma = () => righe.reduce((s, r, i) => s + r.c * (r.su + r.giu + (i ? stacco : 0)), 0);
-  const k = Math.min(1, z.alto / somma());
-  righe.forEach(r => { r.c *= k; });
-  if (righe.some(r => r.c < MINIMO - 0.01)) throw new Error('Il nome è troppo lungo per essere leggibile: prova con il solo nome o con l\'iniziale.');
-  let y = z.centro + somma() / 2;
+  if (!scelta) {
+    const p = nome.split(' '), corto = p.length > 1 ? p[0][0] + '. ' + p[p.length - 1] : p[0];
+    throw new Error('Il nome è troppo lungo per essere leggibile.' + (corto !== nome ? ' Prova con «' + corto + '».' : ''));
+  }
+  const { righe, stacco } = scelta, tot = righe.reduce((s, r, i) => s + r.c * (r.su + r.giu + (i ? stacco : 0)), 0);
+  let y = z.centro + tot / 2;
   righe.forEach((r, i) => { if (i) y -= r.c * stacco; r.y = y - r.c * r.su; y = r.y - r.c * r.giu; });
   return righe;
+}
+
+/* Righe e file di partenza: se il nome non entra e c'è il formato grande, usa quello */
+export function prepara(tipo, incarico, nome, lettere) {
+  try { return { righe: impagina(tipo, incarico, nome, lettere), base: '-base.stl' }; } catch (e) {
+    if (!ZONE[tipo + '-grande'] || !/lungo/.test(e.message)) throw e;
+    return { righe: impagina(tipo + '-grande', incarico, nome, lettere), base: '-base-grande.stl' };
+  }
 }
 
 /* Forme delle lettere in millimetri: [esterno, foro, foro…], punti [x, y] */
 function forme(righe, lettere) {
   const tutte = [];
-  for (const { t, c, y } of righe) {
-    const s = c * 100 / 72 / 1000;
-    let x = -larga(t, lettere) * c / 2;
+  for (const { t, c, y, stretta } of righe) {
+    const s = c * 100 / 72 / 1000, sx = s * stretta;
+    let x = -larga(t, lettere) * c * stretta / 2;
     for (const l of t) {
-      for (const giri of lettere[l][1]) tutte.push(giri.map(g => { const p = []; for (let i = 0; i < g.length; i += 2) p.push([f(x + g[i] * s), f(y + g[i + 1] * s)]); return p; }));
-      x += lettere[l][0] * s;
+      for (const giri of lettere[l][1]) tutte.push(giri.map(g => { const p = []; for (let i = 0; i < g.length; i += 2) p.push([f(x + g[i] * sx), f(y + g[i + 1] * s)]); return p; }));
+      x += lettere[l][0] * sx;
     }
   }
   return tutte;

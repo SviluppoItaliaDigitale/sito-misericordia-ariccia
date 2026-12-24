@@ -115,9 +115,9 @@ document.querySelectorAll('.s3-scheda').forEach(scheda => {
     const nome = campo ? campo.value.trim() : '';
     if (!nome) return { v: null, url: scelta ? scelta.value : fisso };
     const m = await import('./nome.js'), lettere = await (await fetch(new URL('lettere.json', import.meta.url))).json();
-    const base = await leggiStl(riga.dataset.base);
-    const v = m.scrivi(base, z, m.impagina(riga.dataset.nome, scelta.selectedOptions[0].dataset.righe.split('|'), nome, lettere), lettere);
-    return { v, url: URL.createObjectURL(new Blob([m.stl(v)], { type: 'model/stl' })), nome };
+    const r = m.prepara(riga.dataset.nome, scelta.selectedOptions[0].dataset.righe.split('|'), nome, lettere);
+    const v = m.scrivi(await leggiStl(riga.dataset.base + r.base), z, r.righe, lettere);
+    return { v, url: URL.createObjectURL(new Blob([m.stl(v)], { type: 'model/stl' })), nome, grande: r.base.includes('grande') };
   };
   const aggiorna = async () => {
     const mio = ++giro;
@@ -129,6 +129,7 @@ document.querySelectorAll('.s3-scheda').forEach(scheda => {
       blob = r.nome ? r.url : '';
       scarica.href = r.url;
       scarica.setAttribute('download', r.nome ? scheda.id + '-con-nome.stl' : '');
+      if (r.grande) aiuto.textContent = 'Per far entrare un nome lungo il portachiavi è più grande: ' + riga.dataset.grande + '. ' + spiega;
       if (!aperta || aperta.scheda !== scheda) return;
       const mia = aperta, v = r.v || await leggiStl(r.url);
       if (mio !== giro || aperta !== mia) return;
