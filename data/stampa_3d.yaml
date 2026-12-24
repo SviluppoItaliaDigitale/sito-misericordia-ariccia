@@ -94,7 +94,7 @@ oggetti:
     scelta: "Gruppo"
     testo: "Il gruppo in grande, con il fattore Rh scritto a parole perché più e meno, da lontano, si confondono. Per lo zaino o il portachiavi."
     misura: "64 × 40 × 4 mm"
-    note: ["Con il nome la targhetta dice a chiunque la legga un dato sulla tua salute: decidi tu se aggiungerlo e dove tenerla.", "In ospedale non sostituisce nulla: prima di una trasfusione il gruppo si controlla sempre su un prelievo del paziente (decreto del Ministero della Salute 2 novembre 2015).", "Scrivi solo il gruppo che leggi su un documento sanitario. È un dato sulla salute: decidi tu se e dove mostrarlo.", "Foro di 5 mm."]
+    note: ["Con il nome la targhetta dice a chiunque la legga un dato sulla tua salute: decidi tu se aggiungerlo e dove tenerla.", "La targhetta non serve per le trasfusioni. L'ospedale controlla il gruppo con i propri esami; se l'urgenza non lo permette, segue procedure di sicurezza apposite (decreto del Ministero della Salute 2 novembre 2015).", "Scrivi solo il gruppo che leggi su un documento sanitario. È un dato sulla salute: decidi tu se e dove mostrarlo.", "Foro di 5 mm."]
   - id: "tessera-massaggio-cardiaco"
     tipo: "rcp"
     firma: "retro"
