@@ -8,7 +8,13 @@
 
   # CSS e JS hanno l'impronta del contenuto nel nome (es. sito.a1b2c3.css):
   # a ogni modifica cambia il nome, quindi possono restare in cache un anno.
+  # Gli altri CSS e JS (giochi, kit, static/js) hanno un nome fisso: il browser chiede
+  # ogni volta se sono cambiati, altrimenti una correzione non arriverebbe per un anno
+  # a chi ha già aperto la pagina (24/12/2026, simulatore di guida).
   <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.[0-9a-f]{64}\.(css|js)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   # Service worker (sito senza rete, 6/12/2026): il nome non cambia, quindi niente cache,
@@ -89,9 +95,9 @@
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType text/html "access plus 0 seconds"
-  ExpiresByType text/css "access plus 1 year"
-  ExpiresByType application/javascript "access plus 1 year"
-  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType text/css "access plus 0 seconds"
+  ExpiresByType application/javascript "access plus 0 seconds"
+  ExpiresByType text/javascript "access plus 0 seconds"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType image/webp "access plus 1 month"
   ExpiresByType image/jpeg "access plus 1 month"

@@ -8,9 +8,9 @@ import { Simulazione } from './sim.js';
 import { nuovoSeme } from './scenario.js';
 import { etichettaComfort } from './fisica.js';
 import { haWebGL, creaQualita } from './qualita.js';
-import { creaComandi } from './comandi.js';
+import { creaComandi } from './comandi.js?v=20261224';
 import { creaAudio } from './audio.js';
-import { creaUI } from './ui.js';
+import { creaUI } from './ui.js?v=20261224';
 import { creaRender2d } from './render2d.js';
 
 const FILE = ['mondo', 'superfici', 'mezzi', 'regole', 'meteo', 'audio', 'comandi', 'testi'];

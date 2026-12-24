@@ -8,6 +8,8 @@ Modalità «Servizio» del motore comune dei simulatori (`../motore-castelli/`).
 - `dati/mezzi.json`, `dati/regole.json`, `dati/testi.json`: dati propri della modalità, fusi sopra quelli comuni.
 - `prove/prova-semi.mjs`: prova da Node. `node prove/prova-semi.mjs [semi=1000] [partite=12]` genera i servizi, controlla risolvibilità e varietà, poi gioca alcune partite complete con un pilota automatico.
 - `prove/prova-accessibilita.cjs`: prova con Playwright (serve `static/` in locale). Controlla Spazio sui pulsanti, Esc e Tab nei dialoghi, focus che torna al suo posto, tasti di gioco fermi con un pannello aperto e una sola regione di annuncio; esce con errore se qualcosa non va.
+- `js/partenza.js`: il pulsante «Parti» della scheda iniziale, usato anche da Emergenza simulata; resta in vista, dice quanti controlli mancano e porta al primo.
+- `prove/prova-telefono.cjs`: prova da telefono di Servizio ed Emergenza simulata (partenza col tocco, comandi di guida mai coperti), anche nella CI.
 
 ## Che cosa è provvisorio
 - Misure, masse e prestazioni dei mezzi sono stime di gioco.

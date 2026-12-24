@@ -40,7 +40,7 @@ export function creaUI(radice, T, H) {
   ref.invito = el('div', { classe: 'mc-invito', hidden: '' }); // avviso piccolo: sparisce da solo dopo 4 s, oppure col tasto di chiusura
   { const chiudi = el('button', { type: 'button', classe: 'mc-invito-x', 'aria-label': 'Chiudi l\u2019avviso', testo: '\u00d7' }); chiudi.addEventListener('click', () => { ref.invito.hidden = true; });
     ref.invito.append(el('span', { testo: T.ruota_telefono }), chiudi); }
-  const stretto = () => !!(window.matchMedia && window.matchMedia('(max-width: 700px)').matches);
+  const stretto = () => !!(window.matchMedia && window.matchMedia('(max-width: 700px), (max-height: 420px)').matches); // telefono, anche in orizzontale
   ref.touch = el('div', { classe: 'mc-touch', 'aria-hidden': 'true' });
   for (const k of ['acc', 'freno', 'sx', 'dx']) {
     const b = el('button', { type: 'button', tabindex: '-1', classe: 'mc-tp mc-tp-' + k, 'aria-label': { acc: 'Accelera', freno: 'Freno', sx: 'Sinistra', dx: 'Destra' }[k], testo: { acc: '▲', freno: '■', sx: '◀', dx: '▶' }[k] });

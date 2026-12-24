@@ -298,3 +298,4 @@ jobs:
           mkdir -p /tmp/pw && (cd /tmp/pw && npm init -y >/dev/null && npm install --silent playwright@1.56.0 && npx playwright install --with-deps chromium)
           (python3 -m http.server 8882 -d static >/dev/null 2>&1 &) && sleep 2
           PLAYWRIGHT=/tmp/pw/node_modules/playwright node static/giochi/servizio-misericordia/prove/prova-mezzi.cjs
+          PLAYWRIGHT=/tmp/pw/node_modules/playwright node static/giochi/servizio-misericordia/prove/prova-telefono.cjs http://127.0.0.1:8882/giochi/
