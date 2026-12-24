@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Il Semaforo del Rischio — Giochi · Misericordia di Ariccia</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/primaria/semaforo-rischio/">
+  <meta name="description" content="Classifica le situazioni con il semaforo del rischio: verde, giallo, rosso. Gioco per bambini dai 6 agli 11 anni.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="css/style.css?v=20261123b">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/primaria/semaforo-rischio/img/copertina.jpg)" class="mis-gioco vg" data-coach-game="semaforo-rischio">
+  <main id="main-content" tabindex="-1">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi della Sicurezza</a></li>
+            <li class="breadcrumb-item"><a href="../index.html">Scuola Primaria</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Il Semaforo del Rischio</li>
+          </ol>
+        </nav>
+        <h1>Il Semaforo del Rischio</h1>
+      </div>
+    </div>
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="game-container">
+            <div id="intro-screen" class="text-center">
+            <div class="vg-copertina">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <p class="vg-cop-titolo">Il Semaforo del Rischio</p>
+              <p class="vg-cop-sotto">Leggi la situazione e scegli il colore giusto!</p>
+              <button id="start-btn" class="btn vg-cop-btn"><i class="bi bi-play-fill me-1" aria-hidden="true"></i> Inizia</button>
+              </div>
+            </div>
+              <p class="lead mb-3">Leggi la situazione e scegli il colore giusto!</p>
+              <p class="text-muted"><strong>Verde</strong> = tutto ok &middot; <strong>Giallo</strong> = attenzione &middot; <strong>Rosso</strong> = pericolo, agisci subito!</p>
+              
+            </div>
+            <div id="game-screen" class="hide">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="fw-bold">Situazione <span id="current-q">1</span> di <span id="total-q">15</span></span>
+                <span>Punti: <strong id="score">0</strong></span>
+              </div>
+              <div class="progress mb-3" style="height:6px"><div id="progress-bar" class="progress-bar" style="width:0%"></div></div>
+              <div id="situation-card" class="situation-card">
+                <p id="situation-text" class="situation-text">Situazione...</p>
+              </div>
+              <div class="semaforo-buttons" role="group" aria-label="Scegli il colore">
+                <button class="sem-btn sem-verde" data-color="verde"><i class="bi bi-circle-fill me-1" aria-hidden="true"></i> Verde</button>
+                <button class="sem-btn sem-giallo" data-color="giallo"><i class="bi bi-circle-fill me-1" aria-hidden="true"></i> Giallo</button>
+                <button class="sem-btn sem-rosso" data-color="rosso"><i class="bi bi-circle-fill me-1" aria-hidden="true"></i> Rosso</button>
+              </div>
+              <div id="feedback" class="feedback-box hide" aria-live="polite"></div>
+            </div>
+            <div id="result-screen" class="hide text-center">
+              <h2>Risultato</h2>
+              <p class="lead">Hai totalizzato <strong><span id="final-score">0</span></strong> punti su <strong><span id="final-total">0</span></strong>!</p>
+              <p id="final-message" class="text-muted"></p>
+              <div class="attestato-inject my-3"></div>
+              <div class="d-flex flex-wrap justify-content-center gap-2">
+                <button id="restart-btn" class="btn btn-primary"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i> Riprova</button>
+                <a href="../index.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Torna ai giochi</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="js/script.js?v=20261123b" defer></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

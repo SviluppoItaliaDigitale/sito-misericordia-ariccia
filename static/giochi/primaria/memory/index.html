@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memory dei Segnali — Giochi · Misericordia di Ariccia</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/primaria/memory/">
+  <meta name="description" content="Memory educativo: abbina i pittogrammi ISO 7010 di sicurezza al comportamento corretto. Tre livelli per scuola primaria.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="css/style.css?v=20261123c">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/primaria/memory/img/copertina.jpg)" class="mis-gioco vg" data-coach-game="memory">
+  <main id="main-content" tabindex="-1">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi della Sicurezza</a></li>
+            <li class="breadcrumb-item"><a href="../index.html">Scuola Primaria</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Memory dei Segnali</li>
+          </ol>
+        </nav>
+        <h1>Memory dei Segnali</h1>
+        <p class="lead mb-0">Abbina ogni segnale di sicurezza ISO 7010 al comportamento giusto. Più segnali impari, più sai come reagire in emergenza.</p>
+      </div>
+    </div>
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+          <!-- INTRO -->
+          <div id="intro-screen" class="game-container">
+            <div class="vg-copertina">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <p class="vg-cop-titolo">Memory dei Segnali</p>
+
+              </div>
+            </div>
+            <div class="intro-box">
+              <h2>Come si gioca</h2>
+              <p>Ogni coppia è formata da <strong>un pittogramma</strong> di sicurezza (i cartelli ISO 7010 che vedi nei luoghi pubblici) e dal <strong>comportamento corretto</strong> da tenere quando lo incontri.</p>
+              <p>Gira due carte alla volta: se una è il segnale e l'altra è il comportamento giusto, fanno coppia. Per ogni coppia trovata leggi una breve spiegazione.</p>
+              <h2 class="mt-4">Scegli il livello</h2>
+              <div class="livelli-grid">
+                <button type="button" class="btn-livello" data-livello="facile">
+                  <span class="livello-num">1</span>
+                  <span class="livello-nome">Facile</span>
+                  <span class="livello-info">4 coppie · 8 carte</span>
+                  <span class="livello-cta"><i class="bi bi-play-fill" aria-hidden="true"></i> Inizia</span>
+                </button>
+                <button type="button" class="btn-livello" data-livello="medio">
+                  <span class="livello-num">2</span>
+                  <span class="livello-nome">Medio</span>
+                  <span class="livello-info">6 coppie · 12 carte</span>
+                  <span class="livello-cta"><i class="bi bi-play-fill" aria-hidden="true"></i> Inizia</span>
+                </button>
+                <button type="button" class="btn-livello" data-livello="esperto">
+                  <span class="livello-num">3</span>
+                  <span class="livello-nome">Esperto</span>
+                  <span class="livello-info">8 coppie · 16 carte</span>
+                  <span class="livello-cta"><i class="bi bi-play-fill" aria-hidden="true"></i> Inizia</span>
+                </button>
+              </div>
+              <div class="text-center mt-3">
+                <a href="../index.html" class="app-back-link"><i class="bi bi-arrow-left" aria-hidden="true"></i> Torna ai giochi</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- GAME -->
+          <div id="game-screen" class="game-container hide">
+            <div class="hud-row">
+              <span class="hud-pill"><i class="bi bi-flag" aria-hidden="true"></i> Livello: <strong id="livello-corrente">Facile</strong></span>
+              <span class="hud-pill"><i class="bi bi-arrows-move" aria-hidden="true"></i> Mosse: <strong id="moves-count">0</strong></span>
+              <span class="hud-pill"><i class="bi bi-check2-circle" aria-hidden="true"></i> Coppie: <strong id="pairs-count">0</strong>/<strong id="pairs-total">8</strong></span>
+              <button type="button" id="reset-level-btn" class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Cambia livello
+              </button>
+            </div>
+
+            <div class="memory-grid" role="group" aria-label="Griglia del memory"></div>
+
+            <div id="explain-box" class="explain-box hide" aria-live="polite">
+              <h3 id="explain-title"></h3>
+              <p id="explain-body"></p>
+            </div>
+          </div>
+
+          <!-- WIN -->
+          <div id="win-screen" class="win-screen-container hide" role="dialog" aria-labelledby="win-title" aria-modal="true">
+            <div class="win-box">
+              <h2 id="win-title">Complimenti!</h2>
+              <p>Hai abbinato tutti i segnali al loro comportamento.</p>
+              <p id="win-stats" class="win-stats"></p>
+              <div class="attestato-inject my-3"></div>
+              <div class="d-flex flex-wrap justify-content-center gap-2">
+                <button id="restart-button" class="btn btn-primary"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i> Stesso livello</button>
+                <button type="button" class="btn btn-outline-primary" data-cambia-livello><i class="bi bi-bar-chart-steps me-1" aria-hidden="true"></i> Cambia livello</button>
+                <a href="../index.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Torna ai giochi</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="js/script.js?v=20261123b" defer></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

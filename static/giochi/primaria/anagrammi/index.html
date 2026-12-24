@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anagrammi della Sicurezza — Giochi · Misericordia di Ariccia</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/primaria/anagrammi/">
+  <meta name="description" content="Gioco di anagrammi con parole della protezione civile: riordina le lettere e scopri la parola nascosta.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="css/style.css?v=20261123b">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/primaria/anagrammi/img/copertina.jpg)" class="mis-gioco vg" data-coach-game="anagrammi">
+  <main id="main-content" tabindex="-1">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi della Sicurezza</a></li>
+            <li class="breadcrumb-item"><a href="../index.html">Scuola Primaria</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Anagrammi</li>
+          </ol>
+        </nav>
+        <h1>Anagrammi della Sicurezza</h1>
+        <p class="lead">Riordina le lettere e scopri la parola della protezione civile!</p>
+      </div>
+    </div>
+
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+          <div id="start-screen" class="screen text-center">
+            <div class="vg-copertina">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <p class="vg-cop-titolo">Anagrammi della Sicurezza</p>
+              <p class="vg-cop-sotto">Riordina le lettere e scopri la parola della protezione civile!</p>
+              <button id="start-btn" class="btn vg-cop-btn"><i class="bi bi-play-fill me-1" aria-hidden="true"></i> Inizia!</button>
+              </div>
+            </div>
+            <div class="app-card-icon icon-orange mx-auto mb-3" style="width:80px;height:80px;font-size:2rem;">
+              <i class="bi bi-shuffle" aria-hidden="true"></i>
+            </div>
+            <h2>Come si gioca</h2>
+            <p class="text-muted">Vedrai le lettere di una parola mescolate. Tocca (o trascina) le lettere in ordine per ricomporre la parola. Ogni partita è diversa!</p>
+            <p class="fw-bold mb-2">Scegli la difficoltà:</p>
+            <div class="difficulty-selector" role="radiogroup" aria-label="Difficoltà">
+              <button class="btn btn-outline-primary active" data-level="facile" role="radio" aria-checked="true">Facile</button>
+              <button class="btn btn-outline-primary" data-level="medio" role="radio" aria-checked="false">Medio</button>
+              <button class="btn btn-outline-primary" data-level="difficile" role="radio" aria-checked="false">Difficile</button>
+            </div>
+            <p class="fw-bold mb-2 mt-3">Quante parole vuoi?</p>
+            <div class="count-selector" role="radiogroup" aria-label="Numero di parole">
+              <button class="btn btn-outline-primary active" data-count="5" role="radio" aria-checked="true">5 parole</button>
+              <button class="btn btn-outline-primary" data-count="10" role="radio" aria-checked="false">10 parole</button>
+            </div>
+            <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+              
+              <a href="../index.html" class="btn btn-outline-secondary btn-lg"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Torna ai giochi</a>
+            </div>
+          </div>
+
+          <div id="game-screen" class="screen hide">
+            <div class="game-progress">
+              <div class="d-flex justify-content-between game-progress-text">
+                <span>Parola <strong id="current-w">1</strong> di <strong id="total-w">5</strong></span>
+                <span id="score-live">Punti: 0</span>
+              </div>
+              <div class="game-progress-bar"><div id="progress-fill" class="game-progress-bar-fill" style="width:0%"></div></div>
+            </div>
+
+            <div class="anagram-card">
+              <p class="anagram-hint" id="hint-text">Suggerimento</p>
+              <h2 class="anagram-category" id="category-text">—</h2>
+
+              <div id="answer-slots" class="answer-slots" aria-label="Parola da ricomporre" aria-live="polite"></div>
+
+              <p class="letters-label">Lettere disponibili:</p>
+              <div id="letter-pool" class="letter-pool" aria-label="Lettere da usare"></div>
+
+              <div class="game-controls">
+                <button id="undo-btn" class="btn btn-outline-secondary" type="button"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i> Annulla ultima</button>
+                <button id="reset-btn" class="btn btn-outline-secondary" type="button"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i> Ricomincia</button>
+                <button id="hint-btn" class="btn btn-outline-warning" type="button"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i> Aiuto (<span id="hints-left">3</span>)</button>
+              </div>
+
+              <div id="feedback-box" class="anagram-feedback hide" aria-live="polite"></div>
+
+              <div class="next-row">
+                <button id="next-btn" class="btn btn-primary hide" type="button">Prossima parola <i class="bi bi-arrow-right-short" aria-hidden="true"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="results-screen" class="screen hide text-center">
+            <h2>Partita terminata!</h2>
+            <p class="lead">Hai totalizzato <strong><span id="score">0</span></strong> punti su <strong><span id="max-score">0</span></strong>.</p>
+            <p id="feedback-message" class="text-muted"></p>
+            <div class="attestato-inject my-3"></div>
+            <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+              <button id="restart-btn" class="btn btn-primary"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i> Nuova partita</button>
+              <a href="../index.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Torna ai giochi</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="js/script.js?v=20261123" defer></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

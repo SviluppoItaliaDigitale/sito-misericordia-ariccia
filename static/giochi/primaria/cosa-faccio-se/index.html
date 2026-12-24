@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cosa Faccio Se... — Giochi · Misericordia di Ariccia</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/primaria/cosa-faccio-se/">
+  <meta name="description" content="Cosa faccio se c'è un'emergenza? Scegli i comportamenti corretti passo dopo passo. Gioco per bambini dai 6 agli 11 anni.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="css/style.css?v=20261123b">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/primaria/cosa-faccio-se/img/copertina.jpg)" class="mis-gioco vg" data-coach-game="cosa-faccio-se">
+  <main id="main-content" tabindex="-1">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi della Sicurezza</a></li>
+            <li class="breadcrumb-item"><a href="../index.html">Scuola Primaria</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Cosa Faccio Se...</li>
+          </ol>
+        </nav>
+        <h1>Cosa Faccio Se...</h1>
+      </div>
+    </div>
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="game-container">
+            <div id="select-screen">
+            <div class="vg-copertina">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <p class="vg-cop-titolo">Cosa Faccio Se...</p>
+
+              </div>
+            </div>
+              <p class="lead text-center mb-4">Scegli una situazione di emergenza e scopri se sai fare le scelte giuste!</p>
+              <div id="scenario-list" class="row g-3 justify-content-center"></div>
+              <div class="text-center mt-3">
+                <a href="../index.html" class="app-back-link"><i class="bi bi-arrow-left" aria-hidden="true"></i> Torna ai giochi</a>
+              </div>
+            </div>
+            <div id="story-screen" class="hide">
+              <div class="story-header mb-3">
+                <span id="scenario-badge" class="badge bg-primary"></span>
+                <span class="ms-2 text-muted small">Passo <span id="step-num">1</span></span>
+              </div>
+              <div id="story-card" class="story-card">
+                <p id="story-text" class="story-text"></p>
+              </div>
+              <div id="choices-container"></div>
+              <div id="story-feedback" class="story-feedback hide" aria-live="polite"></div>
+            </div>
+            <div id="end-screen" class="hide text-center">
+              <div class="end-icon mb-3"><i class="bi bi-shield-check" aria-hidden="true"></i></div>
+              <h2>Ce l'hai fatta!</h2>
+              <p id="end-message" class="lead"></p>
+              <p class="text-muted">Errori commessi: <strong><span id="end-errors">0</span></strong></p>
+              <div class="attestato-inject my-3"></div>
+              <div class="d-flex flex-wrap justify-content-center gap-2">
+                <button id="another-btn" class="btn btn-primary"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i> Altra situazione</button>
+                <a href="../index.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Torna ai giochi</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="js/script.js?v=20261123b" defer></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

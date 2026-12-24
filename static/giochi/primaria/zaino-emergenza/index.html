@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lo Zaino di Emergenza — Giochi · Misericordia di Ariccia</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/primaria/zaino-emergenza/">
+  <meta name="description" content="Scegli cosa mettere nello zaino di emergenza. Gioco educativo sulla protezione civile per bambini dai 6 agli 11 anni.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="css/style.css?v=20261123b">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/primaria/zaino-emergenza/img/copertina.jpg)" class="mis-gioco vg" data-coach-game="zaino-emergenza">
+  <main id="main-content" tabindex="-1">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi della Sicurezza</a></li>
+            <li class="breadcrumb-item"><a href="../index.html">Scuola Primaria</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Lo Zaino di Emergenza</li>
+          </ol>
+        </nav>
+        <h1>Lo Zaino di Emergenza</h1>
+      </div>
+    </div>
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="game-container">
+            <div id="intro-screen">
+            <div class="vg-copertina">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <p class="vg-cop-titolo">Lo Zaino di Emergenza</p>
+
+              <button id="start-btn" class="btn vg-cop-btn"><i class="bi bi-play-fill me-1" aria-hidden="true"></i> Inizia</button>
+              </div>
+            </div>
+              <p class="lead text-center mb-3">Prepara lo zaino di emergenza della tua famiglia!</p>
+              <p class="text-center text-muted">Scegli gli oggetti giusti da mettere nello zaino. Attenzione: non tutti gli oggetti servono davvero!</p>
+              <p class="fw-bold text-center mb-2">Scegli la modalità:</p>
+              <div class="modalita-zaino" role="radiogroup" aria-label="Modalita gioco">
+                <label class="mod-zaino"><input type="radio" name="modZaino" value="veloce" checked> <strong>Veloce</strong> · 16 oggetti, partita corta</label>
+                <label class="mod-zaino"><input type="radio" name="modZaino" value="completa"> <strong>Completa</strong> · tutti gli oggetti, sfida totale</label>
+              </div>
+              <div class="text-center mt-3">
+                
+              </div>
+            </div>
+            <div id="game-screen" class="hide">
+              <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <p class="mb-0 fw-bold">Oggetti nello zaino: <span id="items-count">0</span>/<span id="items-total">0</span></p>
+                <p class="mb-0">Errori: <span id="errors-count" class="text-danger fw-bold">0</span></p>
+              </div>
+              <div class="zaino-visual mb-3" aria-hidden="true">
+                <div class="zaino-icon"><i class="bi bi-backpack2-fill"></i></div>
+                <div id="zaino-fill" class="zaino-fill"></div>
+              </div>
+              <div id="items-grid" class="items-grid" role="group" aria-label="Oggetti da scegliere"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="win-screen" class="win-screen-container hide" role="dialog" aria-labelledby="win-title" aria-modal="true">
+      <div class="win-box">
+        <h2 id="win-title">Zaino pronto!</h2>
+        <p id="win-message">Hai preparato lo zaino di emergenza!</p>
+        <div class="attestato-inject my-3"></div>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <button id="restart-btn" class="btn btn-primary"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i> Gioca Ancora</button>
+          <a href="../index.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Torna ai giochi</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="js/script.js?v=20261123c" defer></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

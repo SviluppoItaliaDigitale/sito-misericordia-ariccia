@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Labirinto di Evacuazione — Giochi · Misericordia di Ariccia</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/primaria/labirinto-evacuazione/">
+  <meta name="description" content="Guida l'alunno dalla classe al punto di raccolta seguendo le regole dell'evacuazione scolastica: niente ascensore, niente ritorni, segui le frecce.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="/giochi/assets/css/giochi.css">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <style>
+    .screen { display: block; }
+    .hide { display: none !important; }
+
+    .regole-box {
+      background: #e8f0fe; border-left: 4px solid #003F85; border-radius: 10px;
+      padding: 1rem 1.2rem; margin-bottom: 1rem;
+    }
+    .regole-box h2 { color: #003F85; font-size: 1.1rem; margin-top: 0; margin-bottom: .5rem; }
+    .regole-box ul { margin: 0; padding-left: 1.2rem; }
+    .regole-box li { margin-bottom: .3rem; }
+    .regole-box strong { color: #003F85; }
+
+    .scenario-head {
+      background: #fff; border-radius: 12px; padding: .8rem 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06); margin-bottom: 1rem;
+    }
+    .scenario-head h2 { color: #003F85; font-size: 1.15rem; margin: 0 0 .3rem 0; }
+    .scenario-head p { margin: 0; color: #5b6b7c; font-size: .95rem; }
+
+    .hud {
+      display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .hud-pill {
+      background: #fff; border: 2px solid #003F85; border-radius: 20px;
+      padding: .3rem .9rem; font-size: .9rem; font-weight: 600; color: #003F85;
+      display: inline-flex; align-items: center; gap: .3rem;
+    }
+    .hud-pill.errori { border-color: #dc3545; color: #dc3545; }
+    .hud-pill.mosse { border-color: #198754; color: #198754; }
+    .hud-pill.budget { border-color: #b45309; color: #b45309; }
+    .hud-pill.budget.over { background: #f8d7da; border-color: #842029; color: #842029; }
+    @media (max-width: 380px) {
+      .hud-pill { padding: .25rem .65rem; font-size: .82rem; gap: .25rem; }
+    }
+
+    .mappa-wrap {
+      display: flex; justify-content: center; margin-bottom: 1rem;
+      padding: 0 .25rem;
+    }
+    .mappa {
+      --mappa-cols: 10;
+      --mappa-gap: 3px;
+      --mappa-pad: 3px;
+      --mappa-max-cell: 44px;
+      --mappa-min-cell: 22px;
+      --mappa-max-w: min(560px, calc(100vw - 1.5rem));
+      --mappa-cell: clamp(
+        var(--mappa-min-cell),
+        calc((var(--mappa-max-w) - 2 * var(--mappa-pad) - (var(--mappa-cols) - 1) * var(--mappa-gap)) / var(--mappa-cols)),
+        var(--mappa-max-cell)
+      );
+      display: grid;
+      grid-template-columns: repeat(var(--mappa-cols), var(--mappa-cell));
+      gap: var(--mappa-gap);
+      background: #dee2e6;
+      padding: var(--mappa-pad);
+      border-radius: 8px;
+      box-shadow: inset 0 0 0 2px #003F85;
+    }
+    .cell {
+      width: var(--mappa-cell); height: var(--mappa-cell);
+      display: flex; align-items: center; justify-content: center;
+      font-size: calc(var(--mappa-cell) * 0.6); line-height: 1;
+      border-radius: 4px; background: #fff;
+      position: relative;
+      user-select: none;
+    }
+    .cell.wall { background: #495057; }
+    .cell.empty { background: #f8f9fa; }
+    .cell.corridor { background: #e7f1ff; }
+    .cell.start { background: #cfe2ff; }
+    .cell.exit { background: #d1e7dd; font-size: calc(var(--mappa-cell) * 0.7); }
+    .cell.elevator { background: #fff3cd; color: #664d03; }
+    .cell.fire { background: #f8d7da; color: #dc3545; }
+    .cell.smoke { background: #d6d8db; color: #495057; animation: smokeIn .4s ease; }
+    .cell.obstacle { background: #fff3cd; color: #b45309; }
+    .cell.stair { background: #cfe2ff; color: #003F85; }
+    .cell.arrow-up, .cell.arrow-down, .cell.arrow-left, .cell.arrow-right {
+      background: #d1e7dd; color: #0f5132; font-weight: 700;
+    }
+    @keyframes smokeIn {
+      from { opacity: .2; transform: scale(.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cell.smoke { animation: none; }
+    }
+    /* Simboli della mappa: Bootstrap Icons (carattere già caricato in ogni
+       gioco). Fino al 23/11/2026 erano emoji: alcune (scala, bambino) sui
+       browser delle LIM più vecchi uscivano come quadratini vuoti. */
+    .cell .bi { line-height: 1; }
+    .cell.exit { color: #0f5132; }
+    /* Il giocatore non deve finire sotto la barra blu del gioco (in alto) né
+       sotto i comandi fissi del telefono (in basso) quando la mappa scorre. */
+    .mappa .cell { scroll-margin-top: 90px; scroll-margin-bottom: 150px; }
+    .cell.player::after {
+      content: "\f8fa"; /* bi-person-walking */
+      font-family: bootstrap-icons !important;
+      position: absolute; inset: 6%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: calc(var(--mappa-cell) * 0.6);
+      background: #003F85; color: #fff; border-radius: 50%;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cell.player::after { animation: none; }
+    }
+    html.a11y-pause-anim .cell.player::after, html.a11y-pause-animations .cell.player::after { animation: none; }
+    .legenda-item .bi { font-size: 1.05rem; }
+    .cell .lab-picto { width: 82%; height: 82%; object-fit: contain; pointer-events: none; }
+    .cell.exit .lab-picto { width: 88%; height: 88%; }
+    .legenda-item .leg-picto { width: 1.6rem; height: 1.6rem; object-fit: contain; }
+    /* Pittogrammi funzionali: restano visibili con «Nascondi immagini» */
+    html.a11y-hide-images .cell .lab-picto,
+    html.a11y-hide-images .legenda-item .leg-picto { visibility: visible !important; }
+    .lab-attribuzione { font-size: .85rem; color: #495057; margin: .4rem 0 1rem; text-align: center; }
+    .legenda-item .leg-player { background: #003F85; color: #fff; border-radius: 50%; padding: 1px 3px; }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    .cell.traccia { background: #b7d9b7 !important; }
+
+    .comandi {
+      display: grid;
+      --cmd-size: clamp(48px, 14vw, 60px);
+      grid-template-columns: repeat(3, var(--cmd-size));
+      grid-template-rows: repeat(2, var(--cmd-size));
+      gap: .4rem;
+      justify-content: center;
+      margin: 1rem auto;
+    }
+    .comandi button {
+      touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+      font-size: clamp(1.4rem, 5vw, 1.8rem); line-height: 1;
+      border: 2px solid #003F85; background: #fff; color: #003F85;
+      border-radius: 10px; cursor: pointer;
+      transition: transform .08s, background .15s;
+    }
+    .comandi button:hover:not(:disabled) { background: #003F85; color: #fff; }
+    .comandi button:active:not(:disabled) { transform: scale(.94); }
+    .comandi button:disabled { opacity: .4; cursor: not-allowed; }
+    .comandi .b-up { grid-column: 2; grid-row: 1; }
+    .comandi .b-left { grid-column: 1; grid-row: 2; }
+    .comandi .b-down { grid-column: 2; grid-row: 2; }
+    .comandi .b-right { grid-column: 3; grid-row: 2; }
+
+    /* Mobile: comandi sticky in basso al viewport per mappe lunghe (S6 ha 17
+       righe: su molti telefoni la mappa supera l'altezza visibile e i bottoni
+       finiscono fuori schermo). La barra resta agganciata al fondo finche la
+       sua posizione naturale non rientra in viewport. */
+    @media (max-width: 768px) {
+      .comandi {
+        position: sticky;
+        bottom: .4rem;
+        z-index: 5;
+        background: rgba(255,255,255,.96);
+        backdrop-filter: blur(2px);
+        padding: .5rem .25rem;
+        border-radius: 14px;
+        box-shadow: 0 -2px 12px rgba(0,0,0,.08);
+        margin: 1rem auto .5rem;
+        --cmd-size: clamp(44px, 13vw, 56px);
+      }
+      /* Sotto i 992 px il sito mostra la barra di navigazione in basso (64 px)
+         e il pulsante SOS 112 a destra: i comandi stanno sopra la barra e a
+         sinistra, così non finiscono coperti. */
+      body.has-bottomnav .comandi { bottom: calc(64px + .4rem + env(safe-area-inset-bottom, 0px)); }
+    }
+    @media (max-width: 576px) {
+      .comandi { justify-content: start; padding-left: .6rem; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .comandi { backdrop-filter: none; background: #fff; }
+    }
+
+    .legenda {
+      display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center;
+      font-size: .82rem; color: #5b6b7c; margin-bottom: 1rem;
+    }
+    .legenda-item {
+      background: #fff; border: 1px solid #dee2e6; border-radius: 14px;
+      padding: .2rem .7rem; display: inline-flex; align-items: center; gap: .3rem;
+    }
+
+    .alert-msg {
+      padding: .7rem 1rem; border-radius: 8px; margin: .8rem 0;
+      text-align: center; font-weight: 600; font-size: .95rem;
+    }
+    .alert-msg.ok { background: #d1e7dd; color: #0f5132; border: 1px solid #badbcc; }
+    .alert-msg.warning { background: #fff3cd; color: #664d03; border: 1px solid #ffecb5; animation: shake .3s; }
+    .alert-msg.danger { background: #f8d7da; color: #842029; border: 1px solid #f5c2c7; animation: shake .3s; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+    /* Riserva sempre lo spazio dell'area feedback per non spostare i comandi
+       quando appare un errore. Quando hide, l'elemento resta in flusso ma
+       invisibile (visibility:hidden). Override esplicito su .hide perche'
+       altrove .hide e' display:none !important. */
+    #feedback { min-height: 3rem; }
+    #feedback.hide {
+      display: block !important;
+      visibility: hidden;
+      background: transparent !important;
+      border-color: transparent !important;
+      animation: none !important;
+    }
+    @media (max-width: 380px) {
+      #feedback { min-height: 3.6rem; }
+    }
+
+    /* Bottone "Ricomincia scenario" abbassato e distinto dai comandi: anche se
+       l'alert appare e i comandi sticky si comportano in modo diverso da
+       desktop, il reset resta a una distanza chiara dalle frecce. */
+    .reset-wrap { margin-top: 1.5rem; padding-bottom: .5rem; }
+    @media (max-width: 768px) {
+      .reset-wrap { margin-top: 2rem; padding-bottom: 1rem; }
+    }
+
+    /* Sizing su mobile gestito direttamente da clamp() su .cell e .comandi */
+    /* Vista 3D (vista3d.js): la scena occupa lo schermo; indicatori, minimappa, messaggi e comandi stanno sopra */
+    .scelta-scenario { margin: 0 0 1.4rem; }
+    .scelta-scenario h2 { font-size: 1.15rem; color: #003F85; text-align: center; margin: 1.2rem 0 .8rem; }
+    .scelta-griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .7rem; }
+    .scelta-btn { display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 150px; padding: .8rem .6rem; border: 2px solid #003F85; border-radius: 12px; background: #fff; color: #003F85; font-weight: 600; font-size: .92rem; line-height: 1.3; text-align: center; }
+    .scelta-btn canvas { height: 84px; width: auto; margin-bottom: .6rem; border-radius: 4px; }
+    .scelta-btn:hover, .scelta-btn:focus { background: #e8f0fe; }
+    .reset-wrap .btn { min-height: 44px; margin: 0 .25rem .4rem; }
+    .lab-largo { -webkit-box-flex: 0; flex: 0 0 100%; max-width: 100%; width: 100%; }
+    .lab-3d { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+    .lab-tela { display: block; width: 100%; height: 100%; }
+    #game.lab-in-3d { --h: clamp(440px, calc(100vh - 92px), 900px); position: relative; display: flex; flex-direction: column; scroll-margin-top: 72px; }
+    .lab-in-3d .mappa-wrap { position: relative; order: 1; flex: none; padding: 0; margin: 0; height: var(--h); border-radius: 18px; overflow: hidden; background: #bfe0f2; box-shadow: 0 14px 40px rgba(0,31,66,.28); }
+    .lab-in-3d .reset-wrap { order: 2; margin-top: 1rem; }
+    .lab-in-3d .scenario-head { order: 3; }
+    .lab-in-3d .mappa-wrap::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; box-shadow: inset 0 0 110px rgba(0,25,54,.34); border-radius: 18px; }
+    .lab-in-3d .mappa { position: absolute; z-index: 3; top: 14px; left: 14px; --mappa-cell: 13px; --mappa-gap: 1px; background: #002B5C; box-shadow: 0 4px 14px rgba(0,0,0,.35); opacity: .95; }
+    .lab-in-3d .mappa .cell { border-radius: 2px; }
+    .lab-in-3d .mappa .cell.wall { background: #3a86a1; }
+    .lab-in-3d .hud { position: absolute; z-index: 4; top: 14px; left: 190px; right: 14px; margin: 0; justify-content: flex-end; pointer-events: none; }
+    .lab-in-3d .hud-pill { border: 0; color: #fff; background: #00264f; box-shadow: 0 4px 14px rgba(0,0,0,.3); padding: .45rem 1rem; font-size: 1rem; }
+    .lab-in-3d .hud-pill.budget.over { background: #9c1c28; color: #fff; }
+    .lab-in-3d .comandi, body.has-bottomnav .lab-in-3d .comandi { position: absolute; z-index: 6; top: var(--h); bottom: auto; right: 64px; margin: 0; padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; transform: translateY(calc(-100% - 24px)); --cmd-size: 68px; }
+    .lab-in-3d .comandi button { border: 2px solid #fff; color: #fff; background: #003F85; border-radius: 18px; box-shadow: 0 5px 0 #001428, 0 10px 18px rgba(0,0,0,.35); }
+    .lab-in-3d .comandi button:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #001428; }
+    .lab-in-3d #feedback { position: absolute; z-index: 5; top: var(--h); left: 24px; right: 304px; width: -moz-fit-content; width: fit-content; max-width: 560px; min-height: 0; margin: 0 auto; transform: translateY(calc(-100% - 30px)); animation: none; box-shadow: 0 8px 24px rgba(0,0,0,.35); font-size: 1.05rem; }
+    /* Consegna dello scenario: scheda sopra la scena fino alla prima mossa, poi sotto il gioco */
+    .lab-in-3d:not(.lab-partito) .scenario-head { position: absolute; z-index: 5; top: calc(var(--h) - 28px); left: 24px; right: 304px; max-width: 620px; margin: 0 auto; transform: translateY(-100%); padding: 1rem 1.2rem; border-left: 8px solid #f6c90e; box-shadow: 0 12px 30px rgba(0,0,0,.35); pointer-events: none; }
+    @media (max-width: 768px) {
+      #game.lab-in-3d { --h: clamp(400px, calc(100vh - 146px), 760px); }
+      .lab-in-3d .mappa-wrap, .lab-in-3d .mappa-wrap::after { border-radius: 14px; }
+      .lab-in-3d .mappa { top: 8px; left: 8px; --mappa-cell: 9px; }
+      .lab-in-3d .hud { top: 8px; right: 8px; left: 136px; gap: .3rem; }
+      .lab-in-3d .hud-pill { font-size: .8rem; padding: .25rem .55rem; }
+      .lab-in-3d .comandi, body.has-bottomnav .lab-in-3d .comandi { right: auto; left: 14px; transform: translateY(calc(-100% - 78px)); --cmd-size: 56px; }
+      .lab-in-3d #feedback { left: 10px; right: 10px; transform: translateY(calc(-100% - 212px)); font-size: .95rem; }
+      .lab-in-3d:not(.lab-partito) .scenario-head { left: 10px; right: 10px; top: calc(var(--h) - 212px); padding: .6rem .8rem; }
+      .lab-in-3d .scenario-head h2 { font-size: 1rem; }
+      .lab-in-3d .scenario-head p { font-size: .85rem; line-height: 1.4; }
+    }
+  </style>
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/primaria/labirinto-evacuazione/img/copertina.jpg)" class="mis-gioco vg" data-coach-game="labirinto-evacuazione">
+  <main id="main-content" tabindex="-1">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi della Sicurezza</a></li>
+            <li class="breadcrumb-item"><a href="../index.html">Scuola Primaria</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Labirinto di Evacuazione</li>
+          </ol>
+        </nav>
+        <h1>Labirinto di Evacuazione</h1>
+        <p class="lead">Guida l'alunno dalla classe al punto di raccolta seguendo le regole dell'evacuazione scolastica.</p>
+      </div>
+    </div>
+
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+          <!-- INTRO -->
+          <div id="intro" class="screen">
+            <div class="vg-copertina">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <p class="vg-cop-titolo">Labirinto di Evacuazione</p>
+              <p class="vg-cop-sotto">Guida l'alunno dalla classe al punto di raccolta seguendo le regole dell'evacuazione scolastica.</p>
+              <button type="button" id="btn-start" class="btn vg-cop-btn">
+                <i class="bi bi-play-fill" aria-hidden="true"></i> Inizia l'evacuazione
+              </button>
+              </div>
+            </div>
+            <div class="regole-box">
+              <h2><i class="bi bi-shield-check" aria-hidden="true"></i> Le regole dell'evacuazione</h2>
+              <ul>
+                <li><strong>Non usare mai l'ascensore</strong> durante l'evacuazione. Usa le <strong>scale</strong>.</li>
+                <li><strong>Segui le frecce verdi</strong> di emergenza: indicano la via di fuga più sicura.</li>
+                <li><strong>Non tornare indietro</strong> a prendere oggetti: prosegui fino al punto di raccolta. Se manca un compagno, dillo subito all'insegnante.</li>
+                <li><strong>Evita fuoco e fumo</strong>: se vedi fiamme o fumo, cerca una strada alternativa. <em>Negli ultimi scenari il fumo si sposta da solo.</em></li>
+                <li><strong>Cerca la via più breve</strong>: ogni scenario ha un budget di mosse. Si può finire anche oltre, ma più si va lunghi più punti si perdono.</li>
+                <li><strong>Raggiungi il punto di raccolta</strong> e resta lì in fila con l'insegnante.</li>
+              </ul>
+            </div>
+
+            <div class="legenda" aria-label="Legenda mappa">
+              <span class="legenda-item"><i class="bi bi-person-walking leg-player" aria-hidden="true"></i> Alunno (tu)</span>
+              <span class="legenda-item"><i class="bi bi-door-open-fill" aria-hidden="true"></i> Partenza (aula)</span>
+              <span class="legenda-item"><img class="leg-picto" src="/giochi/comune/pittogrammi/iso7010/punto-raccolta.svg" alt="" aria-hidden="true"> Punto di raccolta</span>
+              <span class="legenda-item"><img class="leg-picto" src="/giochi/comune/pittogrammi/arasaac/scendere-scale.png" alt="" aria-hidden="true"> Scale (sì)</span>
+              <span class="legenda-item"><img class="leg-picto" src="/giochi/comune/pittogrammi/arasaac/ascensore.png" alt="" aria-hidden="true"> Ascensore (no)</span>
+              <span class="legenda-item"><i class="bi bi-fire text-danger" aria-hidden="true"></i> Fuoco (no)</span>
+              <span class="legenda-item"><i class="bi bi-box-seam-fill" aria-hidden="true"></i> Ostacolo (no)</span>
+              <span class="legenda-item"><i class="bi bi-cloud-haze2-fill" aria-hidden="true"></i> Fumo (no)</span>
+              <span class="legenda-item"><i class="bi bi-arrow-right text-success" aria-hidden="true"></i> Freccia verde di emergenza</span>
+            </div>
+            <p class="lab-attribuzione">Punto di raccolta: cartello di sicurezza ISO 7010. Ascensore e scale: pittogrammi di Sergio Palao, <a href="https://www.protezionecivilegenzano.it/attribuzioni-pittogrammi/">ARASAAC (CC BY-NC-SA 4.0)</a>.</p>
+
+            <p class="text-center">
+              Affronterai <strong>12 scenari</strong> di difficoltà crescente: dall'aula al primo piano fino a una scuola di due piani con incendi che propagano fumo.
+              Puoi giocarli in ordine oppure partire da quello che preferisci.
+              Muoviti con i pulsanti (un tocco, un passo; tieni premuto per camminare) o con le <strong>frecce della tastiera</strong>.
+            </p>
+
+            <div class="scelta-scenario" role="group" aria-labelledby="scelta-titolo">
+              <h2 id="scelta-titolo">Scegli da quale scenario partire</h2>
+              <div id="scelta-scenari" class="scelta-griglia"></div>
+            </div>
+
+            <div class="text-center">
+              
+              <div class="mt-2">
+                <a href="../index.html" class="app-back-link"><i class="bi bi-arrow-left" aria-hidden="true"></i> Torna ai giochi</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- GAME -->
+          <div id="game" class="screen hide">
+            <div class="scenario-head">
+              <h2 id="scenario-titolo"></h2>
+              <p id="scenario-desc"></p>
+            </div>
+
+            <div class="hud">
+              <span class="hud-pill"><i class="bi bi-flag-fill" aria-hidden="true"></i> Scenario <span id="scenario-num">1</span>/<span id="scenario-tot">12</span></span>
+              <span class="hud-pill mosse"><i class="bi bi-arrows-move" aria-hidden="true"></i> Mosse: <span id="mosse">0</span></span>
+              <span id="budget-pill" class="hud-pill budget" aria-live="polite"><i class="bi bi-stopwatch" aria-hidden="true"></i> Budget: <span id="budget-rest">0</span></span>
+              <span class="hud-pill errori"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Errori: <span id="errori">0</span></span>
+            </div>
+
+            <div class="mappa-wrap" id="scena-lab">
+              <div id="tela-lab" class="lab-3d" hidden></div>
+              <div id="mappa" class="mappa" role="grid" aria-label="Mappa evacuazione"></div>
+            </div>
+
+            <div id="feedback" class="alert-msg hide" aria-live="polite"></div>
+
+            <div class="comandi" aria-label="Comandi di movimento">
+              <button type="button" class="b-up" data-dir="up" aria-label="Vai su">▲</button>
+              <button type="button" class="b-left" data-dir="left" aria-label="Vai a sinistra">◀</button>
+              <button type="button" class="b-down" data-dir="down" aria-label="Vai giù">▼</button>
+              <button type="button" class="b-right" data-dir="right" aria-label="Vai a destra">▶</button>
+            </div>
+
+            <div class="text-center reset-wrap">
+              <button type="button" id="btn-reset" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Ricomincia scenario
+              </button>
+              <button type="button" id="btn-vista" class="btn btn-outline-secondary btn-sm" hidden></button>
+            </div>
+          </div>
+
+          <!-- END -->
+          <div id="end" class="screen hide">
+            <div class="app-result-box">
+              <div class="app-result-emoji" aria-hidden="true"><i class="bi bi-trophy-fill" style="color:#b8860b"></i></div>
+              <h2>Evacuazione completata!</h2>
+              <p>Hai raggiunto il punto di raccolta in sicurezza.</p>
+              <p class="mb-0">Scenari completati: <strong id="end-scenari">12</strong> su 12 &middot; Errori totali: <strong id="end-errori">0</strong></p>
+            </div>
+            <div class="text-center mt-4">
+              <button type="button" id="btn-rigioca" class="btn btn-outline-primary">
+                <i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Rigioca
+              </button>
+              <a href="../index.html" class="btn btn-primary ms-2">Torna ai giochi</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="index-script1.js?v=2441ef736e"></script>
+  <script type="module" src="vista3d.js"></script>
+  <script src="/giochi/assets/js/attestato-inclusivo.js"></script>
+
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

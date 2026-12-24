@@ -1,0 +1,372 @@
+/* ============================================================
+   CSS condiviso — App standalone (quizpc, giochi, formazionepc)
+   Complementa Bootstrap Italia + custom.css del sito principale
+   ============================================================ */
+
+/* Previeni flash senza header — body nascosto finché JS non inietta il chrome */
+body:not(.chrome-loaded) main,
+body:not(.chrome-loaded) > .app-content {
+  /* Non nascondiamo il body intero per evitare problemi con noscript */
+}
+
+/* «Vai al contenuto principale» dell'intestazione comune: nascosto finché
+   non riceve il fuoco, come in custom.css. Le pagine che non caricano
+   custom.css (i giochi dell'infanzia, per esempio) lo mostravano come link
+   blu in cima alla pagina, illeggibile sul nero dei contrasti scuri
+   (16/10/2026). */
+.skip-to-content {
+  position: absolute; top: -100%; left: 0; background: #003F85; color: #fff;
+  padding: 0.75rem 1.5rem; z-index: 9999; font-weight: 700; text-decoration: none;
+  border-radius: 0 0 4px 4px;
+}
+.skip-to-content:focus { top: 0; color: #fff; }
+
+/* ── HERO INTERNO per le app ── */
+.app-page-hero {
+  background: linear-gradient(135deg, var(--pc-primary-dark, #00244d), var(--pc-primary, #003F85));
+  color: #fff;
+  padding: 2rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.app-page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30 L30 0 L60 30 L30 60Z' fill='none' stroke='rgba(255,255,255,0.03)' stroke-width='1'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.app-page-hero h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+.app-page-hero .breadcrumb {
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  position: relative;
+  z-index: 1;
+}
+.app-page-hero .breadcrumb-item a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+}
+.app-page-hero .breadcrumb-item a:hover { color: #fff; }
+.app-page-hero .breadcrumb-item.active { color: rgba(255,255,255,0.9); }
+.app-page-hero .breadcrumb-item + .breadcrumb-item::before { color: rgba(255,255,255,0.4); }
+.app-page-hero .lead {
+  position: relative;
+  z-index: 1;
+  opacity: 0.85;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+}
+/* Contrasto sul hero scuro (WCAG 1.4.3): testo chiaro, mai grigio/blu su blu.
+   Difensivo: qualunque .text-muted dentro l'hero scuro diventa chiaro. */
+.app-page-hero p, .app-page-hero .small, .app-page-hero .arena-hero-hint { position: relative; z-index: 1; }
+.app-page-hero .text-muted, .app-page-hero .arena-hero-hint { color: rgba(255,255,255,0.85) !important; }
+
+@media (max-width: 768px) {
+  .app-page-hero h1 { font-size: 1.4rem; }
+}
+
+/* ── Card app (per portali come giochi e quiz) ── */
+.app-card {
+  background: #fff;
+  border: 1px solid rgba(0,63,133,0.08);
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+  text-decoration: none;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.app-card:hover {
+  border-color: var(--pc-primary, #003F85);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  color: var(--pc-primary, #003F85);
+  transform: translateY(-5px);
+}
+.app-card-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin: 0 auto 1rem;
+  transition: all 0.25s ease;
+}
+.app-card:hover .app-card-icon { transform: scale(1.08); }
+.app-card-icon.icon-blue { background: rgba(0,63,133,0.08); color: var(--pc-primary, #003F85); }
+.app-card-icon.icon-orange { background: rgba(255,102,0,0.08); color: #ff6600; }
+.app-card-icon.icon-green { background: rgba(0,146,70,0.08); color: #009246; }
+.app-card-icon.icon-red { background: rgba(220,53,69,0.1); color: #dc3545; }
+.app-card-icon.icon-purple { background: rgba(111,66,193,0.1); color: #6f42c1; }
+.app-card-icon.icon-teal { background: rgba(0,123,138,0.08); color: #007b8a; }
+
+.app-card h2, .app-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--pc-primary, #003F85);
+  margin-bottom: 0.5rem;
+}
+.app-card p {
+  font-size: 0.88rem;
+  color: #555;
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+/* ── Disclaimer educativo ── */
+.app-disclaimer {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  font-size: 0.82rem;
+  color: #5c636a; /* 5.8:1 su #f8f9fa — WCAG 1.4.3 (il #6c757d dava 4.45:1, audit 01/09/2026) */
+  margin-top: 2rem;
+}
+.app-disclaimer strong {
+  color: #495057;
+}
+
+/* ── Pulsante torna alla pagina padre ── */
+.app-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--pc-primary, #003F85);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  /* bersaglio comodo col dito sulla lavagna interattiva (LIM) */
+  min-height: 44px;
+}
+.app-back-link:hover {
+  color: #ff6600;
+  gap: 0.5rem;
+}
+
+/* ── Quiz / Training card styles (sovrascrittura Bootstrap Italia) ── */
+.quiz-card {
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+.quiz-card .card-header {
+  background-color: var(--pc-primary, #003F85);
+  color: white;
+  font-weight: 600;
+}
+.quiz-card .card-footer {
+  background: #f8f9fa;
+}
+
+/* ── Risposte quiz ── */
+.list-group-item-action {
+  cursor: pointer;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  position: relative;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.list-group-item-action:hover {
+  background-color: #f0f3f6;
+  border-color: var(--pc-primary, #003F85);
+}
+.list-group.answered .list-group-item-action {
+  pointer-events: none;
+}
+.list-group-item.answered-selected {
+  background-color: var(--pc-primary, #003F85) !important;
+  border-color: var(--pc-primary, #003F85) !important;
+  color: white !important;
+  font-weight: bold;
+}
+.list-group-item.correct {
+  background-color: #d1e7dd !important;
+  border-color: #28a745 !important;
+  color: #0f5132 !important;
+  font-weight: bold;
+}
+.list-group-item.incorrect {
+  background-color: #f8d7da !important;
+  border-color: #dc3545 !important;
+  color: #58151c !important;
+  font-weight: bold;
+}
+.list-group-item.incorrect::after {
+  content: ' (La tua risposta)';
+  font-weight: normal;
+  font-style: italic;
+  font-size: 0.9em;
+  margin-left: 8px;
+}
+
+/* ── Timer ── */
+#timer {
+  background-color: white;
+  color: var(--pc-primary, #003F85);
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  min-width: 80px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* ── Progress bar ── */
+.progress-bar {
+  background-color: var(--pc-primary, #003F85);
+  transition: width 0.4s ease;
+  color: white;
+  font-weight: bold;
+}
+
+/* ── Animazione domande ── */
+#question-animation-wrapper {
+  transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+}
+.question-fade-out { opacity: 0; transform: translateX(-50px); }
+.question-fade-in { opacity: 1; transform: translateX(0); }
+
+/* ── Attestato ── */
+#certificate {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  position: relative;
+  border-radius: 15px;
+  font-family: 'Georgia', serif;
+}
+#certificate::before {
+  content: '';
+  position: absolute;
+  top: 15px; left: 15px; right: 15px; bottom: 15px;
+  border: 3px double var(--pc-primary, #003F85);
+  border-radius: 5px;
+  pointer-events: none;
+}
+.logo-certificato { height: 90px; }
+.cert-title { font-size: 1.5rem; font-weight: bold; color: #333; }
+.cert-subtitle { font-size: 1.2rem; color: #555; }
+.cert-org-info { font-size: 0.75rem; color: #888; }
+.cert-main-title { color: var(--pc-primary, #003F85); font-weight: bold; letter-spacing: 1px; }
+.cert-type-label { font-size: 1rem; color: #666; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 0; }
+#cert-candidate-name { color: var(--pc-primary-dark, #00244d); font-weight: bold; font-style: italic; font-size: 2.2rem; }
+.cert-threshold { font-style: italic; }
+.cert-disclaimer { max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.4; }
+.result-badge { font-size: 2.2rem; font-weight: 700; padding: 0.5rem 2rem; border-radius: 8px; color: white; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
+.result-badge.promosso { background-color: #28a745; }
+.result-badge.bocciato { background-color: #dc3545; }
+
+/* Riepilogo per categoria */
+.category-summary-item .progress { height: 20px; font-size: 0.9rem; }
+
+/* ── Spiegazione allenamento ── */
+.study-answer-content {
+  margin-top: 15px;
+  padding: 15px;
+  background-color: #e9f5ff;
+  border-left: 5px solid var(--pc-primary, #003F85);
+  border-radius: 5px;
+}
+
+/* ── Scenari formativi ── */
+.scenario-item {
+  border-left: 5px solid var(--pc-primary, #003F85);
+  margin-bottom: 1rem;
+}
+.scenario-item:hover {
+  border-left-color: var(--pc-primary-dark, #00244d);
+  background-color: #f8f9fa;
+}
+.btn-choice {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.5;
+}
+.feedback-alert {
+  padding: 1.5rem;
+  font-size: 1.1rem;
+  margin-top: 2rem;
+  border-width: 3px;
+}
+.category-icon { font-size: 3rem; line-height: 1; }
+.category-card {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* ── Stampa attestato ── */
+@media print {
+  #site-header, #site-footer, .back-to-top,
+  #non-printable-section { display: none !important; }
+  body, main { background-color: white !important; font-size: 12pt; }
+  .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  #certificate { box-shadow: none !important; border: 2px solid black !important; width: 100%; page-break-inside: avoid; border-radius: 0; padding: 40px !important; }
+  #certificate::before { border: 4px double #000000 !important; border-radius: 0; }
+  .result-badge.promosso, .result-badge.bocciato { -webkit-print-color-adjust: exact; color-adjust: exact; }
+  .cert-footer { border-top: 1px solid #000 !important; }
+  .cert-disclaimer { font-size: 9pt; }
+  .cert-org-info { font-size: 8pt; }
+}
+
+/* ── Revisione quiz ── */
+#review-container .card-header { background-color: #f8f9fa; color: #333; }
+#review-container .border-success { border-width: 2px !important; }
+#review-container .border-danger { border-width: 2px !important; }
+
+/* Categorie tematiche e mini-indice — pagina "Abili a Proteggere" (mag 2026) */
+.abili-indice {
+  display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center;
+  margin: 0 auto 1.8rem; max-width: 920px;
+}
+.abili-indice a {
+  font-size: 1rem; font-weight: 600; text-decoration: none; color: #003F85;
+  background: #fff; border: 2px solid #c026d3; border-radius: 999px; padding: 0.5rem 1.05rem;
+}
+.abili-indice a:hover, .abili-indice a:focus { background: #f3e8ff; outline: 3px solid #FCEB0C; }
+.abili-categoria {
+  font-size: 1.4rem; color: #003F85; font-weight: 700;
+  margin: 2.2rem 0 1rem; padding: 0.4rem 0.8rem;
+  border-left: 5px solid #c026d3; background: #faf5ff; border-radius: 0 8px 8px 0;
+}
+@media print { .abili-indice { display: none; } }
+
+/* ── Lavagna interattiva (LIM) e tablet: bersagli comodi col dito ──
+   Dall'01/11/2026, dopo le segnalazioni delle scuole: pulsanti di livello,
+   filtri delle categorie e righe apribili dei giochi almeno 44 px di altezza
+   (WCAG 2.2, 2.5.8 chiede 24 px; per un bambino alla lavagna ne servono di
+   più). Lo controlla scripts/check-lim.py. */
+[data-level].btn,
+[data-count].btn,
+.category-toggle-btn {
+  min-height: 44px;
+}
+main details > summary {
+  min-height: 44px;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  cursor: pointer;
+}

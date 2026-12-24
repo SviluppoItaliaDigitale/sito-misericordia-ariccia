@@ -1,0 +1,32 @@
+{{ define "main" }}
+{{- /* Vetrina dei giochi (dal 24/12/2026): copertine illustrate da data/giochi.yaml. Un'immagine che manca ferma il build. */ -}}
+{{ range site.Data.giochi }}{{ range . }}{{ if not (fileExists (printf "static/giochi/%s" .img)) }}{{ errorf "data/giochi.yaml: manca static/giochi/%s" .img }}{{ end }}{{ end }}{{ end }}
+<link rel="stylesheet" href="{{ "giochi/vetrina.css" | relURL }}">
+<div class="vetrina">
+  <header class="vet-apertura">
+    <img src="{{ "giochi/sfondi/lago.jpg" | relURL }}" alt="" width="1280" height="714" fetchpriority="high">
+    <div class="container">
+      <nav aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ "/" | relURL }}">Home</a></li><li class="breadcrumb-item active" aria-current="page">Giochi</li></ol></nav>
+      <h1>Impara a soccorrere giocando</h1>
+      <p>Giochi gratuiti per bambini, ragazzi, famiglie e classi. Si giocano nel browser, anche sulla LIM e sul telefono, senza registrarsi.</p>
+      <a class="vet-gioca" href="{{ "/giochi/servizio-misericordia/" | relURL }}">Sali a bordo e guida</a>
+    </div>
+  </header>
+  <section class="container" aria-labelledby="vet-eta">
+    <h2 id="vet-eta">Quanti anni ha chi gioca?</h2>
+    <div class="vet-porte">
+      {{ range site.Data.giochi.eta }}<a class="vet-porta" href="{{ .url | relURL }}"><img src="{{ printf "giochi/%s" .img | relURL }}" alt="" width="1600" height="900" loading="lazy" decoding="async"><span class="vet-eta">{{ .eta }}</span><h3>{{ .titolo }}</h3><p>{{ .testo }}</p></a>
+      {{ end }}
+    </div>
+  </section>
+  <section class="container" aria-labelledby="vet-mise">
+    <h2 id="vet-mise">Con la divisa della Misericordia</h2>
+    <p class="vet-nota">Casi, luoghi e imprevisti cambiano a ogni partita.</p>
+    <div class="vet-griglia">
+      {{ range $i, $g := site.Data.giochi.misericordia }}<a class="vet-scheda{{ if lt $i 2 }} vet-grande{{ end }}" href="{{ .url | relURL }}"><span class="vet-img"><img src="{{ printf "giochi/%s" .img | relURL }}" alt="" width="1280" height="714" loading="lazy" decoding="async"></span><h3>{{ .titolo }}</h3><p>{{ .testo }}</p></a>
+      {{ end }}
+    </div>
+  </section>
+</div>
+<div class="pagina-corpo"><div class="container py-5"><article class="contenuto">{{ .Content }}</article></div></div>
+{{ end }}

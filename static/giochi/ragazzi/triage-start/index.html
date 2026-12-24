@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Triage S.T.A.R.T. — Giochi Ragazzi</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/ragazzi/triage-start/">
+  <meta name="description" content="Applica il metodo START per assegnare il codice di triage (rosso, giallo, verde, nero) a 8 feriti in una maxi-emergenza. Strumento didattico per ragazzi.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="/giochi/assets/css/giochi.css">
+  <link rel="stylesheet" href="/giochi/ragazzi/assets/ragazzi.css">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <style>
+    .intro-card, .paziente-card {
+      background: #fff; border-radius: 10px; padding: 1.3rem;
+      box-shadow: 0 3px 14px rgba(0,0,0,.06); margin-bottom: 1rem;
+    }
+    .flow-box {
+      background: #f4f7fb; border-left: 4px solid var(--rag-blu);
+      padding: .8rem 1rem; border-radius: 6px; margin: .8rem 0;
+      font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9rem;
+    }
+    .paziente-meta { display: flex; gap: 1rem; flex-wrap: wrap; color: #5b6b7c; font-size: .9rem; margin-bottom: .6rem; }
+    .paziente-meta strong { color: var(--rag-blu); }
+    .sintomi {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: .5rem; margin: .8rem 0;
+    }
+    .sintomo {
+      background: #eef4fc; border-radius: 6px; padding: .5rem .8rem;
+      font-size: .9rem; display: flex; align-items: center; gap: .4rem;
+    }
+    .sintomo i { color: var(--rag-blu); font-size: 1.1rem; }
+    .codici {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; margin-top: .6rem;
+    }
+    @media (min-width: 540px){ .codici { grid-template-columns: repeat(4, 1fr); } }
+    .btn-cod {
+      padding: .7rem .4rem; border-radius: 8px; border: 3px solid transparent;
+      font-weight: 800; cursor: pointer; color: #fff; font-size: .95rem;
+      display: flex; flex-direction: column; align-items: center; gap: .2rem;
+    }
+    .btn-cod:hover, .btn-cod:focus-visible { outline: 3px solid var(--rag-blu); outline-offset: 2px; }
+    .btn-cod:disabled { opacity: .55; cursor: not-allowed; }
+    .btn-cod { min-height: 56px; }
+    .btn-cod.scelto, .btn-cod.scelto:disabled { opacity: 1; outline: 4px solid var(--rag-blu); outline-offset: 2px; }
+    .btn-cod.rosso { background: #DC3545; }
+    .btn-cod.giallo { background: #F4B700; color: #17324D; }
+    .btn-cod.verde { background: #198754; }
+    .btn-cod.nero { background: #222; }
+    .btn-cod small { font-weight: 700; font-size: .8rem; }
+    .btn-cod { position: relative; font-size: 1rem; }
+    /* Codice giusto: pieno e con la spunta in un tondino bianco, anche se la
+       scelta era un'altra (prima si vedeva solo il pulsante scelto). */
+    .btn-cod.giusto, .btn-cod.giusto:disabled { opacity: 1; }
+    .btn-cod.giusto::after {
+      content: "\f26a"; font-family: bootstrap-icons; position: absolute; top: -10px; right: -10px;
+      width: 26px; height: 26px; border-radius: 50%; background: #fff; color: #146c43;
+      font-size: 1.2rem; line-height: 26px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.3);
+    }
+    .esito { margin-top: 1rem; padding: .9rem 1rem; border-radius: 8px; line-height: 1.55; }
+    .esito.ok { background: #e8f5ee; border-left: 4px solid var(--rag-verde); }
+    .esito.ko { background: #fde8eb; border-left: 4px solid var(--rag-rosso); }
+    .esito strong { color: var(--rag-blu); }
+    .progress-bar-holder { height: 6px; background: #e9ecef; border-radius: 99px; overflow: hidden; margin-bottom: 1rem; }
+    .progress-bar-holder > div { height: 100%; background: var(--rag-blu); transition: width .3s; }
+    .stat-row { display: flex; justify-content: space-around; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+    .stat-box { background: #eef4fc; border-radius: 8px; padding: .7rem 1rem; text-align: center; min-width: 110px; }
+    .stat-box .num { font-size: 1.5rem; font-weight: 800; color: var(--rag-blu); }
+    .stat-box .lbl { font-size: .78rem; color: #5b6b7c; }
+    .legenda-cod { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+    .legenda-cod span { padding: .2rem .6rem; border-radius: 4px; color: #fff; font-weight: 700; font-size: .8rem; }
+    .legenda-cod .r { background: #DC3545; }
+    .legenda-cod .g { background: #F4B700; color: #17324D; }
+    .legenda-cod .v { background: #198754; }
+    .legenda-cod .n { background: #222; }
+  </style>
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/ragazzi/triage-start/img/copertina.jpg)" class="mis-gioco rag-body vg" data-coach-game="triage-start">
+  <main id="main-content" tabindex="-1">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/ragazzi/">Ragazzi</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Triage S.T.A.R.T.</li>
+          </ol>
+        </nav>
+        <h1>Triage S.T.A.R.T.</h1>
+        <p class="lead">Otto feriti, poche risorse, un minuto per paziente. Assegna il codice corretto con il metodo <abbr title="Simple Triage And Rapid Treatment">S.T.A.R.T.</abbr></p>
+      </div>
+    </div>
+
+    <div class="container py-4" style="max-width: 820px;">
+
+      <section id="intro" class="intro-card">
+            <div class="vg-copertina">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <p class="vg-cop-titolo">Triage S.T.A.R.T.</p>
+              <p class="vg-cop-sotto">Otto feriti, poche risorse, un minuto per paziente. Assegna il codice corretto con il metodo <abbr title="Simple Triage And Rapid Treatment">S.T.A.R.T.</abbr></p>
+              <button id="start-btn" class="btn vg-cop-btn">
+            <i class="bi bi-play-fill me-1"></i> Inizia la simulazione
+          </button>
+              </div>
+            </div>
+        <h2 class="h4 mb-3">Cos'è il triage</h2>
+        <p>Quando i feriti sono molti e i soccorritori pochi, il <strong>triage</strong> stabilisce l'ordine di trattamento. Per le maxi-emergenze extraospedaliere uno dei metodi più diffusi è <strong>S.T.A.R.T.</strong> (Simple Triage And Rapid Treatment), ideato negli anni Ottanta in California.</p>
+
+        <div class="legenda-cod" aria-label="Codici colore del triage">
+          <span class="r">ROSSO — critico</span>
+          <span class="g">GIALLO — differibile</span>
+          <span class="v">VERDE — lieve</span>
+          <span class="n">NERO — deceduto</span>
+        </div>
+
+        <p>Il metodo segue una sequenza semplice di domande:</p>
+        <div class="flow-box">
+1. Il paziente cammina da solo?
+   SÌ → VERDE (lieve, può attendere)
+2. Respira? Se no, apri le vie aeree.
+   Non respira neanche così → NERO (deceduto)
+   Respira solo dopo l'apertura → ROSSO
+3. Frequenza respiratoria &gt; 30/min?
+   SÌ → ROSSO (critico)
+4. Polso radiale assente o refill capillare &gt; 2s?
+   SÌ → ROSSO
+5. Risponde agli ordini semplici?
+   NO → ROSSO · SÌ → GIALLO (differibile)
+        </div>
+
+        <p class="small text-muted mb-3"><i class="bi bi-info-circle me-1"></i>Questo è uno strumento didattico semplificato: il triage vero si fa in 60 secondi per paziente, su campo, da personale addestrato. Non sostituisce la formazione ufficiale.</p>
+
+        <div class="d-flex flex-wrap gap-2">
+          
+          <a href="../index.html" class="btn btn-outline-secondary btn-lg"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Torna ai giochi</a>
+        </div>
+      </section>
+
+      <section id="game" class="hide">
+        <div class="progress-bar-holder"><div id="progress-bar" style="width:0%"></div></div>
+        <div class="d-flex justify-content-between mb-2 small text-muted">
+          <span>Paziente <strong id="idx-cur">1</strong> di <strong id="idx-tot">8</strong></span>
+          <span>Corretti: <strong id="score">0</strong></span>
+        </div>
+
+        <div class="paziente-card">
+          <h2 class="h5 mb-2" id="titolo-paz">Paziente n. 1</h2>
+          <div class="paziente-meta">
+            <span><strong>Età:</strong> <span id="eta">—</span></span>
+            <span><strong>Sesso:</strong> <span id="sesso">—</span></span>
+            <span><strong>Scenario:</strong> <span id="scenario">—</span></span>
+          </div>
+          <p class="mb-1"><strong>Descrizione:</strong></p>
+          <p id="descr" class="mb-2">...</p>
+
+          <div class="sintomi" id="sintomi" aria-label="Parametri clinici"></div>
+
+          <p class="mb-2"><strong>Qual è il codice corretto?</strong></p>
+          <div class="codici">
+            <button class="btn-cod rosso" data-cod="rosso">ROSSO<small>critico</small></button>
+            <button class="btn-cod giallo" data-cod="giallo">GIALLO<small>differibile</small></button>
+            <button class="btn-cod verde" data-cod="verde">VERDE<small>lieve</small></button>
+            <button class="btn-cod nero" data-cod="nero">NERO<small>deceduto</small></button>
+          </div>
+
+          <div id="esito" class="esito hide" aria-live="polite"></div>
+          <div class="mt-3 text-end hide" id="next-wrap">
+            <button id="next-btn" class="btn btn-primary">Prossimo paziente <i class="bi bi-arrow-right ms-1"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="end" class="intro-card hide">
+        <h2 class="h3 mb-3"><i class="bi bi-award-fill text-warning me-2"></i>Fine simulazione</h2>
+        <div class="stat-row">
+          <div class="stat-box"><div class="num" id="end-score">0</div><div class="lbl">Triage corretti</div></div>
+          <div class="stat-box"><div class="num" id="end-rossi">0</div><div class="lbl">Rossi individuati</div></div>
+          <div class="stat-box"><div class="num" id="end-err">0</div><div class="lbl">Errori critici</div></div>
+        </div>
+        <p id="end-msg"></p>
+        <p class="small text-muted">Gli <strong>errori critici</strong> sono quelli in cui un ROSSO è stato sottovalutato (assegnato verde/giallo): sul campo reale, rallentano il soccorso ai pazienti più gravi.</p>
+        <div class="attestato-inject my-3"></div>
+        <div class="d-flex flex-wrap gap-2">
+          <button id="restart-btn" class="btn btn-primary"><i class="bi bi-arrow-repeat me-1"></i>Ricomincia</button>
+          <a href="../index.html" class="btn btn-outline-primary"><i class="bi bi-arrow-left me-1"></i>Altri giochi</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="index-script1.js?v=c6940e4cb0"></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

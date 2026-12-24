@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chiamata al 112 — Giochi · Misericordia di Ariccia</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/primaria/chiamata-112/">
+  <meta name="description" content="Simula una chiamata al Numero Unico di Emergenza 112. Rispondi alle domande dell'operatore e impara cosa dire davvero in emergenza.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="/giochi/assets/css/giochi.css">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <style>
+    .screen { display: block; }
+    .hide { display: none !important; }
+
+    .regole-box {
+      background: #e8f0fe; border-left: 4px solid #003F85; border-radius: 10px;
+      padding: 1rem 1.2rem; margin-bottom: 1rem;
+    }
+    .regole-box h2 { color: #003F85; font-size: 1.1rem; margin-top: 0; margin-bottom: .5rem; }
+    .regole-box ul { margin: 0; padding-left: 1.2rem; }
+    .regole-box li { margin-bottom: .3rem; }
+
+    .scenario-card {
+      background: #fff; border-radius: 12px; padding: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06); cursor: pointer;
+      border: 2px solid transparent; transition: all .2s;
+      height: 100%;
+    }
+    .scenario-card:hover, .scenario-card:focus {
+      border-color: #003F85; transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(0,63,133,.18);
+    }
+    .scenario-card h3 { color: #003F85; font-size: 1.05rem; margin-top: .5rem; margin-bottom: .3rem; }
+    .scenario-card .sc-icon { font-size: 2.4rem; color: #003F85; }
+    .scenario-card p { margin: 0; color: #5b6b7c; font-size: .92rem; }
+
+    .call-top {
+      background: linear-gradient(135deg, #0b2545 0%, #003F85 100%);
+      color: #fff; border-radius: 16px 16px 0 0;
+      padding: 1rem 1.2rem; display: flex; align-items: center; gap: .8rem;
+    }
+    .call-top .call-icon {
+      width: 48px; height: 48px; border-radius: 50%; background: #fff;
+      color: #003F85; display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; flex-shrink: 0;
+    }
+    .call-top .call-info { flex: 1; min-width: 0; }
+    .call-top .call-label { font-size: .8rem; opacity: .85; margin: 0; }
+    .call-top .call-number { font-size: 1.2rem; font-weight: 700; margin: 0; }
+    .call-top .call-duration {
+      background: rgba(255,255,255,.15); padding: .2rem .6rem;
+      border-radius: 12px; font-size: .85rem; font-variant-numeric: tabular-nums;
+    }
+
+    .dialog {
+      background: #f3f6fa;
+      padding: 1rem; border-radius: 0 0 16px 16px;
+      min-height: 300px;
+    }
+
+    .bubble {
+      max-width: 85%; padding: .7rem 1rem; border-radius: 14px;
+      margin-bottom: .7rem; line-height: 1.45; box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    }
+    .bubble-op {
+      background: #fff; color: #1a1a1a; border-top-left-radius: 4px;
+      align-self: flex-start; margin-right: auto;
+    }
+    .bubble-me {
+      background: #cfe2ff; color: #003F85; border-top-right-radius: 4px;
+      margin-left: auto; text-align: left;
+    }
+    .bubble-system {
+      background: #fff3cd; color: #664d03; max-width: 100%; text-align: center;
+      font-size: .9rem; font-style: italic; border-radius: 10px;
+    }
+    .bubble small { display: block; opacity: .75; font-size: .75rem; margin-bottom: .2rem; }
+    .bubble-op small { color: #003F85; font-weight: 600; }
+    .bubble-me small { color: #003F85; text-align: right; font-weight: 600; }
+
+    .dialog-flow { display: flex; flex-direction: column; }
+
+    .options { display: flex; flex-direction: column; gap: .5rem; margin-top: 1rem; }
+    .opt-btn {
+      text-align: left; padding: .7rem .9rem; border-radius: 10px;
+      background: #fff; border: 2px solid #cfd6df; color: #1a1a1a;
+      font-size: .95rem; line-height: 1.4;
+      transition: all .15s; cursor: pointer;
+    }
+    .opt-btn:hover, .opt-btn:focus {
+      border-color: #003F85; background: #eef4fb;
+      outline: 2px solid #003F85; outline-offset: 2px;
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.ok {
+      background: #d1e7dd; border-color: #198754; color: #0f5132;
+    }
+    .opt-btn.ko {
+      background: #f8d7da; border-color: #dc3545; color: #842029;
+    }
+    .opt-btn.meh {
+      background: #fff3cd; border-color: #b45309; color: #664d03;
+    }
+    /* Il segno davanti alla risposta scelta: non conta solo il colore */
+    .opt-btn.ok::before  { content: "\2713\00a0"; font-weight: 700; }
+    .opt-btn.ko::before  { content: "\2717\00a0"; font-weight: 700; }
+    .opt-btn.meh::before { content: "!\00a0"; font-weight: 700; }
+    .opt-btn:disabled:not(.ok):not(.ko):not(.meh) { opacity: 1; color: #343a40; }
+    .opt-btn { min-height: 48px; }
+    /* Bootstrap Italia, dopo un tocco, impone "border-color: inherit !important"
+       (data-focus-mouse): si rimettono i colori di stato delle risposte. */
+    #options button.opt-btn { border-color: #cfd6df !important; }
+    #options button.opt-btn:hover:not(:disabled) { border-color: #003F85 !important; }
+    #options button.opt-btn.ok { border-color: #198754 !important; }
+    #options button.opt-btn.ko { border-color: #dc3545 !important; }
+    #options button.opt-btn.meh { border-color: #b45309 !important; }
+
+    .feedback-box {
+      background: #eef4fb; border-left: 4px solid #003F85;
+      padding: .7rem 1rem; border-radius: 0 10px 10px 0;
+      margin-top: .8rem; font-size: .95rem;
+    }
+    .feedback-box.ok { background: #d1e7dd; border-color: #198754; }
+    .feedback-box.ko { background: #f8d7da; border-color: #dc3545; }
+    .feedback-box.meh { background: #fff3cd; border-color: #b45309; }
+    .feedback-box strong { display: block; margin-bottom: .3rem; }
+
+    .hud {
+      display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .hud-pill {
+      background: #fff; border: 2px solid #003F85; border-radius: 20px;
+      padding: .3rem .9rem; font-size: .9rem; font-weight: 600; color: #003F85;
+    }
+    .hud-pill.punt { border-color: #198754; color: #198754; }
+
+    .end-box {
+      background: #fff; border-radius: 12px; padding: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,.08); text-align: center;
+    }
+    .end-box h2 { color: #003F85; }
+
+    @media (max-width: 576px) {
+      .call-top .call-duration { display: none; }
+      .bubble { max-width: 95%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scenario-card, .opt-btn { transition: none; }
+    }
+    html.a11y-pause-anim .scenario-card, html.a11y-pause-anim .opt-btn { transition: none; }
+  </style>
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/primaria/chiamata-112/img/copertina.jpg)" class="mis-gioco vg" data-coach-game="chiamata-112">
+  <main id="main-content" tabindex="-1" class="giochi-section">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi della Sicurezza</a></li>
+            <li class="breadcrumb-item"><a href="../index.html">Scuola Primaria</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Chiamata al 112</li>
+          </ol>
+        </nav>
+        <h1>Chiamata al 112</h1>
+        <p class="lead">Hai composto il 112. L'operatore risponde. Impara che cosa dire e che cosa chiede davvero chi è al telefono.</p>
+      </div>
+    </div>
+
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+          <!-- SCHERMATA SCELTA -->
+          <div id="select-screen" class="screen">
+            <div class="vg-copertina">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <p class="vg-cop-titolo">Chiamata al 112</p>
+              <p class="vg-cop-sotto">Hai composto il 112. L'operatore risponde. Impara che cosa dire e che cosa chiede davvero chi è al telefono.</p>
+              </div>
+            </div>
+            <div class="regole-box">
+              <h2><i class="bi bi-info-circle-fill me-1" aria-hidden="true"></i>Come funziona il gioco</h2>
+              <ul>
+                <li><strong>112</strong> è il Numero Unico di Emergenza. Si chiama solo quando c'è un vero pericolo.</li>
+                <li>Quando rispondono, prova a essere <strong>calmo</strong>: l'operatore ti aiuta con domande semplici.</li>
+                <li>Scegli tu uno scenario: vivrai la chiamata passo passo e sceglierai la risposta giusta.</li>
+                <li>Se sbagli non succede niente: ti spieghiamo perché un'altra risposta è migliore.</li>
+                <li><strong>Non è una vera chiamata</strong>: è un gioco per imparare. Non comporre il 112 per esercitarti davvero.</li>
+              </ul>
+            </div>
+
+            <h2 class="h5 text-center mt-4 mb-3">Scegli una situazione</h2>
+            <div class="row g-3" id="scenario-list"></div>
+          </div>
+
+          <!-- SCHERMATA GIOCO -->
+          <div id="call-screen" class="screen hide">
+            <div class="hud">
+              <span class="hud-pill" id="hud-scenario">—</span>
+              <span class="hud-pill" id="hud-step">Passo 1 di 1</span>
+              <span class="hud-pill punt" id="hud-score">Punti: 0</span>
+            </div>
+
+            <div class="call-top">
+              <div class="call-icon" aria-hidden="true"><i class="bi bi-telephone-fill"></i></div>
+              <div class="call-info">
+                <p class="call-label">Chiamata in corso</p>
+                <p class="call-number">112 — Numero Unico Emergenze</p>
+              </div>
+              <span class="call-duration" id="call-duration">00:00</span>
+            </div>
+
+            <div class="dialog" aria-live="polite">
+              <div class="dialog-flow" id="dialog-flow"></div>
+              <div id="options" class="options" role="group" aria-label="Come rispondi all'operatore"></div>
+              <div id="feedback" class="feedback-box hide" aria-live="polite"></div>
+              <div class="text-center mt-3">
+                <button id="next-btn" class="btn btn-primary hide">Avanti <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCHERMATA FINE -->
+          <div id="end-screen" class="screen hide">
+            <div class="end-box">
+              <div class="app-card-icon icon-blue mx-auto mb-3" style="width:70px;height:70px;font-size:2rem;">
+                <i class="bi bi-telephone-inbound-fill" aria-hidden="true"></i>
+              </div>
+              <h2>Chiamata conclusa</h2>
+              <p class="lead" id="end-msg">Ottimo lavoro!</p>
+              <p class="text-muted">Punteggio: <strong><span id="end-score">0</span></strong> su <strong><span id="end-max">0</span></strong></p>
+              <div id="attestato-box" class="my-3"></div>
+              <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+                <button id="another-btn" class="btn btn-primary"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i>Prova un altro scenario</button>
+                <a href="../index.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Torna ai giochi</a>
+              </div>
+            </div>
+
+            <div class="regole-box mt-4">
+              <h2><i class="bi bi-star-fill me-1" aria-hidden="true"></i>Ricorda sempre</h2>
+              <ul>
+                <li>Nel Lazio il numero da chiamare è <strong>112</strong>: è gratis e funziona anche senza credito.</li>
+                <li>Dì subito <strong>cosa succede</strong>, <strong>dove sei</strong>, <strong>chi ha bisogno</strong>.</li>
+                <li>Parla <strong>calmo e chiaro</strong>. Non chiudere la chiamata: l'operatore ti dice lui quando farlo.</li>
+                <li>Se puoi, chiedi aiuto a un <strong>adulto</strong>. Ma se non c'è, puoi chiamare tu.</li>
+                <li>Non chiamare il 112 per scherzo: <strong>è un reato</strong> e sottrae aiuto a chi ne ha davvero bisogno.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="index-script1.js?v=59580ef606"></script>
+  <script src="/giochi/assets/js/attestato-inclusivo.js"></script>
+
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

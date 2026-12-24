@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caccia al Rischio — Giochi · Misericordia di Ariccia</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/primaria/caccia-al-rischio/">
+  <meta name="description" content="Trova i rischi nascosti in nove scene quotidiane: casa, scuola, cucina, parco. Gioco educativo per bambini dai 6 agli 11 anni.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="css/style.css?v=20261123b">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/primaria/caccia-al-rischio/img/copertina.jpg)" class="mis-gioco vg" data-coach-game="caccia-al-rischio">
+  <main id="main-content" tabindex="-1">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi della Sicurezza</a></li>
+            <li class="breadcrumb-item"><a href="../index.html">Scuola Primaria</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Caccia al Rischio</li>
+          </ol>
+        </nav>
+        <h1>Caccia al Rischio</h1>
+      </div>
+    </div>
+    <div class="container py-4">
+      <div id="selection-screen" class="selection-container">
+            <div class="vg-copertina">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <p class="vg-cop-titolo">Caccia al Rischio</p>
+
+              </div>
+            </div>
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center">
+            <h2 class="h4 mb-4">Scegli uno scenario</h2>
+            <div id="scenario-buttons" class="row g-3 justify-content-center"></div>
+            <a href="../index.html" class="app-back-link mt-4 d-inline-block"><i class="bi bi-arrow-left" aria-hidden="true"></i> Torna ai giochi</a>
+          </div>
+        </div>
+      </div>
+      <div id="game-screen" class="hide">
+        <div class="row">
+          <div class="col-lg-4 mb-3">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h2 id="scenario-title" class="h5 mb-2">Caccia al Rischio</h2>
+                <p id="scenario-intro" class="small text-muted mb-2"></p>
+                <p class="small text-muted">Osserva la scena e clicca sui pericoli. Ne devi trovare <strong><span id="total-risks">0</span></strong>! Per ogni pericolo trovato leggi la spiegazione PC.</p>
+                <ul id="risks-list" class="list-group list-group-flush small"></ul>
+                <a href="#" id="back-to-selection" class="app-back-link mt-3 d-inline-block"><i class="bi bi-arrow-left" aria-hidden="true"></i> Cambia scenario</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <div id="scene-container" class="scene-container">
+              <img src="" alt="Scena da analizzare" id="scene-image">
+            </div>
+            <div id="explain-box" class="explain-box hide" aria-live="polite">
+              <h3 id="explain-title"></h3>
+              <p id="explain-body"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="win-screen" class="win-screen-container hide" role="dialog" aria-labelledby="win-title-caccia" aria-modal="true">
+      <div class="win-box">
+        <h2 id="win-title-caccia">Complimenti!</h2>
+        <p>Hai trovato tutti i rischi!</p>
+        <div class="attestato-inject my-3"></div>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <button id="restart-button" class="btn btn-primary"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i> Gioca Ancora</button>
+          <a href="../index.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Torna ai giochi</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="js/script.js?v=20261123b" defer></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

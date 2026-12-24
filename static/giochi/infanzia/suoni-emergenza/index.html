@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I Suoni dell'Emergenza — Giochi Piccoli Esploratori</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/infanzia/suoni-emergenza/">
+  <meta name="description" content="Riconosci 12 suoni dell'emergenza: sirena di ambulanza e pompieri, polizia, tuono, allarme, rilevatore di fumo, IT-alert, vento e altri. Gioco audio per bambini dai 3 ai 6 anni.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="/giochi/assets/css/giochi.css">
+  <link rel="stylesheet" href="/giochi/infanzia/assets/infanzia.css">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/tts-bambini.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <style>
+    .level-badge {
+      display: inline-block; background: var(--inf-blu); color: #fff;
+      padding: .35rem .9rem; border-radius: 999px;
+      font-weight: 800; font-size: 1rem; margin-bottom: .8rem;
+    }
+    .scelta {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;
+      max-width: 560px; margin: 0 auto;
+    }
+    .scelta .inf-big-btn {
+      width: 100%; min-height: 120px; flex-direction: column;
+      background: #fff; color: var(--inf-testo); border: 3px solid var(--inf-blu);
+    }
+    /* Risposta giusta: fondo verde, testo bianco (4,8:1; il blu scuro sul verde era 2,7:1). */
+    .scelta .inf-big-btn.correct { color: #fff; border-color: var(--inf-verde); }
+    .scelta .inf-big-btn.wrong { border-color: var(--inf-rosso); }
+    .scelta .inf-big-btn .emo { font-size: 3rem; line-height: 1; }
+    .scelta .inf-big-btn .lbl { font-size: 1rem; }
+    .ascolta {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--inf-blu); color: #fff;
+      padding: .9rem 1.5rem; border-radius: 999px;
+      border: 0; font-weight: 800; font-size: 1.2rem;
+      box-shadow: 0 4px 0 rgba(0,0,0,.2); cursor: pointer;
+    }
+    .ascolta:hover { transform: translateY(-2px); }
+    .wave { display:inline-block; width: 80px; }
+    /* Link dei crediti dei suoni alti almeno 44 px anche con il dito (erano 20 px). */
+    details li a, details p a { display: inline-block; padding: .7rem 0; }
+    /* Tip didattico: cosa fare quando si sente quel suono. */
+    .azione-tip {
+      display: block;
+      margin-top: .4rem;
+      padding: .5rem .7rem;
+      background: rgba(0, 63, 133, .08);
+      border-left: 3px solid #003F85;
+      border-radius: 6px;
+      font-size: .92rem;
+      font-weight: 500;
+      color: #003F85;
+      text-align: left;
+    }
+  </style>
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/infanzia/suoni-emergenza/img/copertina.jpg)" class="mis-gioco inf-body vg" data-coach-game="suoni-emergenza">
+  <main id="main-content" tabindex="-1" class="inf-main">
+    <nav aria-label="Percorso">
+      <a href="../index.html" class="inf-back"><i class="bi bi-arrow-left"></i> Torna ai giochi</a>
+    </nav>
+    <div class="inf-home">
+      <h1>I Suoni dell'Emergenza</h1>
+      <p>Ascolta il suono e scegli l'immagine giusta.</p>
+    </div>
+
+    <div id="intro" class="inf-card text-center">
+            <div class="vg-copertina">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <p class="vg-cop-titolo">I Suoni dell'Emergenza</p>
+              <p class="vg-cop-sotto">Ascolta il suono e scegli l'immagine giusta.</p>
+              <button id="start" class="btn vg-cop-btn" style="background:var(--inf-blu);"><i class="bi bi-play-fill"></i> Iniziamo</button>
+              </div>
+            </div>
+      <p class="h5">Ascolterai 12 suoni dell'emergenza: sirena di ambulanza e pompieri, polizia, tuono, allarme della scuola, IT-alert, campanello, pioggia, vento, radio PC, allarme di casa, rilevatore di fumo, cane. Il suono di IT-alert è solo un esempio: quello vero del telefono è diverso.</p>
+      
+    </div>
+
+    <div id="game" class="inf-card hide">
+      <div class="text-center">
+        <span class="level-badge" id="level-badge">Round 1 di 2</span>
+      </div>
+      <div class="text-center mb-3">
+        <span class="inf-score"><i class="bi bi-star-fill"></i> Stelle: <span id="stars">0</span> / <span id="total">8</span></span>
+      </div>
+      <div class="text-center mb-3">
+        <button id="ascolta" class="ascolta"><i class="bi bi-volume-up-fill"></i> Ascolta il suono</button>
+      </div>
+      <p class="text-center mb-2" id="domanda-suoni">Che suono è?</p>
+      <div class="tts-bambini-wrap">
+        <button type="button" class="tts-bambini-btn" data-tts-target="#domanda-suoni" aria-label="Ascolta la domanda">Ascolta la domanda</button>
+      </div>
+      <div id="scelta" class="scelta" role="group" aria-label="Scegli il suono"></div>
+      <div id="feedback" class="text-center mt-3 h5" aria-live="polite"></div>
+    </div>
+
+    <div id="end" class="inf-card inf-end hide">
+      <div class="bravi">Orecchie d'oro!</div>
+      <div class="inf-stars mb-3" id="stars-final"></div>
+      <p id="end-msg" class="h5 mb-3">Hai riconosciuto i suoni dell'emergenza!</p>
+      <div class="attestato-inject my-3"></div>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <button id="restart" class="inf-big-btn" style="background:var(--inf-blu);"><i class="bi bi-arrow-repeat"></i> Ancora</button>
+        <a href="../index.html" class="inf-back"><i class="bi bi-arrow-left"></i> Altri giochi</a>
+      </div>
+    </div>
+
+    <details class="inf-card suoni-crediti">
+      <summary>Per gli adulti: da dove vengono i suoni</summary>
+      <p>Tuono, pioggia, vento, cane, campanello, campanella della scuola e rilevatore di fumo sono registrazioni vere, pubblicate su Freesound con licenza <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.it" rel="noopener noreferrer" target="_blank">CC0 1.0<span class="visually-hidden"> (si apre in una nuova finestra)</span></a>, che ne permette il riuso libero. Le abbiamo accorciate e portate allo stesso volume.</p>
+      <ul>
+        <li>Tuono: «<span lang="en">Thunder</span>» di Fission9 (<a href="https://freesound.org/s/465314/" rel="noopener noreferrer" target="_blank">freesound.org/s/465314<span class="visually-hidden"> (si apre in una nuova finestra)</span></a>)</li>
+        <li>Pioggia: «<span lang="en">Big rain drops (2)</span>» di macdaddyno1 (<a href="https://freesound.org/s/396483/" rel="noopener noreferrer" target="_blank">freesound.org/s/396483<span class="visually-hidden"> (si apre in una nuova finestra)</span></a>)</li>
+        <li>Vento: «<span lang="en">wind3</span>» di eliasheuninck (<a href="https://freesound.org/s/29532/" rel="noopener noreferrer" target="_blank">freesound.org/s/29532<span class="visually-hidden"> (si apre in una nuova finestra)</span></a>)</li>
+        <li>Cane: «<span lang="en">Dog barks</span>» di 16FVolejnikovaA (<a href="https://freesound.org/s/498394/" rel="noopener noreferrer" target="_blank">freesound.org/s/498394<span class="visually-hidden"> (si apre in una nuova finestra)</span></a>)</li>
+        <li>Campanello: «<span lang="en">Doorbell Notification</span>» di TheBuilder15 (<a href="https://freesound.org/s/415763/" rel="noopener noreferrer" target="_blank">freesound.org/s/415763<span class="visually-hidden"> (si apre in una nuova finestra)</span></a>)</li>
+        <li>Campanella della scuola: «<span lang="en">School Bell</span>» di civvy (<a href="https://freesound.org/s/620392/" rel="noopener noreferrer" target="_blank">freesound.org/s/620392<span class="visually-hidden"> (si apre in una nuova finestra)</span></a>)</li>
+        <li>Rilevatore di fumo: «<span lang="en">Smoke detector alarm, close perspective</span>» di SpliceSound (<a href="https://freesound.org/s/369848/" rel="noopener noreferrer" target="_blank">freesound.org/s/369848<span class="visually-hidden"> (si apre in una nuova finestra)</span></a>)</li>
+      </ul>
+      <p>La sirena di ambulanza e pompieri è costruita nel browser con le note e i tempi del decreto del Ministero dei Trasporti del 17 ottobre 1980 (392 e 660 Hz, ciclo di circa 3 secondi). Polizia, allarme di casa, radio e IT-alert sono suoni di esempio costruiti nel browser: quello vero di IT-alert è diverso. Se una registrazione non si carica, il gioco usa un suono costruito nel browser.</p>
+    </details>
+  </main>
+
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/infanzia/assets/infanzia.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="index-script1.js?v=8de0b98ff9"></script>
+  <script src="/giochi/assets/js/tts-bambini.js" defer></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

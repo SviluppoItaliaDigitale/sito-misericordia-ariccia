@@ -1,0 +1,12 @@
+# Vetrina di /giochi/ (layouts/_default/giochi.html). img: percorso sotto static/giochi/.
+eta:
+  - {titolo: "Piccoli Esploratori", eta: "3-6 anni", url: "/giochi/infanzia/", img: "infanzia/rifugio-tina/img/copertina.jpg", testo: "La tartaruga Tina, i segnali, il 112, i suoni dell'emergenza. Meglio con un adulto accanto."}
+  - {titolo: "Scuola primaria", eta: "6-11 anni", url: "/giochi/primaria/", img: "primaria/labirinto-evacuazione/img/copertina.jpg", testo: "Il labirinto di evacuazione in 3D, lo zaino di emergenza, quiz, cruciverba e cartelli."}
+  - {titolo: "Ragazzi", eta: "11-19 anni", url: "/giochi/ragazzi/", img: "ragazzi/emergency-responder/img/copertina.jpg", testo: "Vero o bufala, radio, triage, scelte difficili e il simulatore del centro operativo."}
+misericordia:
+  - {titolo: "Servizio con i nostri mezzi", url: "/giochi/servizio-misericordia/", img: "sfondi/fermata.jpg", testo: "Simulatore di guida in 3D sulla cartina dei Castelli Romani: la sala operativa assegna il servizio, tu controlli il mezzo, prendi a bordo la persona e la porti a destinazione con prudenza."}
+  - {titolo: "Emergenza simulata", url: "/giochi/emergenza-misericordia/", img: "sfondi/stazione.jpg", testo: "Lo stesso simulatore in modalità Emergenza: tre missioni in fila, sirena e lampeggiante solo quando servono, cambi di priorità via radio. È una simulazione: la Misericordia di Ariccia fa trasporti programmati e servizi sociali; in un'emergenza vera si chiama il 112."}
+  - {titolo: "Salva una vita", url: "/giochi/salva-una-vita/", img: "sfondi/parco.jpg", testo: "Una persona crolla a terra: controlla, chiama il 112, comprimi il torace al ritmo giusto e usa il DAE."}
+  - {titolo: "Chiamata al 112", url: "/giochi/chiamata-112/", img: "sfondi/piazza.jpg", testo: "Rispondi alle domande dell'operatore, di' dove sei e segui le istruzioni fino all'arrivo dei soccorsi."}
+  - {titolo: "In ambulanza", url: "/giochi/in-ambulanza/", img: "sfondi/strada.jpg", testo: "Un turno da volontario: controlla il mezzo, organizza i servizi e porta a termine il turno con sicurezza, puntualità e cura delle persone."}
+  - {titolo: "Le opere di misericordia", url: "/giochi/opere-di-misericordia/", img: "sfondi/mercato.jpg", testo: "Incontri persone in un paese dei Castelli Romani e scegli come aiutarle, con le quattordici opere di misericordia."}

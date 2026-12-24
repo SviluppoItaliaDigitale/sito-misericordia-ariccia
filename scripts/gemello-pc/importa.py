@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""Porta sul sito della Misericordia i giochi del sito della Protezione Civile di Genzano (stesso autore, CC BY-NC-SA 4.0)
+e li tiene aggiornati: si rilancia a ogni cambiamento dell'originale e dà sempre lo stesso risultato.
+Gli adattamenti stanno in personalizzazioni.json, testata.html, piede.html, barra-basso.html e misericordia.css: mai a mano
+nei file importati, elencati in ELENCO.txt. Uso: importa.py PERCORSO_REPO_PC [--controlla]
+     importa.py --integri   controlla che nessuno abbia cambiato a mano un file importato"""
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+QUI = Path(__file__).resolve().parent
+REPO = QUI.parents[1]
+DST = REPO / "static/giochi"
+ELENCO = QUI / "ELENCO.txt"
+
+
+def impronta(dati: bytes) -> str:
+    return hashlib.sha256(dati).hexdigest()[:16]
+
+
+def elenco():
+    return dict(reversed(riga.split("  ", 1)) for riga in ELENCO.read_text().splitlines()) if ELENCO.exists() else {}
+
+
+if "--integri" in sys.argv:
+    guasti = [r for r, h in elenco().items() if not (DST / r).exists() or impronta((DST / r).read_bytes()) != h]
+    for r in guasti:
+        print(f"::error::static/giochi/{r} è importato dalla Protezione Civile e non si cambia a mano: vedi scripts/gemello-pc/LEGGIMI.md")
+    print("✅ giochi importati integri" if not guasti else f"❌ {len(guasti)} file cambiati a mano")
+    sys.exit(1 if guasti else 0)
+PC = Path(sys.argv[1]).resolve()
+CONTROLLA = "--controlla" in sys.argv
+TEMA = PC / "themes/flavour-pcgenzano/static"
+PC_URL = "https://www.protezionecivilegenzano.it"
+QUI_URL = "https://www.misericordia-ariccia.it"
+CFG = json.loads((QUI / "personalizzazioni.json").read_text(encoding="utf-8"))
+# Pagine che esistono anche qui; le altre pagine interne diventano link al sito della Protezione Civile.
+PAGINE = {"/": "/", "/formazione/": "/bambini-e-scuole/", "/lim/": "/lim/", "/numeri-utili/": "/numeri-utili/", "/accessibilita/": "/accessibilita/",
+          "/privacy/": "/privacy/", "/diventa-volontario/": "/diventa-volontario/", "/assistente/": "/strumenti/a-chi-rivolgersi/", "/contatti/": "/contatti/"}
+SEZIONI = {p.name for p in (PC / "content").iterdir() if p.is_dir()} | {p.stem for p in (PC / "content").glob("*.md")} | {"formazione", "cerca", "quizpc", "formazionepc", "abili-a-proteggere"}
+COLORI = [("#003366", "#003F85"), ("#001f42", "#002B5C"), ("#001a33", "#002B5C"), ("#002147", "#002B5C"), ("#ffbe2e", "#FCEB0C"), ("#E5A13A", "#FCEB0C"), ("#8a5300", "#a89800"), ("#f0b456", "#fff34d"), ("0,51,102", "0,63,133"), ("0, 51, 102", "0, 63, 133")]
+TESTO = {".html", ".js", ".css", ".json", ".svg", ".md", ".txt"}
+
+
+def escluso(rel: str) -> bool:
+    return any(rel == e or rel.startswith(e + "/") for e in CFG["esclusi"])
+
+
+def sorgenti():
+    """(file originale, percorso sotto static/giochi)"""
+    for cartella in ("assets", "infanzia", "primaria", "ragazzi"):
+        for f in sorted((PC / "static/giochi" / cartella).rglob("*")):
+            rel = f.relative_to(PC / "static/giochi").as_posix()
+            if f.is_file() and not escluso(rel) and "/prove/" not in rel:
+                yield f, rel
+    comuni = [(PC / "static/app-shared", "app-shared", "*"), (PC / "static/pittogrammi/iso7010", "pittogrammi/iso7010", "*"), (PC / "static/pittogrammi/arasaac", "pittogrammi/arasaac", "*"),
+              (PC / "static/vendor/bootstrap-icons", "vendor/bootstrap-icons", "*"), (PC / "static/vendor/bootstrap-italia/css", "vendor/bootstrap-italia/css", "*.css"),
+              (PC / "static/vendor/bootstrap-italia/js", "vendor/bootstrap-italia/js", "*bundle.min.js"), (PC / "static/vendor/bootstrap-italia/svg", "vendor/bootstrap-italia/svg", "*"),
+              (TEMA / "fonts/opendyslexic", "fonts/opendyslexic", "*")]
+    for base, dst, schema in comuni:
+        if not base.is_dir():
+            raise SystemExit(f"manca {base}: il sito della Protezione Civile ha spostato una cartella")
+        for f in sorted(base.rglob(schema)):
+            if f.is_file():
+                yield f, f"comune/{dst}/{f.relative_to(base).as_posix()}"
+    for n in ("css/custom.css", "css/a11y-toolbar.css", "js/a11y-toolbar.js", "js/copy-attribution.js"):
+        yield TEMA / n, "comune/" + n
+
+
+def pagina(m):
+    ap, seg, resto = m.group(1), m.group(2), m.group(3)
+    intero = f"/{seg}{resto}"
+    if intero in PAGINE:
+        return ap + PAGINE[intero]
+    if seg == "giochi":
+        parti = intero.removeprefix("/giochi/")
+        return ap + (PC_URL + intero if escluso(parti.strip("/")) else intero)
+    return ap + PC_URL + intero if seg in SEZIONI else m.group(0)
+
+
+def cambia(t, coppie, dove, obbligo):
+    for da, a in coppie:
+        nuovo = re.sub(da[3:], a, t, flags=re.S) if da.startswith("re:") else t.replace(da, a)
+        if obbligo and nuovo == t:
+            raise SystemExit(f"❌ {dove}: non trovo più «{da[:90]}». L'originale è cambiato: rileggere e aggiornare personalizzazioni.json")
+        t = nuovo
+    return t
+
+
+def js_testo(nome):
+    return json.dumps(re.sub(r">\n<", "><", (QUI / nome).read_text(encoding="utf-8").strip()).replace("\n", " "), ensure_ascii=False)
+
+
+def cornice(t):
+    """site-chrome.js: testata, piè di pagina e barra della Misericordia, niente statistiche; il resto (comandi, SOS, accessibilità) è dell'originale."""
+    for var, nome in (("HEADER_HTML", "testata.html"), ("FOOTER_HTML", "piede.html"), ("BOTTOMNAV_HTML", "barra-basso.html")):
+        t, n = re.subn(r"var " + var + r" =\n.*?;\n(?=\n)", lambda _: f"var {var} = @@{nome}@@;\n", t, count=1, flags=re.S)
+        if n != 1:
+            raise SystemExit(f"❌ site-chrome.js: non trovo {var}")
+    t, n = re.subn(r"\n  // Statistiche anonime.*?\n  }\n(?=\}\)\(\);)", "\n", t, flags=re.S)
+    if n != 1:
+        raise SystemExit("❌ site-chrome.js: non trovo il blocco delle statistiche")
+    return t
+
+
+def veste(t, f, rel):
+    """Copertina come ambiente del gioco; negli indici per età, una vetrina con le copertine al posto delle icone."""
+    cartella = "/giochi/" + Path(rel).parent.as_posix()
+    if (f.parent / "img/copertina.jpg").exists():
+        classe, sfondo = "mis-gioco", f"{cartella}/img/copertina.jpg"
+        t = t.replace("</body>", '  <script src="/giochi/comune/js/veste.js"></script>\n</body>', 1)
+    elif rel in CFG["vetrina"]:
+        primo, titolo = CFG["vetrina"][rel]
+        classe, sfondo = "mis-vetrina", f"{cartella}/{primo}/img/copertina.jpg"
+        if not (f.parent / primo / "img/copertina.jpg").exists():
+            raise SystemExit(f"❌ {rel}: il gioco in primo piano «{primo}» non c'è più")
+        t = re.sub(r'(<p class="lead">.*?</p>)', lambda m: m.group(1) + f'\n        <a class="mis-primo" href="{primo}/index.html"><i class="bi bi-play-fill" aria-hidden="true"></i>&nbsp;{titolo}</a>', t, count=1, flags=re.S)
+        t, n = re.subn(r'(<a href="([a-z0-9-]+)/index\.html" class="gioco-card">\s*)<div class="gioco-card-icon[^>]*>.*?</div>',
+                       r'\1<div class="mis-scheda-img"><img src="\2/img/copertina.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>', t, flags=re.S)
+        if n < 5:
+            raise SystemExit(f"❌ {rel}: non riconosco più le schede dei giochi")
+    else:
+        return t
+    t = re.sub(r"<body([^>]*)class=\"", rf'<body\1style="--copertina:url({sfondo})" class="{classe} ', t, count=1)
+    return t if classe in t else t.replace("<body", f'<body style="--copertina:url({sfondo})" class="{classe}"', 1)
+
+
+def converti(f, rel):
+    if f.suffix not in TESTO:
+        return f.read_bytes(), []
+    t = f.read_text(encoding="utf-8")
+    if "/vendor/" in rel or "/pittogrammi/" in rel:
+        if rel.endswith("bootstrap-italia.min.css"):
+            t = re.sub(r"/\*# sourceMappingURL=.*?\*/", "", t)
+            t = re.sub(r"@font-face\{[^{}]*url\([\"']?data:[^{}]*\}", "", t)  # icone del lettore video: la CSP non ammette caratteri incorporati, i giochi non le usano
+        return t.encode(), []
+    if rel == "comune/app-shared/site-chrome.js":
+        t = cornice(t)
+    t = cambia(t, CFG["file"].get(rel, []), rel, True)
+    t = cambia(t, CFG["ovunque"], rel, False)
+    t = re.sub(r"(['\"`(=]\s*|url\(\s*)/(vendor|css|js|fonts|app-shared|pittogrammi)/", r"\1/giochi/comune/\2/", t)
+    t = re.sub(r"/images/favicon\.(ico|png)", "/img/favicon-32.png", t).replace('type="image/x-icon"', 'type="image/png"')
+    t = t.replace(f"var SITE_URL = '{PC_URL}'", "var SITE_URL = ''")
+    t = re.sub(re.escape(PC_URL) + r"(/[a-z0-9-]+/)", r"\1", t)
+    t = t.replace(f"{PC_URL}/'", "/'")
+    t = re.sub(r"(['\"`])/([a-z0-9-]*)((?:/[^'\"`\s<>]*)?)(?=['\"`#?])", pagina, t)
+    t = re.sub(r'((?:rel="canonical" href|property="og:url" content)=")/', rf"\1{QUI_URL}/", t)
+    t = t.replace("pcgenzano", "misariccia")
+    for da, a in COLORI:
+        t = re.sub(re.escape(da), a, t, flags=re.I)
+    t = re.sub(r"@@([a-z-]+\.html)@@", lambda m: js_testo(m.group(1)), t)
+    extra = []
+    if f.suffix == ".html":
+        # niente diciture sull'origine delle immagini (Alessandro, 24/12/2026)
+        t = re.sub(r'\s*<(p|figcaption) class="[^"]*didascalia[^"]*"[^>]*>\s*Immagin[ei] illustrativ[^<]*</\1>', "", t)
+        # schede dei giochi non importati
+        for e in CFG["esclusi"]:
+            n = e.split("/")[-1]
+            t = re.sub(r'\s*<div class="col-[^"]*">\s*<a href="(?:/giochi/)?(?:' + re.escape(e) + "|" + re.escape(n) + r')/(?:index\.html)?" class="gioco-card">.*?</a>\s*</div>', "", t, flags=re.S)
+        # la CSP del sito non ammette script dentro la pagina: ognuno diventa un file
+        def fuori(m):
+            attr, corpo = m.group(1), m.group(2)
+            if "src=" in attr or ("type=" in attr and not re.search(r'type="(module|text/javascript)"', attr)) or not corpo.strip():
+                return m.group(0)
+            nome = f"{f.stem}-script{len(extra) + 1}.js"
+            extra.append((str(Path(rel).with_name(nome)), corpo.strip("\n").encode() + b"\n"))
+            return f'<script{attr} src="{nome}?v={hashlib.sha256(corpo.encode()).hexdigest()[:10]}"></script>'
+        t = re.sub(r"<script([^>]*)>(.*?)</script>", fuori, t, flags=re.S)
+        t = veste(t, f, rel)
+        t = t.replace("</head>", '  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">\n</head>', 1)
+    return t.encode(), extra
+
+
+def main():
+    esito = {}
+    for f, rel in sorgenti():
+        dati, extra = converti(f, rel)
+        esito[rel] = dati
+        esito.update(extra)
+    residui = [f"{r}: {m.group(0)}" for r, d in esito.items() if Path(r).suffix in {'.html', '.js'} and not r.startswith('comune/vendor')
+               for m in re.finditer(r'[^\n]{0,40}(?:[Gg]ruppo [Cc]omunale|FE\.?PI\.?VOL|E10435833|362600)[^\n]{0,40}', d.decode())]
+    if residui:
+        raise SystemExit("❌ resta l'identità della Protezione Civile, serve una personalizzazione:\n  " + "\n  ".join(residui[:15]))
+    fontm = "montserrat-latin.woff2"
+    esito["comune/css/misericordia.css"] = (QUI / "misericordia.css").read_text(encoding="utf-8").replace("@MONTSERRAT@", fontm).encode()
+    esito["comune/js/veste.js"] = (QUI / "veste.js").read_bytes()
+    usati = set()
+    for (rel, coppie) in CFG["file"].items():
+        if rel not in esito:
+            raise SystemExit(f"❌ personalizzazioni.json: il file {rel} non esiste più nell'originale")
+        usati.add(rel)
+    prima = set(elenco())
+    propri = [r for r in esito if r not in prima and (DST / r).exists()]
+    if propri:
+        raise SystemExit(f"❌ sovrascriverei file del sito non importati da qui: {propri[:5]}")
+    cambiati = [r for r, d in esito.items() if not (DST / r).exists() or (DST / r).read_bytes() != d]
+    tolti = sorted(prima - set(esito))
+    print(f"{len(esito)} file: {len(cambiati)} da aggiornare, {len(tolti)} da togliere")
+    if CONTROLLA:
+        for r in (cambiati + tolti)[:20]:
+            print("  ", r)
+        sys.exit(1 if cambiati or tolti else 0)
+    for r in cambiati:
+        (DST / r).parent.mkdir(parents=True, exist_ok=True)
+        (DST / r).write_bytes(esito[r])
+    for r in tolti:
+        (DST / r).unlink(missing_ok=True)
+    ELENCO.write_text("".join(f"{impronta(d)}  {r}\n" for r, d in sorted(esito.items())))
+
+
+main()

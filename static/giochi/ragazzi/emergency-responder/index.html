@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soccorritore in emergenza — Giochi Ragazzi</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/ragazzi/emergency-responder/">
+  <meta name="description" content="Avventura narrativa: terremoto nella notte ai Colli Albani. Ogni scelta ha conseguenze, finali multipli.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="/giochi/assets/css/giochi.css">
+  <link rel="stylesheet" href="/giochi/ragazzi/assets/ragazzi.css">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <style>
+    body.rag-body { background: linear-gradient(180deg, #0a1a2f 0%, #1a2e4a 100%); color: #dce5f0; min-height: 100vh; }
+    .scene-box {
+      background: rgba(255,255,255,0.06); border-radius: 12px; padding: 1.5rem;
+      border-left: 4px solid var(--rag-arancio); margin-bottom: 1rem;
+      font-size: 1.05rem; line-height: 1.6;
+    }
+    .scene-box p { color: #e8edf3; }
+    .choice-btn {
+      display: block; width: 100%; text-align: left;
+      background: rgba(255,255,255,0.08); color: #fff;
+      border: 2px solid rgba(255,255,255,0.2);
+      padding: .9rem 1.1rem; border-radius: 8px; margin-bottom: .6rem;
+      cursor: pointer; font-weight: 500; transition: all .2s;
+    }
+    .choice-btn:hover, .choice-btn:focus {
+      background: var(--rag-arancio); color: var(--rag-blu); border-color: var(--rag-arancio);
+    }
+    .choice-btn:focus-visible { outline: 3px solid #FCEB0C; outline-offset: 2px; }
+    .choice-btn:disabled { cursor: default; opacity: .55; background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.2); }
+    .choice-btn.scelta-tua, .choice-btn.scelta-tua:disabled { opacity: 1; background: rgba(255,190,46,0.22); border-color: var(--rag-arancio); }
+    .choice-fb .btn { min-height: 44px; }
+    .choice-fb {
+      background: rgba(255,190,46,0.14); border-left: 4px solid var(--rag-arancio);
+      color: #fff; padding: .8rem 1rem; border-radius: 8px; margin-top: .4rem;
+    }
+    .choice-fb p { margin: 0 0 .6rem; }
+    .stats {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      background: rgba(0,0,0,0.3); padding: .7rem 1rem; border-radius: 8px;
+      margin-bottom: 1rem; font-size: .9rem;
+    }
+    .stats span { display: flex; align-items: center; gap: .3rem; }
+    .rag-panel {
+      background: rgba(255,255,255,0.05); color: #dce5f0;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .rag-panel h2, .rag-panel h3 { color: #fff; }
+    .breadcrumb, .breadcrumb-item a { color: #b6c2d1; }
+    .app-page-hero { background: transparent; }
+    .app-page-hero h1, .app-page-hero .lead { color: #fff; }
+  </style>
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/ragazzi/emergency-responder/img/copertina.jpg)" class="mis-gioco rag-body vg" data-coach-game="emergency-responder">
+  <main id="main-content" tabindex="-1">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi della Sicurezza</a></li>
+            <li class="breadcrumb-item"><a href="../index.html">Ragazzi</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Soccorritore in emergenza</li>
+          </ol>
+        </nav>
+        <h1>Soccorritore in emergenza</h1>
+        <p class="lead">Terremoto nella notte ai Colli Albani. Ogni scelta conta.</p>
+      </div>
+    </div>
+
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+          <div id="intro" class="rag-panel p-4">
+            <div class="vg-copertina">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <p class="vg-cop-titolo">Soccorritore in emergenza</p>
+              <p class="vg-cop-sotto">Terremoto nella notte ai Colli Albani. Ogni scelta conta.</p>
+              <button id="start" class="btn vg-cop-btn"><i class="bi bi-play-fill me-1"></i> Rispondo alla chiamata</button>
+              </div>
+            </div>
+            <h2>03:42 del mattino</h2>
+            <p>Una scossa di magnitudo 4.8 ha svegliato i Castelli Romani. Sei un giovane volontario di Protezione Civile. Il tuo telefono suona: la sala operativa ti sta chiamando.</p>
+            <p class="small">Ogni scelta influenzerà persone, sicurezza e tempo. Gioca con attenzione: non ci sono risposte scontate.</p>
+            
+          </div>
+
+          <div id="game" class="hide">
+            <div class="stats">
+              <span><i class="bi bi-heart-fill text-danger"></i> Sicurezza: <strong id="st-sicurezza">10</strong></span>
+              <span><i class="bi bi-people-fill text-info"></i> Persone aiutate: <strong id="st-aiutate">0</strong></span>
+              <span><i class="bi bi-clock text-warning"></i> Tempo: <strong id="st-tempo">03:42</strong></span>
+            </div>
+            <div id="scene" class="scene-box"></div>
+            <div id="choices"></div>
+          </div>
+
+          <div id="end" class="rag-panel p-4 hide">
+            <h2 id="end-title">Fine turno</h2>
+            <p id="end-text" class="lead"></p>
+            <div class="stats">
+              <span><i class="bi bi-heart-fill text-danger"></i> Sicurezza finale: <strong id="end-sicurezza">0</strong></span>
+              <span><i class="bi bi-people-fill text-info"></i> Persone aiutate: <strong id="end-aiutate">0</strong></span>
+            </div>
+            <div class="attestato-inject my-3"></div>
+            <div class="d-flex flex-wrap gap-2">
+              <button id="restart" class="btn btn-warning"><i class="bi bi-arrow-repeat me-1"></i> Nuova avventura</button>
+              <a href="../index.html" class="btn btn-outline-light"><i class="bi bi-arrow-left me-1"></i> Torna ai giochi</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="index-script1.js?v=29595405f6"></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

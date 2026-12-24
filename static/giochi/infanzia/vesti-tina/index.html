@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lo Zaino di Tina — Giochi Piccoli Esploratori</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/infanzia/vesti-tina/">
+  <meta name="description" content="Tocca le cose giuste da mettere nello zaino dell'emergenza. 10 round in livelli. Gioco per bambini dai 3 ai 6 anni.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="/giochi/assets/css/giochi.css">
+  <link rel="stylesheet" href="/giochi/infanzia/assets/infanzia.css">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/tts-bambini.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <style>
+    .zaino-wrap { display:flex; justify-content:center; margin-bottom: 1rem; }
+    .zaino-wrap svg { max-width: 200px; height:auto; }
+    .oggetti-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .75rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .oggetto-btn {
+      border: 4px solid #fff;
+      border-radius: 18px;
+      background: #fff;
+      padding: .6rem .4rem;
+      min-height: 140px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: .4rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(0,0,0,.15);
+      transition: transform .15s;
+    }
+    .oggetto-btn:hover, .oggetto-btn:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--inf-blu);
+      outline: none;
+    }
+    .oggetto-btn { min-width: 0; }
+    .oggetto-btn svg { width: 72px; height: 72px; max-width: 100%; }
+    /* Schermi strettissimi (320 px): niente scorrimento laterale (WCAG 1.4.10). */
+    @media (max-width: 360px) { .oggetti-grid { gap: .4rem; } .oggetto-btn { padding: .5rem .2rem; } .oggetto-btn svg { width: 56px; height: 56px; } }
+    .oggetto-nome {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--inf-testo);
+      text-align: center;
+      line-height: 1.15;
+    }
+    .oggetto-btn.giusto {
+      animation: vola-in-zaino .8s ease-out forwards;
+      pointer-events: none;
+    }
+    .oggetto-btn.sbagliato {
+      animation: shake-no .4s;
+      border-color: var(--inf-rosso);
+    }
+    @keyframes vola-in-zaino {
+      0% { transform: scale(1); opacity:1; }
+      60% { transform: scale(1.15) translateY(-60px); opacity:.7; }
+      100% { transform: scale(.2) translateY(-180px); opacity:0; }
+    }
+    @keyframes shake-no {
+      0%,100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .progress-bolli {
+      display:flex; justify-content:center; gap:.5rem; margin-bottom:.8rem;
+    }
+    .bollino {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 3px solid #cfd8e3; background: #fff;
+      display: inline-flex; align-items:center; justify-content:center;
+      color: #fff; font-weight: 800;
+    }
+    .bollino.on { background: var(--inf-verde); border-color: var(--inf-verde); }
+    @media (prefers-reduced-motion: reduce) {
+      .oggetto-btn.giusto { animation: none; opacity: 0; }
+      .oggetto-btn.sbagliato { animation: none; border-color: var(--inf-rosso); }
+    }
+    /* Con «Ferma le animazioni» l'oggetto messo nello zaino sparisce subito, come sopra. */
+    html.a11y-pause-anim .oggetto-btn.giusto, html.a11y-pause-animations .oggetto-btn.giusto { opacity: 0; }
+  </style>
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/infanzia/vesti-tina/img/copertina.jpg)" class="mis-gioco inf-body vg" data-coach-game="vesti-tina">
+  <main id="main-content" tabindex="-1" class="inf-main">
+    <nav aria-label="Percorso">
+      <a href="../index.html" class="inf-back"><i class="bi bi-arrow-left" aria-hidden="true"></i> Torna ai giochi</a>
+    </nav>
+            <div class="vg-copertina vg-bassa">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <h1 class="vg-cop-titolo">Lo Zaino di Tina</h1>
+              <p class="vg-cop-sotto">Tocca le cose <strong>giuste</strong> da mettere nello zaino dell'emergenza.</p>
+              </div>
+            </div>
+
+    <div class="inf-card">
+      <div class="zaino-wrap">
+        <!-- Zaino con Tina -->
+        <svg viewBox="0 0 220 220" role="img" aria-label="Zaino di Tina" focusable="false">
+          <ellipse cx="110" cy="205" rx="85" ry="7" fill="rgba(0,0,0,0.08)"/>
+          <!-- Spalline -->
+          <path d="M 60 60 Q 50 30 90 30" stroke="#2F5A25" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M 160 60 Q 170 30 130 30" stroke="#2F5A25" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <!-- Corpo zaino -->
+          <rect x="40" y="60" width="140" height="140" rx="22" fill="#4E8B3E" stroke="#2F5A25" stroke-width="3"/>
+          <!-- Tasca -->
+          <rect x="60" y="120" width="100" height="55" rx="12" fill="#3E7030" stroke="#2F5A25" stroke-width="2.5"/>
+          <circle cx="110" cy="147" r="6" fill="#F4B700" stroke="#2F5A25" stroke-width="2"/>
+          <!-- Testa Tina che spunta -->
+          <circle cx="110" cy="58" r="22" fill="#8ABF78" stroke="#2F5A25" stroke-width="2.5"/>
+          <circle cx="103" cy="55" r="3" fill="#17324D"/>
+          <circle cx="117" cy="55" r="3" fill="#17324D"/>
+          <path d="M 104 66 Q 110 70 116 66" stroke="#17324D" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Casco rosso -->
+          <path d="M 88 48 Q 110 32 132 48 L 132 52 L 88 52 Z" fill="#D9364F" stroke="#8B1F2E" stroke-width="2"/>
+          <!-- Croce bianca protezione civile -->
+          <rect x="100" y="155" width="20" height="6" fill="#fff"/>
+          <rect x="107" y="148" width="6" height="20" fill="#fff"/>
+        </svg>
+      </div>
+
+      <div class="text-center" style="margin-bottom:.5rem">
+        <span style="display:inline-block;background:#003F85;color:#fff;padding:.35rem .9rem;border-radius:999px;font-weight:800" id="level-badge">Livello 1 di 2</span>
+      </div>
+      <div class="progress-bolli" id="progress" aria-label="Oggetti messi nello zaino">
+        <span class="bollino">1</span>
+        <span class="bollino">2</span>
+        <span class="bollino">3</span>
+        <span class="bollino">4</span>
+        <span class="bollino">5</span>
+      </div>
+
+      <div id="round-label" class="text-center h5 mb-3" aria-live="polite">Tocca la cosa giusta!</div>
+      <div class="tts-bambini-wrap">
+        <button type="button" class="tts-bambini-btn" data-tts-target="#round-label" aria-label="Ascolta la domanda">Ascolta</button>
+      </div>
+
+      <div class="oggetti-grid" id="grid" role="group" aria-label="Oggetti da scegliere"></div>
+
+      <div id="feedback" class="text-center mt-3 h5" aria-live="polite" style="min-height:2rem;"></div>
+    </div>
+
+    <div id="level-up" class="inf-card hide">
+      <div style="text-align:center;padding:1.5rem 1rem;background:linear-gradient(135deg,#fff8d6,#ffe4b5);border:4px solid #F4B700;border-radius:22px;">
+        <div style="font-size:2.5rem;line-height:1;margin-bottom:.5rem">⭐⭐⭐</div>
+        <div style="color:#003F85;font-weight:800;font-size:1.6rem;margin-bottom:.3rem">Livello 1 superato!</div>
+        <p class="mb-3">Pronto per altri 5 oggetti più difficili?</p>
+        <button id="next-level" class="inf-big-btn" style="background:var(--inf-blu);"><i class="bi bi-arrow-right"></i> Livello 2</button>
+      </div>
+    </div>
+
+    <div id="end" class="inf-card inf-end hide">
+      <div class="bravi">Bravissimo!</div>
+      <p class="h5 mb-3">Lo zaino di Tina è completo, hai imparato 10 cose!</p>
+      <p class="text-muted small">Insieme a un grande, puoi preparare anche il tuo zaino di casa.</p>
+      <div class="attestato-inject my-3"></div>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <button id="restart" class="inf-big-btn" style="background:var(--inf-blu);"><i class="bi bi-arrow-repeat"></i> Ancora</button>
+        <a href="../index.html" class="inf-back"><i class="bi bi-arrow-left"></i> Altri giochi</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/infanzia/assets/infanzia.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="index-script1.js?v=2d3e7ccd19"></script>
+  <script src="/giochi/assets/js/tts-bambini.js" defer></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

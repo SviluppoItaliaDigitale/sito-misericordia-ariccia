@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Squadra antincendio — Giochi Ragazzi</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/ragazzi/brigata-anti-incendio/">
+  <meta name="description" content="Strategia a turni su boschi ispirati ai Castelli Romani: prepara il territorio, segnala al 112, informa i cittadini e supporta l'evacuazione. Ogni stagione ha una mappa e un meteo diversi.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="/giochi/assets/css/giochi.css">
+  <link rel="stylesheet" href="/giochi/ragazzi/assets/ragazzi.css">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/ragazzi/assets/esito-partita.css">
+  <link rel="stylesheet" href="gioco.css">
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/ragazzi/brigata-anti-incendio/img/copertina.jpg)" class="mis-gioco rag-body" data-coach-game="brigata-anti-incendio">
+
+  <!-- Simboli della mappa (disegnati a mano, stile carta topografica). Ogni
+       terreno ha un segno proprio, così nulla dipende dal solo colore. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Sfumature: luce dall'alto a sinistra, ombra in basso a destra -->
+      <linearGradient id="g-bosco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7aa64c"/><stop offset="1" stop-color="#4c7630"/></linearGradient>
+      <linearGradient id="g-prato" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd486"/><stop offset="1" stop-color="#d0ad4f"/></linearGradient>
+      <linearGradient id="g-coltivo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6d79a"/><stop offset="1" stop-color="#b4b673"/></linearGradient>
+      <linearGradient id="g-casa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfd9a6"/><stop offset="1" stop-color="#aebd7f"/></linearGradient>
+      <linearGradient id="g-borgo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6dcc4"/><stop offset="1" stop-color="#cbbd9c"/></linearGradient>
+      <linearGradient id="g-lago" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#4f93c4"/><stop offset="1" stop-color="#245c8c"/></linearGradient>
+      <linearGradient id="g-strada" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9cf9a"/><stop offset="1" stop-color="#a9b27a"/></linearGradient>
+      <linearGradient id="g-roccia" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9c2b2"/><stop offset="1" stop-color="#9d9483"/></linearGradient>
+      <linearGradient id="g-bruciato" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d3833"/><stop offset="1" stop-color="#1f1c19"/></linearGradient>
+      <radialGradient id="g-chioma" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#9bcf5e"/><stop offset=".55" stop-color="#4f8a2f"/><stop offset="1" stop-color="#2a5419"/></radialGradient>
+      <radialGradient id="g-ulivo" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#c3cf9a"/><stop offset=".6" stop-color="#7d8f58"/><stop offset="1" stop-color="#55643a"/></radialGradient>
+      <linearGradient id="g-tetto" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9673a"/><stop offset="1" stop-color="#99391b"/></linearGradient>
+      <linearGradient id="g-muro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf5e6"/><stop offset="1" stop-color="#dccfb2"/></linearGradient>
+      <radialGradient id="g-fiamma" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#fff3a8"/><stop offset=".35" stop-color="#ffb02e"/><stop offset=".75" stop-color="#f0521a"/><stop offset="1" stop-color="#b3260c"/></radialGradient>
+      <radialGradient id="g-bagliore" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#ffd166" stop-opacity=".95"/><stop offset=".6" stop-color="#ff7a2a" stop-opacity=".7"/><stop offset="1" stop-color="#b3260c" stop-opacity=".55"/></radialGradient>
+      <radialGradient id="g-ombra" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1d2a10" stop-opacity=".55"/><stop offset="1" stop-color="#1d2a10" stop-opacity="0"/></radialGradient>
+
+      <!-- Bosco: chiome tonde di castagno con luce e ombra (forma: grandi macchie rotonde) -->
+      <symbol id="t-bosco" viewBox="0 0 100 100">
+        <ellipse cx="32" cy="46" rx="24" ry="10" fill="url(#g-ombra)"/>
+        <ellipse cx="72" cy="38" rx="24" ry="10" fill="url(#g-ombra)"/>
+        <ellipse cx="52" cy="88" rx="24" ry="10" fill="url(#g-ombra)"/>
+        <circle cx="28" cy="30" r="19" fill="url(#g-chioma)" stroke="#24461a" stroke-width="1.5"/>
+        <circle cx="70" cy="22" r="18" fill="url(#g-chioma)" stroke="#24461a" stroke-width="1.5"/>
+        <circle cx="48" cy="70" r="21" fill="url(#g-chioma)" stroke="#24461a" stroke-width="1.5"/>
+        <circle cx="84" cy="66" r="13" fill="url(#g-chioma)" stroke="#24461a" stroke-width="1.5"/>
+        <g fill="#c8ec8f" opacity=".55"><circle cx="21" cy="23" r="5"/><circle cx="63" cy="15" r="5"/><circle cx="40" cy="62" r="6"/><circle cx="80" cy="61" r="3.5"/></g>
+      </symbol>
+      <!-- Prato e incolto secco: ciuffi d'erba fitti -->
+      <symbol id="t-prato" viewBox="0 0 100 100">
+        <g stroke="#9a7a1f" stroke-width="2.6" fill="none" stroke-linecap="round">
+          <path d="M12 30 l3 -10 l3 10 m-1 0 l5 -8 M36 22 l3 -9 l3 9"/>
+          <path d="M58 40 l4 -12 l4 12 m-1 0 l5 -9 M80 26 l3 -10 l3 10"/>
+          <path d="M20 62 l4 -12 l4 12 m-1 0 l5 -9 M46 58 l3 -9 l3 9"/>
+          <path d="M70 72 l4 -12 l4 12 m-1 0 l5 -9 M30 88 l3 -10 l3 10 m-1 0 l5 -8"/>
+          <path d="M88 52 l3 -9 l3 9 M8 84 l3 -8 l3 8 M56 90 l3 -9 l3 9"/>
+        </g>
+        <g stroke="#fff2c2" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8">
+          <path d="M15 30 l0 -8 M62 40 l0 -10 M24 62 l0 -10 M74 72 l0 -10 M33 88 l0 -8"/>
+        </g>
+      </symbol>
+      <!-- Oliveto: file regolari di piccole chiome argentate e solchi -->
+      <symbol id="t-coltivo" viewBox="0 0 100 100">
+        <g stroke="#8f9350" stroke-width="2" opacity=".7"><path d="M0 34 H100 M0 60 H100 M0 86 H100"/></g>
+        <g fill="url(#g-ombra)"><ellipse cx="22" cy="32" rx="11" ry="4"/><ellipse cx="50" cy="32" rx="11" ry="4"/><ellipse cx="78" cy="32" rx="11" ry="4"/><ellipse cx="22" cy="58" rx="11" ry="4"/><ellipse cx="50" cy="58" rx="11" ry="4"/><ellipse cx="78" cy="58" rx="11" ry="4"/><ellipse cx="22" cy="84" rx="11" ry="4"/><ellipse cx="50" cy="84" rx="11" ry="4"/><ellipse cx="78" cy="84" rx="11" ry="4"/></g>
+        <g fill="url(#g-ulivo)" stroke="#4a5732" stroke-width="1.2">
+          <circle cx="22" cy="24" r="8"/><circle cx="50" cy="24" r="8"/><circle cx="78" cy="24" r="8"/>
+          <circle cx="22" cy="50" r="8"/><circle cx="50" cy="50" r="8"/><circle cx="78" cy="50" r="8"/>
+          <circle cx="22" cy="76" r="8"/><circle cx="50" cy="76" r="8"/><circle cx="78" cy="76" r="8"/>
+        </g>
+      </symbol>
+      <!-- Casa isolata: tetto in tegole, muro chiaro, ombra a terra -->
+      <symbol id="t-casa" viewBox="0 0 100 100">
+        <ellipse cx="56" cy="84" rx="38" ry="8" fill="url(#g-ombra)"/>
+        <path d="M24 52 H76 V82 H24 Z" fill="url(#g-muro)" stroke="#5e3a26" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M16 54 L50 24 L84 54 Z" fill="url(#g-tetto)" stroke="#5e2a14" stroke-width="3" stroke-linejoin="round"/>
+        <g stroke="#7a2e12" stroke-width="1.6" opacity=".75"><path d="M28 44 H72 M37 36 H63 M44 30 H56"/><path d="M34 44 L31 54 M46 44 L45 54 M58 44 L59 54 M70 44 L73 54"/></g>
+        <rect x="44" y="62" width="12" height="20" rx="1.5" fill="#6b3d2a"/>
+        <rect x="29" y="60" width="9" height="9" fill="#8fb7d6" stroke="#5e3a26" stroke-width="2"/>
+        <rect x="62" y="60" width="9" height="9" fill="#8fb7d6" stroke="#5e3a26" stroke-width="2"/>
+      </symbol>
+      <!-- Borgo: case strette in salita e campanile -->
+      <symbol id="t-borgo" viewBox="0 0 100 100">
+        <ellipse cx="54" cy="88" rx="46" ry="8" fill="url(#g-ombra)"/>
+        <g stroke="#5e3a26" stroke-width="2.6" stroke-linejoin="round">
+          <path d="M6 60 H38 V86 H6 Z" fill="url(#g-muro)"/>
+          <path d="M44 48 H78 V86 H44 Z" fill="url(#g-muro)"/>
+          <path d="M80 64 H98 V86 H80 Z" fill="url(#g-muro)"/>
+          <path d="M60 14 H72 V48 H60 Z" fill="url(#g-muro)"/>
+        </g>
+        <g fill="url(#g-tetto)" stroke="#5e2a14" stroke-width="2.6" stroke-linejoin="round">
+          <path d="M2 62 L22 44 L42 62 Z"/><path d="M40 50 L61 30 L82 50 Z"/><path d="M78 66 L89 56 L100 66 Z"/><path d="M58 16 L66 6 L74 16 Z"/>
+        </g>
+        <g fill="#6b3d2a"><rect x="55" y="66" width="10" height="20"/><rect x="17" y="70" width="8" height="16"/><rect x="63" y="24" width="6" height="8"/></g>
+        <g fill="#8fb7d6" stroke="#5e3a26" stroke-width="1.6"><rect x="48" y="56" width="7" height="7"/><rect x="68" y="56" width="7" height="7"/><rect x="85" y="72" width="7" height="7"/></g>
+      </symbol>
+      <!-- Lago: increspature chiare -->
+      <symbol id="t-lago" viewBox="0 0 100 100">
+        <g stroke="#d7ecfa" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".7">
+          <path d="M12 30 q8 -6 16 0 t16 0"/>
+          <path d="M52 52 q8 -6 16 0 t16 0"/>
+          <path d="M8 74 q8 -6 16 0 t16 0 t16 0"/>
+        </g>
+      </symbol>
+      <!-- Roccia: massi sfaccettati, una faccia in luce e una in ombra -->
+      <symbol id="t-roccia" viewBox="0 0 100 100">
+        <ellipse cx="50" cy="86" rx="42" ry="8" fill="url(#g-ombra)"/>
+        <g stroke="#4f4a42" stroke-width="2.6" stroke-linejoin="round">
+          <path d="M10 76 L28 40 L44 52 L52 80 Z" fill="#8a8273"/>
+          <path d="M10 76 L28 40 L34 64 Z" fill="#e3ddd1"/>
+          <path d="M34 64 L28 40 L44 52 L52 80 Z" fill="#a69e8e"/>
+          <path d="M48 82 L64 30 L90 56 L84 84 Z" fill="#7d7566"/>
+          <path d="M48 82 L64 30 L66 62 Z" fill="#ece7dc"/>
+          <path d="M66 62 L64 30 L90 56 Z" fill="#b8b0a0"/>
+        </g>
+      </symbol>
+      <symbol id="f-fiamma" viewBox="0 0 100 100">
+        <path d="M50 8 C56 28 80 38 76 62 C74 80 62 92 50 92 C38 92 26 80 24 62 C22 48 34 42 38 26 C44 34 48 26 50 8 Z" fill="url(#g-fiamma) #d9480f" stroke="#6e1e05" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M50 44 C54 56 64 60 62 72 C60 82 55 86 50 86 C44 86 39 82 38 72 C37 62 46 58 50 44 Z" fill="#fff1a1"/>
+      </symbol>
+      <symbol id="s-persona" viewBox="0 0 100 100">
+        <circle cx="50" cy="28" r="15" fill="currentColor"/>
+        <path d="M22 88 C22 58 78 58 78 88 Z" fill="currentColor"/>
+      </symbol>
+
+      <!-- Sagome in piedi per la vista 3D: luce da sinistra, ombra a destra, base in basso al centro -->
+      <linearGradient id="g-tronco" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a32"/><stop offset="1" stop-color="#4a2c14"/></linearGradient>
+      <linearGradient id="g-lato-muro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cdb994"/><stop offset="1" stop-color="#a8946e"/></linearGradient>
+      <linearGradient id="g-falda" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4532a"/><stop offset="1" stop-color="#7e2c12"/></linearGradient>
+      <linearGradient id="g-sasso" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6e0d4"/><stop offset=".5" stop-color="#a9a090"/><stop offset="1" stop-color="#6c655a"/></linearGradient>
+      <symbol id="o-castagno" viewBox="0 0 100 100">
+        <ellipse cx="54" cy="94" rx="34" ry="6" fill="url(#g-ombra)"/>
+        <path d="M44 96 L46.5 62 L53.5 62 L56 96 Z" fill="url(#g-tronco)"/>
+        <g stroke="#1f3d15" stroke-width="1.6">
+          <circle cx="30" cy="52" r="19" fill="url(#g-chioma)"/>
+          <circle cx="70" cy="50" r="20" fill="url(#g-chioma)"/>
+          <circle cx="50" cy="34" r="27" fill="url(#g-chioma)"/>
+          <circle cx="52" cy="58" r="17" fill="url(#g-chioma)"/>
+        </g>
+        <g fill="#d2f09c" opacity=".55"><circle cx="40" cy="22" r="7"/><circle cx="22" cy="46" r="4.5"/><circle cx="60" cy="44" r="4"/></g>
+        <path d="M74 36 a22 22 0 0 1 -8 34" stroke="#173010" stroke-width="5" fill="none" opacity=".35" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="o-ulivo" viewBox="0 0 100 100">
+        <ellipse cx="54" cy="94" rx="34" ry="6" fill="url(#g-ombra)"/>
+        <path d="M45 96 C42 86 52 82 47 66 L55 66 C58 80 50 86 56 96 Z" fill="#6f5d49" stroke="#463829" stroke-width="1.5"/>
+        <g stroke="#3f4a2a" stroke-width="1.5" fill="url(#g-ulivo)">
+          <ellipse cx="30" cy="58" rx="20" ry="14"/>
+          <ellipse cx="70" cy="56" rx="21" ry="14"/>
+          <ellipse cx="50" cy="42" rx="30" ry="20"/>
+        </g>
+        <g fill="#e8eec8" opacity=".5"><ellipse cx="40" cy="34" rx="8" ry="4"/><ellipse cx="24" cy="54" rx="5" ry="3"/></g>
+      </symbol>
+      <symbol id="o-casa" viewBox="0 0 100 100">
+        <ellipse cx="56" cy="92" rx="42" ry="7" fill="url(#g-ombra)"/>
+        <path d="M62 54 L88 44 V82 L62 92 Z" fill="url(#g-lato-muro)" stroke="#5e3a26" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M14 92 V54 L38 30 L62 54 V92 Z" fill="url(#g-muro)" stroke="#5e3a26" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M38 30 L64 20 L90 46 L62 56 Z" fill="url(#g-falda)" stroke="#5e2a14" stroke-width="2.2" stroke-linejoin="round"/>
+        <g stroke="#5e2a14" stroke-width="1.3" opacity=".7"><path d="M44 36 L70 26 M50 42 L76 32 M56 48 L82 38"/></g>
+        <path d="M10 56 L38 28 L64 56" fill="none" stroke="#8e3416" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="31" y="70" width="13" height="22" rx="1.5" fill="#6b3d2a"/>
+        <rect x="19" y="60" width="9" height="9" fill="#8fb7d6" stroke="#5e3a26" stroke-width="1.8"/>
+        <path d="M70 60 L80 56 V66 L70 70 Z" fill="#6f95b3" stroke="#5e3a26" stroke-width="1.8"/>
+      </symbol>
+      <symbol id="o-borgo" viewBox="0 0 100 100">
+        <ellipse cx="54" cy="93" rx="46" ry="7" fill="url(#g-ombra)"/>
+        <path d="M70 12 L78 9 V70 L70 74 Z" fill="url(#g-lato-muro)" stroke="#5e3a26" stroke-width="2"/>
+        <path d="M56 74 V12 H70 V74 Z" fill="url(#g-muro)" stroke="#5e3a26" stroke-width="2"/>
+        <path d="M54 13 L63 2 L72 13 Z M63 2 L79 9 L72 13 Z" fill="url(#g-falda)" stroke="#5e2a14" stroke-width="1.8" stroke-linejoin="round"/>
+        <rect x="60" y="20" width="6" height="9" fill="#5b3a26"/>
+        <path d="M40 58 L54 52 V88 L40 94 Z" fill="url(#g-lato-muro)" stroke="#5e3a26" stroke-width="2"/>
+        <path d="M4 94 V58 L22 40 L40 58 V94 Z" fill="url(#g-muro)" stroke="#5e3a26" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M22 40 L36 34 L56 52 L40 58 Z" fill="url(#g-falda)" stroke="#5e2a14" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M1 60 L22 38 L43 60" fill="none" stroke="#8e3416" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M84 66 L98 60 V88 L84 94 Z" fill="url(#g-lato-muro)" stroke="#5e3a26" stroke-width="2"/>
+        <path d="M50 94 V66 L67 50 L84 66 V94 Z" fill="url(#g-muro)" stroke="#5e3a26" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M67 50 L81 44 L98 60 L84 66 Z" fill="url(#g-falda)" stroke="#5e2a14" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M47 68 L67 48 L87 68" fill="none" stroke="#8e3416" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="16" y="76" width="11" height="18" fill="#6b3d2a"/>
+        <rect x="62" y="78" width="10" height="16" fill="#6b3d2a"/>
+        <g fill="#8fb7d6" stroke="#5e3a26" stroke-width="1.5"><rect x="9" y="64" width="7" height="7"/><rect x="28" y="64" width="7" height="7"/><rect x="54" y="72" width="6" height="6"/><rect x="74" y="72" width="6" height="6"/></g>
+      </symbol>
+      <symbol id="o-roccia" viewBox="0 0 100 100">
+        <ellipse cx="54" cy="92" rx="42" ry="7" fill="url(#g-ombra)"/>
+        <g stroke="#4a453e" stroke-width="2.2" stroke-linejoin="round">
+          <path d="M8 92 L20 58 L44 40 L52 70 L46 94 Z" fill="#e2dccf"/>
+          <path d="M44 40 L66 48 L60 92 L46 94 L52 70 Z" fill="#a39b8a"/>
+          <path d="M52 94 L62 62 L80 54 L94 92 Z" fill="#c9c1b1"/>
+          <path d="M80 54 L94 92 L72 94 Z" fill="#7a7264"/>
+        </g>
+        <path d="M22 62 L40 48" stroke="#fff" stroke-width="2" opacity=".6"/>
+      </symbol>
+      <symbol id="o-tronchi" viewBox="0 0 100 100">
+        <ellipse cx="52" cy="92" rx="38" ry="6" fill="#111" opacity=".35"/>
+        <path d="M22 94 L24 46 L28 40 L31 48 L34 42 L36 94 Z" fill="#2a221c" stroke="#120e0b" stroke-width="2"/>
+        <path d="M58 94 L60 58 L64 52 L68 60 L72 54 L74 94 Z" fill="#2a221c" stroke="#120e0b" stroke-width="2"/>
+        <path d="M24 60 L34 58 M61 70 L72 68" stroke="#5a4a3e" stroke-width="2"/>
+      </symbol>
+      <symbol id="o-distaccamento" viewBox="0 0 100 100">
+        <ellipse cx="56" cy="92" rx="42" ry="7" fill="url(#g-ombra)"/>
+        <path d="M66 44 L90 36 V82 L66 92 Z" fill="#d3ccbf" stroke="#7a1f19" stroke-width="2.2"/>
+        <path d="M10 92 V44 H66 V92 Z" fill="#fff" stroke="#7a1f19" stroke-width="2.2"/>
+        <path d="M6 46 L22 26 H76 L94 36 L70 46 Z" fill="#b3261e" stroke="#6e1712" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M6 46 H70" stroke="#6e1712" stroke-width="2.2"/>
+        <text x="38" y="84" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="36" fill="#b3261e">D</text>
+      </symbol>
+      <symbol id="o-vedetta" viewBox="0 0 100 100">
+        <ellipse cx="52" cy="94" rx="26" ry="5" fill="url(#g-ombra)"/>
+        <g stroke="#3d2c16" stroke-width="4" stroke-linecap="round"><path d="M32 96 L42 40 M68 96 L58 40 M36 74 H64 M40 56 H60"/></g>
+        <path d="M62 24 L72 20 V40 L62 44 Z" fill="#b8a27a" stroke="#3d2c16" stroke-width="2"/>
+        <path d="M32 44 V24 H62 V44 Z" fill="#f3e7cc" stroke="#3d2c16" stroke-width="2"/>
+        <path d="M38 30 H56 V36 H38 Z" fill="#3d2c16"/>
+        <path d="M28 24 L46 10 L74 18 L64 24 Z" fill="#7a5a2e" stroke="#3d2c16" stroke-width="2" stroke-linejoin="round"/>
+      </symbol>
+      <!-- Escursionista: sagoma senza mani, con zaino -->
+      <symbol id="o-escursionista" viewBox="0 0 100 100">
+        <ellipse cx="50" cy="95" rx="20" ry="4" fill="url(#g-ombra)"/>
+        <circle cx="50" cy="18" r="11" fill="currentColor"/>
+        <path d="M36 34 Q50 26 64 34 L62 64 H38 Z" fill="currentColor"/>
+        <path d="M62 36 L74 40 L72 62 L62 62 Z" fill="currentColor" opacity=".7"/>
+        <path d="M40 62 L38 94 H48 L50 70 L52 94 H62 L60 62 Z" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main id="main-content" tabindex="-1">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi della Sicurezza</a></li>
+            <li class="breadcrumb-item"><a href="../index.html">Ragazzi</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Squadra antincendio</li>
+          </ol>
+        </nav>
+        <h1>Squadra antincendio</h1>
+        <p class="lead">Una stagione a rischio su boschi ispirati ai Castelli Romani: prepara il territorio, segnala, informa i cittadini, supporta l'evacuazione.</p>
+      </div>
+    </div>
+
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-12">
+
+          <!-- Schermata iniziale -->
+          <div id="intro" class="rag-panel bai-intro">
+            <figure class="bai-copertina">
+              <img src="img/copertina.jpg" width="1280" height="714" alt="Illustrazione: un lago di origine vulcanica tra boschi, oliveti e un borgo, visto dall'alto nella luce calda d'estate." loading="eager" decoding="async">
+            </figure>
+            <div class="bai-fascia">
+              <h2>Riunione prima della stagione</h2>
+            </div>
+            <p>Sei un <strong>volontario antincendio boschivo e di protezione civile</strong> di un comune immaginario: lavori con il Comune e con la sala operativa regionale (SOUP). Intorno a te ci sono boschi di castagni, oliveti, un lago di origine vulcanica e case sparse. La stagione dura <strong>12 giorni</strong>.</p>
+            <ul class="bai-elenco">
+              <li><strong>Prima della stagione</strong> hai alcune azioni per pulire, aprire viali tagliafuoco, preparare punti d'acqua e posti di avvistamento, proteggere le case, informare la popolazione.</li>
+              <li><strong>Durante la stagione</strong> ogni giorno hai 4 punti azione da spendere tra: avvistare, segnalare al 112, informare i cittadini, supportare l'evacuazione, bonificare (controllare che le zone spente non riprendano fuoco).</li>
+              <li>Il fuoco si muove con <strong>vento, pendenza, vegetazione secca e caldo</strong>. Cambiano ogni stagione la mappa, il meteo, gli inneschi e gli imprevisti.</li>
+            </ul>
+            <div class="alert alert-info bai-nota" role="note">
+              <strong>Chi spegne?</strong> Non tu. Lo spegnimento spetta ai Vigili del Fuoco e alle squadre antincendio boschivo formate, coordinate dalla Regione. Un cittadino segnala e si allontana: a te tocca prevenire, avvistare, dare l'allarme e aiutare a mettere al sicuro le persone. L'evacuazione la può ordinare il sindaco, autorità locale di protezione civile, con un provvedimento urgente e sulla base del piano comunale; i volontari informano, accompagnano e aiutano.
+            </div>
+            <p class="small text-muted">La mappa e i numeri sono inventati per giocare. I fatti su ruoli, numeri di emergenza, divieti e vincoli vengono da fonti ufficiali (elenco in fondo alla pagina).</p>
+            <p class="small">Gioco semplificato: non sostituisce la formazione dei volontari né le indicazioni delle autorità. Se vedi fumo o fiamme nella realtà, chiama subito il 112 e allontanati.</p>
+            <fieldset class="bai-modi">
+              <legend>Come vuoi giocare?</legend>
+              <p class="mb-2">Libera: puoi sbagliare e scopri alla fine che cosa è successo. Con aiuto: nessuna sconfitta, ti spiego subito il perché.</p>
+              <div class="bai-modi-scelte">
+                <label class="bai-modo"><input type="radio" name="bai-modo" value="libera"> <span><strong>Libera</strong></span></label>
+                <label class="bai-modo"><input type="radio" name="bai-modo" value="aiuto" checked> <span><strong>Con aiuto</strong></span></label>
+              </div>
+              <p class="small mb-0 mt-2">Se giochi con un bambino sotto gli 11 anni, scegli «Con aiuto».</p>
+            </fieldset>
+            <p class="bai-avviso">È una simulazione: puoi sbagliare e vedere che cosa succede, senza scene forti. Se hai vissuto un lutto o un evento difficile, puoi scegliere «Con aiuto».</p>
+            <button id="start" class="btn btn-primary btn-lg bai-avvio" type="button"><i class="bi bi-map me-1" aria-hidden="true"></i> Apri la mappa</button>
+          </div>
+
+          <!-- Partita -->
+          <div id="game" class="hide">
+            <p id="bai-annuncio" class="visually-hidden" role="status" aria-live="polite"></p>
+
+            <div class="bai-barra-modo">
+              <div class="bai-modo-gioco" role="group" aria-label="Modalità di gioco">
+                <span class="small">Modalità:</span>
+                <button type="button" class="btn btn-outline-primary bai-bt bai-bt-modo" data-modo="libera" aria-pressed="true">Libera</button>
+                <button type="button" class="btn btn-outline-primary bai-bt bai-bt-modo" data-modo="aiuto" aria-pressed="false">Con aiuto</button>
+              </div>
+              <details class="bai-aiuto">
+                <summary><i class="bi bi-question-circle me-1" aria-hidden="true"></i>Aiuto e regole</summary>
+                <div class="bai-aiuto-corpo">
+                  <p><strong>Chi fa che cosa.</strong> Lo spegnimento è dei Vigili del Fuoco e delle squadre antincendio boschivo formate, coordinate dalla sala operativa regionale. Il volontario avvista, segnala al 112, informa i cittadini, aiuta chi deve allontanarsi e prepara il territorio. L'evacuazione, se serve, la può ordinare il sindaco; i volontari informano, accompagnano e aiutano.</p>
+                  <p><strong>Le azioni della stagione.</strong> «Segnala al 112» su un incendio avvistato; «Informa i cittadini» avvisa case, borghi ed escursionisti entro 2 caselle; «Supporta l'evacuazione» si usa dopo l'avviso; «Segnala alla sala operativa dove ci sono case e persone»; pattuglia, rifornimento delle vasche e bonifica.</p>
+                  <p><strong>Quando la stagione si ferma.</strong> In modalità Libera la stagione si ferma se il fuoco arriva dove ci sono persone non ancora al sicuro, ma solo se c'è stato almeno un giorno intero per avvisarle (regola di gioco). Le decisioni con i cittadini si possono lasciare aperte: se nessuno risponde, a fine giornata succede ciò che succede senza nessun intervento.</p>
+                </div>
+              </details>
+            </div>
+
+            <section class="rag-panel bai-hud" aria-label="Situazione della giornata">
+              <div class="bai-hud-riga">
+                <div class="bai-hud-voce">
+                  <span class="bai-hud-etichetta">Giornata</span>
+                  <strong id="h-giorno">Preparazione</strong>
+                </div>
+                <div class="bai-hud-voce">
+                  <span class="bai-hud-etichetta">Azioni</span>
+                  <strong id="h-azioni">0</strong>
+                  <span id="h-gettoni" class="bai-gettoni" aria-hidden="true"></span>
+                </div>
+                <div class="bai-hud-voce bai-hud-vento">
+                  <svg id="h-freccia" viewBox="0 0 40 40" width="64" height="64" aria-hidden="true" focusable="false">
+                    <circle cx="20" cy="20" r="19" fill="#0a2747" stroke="#ffd43b" stroke-width="1.2"/>
+                    <circle cx="20" cy="20" r="15.5" fill="#fff" stroke="#9fb4c9" stroke-width="1"/>
+                    <g stroke="#17324d" stroke-width="1.2" stroke-linecap="round"><path d="M20 32.6 V35.2 M4.8 20 H7.4 M32.6 20 H35.2"/></g>
+                    <g stroke="#9fb4c9" stroke-width=".9" stroke-linecap="round"><path d="M9.3 9.3 L10.8 10.8 M30.7 9.3 L29.2 10.8 M9.3 30.7 L10.8 29.2 M30.7 30.7 L29.2 29.2"/></g>
+                    <text x="20" y="10.2" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="4.6" fill="#17324d">N</text>
+                    <g class="bai-ago">
+                      <path id="h-freccia-segno" d="M20 12.5 V29 M14 23 L20 30.5 L26 23" fill="none" stroke="#b3261e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                    <circle cx="20" cy="20" r="1.8" fill="#17324d"/>
+                  </svg>
+                  <div>
+                    <span class="bai-hud-etichetta">Vento</span>
+                    <strong id="h-vento">—</strong>
+                  </div>
+                </div>
+                <div class="bai-hud-voce">
+                  <span class="bai-hud-etichetta">Pericolosità</span>
+                  <strong id="h-peric">—</strong>
+                </div>
+                <div class="bai-hud-voce bai-hud-largo">
+                  <span class="bai-hud-etichetta" id="h-prev-et">Previsione</span>
+                  <strong id="h-prev">—</strong>
+                </div>
+              </div>
+              <p id="h-cond" class="small mb-0 mt-2"></p>
+            </section>
+
+            <div class="bai-schema">
+              <section class="rag-panel bai-mappa-box" aria-labelledby="t-mappa">
+                <div class="bai-mappa-testa">
+                  <h2 id="t-mappa" class="h5 mb-0">Mappa</h2>
+                  <div class="bai-zoom" role="group" aria-label="Zoom della mappa">
+                    <button type="button" id="z-meno" class="btn btn-outline-primary bai-bt" aria-label="Riduci la mappa">−</button>
+                    <button type="button" id="z-reset" class="btn btn-outline-primary bai-bt" aria-label="Zoom predefinito"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
+                    <button type="button" id="z-piu" class="btn btn-outline-primary bai-bt" aria-label="Ingrandisci la mappa">+</button>
+                  </div>
+                  <button type="button" id="z-vista" class="btn btn-outline-primary bai-bt bai-bt-vista hide" aria-pressed="true"><i class="bi bi-box me-1" aria-hidden="true"></i>Vista 3D</button>
+                </div>
+                <p class="small mb-2" id="m-aiuto">Tocca una casella, poi scegli l'azione nel pannello. Con la tastiera: frecce per spostarti, Invio per scegliere.</p>
+                <div id="bai-stop" class="bai-stop hide" role="status" tabindex="-1"></div>
+                <div class="bai-cornice">
+                  <div id="mappa-contenitore" class="bai-mappa-scroll" tabindex="-1">
+                    <div id="mappa" role="grid" aria-labelledby="t-mappa" aria-describedby="m-aiuto"></div>
+                  </div>
+                </div>
+                <details class="bai-legenda mt-2">
+                  <summary>Legenda dei simboli</summary>
+                  <ul id="legenda" class="bai-legenda-lista"></ul>
+                </details>
+              </section>
+
+              <aside class="rag-panel bai-pannello" aria-label="Pannello delle azioni">
+                <section id="bai-aiuto-stop" class="bai-aiuto-stop hide" aria-labelledby="aiuto-stop-titolo" tabindex="-1"></section>
+                <section id="carta" class="bai-carta hide" aria-labelledby="carta-titolo" tabindex="-1"></section>
+
+                <section aria-labelledby="sel-titolo">
+                  <h2 id="sel-titolo" class="h5">Casella scelta</h2>
+                  <p id="sel-descr" class="small">Nessuna casella scelta.</p>
+                  <div id="azioni" class="bai-azioni" role="group" aria-label="Azioni disponibili"></div>
+                </section>
+
+                <div class="bai-globali">
+                  <button id="b-campagna" type="button" class="btn btn-outline-primary bai-bt-largo hide"><i class="bi bi-megaphone me-1" aria-hidden="true"></i> Campagna informativa (2 azioni)</button>
+                  <button id="b-annulla" type="button" class="btn btn-outline-secondary bai-bt-largo hide"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i> Annulla l'ultima azione</button>
+                  <button id="b-avanti" type="button" class="btn btn-primary bai-bt-largo"><i class="bi bi-play-fill me-1" aria-hidden="true"></i> <span id="b-avanti-testo">Inizia la stagione</span></button>
+                </div>
+
+                <section aria-labelledby="t-stato" class="bai-stato">
+                  <h2 id="t-stato" class="h6">Stato</h2>
+                  <ul id="stato" class="bai-stato-lista"></ul>
+                </section>
+
+                <section aria-labelledby="t-cronaca">
+                  <h2 id="t-cronaca" class="h6">Cronaca</h2>
+                  <ol id="cronaca" class="bai-cronaca" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Cronaca della stagione"></ol>
+                </section>
+              </aside>
+            </div>
+          </div>
+
+          <!-- Fine stagione -->
+          <div id="end" class="rag-panel hide">
+            <div id="end-esito"></div>
+          </div>
+
+          <section class="rag-panel" aria-labelledby="t-fonti">
+            <h2 id="t-fonti" class="h5">Fonti dei fatti mostrati nel gioco</h2>
+            <details>
+              <summary>Elenco delle fonti (lette il 16/12/2026, aggiornate il 17/12/2026)</summary>
+              <ul class="small mt-2">
+                <li>Legge 21 novembre 2000, n. 353, «Legge-quadro in materia di incendi boschivi», <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-11-21;353" rel="noopener">testo vigente su Normattiva</a>: articoli 1, 3, 4, 7 e 10 (importi delle sanzioni fissati dal decreto-legge 8 settembre 2021, n. 120, art. 5).</li>
+                <li>Dipartimento della Protezione Civile, <a href="https://www.protezionecivile.gov.it/it/approfondimento/in-caso-di-incendio-boschivo/" rel="noopener">In caso di incendio boschivo</a>.</li>
+                <li>Dipartimento della Protezione Civile, <a href="https://iononrischio.protezionecivile.gov.it/it/preparati/incendi-boschivi/cosa-sapere/" rel="noopener">Io non rischio, «Incendi boschivi: cosa sapere»</a> e <a href="https://iononrischio.protezionecivile.gov.it/it/preparati/incendi-boschivi/cosa-fare/" rel="noopener">«cosa fare»</a>.</li>
+                <li>Decreto legislativo 2 gennaio 2018, n. 1 (Codice della protezione civile), <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2018-01-02;1" rel="noopener">testo vigente su Normattiva</a>: artt. 3 e 12.</li>
+                <li>Regione Lazio, regolamento regionale 18 aprile 2005, n. 7, <a href="https://regione.lazio.it/regolamenti-regionali-testo-coordinato/regolamento-regionale-18-aprile-2005-n-7/22052026" rel="noopener">testo coordinato</a>: artt. 90-93 (uso del fuoco nei periodi a rischio).</li>
+                <li>Regione Lazio, <a href="https://comunicazione.regione.lazio.it/112/" rel="noopener">Numero unico di emergenza 112</a>.</li>
+                <li>Regione Lazio, notizia «Presentata la Campagna Antincendio Boschivo 2026» (28/07/2026).</li>
+              </ul>
+              <p class="small mb-0">Il dettaglio con articolo, pagina e data di lettura è nel file <a href="FONTI.md">FONTI.md</a>.</p>
+            </details>
+          </section>
+
+          <section class="rag-panel" aria-labelledby="t-docenti">
+            <h2 id="t-docenti" class="h6">Nota per i docenti</h2>
+            <p class="small mb-0">In classe, per gruppi giovani o sensibili, si usa «Con aiuto»; nessuno è obbligato a partecipare.</p>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="dati.js"></script>
+  <script src="motore.js"></script>
+  <script src="/giochi/ragazzi/assets/esito-partita.js"></script>
+  <script src="gioco.js"></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

@@ -1,0 +1,1054 @@
+/* ============================================================
+   STRUMENTI DI ACCESSIBILITÀ — Toolbar utente
+   FAB in basso a sinistra + dialog modale con preferenze.
+   Le classi `.a11y-*-on-html` vengono applicate da JS su <html>
+   per attivare le varie preferenze di lettura.
+   ============================================================ */
+
+/* ── FAB (Floating Action Button) ── */
+.a11y-fab {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--pc-primary, #003F85);
+  color: #fff;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  cursor: pointer;
+  z-index: 1040;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.a11y-fab:hover,
+.a11y-fab:focus-visible {
+  background: var(--pc-primary-dark, #00244d);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+.a11y-fab:focus-visible {
+  outline: 3px solid #ff6600;
+  outline-offset: 3px;
+}
+
+/* Su mobile riduco un po' e abbasso da terra */
+@media (max-width: 575.98px) {
+  .a11y-fab {
+    bottom: 1.25rem;
+    left: 1.25rem;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+  }
+}
+
+/* ── Backdrop ── */
+.a11y-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1050;
+  animation: a11yFade 0.2s ease;
+}
+@keyframes a11yFade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── Dialog ── */
+.a11y-dialog {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-height: 90vh;
+  max-width: 480px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25);
+  z-index: 1060;
+  display: flex;
+  flex-direction: column;
+  animation: a11ySlideUp 0.25s ease;
+  color: #1a1a1a;
+}
+@keyframes a11ySlideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);   opacity: 1; }
+}
+
+@media (min-width: 576px) {
+  .a11y-dialog {
+    bottom: 1.5rem;
+    left: 1.5rem;
+    right: auto;
+    max-width: 460px;
+    border-radius: 16px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+  }
+}
+
+/* ── Header del dialog ── */
+.a11y-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(135deg, var(--pc-primary, #003F85), var(--pc-primary-dark, #00244d));
+  color: #fff;
+  border-radius: 16px 16px 0 0;
+  flex-shrink: 0;
+}
+.a11y-dialog-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  color: #fff;
+}
+.a11y-close {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.a11y-close:hover { background: rgba(255, 255, 255, 0.28); }
+.a11y-close:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* ── Body scrollable ── */
+.a11y-dialog-body {
+  padding: 1rem 1.25rem 0.5rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.a11y-intro {
+  font-size: 0.88rem;
+  color: #555;
+  background: #f4f7fb;
+  border-left: 3px solid var(--pc-primary, #003F85);
+  padding: 0.6rem 0.85rem;
+  border-radius: 6px;
+  margin-bottom: 1.25rem;
+  line-height: 1.4;
+}
+
+/* ── Sezione (fieldset) ── */
+.a11y-section {
+  border: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+}
+.a11y-section-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #555;
+  padding: 0;
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Controllo con label + segmented buttons ── */
+.a11y-control {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 0.6rem;
+}
+.a11y-control-label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 0.55rem;
+}
+.a11y-segments {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+  gap: 4px;
+  background: #e9ecef;
+  border-radius: 8px;
+  padding: 4px;
+}
+/* Variante stack: una colonna sola, etichette lunghe (es. "Per dislessia
+   (OpenDyslexic)"). Usata dal segmented Tipo carattere. */
+.a11y-segments-stack {
+  grid-template-columns: 1fr;
+}
+.a11y-seg {
+  background: transparent;
+  color: #1a1a1a;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  min-height: 38px;
+}
+.a11y-seg:hover { background: #fff; }
+.a11y-seg:focus-visible { outline: 2px solid var(--pc-primary, #003F85); outline-offset: 1px; }
+.a11y-seg[aria-pressed="true"] {
+  background: var(--pc-primary, #003F85);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* ── Toggle a riga intera ── */
+.a11y-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 0.9rem;
+  background: #f8f9fa;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+  transition: background 0.15s, border-color 0.15s;
+  text-align: left;
+}
+.a11y-toggle:hover { background: #eef2f7; }
+.a11y-toggle:focus-visible { outline: 3px solid #ff6600; outline-offset: 2px; }
+.a11y-toggle .a11y-toggle-text { flex: 1; }
+.a11y-toggle .a11y-toggle-state {
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #e9ecef;
+  color: #5c636a; /* 5,14:1 su #e9ecef (#6c757d dava 3,95:1) */
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  letter-spacing: 0.04em;
+}
+.a11y-toggle[aria-pressed="true"] {
+  background: #e8f5e9;
+  border-color: #2e7d32;
+  color: #1b5e20;
+}
+.a11y-toggle[aria-pressed="true"] .a11y-toggle-state {
+  background: #2e7d32;
+  color: #fff;
+}
+
+/* ── Link alla pagina /accessibilita/ ── */
+.a11y-link-page {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  background: #fff;
+  border: 2px solid var(--pc-primary, #003F85);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--pc-primary, #003F85);
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-top: 0.5rem;
+  transition: background 0.15s;
+}
+.a11y-link-page:hover { background: #e8f0fe; color: var(--pc-primary, #003F85); }
+.a11y-link-page:focus-visible { outline: 3px solid #ff6600; outline-offset: 2px; }
+
+/* ── Status (annunci aria-live) ── */
+.a11y-status {
+  font-size: 0.85rem;
+  color: #2e7d32;
+  min-height: 1.2em;
+  margin: 0.5rem 0;
+  font-weight: 600;
+}
+
+/* ── Footer dialog ── */
+.a11y-dialog-footer {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.85rem 1.25rem;
+  background: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+  border-radius: 0 0 16px 16px;
+  flex-shrink: 0;
+}
+@media (max-width: 575.98px) {
+  .a11y-dialog-footer { border-radius: 0; }
+}
+.a11y-btn {
+  flex: 1;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: 2px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+.a11y-btn:focus-visible { outline: 3px solid #ff6600; outline-offset: 2px; }
+.a11y-btn-primary { background: var(--pc-primary, #003F85); color: #fff; }
+.a11y-btn-primary:hover { background: var(--pc-primary-dark, #00244d); }
+.a11y-btn-secondary { background: #fff; color: var(--pc-primary, #003F85); border-color: var(--pc-primary, #003F85); }
+.a11y-btn-secondary:hover { background: #f4f7fb; }
+
+/* ── Stampa: nascondi tutto ── */
+@media print {
+  .a11y-fab, .a11y-backdrop, .a11y-dialog { display: none !important; }
+}
+
+/* ============================================================
+   PREFERENZE APPLICATE A <html>
+   Le classi sotto sono attivate da JS quando l'utente sceglie
+   una preferenza. Sono tutte scoped a `html.a11y-*` per non
+   sovrascrivere niente in modo accidentale.
+   ============================================================ */
+
+/* ── Dimensione testo (incrementa font-size base) ── */
+html.a11y-text-1 { font-size: 110%; }
+html.a11y-text-2 { font-size: 125%; }
+html.a11y-text-3 { font-size: 150%; }
+
+/* ── Allineamento testo nel corpo articoli + paragrafi ── */
+html.a11y-align-left .article-body p,
+html.a11y-align-left .article-body li,
+html.a11y-align-left main p,
+html.a11y-align-left main li { text-align: left !important; }
+html.a11y-align-justify .article-body p,
+html.a11y-align-justify .article-body li,
+html.a11y-align-justify main p,
+html.a11y-align-justify main li { text-align: justify !important; hyphens: auto; }
+
+/* ── Carattere ad alta leggibilità (system font, no dipendenze) ── */
+html.a11y-readable-font,
+html.a11y-readable-font body,
+html.a11y-readable-font p,
+html.a11y-readable-font li,
+html.a11y-readable-font h1,
+html.a11y-readable-font h2,
+html.a11y-readable-font h3,
+html.a11y-readable-font h4,
+html.a11y-readable-font h5,
+html.a11y-readable-font h6,
+html.a11y-readable-font a,
+html.a11y-readable-font button,
+html.a11y-readable-font input,
+html.a11y-readable-font textarea,
+html.a11y-readable-font select {
+  font-family: Verdana, Tahoma, "Trebuchet MS", "DejaVu Sans", sans-serif !important;
+}
+
+/* ── Carattere OpenDyslexic (self-hosted, SIL OFL 1.1) ──
+   Font scaricato da github.com/antijingoist/opendyslexic (release v0.91.12,
+   ottobre 2019). Licenza SIL Open Font License 1.1 — testo della licenza in
+   `themes/flavour-misariccia/static/fonts/opendyslexic/OFL.txt`, attribuzione
+   pubblica in /accessibilita/.
+   I 4 .woff2 (~115 KB ciascuno, ~460 KB totali) sono caricati `font-display:
+   swap` per non bloccare il rendering: l'utente vede prima Verdana e poi
+   OpenDyslexic si sostituisce quando arriva. */
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("/giochi/comune/fonts/opendyslexic/OpenDyslexic-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("/giochi/comune/fonts/opendyslexic/OpenDyslexic-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("/giochi/comune/fonts/opendyslexic/OpenDyslexic-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("/giochi/comune/fonts/opendyslexic/OpenDyslexic-Bold-Italic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* La classe `a11y-dyslexic-font` è applicata su <html> dal JS della toolbar
+   quando l'utente sceglie il carattere OpenDyslexic. È pensata come
+   *mutuamente esclusiva* con `a11y-readable-font`: il JS rimuove una
+   quando attiva l'altra (a partire da Sera 2, quando arriva l'UI segmented). */
+html.a11y-dyslexic-font,
+html.a11y-dyslexic-font body,
+html.a11y-dyslexic-font p,
+html.a11y-dyslexic-font li,
+html.a11y-dyslexic-font h1,
+html.a11y-dyslexic-font h2,
+html.a11y-dyslexic-font h3,
+html.a11y-dyslexic-font h4,
+html.a11y-dyslexic-font h5,
+html.a11y-dyslexic-font h6,
+html.a11y-dyslexic-font a,
+html.a11y-dyslexic-font button,
+html.a11y-dyslexic-font input,
+html.a11y-dyslexic-font textarea,
+html.a11y-dyslexic-font select {
+  font-family: "OpenDyslexic", Verdana, Tahoma, sans-serif !important;
+}
+
+/* ── Spaziatura ampia (WCAG 1.4.12 Text Spacing) ── */
+html.a11y-spacing main,
+html.a11y-spacing .article-body { line-height: 2 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }
+html.a11y-spacing main p,
+html.a11y-spacing .article-body p { margin-bottom: 2em !important; }
+
+/* ── Modalità lettura (Sera 2 + revisione "tutto il sito") ──
+   Macro-toggle che aggrega: sfondo crema #fdf6e3 + testo #1a1a1a
+   (contrast 14:1, abbondantemente sopra WCAG 1.4.6 AAA 7:1), max-width
+   65ch sul corpo articoli (riga di lettura ottimale ~60-75 caratteri,
+   AGID + Bringhurst), text-align left forzato, spaziatura aumentata.
+
+   SCOPE (revisione 12 maggio 2026): la crema si applica a `<body>`
+   globale, non più solo a `.article-body` / `.list-intro-content`.
+   Motivo: la homepage e le pagine di servizio (cartografia, contatti,
+   numeri-utili, ecc.) non hanno `.article-body`, quindi col vecchio
+   scope la modalità lettura era invisibile lì. Ora la crema riempie
+   tutta la pagina.
+
+   ELEMENTI ISTITUZIONALI CHE RESTANO COL LORO COLORE: hero (homepage
+   e pagine interne), banner di emergenza, barre dell'allerta,
+   intestazione, piè di pagina, badge e pulsanti pieni, finestre. Dal
+   16/10/2026 non è più affidato alla cascata naturale: le regole qui sotto
+   valgono solo dentro <main> ed escludono le zone con colori propri.
+   Queste "isole" mantengono l'identità di brand. Solo il fondo
+   pagina + le card/sezioni con bg trasparente o ereditato da body
+   diventano crema.
+
+   Il font è gestito separatamente da fontFamily: readingMode alza
+   'default' a 'readable' via JS, lascia 'dyslexic'.
+
+   I kit-calamita stampabili (cartelle static/formazione/kit-calamita-NOME)
+   NON sono toccati perché non caricano `a11y-toolbar.css` (HTML statici
+   fuori da Hugo, includono solo print.css proprio).
+   Attenzione: in questo commento c'era il percorso con l'asterisco seguito
+   dalla barra, che chiudeva il commento a metà; il testo rimasto si mangiava
+   la regola successiva (fino al 16/10/2026 era quella che rendeva crema il
+   body). Nei commenti CSS non scrivere asterisco e barra attaccati. */
+
+/* ── Colori delle modalità: zone con colori propri (16/10/2026) ──
+   Le modalità colorano testo, collegamenti e superfici con regole generali
+   (p, span, a, card…). Fino al 16/10/2026 le applicavano anche dentro le
+   zone che hanno sfondo e testo progettati insieme e già conformi: hero,
+   barre dell'allerta, etichette delle categorie, badge, pulsanti pieni,
+   intestazioni delle tabelle, riquadri a gradiente, mappe, dossier.
+   Risultato: testo nero o blu sul blu (fino a 1,04:1), giallo sul bianco
+   (1,07:1); axe contava oltre 18.000 errori di contrasto su 35 pagine.
+   Come funziona adesso:
+   - le regole generali valgono dentro <main> e nella barra degli
+     aggiornamenti: intestazione, piè di pagina, striscia dei cookie,
+     barra in basso, pulsanti flottanti e finestre restano nei loro colori;
+   - le zone con colori propri dentro <main> sono escluse con
+     :not(:where(…)), che non cambia la specificità. L'elenco è identico in
+     tutte le regole (le varianti aggiungono una voce in fondo): per
+     aggiungere un componente si sostituisce l'elenco ovunque con la stessa
+     modifica, e si prova con axe in tutte le modalità (manuale, parte 18);
+   - testo e collegamenti prendono il colore da --a11y-testo: il colore
+     dei collegamenti vale anche per ciò che contengono.
+   Se un browser non conosce :is() o :where() (prima del 2021) scarta
+   queste regole e il testo resta nei colori normali del sito, già
+   conformi. */
+
+/* ── Modalità lettura: colori ──
+   Crema su body, main e sulle card e sezioni dell'elenco; testo delle card
+   #1a1a1a (16:1 sulla crema), collegamenti #003F85 (11,6:1), testi grigi
+   #555b62 (6,4:1; il #6c757d del sito è 4,35:1 sulla crema). Con un
+   contrasto scelto nel pannello i colori li decide il contrasto: la
+   modalità lettura tiene solo l'impaginazione (più sotto). Fino al
+   16/10/2026 le due si sommavano e con «Invertito» il corpo dell'articolo
+   restava crema con il testo bianco. */
+html.a11y-reading-mode:not(.a11y-contrast-high, .a11y-contrast-invert, .a11y-contrast-yellow-black, .a11y-contrast-blue-cream) body,
+html.a11y-reading-mode:not(.a11y-contrast-high, .a11y-contrast-invert, .a11y-contrast-yellow-black, .a11y-contrast-blue-cream) main { background: #fdf6e3 !important; }
+html.a11y-reading-mode:not(.a11y-contrast-high, .a11y-contrast-invert, .a11y-contrast-yellow-black, .a11y-contrast-blue-cream) :is(
+  .servizi-section, .notizie-section, .card, .card-body, .quick-action-card, .card-servizio,
+  .card-notizia-hero, .card-notizia-small, .card-numero-utile, .card-rischio, .link-card,
+  .stat-hero-item, .bg-light, .bg-white
+):not(
+  :where(
+  .hero-section, .page-hero, .app-page-hero, .arena-hero, .emergency-banner,
+  [class*="allerta-bar"], [class*="avviso-meteo-bar"], [class*="incendi-bar"], [class*="badge"],
+  .notizia-categoria, .avatar, .cosa-non-fare-header, .tel-grande, .en-tel, .icona, .servizio-icon,
+  .quick-action-icon, .gioco-card-icon, [class*="fascia-icon"], .iscriviti-telegram-icon,
+  .filter-pill, .answered-selected, .list-group-item.correct, .list-group-item.incorrect,
+  .meteo-gz, .cruscotto-home-card, .cruscotto-home-monitor, .dossier-home-card,
+  .meteo-approfondisci-card, .ext-widget-placeholder, .article-toc-summary,
+  :is(.bg-primary, .bg-secondary, .bg-dark, .bg-danger, .bg-success, .bg-info, .bg-warning):not([class*="bg-opacity"]),
+  [style*="background"], thead, .btn-primary, .btn-secondary, .btn-success, .btn-danger,
+  .btn-warning, .btn-info, .btn-light, .btn-dark, .leaflet-container, .dossier, dialog, .modal,
+  .dropdown-menu, .cal-prev-ora, .mt-fase, .dossier-card__tag, .manuale-cover, .arena-card-ico,
+  .arena-card-stato, .storie-hero, .mappa-aree-filter, .btn, .av-testata, .av-invito, .av-io,
+  .av-scelta, .av-bot, .av-anteprima
+  ),
+  :where(
+  .hero-section, .page-hero, .app-page-hero, .arena-hero, .emergency-banner,
+  [class*="allerta-bar"], [class*="avviso-meteo-bar"], [class*="incendi-bar"], [class*="badge"],
+  .notizia-categoria, .avatar, .cosa-non-fare-header, .tel-grande, .en-tel, .icona, .servizio-icon,
+  .quick-action-icon, .gioco-card-icon, [class*="fascia-icon"], .iscriviti-telegram-icon,
+  .filter-pill, .answered-selected, .list-group-item.correct, .list-group-item.incorrect,
+  .meteo-gz, .cruscotto-home-card, .cruscotto-home-monitor, .dossier-home-card,
+  .meteo-approfondisci-card, .ext-widget-placeholder, .article-toc-summary,
+  :is(.bg-primary, .bg-secondary, .bg-dark, .bg-danger, .bg-success, .bg-info, .bg-warning):not([class*="bg-opacity"]),
+  [style*="background"], thead, .btn-primary, .btn-secondary, .btn-success, .btn-danger,
+  .btn-warning, .btn-info, .btn-light, .btn-dark, .leaflet-container, .dossier, dialog, .modal,
+  .dropdown-menu, .cal-prev-ora, .mt-fase, .dossier-card__tag, .manuale-cover, .arena-card-ico,
+  .arena-card-stato, .storie-hero, .mappa-aree-filter, .btn, .av-testata, .av-invito, .av-io,
+  .av-scelta, .av-bot, .av-anteprima
+  ) *
+) { background: #fdf6e3 !important; background-color: #fdf6e3 !important; }
+html.a11y-reading-mode:not(.a11y-contrast-high, .a11y-contrast-invert, .a11y-contrast-yellow-black, .a11y-contrast-blue-cream) :is(.article-body, .list-intro-content) { background: #fdf6e3 !important; color: #1a1a1a !important; }
+html.a11y-reading-mode:not(.a11y-contrast-high, .a11y-contrast-invert, .a11y-contrast-yellow-black, .a11y-contrast-blue-cream) :is(
+  .servizi-section, .notizie-section, .card, .quick-action-card, .card-servizio,
+  .card-numero-utile, .card-rischio, .link-card, .stat-hero-item
+) { --a11y-testo: #1a1a1a; }
+html.a11y-reading-mode:not(.a11y-contrast-high, .a11y-contrast-invert, .a11y-contrast-yellow-black, .a11y-contrast-blue-cream) :is(.servizi-section, .notizie-section, .card) a { --a11y-testo: #003F85; }
+html.a11y-reading-mode:not(.a11y-contrast-high, .a11y-contrast-invert, .a11y-contrast-yellow-black, .a11y-contrast-blue-cream) :is(
+  .notizia-data, .notizia-reading-time, .lang-section-title, .articolo-correlato-data,
+  .article-cover-credit, .mappa-punto-credit, .meteo-mappa figcaption, .dash-meta, .dash-aria-nota,
+  .dash-ems-data, .dash-ems-meta, .dash-ems-vuoto
+) { --a11y-testo: #555b62; }
+html.a11y-reading-mode:not(.a11y-contrast-high, .a11y-contrast-invert, .a11y-contrast-yellow-black, .a11y-contrast-blue-cream) :where(main, .utility-bar) :is(
+  .servizi-section, .notizie-section, .card, .quick-action-card, .card-servizio,
+  .card-numero-utile, .card-rischio, .link-card, .stat-hero-item, .servizi-section *,
+  .notizie-section *, .card *, .quick-action-card *, .card-servizio *, .card-numero-utile *,
+  .card-rischio *, .link-card *, .stat-hero-item *, .notizia-data, .notizia-reading-time,
+  .lang-section-title, .articolo-correlato-data, .article-cover-credit, .mappa-punto-credit,
+  .meteo-mappa figcaption, .dash-meta, .dash-aria-nota, .dash-ems-data, .dash-ems-meta,
+  .dash-ems-vuoto
+):not(i, svg, svg *):not(
+  :where(
+  .hero-section, .page-hero, .app-page-hero, .arena-hero, .emergency-banner,
+  [class*="allerta-bar"], [class*="avviso-meteo-bar"], [class*="incendi-bar"], [class*="badge"],
+  .notizia-categoria, .avatar, .cosa-non-fare-header, .tel-grande, .en-tel, .icona, .servizio-icon,
+  .quick-action-icon, .gioco-card-icon, [class*="fascia-icon"], .iscriviti-telegram-icon,
+  .filter-pill, .answered-selected, .list-group-item.correct, .list-group-item.incorrect,
+  .meteo-gz, .cruscotto-home-card, .cruscotto-home-monitor, .dossier-home-card,
+  .meteo-approfondisci-card, .ext-widget-placeholder, .article-toc-summary,
+  :is(.bg-primary, .bg-secondary, .bg-dark, .bg-danger, .bg-success, .bg-info, .bg-warning):not([class*="bg-opacity"]),
+  [style*="background"], thead, .btn-primary, .btn-secondary, .btn-success, .btn-danger,
+  .btn-warning, .btn-info, .btn-light, .btn-dark, .leaflet-container, .dossier, dialog, .modal,
+  .dropdown-menu, .cal-prev-ora, .mt-fase, .dossier-card__tag, .manuale-cover, .arena-card-ico,
+  .arena-card-stato, .storie-hero, .mappa-aree-filter, .btn, .av-testata, .av-invito, .av-io,
+  .av-scelta, .av-bot, .av-anteprima
+  ),
+  :where(
+  .hero-section, .page-hero, .app-page-hero, .arena-hero, .emergency-banner,
+  [class*="allerta-bar"], [class*="avviso-meteo-bar"], [class*="incendi-bar"], [class*="badge"],
+  .notizia-categoria, .avatar, .cosa-non-fare-header, .tel-grande, .en-tel, .icona, .servizio-icon,
+  .quick-action-icon, .gioco-card-icon, [class*="fascia-icon"], .iscriviti-telegram-icon,
+  .filter-pill, .answered-selected, .list-group-item.correct, .list-group-item.incorrect,
+  .meteo-gz, .cruscotto-home-card, .cruscotto-home-monitor, .dossier-home-card,
+  .meteo-approfondisci-card, .ext-widget-placeholder, .article-toc-summary,
+  :is(.bg-primary, .bg-secondary, .bg-dark, .bg-danger, .bg-success, .bg-info, .bg-warning):not([class*="bg-opacity"]),
+  [style*="background"], thead, .btn-primary, .btn-secondary, .btn-success, .btn-danger,
+  .btn-warning, .btn-info, .btn-light, .btn-dark, .leaflet-container, .dossier, dialog, .modal,
+  .dropdown-menu, .cal-prev-ora, .mt-fase, .dossier-card__tag, .manuale-cover, .arena-card-ico,
+  .arena-card-stato, .storie-hero, .mappa-aree-filter, .btn, .av-testata, .av-invito, .av-io,
+  .av-scelta, .av-bot, .av-anteprima
+  ) *
+) { color: var(--a11y-testo) !important; }
+
+/* ── Contrasto alto (nero su bianco) ── */
+html.a11y-contrast-high body,
+html.a11y-contrast-high main { background: #fff !important; color: #000 !important; }
+html.a11y-contrast-high { --a11y-testo: #000; }
+html.a11y-contrast-high a { --a11y-testo: #003a78; }
+html.a11y-contrast-high :is(.text-muted, .text-secondary) { --a11y-testo: #333; }
+html.a11y-contrast-high :where(main, .utility-bar) :is(
+  h1, h2, h3, h4, h5, h6, p, li, td, th, a, .text-muted, .text-secondary
+):not(
+  :where(
+  .hero-section, .page-hero, .app-page-hero, .arena-hero, .emergency-banner,
+  [class*="allerta-bar"], [class*="avviso-meteo-bar"], [class*="incendi-bar"], [class*="badge"],
+  .notizia-categoria, .avatar, .cosa-non-fare-header, .tel-grande, .en-tel, .icona, .servizio-icon,
+  .quick-action-icon, .gioco-card-icon, [class*="fascia-icon"], .iscriviti-telegram-icon,
+  .filter-pill, .answered-selected, .list-group-item.correct, .list-group-item.incorrect,
+  .meteo-gz, .cruscotto-home-card, .cruscotto-home-monitor, .dossier-home-card,
+  .meteo-approfondisci-card, .ext-widget-placeholder, .article-toc-summary,
+  :is(.bg-primary, .bg-secondary, .bg-dark, .bg-danger, .bg-success, .bg-info, .bg-warning):not([class*="bg-opacity"]),
+  [style*="background"], thead, .btn-primary, .btn-secondary, .btn-success, .btn-danger,
+  .btn-warning, .btn-info, .btn-light, .btn-dark, .leaflet-container, .dossier, dialog, .modal,
+  .dropdown-menu, .cal-prev-ora, .mt-fase, .dossier-card__tag, .manuale-cover, .arena-card-ico,
+  .arena-card-stato, .storie-hero, .mappa-aree-filter, .av-testata, .av-invito, .av-io, .av-scelta, .av-bot, .av-anteprima, .text-white
+  ),
+  :where(
+  .hero-section, .page-hero, .app-page-hero, .arena-hero, .emergency-banner,
+  [class*="allerta-bar"], [class*="avviso-meteo-bar"], [class*="incendi-bar"], [class*="badge"],
+  .notizia-categoria, .avatar, .cosa-non-fare-header, .tel-grande, .en-tel, .icona, .servizio-icon,
+  .quick-action-icon, .gioco-card-icon, [class*="fascia-icon"], .iscriviti-telegram-icon,
+  .filter-pill, .answered-selected, .list-group-item.correct, .list-group-item.incorrect,
+  .meteo-gz, .cruscotto-home-card, .cruscotto-home-monitor, .dossier-home-card,
+  .meteo-approfondisci-card, .ext-widget-placeholder, .article-toc-summary,
+  :is(.bg-primary, .bg-secondary, .bg-dark, .bg-danger, .bg-success, .bg-info, .bg-warning):not([class*="bg-opacity"]),
+  [style*="background"], thead, .btn-primary, .btn-secondary, .btn-success, .btn-danger,
+  .btn-warning, .btn-info, .btn-light, .btn-dark, .leaflet-container, .dossier, dialog, .modal,
+  .dropdown-menu, .cal-prev-ora, .mt-fase, .dossier-card__tag, .manuale-cover, .arena-card-ico,
+  .arena-card-stato, .storie-hero, .mappa-aree-filter, .av-testata, .av-invito, .av-io, .av-scelta, .av-bot, .av-anteprima, .text-white
+  ) *
+) { color: var(--a11y-testo) !important; }
+html.a11y-contrast-high :where(main, .utility-bar) a:not(.btn, [class*="card"], [style*="background"], .tel-grande, .en-tel, [class*="badge"], .notizia-categoria, .filter-pill):not(.dossier *, .leaflet-container *) { text-decoration: underline !important; }
+html.a11y-contrast-high :where(main, .utility-bar) :is(.card, .alert) { border: 2px solid #000 !important; }
+/* Lingua e velocità di lettura scelte: restano bianche sul loro fondo blu. */
+html.a11y-contrast-high :is(.facile-lang a[aria-current="page"], .tts-rate-option input:checked + span) { color: #fff !important; }
+
+/* ── Contrasto invertito (sfondo nero, testo bianco) ──
+   Card e superfici chiare diventano #1a1a1a insieme al loro testo, celle
+   e pulsanti compresi. Bianco su #1a1a1a 17:1, giallo #ffd54f 12,3:1. */
+html.a11y-contrast-invert,
+html.a11y-contrast-invert body,
+html.a11y-contrast-invert main { background: #000 !important; color: #fff !important; }
+html.a11y-contrast-invert .utility-bar { background: #1a1a1a !important; color: #fff !important; }
+html.a11y-contrast-invert { --a11y-testo: #fff; }
+html.a11y-contrast-invert a { --a11y-testo: #ffd54f; }
+html.a11y-contrast-invert :where(main, .utility-bar) :is(
+  h1, h2, h3, h4, h5, h6, p, li, td, th, span, strong, em, b, small, div, label, figcaption, dt,
+  dd, caption, summary, legend, blockquote, cite, time, address, abbr, q, code, a
+):not(
+  :where(
+  .hero-section, .page-hero, .app-page-hero, .arena-hero, .emergency-banner,
+  [class*="allerta-bar"], [class*="avviso-meteo-bar"], [class*="incendi-bar"], [class*="badge"],
+  .notizia-categoria, .avatar, .cosa-non-fare-header, .tel-grande, .en-tel, .icona, .servizio-icon,
+  .quick-action-icon, .gioco-card-icon, [class*="fascia-icon"], .iscriviti-telegram-icon,
+  .filter-pill, .answered-selected, .list-group-item.correct, .list-group-item.incorrect,
+  .meteo-gz, .cruscotto-home-card, .cruscotto-home-monitor, .dossier-home-card,
+  .meteo-approfondisci-card, .ext-widget-placeholder, .article-toc-summary,
+  :is(.bg-primary, .bg-secondary, .bg-dark, .bg-danger, .bg-success, .bg-info, .bg-warning):not([class*="bg-opacity"]),
+  [style*="background"], thead, .btn-primary, .btn-secondary, .btn-success, .btn-danger,
+  .btn-warning, .btn-info, .btn-light, .btn-dark, .leaflet-container, .dossier, dialog, .modal,
+  .dropdown-menu, .cal-prev-ora, .mt-fase, .dossier-card__tag, .manuale-cover, .arena-card-ico,
+  .arena-card-stato, .storie-hero, .mappa-aree-filter, .av-testata, .av-invito, .av-io, .av-scelta, .av-bot, .av-anteprima
+  ),
+  :where(
+  .hero-section, .page-hero, .app-page-hero, .arena-hero, .emergency-banner,
+  [class*="allerta-bar"], [class*="avviso-meteo-bar"], [class*="incendi-bar"], [class*="badge"],
+  .notizia-categoria, .avatar, .cosa-non-fare-header, .tel-grande, .en-tel, .icona, .servizio-icon,
+  .quick-action-icon, .gioco-card-icon, [class*="fascia-icon"], .iscriviti-telegram-icon,
+  .filter-pill, .answered-selected, .list-group-item.correct, .list-group-item.incorrect,
+  .meteo-gz, .cruscotto-home-card, .cruscotto-home-monitor, .dossier-home-card,
+  .meteo-approfondisci-card, .ext-widget-placeholder, .article-toc-summary,
+  :is(.bg-primary, .bg-secondary, .bg-dark, .bg-danger, .bg-success, .bg-info, .bg-warning):not([class*="bg-opacity"]),
+  [style*="background"], thead, .btn-primary, .btn-secondary, .btn-success, .btn-danger,
+  .btn-warning, .btn-info, .btn-light, .btn-dark, .leaflet-container, .dossier, dialog, .modal,
+  .dropdown-menu, .cal-prev-ora, .mt-fase, .dossier-card__tag, .manuale-cover, .arena-card-ico,
+  .arena-card-stato, .storie-hero, .mappa-aree-filter, .av-testata, .av-invito, .av-io, .av-scelta, .av-bot, .av-anteprima
+  ) *
+) { color: var(--a11y-testo) !important; }
+html.a11y-contrast-invert :where(main, .utility-bar) a:not(.btn, [class*="card"], [style*="background"], .tel-grande, .en-tel, [class*="badge"], .notizia-categoria, .filter-pill):not(.dossier *, .leaflet-container *) { text-decoration: underline !important; }
+html.a11y-contrast-invert :where(main, .utility-bar) :is(
+  .card, .alert, .servizi-section, .notizie-section, .card-body, .quick-action-card,
+  .card-servizio, .card-numero-utile, .card-rischio, .link-card, .stat-hero-item, .page-index,
+  .page-index-nav, .page-index-summary, .article-toc-body, .facile-blocco, .facile-lang a,
+  .en-card, .ms-card, .dossier-card, .scheda-card, .schede-indice-fascia, .schede-filtri, .cr-card,
+  .tts-rate, .tts-rate-option > span, .strumenti-articolo, .contatti-stampa, .cs-cifre, .cs-riuso, .cs-filtro, .reading-time, .archivio-mese-count,
+  .filter-bar, .video-correlati, .video-correlati-item, .articolo-correlato-card,
+  .articolo-nav-card, .article-body figure, .article-body blockquote, .meteo-confronto-nota,
+  .meteo-home-fonte, .versione-facile-banner, .cal-prev-mese, .cal-prev-file, .faq-item, .dash-kpi,
+  .dash-mag, .cosa-non-fare, .cosa-non-fare-body, .notifiche-allerta-card, .cruscotto-callout,
+  .manuale-infobox, .infobox-head, .iscriviti-telegram, .profili-rapidi-section,
+  .profili-rapidi-card, .arena-card, .arena-fascia-link, .arena-intro, .stato-nuovo,
+  .app-disclaimer, .fascia-card, .gloss-popover, .list-group-item, .risorsa-tipo, .lis-video-item,
+  .lis-toc-link, .lis-fonte-card, .lis-fonti, .pcg-podcast-iscriviti, .lab-form,
+  .crea-lezione-form, .mappa-aree-disclaimer, code, .app-card, .storia-card, .info-pedagogia,
+  .segnali-bufala, .intro-card, .quiz-container, .inf-card, .schede-indice-fascia a, .inf-back,
+  .abili-indice a, .abili-categoria, .color-legend, .storia-card .meta span, .lis-toc,
+  .pcg-timeline-card, .pcg-timeline-lezione, .bg-light,
+  .bg-white, tbody tr, tbody td, tbody th, tfoot td, button:not(.gloss-term)
+):not(
+  :where(
+  .hero-section, .page-hero, .app-page-hero, .arena-hero, .emergency-banner,
+  [class*="allerta-bar"], [class*="avviso-meteo-bar"], [class*="incendi-bar"], [class*="badge"],
+  .notizia-categoria, .avatar, .cosa-non-fare-header, .tel-grande, .en-tel, .icona, .servizio-icon,
+  .quick-action-icon, .gioco-card-icon, [class*="fascia-icon"], .iscriviti-telegram-icon,
+  .filter-pill, .answered-selected, .list-group-item.correct, .list-group-item.incorrect,
+  .meteo-gz, .cruscotto-home-card, .cruscotto-home-monitor, .dossier-home-card,
+  .meteo-approfondisci-card, .ext-widget-placeholder, .article-toc-summary,
+  :is(.bg-primary, .bg-secondary, .bg-dark, .bg-danger, .bg-success, .bg-info, .bg-warning):not([class*="bg-opacity"]),
+  [style*="background"], thead, .btn-primary, .btn-secondary, .btn-success, .btn-danger,
+  .btn-warning, .btn-info, .btn-light, .btn-dark, .leaflet-container, .dossier, dialog, .modal,
+  .dropdown-menu, .cal-prev-ora, .mt-fase, .dossier-card__tag, .manuale-cover, .arena-card-ico,
+  .arena-card-stato, .storie-hero, .mappa-aree-filter, .av-testata, .av-invito, .av-io, .av-scelta, .av-bot, .av-anteprima
+  ),
+  :where(
+  .hero-section, .page-hero, .app-page-hero, .arena-hero, .emergency-banner,
+  [class*="allerta-bar"], [class*="avviso-meteo-bar"], [class*="incendi-bar"], [class*="badge"],
+  .notizia-categoria, .avatar, .cosa-non-fare-header, .tel-grande, .en-tel, .icona, .servizio-icon,
+  .quick-action-icon, .gioco-card-icon, [class*="fascia-icon"], .iscriviti-telegram-icon,
+  .filter-pill, .answered-selected, .list-group-item.correct, .list-group-item.incorrect,
+  .meteo-gz, .cruscotto-home-card, .cruscotto-home-monitor, .dossier-home-card,
+  .meteo-approfondisci-card, .ext-widget-placeholder, .article-toc-summary,
+  :is(.bg-primary, .bg-secondary, .bg-dark, .bg-danger, .bg-success, .bg-info, .bg-warning):not([class*="bg-opacity"]),
+  [style*="background"], thead, .btn-primary, .btn-secondary, .btn-success, .btn-danger,
+  .btn-warning, .btn-info, .btn-light, .btn-dark, .leaflet-container, .dossier, dialog, .modal,
+  .dropdown-menu, .cal-prev-ora, .mt-fase, .dossier-card__tag, .manuale-cover, .arena-card-ico,
+  .arena-card-stato, .storie-hero, .mappa-aree-filter, .av-testata, .av-invito, .av-io, .av-scelta, .av-bot, .av-anteprima
+  ) *
+):not(.gi *) { background: #1a1a1a !important; color: #fff !important; box-shadow: none !important; }
+html.a11y-contrast-invert :where(main, .utility-bar) :is(.card, .alert, .servizi-section, .notizie-section, .card-body, .quick-action-card, .card-servizio, .card-numero-utile, .card-rischio, .link-card, .stat-hero-item) { border-color: #555 !important; }
+html.a11y-contrast-invert :where(main, .utility-bar) button:not(.gloss-term, .btn-primary, .btn-secondary, .btn-success, .btn-danger, .btn-warning, .btn-info, .btn-light, .btn-dark, .filter-pill, [style*="background"]):not(.gi *, .dossier *, .leaflet-container *, dialog *) { border: 2px solid #fff !important; }
+html.a11y-contrast-invert :where(main, .utility-bar) :is(
+  button[aria-pressed="true"], .page-index-nav a.active, .facile-lang a[aria-current="page"],
+  .tts-rate-option input:checked + span
+):not(.gi *, .dossier *) { background: #fff !important; color: #000 !important; border-color: #fff !important; }
+html.a11y-contrast-invert :is(.page-index-nav a:hover, .page-index-nav a:focus) { background: #333 !important; }
+html.a11y-contrast-invert mark { background: #ffd54f !important; color: #000 !important; }
+
+/* ── Contrasto Giallo su nero — Sera 3 (12 maggio 2026) ──
+   Stile "High Contrast Black" di Windows: sfondo nero, testo giallo
+   (#ffff00), link ciano (#00ffff). Contrast ratio giallo/nero = 19.6:1,
+   ciano/nero = 16.5:1 (entrambi WCAG AAA con larghissimo margine).
+   Niente `filter: invert(1)` (ribalterebbe immagini e logo). Card,
+   superfici chiare, campi e pulsanti diventano neri con testo giallo e
+   bordo giallo. Dal 16/10/2026 hero, intestazione, piè di pagina e
+   segnali tengono i loro colori. */
+html.a11y-contrast-yellow-black body,
+html.a11y-contrast-yellow-black main { background: #000 !important; color: #ffff00 !important; }
+html.a11y-contrast-yellow-black .utility-bar { background: #000 !important; color: #ffff00 !important; }
+html.a11y-contrast-yellow-black { --a11y-testo: #ffff00; }
+html.a11y-contrast-yellow-black a { --a11y-testo: #00ffff; }
+html.a11y-contrast-yellow-black :where(main, .utility-bar) :is(
+  h1, h2, h3, h4, h5, h6, p, li, td, th, span, strong, em, b, small, div, label, figcaption, dt,
+  dd, caption, summary, legend, blockquote, cite, time, address, abbr, q, code, a
+):not(
+  :where(
+  .hero-section, .page-hero, .app-page-hero, .arena-hero, .emergency-banner,
+  [class*="allerta-bar"], [class*="avviso-meteo-bar"], [class*="incendi-bar"], [class*="badge"],
+  .notizia-categoria, .avatar, .cosa-non-fare-header, .tel-grande, .en-tel, .icona, .servizio-icon,
+  .quick-action-icon, .gioco-card-icon, [class*="fascia-icon"], .iscriviti-telegram-icon,
+  .filter-pill, .answered-selected, .list-group-item.correct, .list-group-item.incorrect,
+  .meteo-gz, .cruscotto-home-card, .cruscotto-home-monitor, .dossier-home-card,
+  .meteo-approfondisci-card, .ext-widget-placeholder, .article-toc-summary,
+  :is(.bg-primary, .bg-secondary, .bg-dark, .bg-danger, .bg-success, .bg-info, .bg-warning):not([class*="bg-opacity"]),
+  [style*="background"], thead, .btn-primary, .btn-secondary, .btn-success, .btn-danger,
+  .btn-warning, .btn-info, .btn-light, .btn-dark, .leaflet-container, .dossier, dialog, .modal,
+  .dropdown-menu, .cal-prev-ora, .mt-fase, .dossier-card__tag, .manuale-cover, .arena-card-ico,
+  .arena-card-stato, .storie-hero, .mappa-aree-filter, .av-testata, .av-invito, .av-io, .av-scelta, .av-bot, .av-anteprima
+  ),
+  :where(
+  .hero-section, .page-hero, .app-page-hero, .arena-hero, .emergency-banner,
+  [class*="allerta-bar"], [class*="avviso-meteo-bar"], [class*="incendi-bar"], [class*="badge"],
+  .notizia-categoria, .avatar, .cosa-non-fare-header, .tel-grande, .en-tel, .icona, .servizio-icon,
+  .quick-action-icon, .gioco-card-icon, [class*="fascia-icon"], .iscriviti-telegram-icon,
+  .filter-pill, .answered-selected, .list-group-item.correct, .list-group-item.incorrect,
+  .meteo-gz, .cruscotto-home-card, .cruscotto-home-monitor, .dossier-home-card,
+  .meteo-approfondisci-card, .ext-widget-placeholder, .article-toc-summary,
+  :is(.bg-primary, .bg-secondary, .bg-dark, .bg-danger, .bg-success, .bg-info, .bg-warning):not([class*="bg-opacity"]),
+  [style*="background"], thead, .btn-primary, .btn-secondary, .btn-success, .btn-danger,
+  .btn-warning, .btn-info, .btn-light, .btn-dark, .leaflet-container, .dossier, dialog, .modal,
+  .dropdown-menu, .cal-prev-ora, .mt-fase, .dossier-card__tag, .manuale-cover, .arena-card-ico,
+  .arena-card-stato, .storie-hero, .mappa-aree-filter, .av-testata, .av-invito, .av-io, .av-scelta, .av-bot, .av-anteprima
+  ) *
+) { color: var(--a11y-testo) !important; }
+html.a11y-contrast-yellow-black :where(main, .utility-bar) a:not(.btn, [class*="card"], [style*="background"], .tel-grande, .en-tel, [class*="badge"], .notizia-categoria, .filter-pill):not(.dossier *, .leaflet-container *) { text-decoration: underline !important; }
+html.a11y-contrast-yellow-black :where(main, .utility-bar) :is(
+  .card, .alert, .servizi-section, .notizie-section, .card-body, .quick-action-card,
+  .card-servizio, .card-numero-utile, .card-rischio, .link-card, .stat-hero-item, .page-index,
+  .page-index-nav, .page-index-summary, .article-toc-body, .facile-blocco, .facile-lang a,
+  .en-card, .ms-card, .dossier-card, .scheda-card, .schede-indice-fascia, .schede-filtri, .cr-card,
+  .tts-rate, .tts-rate-option > span, .strumenti-articolo, .contatti-stampa, .cs-cifre, .cs-riuso, .cs-filtro, .reading-time, .archivio-mese-count,
+  .filter-bar, .video-correlati, .video-correlati-item, .articolo-correlato-card,
+  .articolo-nav-card, .article-body figure, .article-body blockquote, .meteo-confronto-nota,
+  .meteo-home-fonte, .versione-facile-banner, .cal-prev-mese, .cal-prev-file, .faq-item, .dash-kpi,
+  .dash-mag, .cosa-non-fare, .cosa-non-fare-body, .notifiche-allerta-card, .cruscotto-callout,
+  .manuale-infobox, .infobox-head, .iscriviti-telegram, .profili-rapidi-section,
+  .profili-rapidi-card, .arena-card, .arena-fascia-link, .arena-intro, .stato-nuovo,
+  .app-disclaimer, .fascia-card, .gloss-popover, .list-group-item, .risorsa-tipo, .lis-video-item,
+  .lis-toc-link, .lis-fonte-card, .lis-fonti, .pcg-podcast-iscriviti, .lab-form,
+  .crea-lezione-form, .mappa-aree-disclaimer, code, .app-card, .storia-card, .info-pedagogia,
+  .segnali-bufala, .intro-card, .quiz-container, .inf-card, .schede-indice-fascia a, .inf-back,
+  .abili-indice a, .abili-categoria, .color-legend, .storia-card .meta span, .lis-toc,
+  .pcg-timeline-card, .pcg-timeline-lezione, .bg-light,
+  .bg-white, tbody tr, tbody td, tbody th, tfoot td, input, textarea, select,
+  button:not(.gloss-term)
+):not(
+  :where(
+  .hero-section, .page-hero, .app-page-hero, .arena-hero, .emergency-banner,
+  [class*="allerta-bar"], [class*="avviso-meteo-bar"], [class*="incendi-bar"], [class*="badge"],
+  .notizia-categoria, .avatar, .cosa-non-fare-header, .tel-grande, .en-tel, .icona, .servizio-icon,
+  .quick-action-icon, .gioco-card-icon, [class*="fascia-icon"], .iscriviti-telegram-icon,
+  .filter-pill, .answered-selected, .list-group-item.correct, .list-group-item.incorrect,
+  .meteo-gz, .cruscotto-home-card, .cruscotto-home-monitor, .dossier-home-card,
+  .meteo-approfondisci-card, .ext-widget-placeholder, .article-toc-summary,
+  :is(.bg-primary, .bg-secondary, .bg-dark, .bg-danger, .bg-success, .bg-info, .bg-warning):not([class*="bg-opacity"]),
+  [style*="background"], thead, .btn-primary, .btn-secondary, .btn-success, .btn-danger,
+  .btn-warning, .btn-info, .btn-light, .btn-dark, .leaflet-container, .dossier, dialog, .modal,
+  .dropdown-menu, .cal-prev-ora, .mt-fase, .dossier-card__tag, .manuale-cover, .arena-card-ico,
+  .arena-card-stato, .storie-hero, .mappa-aree-filter, .av-testata, .av-invito, .av-io, .av-scelta, .av-bot, .av-anteprima
+  ),
+  :where(
+  .hero-section, .page-hero, .app-page-hero, .arena-hero, .emergency-banner,
+  [class*="allerta-bar"], [class*="avviso-meteo-bar"], [class*="incendi-bar"], [class*="badge"],
+  .notizia-categoria, .avatar, .cosa-non-fare-header, .tel-grande, .en-tel, .icona, .servizio-icon,
+  .quick-action-icon, .gioco-card-icon, [class*="fascia-icon"], .iscriviti-telegram-icon,
+  .filter-pill, .answered-selected, .list-group-item.correct, .list-group-item.incorrect,
+  .meteo-gz, .cruscotto-home-card, .cruscotto-home-monitor, .dossier-home-card,
+  .meteo-approfondisci-card, .ext-widget-placeholder, .article-toc-summary,
+  :is(.bg-primary, .bg-secondary, .bg-dark, .bg-danger, .bg-success, .bg-info, .bg-warning):not([class*="bg-opacity"]),
+  [style*="background"], thead, .btn-primary, .btn-secondary, .btn-success, .btn-danger,
+  .btn-warning, .btn-info, .btn-light, .btn-dark, .leaflet-container, .dossier, dialog, .modal,
+  .dropdown-menu, .cal-prev-ora, .mt-fase, .dossier-card__tag, .manuale-cover, .arena-card-ico,
+  .arena-card-stato, .storie-hero, .mappa-aree-filter, .av-testata, .av-invito, .av-io, .av-scelta, .av-bot, .av-anteprima
+  ) *
+):not(.gi *) { background: #000 !important; color: #ffff00 !important; box-shadow: none !important; }
+html.a11y-contrast-yellow-black :where(main, .utility-bar) :is(.card, .alert, .servizi-section, .notizie-section, .card-body, .quick-action-card, .card-servizio, .card-numero-utile, .card-rischio, .link-card, .stat-hero-item) { border-color: #ffff00 !important; }
+html.a11y-contrast-yellow-black :where(main, .utility-bar) :is(input, textarea, select, button:not(.gloss-term, .btn-primary, .btn-secondary, .btn-success, .btn-danger, .btn-warning, .btn-info, .btn-light, .btn-dark, .filter-pill, [style*="background"]):not(.gi *, .dossier *, .leaflet-container *, dialog *)) { border: 2px solid #ffff00 !important; }
+html.a11y-contrast-yellow-black :where(main, .utility-bar) :is(
+  button[aria-pressed="true"], .page-index-nav a.active, .facile-lang a[aria-current="page"],
+  .tts-rate-option input:checked + span
+):not(.gi *, .dossier *) { background: #ffff00 !important; color: #000 !important; border-color: #ffff00 !important; }
+html.a11y-contrast-yellow-black :is(.page-index-nav a:hover, .page-index-nav a:focus) { background: #333 !important; }
+html.a11y-contrast-yellow-black mark { background: #ffff00 !important; color: #000 !important; }
+html.a11y-contrast-yellow-black :is(input, textarea)::placeholder { color: #cccc00 !important; }
+html.a11y-contrast-yellow-black .gloss-popover::before { background: #000 !important; border-color: #ffff00 !important; }
+
+/* ── Contrasto Blu su crema — Sera 3 (12 maggio 2026) ──
+   Stile "BBC My Web My Way": sfondo crema #fdf6e3, testo blu istituzionale
+   #003a78 (10,4:1 sulla crema, WCAG AAA). Variante adatta a utenti
+   con dislessia o ipovisione che trovano stancante il bianco puro ma
+   vogliono comunque alto contrasto + leggibilità lunga. Link in blu
+   navy più scuro #00224e (14,5:1) per distinguibilità. */
+html.a11y-contrast-blue-cream body,
+html.a11y-contrast-blue-cream main { background: #fdf6e3 !important; color: #003a78 !important; }
+html.a11y-contrast-blue-cream { --a11y-testo: #003a78; }
+html.a11y-contrast-blue-cream a { --a11y-testo: #00224e; }
+html.a11y-contrast-blue-cream :where(main, .utility-bar) :is(
+  h1, h2, h3, h4, h5, h6, p, li, td, th, span, strong, em, b, small, div, label, figcaption, dt,
+  dd, caption, summary, legend, blockquote, cite, time, address, abbr, q, code, a
+):not(
+  :where(
+  .hero-section, .page-hero, .app-page-hero, .arena-hero, .emergency-banner,
+  [class*="allerta-bar"], [class*="avviso-meteo-bar"], [class*="incendi-bar"], [class*="badge"],
+  .notizia-categoria, .avatar, .cosa-non-fare-header, .tel-grande, .en-tel, .icona, .servizio-icon,
+  .quick-action-icon, .gioco-card-icon, [class*="fascia-icon"], .iscriviti-telegram-icon,
+  .filter-pill, .answered-selected, .list-group-item.correct, .list-group-item.incorrect,
+  .meteo-gz, .cruscotto-home-card, .cruscotto-home-monitor, .dossier-home-card,
+  .meteo-approfondisci-card, .ext-widget-placeholder, .article-toc-summary,
+  :is(.bg-primary, .bg-secondary, .bg-dark, .bg-danger, .bg-success, .bg-info, .bg-warning):not([class*="bg-opacity"]),
+  [style*="background"], thead, .btn-primary, .btn-secondary, .btn-success, .btn-danger,
+  .btn-warning, .btn-info, .btn-light, .btn-dark, .leaflet-container, .dossier, dialog, .modal,
+  .dropdown-menu, .cal-prev-ora, .mt-fase, .dossier-card__tag, .manuale-cover, .arena-card-ico,
+  .arena-card-stato, .storie-hero, .mappa-aree-filter, .av-testata, .av-invito, .av-io, .av-scelta, .av-bot, .av-anteprima
+  ),
+  :where(
+  .hero-section, .page-hero, .app-page-hero, .arena-hero, .emergency-banner,
+  [class*="allerta-bar"], [class*="avviso-meteo-bar"], [class*="incendi-bar"], [class*="badge"],
+  .notizia-categoria, .avatar, .cosa-non-fare-header, .tel-grande, .en-tel, .icona, .servizio-icon,
+  .quick-action-icon, .gioco-card-icon, [class*="fascia-icon"], .iscriviti-telegram-icon,
+  .filter-pill, .answered-selected, .list-group-item.correct, .list-group-item.incorrect,
+  .meteo-gz, .cruscotto-home-card, .cruscotto-home-monitor, .dossier-home-card,
+  .meteo-approfondisci-card, .ext-widget-placeholder, .article-toc-summary,
+  :is(.bg-primary, .bg-secondary, .bg-dark, .bg-danger, .bg-success, .bg-info, .bg-warning):not([class*="bg-opacity"]),
+  [style*="background"], thead, .btn-primary, .btn-secondary, .btn-success, .btn-danger,
+  .btn-warning, .btn-info, .btn-light, .btn-dark, .leaflet-container, .dossier, dialog, .modal,
+  .dropdown-menu, .cal-prev-ora, .mt-fase, .dossier-card__tag, .manuale-cover, .arena-card-ico,
+  .arena-card-stato, .storie-hero, .mappa-aree-filter, .av-testata, .av-invito, .av-io, .av-scelta, .av-bot, .av-anteprima
+  ) *
+) { color: var(--a11y-testo) !important; }
+html.a11y-contrast-blue-cream :where(main, .utility-bar) a:not(.btn, [class*="card"], [style*="background"], .tel-grande, .en-tel, [class*="badge"], .notizia-categoria, .filter-pill):not(.dossier *, .leaflet-container *) { text-decoration: underline !important; }
+html.a11y-contrast-blue-cream :where(main, .utility-bar) :is(
+  .card, .alert, .servizi-section, .notizie-section, .card-body, .quick-action-card,
+  .card-servizio, .card-numero-utile, .card-rischio, .link-card, .stat-hero-item, input, textarea,
+  select, button:not(.gloss-term)
+):not(
+  :where(
+  .hero-section, .page-hero, .app-page-hero, .arena-hero, .emergency-banner,
+  [class*="allerta-bar"], [class*="avviso-meteo-bar"], [class*="incendi-bar"], [class*="badge"],
+  .notizia-categoria, .avatar, .cosa-non-fare-header, .tel-grande, .en-tel, .icona, .servizio-icon,
+  .quick-action-icon, .gioco-card-icon, [class*="fascia-icon"], .iscriviti-telegram-icon,
+  .filter-pill, .answered-selected, .list-group-item.correct, .list-group-item.incorrect,
+  .meteo-gz, .cruscotto-home-card, .cruscotto-home-monitor, .dossier-home-card,
+  .meteo-approfondisci-card, .ext-widget-placeholder, .article-toc-summary,
+  :is(.bg-primary, .bg-secondary, .bg-dark, .bg-danger, .bg-success, .bg-info, .bg-warning):not([class*="bg-opacity"]),
+  [style*="background"], thead, .btn-primary, .btn-secondary, .btn-success, .btn-danger,
+  .btn-warning, .btn-info, .btn-light, .btn-dark, .leaflet-container, .dossier, dialog, .modal,
+  .dropdown-menu, .cal-prev-ora, .mt-fase, .dossier-card__tag, .manuale-cover, .arena-card-ico,
+  .arena-card-stato, .storie-hero, .mappa-aree-filter, .av-testata, .av-invito, .av-io, .av-scelta, .av-bot, .av-anteprima
+  ),
+  :where(
+  .hero-section, .page-hero, .app-page-hero, .arena-hero, .emergency-banner,
+  [class*="allerta-bar"], [class*="avviso-meteo-bar"], [class*="incendi-bar"], [class*="badge"],
+  .notizia-categoria, .avatar, .cosa-non-fare-header, .tel-grande, .en-tel, .icona, .servizio-icon,
+  .quick-action-icon, .gioco-card-icon, [class*="fascia-icon"], .iscriviti-telegram-icon,
+  .filter-pill, .answered-selected, .list-group-item.correct, .list-group-item.incorrect,
+  .meteo-gz, .cruscotto-home-card, .cruscotto-home-monitor, .dossier-home-card,
+  .meteo-approfondisci-card, .ext-widget-placeholder, .article-toc-summary,
+  :is(.bg-primary, .bg-secondary, .bg-dark, .bg-danger, .bg-success, .bg-info, .bg-warning):not([class*="bg-opacity"]),
+  [style*="background"], thead, .btn-primary, .btn-secondary, .btn-success, .btn-danger,
+  .btn-warning, .btn-info, .btn-light, .btn-dark, .leaflet-container, .dossier, dialog, .modal,
+  .dropdown-menu, .cal-prev-ora, .mt-fase, .dossier-card__tag, .manuale-cover, .arena-card-ico,
+  .arena-card-stato, .storie-hero, .mappa-aree-filter, .av-testata, .av-invito, .av-io, .av-scelta, .av-bot, .av-anteprima
+  ) *
+):not(.gi *) { background: #fdf6e3 !important; color: #003a78 !important; }
+html.a11y-contrast-blue-cream :where(main, .utility-bar) :is(.card, .alert, .servizi-section, .notizie-section, .card-body, .quick-action-card, .card-servizio, .card-numero-utile, .card-rischio, .link-card, .stat-hero-item) { border-color: #003a78 !important; }
+html.a11y-contrast-blue-cream :where(main, .utility-bar) :is(input, textarea, select, button:not(.gloss-term, .btn-primary, .btn-secondary, .btn-success, .btn-danger, .btn-warning, .btn-info, .btn-light, .btn-dark, .filter-pill, [style*="background"]):not(.gi *, .dossier *, .leaflet-container *, dialog *)) { border: 2px solid #003a78 !important; }
+/* Testo segnaposto: #56627f, 5,6:1 sulla crema (#6b7a9c era sotto 4,5:1). */
+html.a11y-contrast-blue-cream :is(input, textarea)::placeholder { color: #56627f !important; }
+html.a11y-contrast-blue-cream :where(main) button[aria-pressed="true"]:not(.gi *, .dossier *) { background: #003a78 !important; color: #fdf6e3 !important; }
+/* Lingua e velocità di lettura scelte: restano bianche sul loro fondo blu. */
+html.a11y-contrast-blue-cream :is(.facile-lang a[aria-current="page"], .tts-rate-option input:checked + span) { color: #fff !important; }
+
+/* ── Modalità lettura: impaginazione ──
+   Vale anche con un contrasto attivo: restringimento della riga (65ch),
+   padding, allineamento a sinistra e spaziatura tipografica su articoli
+   e liste archivio, non su homepage e pagine speciali. */
+html.a11y-reading-mode .article-body,
+html.a11y-reading-mode .list-intro-content {
+  max-width: 65ch !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 1.5rem 1.75rem !important;
+  border-radius: 8px !important;
+  text-align: left !important;
+  line-height: 1.85 !important;
+  letter-spacing: 0.02em !important;
+}
+/* Anche i bullet, le voci di lista e i paragrafi figli forzati a left
+   (per battere eventuali justify forzato dal toolbar `a11y-align-justify`). */
+html.a11y-reading-mode .article-body p,
+html.a11y-reading-mode .article-body li,
+html.a11y-reading-mode .list-intro-content p,
+html.a11y-reading-mode .list-intro-content li {
+  text-align: left !important;
+}
+/* Stampa: la modalità lettura non deve sporcare il foglio. Sfondo bianco,
+   niente riga ristretta né padding (la pagina A4 ha i suoi margini). */
+@media print {
+  html.a11y-reading-mode:not(.a11y-contrast-high, .a11y-contrast-invert, .a11y-contrast-yellow-black, .a11y-contrast-blue-cream) body,
+  html.a11y-reading-mode:not(.a11y-contrast-high, .a11y-contrast-invert, .a11y-contrast-yellow-black, .a11y-contrast-blue-cream) main,
+  html.a11y-reading-mode:not(.a11y-contrast-high, .a11y-contrast-invert, .a11y-contrast-yellow-black, .a11y-contrast-blue-cream) :is(
+    .servizi-section, .notizie-section, .card, .card-body, .quick-action-card, .card-servizio,
+    .card-notizia-hero, .card-notizia-small, .card-numero-utile, .card-rischio, .link-card,
+    .stat-hero-item, .bg-light, .bg-white, .article-body, .list-intro-content
+  ):not(
+  :where(
+  .hero-section, .page-hero, .app-page-hero, .arena-hero, .emergency-banner,
+  [class*="allerta-bar"], [class*="avviso-meteo-bar"], [class*="incendi-bar"], [class*="badge"],
+  .notizia-categoria, .avatar, .cosa-non-fare-header, .tel-grande, .en-tel, .icona, .servizio-icon,
+  .quick-action-icon, .gioco-card-icon, [class*="fascia-icon"], .iscriviti-telegram-icon,
+  .filter-pill, .answered-selected, .list-group-item.correct, .list-group-item.incorrect,
+  .meteo-gz, .cruscotto-home-card, .cruscotto-home-monitor, .dossier-home-card,
+  .meteo-approfondisci-card, .ext-widget-placeholder, .article-toc-summary,
+  :is(.bg-primary, .bg-secondary, .bg-dark, .bg-danger, .bg-success, .bg-info, .bg-warning):not([class*="bg-opacity"]),
+  [style*="background"], thead, .btn-primary, .btn-secondary, .btn-success, .btn-danger,
+  .btn-warning, .btn-info, .btn-light, .btn-dark, .leaflet-container, .dossier, dialog, .modal,
+  .dropdown-menu, .cal-prev-ora, .mt-fase, .dossier-card__tag, .manuale-cover, .arena-card-ico,
+  .arena-card-stato, .storie-hero, .mappa-aree-filter, .btn, .av-testata, .av-invito, .av-io,
+  .av-scelta, .av-bot, .av-anteprima
+  ),
+  :where(
+  .hero-section, .page-hero, .app-page-hero, .arena-hero, .emergency-banner,
+  [class*="allerta-bar"], [class*="avviso-meteo-bar"], [class*="incendi-bar"], [class*="badge"],
+  .notizia-categoria, .avatar, .cosa-non-fare-header, .tel-grande, .en-tel, .icona, .servizio-icon,
+  .quick-action-icon, .gioco-card-icon, [class*="fascia-icon"], .iscriviti-telegram-icon,
+  .filter-pill, .answered-selected, .list-group-item.correct, .list-group-item.incorrect,
+  .meteo-gz, .cruscotto-home-card, .cruscotto-home-monitor, .dossier-home-card,
+  .meteo-approfondisci-card, .ext-widget-placeholder, .article-toc-summary,
+  :is(.bg-primary, .bg-secondary, .bg-dark, .bg-danger, .bg-success, .bg-info, .bg-warning):not([class*="bg-opacity"]),
+  [style*="background"], thead, .btn-primary, .btn-secondary, .btn-success, .btn-danger,
+  .btn-warning, .btn-info, .btn-light, .btn-dark, .leaflet-container, .dossier, dialog, .modal,
+  .dropdown-menu, .cal-prev-ora, .mt-fase, .dossier-card__tag, .manuale-cover, .arena-card-ico,
+  .arena-card-stato, .storie-hero, .mappa-aree-filter, .btn, .av-testata, .av-invito, .av-io,
+  .av-scelta, .av-bot, .av-anteprima
+  ) *
+) {
+    background: #fff !important;
+    background-color: #fff !important;
+    color: #000 !important;
+  }
+  html.a11y-reading-mode .article-body,
+  html.a11y-reading-mode .list-intro-content {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+}
+
+/* ── Scala di grigi ── */
+html.a11y-grayscale { filter: grayscale(1); }
+/* Eccezione: il dialog di accessibilità deve restare in colori vivi
+   (è uno strumento di controllo, deve essere identificabile). */
+html.a11y-grayscale .a11y-dialog,
+html.a11y-grayscale .a11y-fab { filter: none; }
+
+/* ── Nascondi immagini (decorative; mantiene <img> con alt non vuoto leggibile) ── */
+html.a11y-hide-images img,
+html.a11y-hide-images picture,
+html.a11y-hide-images svg:not(.bi):not([role]),
+html.a11y-hide-images video,
+html.a11y-hide-images iframe { visibility: hidden !important; }
+/* Ma lascia visibili icone Bootstrap Icons e icone funzionali */
+html.a11y-hide-images .bi,
+html.a11y-hide-images .a11y-fab svg,
+html.a11y-hide-images .a11y-dialog svg { visibility: visible !important; }
+
+/* ── Pausa animazioni (forza prefers-reduced-motion) ── */
+html.a11y-pause-animations *,
+html.a11y-pause-animations *::before,
+html.a11y-pause-animations *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+/* ── Evidenzia link (sottolinea + box leggero) ── */
+html.a11y-highlight-links main a,
+html.a11y-highlight-links main a:visited {
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+  text-decoration-thickness: 2px !important;
+  background: rgba(255, 235, 59, 0.25) !important;
+  padding: 1px 2px !important;
+  border-radius: 3px !important;
+}
+
+/* ── Cursore grande ── */
+/* Cursore SVG inline, scuro con bordo bianco — visibile su entrambi i fondi */
+html.a11y-big-cursor,
+html.a11y-big-cursor body {
+  cursor: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 2 L4 26 L11 19 L15 28 L19 26 L15 17 L24 17 Z' fill='%23000' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto !important;
+}
+html.a11y-big-cursor a,
+html.a11y-big-cursor button,
+html.a11y-big-cursor input[type="button"],
+html.a11y-big-cursor input[type="submit"],
+html.a11y-big-cursor [role="button"] {
+  cursor: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M11 4 L11 18 L7 18 L13 26 L19 18 L15 18 L15 4 Z' fill='%23000' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 13 4, pointer !important;
+}
+
+
+/* Rimando all'Assistente virtuale dentro il pannello (19/11/2026): su
+   telefono e tablet il pulsante dell'Assistente non galleggia più sulla
+   pagina. Testo #1a1a1a su #fff8e1 = 16,6:1; link #003F85 = 12,5:1. */
+.a11y-aiuto{background:#fff8e1;border-left:4px solid #b45309;border-radius:4px;padding:.6rem .8rem;margin:0 0 1rem;font-size:.95rem;color:#1a1a1a}
+.a11y-aiuto a{color:#003F85;font-weight:700;text-decoration:underline}

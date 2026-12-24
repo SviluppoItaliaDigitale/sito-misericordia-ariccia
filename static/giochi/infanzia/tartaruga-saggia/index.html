@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Tartaruga Saggia — Giochi Piccoli Esploratori</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/infanzia/tartaruga-saggia/">
+  <meta name="description" content="25 scene in 5 round: scegli SÌ o NO per imparare i comportamenti sicuri. Gli ultimi round sono su solidarieta' e gesti di prevenzione a casa. Gioco per bambini dai 3 ai 6 anni.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="/giochi/assets/css/giochi.css">
+  <link rel="stylesheet" href="/giochi/infanzia/assets/infanzia.css">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/tts-bambini.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <style>
+    .level-badge {
+      display: inline-block; background: var(--inf-blu); color: #fff;
+      padding: .35rem .9rem; border-radius: 999px;
+      font-weight: 800; font-size: 1rem; margin-bottom: .8rem;
+    }
+    .round-up {
+      text-align: center; padding: 1.5rem 1rem;
+      background: linear-gradient(135deg, #fff8d6, #ffe4b5);
+      border: 4px solid #F4B700; border-radius: 22px;
+    }
+    .round-up .stelle { font-size: 2.5rem; line-height: 1; margin-bottom: .5rem; }
+    .round-up .titolo { color: var(--inf-blu); font-weight: 800; font-size: 1.6rem; margin-bottom: .3rem; }
+  </style>
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/infanzia/tartaruga-saggia/img/copertina.jpg)" class="mis-gioco inf-body vg" data-coach-game="tartaruga-saggia">
+  <main id="main-content" tabindex="-1" class="inf-main">
+    <nav aria-label="Percorso">
+      <a href="../index.html" class="inf-back"><i class="bi bi-arrow-left" aria-hidden="true"></i> Torna ai giochi</a>
+    </nav>
+    <div class="inf-home">
+      <h1>La Tartaruga Saggia</h1>
+      <p>Tina ti chiede: è la cosa giusta?</p>
+    </div>
+
+    <div id="intro" class="inf-card text-center">
+            <div class="vg-copertina">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <p class="vg-cop-titolo">La Tartaruga Saggia</p>
+              <p class="vg-cop-sotto">Tina ti chiede: è la cosa giusta?</p>
+              <button id="start-btn" class="btn vg-cop-btn" style="background:var(--inf-blu);">
+        <i class="bi bi-play-fill" aria-hidden="true"></i> Iniziamo!
+      </button>
+              </div>
+            </div>
+      <svg viewBox="0 0 200 130" width="180" height="117" role="img" aria-label="Tina la tartaruga con il casco" focusable="false">
+          <ellipse cx="104" cy="121" rx="72" ry="6" fill="rgba(0,0,0,0.08)"/>
+          <path d="M 166 98 L 184 104 L 166 108 Z" fill="#8ABF78" stroke="#2F5A25" stroke-width="2" stroke-linejoin="round"/>
+          <ellipse cx="62" cy="110" rx="14" ry="9" fill="#8ABF78" stroke="#2F5A25" stroke-width="2"/>
+          <ellipse cx="146" cy="110" rx="14" ry="9" fill="#8ABF78" stroke="#2F5A25" stroke-width="2"/>
+          <path d="M 48 92 Q 36 82 38 72" stroke="#2F5A25" stroke-width="15" stroke-linecap="round" fill="none"/>
+          <path d="M 48 92 Q 36 82 38 72" stroke="#8ABF78" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <path d="M 52 102 Q 52 42 104 38 Q 158 42 158 102 Z" fill="#4E8B3E" stroke="#2F5A25" stroke-width="2.5" stroke-linejoin="round"/>
+          <g fill="#5E9C4B" stroke="#2F5A25" stroke-width="2" stroke-linejoin="round">
+            <polygon points="104,52 122,62 122,82 104,92 86,82 86,62"/>
+            <path d="M 86 62 L 66 56 M 122 62 L 142 56 M 86 82 L 62 92 M 122 82 L 146 92 M 104 52 L 104 40 M 104 92 L 104 102" fill="none"/>
+          </g>
+          <path d="M 46 100 L 164 100 Q 168 100 168 104 Q 168 108 164 108 L 46 108 Q 42 108 42 104 Q 42 100 46 100 Z" fill="#6FA35C" stroke="#2F5A25" stroke-width="2"/>
+          <circle cx="36" cy="62" r="20" fill="#8ABF78" stroke="#2F5A25" stroke-width="2.5"/>
+          <circle cx="30" cy="63" r="3" fill="#17324D"/><circle cx="31" cy="62" r="1" fill="#fff"/>
+          <circle cx="44" cy="63" r="3" fill="#17324D"/><circle cx="45" cy="62" r="1" fill="#fff"/>
+          <circle cx="25" cy="70" r="3" fill="#E89AA0" opacity=".8"/><circle cx="49" cy="70" r="3" fill="#E89AA0" opacity=".8"/>
+          <path d="M 31 71 Q 37 76 43 71" stroke="#17324D" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M 16 56 Q 16 36 36 35 Q 56 36 56 56 Z" fill="#D9364F" stroke="#8B1F2E" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="12" y="54" width="48" height="5" rx="2.5" fill="#8B1F2E"/>
+          <path d="M 26 42 Q 32 38 38 39" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/>
+        </svg>
+      <p class="h5 text-primary">Ciao! Sono Tina. Rispondi con <strong>SÌ</strong> o <strong>NO</strong>.</p>
+      
+    </div>
+
+    <div id="game" class="inf-card hide">
+      <div class="text-center">
+        <span class="level-badge" id="level-badge">Round 1 di 5</span>
+      </div>
+      <div class="text-center mb-2">
+        <span class="inf-score"><i class="bi bi-star-fill" aria-hidden="true"></i> Stelle: <span id="stars">0</span></span>
+      </div>
+      <div class="inf-scene">
+        <div id="emoji" style="font-size:5rem;margin-bottom:.3rem" aria-hidden="true">🔥</div>
+        <h2 id="question">Domanda...</h2>
+      </div>
+      <div class="tts-bambini-wrap">
+        <button type="button" class="tts-bambini-btn" data-tts-target="#question" aria-label="Ascolta la domanda">Ascolta</button>
+      </div>
+      <div class="text-center mt-3">
+        <button id="btn-si" class="inf-big-btn si m-2"><i class="bi bi-check-lg" aria-hidden="true"></i> SÌ</button>
+        <button id="btn-no" class="inf-big-btn no m-2"><i class="bi bi-x-lg" aria-hidden="true"></i> NO</button>
+      </div>
+      <div id="feedback" class="text-center mt-3 h5" aria-live="polite"></div>
+    </div>
+
+    <div id="round-up" class="inf-card hide">
+      <div class="round-up">
+        <div class="stelle">⭐⭐⭐</div>
+        <div class="titolo" id="round-up-titolo">Round 1 superato!</div>
+        <p class="mb-3" id="round-up-msg">Pronto per il round successivo?</p>
+        <button id="next-round" class="inf-big-btn" style="background:var(--inf-blu);"><i class="bi bi-arrow-right"></i> Round successivo</button>
+      </div>
+    </div>
+
+    <div id="end" class="inf-card inf-end hide">
+      <div class="bravi">Bravissimo!</div>
+      <div class="inf-stars mb-3" id="stars-final" aria-label="Stelle ottenute"></div>
+      <p id="end-msg" class="h5 mb-3">Hai aiutato Tina!</p>
+      <div class="attestato-inject my-3"></div>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <button id="restart" class="inf-big-btn" style="background:var(--inf-blu);"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Ancora</button>
+        <a href="../index.html" class="inf-back"><i class="bi bi-arrow-left" aria-hidden="true"></i> Altri giochi</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/infanzia/assets/infanzia.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="index-script1.js?v=466841ad0e"></script>
+  <script src="/giochi/assets/js/tts-bambini.js" defer></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

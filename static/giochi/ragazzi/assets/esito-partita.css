@@ -1,0 +1,37 @@
+/* Esito della partita (esito-partita.js): schermata di fine comune ai giochi per ragazzi.
+   Toni neutri anche in caso di sconfitta: niente rosso pieno, niente lampi. */
+.ep { max-width: 46rem; margin: 0 auto; }
+.ep-titolo { font-size: 1.15rem; text-transform: none; color: #42566b; margin: 0 0 .4rem; }
+.ep-titolo:focus { outline: 3px solid #0066cc; outline-offset: 3px; }
+.ep-esito { font-size: 1.3rem; font-weight: 700; line-height: 1.35; color: #17324d; margin: 0 0 .5rem; padding: .7rem .9rem; border-radius: 10px; background: #eef2f6; border-left: 6px solid #5d7083; }
+.ep-vittoria .ep-esito { background: #e8f4ec; border-left-color: #1b7f3a; }
+.ep-dettaglio { color: #33475b; margin: 0 0 1rem; }
+.ep-blocco { display: grid; gap: .6rem; margin: 0 0 1rem; }
+.ep-voce { background: #fff; border: 1px solid #c5cfd9; border-radius: 10px; padding: .6rem .85rem; }
+.ep-voce h3 { font-size: .95rem; margin: 0 0 .25rem; color: #0b4f8a; text-transform: none; letter-spacing: 0; }
+.ep-voce p { margin: 0; line-height: 1.5; }
+.ep-ricorda { background: #fff8e1; border-color: #e0b84a; }
+.ep-fonte { display: block; font-size: .85rem; color: #4d5f72; margin-top: .2rem; }
+.ep-pulsanti { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: .8rem 0; }
+.ep-bt { min-height: 44px; min-width: 44px; }
+.ep-apri { border: 1px solid #c5cfd9; border-radius: 10px; margin: .5rem 0; background: #fff; }
+.ep-apri > summary { cursor: pointer; padding: .6rem .85rem; font-weight: 600; color: #0b4f8a; min-height: 44px; display: flex; align-items: center; }
+.ep-apri > summary:focus-visible { outline: 3px solid #0066cc; outline-offset: 2px; }
+.ep-apri-corpo { padding: 0 .85rem .7rem; }
+.ep-apri-corpo ul, .ep-apri-corpo ol { margin: 0; padding-left: 1.2rem; }
+.ep-apri-corpo li { margin-bottom: .3rem; }
+.ep-linea-box { display: flex; flex-wrap: wrap; gap: .8rem; align-items: flex-start; }
+.ep-linea-svg { flex: 0 1 300px; max-width: 100%; }
+.ep-linea-svg svg { width: 100%; height: auto; display: block; border-radius: 6px; }
+.ep-linea { flex: 1 1 14rem; }
+.ep-quando { font-weight: 700; color: #17324d; }
+.ep-diario { max-height: 18rem; overflow: auto; font-size: .92rem; }
+.ep-chiusura { margin: 1rem 0; padding: .7rem .9rem; border-radius: 10px; background: #f3f6f9; }
+.ep-chiusura p { margin: 0 0 .4rem; }
+.ep-piccolo { font-size: .85rem; color: #4d5f72; }
+.ep-attestato { margin: 1rem auto; padding: .8rem .9rem; border: 2px solid #1b7f3a; border-radius: 12px; background: #eef8f1; text-align: center; max-width: 30rem; }
+.ep-att-tit { font-weight: 700; margin: 0 0 .2rem; color: #145c2c; }
+.ep-attestato label { display: block; font-weight: 600; margin: .4rem 0 .2rem; }
+.ep-attestato input { width: 100%; max-width: 20rem; min-height: 44px; padding: .4rem .6rem; border: 2px solid #1b7f3a; border-radius: 8px; font-size: 1rem; }
+.ep-codice { font-size: .85rem; color: #4d5f72; text-align: center; }
+.ep-esci { text-align: center; }
