@@ -27,10 +27,11 @@ async function prova(b, gioco, w, h) {
   const coperti = () => page.evaluate(() => ['acc', 'freno', 'sx', 'dx'].filter((k) => { const t = document.querySelector('.mc-tp-' + k), r = t.getBoundingClientRect(); return ![.2, .5, .8].every((a) => [.2, .5, .8].every((d) => document.elementFromPoint(r.left + r.width * a, r.top + r.height * d) === t)); }).join(' '));
   await page.evaluate(() => document.querySelectorAll('.mc-pulsanti .btn').forEach((x) => { x.hidden = false; }));
   await page.waitForTimeout(300); let c = await coperti(); ok(!c, nome + 'comandi di guida liberi' + (c ? ', coperti: ' + c : ''));
+  await page.evaluate(() => { document.querySelector('.mc-radio').hidden = false; }); c = await coperti(); ok(!c, nome + 'liberi anche con la radio aperta' + (c ? ', coperti: ' + c : ''));
   ok(!errori.length, nome + 'nessun errore ' + errori.join(' | ')); await page.close();
 }
 (async () => {
   const b = await chromium.launch();
-  for (const g of ['servizio', 'emergenza']) for (const [w, h] of [[360, 600], [412, 746], [780, 330], [1024, 700]]) await prova(b, g, w, h);
+  for (const g of ['servizio', 'emergenza']) for (const [w, h] of [[360, 600], [412, 746], [512, 384], [568, 300], [780, 330], [1024, 700]]) await prova(b, g, w, h);
   await b.close(); console.log(falliti ? 'ESITO: ' + falliti + ' da rivedere' : 'ESITO: tutto a posto'); process.exit(falliti ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

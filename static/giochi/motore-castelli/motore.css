@@ -77,7 +77,9 @@
 /* telefono in verticale: freno e acceleratore sopra i pulsanti, che prima ne coprivano la metà bassa; l'avviso di rotazione sotto gli annunci */
 @media (orientation: portrait) and (max-width: 700px) {
   .mc-tp-acc, .mc-tp-freno { bottom: 236px; } .mc-sottotitoli { bottom: 308px; } .mc-invito { top: 156px; }
+  .mc-radio { bottom: 312px; right: 8px; width: auto; max-width: none; max-height: calc(100% - 320px); }
 }
 /* schermi a tocco: il riquadro della radio sta a destra delle frecce dello sterzo e non le copre */
-@media (min-width: 701px) and (any-pointer: coarse), (max-height: 420px) { .mc-radio { left: 180px; } }
+@media (min-width: 701px) and (any-pointer: coarse) { .mc-radio { left: 180px; } }
+@media (max-height: 420px) { .mc-radio { left: 160px; right: 160px; width: auto; max-width: 300px; } } /* fra sterzo e pedali, anche sui telefoni piccoli */
 @media (min-width: 701px) { .mc-tocco .mc-radio { left: 180px; } }
