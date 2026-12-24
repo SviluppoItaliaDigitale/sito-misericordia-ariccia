@@ -8,6 +8,24 @@
       "prima_uscita": "2026-12-24",
       "fino_al": "2027-01-06",
       "nota": "Immagine con la ghirlanda di Natale: dopo il 6/1 serve la versione senza decorazioni."
+    },
+    {
+      "id": "ospedale-castelli",
+      "immagine": "/img/storie/ospedale-castelli-grafica.jpg",
+      "news": "2026-12-28-trasporto-ospedale-dei-castelli",
+      "prima_uscita": "2026-12-28"
+    },
+    {
+      "id": "tor-vergata",
+      "immagine": "/img/storie/tor-vergata-grafica.jpg",
+      "news": "2026-12-31-trasporto-policlinico-tor-vergata",
+      "prima_uscita": "2026-12-31"
+    },
+    {
+      "id": "regina-elena",
+      "immagine": "/img/storie/regina-elena-grafica.jpg",
+      "news": "2027-01-04-trasporto-istituto-regina-elena",
+      "prima_uscita": "2027-01-04"
     }
   ]
 }
