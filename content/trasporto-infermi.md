@@ -35,6 +35,15 @@ Per chi è malato e ha un **ultimo desiderio** (rivedere il mare, tornare al pae
 
 {{< video src="video/ultimo-viaggio.mp4" poster="img/video/ultimo-viaggio.jpg" verticale="si" dal="2026-10-04" didascalia="L'ultimo viaggio: perché nessun desiderio resti un sogno." >}}
 
+## Dove ti accompagniamo
+
+Organizziamo trasporti programmati verso **ospedali e strutture di tutto il Lazio**. Quelle qui sotto sono **solo alcune**:
+
+- **Ariccia e Castelli Romani:** Ospedale dei Castelli, Case della Comunità di Ariccia e Genzano, ospedale Regina Apostolorum di Albano
+- **Roma:** Policlinico Tor Vergata, Istituto Nazionale Tumori Regina Elena, Policlinico Umberto I, Ospedale Pediatrico Bambino Gesù, Santa Lucia
+
+La tua struttura non c'è? Chiamaci al [348 4068657](tel:+393484068657): visite ed esami si prenotano con la struttura, il viaggio con noi.
+
 ## Domande frequenti
 
 <details class="faq-item">
