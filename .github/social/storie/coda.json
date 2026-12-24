@@ -1,0 +1,13 @@
+{
+  "attiva": true,
+  "storie": [
+    {
+      "id": "dimissioni",
+      "immagine": "/img/storie/dimissioni-a-casa-grafica.jpg",
+      "news": "2026-12-24-dimissioni-a-casa-per-le-feste",
+      "prima_uscita": "2026-12-24",
+      "fino_al": "2027-01-06",
+      "nota": "Immagine con la ghirlanda di Natale: dopo il 6/1 serve la versione senza decorazioni."
+    }
+  ]
+}
