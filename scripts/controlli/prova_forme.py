@@ -48,6 +48,12 @@ CASI = [  # (testo, deve essere segnalato)
     ("Chiama lo 06." + "8772" + "9139", True),
     ("06 8772" + "9139", True),
     ("Sede 06 933 3717, servizi 348 4068657", False),
+    # niente ASL accanto ai trasporti (24/12/2026)
+    ("Effettuiamo trasferimenti ospedalieri con " + "la ASL Roma 6.", True),
+    ("trasferimenti tra ospedali in conven" + "zione con la AS" + "L Roma 6", True),
+    ("hospital transfers under agreement with " + "ASL Roma 6", True),
+    ("Hospital transfers** with the local health " + "authority (ASL Roma 6)", True),
+    ("L'ASL di residenza riconosce un contributo per le spese di viaggio e garantisce il trasporto.", False),
     # corsi al 328 8105399, non al 348 dei servizi (19/11/2026)
     ("Organizziamo corsi aperti a tutti. Chiama o scrivi su WhatsApp al **[348 " + "4068657](tel:+39" + "348" + "4068657)**.", True),
     ("vieni ai corsi di primo soccorso e BLSD: 348 " + "4068657.", True),

@@ -1,7 +1,7 @@
 ---
 title: "Servizi sanitari"
 titoloSeo: "Servizi sanitari: ambulanza, trasporti e assistenza eventi ad Ariccia"
-description: "Trasporto in ambulanza, assistenza sanitaria a feste ed eventi, trasferimenti tra ospedali in convenzione con la ASL Roma 6: i servizi sanitari della Misericordia di Ariccia. Prenota al 348 4068657."
+description: "Trasporto in ambulanza, assistenza sanitaria a feste ed eventi, trasferimenti da e per gli ospedali: i servizi sanitari della Misericordia di Ariccia. Prenota al 348 4068657."
 italianoSemplice: |
   **I servizi sanitari della Misericordia.**
 
@@ -9,7 +9,7 @@ italianoSemplice: |
 
   Siamo presenti alle feste e agli eventi per dare assistenza sanitaria.
 
-  Facciamo trasferimenti tra gli ospedali con la ASL Roma 6.
+  Accompagniamo chi deve andare in un ospedale o tornare a casa.
 
   Per richiedere un trasporto chiama il **348 4068657**.
 summary: "Trasporti in ambulanza, presidio alle manifestazioni e trasferimenti ospedalieri."
@@ -23,7 +23,7 @@ sezioni:
     testo: "Effettuiamo trasporti privati per visite di controllo presso ospedali o centri riabilitativi, dimissioni dalle strutture di ricovero verso la propria abitazione e altro ancora."
   - icona: "🏥"
     titolo: "Trasferimenti ospedalieri"
-    testo: "Effettuiamo trasferimenti ospedalieri con la ASL Roma 6."
+    testo: "Accompagniamo chi deve rientrare a casa o spostarsi da un ospedale all'altro, da e per Roma e in tutta Italia, su richiesta della persona o della famiglia."
   - icona: "🚓"
     titolo: "Trasporto detenuti"
     testo: "Ci occupiamo anche dei trasporti di detenuti, con la presenza della Polizia Penitenziaria."

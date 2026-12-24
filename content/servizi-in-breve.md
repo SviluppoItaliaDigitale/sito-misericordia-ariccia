@@ -40,7 +40,7 @@ Siamo un'organizzazione di volontariato. Il contributo copre i costi del mezzo e
 
 ## Servizi in convenzione
 
-Alcuni trasporti per persone con disabilità, anche verso i centri diurni, si attivano tramite gli enti locali, con le loro regole. Facciamo anche trasferimenti ospedalieri con la ASL Roma 6. Chiamaci e chiedi come fare.
+Alcuni trasporti per persone con disabilità, anche verso i centri diurni, si attivano tramite gli enti locali, con le loro regole. Chiamaci e chiedi come fare.
 
 ## Corsi e Servizio Civile
 

@@ -29,7 +29,7 @@ We serve **Ariccia, Albano Laziale, Genzano di Roma, Marino, Castel Gandolfo, Ve
 
 ## Volunteers, not taxi drivers
 
-On board are **trained volunteers** of the Misericordia: they know how to help you get in and out, handle the wheelchair and, if needed, assist you during the journey. Some transport can be arranged **through the town council's social services or the local health authority (ASL)**: ask us how.
+On board are **trained volunteers** of the Misericordia: they know how to help you get in and out, handle the wheelchair and, if needed, assist you during the journey. Some transport can be arranged **through the town council's social services**: ask us how.
 
 ## Book your dialysis transport
 
