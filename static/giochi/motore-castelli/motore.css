@@ -74,12 +74,24 @@
   .mc-tp-sx, .mc-tp-dx { bottom: 66px; } .mc-tp-acc, .mc-tp-freno { bottom: 66px; }
   .mc-tp-sx { left: 8px; } .mc-tp-dx { left: 80px; } .mc-tp-acc { right: 8px; } .mc-tp-freno { right: 80px; }
 }
-/* telefono in verticale: freno e acceleratore sopra i pulsanti, che prima ne coprivano la metà bassa; l'avviso di rotazione sotto gli annunci */
-@media (orientation: portrait) and (max-width: 700px) {
-  .mc-tp-acc, .mc-tp-freno { bottom: 236px; } .mc-sottotitoli { bottom: 308px; } .mc-invito { top: 156px; }
-  .mc-radio { bottom: 312px; right: 8px; width: auto; max-width: none; max-height: calc(100% - 320px); }
+/* schermi alti più di 420 px: pedali, ultima frase della radio e riquadro della radio stanno sopra la fila dei pulsanti, alta --mc-fila (misurata da ui.js) */
+@media (min-height: 421px) {
+  .mc-tp-acc, .mc-tp-freno { bottom: 236px; bottom: calc(var(--mc-fila, 220px) + 16px); }
 }
+@media (min-width: 701px) and (min-height: 421px) and (any-pointer: coarse) { .mc-sottotitoli { bottom: 320px; bottom: calc(var(--mc-fila, 220px) + 100px); } }
+@media (min-height: 421px) and (max-width: 700px) {
+  .mc-sottotitoli { left: 8px; bottom: 308px; bottom: calc(var(--mc-fila, 220px) + 88px); }
+  .mc-radio { right: 8px; width: auto; max-width: none; bottom: 312px; bottom: calc(var(--mc-fila, 220px) + 92px); max-height: calc(100% - 320px); max-height: calc(100% - var(--mc-fila, 220px) - 100px); }
+}
+@media (orientation: portrait) and (max-width: 700px) { .mc-invito { top: 156px; } }
+@media (max-width: 380px) { .mc-pulsanti .btn { margin: 2px; padding: 6px 8px; font-size: 13px; } .mc-tp-dx { left: 74px; } .mc-tp { width: 60px; height: 60px; } .mc-pulsanti { max-width: calc(100% - 150px); } }
 /* schermi a tocco: il riquadro della radio sta a destra delle frecce dello sterzo e non le copre */
 @media (min-width: 701px) and (any-pointer: coarse) { .mc-radio { left: 180px; } }
+@media (min-width: 701px) and (min-height: 421px) and (any-pointer: coarse) { .mc-radio { bottom: 236px; bottom: calc(var(--mc-fila, 220px) + 16px); max-height: 55%; } }
 @media (max-height: 420px) { .mc-radio { left: 160px; right: 160px; width: auto; max-width: 300px; } } /* fra sterzo e pedali, anche sui telefoni piccoli */
+@media (max-height: 420px) and (max-width: 480px) { .mc-radio { left: 8px; right: 8px; max-width: none; bottom: 138px; max-height: calc(100% - 146px); } } /* finestra minima o ingrandita: sopra i comandi */
 @media (min-width: 701px) { .mc-tocco .mc-radio { left: 180px; } }
+.mc-annunci, .mc-sottotitoli { pointer-events: none; } /* sono solo avvisi: il dito passa ai comandi sotto */
+/* l'avviso «gira il telefono» non ferma il dito; sugli schermi minuscoli, dove toccherebbe i pedali, non compare */
+.mc-invito { pointer-events: none; } .mc-invito-x { pointer-events: auto; }
+@media (max-height: 420px), (max-width: 380px) and (max-height: 600px) { .mc-radice .mc-invito { display: none; } }

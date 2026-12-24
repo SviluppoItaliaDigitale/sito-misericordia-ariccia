@@ -2,8 +2,8 @@
 // Scheda della sala radio, controlli prima della partenza, attrezzatura da caricare, passi sul posto (fissare, avvisare, consegnare) e punteggio.
 // Nessun testo clinico, nessuna persona vera, nessun indirizzo vero. Gli errori sono spiegati nel riepilogo finale (testi.json, «errori»).
 
-import { avvia } from '../../motore-castelli/js/main.js?v=20261224';
-import { generaServizio, firma } from './generatore.js?v=20261224';
+import { avvia } from '../../motore-castelli/js/main.js?v=20261224b';
+import { generaServizio, firma } from './generatore.js?v=20261224b';
 import { creaRng } from '../../motore-castelli/js/util.js';
 import { creaPartenza } from './partenza.js';
 

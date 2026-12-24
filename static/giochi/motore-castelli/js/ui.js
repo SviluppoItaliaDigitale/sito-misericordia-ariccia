@@ -51,6 +51,11 @@ export function creaUI(radice, T, H) {
   ref.pannelli = el('div', { classe: 'mc-pannelli' });
   area.append(ref.canvas, ref.mini, ref.hud, ref.bassa, ref.sottotitoli, ref.annunci, ref.guida, ref.touch, ref.pulsanti, ref.invito, ref.mappaGrande, ref.pannelli);
   radice.appendChild(area);
+  // la fila dei pulsanti cambia altezza (schermo, sirena, azione): motore.css mette pedali e radio sopra l'altezza misurata, così non si coprono mai
+  const misura = () => area.style.setProperty('--mc-fila', Math.ceil(ref.pulsanti.offsetHeight) + 'px');
+  if (window.ResizeObserver) new ResizeObserver(misura).observe(ref.pulsanti);
+  else if (window.MutationObserver) new MutationObserver(misura).observe(ref.pulsanti, { attributes: true, childList: true, subtree: true }); // LIM con browser vecchio: si rimisura quando i pulsanti compaiono o cambiano
+  window.addEventListener('resize', misura); misura();
 
   // ---- pannelli modali
   let aperto = null, focusPrima = null;
