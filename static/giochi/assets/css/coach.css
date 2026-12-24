@@ -1,0 +1,397 @@
+/* ============================================================
+   Coach — Consigli e teoria di rinforzo per i giochi
+   Bottone trigger inline + dialog accessibile
+   Caricato da TUTTI i giochi tramite data-coach-game
+   ============================================================ */
+
+/* Trigger inline (sotto il titolo del gioco) */
+.coach-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .55rem 1rem;
+  margin: .5rem 0 1rem;
+  border: 2px solid #0066CC;
+  background: #fff;
+  color: #003F85;
+  font-weight: 700;
+  font-size: .95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .15s, color .15s, transform .15s;
+  box-shadow: 0 2px 8px rgba(0, 102, 204, .15);
+  min-height: 44px;
+}
+.coach-trigger:hover,
+.coach-trigger:focus-visible {
+  background: #0066CC;
+  color: #fff;
+  outline: 3px solid #FCEB0C;
+  outline-offset: 2px;
+  transform: translateY(-1px);
+}
+.coach-trigger .coach-trigger-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* Variante per body infanzia (più grande, tono caldo) */
+body.inf-body .coach-trigger {
+  font-size: 1.05rem;
+  padding: .7rem 1.2rem;
+  border-color: #F4B700;
+  color: #17324D;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .12);
+}
+body.inf-body .coach-trigger:hover,
+body.inf-body .coach-trigger:focus-visible {
+  background: #F4B700;
+  color: #17324D;
+}
+
+/* Variante per body ragazzi (tono blu scuro) */
+body.rag-body .coach-trigger {
+  background: rgba(255, 255, 255, .08);
+  border-color: #FCEB0C;
+  color: #fff;
+}
+body.rag-body .coach-trigger:hover,
+body.rag-body .coach-trigger:focus-visible {
+  background: #FCEB0C;
+  color: #17324D;
+}
+
+/* Backdrop e dialog */
+.coach-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 26, 47, .55);
+  z-index: 9000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(.5rem, 3vw, 2rem);
+  overflow-y: auto;
+  animation: coach-fade-in .2s ease;
+}
+@keyframes coach-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.coach-dialog {
+  background: #fff;
+  border-radius: 16px;
+  padding: clamp(1rem, 4vw, 1.6rem);
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+  border-top: 6px solid #0066CC;
+  margin-top: 5vh;
+  position: relative;
+  animation: coach-pop-in .25s ease;
+}
+@keyframes coach-pop-in {
+  from { opacity: 0; transform: translateY(-12px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Variante visiva per fascia (bordo superiore) */
+.coach-dialog[data-fascia="infanzia"] { border-top-color: #D9364F; }
+.coach-dialog[data-fascia="primaria"] { border-top-color: #008758; }
+.coach-dialog[data-fascia="ragazzi"]  { border-top-color: #0066CC; }
+
+.coach-dialog h2 {
+  margin: 0 0 .5rem;
+  color: #003F85;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.coach-dialog h3 {
+  color: #003F85;
+  font-size: 1rem;
+  margin: 1rem 0 .35rem;
+  font-weight: 700;
+}
+
+.coach-regola {
+  background: #eef4fb;
+  border-left: 4px solid #0066CC;
+  padding: .7rem .9rem;
+  border-radius: 0 8px 8px 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #17324D;
+  margin: .4rem 0 .8rem;
+}
+
+.coach-come {
+  margin: 0 0 .8rem;
+  padding-left: 1.2rem;
+}
+.coach-come li {
+  margin-bottom: .35rem;
+  line-height: 1.45;
+  color: #17324D;
+}
+
+.coach-teoria {
+  background: #fff8d6;
+  border-radius: 10px;
+  padding: .8rem .9rem;
+  margin-top: .8rem;
+}
+.coach-teoria h3 {
+  margin: 0 0 .5rem;
+  color: #6c3e00;
+}
+.coach-teoria ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  list-style: "→ ";
+}
+.coach-teoria li {
+  margin-bottom: .3rem;
+  line-height: 1.4;
+}
+.coach-teoria a {
+  color: #003F85;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.coach-teoria a:hover,
+.coach-teoria a:focus-visible {
+  color: #0066CC;
+  text-decoration-thickness: 2px;
+}
+
+.coach-actions {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  justify-content: flex-end;
+}
+.coach-btn-close {
+  background: #003F85;
+  color: #fff;
+  border: 0;
+  padding: .6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 1rem;
+  min-height: 44px;
+}
+.coach-btn-close:hover,
+.coach-btn-close:focus-visible {
+  background: #0066CC;
+  outline: 3px solid #FCEB0C;
+  outline-offset: 2px;
+}
+
+/* X in alto a destra */
+.coach-btn-x {
+  position: absolute;
+  top: .5rem;
+  right: .7rem;
+  background: transparent;
+  border: 0;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: #5b6b7c;
+  cursor: pointer;
+  padding: .25rem .5rem;
+  border-radius: 4px;
+  min-width: 44px;
+  min-height: 44px;
+}
+.coach-btn-x:hover,
+.coach-btn-x:focus-visible {
+  background: #f0f3f7;
+  color: #003F85;
+  outline: 2px solid #0066CC;
+}
+
+/* Suggerimento contestuale (mostrato dopo errore) */
+.coach-hint {
+  background: #fff8d6;
+  border-left: 4px solid #b45309;
+  border-radius: 0 8px 8px 0;
+  padding: .7rem .9rem;
+  margin: .6rem 0;
+  font-size: .95rem;
+  line-height: 1.45;
+  color: #6c3e00;
+  animation: coach-slide-in .25s ease;
+}
+.coach-hint strong { color: #6c3e00; }
+.coach-hint a {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: .1rem;
+  color: #003F85;
+  font-weight: 700;
+  text-decoration: underline;
+}
+@keyframes coach-slide-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .coach-backdrop,
+  .coach-dialog,
+  .coach-hint,
+  .coach-trigger {
+    animation: none !important;
+    transition: none !important;
+  }
+  .coach-trigger:hover { transform: none; }
+}
+
+/* ── Bottone TTS "Ascolta" (Web Speech API) ─────────────── */
+.coach-speak-row {
+  display: flex;
+  justify-content: flex-start;
+  margin: 0 0 .8rem;
+}
+.coach-speak-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .55rem 1rem;
+  border: 2px solid #0066CC;
+  background: #fff;
+  color: #003F85;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s, color .15s, transform .12s;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+  min-height: 44px;
+}
+.coach-speak-btn:hover,
+.coach-speak-btn:focus-visible {
+  background: #0066CC;
+  color: #fff;
+  outline: 3px solid #FCEB0C;
+  outline-offset: 2px;
+}
+.coach-speak-btn .coach-speak-icon { font-size: 1.2rem; line-height: 1; }
+.coach-speak-btn.speaking {
+  background: #198754;
+  color: #fff;
+  border-color: #198754;
+  animation: coach-speak-pulse 1.4s ease-in-out infinite;
+}
+@keyframes coach-speak-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(25, 135, 84, .4); }
+  50%      { box-shadow: 0 0 0 8px rgba(25, 135, 84, 0); }
+}
+
+/* Variante mini per i hint contestuali */
+.coach-speak-btn-mini {
+  padding: .3rem .7rem;
+  font-size: .85rem;
+  margin-top: .4rem;
+}
+.coach-hint {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+}
+.coach-hint-text { flex: 1; }
+
+/* Variante visiva per fascia */
+body.inf-body .coach-speak-btn {
+  border-color: #F4B700;
+  color: #17324D;
+  font-size: 1.05rem;
+}
+body.inf-body .coach-speak-btn:hover,
+body.inf-body .coach-speak-btn:focus-visible {
+  background: #F4B700;
+  color: #17324D;
+}
+/* Ragazzi: il pulsante "Ascolta" sta sempre su fondo chiaro (finestra dei
+   consigli o riquadro del suggerimento): testo scuro, mai bianco. Prima era
+   bianco su bianco/giallo chiaro e il testo non si leggeva. */
+body.rag-body .coach-speak-btn {
+  background: #fff;
+  border-color: #003F85;
+  color: #003F85;
+}
+body.rag-body .coach-speak-btn:hover,
+body.rag-body .coach-speak-btn:focus-visible {
+  background: #FCEB0C;
+  color: #17324D;
+}
+
+/* Pulsante "Ascolta" dentro il suggerimento: largo quanto il testo (il
+   riquadro e' una colonna flex e lo stirava a tutta larghezza), alto 44 px
+   per il tocco sulla LIM, colori leggibili sul giallo chiaro in ogni fascia. */
+.coach-hint .coach-speak-btn,
+body.rag-body .coach-hint .coach-speak-btn,
+body.inf-body .coach-hint .coach-speak-btn {
+  align-self: flex-start;
+  min-height: 44px;
+  background: #fff;
+  border-color: #6c3e00;
+  color: #6c3e00;
+}
+.coach-hint .coach-speak-btn:hover,
+.coach-hint .coach-speak-btn:focus-visible,
+body.rag-body .coach-hint .coach-speak-btn:hover,
+body.rag-body .coach-hint .coach-speak-btn:focus-visible,
+body.inf-body .coach-hint .coach-speak-btn:hover,
+body.inf-body .coach-hint .coach-speak-btn:focus-visible {
+  background: #6c3e00;
+  color: #fff;
+}
+.coach-hint .coach-speak-btn.speaking {
+  background: #198754;
+  border-color: #198754;
+  color: #fff;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .coach-speak-btn,
+  .coach-speak-btn.speaking { animation: none !important; transition: none !important; }
+}
+
+/* "Pausa animazioni" del pannello di accessibilita' (le due classi su <html>) */
+html.a11y-pause-anim .coach-backdrop,
+html.a11y-pause-anim .coach-dialog,
+html.a11y-pause-anim .coach-hint,
+html.a11y-pause-anim .coach-trigger,
+html.a11y-pause-anim .coach-speak-btn,
+html.a11y-pause-animations .coach-backdrop,
+html.a11y-pause-animations .coach-dialog,
+html.a11y-pause-animations .coach-hint,
+html.a11y-pause-animations .coach-trigger,
+html.a11y-pause-animations .coach-speak-btn {
+  animation: none !important;
+  transition: none !important;
+}
+html.a11y-pause-anim .coach-trigger:hover,
+html.a11y-pause-animations .coach-trigger:hover { transform: none; }
+
+/* Stampa: nascondi tutto il coach */
+@media print {
+  .coach-trigger,
+  .coach-backdrop,
+  .coach-hint,
+  .coach-speak-btn {
+    display: none !important;
+  }
+}

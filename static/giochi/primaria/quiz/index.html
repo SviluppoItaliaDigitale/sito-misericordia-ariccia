@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz della Sicurezza — Giochi · Misericordia di Ariccia</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/primaria/quiz/">
+  <meta name="description" content="Quiz a risposta multipla sui rischi e le buone pratiche. Gioco educativo per bambini dai 6 agli 11 anni.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="css/style.css?v=20261123b">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/primaria/quiz/img/copertina.jpg)" class="mis-gioco vg" data-coach-game="quiz">
+  <main id="main-content" tabindex="-1">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi della Sicurezza</a></li>
+            <li class="breadcrumb-item"><a href="../index.html">Scuola Primaria</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Quiz della Sicurezza</li>
+          </ol>
+        </nav>
+        <h1>Quiz della Sicurezza</h1>
+      </div>
+    </div>
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="quiz-container">
+            <div id="start-screen" class="screen text-center">
+            <div class="vg-copertina">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <p class="vg-cop-titolo">Quiz della Sicurezza</p>
+              <p class="vg-cop-sotto">Metti alla prova le tue conoscenze sui comportamenti da tenere in caso di emergenza!</p>
+              <button id="start-btn" class="btn vg-cop-btn"><i class="bi bi-play-fill me-1" aria-hidden="true"></i> Inizia il Quiz!</button>
+              </div>
+            </div>
+              <div class="app-card-icon icon-blue mx-auto mb-3" style="width:80px;height:80px;font-size:2rem;">
+                <i class="bi bi-question-circle-fill" aria-hidden="true"></i>
+              </div>
+              <h2>Sei pronto?</h2>
+              <p class="text-muted">Metti alla prova le tue conoscenze sui comportamenti da tenere in caso di emergenza!</p>
+              <p class="fw-bold mb-2">Scegli gli argomenti:</p>
+              <div id="category-selector" class="category-selector mb-3" role="group" aria-label="Argomenti del quiz">
+              </div>
+              <p class="fw-bold mb-2">Quante domande vuoi?</p>
+              <div class="question-count-selector" role="radiogroup" aria-label="Numero di domande">
+                <button class="btn btn-outline-primary" data-count="10" role="radio" aria-checked="false">10 domande</button>
+                <button class="btn btn-outline-primary active" data-count="all" role="radio" aria-checked="true">Tutte</button>
+              </div>
+              <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
+                
+                <a href="../index.html" class="btn btn-outline-secondary btn-lg"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Torna ai giochi</a>
+              </div>
+            </div>
+            <div id="quiz-screen" class="screen hide">
+              <div class="quiz-progress">
+                <div class="d-flex justify-content-between quiz-progress-text">
+                  <span>Domanda <strong id="current-q">1</strong> di <strong id="total-q">18</strong></span>
+                  <span id="score-live"></span>
+                </div>
+                <div class="quiz-progress-bar"><div id="progress-fill" class="quiz-progress-bar-fill" style="width:0%"></div></div>
+              </div>
+              <div id="question-container">
+                <h2 id="question" class="h4">Testo della domanda...</h2>
+              </div>
+              <div id="answer-buttons" class="btn-grid mt-4" role="group" aria-label="Risposte"></div>
+              <div id="feedback-box" class="quiz-feedback hide" aria-live="polite"></div>
+            </div>
+            <div id="results-screen" class="screen hide text-center">
+              <h2>Quiz Terminato!</h2>
+              <p class="lead">Il tuo punteggio: <strong><span id="score">0</span></strong> su <strong><span id="total-questions">0</span></strong></p>
+              <p id="feedback-message" class="text-muted">Messaggio di feedback...</p>
+              <div id="attestato-box" class="my-3"></div>
+              <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+                <button id="restart-btn" class="btn btn-primary"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i> Riprova</button>
+                <a href="../index.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Torna ai giochi</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="js/script.js?v=20261123b" defer></script>
+
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

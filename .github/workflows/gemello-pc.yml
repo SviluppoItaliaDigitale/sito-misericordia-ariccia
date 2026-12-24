@@ -1,0 +1,68 @@
+name: "Giochi: aggiornamenti dalla Protezione Civile"
+
+# I giochi per le scuole nascono sul sito della Protezione Civile di Genzano: ogni due ore si guarda se sono cambiati
+# e, se sì, si importano con gli adattamenti della Misericordia (scripts/gemello-pc/), si provano nel browser e si pubblicano.
+# Se qualcosa non va non si pubblica nulla e si apre la issue qui sotto, che si chiude da sola al rientro.
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: gemello-pc
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITOLO: "Giochi: aggiornamento dalla Protezione Civile non riuscito"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Prende l'originale
+        run: |
+          git clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/SviluppoItaliaDigitale/sito-pc-genzano /tmp/pc
+          git -C /tmp/pc sparse-checkout set static/giochi static/app-shared static/pittogrammi static/vendor/bootstrap-icons static/vendor/bootstrap-italia themes/flavour-pcgenzano/static content
+      - name: Importa con gli adattamenti
+        id: importa
+        run: |
+          python3 scripts/gemello-pc/importa.py --integri
+          python3 scripts/gemello-pc/importa.py /tmp/pc
+          [ -n "$(git status --porcelain static/giochi scripts/gemello-pc)" ] && echo "novita=si" >> "$GITHUB_OUTPUT" || echo "Nessuna novità."
+      - name: Prova nel browser
+        if: steps.importa.outputs.novita == 'si'
+        run: |
+          for f in $(git ls-files -mo --exclude-standard static/giochi | grep '\.js$' | grep -v vendor); do [ ! -f "$f" ] || grep -q '^import ' "$f" || node --check "$f"; done
+          CGO_ENABLED=0 go install github.com/gohugoio/hugo@v0.154.5
+          "$(go env GOPATH)/bin/hugo" --minify --quiet -d /tmp/sito
+          mkdir -p /tmp/pw && (cd /tmp/pw && npm init -y >/dev/null && npm install --silent playwright@1.56.0 && npx playwright install --with-deps chromium)
+          PLAYWRIGHT=/tmp/pw/node_modules/playwright node scripts/gemello-pc/prova.cjs /tmp/sito
+      - name: Pubblica
+        if: steps.importa.outputs.novita == 'si'
+        run: |
+          git config user.name "Alessandro Cuollo"
+          git config user.email "65465537+SviluppoItaliaDigitale@users.noreply.github.com"
+          git add static/giochi scripts/gemello-pc/ELENCO.txt
+          git commit -m "Giochi: aggiornamento dal sito della Protezione Civile di Genzano"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main
+      - name: Avvisa se non riesce, chiude al rientro
+        if: always()
+        run: |
+          N=$(gh issue list --state open --label fonte-rotta --json number,title --jq ".[] | select(.title == env.TITOLO) | .number" | head -1)
+          RUN="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ "${{ job.status }}" = "success" ]; then
+            [ -z "$N" ] || gh issue close "$N" --comment "Rientrato: $RUN"
+          elif [ -z "$N" ]; then
+            gh issue create --title "$TITOLO" --label automazione --label fonte-rotta --body "L'importazione dei giochi si è fermata: sul sito restano quelli di prima. Dettagli: $RUN
+
+          Di solito un testo personalizzato è cambiato nell'originale: si rilegge e si aggiorna \`scripts/gemello-pc/personalizzazioni.json\` (guida in \`scripts/gemello-pc/LEGGIMI.md\`)."
+          fi

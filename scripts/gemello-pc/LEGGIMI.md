@@ -1,0 +1,16 @@
+# Giochi in parallelo con la Protezione Civile di Genzano
+
+I giochi di `/giochi/infanzia/`, `/giochi/primaria/` e `/giochi/ragazzi/` nascono nel repository `sito-pc-genzano` (stesso autore, CC BY-NC-SA 4.0) e arrivano qui con gli adattamenti della Misericordia (Alessandro, 24/12/2026: «Ah anche gli aggiornamenti, devono andare in parallelo!!»).
+
+- **Si modificano solo nell'originale.** Entro circa due ore `.github/workflows/gemello-pc.yml` li importa, li prova e li pubblica. A mano: Actions → «Giochi: aggiornamenti dalla Protezione Civile» → Run workflow.
+- **Mai a mano nei file importati** (elencati con l'impronta in `ELENCO.txt`): lo ferma `importa.py --integri` su ogni PR.
+- **Gli adattamenti** stanno in `personalizzazioni.json` (testi e giochi esclusi, con il motivo), `testata.html`, `piede.html`, `barra-basso.html` e `misericordia.css`. Se nell'originale cambia un testo personalizzato, l'importazione si ferma e apre una issue: si rilegge e si aggiorna la coppia.
+- **La veste è della Misericordia** (Alessandro, 24/12/2026: «Visto che il sito della misericordia non deve essere conforme Agid, puoi fare le grafiche ultra professionali»): copertina a tutto schermo, pannello di gioco sopra l'ambiente, vetrine con le copertine, in `misericordia.css` e `veste.js`. La pagina `/giochi/` si compila con `data/giochi.yaml` e `static/giochi/vetrina.css`. Restano dovuti contrasto leggibile, tastiera e movimento ridotto.
+- **I fatti su Genzano restano di Genzano** (zona sismica, lago, date del grave pericolo di incendio): non si trasformano in fatti su Ariccia senza una fonte.
+- Lo script toglie anche le statistiche di visita, le diciture sull'origine delle immagini e gli script dentro le pagine, che la CSP non ammette.
+
+```bash
+python3 scripts/gemello-pc/importa.py ../sito-pc-genzano              # importa
+python3 scripts/gemello-pc/importa.py ../sito-pc-genzano --controlla  # dice solo che cosa cambierebbe
+node scripts/gemello-pc/prova.cjs CARTELLA_DEL_SITO_COSTRUITO         # prova con la CSP vera, PC e telefono
+```

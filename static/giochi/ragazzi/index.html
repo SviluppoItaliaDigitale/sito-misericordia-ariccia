@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giochi Ragazzi — Misericordia di Ariccia</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/ragazzi/">
+  <meta name="description" content="Simulazioni e giochi avanzati di protezione civile per ragazzi: COC, narrativa interattiva, mappa del rischio, radiocomunicazioni.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="/giochi/assets/css/giochi.css">
+  <style>
+    /* Stelle piene ambra scura (6,3:1 su bianco), stelle vuote disegnate
+       come contorno: la differenza si vede dalla forma, non solo dal colore. */
+    .stelle-difficoltà { color: #a89800; letter-spacing: 1px; font-size: 1.05rem; }
+    .stelle-difficoltà .vuota { color: #6b7785; }
+    .tempo-stimato { font-size: 0.85rem; color: #4a5866; display: inline-flex; align-items: center; gap: 0.3rem; }
+    /* Card dei giochi: icona accanto al titolo, descrizione sotto, difficolta'
+       e durata in fondo allineate fra le card della stessa riga. */
+    .rag-hub .gioco-card {
+      display: grid; grid-template-columns: 48px minmax(0, 1fr);
+      grid-template-rows: auto 1fr auto; column-gap: .9rem; row-gap: .55rem;
+      align-items: center; border-top: 4px solid #003F85; padding: 1.25rem 1.3rem;
+    }
+    .rag-hub .gioco-card-icon { width: 48px; height: 48px; margin: 0; font-size: 1.35rem; border-radius: 10px; }
+    .rag-hub .gioco-card h2 { margin: 0; font-size: 1.12rem; line-height: 1.25; }
+    .rag-hub .gioco-card p { grid-column: 1 / -1; align-self: start; color: #4a5866; }
+    .rag-hub .gioco-card > div:last-child { grid-column: 1 / -1; margin-top: .2rem !important; padding-top: .6rem; border-top: 1px solid #e3e8ef; }
+  </style>
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/ragazzi/emergency-responder/img/copertina.jpg)" class="mis-vetrina">
+  <main id="main-content" tabindex="-1" class="giochi-section">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi della Sicurezza</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Ragazzi</li>
+          </ol>
+        </nav>
+        <h1>Giochi per Ragazzi</h1>
+        <p class="lead">Esperienze avanzate per ragazzi dagli 11 ai 19 anni: simulazioni, narrativa interattiva, pianificazione operativa, verifica fonti, triage sanitario, cartelli di pericolo e storia della protezione civile.</p>
+        <a class="mis-primo" href="emergency-responder/index.html"><i class="bi bi-play-fill" aria-hidden="true"></i>&nbsp;Rispondi alla chiamata</a>
+      </div>
+    </div>
+
+    <div class="container py-5">
+      <div class="mb-4">
+        <a href="../index.html" class="btn btn-outline-primary"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Torna alla scelta della fascia</a>
+      </div>
+
+      <div class="row g-4 rag-hub">
+        <div class="col-md-6 col-lg-4">
+          <a href="simulatore-coc/index.html" class="gioco-card">
+            <div class="mis-scheda-img"><img src="simulatore-coc/img/copertina.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+            <h2>Simulatore COC</h2>
+            <p>Sei funzionario di sala al Centro Operativo Comunale: gestisci un'allerta arancione coordinando le nove funzioni di supporto del gioco, uno schema semplificato.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <span class="stelle-difficoltà" aria-label="Difficoltà: 3 su 3">&#9733;&#9733;&#9733;</span>
+              <span class="tempo-stimato"><i class="bi bi-clock" aria-hidden="true"></i> 20 min</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <a href="emergency-responder/index.html" class="gioco-card">
+            <div class="mis-scheda-img"><img src="emergency-responder/img/copertina.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+            <h2>Soccorritore in emergenza</h2>
+            <p>Avventura narrativa: terremoto nella notte ai Colli Albani. Ogni scelta ha conseguenze, finali multipli.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <span class="stelle-difficoltà" aria-label="Difficoltà: 2 su 3">&#9733;&#9733;<span class="vuota">&#9734;</span></span>
+              <span class="tempo-stimato"><i class="bi bi-clock" aria-hidden="true"></i> 15 min</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <a href="radio-emergency/index.html" class="gioco-card">
+            <div class="mis-scheda-img"><img src="radio-emergency/img/copertina.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+            <h2>Radio Emergency</h2>
+            <p>Alfabeto fonetico NATO, formato messaggio radio, dettato: impara a comunicare in emergenza.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <span class="stelle-difficoltà" aria-label="Difficoltà: 2 su 3">&#9733;&#9733;<span class="vuota">&#9734;</span></span>
+              <span class="tempo-stimato"><i class="bi bi-clock" aria-hidden="true"></i> 12 min</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <a href="codice-arancione/index.html" class="gioco-card">
+            <div class="mis-scheda-img"><img src="codice-arancione/img/copertina.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+            <h2>Codice Arancione</h2>
+            <p>Allestisci un'area di accoglienza per gli sfollati rispettando i vincoli logistici e di sicurezza.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <span class="stelle-difficoltà" aria-label="Difficoltà: 3 su 3">&#9733;&#9733;&#9733;</span>
+              <span class="tempo-stimato"><i class="bi bi-clock" aria-hidden="true"></i> 15 min</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <a href="vero-o-bufala/index.html" class="gioco-card">
+            <div class="mis-scheda-img"><img src="vero-o-bufala/img/copertina.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+            <h2>Vero o bufala?</h2>
+            <p>Riconosci le notizie di protezione civile affidabili: fonti ufficiali, catene WhatsApp, post social, email sospette.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <span class="stelle-difficoltà" aria-label="Difficoltà: 2 su 3">&#9733;&#9733;<span class="vuota">&#9734;</span></span>
+              <span class="tempo-stimato"><i class="bi bi-clock" aria-hidden="true"></i> 10 min</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <a href="triage-start/index.html" class="gioco-card">
+            <div class="mis-scheda-img"><img src="triage-start/img/copertina.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+            <h2>Triage S.T.A.R.T.</h2>
+            <p>Applica il protocollo internazionale di triage in maxi-emergenza: assegna i codici rosso, giallo, verde e nero.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <span class="stelle-difficoltà" aria-label="Difficoltà: 3 su 3">&#9733;&#9733;&#9733;</span>
+              <span class="tempo-stimato"><i class="bi bi-clock" aria-hidden="true"></i> 12 min</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <a href="cartelli-pericolo/index.html" class="gioco-card">
+            <div class="mis-scheda-img"><img src="cartelli-pericolo/img/copertina.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+            <h2>Cartelli di Pericolo</h2>
+            <p>Riconosci i pittogrammi CLP (sostanze chimiche), le classi ADR (trasporto merci) e i segnali UNI EN ISO 7010 dei luoghi di lavoro.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <span class="stelle-difficoltà" aria-label="Difficoltà: 3 su 3">&#9733;&#9733;&#9733;</span>
+              <span class="tempo-stimato"><i class="bi bi-clock" aria-hidden="true"></i> 15 min</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <a href="linea-tempo-eventi/index.html" class="gioco-card">
+            <div class="mis-scheda-img"><img src="linea-tempo-eventi/img/copertina.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+            <h2>Linea del tempo</h2>
+            <p>Riordina gli eventi che hanno segnato la nascita della Protezione Civile italiana: dal Vajont al Codice del 2018.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <span class="stelle-difficoltà" aria-label="Difficoltà: 2 su 3">&#9733;&#9733;<span class="vuota">&#9734;</span></span>
+              <span class="tempo-stimato"><i class="bi bi-clock" aria-hidden="true"></i> 10 min</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <a href="scelte-difficili/index.html" class="gioco-card">
+            <div class="mis-scheda-img"><img src="scelte-difficili/img/copertina.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+            <h2>Scelte Difficili</h2>
+            <p>Scenari di emergenza (terremoto a scuola, alluvione di notte, sciame sismico, blackout, incendio nel bosco) con decisioni multiple. Le tue scelte cambiano la storia.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <span class="stelle-difficoltà" aria-label="Difficoltà: 2 su 3">&#9733;&#9733;<span class="vuota">&#9734;</span></span>
+              <span class="tempo-stimato"><i class="bi bi-clock" aria-hidden="true"></i> 12-15 min</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <a href="brigata-anti-incendio/index.html" class="gioco-card">
+            <div class="mis-scheda-img"><img src="brigata-anti-incendio/img/copertina.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+            <h2>Squadra antincendio</h2>
+            <p>Una stagione su boschi ispirati ai Castelli Romani: prevenzione, avvistamento, segnalazione al 112, avvisi e supporto all'evacuazione. Ogni stagione è diversa.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <span class="stelle-difficoltà" aria-label="Difficoltà: 3 su 3">&#9733;&#9733;&#9733;</span>
+              <span class="tempo-stimato"><i class="bi bi-clock" aria-hidden="true"></i> 20 min</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="alert alert-info border-0 mt-5" style="background:#e8f0fe;border-left:4px solid #003F85 !important;border-radius:12px;">
+        <p class="mb-1"><strong><i class="bi bi-mortarboard-fill me-1" aria-hidden="true"></i> Uso didattico</strong></p>
+        <p class="mb-0">I riferimenti a Codice di Protezione Civile (D.lgs 1/2018) e funzioni di supporto (Direttiva PCM 30 aprile 2021, Metodo Augustus come origine storica) sono semplificati a fini didattici. Per approfondire consulta il <a href="https://www.protezionecivilegenzano.it/piano-emergenza/">Piano di Emergenza Comunale</a> e la documentazione del Dipartimento di Protezione Civile.</p>
+      </div>
+
+      <div class="mt-4">
+        <a href="../index.html" class="btn btn-outline-primary"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Torna alla scelta della fascia</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+</body>
+</html>

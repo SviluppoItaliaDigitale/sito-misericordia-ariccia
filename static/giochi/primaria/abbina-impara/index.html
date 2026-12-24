@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abbina e Impara — Giochi · Misericordia di Ariccia</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/primaria/abbina-impara/">
+  <meta name="description" content="Abbina i rischi ai comportamenti corretti. Gioco di abbinamento sulla protezione civile per bambini dai 6 agli 11 anni.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="css/style.css?v=20261123b">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/primaria/abbina-impara/img/copertina.jpg)" class="mis-gioco vg" data-coach-game="abbina-impara">
+  <main id="main-content" tabindex="-1">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi della Sicurezza</a></li>
+            <li class="breadcrumb-item"><a href="../index.html">Scuola Primaria</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Abbina e Impara</li>
+          </ol>
+        </nav>
+        <h1>Abbina e Impara</h1>
+      </div>
+    </div>
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="game-container">
+            <div id="select-screen">
+            <div class="vg-copertina">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <p class="vg-cop-titolo">Abbina e Impara</p>
+
+              </div>
+            </div>
+              <p class="lead text-center mb-4">Scegli un argomento e collega ogni elemento alla sua descrizione!</p>
+              <div id="category-list" class="row g-3 justify-content-center"></div>
+              <div class="text-center mt-3">
+                <a href="../index.html" class="app-back-link"><i class="bi bi-arrow-left" aria-hidden="true"></i> Torna ai giochi</a>
+              </div>
+            </div>
+            <div id="game-screen" class="hide">
+              <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <span id="cat-title" class="fw-bold"></span>
+                <span>Abbinati: <strong><span id="matched-count">0</span>/<span id="matched-total">0</span></strong></span>
+              </div>
+              <p class="text-muted small mb-3">Tocca un elemento a sinistra, poi la descrizione che gli corrisponde a destra.</p>
+              <div class="match-area">
+                <div id="left-col" class="match-col" role="group" aria-label="Elementi"></div>
+                <div id="right-col" class="match-col" role="group" aria-label="Descrizioni"></div>
+              </div>
+              <div id="game-feedback" class="game-feedback hide" aria-live="polite"></div>
+            </div>
+            <div id="end-screen" class="hide text-center">
+              <div class="end-icon mb-3"><i class="bi bi-trophy" aria-hidden="true"></i></div>
+              <h2>Tutto abbinato!</h2>
+              <p id="end-msg" class="lead"></p>
+              <div class="attestato-inject my-3"></div>
+              <div class="d-flex flex-wrap justify-content-center gap-2">
+                <button id="another-btn" class="btn btn-primary"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i> Altro argomento</button>
+                <a href="../index.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Torna ai giochi</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="js/script.js?v=20261123c" defer></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

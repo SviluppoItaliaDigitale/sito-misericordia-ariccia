@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posiziona i Cartelli — Giochi · Misericordia di Ariccia</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/primaria/posiziona-cartelli/">
+  <meta name="description" content="Sposta i cartelli di pericolo, divieto e sicurezza nei posti giusti della scena. Si gioca con dita, mouse o frecce della tastiera.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="/giochi/assets/css/giochi.css">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <style>
+    .screen { display: block; }
+    .hide { display: none !important; }
+
+    .regole-box {
+      background: #e8f0fe; border-left: 4px solid #003F85; border-radius: 10px;
+      padding: 1rem 1.2rem; margin-bottom: 1rem;
+    }
+    .regole-box h2 { color: #003F85; font-size: 1.1rem; margin-top: 0; margin-bottom: .5rem; }
+    .regole-box ul { margin: 0; padding-left: 1.2rem; }
+    .regole-box li { margin-bottom: .3rem; }
+
+    .level-grid { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+    .level-card {
+      background: #fff; border-radius: 12px; padding: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      border: 2px solid transparent; cursor: pointer;
+      text-align: center; min-width: 160px; max-width: 200px;
+      transition: all .2s;
+    }
+    .level-card:hover, .level-card:focus {
+      border-color: #003F85; transform: translateY(-2px);
+    }
+    .level-card h3 { color: #003F85; font-size: 1rem; margin: .5rem 0 .2rem; }
+    .level-card p { font-size: .85rem; color: #5b6b7c; margin: 0; }
+
+    .hud {
+      display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .hud-pill {
+      background: #fff; border: 2px solid #003F85; border-radius: 20px;
+      padding: .3rem .9rem; font-size: .9rem; font-weight: 600; color: #003F85;
+    }
+    .hud-pill.ok { border-color: #198754; color: #198754; }
+    .hud-pill.ko { border-color: #dc3545; color: #dc3545; }
+
+    .scene-title {
+      background: #fff; border-radius: 12px; padding: .8rem 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06); margin-bottom: 1rem;
+    }
+    .scene-title h2 { color: #003F85; font-size: 1.15rem; margin: 0 0 .3rem 0; }
+    .scene-title p { margin: 0; color: #5b6b7c; font-size: .95rem; }
+
+    .scene {
+      position: relative;
+      background: #f3f6fa;
+      border: 2px dashed #cfd6df;
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      /* Tutte le scene hanno sei posti su due file di tre (x 5/32/59 %,
+         y 8/55 %, nell'ordine a-f): la griglia li distribuisce su tutta la
+         larghezza. Con le coordinate in percentuale il terzo di destra
+         restava vuoto su LIM e computer. Le coordinate dei dati restano
+         come riferimento e vengono ignorate da qui sotto. */
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 2rem;
+      justify-items: center;
+      align-items: center;
+    }
+    .slot {
+      position: relative;
+      left: auto !important; top: auto !important;
+      border: 2px dashed #adb5bd;
+      border-radius: 10px;
+      background: rgba(255,255,255,.6);
+      color: #5b6b7c;
+      font-size: .85rem;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: .3rem;
+      width: 104px; height: 104px;
+    }
+    .slot .sign { width: 88px; height: 88px; }
+    .slot.filled { border-style: solid; }
+    .slot.filled.correct { border-color: #198754; background: #d1e7dd; }
+    .slot.filled.wrong { border-color: #dc3545; background: #f8d7da; }
+    .slot-hint { pointer-events: none; }
+    /* Modalita' esperto: nasconde la scritta del posto vuoto. Il giocatore
+       deve dedurre quale cartello va dal CONTESTO della scena. */
+    .scene.esperto .slot-hint { display: none; }
+    .scene.esperto .slot::after {
+      content: '?';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: rgba(0, 63, 133, .35);
+      font-weight: 700;
+      pointer-events: none;
+    }
+    .scene.esperto .slot.filled::after { display: none; }
+
+    /* Selettore modalita' nella selezione scena */
+    .modalita-toggle {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: .8rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .mod-opt {
+      display: block;
+      padding: .8rem 1rem;
+      background: #fff;
+      border: 2px solid #cfd8e3;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .mod-opt:has(input:checked) {
+      border-color: #003F85;
+      background: #e7f1ff;
+    }
+    .mod-opt input { margin-right: .5rem; vertical-align: top; width: 1.25rem; height: 1.25rem; }
+    .mod-opt span { display: inline-block; vertical-align: top; }
+    .mod-opt small { display: block; color: #5b6b7c; font-weight: 400; margin-top: .15rem; }
+
+    .tray {
+      background: #fff; border-radius: 12px; padding: 1rem .8rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      display: flex; flex-wrap: wrap;
+      /* Gap verticale piu' grande del orizzontale: la label sotto ogni
+         pittogramma ha bisogno di respiro verticale per evitare
+         sovrapposizione fra una riga e l'altra. */
+      gap: 1.2rem 1rem;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 130px;
+    }
+
+    .sign {
+      width: 80px; height: 80px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,.12);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      position: relative;
+      transition: transform .12s, box-shadow .12s;
+    }
+    .sign:focus {
+      outline: 3px solid #003F85; outline-offset: 3px;
+    }
+    .sign.selected {
+      transform: scale(1.08);
+      box-shadow: 0 4px 14px rgba(0,63,133,.35);
+      outline: 3px solid #003F85; outline-offset: 3px;
+    }
+    .sign.dragging { opacity: .7; }
+    .sign.placed { cursor: default; }
+    .sign.placed.correct { box-shadow: 0 0 0 3px #198754; }
+    .sign.placed.wrong   { box-shadow: 0 0 0 3px #dc3545; }
+
+    /* Le sign ospitano pittogrammi ISO 7010 (sfondo del pittogramma già
+       conforme alla norma). Il bordo colorato della classe è solo etichetta
+       visiva di categoria: giallo=W avvertimento, rosso=P/F divieto/antincendio,
+       blu=M obbligo, verde=E sicurezza/uscita. */
+    .sign            { padding: 4px; background: #fff; }
+    .sign.danger     { border: 3px solid #b45309; }
+    .sign.vdf        { border: 3px solid #dc3545; }
+    .sign.ban        { border: 3px solid #dc3545; }
+    .sign.oblig      { border: 3px solid #0d6efd; }
+    .sign.safe       { border: 3px solid #198754; }
+    .sign.exit       { border: 3px solid #0f5132; }
+
+    .sign img.sign-iso {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Etichetta sotto il cartello, nel flusso della pagina: prima era in
+       posizione assoluta 28 px sotto il contenitore e finiva fuori dal
+       vassoio, staccata dal suo cartello (23/11/2026). */
+    .sign-label {
+      display: block; margin-top: .45rem;
+      font-size: .8rem; font-weight: 600; color: #003F85;
+      padding: 0 4px;
+      /* Permetto wrapping su 2 righe e larghezza maggiore: prima la label
+         "Primo soccorso" veniva troncata a "Primo soccors" perche' non
+         entrava in 140px nowrap. Ora si adatta al testo. */
+      max-width: 130px; min-width: 70px;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .sign-wrap { position: relative; display: flex; flex-direction: column; align-items: center; width: 96px; }
+
+    .drop-highlight { background: rgba(0,63,133,.15); border-color: #003F85 !important; }
+
+    .legenda {
+      background: #fff; border-radius: 10px; padding: .6rem 1rem;
+      display: flex; flex-wrap: wrap; gap: 1rem; font-size: .85rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,.05); margin-bottom: 1rem;
+    }
+    .legenda span { display: inline-flex; align-items: center; gap: .4rem; }
+    .legenda .dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 2px solid; }
+
+    .controls-tip {
+      /* Margine top piu' grande perche' le label dei cartelli sopra ora
+         vanno su 2 righe ed estendevano fino a sovrapporsi al
+         "Suggerimento" sotto. 1.6rem garantisce respiro visivo. */
+      font-size: .85rem; color: #5b6b7c; margin-top: 1.6rem; text-align: center;
+      padding-top: .4rem;
+    }
+    .controls-tip kbd {
+      background: #003F85; color: #fff; border-radius: 4px;
+      padding: 1px 6px; font-family: inherit; font-size: .8rem;
+    }
+
+    .end-box {
+      background: #fff; border-radius: 12px; padding: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,.08); text-align: center;
+    }
+    .end-box h2 { color: #003F85; }
+
+    @media (max-width: 576px) {
+      .sign { width: 64px; height: 64px; font-size: 1.8rem; }
+      .slot { width: 80px; height: 80px; font-size: .75rem; }
+      .slot .sign { width: 68px; height: 68px; }
+      .scene { padding: 1rem .4rem; row-gap: 1.2rem; }
+      .sign-label { font-size: .72rem; line-height: 1.15; }
+      .tray { gap: 1rem .6rem; padding: 1rem .5rem; }
+      .sign-wrap { width: 76px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sign, .level-card { transition: none; }
+    }
+    html.a11y-pause-anim .sign, html.a11y-pause-anim .level-card { transition: none; }
+  </style>
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/primaria/posiziona-cartelli/img/copertina.jpg)" class="mis-gioco vg" data-coach-game="posiziona-cartelli">
+  <main id="main-content" tabindex="-1" class="giochi-section">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi della Sicurezza</a></li>
+            <li class="breadcrumb-item"><a href="../index.html">Scuola Primaria</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Posiziona i Cartelli</li>
+          </ol>
+        </nav>
+        <h1>Posiziona i Cartelli</h1>
+        <p class="lead">Sposta ogni cartello nel punto giusto della scena. Giochi con il dito sullo smartphone, con il mouse o con le frecce della tastiera.</p>
+      </div>
+    </div>
+
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+          <!-- SCELTA LIVELLO -->
+          <div id="select-screen" class="screen">
+            <div class="vg-copertina">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <p class="vg-cop-titolo">Posiziona i Cartelli</p>
+              <p class="vg-cop-sotto">Sposta ogni cartello nel punto giusto della scena. Giochi con il dito sullo smartphone, con il mouse o con le frecce della tastiera.</p>
+              </div>
+            </div>
+            <div class="regole-box">
+              <h2><i class="bi bi-info-circle-fill me-1" aria-hidden="true"></i>Come funziona</h2>
+              <ul>
+                <li>Ogni scena ha alcuni <strong>posti vuoti</strong> con una scritta breve (es. "Primo soccorso").</li>
+                <li>Ogni cartello in basso ha <strong>sotto un'etichetta</strong> che dice cosa significa (es. "Primo soccorso").</li>
+                <li><strong>Abbina</strong> ogni cartello al posto vuoto che ha la stessa scritta o che significa la stessa cosa.</li>
+                <li><strong>Dalla lavagna interattiva, dal tablet o dal cellulare</strong>: tocca il cartello e poi il posto giusto, oppure trascinalo col dito.</li>
+                <li><strong>Dal computer</strong>: trascina col mouse, oppure seleziona con <kbd>Tab</kbd> e sposta con le <kbd>frecce</kbd>. Premi <kbd>Invio</kbd> per prendere o rilasciare.</li>
+                <li>Dopo aver messo tutti i cartelli, premi <strong>Verifica</strong>: ti diremo dove sono quelli giusti e dove sbagliati.</li>
+              </ul>
+            </div>
+
+            <p class="text-muted small mb-2" style="text-align:center;">Tutti i cartelli usati nel gioco sono pittogrammi <strong>ISO 7010</strong> ufficiali, gli stessi che vedi nelle scuole, nei luoghi di lavoro e nei centri commerciali.</p>
+            <div class="legenda" aria-label="Legenda colori ISO 7010">
+              <span><span class="dot" style="background:#FFD600;border-color:#000"></span><strong>Giallo, triangolo</strong> = pericolo (W)</span>
+              <span><span class="dot" style="background:#C8232C;border-color:#7f1d1d;border-radius:50%"></span><strong>Rosso, cerchio barrato</strong> = divieto (P)</span>
+              <span><span class="dot" style="background:#0072CE;border-color:#003F85;border-radius:50%"></span><strong>Blu, cerchio</strong> = obbligo (M)</span>
+              <span><span class="dot" style="background:#237F52;border-color:#0f5132"></span><strong>Verde, quadrato</strong> = sicurezza, uscita, primo soccorso (E)</span>
+              <span><span class="dot" style="background:#C8232C;border-color:#7f1d1d"></span><strong>Rosso, quadrato</strong> = antincendio (F)</span>
+            </div>
+
+            <h2 class="h5 text-center mt-4 mb-2">Modalità di gioco</h2>
+            <div class="modalita-toggle" role="radiogroup" aria-label="Modalità di gioco">
+              <label class="mod-opt">
+                <input type="radio" name="modalita" value="normale" checked>
+                <span><strong>Normale</strong><small>Il posto vuoto mostra la scritta del cartello giusto: matching diretto.</small></span>
+              </label>
+              <label class="mod-opt">
+                <input type="radio" name="modalita" value="esperto">
+                <span><strong>Esperto</strong><small>Il posto vuoto è solo una sagoma: deduci il cartello dal contesto della scena.</small></span>
+              </label>
+            </div>
+
+            <h2 class="h5 text-center mt-4 mb-3">Scegli una scena</h2>
+            <div class="level-grid" id="level-list"></div>
+          </div>
+
+          <!-- GIOCO -->
+          <div id="game-screen" class="screen hide">
+            <div class="hud">
+              <span class="hud-pill" id="hud-scene">—</span>
+              <span class="hud-pill ok" id="hud-ok">Giusti: 0</span>
+              <span class="hud-pill ko" id="hud-ko">Sbagliati: 0</span>
+            </div>
+
+            <div class="scene-title">
+              <h2 id="scene-title">Scena</h2>
+              <p id="scene-desc">Descrizione</p>
+            </div>
+
+            <div class="scene" id="scene"></div>
+
+            <div class="tray" id="tray" aria-label="Cartelli disponibili"></div>
+
+            <p class="controls-tip">
+              Suggerimento: seleziona un cartello con il dito o con <kbd>Tab</kbd>, poi usa le <kbd>frecce</kbd> per spostarlo e <kbd>Invio</kbd> per confermare.
+            </p>
+
+            <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+              <button id="check-btn" class="btn btn-primary"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Verifica</button>
+              <button id="reset-btn" class="btn btn-outline-secondary"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i>Ricomincia scena</button>
+              <button id="back-btn" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Altre scene</button>
+            </div>
+
+            <div id="feedback-msg" class="alert alert-info mt-3 hide" role="status" aria-live="polite"></div>
+          </div>
+
+          <!-- FINE -->
+          <div id="end-screen" class="screen hide">
+            <div class="end-box">
+              <div class="app-card-icon icon-blue mx-auto mb-3" style="width:70px;height:70px;font-size:2rem;">
+                <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+              </div>
+              <h2>Scena completata!</h2>
+              <p class="lead" id="end-msg">Ottimo lavoro!</p>
+              <p class="text-muted">Cartelli giusti: <strong><span id="end-score">0</span></strong> su <strong><span id="end-max">0</span></strong></p>
+              <div id="attestato-box" class="my-3"></div>
+              <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+                <button id="another-btn" class="btn btn-primary"><i class="bi bi-collection-play-fill me-1" aria-hidden="true"></i>Prova un'altra scena</button>
+                <a href="../index.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Torna ai giochi</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="index-script1.js?v=87bae57cb8"></script>
+  <script src="/giochi/assets/js/attestato-inclusivo.js"></script>
+
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

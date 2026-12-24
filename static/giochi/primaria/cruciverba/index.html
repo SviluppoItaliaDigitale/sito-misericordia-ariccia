@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cruciverba della Sicurezza — Giochi · Misericordia di Ariccia</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/primaria/cruciverba/">
+  <meta name="description" content="Cruciverba con definizioni sulla protezione civile: risolvi le parole orizzontali e verticali.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="css/style.css?v=20261123b">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/primaria/cruciverba/img/copertina.jpg)" class="mis-gioco vg" data-coach-game="cruciverba">
+  <main id="main-content" tabindex="-1">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi della Sicurezza</a></li>
+            <li class="breadcrumb-item"><a href="../index.html">Scuola Primaria</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Cruciverba</li>
+          </ol>
+        </nav>
+        <h1>Cruciverba della Sicurezza</h1>
+        <p class="lead">Completa la griglia con le parole della protezione civile!</p>
+      </div>
+    </div>
+
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+          <div id="start-screen" class="screen text-center">
+            <div class="vg-copertina">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <p class="vg-cop-titolo">Cruciverba della Sicurezza</p>
+              <p class="vg-cop-sotto">Completa la griglia con le parole della protezione civile!</p>
+              <button id="start-btn" class="btn vg-cop-btn"><i class="bi bi-play-fill me-1" aria-hidden="true"></i> Inizia!</button>
+              </div>
+            </div>
+            <div class="app-card-icon icon-blue mx-auto mb-3" style="width:80px;height:80px;font-size:2rem;">
+              <i class="bi bi-grid-3x3" aria-hidden="true"></i>
+            </div>
+            <h2>Come si gioca</h2>
+            <p class="text-muted">Leggi le definizioni e scrivi le parole nella griglia. Le parole orizzontali si leggono da sinistra a destra, le verticali dall'alto verso il basso. Usa il pulsante <strong>Aiuto</strong> se sei in difficoltà.</p>
+            <p class="fw-bold mb-2">Scegli la difficoltà:</p>
+            <div class="difficulty-selector" role="radiogroup" aria-label="Difficoltà">
+              <button class="btn btn-outline-primary active" data-level="facile" role="radio" aria-checked="true">Facile</button>
+              <button class="btn btn-outline-primary" data-level="medio" role="radio" aria-checked="false">Medio</button>
+              <button class="btn btn-outline-primary" data-level="difficile" role="radio" aria-checked="false">Difficile</button>
+            </div>
+            <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+              
+              <a href="../index.html" class="btn btn-outline-secondary btn-lg"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Torna ai giochi</a>
+            </div>
+          </div>
+
+          <div id="game-screen" class="screen hide">
+            <div class="cw-toolbar">
+              <div class="cw-stat"><i class="bi bi-check-circle me-1" aria-hidden="true"></i> Parole: <strong><span id="cw-solved">0</span>/<span id="cw-total">0</span></strong></div>
+              <div class="cw-stat"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i> Aiuti: <strong id="cw-hints">3</strong></div>
+              <div class="cw-btns">
+                <button id="check-btn" class="btn btn-sm btn-outline-primary" type="button"><i class="bi bi-check2-square me-1" aria-hidden="true"></i> Verifica</button>
+                <button id="hint-btn" class="btn btn-sm btn-outline-warning" type="button"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i> Aiuto</button>
+                <button id="reset-btn" class="btn btn-sm btn-outline-secondary" type="button"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i> Pulisci</button>
+                <button id="new-grid-btn" class="btn btn-sm btn-outline-secondary" type="button"><i class="bi bi-shuffle me-1" aria-hidden="true"></i> Nuovo schema</button>
+              </div>
+            </div>
+
+            <div class="row g-3 mt-2">
+              <div class="col-lg-7">
+                <div id="grid-wrap" class="grid-wrap">
+                  <div id="grid" class="grid" role="grid" aria-label="Griglia del cruciverba"></div>
+                </div>
+                <div id="current-clue" class="current-clue" aria-live="polite">Seleziona una casella per vedere la definizione.</div>
+              </div>
+              <div class="col-lg-5">
+                <div class="clues-block">
+                  <h3 class="clues-title">Orizzontali</h3>
+                  <ol id="clues-across" class="clues-list"></ol>
+                </div>
+                <div class="clues-block mt-3">
+                  <h3 class="clues-title">Verticali</h3>
+                  <ol id="clues-down" class="clues-list"></ol>
+                </div>
+              </div>
+            </div>
+
+            <div id="feedback-box" class="cw-feedback hide" aria-live="polite"></div>
+          </div>
+
+          <div id="results-screen" class="screen hide text-center">
+            <h2>Cruciverba completato!</h2>
+            <p class="lead">Hai risolto <strong><span id="final-solved">0</span></strong> parole con <strong><span id="final-hints">0</span></strong> aiuti usati.</p>
+            <p id="feedback-message" class="text-muted"></p>
+            <div class="attestato-inject my-3"></div>
+            <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+              <button id="restart-btn" class="btn btn-primary"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i> Gioca ancora</button>
+              <a href="../index.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Torna ai giochi</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="js/puzzles.js?v=20261123"></script>
+  <script src="js/script.js?v=20261123c"></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

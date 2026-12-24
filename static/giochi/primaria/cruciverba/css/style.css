@@ -1,0 +1,222 @@
+/* Cruciverba — stile dedicato */
+
+.screen { display: block; }
+.screen.hide { display: none !important; }
+
+.difficulty-selector {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  justify-content: center;
+  margin-bottom: .5rem;
+}
+.difficulty-selector .btn.active {
+  background: #003F85;
+  color: #fff;
+  border-color: #003F85;
+}
+
+.cw-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 10px;
+  padding: .6rem 1rem;
+}
+.cw-stat {
+  font-size: .9rem;
+  color: #003F85;
+}
+.cw-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.grid-wrap {
+  background: #fff;
+  border: 1px solid rgba(0,63,133,.1);
+  border-radius: 10px;
+  padding: .6rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,.05);
+  overflow-x: auto;
+}
+
+.grid {
+  display: grid;
+  gap: 2px;
+  background: #003F85;
+  padding: 2px;
+  border-radius: 6px;
+  margin: 0 auto;
+  width: fit-content;
+}
+
+/* ogni cella — la dimensione si adatta al viewport */
+.cell {
+  position: relative;
+  width: clamp(26px, 7.5vw, 44px);
+  height: clamp(26px, 7.5vw, 44px);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.cell.black {
+  background: #003F85;
+}
+.cell input {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  text-align: center;
+  font-size: clamp(.85rem, 3vw, 1.1rem);
+  font-weight: 700;
+  color: #003F85;
+  text-transform: uppercase;
+  background: transparent;
+  padding: 0;
+  line-height: 1;
+  caret-color: #003F85;
+}
+.cell input:focus {
+  /* Blu del Gruppo: l'arancione di prima sul fondo chiaro della casella
+     stava a 2,7:1, sotto il 3:1 chiesto per l'indicatore del fuoco. */
+  outline: 3px solid #003F85;
+  outline-offset: -3px;
+  background: #fff3e0;
+}
+.cell.highlight input {
+  background: #e8f0fe;
+}
+.cell.active input {
+  background: #ffe0b2;
+}
+.cell.correct input {
+  background: #d1e7dd;
+  color: #0f5132;
+}
+.cell.wrong input {
+  background: #f8d7da;
+  color: #58151c;
+}
+.cell-number {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-size: .6rem;
+  font-weight: 700;
+  color: #003F85;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.current-clue {
+  margin-top: .75rem;
+  padding: .7rem .9rem;
+  background: #e8f0fe;
+  border-left: 4px solid #003F85;
+  border-radius: 6px;
+  font-size: .95rem;
+  color: #003F85;
+  font-weight: 500;
+  min-height: 2.4em;
+}
+
+.clues-block {
+  background: #fff;
+  border: 1px solid rgba(0,63,133,.08);
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 3px 10px rgba(0,0,0,.04);
+}
+.clues-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #003F85;
+  margin: 0 0 .5rem;
+  padding-bottom: .3rem;
+  border-bottom: 2px solid #ff6600;
+}
+.clues-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.clues-list li {
+  /* Ogni definizione si tocca per andare alla parola: almeno 44 px di
+     altezza, come gli altri comandi dei giochi sulla LIM. */
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: .5rem .3rem;
+  font-size: .88rem;
+  line-height: 1.35;
+  cursor: pointer;
+  border-bottom: 1px dashed #e9ecef;
+  color: #333;
+}
+.clues-list li:hover { background: #f8f9fa; }
+.clues-list li.active {
+  background: #fff3e0;
+  color: #003F85;
+  font-weight: 600;
+}
+.clues-list li.solved {
+  color: #0f5132;
+  text-decoration: line-through;
+  opacity: .7;
+}
+.clues-list li .num {
+  display: inline-block;
+  flex: 0 0 auto;
+  min-width: 1.8em;
+  font-weight: 700;
+  color: #003F85;
+}
+
+.cw-feedback {
+  margin-top: 1rem;
+  padding: .8rem 1rem;
+  border-radius: 8px;
+  text-align: left;
+  font-weight: 600;
+  animation: cwFeedbackSlide .35s ease;
+}
+.cw-feedback.correct {
+  background: #d1e7dd;
+  color: #0f5132;
+  border: 1px solid #badbcc;
+}
+.cw-feedback.wrong {
+  background: #fff3cd;
+  color: #664d03;
+  border: 1px solid #ffe69c;
+}
+.cw-feedback strong { font-size: 1.05rem; }
+.cw-feedback small {
+  display: block;
+  margin-top: .35rem;
+  font-weight: 400;
+  font-size: .9rem;
+  line-height: 1.45;
+  opacity: .95;
+}
+@keyframes cwFeedbackSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cw-feedback { animation: none; }
+}
+html.a11y-pause-anim .cw-feedback { animation: none; }
+
+/* Sizing su mobile gestito direttamente da clamp() su .cell e .cell input */
+.cell-number { font-size: clamp(.5rem, 1.7vw, .6rem); }

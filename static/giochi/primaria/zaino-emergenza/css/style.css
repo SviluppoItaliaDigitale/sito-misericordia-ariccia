@@ -1,0 +1,147 @@
+.game-container { max-width: 800px; margin: 0 auto; }
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+.item-card {
+    background: #fff;
+    border: 2px solid #dee2e6;
+    border-radius: 10px;
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    user-select: none;
+}
+.item-card:hover { border-color: #004d99; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.item-card .item-icon { font-size: 2rem; display: block; margin-bottom: 6px; }
+.item-card .item-name { font-size: 0.82rem; font-weight: 600; }
+.item-card.correct {
+    border-color: #2e7d32; background: #e8f5e9; pointer-events: none;
+    animation: popIn 0.4s ease;
+}
+.item-card.correct .item-icon::after { content: ' \2713'; color: #1b5e20; font-size: 1.1rem; font-weight: 700; }
+.item-card.wrong {
+    border-color: #c62828; background: #ffebee; pointer-events: none;
+    animation: shake 0.4s ease;
+}
+.item-card.wrong .item-icon { opacity: 0.4; }
+.item-card.wrong .item-name { text-decoration: line-through; color: #842029; } /* 7:1 sul rosa; il grigio di prima era 2,5:1 */
+.item-card.wrong::after { content: '\2717'; display: block; color: #b02a37; font-weight: 700; line-height: 1; margin-top: 4px; }
+@keyframes popIn {
+    0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); }
+}
+@keyframes shake {
+    0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); }
+}
+.zaino-visual {
+    width: 80px; height: 100px; margin: 0 auto; position: relative;
+    background: #e3f2fd; border: 3px solid #004d99; border-radius: 8px 8px 12px 12px;
+    overflow: hidden;
+}
+.zaino-icon {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-size: 2rem; color: #004d99; z-index: 2; opacity: 0.3;
+}
+.zaino-fill {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 0;
+    background: #2e7d32;
+    transition: height 0.5s ease; border-radius: 0 0 9px 9px;
+}
+.feedback-toast {
+    position: fixed; left: 50%; transform: translateX(-50%); bottom: 30px;
+    padding: 10px 24px; border-radius: 24px; font-weight: 700; font-size: 0.95rem;
+    color: white; z-index: 50; animation: toastSlide 1.5s ease forwards;
+    pointer-events: none;
+}
+.feedback-toast.good { background: #2e7d32; }
+.feedback-toast.bad { background: #c62828; }
+@keyframes toastSlide {
+    0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+    15% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    85% { opacity: 1; }
+    100% { opacity: 0; }
+}
+.win-screen-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: flex; justify-content: center; align-items: center; z-index: 100; }
+.win-box { background: white; padding: 40px; border-radius: 16px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); max-width: 90%; }
+.hide { display: none !important; }
+@media (max-width: 600px) {
+    .items-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .item-card { padding: 10px 6px; }
+    .item-card .item-icon { font-size: 1.5rem; }
+    .item-card .item-name { font-size: 0.72rem; }
+}
+
+/* Selettore modalita' (veloce / completa) — radio button piu' grandi e leggibili */
+.modalita-zaino {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: .6rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.mod-zaino {
+  display: block;
+  padding: .8rem 1rem;
+  background: #fff;
+  border: 2px solid #cfd8e3;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+  font-size: .95rem;
+}
+.mod-zaino:has(input:checked) {
+  border-color: #003F85;
+  background: #e7f1ff;
+}
+.mod-zaino input { margin-right: .5rem; vertical-align: middle; width: 1.25rem; height: 1.25rem; }
+
+/* Meno movimento: niente scatti sulle carte e il messaggio resta fermo
+   finché lo script non lo toglie (con l'animazione azzerata sparirebbe). */
+@media (prefers-reduced-motion: reduce) {
+  .item-card, .zaino-fill, .mod-zaino { transition: none; }
+  .item-card:hover { transform: none; }
+  .item-card.correct, .item-card.wrong, .feedback-toast { animation: none; }
+}
+html.a11y-pause-anim .item-card.correct,
+html.a11y-pause-anim .item-card.wrong,
+html.a11y-pause-anim .feedback-toast { animation: none; }
+/* Sotto i 992 px c'è la barra fissa del sito in basso: il messaggio sale sopra */
+@media (max-width: 991.98px) {
+  .feedback-toast { bottom: 96px; max-width: calc(100% - 32px); text-align: center; }
+}
+
+/* Bootstrap Italia, dopo un tocco, impone "border-color: inherit !important"
+   (attributo data-focus-mouse) e il bordo rosso o verde diventava nero:
+   qui si rimettono i colori che dicono giusto/sbagliato. */
+.items-grid .item-card[data-focus-mouse] { border-color: #dee2e6 !important; }
+.items-grid .item-card.correct { border-color: #2e7d32 !important; }
+.items-grid .item-card.wrong { border-color: #c62828 !important; }
+
+/* Stanza in 3D (js/stanza3d.js): le schede diventano pulsanti trasparenti sopra gli oggetti sugli scaffali */
+.stanza-3d { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+.zaino-3d { position: relative; height: calc(100vh - 92px); min-height: 460px; max-height: 900px; overflow: hidden; border-radius: 18px; background: #ecd3a8; box-shadow: 0 14px 40px rgba(0,31,66,.28); scroll-margin-top: 72px; }
+.zaino-3d .zaino-visual { display: none; }
+.zaino-3d > .d-flex { position: absolute; z-index: 4; top: 12px; right: 12px; margin: 0 !important; pointer-events: none; }
+.zaino-3d > .d-flex p { padding: .45rem 1rem; color: #fff; background: #00264f; border-radius: 20px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+.zaino-3d > .d-flex p .text-danger { color: #fff !important; }
+.zaino-3d .items-grid { position: absolute; z-index: 3; top: 0; right: 0; bottom: 0; left: 0; display: block; }
+.zaino-3d .item-card { position: absolute; display: flex; align-items: flex-end; justify-content: center; padding: 0; background: none; border: 0 !important; border-radius: 12px; box-shadow: none; transform: none !important; animation: none; transition: none; }
+.zaino-3d .item-icon { display: none; }
+.zaino-3d .item-name { position: absolute; top: calc(100% - 1.45rem); left: 50%; transform: translateX(-50%); width: -moz-max-content; width: max-content; max-width: 100%; padding: .18rem .55rem; font-size: .82rem; line-height: 1.15; color: #17212b; background: #fffaf0; border-radius: 8px; box-shadow: 0 2px 6px rgba(60,30,0,.35); }
+.zaino-3d .item-card:hover .item-name, .zaino-3d .item-card:focus .item-name { color: #fff; background: #003F85; }
+.zaino-3d .item-card:focus-visible { outline: 3px solid #003F85; outline-offset: -2px; }
+.zaino-3d .item-card.correct, .zaino-3d .item-card.wrong { background: none; }
+.zaino-3d .item-card.correct .item-name { color: #fff; background: #1b6b22; }
+.zaino-3d .item-card.correct .item-name::before { content: "\2713\00a0"; }
+.zaino-3d .item-card.wrong .item-name { color: #fff; background: #a01c28; }
+.zaino-3d .item-card.wrong::after { content: none; }
+.zaino-largo { flex: 0 0 100%; max-width: 100%; }
+.zaino-largo .game-container { max-width: none; }
+@media (max-width: 767.98px) {
+  .zaino-3d { height: calc(100vh - 146px); min-height: 480px; border-radius: 14px; }
+  .zaino-3d > .d-flex { left: 8px; right: 8px; top: 8px; }
+  .zaino-3d > .d-flex p { padding: .28rem .7rem; font-size: .85rem; }
+  .zaino-3d .item-name { top: calc(100% - 1.15rem); padding: .12rem .3rem; font-size: .7rem; }
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codice Arancione — Giochi Ragazzi</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/ragazzi/codice-arancione/">
+  <meta name="description" content="Allestisci un'area di accoglienza per gli sfollati rispettando i vincoli logistici e di sicurezza.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="/giochi/assets/css/giochi.css">
+  <link rel="stylesheet" href="/giochi/ragazzi/assets/ragazzi.css">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <style>
+    .coa-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; }
+    @media (max-width: 800px) { .coa-grid { grid-template-columns: 1fr; } }
+    .risorse-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .5rem; }
+    .risorsa {
+      background: #fff; border: 2px solid #e9ecef; border-radius: 8px;
+      padding: .55rem .7rem; cursor: pointer; position: relative;
+      display: flex; align-items: center; gap: .4rem;
+      font-size: .88rem;
+    }
+    .risorsa:hover { border-color: var(--rag-blu); }
+    .risorsa { min-height: 48px; text-align: left; }
+    .risorsa small { flex-shrink: 0; font-weight: 700; }
+    #verifica { min-height: 44px; }
+    .risorsa.attiva { background: var(--rag-blu); color: #fff; border-color: var(--rag-blu); }
+    .risorsa .q {
+      position: absolute; top: -8px; right: -8px;
+      background: var(--rag-verde); color: #fff;
+      border-radius: 50%; width: 22px; height: 22px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .7rem; font-weight: 700;
+    }
+    .budget-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .3rem 0; border-bottom: 1px dashed #ddd; font-size: .9rem;
+    }
+    .check-item { padding: .4rem 0; display: flex; gap: .4rem; }
+    .check-item .icon { width: 24px; font-weight: 700; }
+    .check-item.ok .icon { color: var(--rag-verde); }
+    .check-item.warn .icon { color: var(--rag-arancio); }
+    .check-item.ko .icon { color: var(--rag-rosso); }
+
+    /* Scenario header: icona simbolica grande + briefing. Il colore di sfondo
+       dell'icona cambia per scenario (frana=ambra, alluvione=blu, sisma=rosso
+       scuro, AIB=rosso fuoco). Permette di identificare a colpo d'occhio il
+       tipo di emergenza con un linguaggio cromatico coerente alle allerte. */
+    .scenario-card-row {
+      display: flex; gap: 1rem; align-items: center;
+    }
+    .scenario-icon {
+      flex-shrink: 0;
+      width: 72px; height: 72px;
+      border-radius: 14px;
+      background: var(--rag-blu);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.4rem;
+      box-shadow: 0 3px 8px rgba(0,0,0,.15);
+      transition: background .3s;
+    }
+    .scenario-text { flex: 1; min-width: 0; }
+    @media (max-width: 480px) {
+      .scenario-icon { width: 56px; height: 56px; font-size: 1.8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scenario-icon { transition: none; }
+    }
+
+    /* Revisione grafica: bordo delle risorse visibile (3:1 sul bianco) e
+       bordo di stato conservato dopo il tocco (vedi giochi.css, --giochi-bordo). */
+    .risorsa { border-color: #7d8ea3; --giochi-bordo: #7d8ea3; }
+    .risorsa:hover, .risorsa.attiva { --giochi-bordo: var(--rag-blu); }
+  </style>
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/ragazzi/codice-arancione/img/copertina.jpg)" class="mis-gioco rag-body vg" data-coach-game="codice-arancione">
+  <main id="main-content" tabindex="-1">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi della Sicurezza</a></li>
+            <li class="breadcrumb-item"><a href="../index.html">Ragazzi</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Codice Arancione</li>
+          </ol>
+        </nav>
+        <h1>Codice Arancione</h1>
+        <p class="lead">Allestisci un'area di accoglienza per gli sfollati rispettando i vincoli.</p>
+      </div>
+    </div>
+
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+          <div id="intro" class="rag-panel">
+            <div class="vg-copertina">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <p class="vg-cop-titolo">Codice Arancione</p>
+              <p class="vg-cop-sotto">Allestisci un'area di accoglienza per gli sfollati rispettando i vincoli.</p>
+              <button id="start" class="btn vg-cop-btn"><i class="bi bi-bounding-box me-1"></i> Apri il campo</button>
+              </div>
+            </div>
+            <h2>Riunione informativa</h2>
+            <p>Sei <strong>Funzionario di sala operativa</strong> al COC, che il Sindaco ha attivato dopo un'emergenza: devi allestire un'area di accoglienza per gli sfollati nel palazzetto comunale rispettando i vincoli logistici, sanitari e di sicurezza.</p>
+            <p>Ogni partita propone uno scenario diverso (frana, alluvione, sisma, incendio boschivo) con popolazione, budget e priorità specifiche. <strong>Attento agli eventi sopravvenuti</strong>: durante l'allestimento la situazione può cambiare.</p>
+            
+          </div>
+
+          <div id="game" class="hide">
+            <!-- Header scenario: titolo + briefing + target posti, in evidenza -->
+            <div class="scenario-card rag-panel mb-3">
+              <div class="scenario-card-row">
+                <div class="scenario-icon" aria-hidden="true">
+                  <i class="bi bi-exclamation-octagon-fill"></i>
+                </div>
+                <div class="scenario-text">
+                  <h2 class="h5 mb-1" id="scenario-titolo">Codice Arancione</h2>
+                  <p class="small mb-1" id="scenario-briefing">Riunione informativa dello scenario.</p>
+                  <p class="small mb-0"><strong>Target posti letto: <span id="target-posti">200</span></strong></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box evento sopravvenuto (alert giallo, appare quando scatta) -->
+            <div id="sopravvenuto" class="alert alert-warning hide" role="alert" aria-live="assertive">
+              <h3 class="h6 mb-1" id="sopravv-titolo"></h3>
+              <p class="mb-0" id="sopravv-testo"></p>
+            </div>
+
+            <div class="coa-grid">
+              <div class="rag-panel">
+                <h3 class="h6">Risorse da allestire</h3>
+                <p class="small text-muted">Tocca una risorsa per aggiungerla, toccala di nuovo per toglierla. Il numero a destra è il costo.</p>
+                <div id="risorse" class="risorse-grid"></div>
+              </div>
+              <div class="rag-panel">
+                <h3 class="h6">Dashboard</h3>
+                <div class="budget-row"><span>Budget disponibile</span><strong id="budget">200</strong></div>
+                <div class="budget-row"><span>Posti letto allestiti</span><strong id="posti">0</strong></div>
+                <div class="budget-row"><span>Servizi igienici</span><strong id="igienici">0</strong></div>
+                <div class="budget-row"><span>Pasti/giorno</span><strong id="pasti">0</strong></div>
+                <div class="budget-row"><span>Copertura sanitaria</span><strong id="sanita">No</strong></div>
+                <div class="budget-row"><span>Accessibilità</span><strong id="access">No</strong></div>
+                <div class="budget-row"><span>Copertura bambini</span><strong id="bambini">No</strong></div>
+                <button id="verifica" class="btn btn-primary w-100 mt-3"><i class="bi bi-check-circle me-1"></i> Allestimento pronto</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="end" class="rag-panel hide">
+            <div class="text-center">
+              <div class="display-4 text-primary mb-2"><i class="bi bi-bounding-box"></i></div>
+              <h2>Esito allestimento</h2>
+              <p class="lead">Punteggio: <strong><span id="final-punti">0</span></strong> / <strong><span id="final-max">100</span></strong></p>
+            </div>
+            <div id="checklist" class="mt-3"></div>
+            <p id="final-msg" class="text-muted text-center mt-3"></p>
+            <div class="attestato-inject my-3"></div>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <button id="restart" class="btn btn-primary"><i class="bi bi-arrow-repeat me-1"></i> Riprova</button>
+              <a href="../index.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i> Torna ai giochi</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="index-script1.js?v=7b7adb08b9"></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

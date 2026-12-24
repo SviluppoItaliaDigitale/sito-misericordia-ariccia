@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memory Facile — Giochi Piccoli Esploratori</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/infanzia/memory-facile/">
+  <meta name="description" content="Memory con livelli (3, 4, 6 coppie) illustrato sulla protezione civile. Gioco semplice per bambini dai 3 ai 6 anni.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="/giochi/assets/css/giochi.css">
+  <link rel="stylesheet" href="/giochi/infanzia/assets/infanzia.css">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/tts-bambini.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <style>
+    .mem-grid {
+      display: grid; gap: .75rem;
+      max-width: 480px; margin: 0 auto;
+    }
+    .mem-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .mem-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    /* Spazio fra le carte e il pulsante «Ascolta», che prima toccava l'ultima fila. */
+    #game-card > .tts-bambini-wrap { margin-top: 1.1rem; }
+    .level-badge {
+      display: inline-block; background: var(--inf-blu); color: #fff;
+      padding: .35rem .9rem; border-radius: 999px;
+      font-weight: 800; font-size: 1rem; margin-bottom: .5rem;
+    }
+    .level-up {
+      text-align: center; padding: 1.5rem 1rem;
+      background: linear-gradient(135deg, #fff8d6, #ffe4b5);
+      border: 4px solid #F4B700; border-radius: 22px;
+    }
+    .level-up .stelle { font-size: 2.5rem; line-height: 1; margin-bottom: .5rem; }
+    .level-up .titolo { color: var(--inf-blu); font-weight: 800; font-size: 1.6rem; margin-bottom: .3rem; }
+    .mem-card {
+      aspect-ratio: 1; border-radius: 18px; cursor: pointer;
+      perspective: 800px; background: transparent; border: 0; padding: 0;
+    }
+    .mem-inner {
+      position: relative; width: 100%; height: 100%;
+      transition: transform .5s; transform-style: preserve-3d;
+    }
+    .mem-card.flipped .mem-inner, .mem-card.matched .mem-inner {
+      transform: rotateY(180deg);
+    }
+    .mem-face {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 18px; backface-visibility: hidden;
+      font-size: 3rem;
+    }
+    .mem-front {
+      background: linear-gradient(135deg, var(--inf-blu), #2a5ea6);
+      color: #fff;
+      box-shadow: 0 4px 0 rgba(0,0,0,.2);
+    }
+    .mem-back .mem-img { width: 78%; height: 78%; object-fit: contain; display: block; }
+    .inf-attribuzione { text-align: center; font-size: .8rem; color: #495057; margin: 1.5rem 0 0; }
+    .inf-attribuzione a { display: inline-block; padding: .4rem 0; color: #003F85; }
+    .mem-back {
+      background: #fff; border: 3px solid var(--inf-blu);
+      transform: rotateY(180deg);
+    }
+    .mem-card.matched .mem-back { background: #d1e7dd; border-color: var(--inf-verde); }
+    .tina-perche {
+      background: #d1e7dd; border: 2px solid #198754;
+      border-radius: 18px; padding: .8rem 1rem;
+      font-size: 1rem; font-weight: 600; color: #0f5132;
+      text-align: center; margin: 1rem 0 0;
+      animation: perche-in .35s ease;
+    }
+    .tina-perche.hide { display: none !important; }
+    @keyframes perche-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tina-perche { animation: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/infanzia/memory-facile/img/copertina.jpg)" class="mis-gioco inf-body vg" data-coach-game="memory-facile">
+  <main id="main-content" tabindex="-1" class="inf-main">
+    <nav aria-label="Percorso">
+      <a href="../index.html" class="inf-back"><i class="bi bi-arrow-left"></i> Torna ai giochi</a>
+    </nav>
+            <div class="vg-copertina vg-bassa">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <h1 class="vg-cop-titolo">Memory Facile</h1>
+              <p class="vg-cop-sotto">Trova tutte le coppie uguali in <strong>3 livelli</strong>!</p>
+              </div>
+            </div>
+
+    <div class="inf-card" id="game-card">
+      <div class="text-center mb-2">
+        <span class="level-badge" id="level-badge">Livello 1 di 3</span>
+      </div>
+      <div class="text-center mb-3">
+        <span class="inf-score"><i class="bi bi-heart-fill"></i> Coppie: <span id="count">0</span> / <span id="total">3</span></span>
+      </div>
+      <div id="grid" class="mem-grid cols-3" role="group" aria-label="Griglia del memory"></div>
+      <div id="perche" class="tina-perche hide" aria-live="polite"></div>
+      <div class="tts-bambini-wrap">
+        <button type="button" class="tts-bambini-btn" data-tts="Trova le coppie uguali. Tocca due carte." aria-label="Ascolta come si gioca">Ascolta</button>
+      </div>
+    </div>
+
+    <div id="level-up" class="inf-card hide">
+      <div class="level-up">
+        <div class="stelle">⭐⭐⭐</div>
+        <div class="titolo" id="level-up-titolo">Livello 1 superato!</div>
+        <p class="mb-3" id="level-up-msg">Pronto per il livello 2?</p>
+        <button id="next-level" class="inf-big-btn" style="background:var(--inf-blu);"><i class="bi bi-arrow-right"></i> Livello successivo</button>
+      </div>
+    </div>
+
+    <div id="end" class="inf-card inf-end hide">
+      <div class="bravi">Evviva!</div>
+      <p class="h5 mb-3">Hai superato tutti i livelli!</p>
+      <p class="text-muted small">Hai trovato 13 coppie in totale. Sei un piccolo campione di memoria!</p>
+      <div class="attestato-inject my-3"></div>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <button id="restart" class="inf-big-btn" style="background:var(--inf-blu);"><i class="bi bi-arrow-repeat"></i> Ancora</button>
+        <a href="../index.html" class="inf-back"><i class="bi bi-arrow-left"></i> Altri giochi</a>
+      </div>
+    </div>
+    <p class="inf-attribuzione">Pittogrammi: Sergio Palao, <a href="https://www.protezionecivilegenzano.it/attribuzioni-pittogrammi/">ARASAAC (CC BY-NC-SA 4.0)</a>; cartelli di sicurezza ISO 7010.</p>
+  </main>
+
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/infanzia/assets/infanzia.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="index-script1.js?v=23d0b0e34f"></script>
+  <script src="/giochi/assets/js/tts-bambini.js" defer></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

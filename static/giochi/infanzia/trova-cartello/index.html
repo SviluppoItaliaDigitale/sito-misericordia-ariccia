@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trova il Cartello — Giochi Piccoli Esploratori</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/infanzia/trova-cartello/">
+  <meta name="description" content="Tina ti chiede di trovare un cartello: tocca quello giusto tra quattro. 12 cartelli in 2 round. Gioco educativo per bambini dai 3 ai 6 anni.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="/giochi/assets/css/giochi.css">
+  <link rel="stylesheet" href="/giochi/infanzia/assets/infanzia.css">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/tts-bambini.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <style>
+    .level-badge {
+      display: inline-block; background: var(--inf-blu); color: #fff;
+      padding: .35rem .9rem; border-radius: 999px;
+      font-weight: 800; font-size: 1rem; margin-bottom: .8rem;
+    }
+    .round-up {
+      text-align: center; padding: 1.5rem 1rem;
+      background: linear-gradient(135deg, #fff8d6, #ffe4b5);
+      border: 4px solid #F4B700; border-radius: 22px;
+    }
+    .round-up .stelle { font-size: 2.5rem; line-height: 1; margin-bottom: .5rem; }
+    .round-up .titolo { color: var(--inf-blu); font-weight: 800; font-size: 1.6rem; margin-bottom: .3rem; }
+    .tina-fumetto {
+      background: #fff; border: 3px solid var(--inf-blu, #003F85);
+      border-radius: 22px; padding: 1rem 1.2rem;
+      font-size: 1.2rem; font-weight: 700; color: var(--inf-blu, #003F85);
+      text-align: center; margin-bottom: 1rem;
+      position: relative;
+    }
+    .tina-fumetto::after {
+      content: ""; position: absolute; left: 40px; bottom: -18px;
+      border-width: 18px 12px 0 12px; border-style: solid;
+      border-color: var(--inf-blu, #003F85) transparent transparent transparent;
+    }
+    .tina-fumetto::before {
+      content: ""; position: absolute; left: 42px; bottom: -12px;
+      border-width: 14px 10px 0 10px; border-style: solid;
+      border-color: #fff transparent transparent transparent;
+      z-index: 1;
+    }
+    .cartelli {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.6rem, 3vw, 1rem);
+      width: 100%; max-width: 520px; margin: 0 auto;
+    }
+    /* LIM e computer (23/11/2026): i quattro cartelli su una riga, cosi' a 1366x768
+       e 1024x768 domanda, cartelli e risposta di Tina si vedono senza scorrere. */
+    @media (min-width: 700px) {
+      .cartelli { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 700px; }
+    }
+    .cartello-btn {
+      aspect-ratio: 1; width: 100%;
+      border-radius: 20px; border: 4px solid transparent;
+      background: #fff;
+      display: flex; align-items: center; justify-content: center;
+      padding: clamp(.5rem, 3vw, 1rem);
+      box-shadow: 0 6px 0 rgba(0,0,0,.15);
+      cursor: pointer; user-select: none;
+      transition: transform .15s;
+      position: relative;
+    }
+    .cartello-btn img.cartello-img {
+      width: 100%; height: 100%;
+      max-width: 140px; max-height: 140px;
+      object-fit: contain;
+      pointer-events: none;
+      display: block;
+    }
+    .cartello-btn:focus { outline: 4px solid var(--inf-blu, #003F85); outline-offset: 4px; }
+    .cartello-btn:hover { transform: translateY(-2px); }
+    .cartello-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.15); }
+    .cartello-btn.sfondo-giallo  { background: #fff3cd; border-color: #b45309; }
+    .cartello-btn.sfondo-rosso   { background: #fff;    border-color: #dc3545; }
+    .cartello-btn.sfondo-blu     { background: #cfe2ff; border-color: #0d6efd; }
+    .cartello-btn.sfondo-verde   { background: #d1e7dd; border-color: #198754; }
+    .cartello-btn.sfondo-uscita  { background: #d1e7dd; border-color: #0f5132; }
+
+    /* Overlay divieto: cerchio rosso barrato sopra l'icona, per i cartelli
+       "vietato X" che usano icone ARASAAC senza simbolo di divieto incluso
+       (es. ascensore, cibo). Bambino vede subito che e' un divieto. */
+    .cartello-btn.divieto-overlay { position: relative; }
+    .cartello-btn.divieto-overlay::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 75%; height: 75%;
+      transform: translate(-50%, -50%);
+      border: 8px solid #dc3545;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+      box-sizing: border-box;
+    }
+    .cartello-btn.divieto-overlay::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 12.5%;
+      width: 75%; height: 8px;
+      background: #dc3545;
+      transform: translateY(-50%) rotate(-45deg);
+      transform-origin: center;
+      pointer-events: none;
+      z-index: 2;
+      border-radius: 2px;
+    }
+    .cartello-btn.sfondo-vvf     { background: #f8d7da; border-color: #dc3545; }
+    .cartello-btn.correct { animation: inf-pulse-green .6s ease; box-shadow: 0 0 0 6px #198754; }
+    .cartello-btn.wrong   { animation: inf-shake .4s ease; box-shadow: 0 0 0 6px #dc3545; }
+    .cartello-btn.dim { opacity: .5; }
+
+    .progress-dots {
+      display: flex; justify-content: center; gap: .4rem; margin-bottom: .8rem;
+      flex-wrap: wrap;
+    }
+    .progress-dots .dot {
+      width: 14px; height: 14px; border-radius: 50%; background: #cfd6df;
+    }
+    .progress-dots .dot.done { background: var(--inf-verde, #198754); }
+    .progress-dots .dot.now  { background: var(--inf-blu, #003F85); }
+    .inf-attribuzione { text-align: center; font-size: .8rem; color: #495057; margin: 1.5rem 0 0; }
+    .inf-attribuzione a { display: inline-block; padding: .4rem 0; color: #003F85; }
+  </style>
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/infanzia/trova-cartello/img/copertina.jpg)" class="mis-gioco inf-body vg" data-coach-game="trova-cartello">
+  <main id="main-content" tabindex="-1" class="inf-main">
+    <nav aria-label="Percorso">
+      <a href="../index.html" class="inf-back"><i class="bi bi-arrow-left" aria-hidden="true"></i> Torna ai giochi</a>
+    </nav>
+
+            <div class="vg-copertina vg-bassa">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <h1 class="vg-cop-titolo">Trova il Cartello</h1>
+              <p class="vg-cop-sotto">Tina ti dice cosa cercare. Tocca il cartello giusto!</p>
+              </div>
+            </div>
+
+    <div class="inf-card" id="game-card">
+      <div class="text-center">
+        <span class="level-badge" id="level-badge">Round 1 di 2</span>
+      </div>
+      <div class="progress-dots" id="progress"></div>
+      <div class="tina-fumetto" id="tina-fumetto" aria-live="polite">
+        <span aria-hidden="true">🐢</span>
+        <span id="domanda">Tina sta pensando…</span>
+      </div>
+      <div class="tts-bambini-wrap">
+        <button type="button" class="tts-bambini-btn" data-tts-target="#domanda" aria-label="Ascolta la domanda">Ascolta</button>
+      </div>
+      <div class="cartelli" id="cartelli" role="group" aria-label="Quattro cartelli: tocca quello giusto"></div>
+      <div id="feedback" class="text-center mt-3 h5" aria-live="polite" style="min-height: 1.5em"></div>
+    </div>
+
+    <div id="round-up" class="inf-card hide">
+      <div class="round-up">
+        <div class="stelle">⭐⭐⭐</div>
+        <div class="titolo" id="round-up-titolo">Round 1 superato!</div>
+        <p class="mb-3">Pronto per altri 6 cartelli?</p>
+        <button id="next-round" class="inf-big-btn" style="background:var(--inf-blu);"><i class="bi bi-arrow-right"></i> Round successivo</button>
+      </div>
+    </div>
+
+    <div id="end" class="inf-card inf-end hide">
+      <div class="bravi">Bravissimo!</div>
+      <p class="h5 mb-3">Hai trovato tutti i 12 cartelli!</p>
+      <p class="text-muted small">I cartelli ci dicono cosa fare e a cosa fare attenzione.</p>
+      <div class="attestato-inject my-3"></div>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <button id="restart" class="inf-big-btn" style="background:var(--inf-blu);"><i class="bi bi-arrow-repeat"></i> Ancora</button>
+        <a href="../index.html" class="inf-back"><i class="bi bi-arrow-left"></i> Altri giochi</a>
+      </div>
+    </div>
+    <p class="inf-attribuzione">Cartelli di sicurezza ISO 7010. Pittogrammi: Sergio Palao, <a href="https://www.protezionecivilegenzano.it/attribuzioni-pittogrammi/">ARASAAC (CC BY-NC-SA 4.0)</a>.</p>
+  </main>
+
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/infanzia/assets/infanzia.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="index-script1.js?v=87eea9b165"></script>
+  <script src="/giochi/assets/js/tts-bambini.js" defer></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

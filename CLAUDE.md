@@ -199,6 +199,10 @@ calendario solo dopo trascrizione e controllo dei fatti. Dal 21/11/2026 una punt
 menu), feed `/podcast/index.xml`, issue automatica se il magazzino si svuota
 (`controllo-podcast.yml`). Dal 12/12/2026 il nome del sito e di Ariccia nell'audio li controllano `controlla-trascrizione.py` e, su ogni PR con un audio nuovo o cambiato, il workflow «Podcast: nomi nell'audio» (`podcast-nomi-audio.yml`, `scripts/podcast-auto/nomi_nell_audio.py`): nelle puntate 6 e 8 la voce diceva l'indirizzo come quello di un'altra Misericordia; da allora le istruzioni di NotebookLM (`prepara-fonte.py`) fanno chiudere con «il sito della Misericordia di Ariccia», senza l'indirizzo internet. Procedura completa, coda e regole: `scripts/podcast-auto/README.md`.
 
+## Giochi in parallelo con la Protezione Civile (dal 24/12/2026)
+
+I giochi in `/giochi/infanzia/`, `/primaria/` e `/ragazzi/` si modificano solo in `sito-pc-genzano`: `gemello-pc.yml` li importa ogni due ore con gli adattamenti di `scripts/gemello-pc/` (`personalizzazioni.json`, testata, piede), li prova e li pubblica; se si ferma apre una issue. Mai a mano nei file elencati in `ELENCO.txt`. Guida: `scripts/gemello-pc/LEGGIMI.md`.
+
 ## Infrastruttura
 
 - **Generatore**: Hugo 0.154.5 (extended)

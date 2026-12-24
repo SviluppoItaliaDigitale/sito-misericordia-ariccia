@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linea del Tempo — Giochi Ragazzi</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/ragazzi/linea-tempo-eventi/">
+  <meta name="description" content="Ordina cronologicamente otto grandi eventi della protezione civile italiana: dal Vajont 1963 a IT-alert 2024. Gioco didattico di memoria storica.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="/giochi/assets/css/giochi.css">
+  <link rel="stylesheet" href="/giochi/ragazzi/assets/ragazzi.css">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <style>
+    .intro-card, .gioco-card-wrap { background: #fff; border-radius: 10px; padding: 1.3rem; box-shadow: 0 3px 14px rgba(0,0,0,.06); margin-bottom: 1rem; }
+    .pool-label { font-weight: 700; color: var(--rag-blu); margin-bottom: .5rem; font-size: .95rem; display: flex; align-items: center; gap: .4rem; }
+    .pool-events {
+      min-height: 90px; padding: .6rem;
+      background: #f4f7fb; border: 2px dashed #b6c3d2;
+      border-radius: 10px; display: flex; flex-wrap: wrap; gap: .5rem;
+      margin-bottom: 1rem;
+    }
+    .timeline-strip {
+      position: relative;
+      background: linear-gradient(90deg, #eef4fc 0%, #dbe8f5 100%);
+      border-radius: 10px; padding: 1.3rem .8rem; margin-bottom: 1rem;
+      display: flex; flex-direction: column; gap: .5rem;
+      border: 2px solid var(--rag-blu);
+    }
+    .timeline-slot {
+      min-height: 80px; padding: .5rem .6rem;
+      background: rgba(255,255,255,.9); border-radius: 8px;
+      border: 2px dashed #c7d4e3;
+      display: flex; align-items: center; gap: .7rem;
+      position: relative;
+    }
+    .timeline-slot::before {
+      content: attr(data-n);
+      position: absolute; left: -12px; top: 50%; transform: translateY(-50%);
+      background: var(--rag-blu); color: #fff;
+      width: 26px; height: 26px; border-radius: 50%;
+      font-weight: 800; font-size: .85rem;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,.2);
+    }
+    .timeline-slot.filled { border-style: solid; border-color: var(--rag-blu); background: #fff; }
+    .timeline-slot.correct { border-color: var(--rag-verde); background: #e8f5ee; }
+    .timeline-slot.wrong { border-color: var(--rag-rosso); background: #fde8eb; }
+    .evento-card {
+      background: #fff; border: 2px solid var(--rag-blu);
+      border-radius: 8px; padding: .55rem .8rem;
+      cursor: grab; user-select: none;
+      display: inline-flex; flex-direction: column; gap: .1rem;
+      max-width: 220px; box-shadow: 0 2px 6px rgba(0,0,0,.08);
+      transition: transform .15s, box-shadow .15s;
+      font-size: .9rem;
+    }
+    .evento-card:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,.15); }
+    .evento-card.dragging { opacity: .5; cursor: grabbing; }
+    .evento-card.in-slot { cursor: pointer; }
+    /* Tocco e posa (LIM, tablet): tessera scelta in attesa dello slot */
+    .evento-card.scelta { outline: 4px solid #FCEB0C; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(255,190,46,.35); }
+    .timeline-strip.attesa .timeline-slot:not(.filled) { border-color: var(--rag-verde); background: #f2faf5; }
+    .evento-card strong { color: var(--rag-blu); }
+    .evento-card small { color: #5b6b7c; }
+    .evento-anno-reveal {
+      font-weight: 800; color: var(--rag-blu);
+      background: #fff3cd; padding: .2em .5em; border-radius: 4px;
+    }
+    .timeline-slot.correct .evento-anno-reveal { background: #d1e7dd; color: #0f5132; }
+    .timeline-slot.wrong .evento-anno-reveal { background: #f8d7da; color: #842029; }
+    .dropzone-over { background: rgba(25,135,84,.15) !important; border-color: var(--rag-verde) !important; border-style: solid !important; }
+    .stat-row { display: flex; justify-content: space-around; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+    .stat-box { background: #eef4fc; border-radius: 8px; padding: .7rem 1rem; text-align: center; min-width: 120px; }
+    .stat-box .num { font-size: 1.5rem; font-weight: 800; color: var(--rag-blu); }
+    .stat-box .lbl { font-size: .78rem; color: #5b6b7c; }
+    .verifica-wrap { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+    /* ── Impaginazione (revisione grafica): tessere in griglia, tessera scelta
+       ben visibile, a schermo largo tessere e linea del tempo affiancate così
+       sulla LIM non si scorre fra la tessera e la posizione. */
+    .lt-container { max-width: 860px; }
+    .pool-events {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr));
+      align-items: stretch; align-content: start;
+    }
+    .pool-events .evento-card { max-width: none; width: 100%; }
+    .pool-events:empty { min-height: 0; display: block; }
+    .pool-events:empty::before {
+      content: "Tutte le tessere sono sulla linea del tempo."; color: #3d4b5c; font-weight: 600; font-size: .92rem;
+    }
+    .evento-card { min-height: 44px; line-height: 1.35; }
+    .evento-card strong { font-size: .95rem; }
+    .evento-card small { color: #4a5866; }
+    .evento-card.scelta {
+      background: #fff3cd; border-color: #a89800;
+      outline: 4px solid #a89800; outline-offset: 2px; box-shadow: none;
+    }
+    .evento-card.scelta::after {
+      content: "Scelta: ora tocca una posizione"; display: block; margin-top: .3rem;
+      font-size: .78rem; font-weight: 700; color: #6c3e00;
+    }
+    .timeline-strip { background: #eef4fc; padding-left: 1.3rem; }
+    .timeline-slot > .evento-card { flex: 1 1 auto; max-width: none; }
+    .timeline-slot.correct::after, .timeline-slot.wrong::after {
+      font-family: bootstrap-icons; font-size: 1.4rem; line-height: 1; flex: 0 0 auto;
+    }
+    .timeline-slot.correct::after { content: "\f26a"; color: #146c43; }
+    .timeline-slot.wrong::after { content: "\f622"; color: #b02a37; }
+    @media (min-width: 992px) {
+      .lt-container { max-width: 1140px; }
+      #intro.intro-card { max-width: 860px; margin-left: auto; margin-right: auto; }
+      .lt-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.2rem; align-items: start; }
+      .lt-col-pool { position: sticky; top: 72px; }
+      .lt-col-pool .pool-events { max-height: calc(100vh - 140px); overflow-y: auto; margin-bottom: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .evento-card { transition: none; } .evento-card:hover { transform: none; } }
+    html.a11y-pause-anim .evento-card, html.a11y-pause-animations .evento-card { transition: none; }
+    html.a11y-pause-anim .evento-card:hover, html.a11y-pause-animations .evento-card:hover { transform: none; }
+
+    /* bordo conservato dopo il tocco (vedi giochi.css, --giochi-bordo) */
+    .evento-card { --giochi-bordo: var(--rag-blu); }
+    .evento-card.scelta { --giochi-bordo: #a89800; }
+    .timeline-slot { --giochi-bordo: #c7d4e3; }
+    .timeline-slot.filled { --giochi-bordo: var(--rag-blu); }
+  </style>
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/ragazzi/linea-tempo-eventi/img/copertina.jpg)" class="mis-gioco rag-body vg" data-coach-game="linea-tempo-eventi">
+  <main id="main-content" tabindex="-1">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/ragazzi/">Ragazzi</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Linea del Tempo</li>
+          </ol>
+        </nav>
+        <h1>Linea del Tempo della Protezione Civile</h1>
+        <p class="lead">Otto eventi che hanno cambiato l'Italia. Mettili al posto giusto, dal più antico al più recente.</p>
+      </div>
+    </div>
+
+    <div class="container py-4 lt-container">
+
+      <section id="intro" class="intro-card">
+            <div class="vg-copertina">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <p class="vg-cop-titolo">Linea del Tempo della Protezione Civile</p>
+              <p class="vg-cop-sotto">Otto eventi che hanno cambiato l'Italia. Mettili al posto giusto, dal più antico al più recente.</p>
+              <button id="start-btn" class="btn vg-cop-btn"><i class="bi bi-play-fill me-1"></i> Inizia</button>
+              </div>
+            </div>
+        <h2 class="h4 mb-3">La memoria serve alla prevenzione</h2>
+        <p>La storia italiana è segnata da disastri-evento che, pezzo dopo pezzo, hanno costruito il sistema nazionale di Protezione Civile: dal <strong>Vajont 1963</strong> al sistema <strong>IT-alert 2024</strong>. Molte catastrofi hanno lasciato una lezione diventata regola: dopo l'Irpinia nasce il Dipartimento della Protezione Civile, dopo Sarno arrivano i Piani di assetto idrogeologico.</p>
+        <p class="small text-muted"><i class="bi bi-hand-index me-1" aria-hidden="true"></i>Colloca le <strong>8 tessere evento</strong> nella striscia temporale, dal più antico al più recente: trascinale col mouse, oppure tocca una tessera e poi la posizione (va bene anche sulla lavagna interattiva). Quando tutte sono collocate, premi "Verifica".</p>
+        <p class="small"><i class="bi bi-shuffle me-1"></i> <strong>Pool di 16 eventi</strong>: ad ogni partita ne pesca 8 random, la sequenza è diversa ogni volta.</p>
+        <div class="d-flex flex-wrap gap-2">
+          
+          <a href="../index.html" class="btn btn-outline-secondary btn-lg"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Torna ai giochi</a>
+        </div>
+      </section>
+
+      <section id="game" class="hide">
+        <div class="gioco-card-wrap">
+          <div class="lt-layout">
+            <div class="lt-col-pool">
+              <div class="pool-label"><i class="bi bi-collection" aria-hidden="true"></i> Tessere da collocare</div>
+              <div id="pool" class="pool-events" aria-label="Tessere da collocare"></div>
+            </div>
+            <div class="lt-col-linea">
+              <div class="pool-label"><i class="bi bi-calendar3" aria-hidden="true"></i> Linea del tempo (dal più antico al più recente)</div>
+              <div id="timeline" class="timeline-strip" aria-label="Slot cronologici"></div>
+            </div>
+          </div>
+
+          <div class="verifica-wrap">
+            <button id="verifica-btn" class="btn btn-primary" disabled><i class="bi bi-check2-circle me-1"></i>Verifica</button>
+            <button id="reset-btn" class="btn btn-outline-secondary"><i class="bi bi-arrow-counterclockwise me-1"></i>Ricomincia</button>
+          </div>
+
+          <div id="esito" class="mt-3 hide" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="end" class="intro-card hide">
+        <h2 class="h3 mb-3"><i class="bi bi-award-fill text-warning me-2"></i>Linea del tempo completata</h2>
+        <div class="stat-row">
+          <div class="stat-box"><div class="num" id="end-score">0</div><div class="lbl">Eventi nella posizione giusta</div></div>
+          <div class="stat-box"><div class="num" id="end-err">0</div><div class="lbl">Fuori posto</div></div>
+        </div>
+        <div id="soluzione" class="mb-3"></div>
+        <div class="attestato-inject my-3"></div>
+        <div class="d-flex flex-wrap gap-2">
+          <button id="restart-btn" class="btn btn-primary"><i class="bi bi-arrow-repeat me-1"></i>Ricomincia</button>
+          <a href="../index.html" class="btn btn-outline-primary"><i class="bi bi-arrow-left me-1"></i>Altri giochi</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="index-script1.js?v=5a3a4ada05"></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

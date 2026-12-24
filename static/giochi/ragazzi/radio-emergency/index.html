@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radio Emergency — Giochi Ragazzi</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/ragazzi/radio-emergency/">
+  <meta name="description" content="Alfabeto fonetico NATO, formato messaggio radio, dettato: impara a comunicare in emergenza.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="/giochi/assets/css/giochi.css">
+  <link rel="stylesheet" href="/giochi/ragazzi/assets/ragazzi.css">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <style>
+    .mode-tabs { display: flex; gap: .5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .mode-tabs button {
+      flex: 1; min-width: 140px; padding: .6rem;
+      background: #fff; border: 2px solid var(--rag-blu); color: var(--rag-blu);
+      border-radius: 8px; font-weight: 600; cursor: pointer;
+    }
+    .mode-tabs button.active { background: var(--rag-blu); color: #fff; }
+    .radio-card {
+      background: #1d2d40; color: #cfe9ff; border-radius: 12px;
+      padding: 1.2rem; margin: 1rem 0; font-family: monospace; font-size: 1.1rem;
+      border-left: 4px solid var(--rag-arancio);
+    }
+    .opt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; margin-top: 1rem; }
+    @media (max-width: 560px) { .opt-grid { grid-template-columns: 1fr; } }
+    .opt-btn {
+      padding: .7rem .9rem; border-radius: 8px; border: 2px solid #7d8ea3;
+      background: #fff; color: var(--rag-blu); cursor: pointer; font-weight: 600;
+      text-align: left; font-size: 1.02rem;
+      display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+    }
+    .opt-btn:not(:disabled):hover, .opt-btn:focus-visible { background: #eef4fc; border-color: var(--rag-blu); }
+    .opt-btn:focus-visible { outline: 3px solid var(--rag-blu); outline-offset: 2px; }
+    /* Esito: colore + icona (spunta o croce), mai il solo colore */
+    .opt-btn.correct { background: #d1e7dd; border-color: #198754; color: #0f5132; }
+    .opt-btn.wrong { background: #f8d7da; border-color: #dc3545; color: #8B1F2E; }
+    .opt-btn.correct::after, .opt-btn.wrong::after { font-family: bootstrap-icons; font-size: 1.25rem; line-height: 1; }
+    .opt-btn.correct::after { content: "\f26a"; color: #146c43; }
+    .opt-btn.wrong::after { content: "\f622"; color: #b02a37; }
+    .alfabeto-table {
+      font-size: .85rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: .4rem;
+    }
+    .mode-tabs button, .opt-btn, #invia { min-height: 44px; }
+    .mode-tabs button .fatto { color: var(--rag-verde); }
+    .mode-tabs button.active .fatto { color: #fff; }
+    .opt-btn:disabled { cursor: default; }
+    .alfabeto-table span { background: #eef4fc; border-radius: 4px; padding: .3rem .5rem; }
+    .alfabeto-table span b { color: var(--rag-blu); }
+
+    /* bordo conservato dopo il tocco (vedi giochi.css, --giochi-bordo) */
+    .opt-btn { --giochi-bordo: #7d8ea3; }
+    .opt-btn.correct { --giochi-bordo: #198754; }
+    .opt-btn.wrong { --giochi-bordo: #dc3545; }
+  </style>
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/ragazzi/radio-emergency/img/copertina.jpg)" class="mis-gioco rag-body vg" data-coach-game="radio-emergency">
+  <main id="main-content" tabindex="-1">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi della Sicurezza</a></li>
+            <li class="breadcrumb-item"><a href="../index.html">Ragazzi</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Radio Emergency</li>
+          </ol>
+        </nav>
+        <h1>Radio Emergency</h1>
+        <p class="lead">Alfabeto fonetico NATO, formato messaggio, dettato: impara a comunicare in emergenza.</p>
+      </div>
+    </div>
+
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+          <div id="intro" class="rag-panel">
+            <div class="vg-copertina">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <p class="vg-cop-titolo">Radio Emergency</p>
+              <p class="vg-cop-sotto">Alfabeto fonetico NATO, formato messaggio, dettato: impara a comunicare in emergenza.</p>
+              <button id="start" class="btn vg-cop-btn"><i class="bi bi-broadcast me-1"></i> Vai in radio</button>
+              </div>
+            </div>
+            <h2>Come si gioca</h2>
+            <p>Tre prove: <strong>Alfabeto NATO</strong>, <strong>Formato messaggio</strong>, <strong>Dettato radio</strong>. Il totale determina il punteggio finale.</p>
+            <details class="mb-2">
+              <summary class="fw-bold">Tabella alfabeto NATO (per ripasso)</summary>
+              <div class="alfabeto-table mt-2" id="alfabeto-ripasso"></div>
+            </details>
+            
+          </div>
+
+          <div id="game" class="hide">
+            <div class="mode-tabs">
+              <button data-mode="alfabeto" class="active"><i class="bi bi-alphabet me-1"></i> Alfabeto NATO</button>
+              <button data-mode="formato"><i class="bi bi-list-ol me-1"></i> Formato messaggio</button>
+              <button data-mode="dettato"><i class="bi bi-pencil-square me-1"></i> Dettato radio</button>
+            </div>
+            <div class="d-flex justify-content-between small mb-2">
+              <span>Prova <strong id="prova-n">1</strong> di <strong id="prova-tot">5</strong></span>
+              <span>Punti: <strong id="punti">0</strong></span>
+            </div>
+            <div id="prompt" class="radio-card"></div>
+            <div id="opzioni" class="opt-grid"></div>
+            <div id="risposta-libera" class="hide mt-3">
+              <label for="input-libero" class="form-label">Scrivi qui la decodifica:</label>
+              <input id="input-libero" class="form-control" type="text" autocomplete="off">
+              <button id="invia" class="btn btn-primary mt-2"><i class="bi bi-send me-1"></i> Invia</button>
+            </div>
+            <div id="feedback" class="mt-3" aria-live="polite"></div>
+          </div>
+
+          <div id="end" class="rag-panel hide text-center">
+            <div class="display-4 text-primary mb-2"><i class="bi bi-broadcast-pin"></i></div>
+            <h2>Turno radio concluso</h2>
+            <p class="lead">Punteggio: <strong><span id="final-punti">0</span></strong> su <strong><span id="final-max">0</span></strong>.</p>
+            <p id="final-msg" class="text-muted"></p>
+            <div class="attestato-inject my-3"></div>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <button id="restart" class="btn btn-primary"><i class="bi bi-arrow-repeat me-1"></i> Nuovo turno</button>
+              <a href="../index.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i> Torna ai giochi</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="index-script1.js?v=2ca2728dba"></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

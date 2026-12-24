@@ -1,0 +1,104 @@
+/* Veste della Misericordia per i giochi importati (scritta da scripts/gemello-pc/importa.py: si cambia lì). */
+@font-face { font-family: Montserrat; src: url("/kit/comune/@MONTSERRAT@") format("woff2"); font-weight: 100 900; font-display: swap; }
+body, button, input, select, textarea, h1, h2, h3, h4, h5, h6, .btn, .h1, .h2, .h3, .h4, .h5, .h6 { font-family: Montserrat, "Segoe UI", Arial, sans-serif; }
+.mis-testata { background: #003F85; border-bottom: 5px solid #FCEB0C; }
+.mis-testata-riga { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-top: .6rem; padding-bottom: .6rem; }
+.mis-marchio { display: flex; align-items: center; color: #fff !important; text-decoration: none; min-height: 48px; }
+.mis-marchio img { background: #fff; border-radius: 8px; padding: 4px; margin-right: .8rem; }
+.mis-marchio strong { display: block; font-size: 1.25rem; line-height: 1.2; }
+.mis-marchio small { display: block; font-size: .82rem; }
+.mis-testata nav ul { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+.mis-testata nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .7rem; color: #fff; font-weight: 600; text-decoration: none; }
+.mis-testata nav a:hover, .mis-testata nav a:focus, .mis-marchio:hover { text-decoration: underline; }
+.mis-piede { background: #003F85; color: #fff; margin-top: 3rem; padding: 2.2rem 0 6rem; border-top: 5px solid #FCEB0C; }
+.mis-piede-griglia { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.6rem; }
+.mis-piede h2 { font-size: 1.1rem; color: #fff; }
+.mis-piede a { color: #fff; text-decoration: underline; }
+.mis-piede ul { list-style: none; margin: 0; padding: 0; }
+.mis-piede li a { display: inline-block; padding: .35rem 0; }
+.mis-piede-note { margin: 1.6rem 0 0; font-size: .88rem; }
+@media (max-width: 767.98px) { .mis-testata nav { display: none; } }
+@media print { .mis-testata, .mis-piede { display: none; } }
+
+/* === gioco: copertina a tutto schermo, poi il pannello di gioco sopra l'ambiente della copertina */
+html { overflow-x: hidden; overflow-x: clip; }
+body.mis-gioco { background: #00203f; min-height: 100vh; }
+.mis-gioco::before { content: ""; position: fixed; z-index: -1; top: -40px; right: -40px; bottom: -40px; left: -40px; background: linear-gradient(rgba(0,32,72,.62), rgba(0,24,54,.86)), var(--copertina) center / cover no-repeat, #00203f; -webkit-filter: blur(14px); filter: blur(14px); }
+.mis-gioco { position: relative; z-index: 0; }
+.mis-gioco .mis-testata, .mis-gioco .lim-pronto, .mis-gioco .inf-back { display: none; }
+.mis-gioco .app-page-hero, .mis-gioco .inf-home { position: absolute; width: 1px; height: 1px; padding: 0; margin: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.mis-gioco #gioco-barra { background: #002B5C; border-bottom: 4px solid #FCEB0C; }
+.mis-gioco #gioco-barra .gioco-barra-titolo { display: flex; align-items: center; font-size: 1.15rem; font-weight: 800; }
+.mis-gioco #gioco-barra .gioco-barra-titolo i { width: 46px; height: 40px; flex: none; margin-right: .7rem; background: #fff url("/img/loghi/mise-triangolo-128.png") center / 36px auto no-repeat; border-radius: 8px; }
+.mis-gioco #gioco-barra .gioco-barra-titolo i::before { content: none; }
+#gioco-comandi { align-items: center; }
+#gioco-comandi > .mis-consigli { margin: 0 0 0 .5rem; min-height: 44px; }
+.mis-gioco main > .container { position: relative; max-width: 1180px; margin-top: 28px; margin-bottom: 40px; padding: 26px 30px 34px !important; background: #fff; border-radius: 24px; box-shadow: 0 30px 70px rgba(0,10,30,.55); }
+.mis-gioco .rag-panel, .mis-gioco .vg-copertina { box-shadow: none; }
+.mis-gioco .rag-panel { border-top: 0; }
+.mis-gioco.inf-body .inf-card { box-shadow: 0 30px 70px rgba(0,10,30,.45); border-radius: 26px; }
+/* il gioco notturno resta notturno */
+.mis-gioco[data-coach-game="emergency-responder"] main > .container { background: #0d1b2e; }
+.mis-gioco .mis-piede { margin-top: 0; border-top-color: #FCEB0C; background: rgba(0,43,92,.94); }
+
+/* Copertina */
+.mis-gioco .vg-copertina { position: relative; width: 100vw; margin: 0 0 30px calc(50% - 50vw); border-radius: 0; background: #00203f; display: flex; align-items: flex-end; min-height: calc(100vh - 62px); min-height: calc(100svh - 62px); overflow: hidden; text-align: left; }
+.mis-gioco main > .container { overflow: visible; }
+.mis-gioco .vg-copertina.vg-bassa { min-height: 250px; }
+.mis-gioco .vg-cop-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: center 45%; animation: mis-entra 9s cubic-bezier(.2,.7,.2,1) both; }
+.mis-gioco .vg-copertina::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(to top, rgba(0,22,52,.96) 0, rgba(0,22,52,.86) 28%, rgba(0,22,52,.28) 58%, rgba(0,22,52,0) 78%); }
+.mis-gioco .vg-cop-fascia { position: relative; z-index: 2; width: 100%; max-width: 1240px; margin: 0 auto; padding: 30px 40px 64px; background: none; border: 0; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 2.5rem; animation: mis-sale .9s .15s cubic-bezier(.2,.8,.2,1) both; }
+.mis-gioco .vg-bassa .vg-cop-fascia { padding-bottom: 26px; }
+.mis-gioco .vg-cop-titolo { font-size: 2.6rem; font-size: clamp(2.3rem, 6.4vw, 5.2rem); font-weight: 900; line-height: .98; letter-spacing: -.035em; color: #fff; text-wrap: balance; }
+.mis-gioco .vg-bassa .vg-cop-titolo { font-size: clamp(2rem, 4.4vw, 3.4rem); }
+.mis-gioco .vg-cop-sotto { max-width: 44rem; font-size: clamp(1.02rem, 1.5vw, 1.3rem); line-height: 1.45; color: #fff; font-weight: 500; }
+.mis-gioco .vg-cop-sotto strong { color: #FCEB0C; }
+.mis-gioco .vg-cop-fascia .btn.vg-cop-btn, .mis-gioco .vg-cop-fascia .vg-cop-btn { min-height: 76px; max-width: 21rem; padding: .8rem 2.2rem; font-size: 1.35rem; font-weight: 900; color: #001f42 !important; background: #FCEB0C !important; border-radius: 18px; box-shadow: 0 7px 0 #a89800, 0 20px 40px rgba(0,0,0,.45); }
+.mis-gioco .vg-cop-fascia .vg-cop-btn:hover, .mis-gioco .vg-cop-fascia .vg-cop-btn:focus-visible { background: #fff34d !important; box-shadow: 0 9px 0 #a89800, 0 24px 44px rgba(0,0,0,.5); }
+.mis-gioco .vg-cop-fascia .vg-cop-btn:active { box-shadow: 0 2px 0 #a89800; }
+@keyframes mis-entra { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes mis-sale { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
+
+/* Pulsanti e scelte del gioco */
+.mis-gioco .btn-primary:not(.vg-cop-btn) { background: #003F85; border: 0; border-radius: 14px; font-weight: 800; box-shadow: 0 5px 0 #001f42; }
+.mis-gioco .btn-outline-primary { border-width: 2px; border-radius: 14px; font-weight: 700; }
+
+/* === vetrina: gli indici per età */
+body.mis-vetrina { background: #00203f; }
+.mis-vetrina .lim-pronto { display: none; }
+.mis-vetrina .app-page-hero { position: relative; min-height: 66vh; display: flex; align-items: flex-end; padding: 0 0 54px; background: linear-gradient(to top, #00203f 2%, rgba(0,32,63,.82) 34%, rgba(0,32,63,.12) 74%), var(--copertina) center 40% / cover no-repeat, #00203f; }
+.mis-vetrina .app-page-hero::before, .mis-vetrina .app-page-hero::after { content: none; }
+.mis-vetrina .app-page-hero h1 { font-size: clamp(2.4rem, 6.6vw, 5.4rem); font-weight: 900; line-height: .98; letter-spacing: -.035em; color: #fff; max-width: 16ch; }
+.mis-vetrina .app-page-hero .lead { font-size: 1.15rem; font-weight: 500; color: #fff; max-width: 46rem; }
+.mis-vetrina .app-page-hero .breadcrumb a, .mis-vetrina .app-page-hero .breadcrumb-item, .mis-vetrina .app-page-hero .breadcrumb-item::before { color: #fff !important; }
+.mis-primo { display: inline-flex; align-items: center; min-height: 68px; margin-top: 1.1rem; padding: .7rem 2rem; font-size: 1.25rem; font-weight: 900; color: #001f42 !important; background: #FCEB0C; border-radius: 18px; text-decoration: none !important; box-shadow: 0 6px 0 #a89800, 0 18px 36px rgba(0,0,0,.45); transition: transform .15s ease, box-shadow .15s ease; }
+.mis-primo:hover, .mis-primo:focus-visible { transform: translateY(-2px); background: #fff34d; box-shadow: 0 8px 0 #a89800, 0 22px 40px rgba(0,0,0,.5); }
+.mis-primo:active { transform: translateY(4px); box-shadow: 0 2px 0 #a89800; }
+.mis-vetrina main .container .btn-outline-primary { color: #fff; border: 2px solid #fff; border-radius: 14px; background: transparent; }
+.mis-vetrina main .container .btn-outline-primary:hover { background: #fff; color: #003F85; }
+.mis-vetrina .gioco-card { display: flex !important; flex-direction: column; height: 100%; padding: 0 0 1.2rem !important; overflow: hidden; border: 0 !important; border-radius: 22px; background: #003F85; box-shadow: 0 16px 34px rgba(0,8,24,.45); text-decoration: none; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease; }
+.mis-vetrina .gioco-card:hover, .mis-vetrina .gioco-card:focus-visible { transform: translateY(-8px); box-shadow: 0 0 0 4px #FCEB0C, 0 30px 54px rgba(0,8,24,.6); }
+.mis-vetrina .gioco-card:focus-visible { outline: 0; }
+.mis-vetrina .mis-scheda-img { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: #002B5C; margin-bottom: 1rem; }
+.mis-vetrina .mis-scheda-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.mis-vetrina .gioco-card:hover .mis-scheda-img img { transform: scale(1.07); }
+.mis-vetrina .gioco-card h2 { margin: 0 1.3rem .45rem !important; font-size: 1.45rem !important; font-weight: 900; line-height: 1.1; letter-spacing: -.02em; color: #fff; }
+.mis-vetrina .gioco-card p { margin: 0 1.3rem !important; color: #e6f0fb !important; font-size: 1rem; line-height: 1.45; }
+.mis-vetrina .gioco-card > div:last-child:not(.mis-scheda-img) { margin: auto 1.3rem 0 !important; padding-top: .9rem !important; border-top: 1px solid rgba(255,255,255,.28) !important; color: #fff; }
+.mis-vetrina .gioco-card > div:last-child * { color: inherit; }
+.mis-vetrina .gioco-card .stelle-difficoltà { color: #FCEB0C; }
+.mis-vetrina main .container > :not(.row):not(.mb-4) { color: #fff; }
+.mis-vetrina .mis-piede { background: #002B5C; }
+@media (max-width: 767.98px) {
+  .mis-gioco main > .container { margin-top: 0; border-radius: 0; padding: 0 14px 28px !important; }
+  .mis-gioco .vg-copertina { margin-bottom: 20px; min-height: calc(100vh - 122px); min-height: calc(100svh - 122px); }
+  .mis-gioco .vg-copertina.vg-bassa { min-height: 190px; }
+  .mis-gioco .vg-bassa .vg-cop-fascia { padding-bottom: 18px; }
+  .mis-gioco .vg-cop-img { object-position: center; }
+  .mis-gioco .vg-cop-fascia { padding: 20px 18px 150px; grid-template-columns: minmax(0, 1fr); }
+  .mis-gioco .vg-cop-fascia .btn.vg-cop-btn, .mis-gioco .vg-cop-fascia .vg-cop-btn { width: 100%; max-width: none; min-height: 64px; margin-top: 1rem; font-size: 1.2rem; }
+  .mis-vetrina .app-page-hero { min-height: 58vh; padding-bottom: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .mis-gioco .vg-cop-img, .mis-gioco .vg-cop-fascia { animation: none; } .mis-vetrina .gioco-card, .mis-vetrina .mis-scheda-img img, .mis-primo { transition: none; } }
+html.a11y-pause-anim .vg-cop-img, html.a11y-pause-anim .vg-cop-fascia, html.a11y-pause-animations .vg-cop-img, html.a11y-pause-animations .vg-cop-fascia { animation: none; }
+html.a11y-hide-images .mis-gioco::before { background: #00203f; }

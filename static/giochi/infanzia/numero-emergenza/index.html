@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Il Numero 112 — Giochi Piccoli Esploratori</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/infanzia/numero-emergenza/">
+  <meta name="description" content="Impara a comporre il 112 con la tastiera del telefono in 7 storie diverse. Gioco educativo per bambini dai 3 ai 6 anni.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="/giochi/assets/css/giochi.css">
+  <link rel="stylesheet" href="/giochi/infanzia/assets/infanzia.css">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/tts-bambini.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <style>
+    .scenario-card {
+      background: linear-gradient(135deg, #fff8d6, #ffe4b5);
+      border: 4px solid #F4B700; border-radius: 22px;
+      padding: 1.5rem 1rem; text-align: center;
+    }
+    .scenario-card .emo-grande { font-size: 5rem; line-height: 1; margin-bottom: .5rem; }
+    .scenario-card .titolo { color: var(--inf-blu); font-weight: 800; font-size: 1.4rem; margin-bottom: .5rem; }
+    .scenario-card .desc { font-size: 1.1rem; color: var(--inf-testo); margin-bottom: 1rem; }
+    /* Spazio fra «Ascolta» e «Chiamo il 112», prima quasi attaccati. */
+    .scenario-card .tts-bambini-wrap { margin-bottom: 1rem; }
+    .level-badge {
+      display: inline-block; background: var(--inf-blu); color: #fff;
+      padding: .35rem .9rem; border-radius: 999px;
+      font-weight: 800; font-size: 1rem; margin-bottom: .8rem;
+    }
+    .phone {
+      max-width: 360px; margin: 0 auto; padding: 1rem;
+      background: #1d2d40; border-radius: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    }
+    .phone-screen {
+      background: #cfe9ff; border-radius: 14px; padding: 1rem;
+      min-height: 80px; text-align: center;
+      color: #003F85; font-weight: 800; font-size: 2.5rem;
+      letter-spacing: .6rem; margin-bottom: 1rem;
+      font-family: monospace;
+    }
+    .keypad {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem;
+    }
+    .key {
+      min-height: 70px; border: 0; border-radius: 14px;
+      background: #fff; color: #1d2d40;
+      font-size: 1.8rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 4px 0 rgba(0,0,0,.2);
+    }
+    .key:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
+    .key.active-hint {
+      background: var(--inf-giallo); animation: hint-pulse 1s infinite;
+      /* Il tasto da toccare si riconosce anche senza colore e con le animazioni ferme. */
+      outline: 4px solid #fff; outline-offset: 3px;
+    }
+    .key.call {
+      background: var(--inf-verde); color: #fff; grid-column: span 3;
+      min-height: 60px;
+    }
+    @keyframes hint-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+  </style>
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/infanzia/numero-emergenza/img/copertina.jpg)" class="mis-gioco inf-body vg" data-coach-game="numero-emergenza">
+  <main id="main-content" tabindex="-1" class="inf-main">
+    <nav aria-label="Percorso">
+      <a href="../index.html" class="inf-back"><i class="bi bi-arrow-left" aria-hidden="true"></i> Torna ai giochi</a>
+    </nav>
+            <div class="vg-copertina vg-bassa">
+              <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+              <div class="vg-cop-fascia">
+              <h1 class="vg-cop-titolo">Il Numero 112</h1>
+              <p class="vg-cop-sotto">Storie diverse: in ognuna devi chiamare il <strong>112</strong> per chiedere aiuto.</p>
+              </div>
+            </div>
+
+    <div id="scenario" class="inf-card hide">
+      <div class="text-center">
+        <span class="level-badge" id="level-badge">Storia 1 di 4</span>
+      </div>
+      <div class="scenario-card">
+        <div class="emo-grande" id="scen-emo">🔥</div>
+        <div class="titolo" id="scen-titolo">Vedi del fuoco!</div>
+        <div class="desc" id="scen-desc">Cosa fai?</div>
+        <div class="tts-bambini-wrap">
+          <button type="button" class="tts-bambini-btn" data-tts-target="#scen-titolo" aria-label="Ascolta la storia">Ascolta</button>
+        </div>
+        <button id="scen-go" class="inf-big-btn" style="background:var(--inf-blu);">
+          <i class="bi bi-telephone-fill"></i> Chiamo il 112
+        </button>
+      </div>
+    </div>
+
+    <div id="phone-wrap" class="inf-card hide">
+      <div class="text-center">
+        <span class="level-badge" id="level-badge-2">Storia 1 di 4</span>
+      </div>
+      <div class="phone">
+        <div class="phone-screen" id="screen" aria-live="polite">---</div>
+        <div class="keypad">
+          <button class="key" data-n="1">1</button>
+          <button class="key" data-n="2">2</button>
+          <button class="key" data-n="3">3</button>
+          <button class="key" data-n="4">4</button>
+          <button class="key" data-n="5">5</button>
+          <button class="key" data-n="6">6</button>
+          <button class="key" data-n="7">7</button>
+          <button class="key" data-n="8">8</button>
+          <button class="key" data-n="9">9</button>
+          <button class="key" data-n="clear" style="background:#D9364F;color:#fff" aria-label="Cancella l'ultima cifra"><i class="bi bi-backspace-fill" aria-hidden="true"></i></button>
+          <button class="key" data-n="0">0</button>
+          <button class="key call" data-n="call"><i class="bi bi-telephone-fill"></i> Chiama</button>
+        </div>
+      </div>
+
+      <div id="message" class="text-center mt-3 h5" aria-live="polite">Tocca il tasto che lampeggia!</div>
+    </div>
+
+    <div id="next-story" class="inf-card hide">
+      <div class="scenario-card">
+        <div class="emo-grande">🌟</div>
+        <div class="titolo">Bravissimo!</div>
+        <p id="next-msg" class="desc">Hai chiamato aiuto. Adesso una nuova storia.</p>
+        <button id="btn-next-story" class="inf-big-btn" style="background:var(--inf-blu);"><i class="bi bi-arrow-right"></i> Prossima storia</button>
+      </div>
+    </div>
+
+    <div id="end" class="inf-card inf-end hide">
+      <div class="bravi">Sei un campione!</div>
+      <p class="h5 mb-3">Hai chiamato il <strong>112</strong> in tutte le storie!</p>
+      <p class="text-muted small">Ricorda: chiama sempre insieme a un adulto.</p>
+      <div class="attestato-inject my-3"></div>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <button id="restart" class="inf-big-btn" style="background:var(--inf-blu);"><i class="bi bi-arrow-repeat"></i> Ancora</button>
+        <a href="../index.html" class="inf-back"><i class="bi bi-arrow-left"></i> Altri giochi</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="index-script1.js?v=c7fac5c01b"></script>
+  <script src="/giochi/assets/js/tts-bambini.js" defer></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

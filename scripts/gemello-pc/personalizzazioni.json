@@ -1,0 +1,285 @@
+{
+ "_nota": "Adattamenti per la Misericordia, applicati a ogni aggiornamento. «ovunque» vale per tutti i file; «file» per un percorso sotto static/giochi/. Coppie [testo della Protezione Civile, testo della Misericordia]; se comincia con «re:» è un'espressione regolare. Una coppia di «file» che non trova più il suo testo ferma l'importazione: vuol dire che l'originale è cambiato e va riletto.",
+ "vetrina": {
+  "infanzia/index.html": [
+   "rifugio-tina",
+   "Gioca al Rifugio di Tina"
+  ],
+  "primaria/index.html": [
+   "labirinto-evacuazione",
+   "Gioca al Labirinto in 3D"
+  ],
+  "ragazzi/index.html": [
+   "emergency-responder",
+   "Rispondi alla chiamata"
+  ]
+ },
+ "esclusi": {
+  "genzano-si-prepara": "costruito sulla mappa e sulle aree di emergenza di Genzano",
+  "pronto-intervento": "la Misericordia ha già il suo simulatore: Servizio ed Emergenza simulata",
+  "campo-accoglienza": "simula il campo del Gruppo comunale",
+  "ragazzi/sala-operativa": "gioca sulla mappa di Genzano con le squadre del Gruppo comunale",
+  "ragazzi/fuga-dal-terremoto": "usa le vere aree di attesa di Genzano",
+  "ragazzi/mappa-rischio": "il gioco è il territorio di Genzano"
+ },
+ "ovunque": [
+  [
+   " — Giochi Protezione Civile",
+   " — Giochi · Misericordia di Ariccia"
+  ],
+  [
+   "Protezione Civile Genzano di Roma",
+   "Misericordia di Ariccia"
+  ],
+  [
+   "Gruppo Comunale Volontari di Protezione Civile di Genzano di Roma",
+   "Confraternita di Misericordia di Ariccia ODV"
+  ]
+ ],
+ "file": {
+  "assets/js/progressione.js": [
+   [
+    "re:\\n    // Per tutti \\(simulazione[^\\n]*\\n    'genzano-si-prepara'[^\\n]*",
+    ""
+   ],
+   [
+    "re:    '(?:mappa-rischio|sala-operativa|fuga-dal-terremoto)':[^\\n]*\\n",
+    ""
+   ],
+   [
+    "re:(bi-fire' \\}),(\\n  \\};)",
+    "\\1\\2"
+   ]
+  ],
+  "assets/js/coach.js": [
+   [
+    "centro storico Genzano",
+    "centro storico"
+   ],
+   [
+    "le pagine sui rischi del nostro sito",
+    "le pagine sui rischi della Protezione Civile di Genzano, qui sotto"
+   ],
+   [
+    "Le pagine \"Rischi e prevenzione\" del sito spiegano",
+    "Le pagine \"Rischi e prevenzione\" della Protezione Civile di Genzano spiegano"
+   ],
+   [
+    "Le parole sono coerenti con le pagine /rischi-prevenzione/ e /glossario/ del sito.",
+    "Le parole si trovano anche nel glossario della Protezione Civile di Genzano, qui sotto."
+   ],
+   [
+    "Radiocomunicazioni del Gruppo",
+    "Radiocomunicazioni di emergenza"
+   ],
+   [
+    "Social Media Policy del Gruppo",
+    "Regole per i social"
+   ],
+   [
+    "Approfondisci sul sito",
+    "Per approfondire"
+   ]
+  ],
+  "assets/js/attestato.js": [
+   [
+    "Protezione Civile Genzano di Roma · protezionecivilegenzano.it · ",
+    "Misericordia di Ariccia · misericordia-ariccia.it · "
+   ],
+   [
+    "Gruppo Comunale Volontari PC Genzano",
+    "Misericordia di Ariccia ODV"
+   ],
+   [
+    "protezionecivilegenzano.it — CC BY-NC-SA 4.0",
+    "misericordia-ariccia.it — adattato dalla Protezione Civile di Genzano di Roma, CC BY-NC-SA 4.0"
+   ],
+   [
+    "Titillium Web, Arial",
+    "Montserrat, Arial"
+   ]
+  ],
+  "infanzia/mezzo-giusto/index.html": [
+   [
+    "Volontari Protezione Civile",
+    "Volontari"
+   ],
+   [
+    "Volontari PC",
+    "Volontari"
+   ]
+  ],
+  "primaria/semaforo-rischio/js/script.js": [
+   [
+    "Il sindaco di Genzano pubblica",
+    "Il sindaco del tuo paese pubblica"
+   ],
+   [
+    "evacuazione totale di Genzano stanotte!",
+    "evacuazione totale del paese stanotte!"
+   ]
+  ],
+  "primaria/cruciverba/js/puzzles.js": [
+   [
+    "I volontari del Gruppo Comunale aiutano",
+    "I volontari aiutano"
+   ],
+   [
+    "Comune dei Castelli Romani sede del nostro Gruppo Comunale",
+    "Comune dei Castelli Romani famoso per l\\'Infiorata"
+   ],
+   [
+    "iscritti al Gruppo, ognuno",
+    "iscritti all\\'associazione, ognuno"
+   ],
+   [
+    "Insieme dei volontari iscritti al gruppo",
+    "Insieme dei volontari iscritti a un\\'associazione"
+   ]
+  ],
+  "primaria/quiz/js/script.js": [
+   [
+    "Il sito del Comune di Genzano",
+    "Il sito del tuo Comune"
+   ],
+   [
+    "le indicazioni del Comune di Genzano?",
+    "le indicazioni del tuo Comune?"
+   ],
+   [
+    "{ text: 'Il Comune di Genzano'",
+    "{ text: 'Il tuo Comune'"
+   ]
+  ],
+  "primaria/posiziona-cartelli/index.html": [
+   [
+    "Centro storico di Genzano",
+    "Centro storico del paese"
+   ]
+  ],
+  "primaria/anagrammi/js/script.js": [
+   [
+    "Il Gruppo Comunale di Genzano ha la sezione Radiocomunicazioni: rete UHF/VHF dedicata, indipendente dalla rete cellulare.",
+    "I volontari comunicano con reti radio UHF/VHF dedicate, indipendenti dalla rete cellulare."
+   ]
+  ],
+  "primaria/chiamata-112/index.html": [
+   [
+    "a Genzano di Roma. Il citofono",
+    "ad Ariccia. Il citofono"
+   ],
+   [
+    "terzo piano, a Genzano di Roma.",
+    "terzo piano, ad Ariccia."
+   ],
+   [
+    "Al parco del Castello di Genzano di Roma, vicino",
+    "Al parco giochi di Ariccia, vicino"
+   ],
+   [
+    "Abitiamo a Genzano.",
+    "Abitiamo ad Ariccia."
+   ],
+   [
+    "primo piano, Genzano di Roma.",
+    "primo piano, Ariccia."
+   ],
+   [
+    "In un palazzo di Genzano.",
+    "In un palazzo di Ariccia."
+   ],
+   [
+    "A Genzano ci sono centinaia di palazzi.",
+    "I palazzi sono tanti."
+   ]
+  ],
+  "ragazzi/emergency-responder/index.html": [
+   [
+    "ha svegliato Genzano di Roma",
+    "ha svegliato i Castelli Romani"
+   ],
+   [
+    "Arrivi al COC di Genzano.",
+    "Arrivi al COC, il centro che coordina i soccorsi del Comune."
+   ]
+  ],
+  "ragazzi/simulatore-coc/index.html": [
+   [
+    "</strong> di Genzano di Roma. La Regione",
+    "</strong> di un Comune dei Castelli Romani. La Regione"
+   ],
+   [
+    "Chiama il responsabile del Gruppo Comunale:",
+    "Chiama il responsabile dei volontari:"
+   ]
+  ],
+  "ragazzi/radio-emergency/index.html": [
+   [
+    "{ frase: 'GENZANO', spell: 'Golf - Echo - November - Zulu - Alfa - November - Oscar' }",
+    "{ frase: 'ARICCIA', spell: 'Alfa - Romeo - India - Charlie - Charlie - India - Alfa' }"
+   ]
+  ],
+  "ragazzi/vero-o-bufala/index.html": [
+   [
+    "Gli animali di Genzano stanno",
+    "Gli animali dei Castelli stanno"
+   ],
+   [
+    "ADESSO A GENZANO!!!",
+    "ADESSO IN PAESE!!!"
+   ],
+   [
+    "Protezione Civile Genzano — sito ufficiale",
+    "Misericordia di Ariccia — sito ufficiale"
+   ],
+   [
+    "re:Sabato 19 aprile il Gruppo Comunale Volontari.*?Info su protezionecivilegenzano\\.it\\.",
+    "Domenica 19 aprile i volontari della Misericordia saranno alla festa del paese per l\\\\'assistenza sanitaria. Il punto di assistenza è in piazza, dalle 16:00 alle 20:00. Info su misericordia-ariccia.it."
+   ],
+   [
+    "Comunicazione istituzionale del gruppo:",
+    "Comunicazione ufficiale di un\\'associazione:"
+   ],
+   [
+    "Evacuate Genzano entro stasera!",
+    "Evacuate i Castelli entro stasera!"
+   ],
+   [
+    "[COMUNE DI GENZANO] Allerta",
+    "[COMUNE] Allerta"
+   ],
+   [
+    "bit.ly/genzano-safe",
+    "link abbreviato"
+   ],
+   [
+    "Comune di Genzano di Roma — sito istituzionale",
+    "Comune — sito istituzionale"
+   ],
+   [
+    "in via Italo Belardi dalle 06:00 del 25 maggio per consentire l\\'allestimento dell\\'Infiorata",
+    "in via Roma dalle 06:00 del 25 maggio per consentire l\\'allestimento della festa del paese"
+   ]
+  ],
+  "comune/js/copy-attribution.js": [
+   [
+    "Fonte: Gruppo Comunale Volontari di Protezione Civile di Genzano di Roma",
+    "Fonte: Misericordia di Ariccia, dai materiali della Protezione Civile di Genzano di Roma"
+   ]
+  ],
+  "comune/app-shared/site-chrome.js": [
+   [
+    "Apri l\\'<a href=\"' + SITE_URL + '/assistente/\">Assistente virtuale</a>: ti guida con domande semplici.",
+    "Apri «<a href=\"' + SITE_URL + '/assistente/\">A chi rivolgersi</a>»: ti dice quale numero chiamare."
+   ],
+   [
+    "Usa l\\'<strong>assistente guidato</strong>: ti accompagna con domande semplici fino alla risposta giusta.",
+    "Apri «<strong>A chi rivolgersi</strong>»: ti dice quale numero chiamare."
+   ],
+   [
+    "re:\\n\\s*'<button type=\"button\" class=\"a11y-toggle\" data-pref=\"hideAssistantFab\"[^\\n]*",
+    ""
+   ]
+  ]
+ }
+}

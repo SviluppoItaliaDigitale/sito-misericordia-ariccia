@@ -1,0 +1,230 @@
+/* Stile condiviso giochi infanzia 3-6 anni — pulsanti grandi, colori caldi */
+
+:root {
+  --inf-rosso: #D9364F;
+  --inf-giallo: #F4B700;
+  /* Verde e blu un poco più scuri dal 16/10/2026: il testo bianco dei
+     pulsanti arriva a 4,8:1 e 4,9:1 (prima 4,1:1 e 4,3:1, sotto il
+     minimo di 4,5:1 quando il testo scende a 16 px da telefono). */
+  --inf-verde: #4A7F3A;
+  --inf-blu: #3A72B8;
+  --inf-testo: #17324D;
+}
+
+body.inf-body {
+  background: linear-gradient(180deg, #FFF8E8 0%, #FFEFD1 100%);
+  min-height: 100vh;
+}
+
+.inf-main {
+  padding: 1rem;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.inf-home {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.inf-home h1 {
+  color: var(--inf-testo);
+  font-size: 1.8rem;
+  margin-bottom: .25rem;
+}
+
+.inf-home p {
+  color: #5b6b7c;
+  font-size: 1.05rem;
+}
+
+.inf-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .55rem 1rem;
+  background: #fff;
+  border: 2px solid var(--inf-testo);
+  border-radius: 999px;
+  color: var(--inf-testo);
+  font-weight: 700;
+  text-decoration: none;
+  margin: .5rem;
+}
+.inf-back:hover, .inf-back:focus {
+  background: var(--inf-testo);
+  color: #fff;
+}
+
+.inf-card {
+  background: #fff;
+  border-radius: 22px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 28px rgba(0,0,0,.08);
+  margin-bottom: 1rem;
+}
+
+.inf-big-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-width: clamp(120px, 38vw, 140px);
+  min-height: clamp(72px, 22vw, 90px);
+  padding: clamp(.7rem, 3vw, 1rem) clamp(1rem, 4vw, 1.5rem);
+  font-size: clamp(1rem, 4vw, 1.25rem);
+  font-weight: 800;
+  border-radius: 20px;
+  border: 3px solid transparent;
+  cursor: pointer;
+  background: var(--inf-blu);
+  color: #fff;
+  box-shadow: 0 6px 0 rgba(0,0,0,.15);
+  transition: transform .15s;
+  max-width: 100%;
+}
+.inf-big-btn:hover, .inf-big-btn:focus {
+  transform: translateY(-3px);
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.inf-big-btn:active { transform: translateY(0); box-shadow: 0 2px 0 rgba(0,0,0,.15); }
+
+.inf-big-btn.si { background: var(--inf-verde); }
+.inf-big-btn.no { background: var(--inf-rosso); }
+.inf-big-btn.giallo { background: var(--inf-giallo); color: var(--inf-testo); }
+
+.inf-big-btn.correct { animation: inf-pulse-green .6s ease; background: var(--inf-verde) !important; }
+.inf-big-btn.wrong { animation: inf-shake .4s ease; }
+
+@keyframes inf-pulse-green {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+@keyframes inf-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.inf-scene {
+  text-align: center;
+  padding: 1rem;
+}
+
+.inf-scene h2 {
+  color: var(--inf-testo);
+  font-size: 1.5rem;
+  margin-bottom: .75rem;
+}
+
+.inf-score {
+  background: var(--inf-giallo);
+  color: var(--inf-testo);
+  border-radius: 999px;
+  padding: .4rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-weight: 700;
+  box-shadow: 0 4px 0 rgba(0,0,0,.12);
+}
+
+.inf-stars {
+  /* Le stelle vanno a capo: con 12 o 25 stelle la riga usciva dallo schermo
+     (pagina piu' larga di 124 px a 375 e di 104 px a 1024). */
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: .1rem .35rem;
+  max-width: 34rem; margin-left: auto; margin-right: auto;
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  line-height: 1.2;
+  /* Stelle spente grigio medio (3,6:1 sul bianco, prima #ddd a 1,4:1); quelle
+     accese gialle con il bordo bruno, che le stacca dal bianco (WCAG 1.4.11). */
+  color: #7d8894;
+}
+.inf-stars .on { color: var(--inf-giallo); -webkit-text-stroke: 1.5px #7a5a00; }
+
+.inf-end {
+  text-align: center;
+  padding: 1.5rem;
+}
+.inf-end .bravi {
+  /* Interlinea stretta: su telefono «Sei un campione!» va su due righe molto distanti. */
+  font-size: clamp(1.9rem, 8vw, 2.5rem);
+  line-height: 1.15;
+  color: var(--inf-verde);
+  font-weight: 900;
+  margin-bottom: .5rem;
+}
+
+.hide { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .inf-big-btn, .inf-big-btn.correct, .inf-big-btn.wrong { animation: none; transition: none; }
+}
+
+/* Esito della risposta riconoscibile anche senza i colori (WCAG 1.4.1, 23/11/2026):
+   sulla scelta toccata compare un bollino con il segno di spunta o la croce.
+   I due segni (U+2713, U+2717) sono nei caratteri di sistema anche delle LIM
+   meno recenti. Verde 6,4:1 e rosso 6,5:1 sul bianco del segno. */
+.inf-big-btn, .item-btn, .mezzo-btn, .bandiera-btn, .oggetto-btn { position: relative; }
+.inf-big-btn.correct::after, .item-btn.correct::after, .mezzo-btn.correct::after, .bandiera-btn.correct::after,
+.inf-big-btn.wrong::after, .item-btn.wrong::after, .mezzo-btn.wrong::after, .bandiera-btn.wrong::after,
+.oggetto-btn.sbagliato::after, .inf-esito {
+  content: "\2713";
+  position: absolute; top: -14px; right: -14px; z-index: 3;
+  width: 46px; height: 46px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #1E6B34; color: #fff; border: 3px solid #fff;
+  font-size: 1.6rem; font-weight: 900; line-height: 1; font-family: "Segoe UI Symbol", "DejaVu Sans", sans-serif;
+  box-shadow: 0 2px 6px rgba(0,0,0,.3);
+  pointer-events: none;
+}
+.inf-big-btn.wrong::after, .item-btn.wrong::after, .mezzo-btn.wrong::after, .bandiera-btn.wrong::after,
+.oggetto-btn.sbagliato::after, .inf-esito.no { content: "\2717"; background: #B3261E; }
+.inf-esito::before { content: "\2713"; }
+.inf-esito.no::before { content: "\2717"; }
+.inf-esito { font-size: 0; }
+.inf-esito::before { font-size: 1.6rem; }
+
+/* Riga di attribuzione dei pittogrammi ARASAAC: leggibile e con il link alto 44 px. */
+.inf-attribuzione { text-align: center; font-size: .85rem; color: #3d4752; margin: 1.5rem 0 0; }
+.inf-attribuzione a { display: inline-flex; align-items: center; min-height: 44px; color: #003F85; }
+
+/* Pulsante «Torna ai giochi» alto almeno 44 px (lim-scuole.md, punto 4). */
+.inf-back { min-height: 44px; }
+
+/* «Ferma le animazioni» della barra di accessibilita' del sito: nei giochi
+   dell'infanzia si fermano tutte, comprese quelle delle scene (pioggia, lampi,
+   tasti che lampeggiano), come con prefers-reduced-motion. */
+html.a11y-pause-anim .inf-body *, html.a11y-pause-anim .inf-body *::before, html.a11y-pause-anim .inf-body *::after,
+html.a11y-pause-animations .inf-body *, html.a11y-pause-animations .inf-body *::before, html.a11y-pause-animations .inf-body *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .inf-body *, .inf-body *::before, .inf-body *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* LIM grandi (Full HD e oltre, 23/11/2026): l'area del gioco si ingrandisce, così
+   figure e pulsanti si vedono anche dal fondo della classe. Sotto i 1600x860
+   (LIM a 1366x768, computer, telefoni) resta com'è. I giochi dell'infanzia non
+   usano trascinamenti né coordinate del tocco: l'ingrandimento non li altera. */
+@media (min-width: 1600px) and (min-height: 860px) {
+  .inf-main { zoom: 1.3; }
+}
+
+/* Fine partita: «Ancora» e «Altri giochi» affiancati con la stessa altezza
+   e la stessa forma, invece di un pulsante grande accanto a una pillola piccola. */
+.inf-end .d-flex > .inf-back, .inf-back-grande {
+  min-height: clamp(72px, 22vw, 90px);
+  padding: 0 clamp(1rem, 4vw, 1.5rem);
+  border-radius: 20px;
+  border-width: 3px;
+  font-size: clamp(1rem, 4vw, 1.15rem);
+  margin: 0;
+}

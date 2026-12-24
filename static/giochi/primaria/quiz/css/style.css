@@ -1,0 +1,167 @@
+/* Quiz Bambini — stili specifici */
+.quiz-container {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+.screen h2 {
+  color: var(--pc-primary, #003F85);
+  margin-bottom: 1rem;
+}
+.btn-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 768px) {
+  .btn-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.btn-grid .btn {
+  /* Le risposte sono pulsanti veri: bordo e fondo bianco. Prima avevano
+     solo la classe .btn, senza colore, e sembravano link sparsi. */
+  padding: 1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+  border-radius: 8px;
+  min-height: 56px;
+  background: #fff;
+  border: 2px solid #003F85;
+  color: #003F85;
+  white-space: normal;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color .2s ease;
+}
+.btn-grid .btn:hover:not(:disabled),
+.btn-grid .btn:focus-visible {
+  background: #e7f1ff;
+  color: #003F85;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+.btn-grid .btn:focus-visible {
+  outline: 3px solid #FCEB0C;
+  outline-offset: 2px;
+}
+/* Dopo la risposta: verde la giusta, rosso quella scelta se sbagliata,
+   le altre restano bianche. Colori scuri per il testo bianco (5,1:1 e
+   6,5:1) e un segno ✓ / ✗ davanti, così non conta solo il colore. */
+.btn-grid .btn.correct {
+  background-color: #1b7a34 !important;
+  border-color: #1b7a34 !important;
+  color: #fff !important;
+}
+.btn-grid .btn.wrong {
+  background-color: #b02a37 !important;
+  border-color: #b02a37 !important;
+  color: #fff !important;
+}
+.btn-grid .btn.correct::before { content: '\2713\00a0'; }
+.btn-grid .btn.wrong::before { content: '\2717\00a0'; }
+.btn-grid .btn:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.btn-grid .btn:disabled:not(.correct):not(.wrong) {
+  border-color: #ced4da;
+  color: #495057;
+}
+.hide {
+  display: none;
+}
+/* Progress bar */
+.quiz-progress {
+  margin-bottom: 1.5rem;
+}
+.quiz-progress-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: #e9ecef;
+  overflow: hidden;
+}
+.quiz-progress-bar-fill {
+  height: 100%;
+  background: #004d99;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+.quiz-progress-text {
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin-top: 0.25rem;
+}
+/* Feedback explanation */
+.quiz-feedback {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  animation: fadeIn 0.3s ease;
+}
+.quiz-feedback.correct {
+  background: #d4edda;
+  border-left: 4px solid #28a745;
+  color: #155724;
+}
+.quiz-feedback.wrong {
+  background: #f8d7da;
+  border-left: 4px solid #dc3545;
+  color: #721c24;
+}
+.quiz-feedback .feedback-title {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Category selector */
+.category-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+.category-toggle-btn {
+  border: 2px solid #004d99;
+  color: #004d99;
+  background: #fff;
+  border-radius: 22px;
+  min-height: 44px;
+  padding: 0.35rem 0.95rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.category-toggle-btn:hover {
+  background: #e8f0fe;
+}
+.category-toggle-btn.active {
+  background-color: #004d99;
+  border-color: #004d99;
+  color: #fff;
+}
+/* Question count selector */
+.question-count-selector {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+.question-count-selector .btn {
+  min-width: 100px;
+}
+.question-count-selector .btn.active {
+  background-color: #004d99;
+  border-color: #004d99;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-grid .btn, .quiz-progress-bar-fill, .category-toggle-btn { transition: none; }
+  .btn-grid .btn:hover:not(:disabled), .btn-grid .btn:focus-visible { transform: none; }
+  .quiz-feedback { animation: none; }
+}
+html.a11y-pause-anim .quiz-feedback { animation: none; }
