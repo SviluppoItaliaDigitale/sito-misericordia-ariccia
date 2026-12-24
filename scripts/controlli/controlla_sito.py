@@ -28,6 +28,9 @@ FREQ = {"giornaliera": 1, "settimanale": 7, "mensile": 30, "annuale": 365}
 oggi = dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).date()  # data italiana (± l'ora legale basta)
 # Errori già corretti che non devono tornare (regola qualità, punto 5): espressione e forma giusta.
 FORME_SBAGLIATE = [
+    # Alessandro, 24/12/2026: i servizi con le ambulanze non si presentano come legati alla ASL
+    (re.compile(r"(?:trasferiment|trasport|transfer)[^.\n]{0,60}(?:convenzione con|\bcon|agreement with|\bwith) (?:la |the )?(?:local health authority \()?ASL\b", re.I),
+     "togliere la ASL: i trasporti sono nostri, su richiesta (Alessandro, 24/12/2026)"),
     # Audit del 23/12/2026: la rianimazione si inizia se la persona «non risponde e non respira normalmente»
     # (IRC 2025, cap. 4, p. 15); la pellicola sulle ustioni non va sul viso (Queen Victoria Hospital, NHS).
     (re.compile(r"meno\s+possibile\.\s+Se\s+non\s+respira", re.I),

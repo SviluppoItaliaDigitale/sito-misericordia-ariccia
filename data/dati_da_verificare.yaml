@@ -334,7 +334,7 @@ dati:
   verificato: "2026-12-14"
   note: "Indirizzo confermato (DCA Regione Lazio U00499/2018 e altre fonti). In progetti.md compare come «Nuovo Ospedale dei Castelli» (progetto 2020, storico). Al 9/11/2026 aslroma6.it non risponde: indirizzo confermato sul DCA U00499 del 12/12/2018 della Regione Lazio."
 - id: "asl-roma-6"
-  cosa: "Ariccia è nella ASL Roma 6 (sito aslroma6.it); con la ASL la Misericordia effettua trasferimenti ospedalieri."
+  cosa: "Ariccia è nella ASL Roma 6 (sito aslroma6.it)."
   valore: "ASL Roma 6 — https://www.aslroma6.it/"
   dove:
   - "content/dossier/guida-ai-diritti.md"
@@ -431,18 +431,6 @@ dati:
   frequenza: "mensile"
   verificato: "2026-12-14"
   note: "Confermato 9/10/2026: 06 99 500, lunedì-venerdì 8-17.30 (piede di regione.lazio.it)."
-- id: "asl-trasferimenti-convenzione"
-  cosa: "La Misericordia effettua trasferimenti ospedalieri in convenzione/con la ASL Roma 6."
-  valore: "trasferimenti con la ASL Roma 6"
-  dove:
-  - "content/en/servizi-sanitari.md"
-  - "content/servizi/servizi-sanitari.md"
-  fonte: "Dato interno dell'associazione (convenzione con ASL Roma 6)"
-  tipo: "associazione"
-  delicato: false
-  frequenza: "annuale"
-  verificato: "2026-10-09"
-  note: "9/10/2026: dato interno, verificata solo la coerenza tra tutti i file del sito (conferma chiesta nella issue). Verificare con l'associazione che la convenzione sia ancora in essere."
 - id: "invalidita-riforma-roma-2026"
   cosa: "Con la riforma della disabilità (d.lgs. 62/2024) la provincia di Roma è nella sperimentazione dal 1° marzo 2026: basta il certificato medico introduttivo inviato all'INPS, senza domanda separata."
   valore: "dal 1° marzo 2026 (provincia di Roma)"

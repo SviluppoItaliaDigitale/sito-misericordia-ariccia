@@ -3,7 +3,7 @@ type: "servizi"
 traduzione: "/servizi/servizi-sanitari"
 title: "Health services"
 titoloSeo: "Health services: ambulance, transport and event medical cover in Ariccia"
-description: "Ambulance transport, medical cover at festivals and events, hospital transfers under agreement with ASL Roma 6: the health services of the Misericordia di Ariccia. Book on +39 348 4068657."
+description: "Ambulance transport, medical cover at festivals and events, transfers to and from hospitals: the health services of the Misericordia di Ariccia. Book on +39 348 4068657."
 summary: "Ambulance transport, medical cover at events and hospital transfers."
 weight: 10
 sezioni:
@@ -15,7 +15,7 @@ sezioni:
     testo: "We provide private transport for check-ups at hospitals or rehabilitation centres, discharges from care facilities back home, and more."
   - icona: "🏥"
     titolo: "Hospital transfers"
-    testo: "We carry out hospital transfers with the ASL Roma 6 local health authority."
+    testo: "We take people home from hospital or from one hospital to another, to and from Rome and across Italy, at the request of the person or the family."
   - icona: "🚓"
     titolo: "Transport of prisoners"
     testo: "We also handle the transport of prisoners, accompanied by the Penitentiary Police."

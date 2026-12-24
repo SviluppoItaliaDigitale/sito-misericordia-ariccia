@@ -33,7 +33,7 @@ Serviamo **Ariccia, Albano Laziale, Genzano di Roma, Marino, Castel Gandolfo, Ve
 
 ## Volontari, non tassisti
 
-A bordo ci sono **volontari formati** della Misericordia: sanno aiutarti a salire e scendere, gestire la carrozzina e, se serve, assisterti durante il viaggio. Alcuni trasporti possono essere attivati **tramite i servizi sociali del Comune o la ASL**: chiedici come fare.
+A bordo ci sono **volontari formati** della Misericordia: sanno aiutarti a salire e scendere, gestire la carrozzina e, se serve, assisterti durante il viaggio. Alcuni trasporti possono essere attivati **tramite i servizi sociali del Comune**: chiedici come fare.
 
 ## Prenota il trasporto per la dialisi
 
