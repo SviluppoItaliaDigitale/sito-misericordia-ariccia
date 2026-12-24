@@ -1,7 +1,7 @@
 # Oggetti da stampare in 3D (/stampa-3d/, dal 24/12/2026). Fonte unica: la leggono la pagina e scripts/stampa-3d/genera.py.
 # Dopo una modifica: python3 scripts/stampa-3d/genera.py (poi --check). scritte_z = altezza a cui cominciano le scritte;
 # verso = come si guarda un pezzo alto (su, oppure giu se si stampa capovolto); nome_facoltativo = la pagina offre il campo per il nome (nome.js); in_uso: "y" = lato su cui appoggia quando si usa, da controllare; provato: "GG/MM/AAAA" quando qualcuno lo ha stampato e usato.
-servizio: {nome: "Craftcloud", indirizzo: "https://craftcloud3d.com/", verificato: "2026-12-24"}
+servizio: {nome: "Craftcloud", indirizzo: "https://craftcloud3d.com/", verificato: "2026-11-23"}
 gruppi:
   - {id: "incarichi", titolo: "Con il tuo incarico", testo: "Per chi fa parte della Misericordia di Ariccia. Scegli l'incarico dall'elenco e scarica il file."}
   - {id: "soccorso", titolo: "Per chi soccorre", testo: "Per borse, divise e sale corsi. Vanno bene per qualsiasi associazione: non portano nomi né stemmi."}

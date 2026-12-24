@@ -112,10 +112,13 @@ module rcp() {
     translate([0, 0, S - 0.01]) linear_extrude(R) difference() {
         union() {
             cornice(L, H, 4);
-            scritta("CHIAMA IL 112", 6.6, 16, 5);
-            scritta("COMPRIMI IL TORACE", 5, 5.5);
-            scritta("100-120 al minuto", 5.6, -4.5);
-            scritta("USA IL DAE", 7, -16.5);
+            // prima si dice quando: comprimere serve solo a chi non risponde e non respira normalmente
+            scritta("NON RISPONDE?", 4.4, 19.6, 3);
+            scritta("CHIAMA IL 112", 5.6, 11.9);
+            scritta("RESPIRO NON NORMALE?", 4.4, 4.2);
+            scritta("COMPRIMI IL TORACE", 4.8, -3.2);
+            scritta("100-120 al minuto", 4.6, -10.7);
+            scritta("USA IL DAE", 5.6, -18.5);
         }
         translate([-L / 2 + 7.5, H / 2 - 7.5]) circle(d = 8);
     }
