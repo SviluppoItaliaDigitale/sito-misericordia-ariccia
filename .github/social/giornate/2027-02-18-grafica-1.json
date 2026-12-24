@@ -1,0 +1,13 @@
+{
+  "modello": "carosello-copertina",
+  "campi": {
+    "tema-1": "DIVENTA",
+    "tema-2": "VOLONTARIO",
+    "titolo-1": "Come si diventa",
+    "pillola": "volontari",
+    "titolo-2": "in tre passi,<br>senza <span class=\"finale\">esperienza</span>.",
+    "foto": "../../../static/img/servizi/equipaggio-volontari.jpg",
+    "foto-posizione": "50% 50%",
+    "foto-alt": "Volontari della Misericordia di Ariccia accanto all'ambulanza"
+  }
+}

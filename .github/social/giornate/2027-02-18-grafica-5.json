@@ -1,0 +1,11 @@
+{
+  "modello": "carosello-invito",
+  "campi": {
+    "tema-1": "DIVENTA",
+    "tema-2": "VOLONTARIO",
+    "domanda": "VUOI ESSERCI\nANCHE TU?",
+    "invito": "DIVENTA VOLONTARIO.",
+    "contatto": "Scrivi VOLONTARIO su WhatsApp al 348 4068657",
+    "sito": "www.misericordia-ariccia.it"
+  }
+}

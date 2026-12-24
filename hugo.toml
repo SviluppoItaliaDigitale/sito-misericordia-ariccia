@@ -129,6 +129,11 @@ enableGitInfo = true
     parent = "servizi"
     weight = 1
   [[menus.main]]
+    name = "Servizi, costi e contatti"
+    pageRef = "/servizi-in-breve"
+    parent = "servizi"
+    weight = 2
+  [[menus.main]]
     name = "Richiedi un trasporto"
     pageRef = "/richiedi-trasporto"
     parent = "servizi"

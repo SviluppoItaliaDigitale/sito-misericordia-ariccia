@@ -807,22 +807,27 @@ def pubblica_giornata(giorno=None):
         print(f"Nessuna giornata il {giorno}: niente da pubblicare.")
         return 0
     g = json.loads(file.read_text(encoding="utf-8"))
-    immagine = SITO + g["immagine"]
-    try:
-        with urllib.request.urlopen(urllib.request.Request(immagine, method="HEAD"), timeout=30) as r:
-            if not r.headers.get("Content-Type", "").startswith("image/jpeg"):
-                raise RuntimeError(f"tipo {r.headers.get('Content-Type')}")
-    except Exception as e:  # noqa: BLE001
-        if not DRY_RUN:
-            print(f"ERRORE: la grafica {immagine} non è online ({e}): serve il deploy", file=sys.stderr)
-            return 1
-        print(f"(prova) non ancora online: {immagine}")
+    # «immagini» e «alt» come elenchi = carosello (al massimo 10 pagine), altrimenti una grafica sola
+    immagini = [SITO + x for x in g.get("immagini") or [g["immagine"]]]
+    alt = [testo_alt(x) for x in ([g.get("alt", "")] if isinstance(g.get("alt", ""), str) else g["alt"])]
+    if len(alt) != len(immagini) or len(immagini) > 10:
+        print(f"ERRORE: {len(immagini)} immagini e {len(alt)} testi alternativi: devono essere uguali, al massimo 10", file=sys.stderr)
+        return 1
+    for immagine in immagini:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(immagine, method="HEAD"), timeout=30) as r:
+                if not r.headers.get("Content-Type", "").startswith("image/jpeg"):
+                    raise RuntimeError(f"tipo {r.headers.get('Content-Type')}")
+        except Exception as e:  # noqa: BLE001
+            if not DRY_RUN:
+                print(f"ERRORE: la grafica {immagine} non è online ({e}): serve il deploy", file=sys.stderr)
+                return 1
+            print(f"(prova) non ancora online: {immagine}")
     chiave = f"giornata-{giorno}"
     reg = carica_registro()
     voce = reg.get(chiave, {})
     prova = DRY_RUN or not (PAGE_ID and PAGE_TOKEN)
     testo = testo_giornata(g)
-    alt = testo_alt(g.get("alt", ""))
     errori = 0
     for rete in ("facebook", "instagram"):
         if rete in voce:
@@ -835,14 +840,14 @@ def pubblica_giornata(giorno=None):
                 errori += 1
             continue
         if prova:
-            print(f"{rete}: pubblicherebbe {immagine} con il testo →\n" + "\n".join("   " + r for r in testo.splitlines()))
-            print(f"{rete}: testo alternativo → {alt}")
+            print(f"{rete}: pubblicherebbe {", ".join(immagini)} con il testo →\n" + "\n".join("   " + r for r in testo.splitlines()))
+            print(f"{rete}: testo alternativo → {" / ".join(alt)}")
             continue
         if rete == "instagram" and not IG_USER_ID:
             continue
         try:
-            pid = (facebook_album([immagine], testo, [alt]) if rete == "facebook"
-                   else instagram_carosello([immagine], testo, [alt]))
+            pid = (facebook_album(immagini, testo, alt) if rete == "facebook"
+                   else instagram_carosello(immagini, testo, alt))
             reg.setdefault(chiave, {})[rete] = pid
             salva_registro(reg)
             print(f"{rete}: pubblicata (id {pid})")

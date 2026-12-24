@@ -1,0 +1,11 @@
+{
+  "modello": "carosello-elenco",
+  "campi": {
+    "tema-1": "DIVENTA",
+    "tema-2": "VOLONTARIO",
+    "titolo": "Che cosa puoi fare...",
+    "introduzione": "scegli secondo il tuo tempo:",
+    "voci": "trasporti\nCentro di Ascolto\nBanco Alimentare\nassistenza agli eventi",
+    "chiusura": "C'è posto dai 16 agli 80 anni."
+  }
+}

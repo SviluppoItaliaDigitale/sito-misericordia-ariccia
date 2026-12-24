@@ -1,0 +1,11 @@
+{
+  "modello": "carosello-invito",
+  "campi": {
+    "tema-1": "COME",
+    "tema-2": "FUNZIONA",
+    "domanda": "DEVI FARE\nUNA VISITA?",
+    "invito": "CHIEDI IL TRASPORTO.",
+    "contatto": "Chiamaci o scrivici su WhatsApp al 348 4068657",
+    "sito": "www.misericordia-ariccia.it"
+  }
+}

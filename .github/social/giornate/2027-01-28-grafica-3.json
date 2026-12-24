@@ -1,0 +1,9 @@
+{
+  "modello": "carosello-pagina",
+  "campi": {
+    "tema-1": "COME",
+    "tema-2": "FUNZIONA",
+    "titolo": "Quale mezzo?",
+    "testo": "<p><strong>Auto</strong>: per chi può stare seduto.</p>\n<p><strong>Mezzo con pedana</strong>: si sale restando sulla propria carrozzina.</p>\n<p><strong>Ambulanza</strong>: se serve la barella o assistenza in viaggio.</p>\n<p class=\"sottolinea\">Se hai un dubbio, ti consigliamo noi.</p>"
+  }
+}
