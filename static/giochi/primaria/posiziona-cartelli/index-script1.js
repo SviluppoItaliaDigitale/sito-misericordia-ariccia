@@ -533,7 +533,7 @@
         feedbackMsg.textContent = 'Hai ' + ko + ' cartell' + (ko === 1 ? 'o' : 'i') + ' da spostare. Sposta quelli sbagliati e riprova.';
         feedbackMsg.classList.remove('hide');
         if (window.GameCoach && window.GameCoach.hint) {
-          window.GameCoach.hint('Forme e colori aiutano: triangolo giallo = pericolo, cerchio rosso = divieto, cerchio blu = obbligo, quadrato verde = sicurezza, quadrato rosso = antincendio.', '/giochi/comune/pittogrammi/');
+          window.GameCoach.hint('Forme e colori aiutano: triangolo giallo = pericolo, cerchio rosso = divieto, cerchio blu = obbligo, quadrato verde = sicurezza, quadrato rosso = antincendio.', 'https://www.protezionecivilegenzano.it/pittogrammi/');
         }
       }
     }

@@ -277,7 +277,7 @@
             ADR: 'ADR: diamante colorato con numero in basso (1=esplosivo, 2=gas, 3=liquido infiammabile, 6=tossico, 7=radioattivo, 8=corrosivo).',
             UNI: 'UNI EN ISO 7010: triangolo giallo=pericolo, cerchio rosso=divieto, cerchio blu=obbligo, quadrato verde=salvataggio, quadrato rosso=antincendio.'
           };
-          window.GameCoach.hint(TIPS_CHAPTER[(currentChapter || '').toUpperCase()] || 'Guarda forma e colore prima del simbolo: ti danno la categoria.', '/giochi/comune/pittogrammi/');
+          window.GameCoach.hint(TIPS_CHAPTER[(currentChapter || '').toUpperCase()] || 'Guarda forma e colore prima del simbolo: ti danno la categoria.', 'https://www.protezionecivilegenzano.it/pittogrammi/');
         }
       }
       nextBtn.classList.remove('hide');

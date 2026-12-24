@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { name: 'Peluche gigante', icon: '\uD83E\uDDF8', correct: false, tip: 'Occupa troppo spazio nello zaino' },
         { name: 'Album figurine', icon: '\uD83C\uDCCF', correct: false, tip: 'Non aiuta in emergenza!' },
         { name: 'Ombrellone', icon: '\u26F1\uFE0F', correct: false, tip: 'Troppo grande, non entra nello zaino' },
-        { name: 'Mascherina FFP2', icon: '\uD83D\uDE37', correct: true, tip: 'Utile in caso di polveri, fumo o nube di gas.' },
+        { name: 'Mascherina FFP2', icon: '\uD83D\uDE37', correct: true, tip: 'Con fumo o polvere trattiene le particelle più fini. Non protegge dai gas.' },
         { name: 'Contanti', icon: '\uD83D\uDCB6', correct: true, tip: 'Piccola somma in banconote: se non c’è corrente i POS non funzionano.' },
         { name: 'Penna e blocco', icon: '\u270F\uFE0F', correct: true, tip: 'Per lasciare messaggi o annotare informazioni.' },
         { name: 'Chiavi di scorta', icon: '\uD83D\uDD11', correct: true, tip: 'Copia delle chiavi di casa e dell’auto.' },

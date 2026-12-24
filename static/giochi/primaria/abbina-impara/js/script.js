@@ -151,7 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Codici colore allerta':  { url: 'https://www.protezionecivilegenzano.it/allerte-meteo/',                      titolo: 'allerte meteo' },
         'Rischi e comportamenti': { url: 'https://www.protezionecivilegenzano.it/rischi-prevenzione/',                 titolo: 'rischi e prevenzione' },
         'Oggetti dello zaino':    { url: 'https://www.protezionecivilegenzano.it/rischi-prevenzione/kit-emergenza/',   titolo: 'kit di emergenza' },
-        'Cartelli di sicurezza':  { url: '/giochi/comune/pittogrammi/',                        titolo: 'pittogrammi' },
+        'Cartelli di sicurezza':  { url: 'https://www.protezionecivilegenzano.it/pittogrammi/',                        titolo: 'pittogrammi' },
         'Classi di fuoco':        { url: 'https://www.protezionecivilegenzano.it/rischi-prevenzione/rischio-incendio/',titolo: 'rischio incendio' },
         'Ruoli in emergenza':     { url: 'https://www.protezionecivilegenzano.it/chi-siamo/',                          titolo: 'chi siamo' },
         'Meteo e allerte':        { url: 'https://www.protezionecivilegenzano.it/allerte-meteo/',                      titolo: 'allerte meteo' },

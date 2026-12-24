@@ -55,8 +55,8 @@ export function creaScena(contenitore, opz) {
     coriandoli(x, y, z, n) {
       if (ferma()) return; n = n || 220; const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), v = []; const C = ['#f6c90e', '#19c46b', '#e8543b', '#3f8fc4', '#ffffff'].map((q) => new THREE.Color(q));
       for (let i = 0; i < n; i++) { pos.set([x, y, z], i * 3); const a = Math.random() * 6.3, q = 0.5 + Math.random() * 2.4; v.push([Math.cos(a) * q, 1.8 + Math.random() * 3, Math.sin(a) * q * 0.7]); C[i % 5].toArray(col, i * 3); }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); const m = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.075, vertexColors: true, transparent: true })); m.frustumCulled = false; scena.add(m); let u = 0;
-      extra.push({ s: 2.8, t: 0, f(k) { const dt = k * 2.8 - u; u = k * 2.8; for (let i = 0; i < n; i++) { v[i][1] = Math.max(-1.4, v[i][1] - dt * 4.2); for (let j = 0; j < 3; j++) pos[i * 3 + j] += v[i][j] * dt; } g.attributes.position.needsUpdate = true; m.material.opacity = Math.min(1, (1 - k) * 4); }, fine() { scena.remove(m); g.dispose(); m.material.dispose(); } });
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); const via = () => { scena.remove(m); g.dispose(); m.material.dispose(); }, m = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.075, vertexColors: true, transparent: true })); m.frustumCulled = false; scena.add(m); let u = 0;
+      extra.push({ s: 2.8, t: 0, f(k) { const dt = k * 2.8 - u; u = k * 2.8; for (let i = 0; i < n; i++) { v[i][1] = Math.max(-1.4, v[i][1] - dt * 4.2); for (let j = 0; j < 3; j++) pos[i * 3 + j] += v[i][j] * dt; } g.attributes.position.needsUpdate = true; m.material.opacity = Math.min(1, (1 - k) * 4); }, fine: via, pulisci: via });
     },
     /** Punto della scena in pixel del contenitore. */
     proietta(v) { const q = v.clone().project(cam); return [(q.x + 1) / 2 * contenitore.clientWidth, (1 - q.y) / 2 * contenitore.clientHeight]; },
@@ -68,7 +68,7 @@ export function creaScena(contenitore, opz) {
   function giro(ora) {
     if (!viva) return; requestAnimationFrame(giro); const ms = ora - prec; prec = ora; if (!S.attiva || !vista || document.hidden || !contenitore.clientWidth) return;
     const dt = Math.min(0.05, ms / 1000), f = ferma(); if (!f) tempo += dt;
-    for (const a of extra.slice()) { a.t += Math.min(0.1, ms / 1000); const k = Math.min(1, a.t / a.s); a.f(k); if (k >= 1) { extra.splice(extra.indexOf(a), 1); if (a.fine) a.fine(); } }
+    for (const a of extra.slice()) { a.t = f ? a.s : a.t + Math.min(0.1, ms / 1000); const k = Math.min(1, a.t / a.s); a.f(k); if (k >= 1) { extra.splice(extra.indexOf(a), 1); if (a.fine) a.fine(); } }
     opz.passo(f ? 0 : dt, tempo); R.render(scena, cam);
     if (ms < 3000) { lento = quadri ? lento * 0.9 + ms * 0.1 : 16; quadri++; } if (window.labResta3d || quadri < 15 || lento <= 55) return; // sui computer lenti prima meno dettaglio, poi la pagina normale
     if (lento > 150 || livello === 2) { if (lento > 130) opz.troppoLento(); return; }

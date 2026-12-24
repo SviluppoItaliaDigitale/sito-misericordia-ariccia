@@ -167,6 +167,7 @@
     var SCENE = [
       {
         label: '🏠 In cucina',
+        nome: 'cucina',
         html: SCENA_CUCINA,
         giusto: 'tavolo',
         tipGiusto: 'Bravissimo! Sotto il tavolo robusto sei più protetto.',
@@ -177,6 +178,7 @@
       },
       {
         label: '🏫 A scuola',
+        nome: 'scuola',
         html: SCENA_SCUOLA,
         giusto: 'banco',
         tipGiusto: 'Perfetto! Sotto il banco sei protetto.',
@@ -187,6 +189,7 @@
       },
       {
         label: '🌳 In giardino',
+        nome: 'giardino',
         html: SCENA_GIARDINO,
         giusto: 'prato',
         tipGiusto: 'Sì! Nel prato aperto, lontano da muri e alberi, sei più protetto.',
@@ -197,6 +200,7 @@
       },
       {
         label: '🛏️ In cameretta',
+        nome: 'cameretta',
         html: SCENA_CAMERETTA,
         giusto: 'scrivania',
         tipGiusto: 'Sì! Sotto la scrivania sei protetto da quello che cade dall\'alto.',
@@ -207,6 +211,7 @@
       },
       {
         label: '🛒 Al supermercato',
+        nome: 'supermercato',
         html: SCENA_SUPERMERCATO,
         giusto: 'basso',
         tipGiusto: 'Bravo! Vicino agli scaffali bassi, lontano da quelli alti, sei più protetto.',
@@ -232,6 +237,24 @@
     var endScreen = document.getElementById('end');
     var progressBolli = document.querySelectorAll('#progress .bollino');
 
+    function aree(){
+      container.querySelectorAll('.spot').forEach(function(spot){
+        if (spot.querySelector('.area') || !container.offsetWidth) return;
+        try {
+          var bb = spot.getBBox();
+          var area = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          area.setAttribute('x', bb.x - 6); area.setAttribute('y', bb.y - 6);
+          area.setAttribute('width', bb.width + 12); area.setAttribute('height', bb.height + 12);
+          area.setAttribute('fill', 'transparent'); area.setAttribute('class', 'area');
+          spot.insertBefore(area, spot.firstChild);
+        } catch (err) { /* getBBox non disponibile: resta l'area del disegno */ }
+      });
+    }
+
+    // Dialogo con la scena in 3D (rifugio3d.js), se il browser la regge.
+    window.RifugioTina = { attuale: null, aree: aree };
+    function avvisa(nome, dati){ try { document.dispatchEvent(new CustomEvent('tina:' + nome, { detail: dati })); } catch (err) { /* resta il disegno */ } return dati; }
+
     function mostraScena(){
       locked = false;
       var s = SCENE[idx];
@@ -253,16 +276,8 @@
 
       // Area di tocco piena: senza questo rettangolo trasparente si poteva toccare solo il disegno
       // (le gambe del tavolo), non lo spazio sotto, che è proprio dove il bambino tocca.
-      container.querySelectorAll('.spot').forEach(function(spot){
-        try {
-          var bb = spot.getBBox();
-          var area = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-          area.setAttribute('x', bb.x - 6); area.setAttribute('y', bb.y - 6);
-          area.setAttribute('width', bb.width + 12); area.setAttribute('height', bb.height + 12);
-          area.setAttribute('fill', 'transparent');
-          spot.insertBefore(area, spot.firstChild);
-        } catch (err) { /* getBBox non disponibile: resta l'area del disegno */ }
-      });
+      aree();
+      window.RifugioTina.attuale = avvisaScena(s);
       container.querySelectorAll('.spot').forEach(function(spot){
         spot.addEventListener('click', function(){ scegli(spot, s); });
         spot.addEventListener('keydown', function(e){
@@ -271,9 +286,19 @@
       });
     }
 
+    function avvisaScena(s){
+      var posti = [];
+      container.querySelectorAll('.spot').forEach(function(spot){
+        posti.push({ pos: spot.getAttribute('data-pos'), nome: spot.querySelector('text').textContent, dove: spot.getAttribute('aria-label'), el: spot });
+      });
+      window.RifugioTina.attuale = { nome: s.nome, posti: posti };
+      return avvisa('scena', window.RifugioTina.attuale);
+    }
+
     function scegli(spot, s){
       if (locked || Date.now() < sbloccoAl) return;
       var pos = spot.getAttribute('data-pos');
+      var esito = avvisa('scelta', { pos: pos, giusto: pos === s.giusto, attesa: 2200 });
       if (pos === s.giusto){
         locked = true;
         spot.classList.add('right-flash');
@@ -288,7 +313,7 @@
           idx++;
           if (idx >= SCENE.length) fine();
           else mostraScena();
-        }, 2200);
+        }, esito.attesa);
       } else {
         spot.classList.add('wrong-flash');
         feedback.style.color = '#8B1F2E';

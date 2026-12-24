@@ -140,7 +140,7 @@ def converti(f, rel):
         t = cornice(t)
     t = cambia(t, CFG["file"].get(rel, []), rel, True)
     t = cambia(t, CFG["ovunque"], rel, False)
-    t = re.sub(r"(['\"`(=]\s*|url\(\s*)/(vendor|css|js|fonts|app-shared|pittogrammi)/", r"\1/giochi/comune/\2/", t)
+    t = re.sub(r"(['\"`(=]\s*|url\(\s*)/(vendor|css|js|fonts|app-shared|pittogrammi(?=/[a-z0-9]))/", r"\1/giochi/comune/\2/", t)
     t = re.sub(r"/images/favicon\.(ico|png)", "/img/favicon-32.png", t).replace('type="image/x-icon"', 'type="image/png"')
     t = t.replace(f"var SITE_URL = '{PC_URL}'", "var SITE_URL = ''")
     t = re.sub(re.escape(PC_URL) + r"(/[a-z0-9-]+/)", r"\1", t)

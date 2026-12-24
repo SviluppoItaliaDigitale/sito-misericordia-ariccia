@@ -53,7 +53,7 @@
         'Se sono diverse, prova a ricordarle per dopo.'
       ],
       teoria: [
-        { titolo: 'Pittogrammi della sicurezza', url: '/giochi/comune/pittogrammi/' }
+        { titolo: 'Pittogrammi della sicurezza', url: 'https://www.protezionecivilegenzano.it/pittogrammi/' }
       ]
     },
     'mezzo-giusto': {
@@ -136,7 +136,7 @@
         'Blu = obbligo (mettere il casco, i guanti).'
       ],
       teoria: [
-        { titolo: 'Pittogrammi della sicurezza', url: '/giochi/comune/pittogrammi/' }
+        { titolo: 'Pittogrammi della sicurezza', url: 'https://www.protezionecivilegenzano.it/pittogrammi/' }
       ]
     },
     'vesti-tina': {
@@ -280,7 +280,7 @@
       ],
       teoria: [
         { titolo: 'Cosa fare adesso', url: 'https://www.protezionecivilegenzano.it/cosa-fare-adesso/' },
-        { titolo: 'Pittogrammi di sicurezza', url: '/giochi/comune/pittogrammi/' }
+        { titolo: 'Pittogrammi di sicurezza', url: 'https://www.protezionecivilegenzano.it/pittogrammi/' }
       ]
     },
     'posiziona-cartelli': {
@@ -295,7 +295,7 @@
         'Centro storico e palasport: pensa al flusso pedonale e alla folla.'
       ],
       teoria: [
-        { titolo: 'Pittogrammi della sicurezza', url: '/giochi/comune/pittogrammi/' },
+        { titolo: 'Pittogrammi della sicurezza', url: 'https://www.protezionecivilegenzano.it/pittogrammi/' },
         { titolo: 'Cosa fare adesso', url: 'https://www.protezionecivilegenzano.it/cosa-fare-adesso/' }
       ]
     },
@@ -371,7 +371,7 @@
         'Se non riconosci una famiglia, guarda la forma: triangolo, cerchio o quadrato.'
       ],
       teoria: [
-        { titolo: 'Pittogrammi della sicurezza', url: '/giochi/comune/pittogrammi/' },
+        { titolo: 'Pittogrammi della sicurezza', url: 'https://www.protezionecivilegenzano.it/pittogrammi/' },
         { titolo: 'Rischio incendio', url: 'https://www.protezionecivilegenzano.it/rischi-prevenzione/rischio-incendio/' }
       ]
     },

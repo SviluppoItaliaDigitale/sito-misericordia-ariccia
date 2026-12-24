@@ -228,7 +228,7 @@
       const fc = firstCard;
       window.GameCoach.hint(
         'Le carte si abbinano segnale ↔ comportamento. Cerca la coppia che si spiegano a vicenda.',
-        '/giochi/comune/pittogrammi/'
+        'https://www.protezionecivilegenzano.it/pittogrammi/'
       );
     }
   }

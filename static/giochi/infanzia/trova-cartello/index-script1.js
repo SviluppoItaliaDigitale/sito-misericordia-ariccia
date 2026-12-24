@@ -234,7 +234,7 @@
         if (window.AudioSintetico) window.AudioSintetico.tonoNeutro();
         setTimeout(function () { btn.classList.remove('wrong'); togliEsito(btn); }, 900);
         if (window.GameCoach && window.GameCoach.hint) {
-          window.GameCoach.hint('Verde = sicurezza (uscita, primo soccorso). Rosso = divieto. Giallo = attenzione. Blu = obbligo (casco, guanti).', '/giochi/comune/pittogrammi/');
+          window.GameCoach.hint('Verde = sicurezza (uscita, primo soccorso). Rosso = divieto. Giallo = attenzione. Blu = obbligo (casco, guanti).', 'https://www.protezionecivilegenzano.it/pittogrammi/');
         }
       }
     }
