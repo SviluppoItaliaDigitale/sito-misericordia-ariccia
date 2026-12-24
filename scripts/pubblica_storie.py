@@ -4,7 +4,7 @@
 Una storia al giorno per rete, scelta fra quelle di .github/social/storie/coda.json: la
 stessa proposta su Facebook e Instagram, la meno usata di recente. Entra in rotazione solo
 una proposta la cui news è già uscita come post su quella rete (registro
-.github/social/pubblicati.json), entro «fino_al», e non nel giorno della prima uscita
+.github/social/pubblicati.json), fra «dal» e «fino_al», e non nel giorno della prima uscita
 (salvo --anche-oggi). Nessun post nel feed: solo storie. Le uscite si scrivono in
 .github/social/storie/pubblicate.json (per giorno italiano e rete), così un secondo giro
 dello stesso giorno non ripubblica nulla. Per fermare tutto: "attiva": false nella coda.
@@ -30,7 +30,7 @@ def scegli(coda, reg, post, oggi, rete, anche_oggi=False):
     if not coda.get("attiva"):
         return None
     buone = [s for s in coda["storie"]
-             if oggi <= s.get("fino_al", "9999-12-31")
+             if s.get("dal", "") <= oggi <= s.get("fino_al", "9999-12-31")
              and (anche_oggi or oggi != s.get("prima_uscita"))
              and str(post.get(s["news"], {}).get(rete, ""))[:1].isdigit()]
     # la stessa proposta sulle due reti nello stesso giorno

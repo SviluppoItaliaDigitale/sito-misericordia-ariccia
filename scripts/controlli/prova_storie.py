@@ -25,4 +25,5 @@ assert st.scegli(c, reg, post, "2030-01-03", "facebook")["id"] == "b", "rotazion
 assert st.scegli(c, reg, post, "2030-01-03", "instagram")["id"] == "a", "senza il post su quella rete non entra"
 assert st.scegli(c, {}, post, "2030-02-01", "instagram") is None, "scaduta"
 assert st.scegli({**c, "attiva": False}, {}, post, "2030-01-03", "facebook") is None, "ferma"
+assert st.scegli({"attiva": True, "storie": [{**a, "dal": "2030-01-10"}]}, {}, post, "2030-01-05", "facebook") is None, "non ancora"
 print("Prova delle storie superata.")

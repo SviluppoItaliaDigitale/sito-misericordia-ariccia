@@ -304,7 +304,7 @@ Dal webinar della Confederazione «Misericordie online: comunicare, coinvolgere,
 
 Una storia al giorno su Facebook e Instagram, solo storie (mai un secondo post nel feed), con `scripts/pubblica_storie.py` e il workflow `storie.yml` (dalle 11 alle 21 italiane).
 
-- Coda: `.github/social/storie/coda.json`. Per ogni proposta: immagine 1080×1920 in `static/img/storie/` (modello `storia-con-fascia`); nessuna scritta «scena illustrativa» (Alessandro, 24/12/2026: «Si intende che è così»), news già pubblicata, giorno della prima uscita, ultimo giorno valido (`fino_al`).
+- Coda: `.github/social/storie/coda.json`. Per ogni proposta: immagine 1080×1920 in `static/img/storie/` (modello `storia-con-fascia`); nessuna scritta «scena illustrativa» (Alessandro, 24/12/2026: «Si intende che è così»), news già pubblicata, giorno della prima uscita, primo e ultimo giorno validi (`dal`, `fino_al`).
 - Entra in rotazione solo dopo che la news è uscita come post su quella rete; il giorno della prima uscita non esce (salvo avvio a mano con «anche_oggi»).
 - Registro: `.github/social/storie/pubblicate.json`. Per fermare tutto: `"attiva": false` nella coda.
 - Le storie non hanno didascalia né testo alternativo: ciò che conta è scritto nell'immagine.
