@@ -2,14 +2,14 @@
 // Ogni oggetto è un pezzo solo, chiuso, appoggiato sul piano, che si stampa senza supporti.
 // Licenza: CC BY-NC-SA 4.0 — Misericordia di Ariccia ODV.
 
-// incarico, chiaveincarico, sangue, etichetta, rcp, portachiavi112, cuore, gancio, organizer, tessera, girachiave, linguette, bastone, telefono, cavo
+// incarico, chiaveincarico, carrello, sangue, etichetta, rcp, portachiavi112, cuore, gancio, organizer, tessera, girachiave, linguette, bastone, telefono, cavo
 tipo = "etichetta";
 // testo dell'etichetta per le borse (una riga, al massimo 14 lettere)
 testo = "MEDICAZIONI";
 // incarico su una riga, oppure su due (la seconda vuota se non serve)
 incarico = "VOLONTARIO";
 incarico2 = "";
-// portachiavi più grande, per i nomi lunghi
+// formato più grande, per i nomi lunghi
 grande = false;
 // altezza delle lettere (mm): la calcola genera.py dalla larghezza vera del testo
 corpo = 8;
@@ -56,11 +56,16 @@ module targa_incarico() {
     translate([0, 0, S - 0.01]) linear_extrude(R) { cornice(L, H, 5); righe_incarico(0.5); scritta("MISERICORDIA DI ARICCIA", 4.1, -16.3); }
 }
 
+// 17. Linguetta della chiave per il carrello: punta tonda e misura della moneta da 1 euro (23,25 × 2,33 mm, Banca centrale europea)
+module moneta(x) {
+    D = 23.25;
+    linear_extrude(2.2) { translate([x + 28 - D / 2, 0]) circle(d = D, $fn = 90); translate([x - 4, -D / 2]) square([32 - D / 2, D]); }
+}
 // 14. Portachiavi con l'incarico
-module chiave_incarico() {
+module chiave_incarico(linguetta = false) {
     S = 3.4; L = grande ? 84 : 68; H = grande ? 30 : 26;            // grande: per i nomi lunghi
     difference() {
-        union() { lastra(L, H, S, 6); translate([-L / 2 - 4, 0, 0]) cylinder(d = 16, h = S); translate([-L / 2 - 2, -8, 0]) cube([8, 16, S]); }
+        union() { lastra(L, H, S, 6); translate([-L / 2 - 4, 0, 0]) cylinder(d = 16, h = S); translate([-L / 2 - 2, -8, 0]) cube([8, 16, S]); if (linguetta) moneta(L / 2); }
         translate([-L / 2 - 5, 0, -1]) cylinder(d = 6, h = S + 2);
     }
     translate([0, 0, S - 0.01]) linear_extrude(R) { cornice(L, H, 6); righe_incarico(0); }
@@ -68,7 +73,7 @@ module chiave_incarico() {
 
 // 15. Gruppo sanguigno: la lettera in grande, il fattore Rh a parole
 module sangue() {
-    L = 64; H = 40; S = 3;
+    L = grande ? 84 : 64; H = 40; S = 3;
     difference() { lastra(L, H, S, 5); translate([-L / 2 + 7.5, H / 2 - 7.5, -1]) cylinder(d = 5, h = S + 2); }
     translate([0, 0, S - 0.01]) linear_extrude(R) {
         difference() { cornice(L, H, 5); translate([-L / 2 + 7.5, H / 2 - 7.5]) circle(d = 8); }
@@ -253,6 +258,7 @@ module cavo() {
 
 if (tipo == "incarico") targa_incarico();
 if (tipo == "chiaveincarico") chiave_incarico();
+if (tipo == "carrello") chiave_incarico(true);
 if (tipo == "sangue") sangue();
 if (tipo == "forbici") forbici();
 if (tipo == "rotoli") rotoli();

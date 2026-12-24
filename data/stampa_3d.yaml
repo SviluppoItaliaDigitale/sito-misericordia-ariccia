@@ -5,7 +5,7 @@
 servizio: {nome: "Craftcloud", indirizzo: "https://craftcloud3d.com/", verificato: "2026-11-23"}
 gruppi:
   - {id: "incarichi", titolo: "Con il tuo incarico", testo: "Per chi fa parte della Misericordia di Ariccia. Scegli l'incarico dall'elenco e scarica il file."}
-  - {id: "soccorso", titolo: "Per chi soccorre", testo: "Per borse, divise e sale corsi. Vanno bene per qualsiasi associazione: non portano nomi né stemmi."}
+  - {id: "soccorso", titolo: "Per chi soccorre", testo: "Per borse, divise e sale corsi. Vanno bene per qualsiasi associazione: non portano stemmi."}
   - {id: "casa", titolo: "Per la vita di casa", testo: "Piccole cose utili sul comodino, in cucina o vicino alla porta."}
 incarichi: &incarichi
   - ["Volontario"]
@@ -81,6 +81,8 @@ oggetti:
     note: ["Fessura per cinghie larghe fino a 25 mm e spesse fino a 5 mm.", "L'etichetta aiuta a riordinare: il controllo del contenuto e delle scadenze resta a chi prepara la borsa."]
   - id: "gruppo-sanguigno"
     tipo: "sangue"
+    nome_facoltativo: true
+    misura_grande: "84 × 40 × 4 mm"
     gruppo: "soccorso"
     nome: "Targhetta del gruppo sanguigno"
     scritte_z: 3
@@ -88,7 +90,7 @@ oggetti:
     scelta: "Gruppo"
     testo: "Il gruppo in grande, con il fattore Rh scritto a parole perché più e meno, da lontano, si confondono. Per lo zaino o il portachiavi."
     misura: "64 × 40 × 4 mm"
-    note: ["In ospedale non sostituisce nulla: prima di una trasfusione il gruppo si controlla sempre su un prelievo del paziente (decreto del Ministero della Salute 2 novembre 2015).", "Scrivi solo il gruppo che leggi su un documento sanitario. È un dato sulla salute: decidi tu se e dove mostrarlo.", "Foro di 5 mm."]
+    note: ["Con il nome la targhetta dice a chiunque la legga un dato sulla tua salute: decidi tu se aggiungerlo e dove tenerla.", "In ospedale non sostituisce nulla: prima di una trasfusione il gruppo si controlla sempre su un prelievo del paziente (decreto del Ministero della Salute 2 novembre 2015).", "Scrivi solo il gruppo che leggi su un documento sanitario. È un dato sulla salute: decidi tu se e dove mostrarlo.", "Foro di 5 mm."]
   - id: "tessera-massaggio-cardiaco"
     tipo: "rcp"
     gruppo: "soccorso"
@@ -169,6 +171,18 @@ oggetti:
     misura: "33 × 34 × 53 mm"
     riempimento: "20%"
     note: ["Per penne e matite di circa 8 mm di diametro: se la tua balla, avvolgila con un giro di nastro."]
+  - id: "chiave-carrello"
+    tipo: "carrello"
+    nome_facoltativo: true
+    misura_grande: "124 × 30 × 4,4 mm"
+    gruppo: "casa"
+    nome: "Chiave per il carrello della spesa"
+    scritte_z: 3.4
+    voci: [["La spesa"], ["Banco", "Alimentare"]]
+    scelta: "Scritta"
+    testo: "Sta sul mazzo delle chiavi e si infila nel carrello al posto della moneta da 1 euro. Utile anche a chi fa la spesa per il Banco Alimentare."
+    misura: "108 × 26 × 4,4 mm"
+    note: ["La linguetta ha la punta tonda, larga 23,25 mm e spessa 2,2 mm, come una moneta da 1 euro (23,25 × 2,33 mm, Banca centrale europea). Le serrature dei carrelli non sono tutte uguali: in qualcuna può entrare a fatica o non sbloccare. Non forzarla.", "Se la serratura trattiene la chiave, lasciala lì come una moneta e riprendila quando riagganci il carrello.", "Foro di 6 mm: serve un anello per chiavi."]
   - id: "alza-linguetta"
     tipo: "linguette"
     gruppo: "casa"

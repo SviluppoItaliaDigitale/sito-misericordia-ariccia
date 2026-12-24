@@ -41,7 +41,7 @@ def pezzi():
 
 
 # Spazio per le scritte: larghezza utile dentro la cornice, corpo massimo su una riga e su due (mm)
-SPAZIO = {"incarico": (80, 11, 8), "chiaveincarico": (59, 8.5, 6.4), "etichetta": (90, 11, 11)}
+SPAZIO = {"incarico": (80, 11, 8), "chiaveincarico": (59, 8.5, 6.4), "carrello": (59, 8.5, 6.4), "etichetta": (90, 11, 11), "sangue": (55, 15, 5.6)}
 
 
 def larghezza(testo, corpo):
@@ -110,7 +110,7 @@ def controlla(o, dove):
         sopra = m.section(plane_origin=[0, 0, o["scritte_z"] + 0.5], plane_normal=[0, 0, 1])
         # i due contorni più larghi sono la cornice, fuori e dentro
         larghi = sorted((float(np.ptp(c[:, 0])) for c in sopra.discrete), reverse=True) if sopra else []
-        if not larghi or larghi[0] > m.extents[0] - 2 or larghi[1] > larghi[0] - 2 or sum(x > m.extents[0] * 0.6 for x in larghi) != 2:
+        if not larghi or larghi[0] > m.extents[0] - 2 or larghi[1] > larghi[0] - 2 or sum(x > larghi[0] * 0.6 for x in larghi) != 2:
             e.append("una scritta tocca la cornice o ne esce")
     if o.get("scritte_z") and not 0.9 < m.bounds[1][2] - o["scritte_z"] < 1.1:
         e.append("scritte_z non coincide con il rilievo di 1 mm")

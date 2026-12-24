@@ -129,7 +129,7 @@ document.querySelectorAll('.s3-scheda').forEach(scheda => {
       blob = r.nome ? r.url : '';
       scarica.href = r.url;
       scarica.setAttribute('download', r.nome ? scheda.id + '-con-nome.stl' : '');
-      if (r.grande) aiuto.textContent = 'Per far entrare un nome lungo il portachiavi è più grande: ' + riga.dataset.grande + '. ' + spiega;
+      if (r.grande) aiuto.textContent = 'Per far entrare un nome lungo questo formato è più grande: ' + riga.dataset.grande + '. ' + spiega;
       if (!aperta || aperta.scheda !== scheda) return;
       const mia = aperta, v = r.v || await leggiStl(r.url);
       if (mio !== giro || aperta !== mia) return;
