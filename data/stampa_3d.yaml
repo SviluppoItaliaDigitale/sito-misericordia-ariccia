@@ -1,0 +1,200 @@
+# Oggetti da stampare in 3D (/stampa-3d/, dal 24/12/2026). Fonte unica: la leggono la pagina e scripts/stampa-3d/genera.py.
+# Dopo una modifica: python3 scripts/stampa-3d/genera.py (poi --check). scritte_z = altezza a cui cominciano le scritte;
+# verso = come si guarda un pezzo alto (su, oppure giu se si stampa capovolto); nome_facoltativo = la pagina offre il campo per il nome (nome.js); in_uso: "y" = lato su cui appoggia quando si usa, da controllare; provato: "GG/MM/AAAA" quando qualcuno lo ha stampato e usato.
+servizio: {nome: "Craftcloud", indirizzo: "https://craftcloud3d.com/", verificato: "2026-12-24"}
+gruppi:
+  - {id: "incarichi", titolo: "Con il tuo incarico", testo: "Per chi fa parte della Misericordia di Ariccia. Scegli l'incarico dall'elenco e scarica il file."}
+  - {id: "soccorso", titolo: "Per chi soccorre", testo: "Per borse, divise e sale corsi. Vanno bene per qualsiasi associazione: non portano nomi né stemmi."}
+  - {id: "casa", titolo: "Per la vita di casa", testo: "Piccole cose utili sul comodino, in cucina o vicino alla porta."}
+incarichi: &incarichi
+  - ["Volontario"]
+  - ["Volontaria"]
+  - ["Soccorritore"]
+  - ["Soccorritrice"]
+  - ["Autista"]
+  - ["Autista", "soccorritore"]
+  - ["Autista", "soccorritrice"]
+  - ["Medico"]
+  - ["Direttore", "sanitario"]
+  - ["Direttrice", "sanitaria"]
+  - ["Infermiere"]
+  - ["Infermiera"]
+  - ["Operatore", "socio sanitario"]
+  - ["Operatrice", "socio sanitaria"]
+  - ["Psicologo"]
+  - ["Psicologa"]
+  - ["Fisioterapista"]
+  - ["Barelliere"]
+  - ["Barelliera"]
+  - ["Centralinista"]
+  - ["Formatore"]
+  - ["Formatrice"]
+  - ["Istruttore"]
+  - ["Istruttrice"]
+  - ["Servizio", "Civile"]
+  - ["Centro", "di Ascolto"]
+  - ["Banco", "Alimentare"]
+  - ["Governatore"]
+  - ["Governatrice"]
+  - ["Vice", "Governatore"]
+  - ["Vice", "Governatrice"]
+  - ["Correttore", "spirituale"]
+  - ["Segretario"]
+  - ["Segretaria"]
+  - ["Tesoriere"]
+  - ["Tesoriera"]
+  - ["Magistrato"]
+oggetti:
+  - id: "targhetta-incarico"
+    tipo: "incarico"
+    nome_facoltativo: true
+    gruppo: "incarichi"
+    nome: "Targhetta con l'incarico"
+    scritte_z: 3
+    voci: *incarichi
+    scelta: "Incarico"
+    testo: "Il tuo incarico in grande e, sotto, «Misericordia di Ariccia». In alto c'è una fessura per la clip di un portabadge o per un laccio."
+    misura: "90 × 48 × 4 mm"
+    note: ["Fessura di 16 × 4 mm.", "Si indossa solo con l'incarico che si ha davvero. Non sostituisce il tesserino."]
+  - id: "portachiavi-incarico"
+    tipo: "chiaveincarico"
+    nome_facoltativo: true
+    gruppo: "incarichi"
+    nome: "Portachiavi con l'incarico"
+    scritte_z: 3.4
+    voci: *incarichi
+    scelta: "Incarico"
+    testo: "Per riconoscere al volo il proprio mazzo di chiavi in sede."
+    misura: "80 × 26 × 4,4 mm"
+    note: ["Foro di 6 mm: serve un anello per chiavi."]
+  - id: "etichetta-borsa"
+    tipo: "etichetta"
+    gruppo: "soccorso"
+    nome: "Etichetta per borse e cassetti"
+    scritte_z: 3
+    voci: [["Medicazioni"], ["Bende"], ["Garze"], ["Guanti"], ["Pediatrico"], ["Ossigeno"], ["Pressione"], ["Coperte"], ["Immobilizzare"], ["Ricambi"], ["Pulizia"], ["Corsi"]]
+    scelta: "Scritta"
+    testo: "Per trovare subito la borsa o il cassetto giusto. La fessura prende una cinghia o una fascetta."
+    misura: "100 × 42 × 4 mm"
+    note: ["Fessura per cinghie larghe fino a 25 mm e spesse fino a 5 mm.", "L'etichetta aiuta a riordinare: il controllo del contenuto e delle scadenze resta a chi prepara la borsa."]
+  - id: "gruppo-sanguigno"
+    tipo: "sangue"
+    gruppo: "soccorso"
+    nome: "Targhetta del gruppo sanguigno"
+    scritte_z: 3
+    voci: [["0", "Rh positivo"], ["0", "Rh negativo"], ["A", "Rh positivo"], ["A", "Rh negativo"], ["B", "Rh positivo"], ["B", "Rh negativo"], ["AB", "Rh positivo"], ["AB", "Rh negativo"]]
+    scelta: "Gruppo"
+    testo: "Il gruppo in grande, con il fattore Rh scritto a parole perché più e meno, da lontano, si confondono. Per lo zaino o il portachiavi."
+    misura: "64 × 40 × 4 mm"
+    note: ["In ospedale non sostituisce nulla: prima di una trasfusione il gruppo si controlla sempre su un prelievo del paziente (decreto del Ministero della Salute 2 novembre 2015).", "Scrivi solo il gruppo che leggi su un documento sanitario. È un dato sulla salute: decidi tu se e dove mostrarlo.", "Foro di 5 mm."]
+  - id: "tessera-massaggio-cardiaco"
+    tipo: "rcp"
+    gruppo: "soccorso"
+    nome: "Tessera «Chiama il 112»"
+    scritte_z: 2
+    testo: "I gesti essenziali davanti a un adulto che non risponde e non respira normalmente: chiama il 112, comprimi il torace 100-120 volte al minuto, usa il DAE. Grande come una tessera sanitaria."
+    misura: "85,6 × 54 × 3 mm"
+    note: ["Foro di 5 mm per appenderla.", "È un promemoria, non sostituisce un corso: le manovre si imparano con un istruttore."]
+  - id: "portachiavi-112"
+    tipo: "portachiavi112"
+    gruppo: "soccorso"
+    nome: "Portachiavi 112"
+    scritte_z: 3.4
+    testo: "Il numero unico di emergenza, sempre in tasca. Utile anche per insegnarlo ai bambini."
+    misura: "64 × 26 × 4,4 mm"
+    note: ["Foro di 6 mm: serve un anello per chiavi."]
+  - id: "fodero-forbici"
+    tipo: "forbici"
+    verso: "giu"
+    gruppo: "soccorso"
+    nome: "Fodero per le forbici da soccorso"
+    testo: "Tiene le forbici tagliabende alla cintura, con le punte protette. In fondo è aperto, così si pulisce e si asciuga."
+    misura: "51 × 29 × 78 mm"
+    note: ["Per forbici che, chiuse, hanno le lame larghe fino a 32 mm e spesse fino a 10 mm. All'imbocco lo spazio è 44 × 13 mm: misura le tue prima di stampare.", "Clip per cinture alte fino a 45 mm e spesse fino a 4 mm. Con un urto forte può rompersi. Prova che le forbici non escano da sole piegandoti e correndo."]
+  - id: "portarotoli-cerotti"
+    tipo: "rotoli"
+    verso: "su"
+    gruppo: "soccorso"
+    nome: "Portarotoli per cerotti e nastri"
+    testo: "I rotoli di cerotto stanno impilati sul perno e non girano per la sala corsi."
+    misura: "84 × 84 × 92 mm"
+    riempimento: "30%"
+    note: ["Per rotoli con il foro di almeno 23 mm.", "Solo per materiale non sterile."]
+  - id: "gancio-stetoscopio"
+    tipo: "gancio"
+    gruppo: "soccorso"
+    nome: "Gancio largo da parete"
+    testo: "Largo e arrotondato, per appendere lo stetoscopio, le cuffie o una borsa leggera senza piegarli."
+    misura: "40 × 70 mm, sporge 27 mm"
+    note: ["Servono due viti da 4 mm a testa svasata, con i tasselli adatti al muro.", "Per oggetti leggeri: il carico massimo non è stato provato."]
+  - id: "organizer-banco"
+    tipo: "organizer"
+    verso: "su"
+    gruppo: "soccorso"
+    nome: "Portaoggetti da banco"
+    testo: "Penne, penna luminosa, forbici e pennarelli in piedi e in ordine, in ambulatorio, in sede o sulla scrivania."
+    misura: "110 × 50 × 62 mm"
+    riempimento: "15%"
+    note: ["Due fori da 20 mm, cinque da 13 mm, uno da 11 mm e una vaschetta da 44 × 20 mm.", "Non è uno strumento medico: non serve per contenere aghi, strumenti sterili o farmaci."]
+  - id: "cuore-battito"
+    tipo: "cuore"
+    gruppo: "casa"
+    nome: "Cuore con il battito"
+    scritte_z: 3.4
+    testo: "Un portachiavi a forma di cuore con il tracciato del battito: un pensiero per chi si prende cura degli altri."
+    misura: "48 × 46 × 4,4 mm"
+    note: ["Foro di 5,5 mm. Il tracciato è un disegno, non un esempio da leggere.", "Tieni i pezzi piccoli lontano dai bambini sotto i 3 anni."]
+  - id: "custodia-tessera"
+    tipo: "tessera"
+    gruppo: "casa"
+    nome: "Custodia per la tessera sanitaria"
+    testo: "Una custodia rigida, aperta davanti: la tessera scorre dentro dal lato corto e si spinge fuori con il pollice."
+    misura: "92 × 62 × 5,4 mm"
+    note: ["Per una tessera di 85,6 × 54 mm, come la tessera sanitaria e la carta d'identità elettronica.", "Due dentini fermano la tessera. Prova quanto tengono prima di portarla in giro."]
+  - id: "impugnatura-chiave"
+    tipo: "girachiave"
+    gruppo: "casa"
+    nome: "Impugnatura larga per la chiave"
+    testo: "La testa della chiave entra nella sede e si blocca con una vite. Le due ali danno più presa quando si gira."
+    misura: "102 × 43 × 9 mm"
+    note: ["Per chiavi piatte con la testa larga fino a 28 mm e spessa fino a 3 mm.", "Servono una vite M4 × 8, una rondella larga e un dado M4.", "Tieni sempre una seconda chiave a portata di mano."]
+  - id: "impugnatura-penna"
+    tipo: "penna"
+    verso: "su"
+    gruppo: "casa"
+    nome: "Impugnatura larga per la penna"
+    testo: "Si infila sulla penna e la rende più grossa: la mano la tiene con meno sforzo."
+    misura: "33 × 34 × 53 mm"
+    riempimento: "20%"
+    note: ["Per penne e matite di circa 8 mm di diametro: se la tua balla, avvolgila con un giro di nastro."]
+  - id: "alza-linguetta"
+    tipo: "linguette"
+    gruppo: "casa"
+    nome: "Alza-linguetta"
+    testo: "Si infila sotto l'anello di una lattina o di una scatoletta e lo solleva facendo leva, senza usare le unghie."
+    misura: "125 × 11 × 16 mm"
+    note: ["Tocca solo l'anello, non il cibo. Si lava a mano con acqua tiepida.", "Attenzione al bordo tagliente del coperchio."]
+  - id: "fermabastone"
+    tipo: "bastone"
+    verso: "su"
+    gruppo: "casa"
+    nome: "Fermabastone da tavolo"
+    testo: "La tavoletta si appoggia sul tavolo, la clip tiene il bastone dritto con la punta a terra: resta a portata di mano."
+    misura: "67,5 × 60 × 24 mm"
+    note: ["Per bastoni con un diametro di circa 20 mm: misura il tuo prima di stampare.", "La tavoletta è solo appoggiata: mettici sopra qualcosa di pesante o un po' di nastro biadesivo se il bastone scivola.", "Serve a tenere fermo il bastone, non a reggere una persona: non appoggiarti."]
+  - id: "leggio-telefono"
+    tipo: "telefono"
+    gruppo: "casa"
+    nome: "Leggio per il telefono"
+    testo: "Tiene il telefono in piedi sul comodino o in cucina, per una videochiamata o una ricetta."
+    misura: "92 × 86 × 48 mm"
+    in_uso: "y"
+    riempimento: "20%"
+    note: ["Per telefoni spessi fino a 13 mm, cover compresa.", "Non ha il passaggio per il cavo: per caricare il telefono mettilo in orizzontale."]
+  - id: "fermacavo"
+    tipo: "cavo"
+    gruppo: "casa"
+    nome: "Fermacavo da comodino"
+    testo: "Tiene fermi due cavi del caricatore, così non cadono dietro il letto."
+    misura: "40 × 13 × 16 mm"
+    note: ["Per cavi di circa 4 mm di diametro. Si fissa con nastro biadesivo."]

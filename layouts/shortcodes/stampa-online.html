@@ -1,0 +1,10 @@
+{{- /* Come far stampare i file da un servizio online (data/stampa_3d.yaml, voce servizio) */ -}}
+{{ $s := site.Data.stampa_3d.servizio }}<p>Il servizio che usiamo come riferimento è <a href="{{ $s.indirizzo }}" target="_blank" rel="noopener noreferrer">{{ $s.nome }}<span class="visually-hidden"> (si apre in una nuova scheda)</span></a>: confronta i prezzi di più laboratori e spedisce a casa. È in inglese, ma il browser lo traduce.</p>
+<ol>
+<li>Scarica da questa pagina il file dell'oggetto (finisce di solito nella cartella «Download»).</li>
+<li>Apri <a href="{{ $s.indirizzo }}" target="_blank" rel="noopener noreferrer">{{ $s.nome }}<span class="visually-hidden"> (si apre in una nuova scheda)</span></a> e trascina il file nel riquadro di caricamento.</li>
+<li>Scegli <strong>millimetri (mm)</strong> come unità e controlla che le misure siano quelle scritte nella scheda.</li>
+<li>Come materiale scegli il <strong>PETG</strong> e il colore che vuoi. Lascia la quantità a 1.</li>
+<li>Guarda il prezzo con la spedizione, prima di pagare. Se non ti convince, chiudi la pagina: non hai ordinato nulla.</li>
+</ol>
+<p>Non abbiamo accordi con questo servizio e non riceviamo nulla. Va bene qualsiasi altro laboratorio che accetti file STL, anche vicino a casa.</p>

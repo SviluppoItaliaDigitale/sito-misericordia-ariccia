@@ -2699,3 +2699,15 @@ dati:
   frequenza: "annuale"
   verificato: "2026-12-20"
   note: "Pagina aggiornata il 4/11/2025, prossima revisione prevista il 4/11/2027. A giugno 2027 confrontare anche con le linee di indirizzo caldo 2027 del Ministero della Salute."
+- id: "stampa-3d-craftcloud"
+  cosa: "Servizio online di riferimento per stampare i file di /stampa-3d/: accetta file STL, confronta più laboratori, spedisce a casa; sito in inglese."
+  valore: "Craftcloud, https://craftcloud3d.com/"
+  dove:
+  - "data/stampa_3d.yaml"
+  - "layouts/shortcodes/stampa-online.html"
+  fonte: "https://craftcloud3d.com/"
+  tipo: "link"
+  delicato: false
+  frequenza: "mensile"
+  verificato: "2026-12-24"
+  note: "Lo stesso servizio è indicato nel catalogo della Protezione Civile di Genzano."

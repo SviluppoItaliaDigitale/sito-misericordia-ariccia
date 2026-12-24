@@ -1,0 +1,44 @@
+{{ define "main" }}
+{{- /* Catalogo degli oggetti da stampare in 3D (dal 24/12/2026): data/stampa_3d.yaml, file fatti da scripts/stampa-3d/genera.py.
+       Un file o un'anteprima che manca ferma il build. Senza JavaScript restano immagini e collegamenti ai file. */ -}}
+{{ $d := site.Data.stampa_3d }}
+<link rel="stylesheet" href="{{ "stampa-3d/stampa3d.css" | relURL }}">
+<div class="stampa3d">
+  <header class="s3-apertura"><div class="container">
+    <nav aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ "/" | relURL }}">Home</a></li><li class="breadcrumb-item active" aria-current="page">Stampa 3D</li></ol></nav>
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Params.sottotitolo }}</p>
+    <ul class="s3-salti">{{ range $d.gruppi }}<li><a href="#{{ .id }}">{{ .titolo }}</a></li>{{ end }}<li><a href="#prima-di-stampare">Prima di stampare</a></li></ul>
+  </div></header>
+  {{ range $g := $d.gruppi }}
+  <section class="container" id="{{ $g.id }}" aria-labelledby="t-{{ $g.id }}">
+    <h2 id="t-{{ $g.id }}">{{ $g.titolo }}</h2>
+    <p class="s3-intro">{{ $g.testo }}</p>
+    <div class="s3-griglia">
+    {{ range where $d.oggetti "gruppo" $g.id }}{{ $o := . }}
+      {{- $img := printf "stampa-3d/img/%s.webp" $o.id }}{{ if not (fileExists (printf "static/%s" $img)) }}{{ errorf "stampa_3d.yaml: manca static/%s" $img }}{{ end }}
+      {{- $file := slice }}
+      {{- if $o.voci }}{{ range $o.voci }}{{ $file = $file | append (dict "nome" (delimit . " ") "url" (printf "stampa-3d/file/%s-%s.stl" $o.id (anchorize (delimit . " ")))) }}{{ end }}{{ else }}{{ $file = slice (dict "nome" $o.nome "url" (printf "stampa-3d/file/%s.stl" $o.id)) }}{{ end }}
+      {{- range $file }}{{ if not (fileExists (printf "static/%s" .url)) }}{{ errorf "stampa_3d.yaml: manca static/%s" .url }}{{ end }}{{ end }}
+      <article class="s3-scheda" id="{{ $o.id }}"{{ with $o.scritte_z }} data-scritte-z="{{ . }}"{{ end }}{{ with $o.verso }} data-verso="{{ . }}"{{ end }}>
+        <button type="button" class="s3-foto" disabled><img src="{{ $img | relURL }}" alt="{{ $o.nome }}" width="960" height="720" loading="lazy" decoding="async"><span>Guarda in 3D<span class="visually-hidden">: {{ $o.nome }}</span></span></button>
+        <div class="s3-vista" hidden><div class="s3-tela"></div><div class="s3-comandi" role="group" aria-label="Gira l'oggetto"></div></div>
+        <p class="s3-stato visually-hidden" role="status"></p>
+        <h3>{{ $o.nome }}</h3>
+        <p>{{ $o.testo }}</p>
+        {{ with $o.voci }}<p class="s3-scelta" hidden><label for="s-{{ $o.id }}">{{ $o.scelta }}</label><select id="s-{{ $o.id }}">{{ range $i, $f := $file }}<option value="{{ .url | relURL }}" data-righe="{{ delimit (index $o.voci $i) "|" }}">{{ .nome }}</option>{{ end }}</select></p>{{ end }}
+        {{ if $o.nome_facoltativo }}<p class="s3-scelta" hidden data-nome="{{ $o.tipo }}" data-base="{{ printf "stampa-3d/file/%s-base.stl" $o.id | relURL }}"><label for="n-{{ $o.id }}">Nome (facoltativo)</label><input id="n-{{ $o.id }}" type="text" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="a-{{ $o.id }}"><span class="s3-aiuto" id="a-{{ $o.id }}">Compare sotto l'incarico. Resta su questo dispositivo: non lo inviamo e non lo salviamo.</span></p>{{ end }}
+        <a class="s3-scarica" href="{{ (index $file 0).url | relURL }}" download><span>Scarica il file STL<span class="visually-hidden">: {{ $o.nome }}</span></span></a>
+        {{ if $o.voci }}<noscript><details><summary>Tutti i file</summary><ul>{{ range $file }}<li><a href="{{ .url | relURL }}" download>{{ .nome }}</a></li>{{ end }}</ul></details></noscript>{{ end }}
+        <details class="s3-dati"><summary>Misure e avvertenze</summary>
+          <ul><li>Ingombro: {{ $o.misura }}.</li>{{ range $o.note }}<li>{{ . }}</li>{{ end }}{{ with $o.scritte_z }}<li>Le scritte cominciano a {{ replace (string .) "." "," }} mm di altezza: è il punto in cui cambiare filo.</li>{{ end }}<li>Riempimento consigliato: {{ $o.riempimento | default "100%" }}.</li></ul></details>
+        <p class="s3-prova">{{ if $o.provato }}Provato in stampa il {{ $o.provato }}.{{ else }}Controllato al computer, <strong>non ancora stampato da noi</strong>.{{ end }}</p>
+      </article>
+    {{ end }}
+    </div>
+  </section>
+  {{ end }}
+  <section class="container s3-guida"><article class="contenuto">{{ .Content }}</article></section>
+</div>
+<script type="module" src="{{ "stampa-3d/vista.js" | relURL }}?v={{ readFile "static/stampa-3d/vista.js" | sha256 | truncate 10 "" }}"></script>
+{{ end }}
