@@ -32,6 +32,6 @@ async function prova(b, gioco, w, h) {
 }
 (async () => {
   const b = await chromium.launch();
-  for (const g of ['servizio', 'emergenza']) for (const [w, h] of [[360, 600], [412, 746], [512, 384], [568, 300], [780, 330], [1024, 700]]) await prova(b, g, w, h);
+  for (const g of ['servizio', 'emergenza']) for (const [w, h] of [[320, 384], [320, 568], [768, 1024], [1920, 1080], [360, 600], [412, 746], [512, 384], [568, 300], [780, 330], [1024, 700]]) await prova(b, g, w, h);
   await b.close(); console.log(falliti ? 'ESITO: ' + falliti + ' da rivedere' : 'ESITO: tutto a posto'); process.exit(falliti ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

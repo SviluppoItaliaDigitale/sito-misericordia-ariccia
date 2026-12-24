@@ -3,8 +3,8 @@
 // dichiarata), cambio di priorità via radio, consegna al pronto soccorso e ripristino del mezzo. Nessuna scena con ferite, nessun testo clinico.
 // Gli errori sono spiegati nel riepilogo finale (dati/testi.json, «errori»).
 
-import { avvia } from '../../motore-castelli/js/main.js?v=20261224';
-import { generaEmergenza, firma } from './generatore.js?v=20261224';
+import { avvia } from '../../motore-castelli/js/main.js?v=20261224b';
+import { generaEmergenza, firma } from './generatore.js?v=20261224b';
 import { creaRng } from '../../motore-castelli/js/util.js';
 import { creaPartenza } from '../../servizio-misericordia/js/partenza.js';
 
