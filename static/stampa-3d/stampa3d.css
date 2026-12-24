@@ -1,0 +1,44 @@
+/* Catalogo /stampa-3d/: banco da lavoro chiaro, blu e giallo delle Misericordie */
+.stampa3d { padding-bottom: 60px; background: #f4f8fc; }
+.s3-apertura { padding: 34px 0 44px; color: #fff; background: #003F85; border-bottom: 8px solid #FCEB0C; }
+.s3-apertura h1 { max-width: 16ch; margin: .6rem 0 1rem; color: #fff; font-weight: 900; font-size: clamp(2.3rem, 6vw, 4.4rem); line-height: 1; letter-spacing: -.03em; }
+.s3-apertura p { max-width: 40rem; font-size: 1.2rem; }
+.s3-apertura .breadcrumb a, .s3-apertura .breadcrumb-item, .s3-apertura .breadcrumb-item::before { color: #fff; }
+.s3-salti { display: flex; flex-wrap: wrap; gap: 10px; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.s3-salti a { display: inline-flex; align-items: center; min-height: 44px; padding: .3rem 1.1rem; font-weight: 700; color: #00264f; background: #FCEB0C; border-radius: 6px; text-decoration: none; }
+.s3-salti a:hover, .s3-salti a:focus-visible { background: #fff; color: #00264f; }
+.stampa3d section { scroll-margin-top: 90px; }
+.stampa3d section > h2 { margin: 52px 0 .4rem; color: #003F85; font-weight: 900; font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+.s3-intro { max-width: 44rem; margin-bottom: 1.4rem; font-size: 1.1rem; }
+.s3-griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+.s3-scheda { display: flex; flex-direction: column; padding-bottom: 18px; background: #fff; border: 1px solid #c4d5e6; border-radius: 10px; overflow: hidden; scroll-margin-top: 90px; }
+.s3-scheda > *:not(.s3-foto):not(.s3-vista) { margin-left: 20px; margin-right: 20px; }
+.s3-scheda h3 { margin-top: 18px; margin-bottom: .4rem; color: #003F85; font-size: 1.3rem; font-weight: 800; }
+.s3-foto { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #e4f0fb; cursor: pointer; }
+.s3-foto[hidden], .s3-vista[hidden] { display: none; }
+.s3-foto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+.s3-foto > span { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; font-weight: 700; color: #fff; background: #003F85; border-radius: 6px; }
+.s3-foto:disabled { cursor: default; }
+.s3-foto:disabled > span { display: none; }
+.s3-foto:hover > span { background: #00264f; }
+.s3-foto:focus-visible, .s3-comandi button:focus-visible, .s3-scarica:focus-visible, .s3-scelta select:focus-visible { outline: 4px solid #FCEB0C; outline-offset: -4px; box-shadow: inset 0 0 0 6px #00264f; }
+.s3-tela { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #e4f0fb; }
+.s3-tela canvas { display: block; cursor: grab; }
+.s3-comandi { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; background: #003F85; }
+.s3-comandi button { flex: 1 0 46px; min-height: 46px; padding: 0 8px; font-weight: 700; color: #00264f; background: #fff; border: 0; border-radius: 6px; }
+.s3-scelta { display: flex; flex-direction: column; gap: 4px; }
+.s3-scelta[hidden] { display: none; }
+.s3-scelta label { font-weight: 700; }
+.s3-scelta select { width: 100%; min-height: 48px; padding: 0 12px; font-size: 1.05rem; color: #00264f; background: #fff; border: 2px solid #003F85; border-radius: 6px; }
+.s3-scelta input { width: 100%; min-height: 48px; padding: 0 12px; font-size: 1.05rem; color: #00264f; background: #fff; border: 2px solid #003F85; border-radius: 6px; }
+.s3-scelta input:focus-visible { outline: 4px solid #FCEB0C; outline-offset: -4px; box-shadow: inset 0 0 0 6px #00264f; }
+.s3-scelta input[aria-invalid] { border-color: #b3261e; }
+.s3-scelta input[aria-invalid] + .s3-aiuto { color: #a11912; font-weight: 700; }
+.s3-aiuto { font-size: .95rem; }
+.s3-scarica { display: flex; align-items: center; justify-content: center; min-height: 50px; margin-top: auto; font-weight: 800; color: #00264f; background: #FCEB0C; border-radius: 6px; text-decoration: none; }
+.s3-scarica:hover { color: #fff; background: #003F85; }
+.s3-dati { margin-top: 14px; }
+.s3-dati summary { display: flex; align-items: center; min-height: 44px; font-weight: 700; color: #003F85; cursor: pointer; }
+.s3-prova { margin-top: 8px; margin-bottom: 0; padding: 8px 12px; font-size: .95rem; background: #fdf9c9; border-left: 5px solid #d8c800; }
+.s3-guida { margin-top: 56px; }
+@media print { .s3-salti, .s3-foto > span, .s3-scelta { display: none; } }

@@ -1,0 +1,47 @@
+name: "Stampa 3D: programma di stampa vero"
+
+# Dal 24/12/2026 (Alessandro: «Hai fatto tutti i controlli per non fare stampare oggetti con errori?»).
+# Prepara ogni oggetto di /stampa-3d/ con PrusaSlicer, come per stamparlo davvero: rosso se un file non si
+# prepara o se il programma avvisa di parti sospese, base troppo piccola o fili staccati. Prova anche le
+# targhette con il nome, che il file lo crea il browser (static/stampa-3d/nome.js).
+
+on:
+  pull_request:
+    paths:
+      - "static/stampa-3d/**"
+      - "scripts/stampa-3d/**"
+      - "data/stampa_3d.yaml"
+      - ".github/workflows/stampa-3d.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  affetta:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.13"
+
+      - name: Strumenti
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq prusa-slicer
+          pip install -q trimesh==5.2.6 numpy==2.5.3 scipy==1.18.1 networkx==3.7 PyYAML==6.0.3
+          npm install --no-save --no-package-lock playwright@1.56.0
+          npx playwright install --with-deps chromium
+
+      - name: File chiusi, un pezzo solo, sul piano
+        run: python3 scripts/stampa-3d/genera.py --check
+
+      - name: Prepara ogni oggetto come per stamparlo
+        run: python3 scripts/stampa-3d/genera.py --affetta
+
+      - name: Targhette con il nome create dalla pagina
+        run: python3 scripts/stampa-3d/genera.py --prova-nomi

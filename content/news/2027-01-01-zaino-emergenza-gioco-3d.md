@@ -33,7 +33,7 @@ italianoSemplice: |
 
 Se dovessi uscire di casa in fretta, che cosa prenderesti? Un bambino potrebbe dire: il tablet, il pallone, l'orsacchiotto. Il gioco **[Lo Zaino di Emergenza](/giochi/primaria/zaino-emergenza/)** parte da qui.
 
-Su uno scaffale in 3D ci sono la torcia e il televisore, l'acqua e il gelato, i documenti e l'ombrellone. Si toccano gli oggetti da portare via: quelli giusti volano nello zaino, gli altri tornano al loro posto. Ogni volta il gioco spiega perché. È pensato per bambini dai 6 agli 11 anni.
+Su uno scaffale in 3D ci sono la torcia e il televisore, l'acqua e il gelato, i documenti e l'ombrellone. Si toccano gli oggetti da portare via: quelli giusti volano nello zaino, gli altri cadono e restano fuori. Ogni volta il gioco spiega perché. È pensato per bambini dai 6 agli 11 anni.
 
 ## La sfida in casa
 

@@ -171,6 +171,13 @@ jobs:
           python3 scripts/controlli/prova_canali.py --autotest
           python3 scripts/controlli/prova_canali.py
 
+      # Catalogo /stampa-3d/ (dal 24/12/2026): ogni file è una superficie chiusa, un pezzo solo, appoggiato sul piano,
+      # senza parti sospese, con le misure scritte nella scheda. Il giro con PrusaSlicer è in stampa-3d.yml.
+      - name: File da stampare in 3D
+        run: |
+          python3 -m venv /tmp/stampa3d && /tmp/stampa3d/bin/pip install -q trimesh==5.2.6 numpy==2.5.3 scipy==1.18.1 networkx==3.7 PyYAML==6.0.3
+          /tmp/stampa3d/bin/python scripts/stampa-3d/genera.py --check
+
       # Quiz della Misericordia Academy allineati alle schede e alle slide da cui nascono (dal 7/12/2026):
       # se una scheda o una slide cambia (linee guida nuove, una norma), le domande si ricontrollano e si registrano.
       - name: Academy, quiz allineati alle fonti
