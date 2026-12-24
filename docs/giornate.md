@@ -18,6 +18,10 @@ esce un post dedicato, solo sui social (Facebook e Instagram), senza pagina sul 
 - **Testo**: `.github/social/giornate/AAAA-MM-GG.json` con `testo` (2-4 paragrafi brevi, tono della
   Misericordia, credito dell'immagine in fondo), `immagine`, `alt` e, facoltativi, `hashtag` (es.
   `#GiornataMondialeDeiPoveri`). Gli hashtag fissi li aggiunge lo script.
+- **Carosello (dal 24/12/2026)**: al posto di `immagine` la scheda può avere `immagini` (da 2 a 10 file) e `alt` come
+  elenco con un testo per pagina; esce come album su Facebook e carosello su Instagram. Pagine con i modelli
+  `carosello-*`, dati in `AAAA-MM-GG-grafica-N.json`. Un carosello al mese (Alessandro, 24/12/2026), in un giorno
+  senza ricorrenze.
 - **Riferimento**: i post nazionali si leggono con «Gestione social» → `osserva-ig`, ID `misericordieitalia`.
 - **Giornata con articolo**: se per la giornata esce anche un articolo sul sito (25/11/2026, richiesta di Alessandro),
   la grafica è una sola, in `static/img/news/` come quella delle news, la scheda la indica in `immagine` e mette nel
@@ -85,4 +89,6 @@ Le date si verificano sulla fonte (ONU, Santa Sede, Ministeri) prima di preparar
 | 25/11/2026 | Giornata internazionale per l'eliminazione della violenza contro le donne, con l'articolo [25 novembre, non sei sola](../content/news/2026-11-25-violenza-contro-le-donne.md) | [ONU](https://www.un.org/en/observances/ending-violence-against-women-day) | pubblicato alle 8:10, avviato a mano dopo il deploy; secondo post «Perché?» (scheda `2026-11-25-perche.json`), avviato a mano |
 | 3/12/2026 | Giornata internazionale delle persone con disabilità (tema ONU 2026 non ancora pubblicato al 2/11/2026: non citato) | [ONU](https://www.un.org/en/observances/day-of-persons-with-disabilities) | pronto |
 | 27/1/2027 | Giorno della Memoria, con l'articolo [Giorno della Memoria: don Giulio Facibeni](../content/news/2027-01-27-giorno-della-memoria-don-facibeni.md) (`social: false`, il post è la scheda delle giornate) | [Legge 20 luglio 2000, n. 211, art. 1](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-20;211); [Yad Vashem, scheda di Giulio Facibeni](https://collections.yadvashem.org/en/righteous/4014775) (verificate il 10/12/2026) | pronto |
+| 28/1/2027 | Carosello «Come chiedere un trasporto» (non è una ricorrenza) | [Richiedi un trasporto](../content/richiedi-trasporto.md) | pronto |
 | 7/2/2027 | 49ª Giornata nazionale per la vita («Ogni vita è magnifica») | [CEI, messaggio del Consiglio episcopale permanente, Assisi, 24/11/2026](https://www.chiesacattolica.it/il-messaggio-per-la-49a-giornata-nazionale-per-la-vita/) (verificato il 10/12/2026) | pronto |
+| 18/2/2027 | Carosello «Come si diventa volontari» (non è una ricorrenza) | [Diventa volontario](../content/diventa-volontario.md) | pronto |

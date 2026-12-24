@@ -1,0 +1,9 @@
+{
+  "modello": "carosello-pagina",
+  "campi": {
+    "tema-1": "COME",
+    "tema-2": "FUNZIONA",
+    "titolo": "E dopo?",
+    "testo": "<p><strong>Ti richiamiamo noi</strong>, di solito in giornata.</p>\n<p>Ti diciamo prima il <span class=\"evidenzia\">CONTRIBUTO</span> per i costi del mezzo.</p>\n<p>Il trasporto è fissato <strong>solo dopo la nostra conferma</strong>.</p>\n<p class=\"sottolinea\">Per un'emergenza chiama il 112.</p>"
+  }
+}

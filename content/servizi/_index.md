@@ -23,6 +23,8 @@ La Misericordia di Ariccia è al servizio della comunità con servizi sanitari e
 - **in convenzione con gli enti locali**: alcuni servizi vengono attivati tramite gli enti locali, secondo le loro regole;
 - **con un contributo**: per i [trasporti](/trasporto-infermi/) chiediamo un contributo che copre i costi del mezzo e sostiene i servizi gratuiti. Chiamaci con i dettagli del viaggio: ti diciamo le condizioni prima, senza impegno.
 
+Tutto in una pagina: [servizi, costi e contatti in breve](/servizi-in-breve/).
+
 ![I mezzi dei servizi sociali della Misericordia](/img/mezzi-servizi-sociali.jpg)
 
 {{< video src="video/misericordia-servizi.mp4" poster="img/video/misericordia-servizi.jpg" verticale="si" didascalia="I nostri servizi in un minuto: [guarda la news](/news/servizi-misericordia-video/)." >}}

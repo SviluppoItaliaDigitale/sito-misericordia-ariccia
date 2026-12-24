@@ -25,16 +25,16 @@
 
   var MODULI = {
     "form-prenota": {
-      campi: ["nome", "tel", "tipo", "persone", "data", "ora", "partenza", "destinazione", "note"],
+      campi: ["nome", "tel", "tipo", "persone", "data", "ora", "viaggio", "volte", "partenza", "destinazione", "note"],
       T: EN ? {
         intro: "Transport request from the website (English page)",
         nome: "Name", tel: "Phone", tipo: "Type of transport", persone: "Number of people",
-        data: "Date", ora: "Time", partenza: "Pick-up", destinazione: "Destination", note: "Notes",
+        data: "Date", ora: "Time", viaggio: "Journey", volte: "How often", partenza: "Pick-up", destinazione: "Destination", note: "Notes",
         fine: "I look forward to your confirmation. Thank you.", oggetto: "Transport request - "
       } : {
         intro: "Richiesta di trasporto dal sito",
         nome: "Nome e cognome", tel: "Telefono", tipo: "Tipo di trasporto", persone: "Numero di persone",
-        data: "Data", ora: "Ora", partenza: "Partenza", destinazione: "Destinazione", note: "Note",
+        data: "Data", ora: "Ora", viaggio: "Viaggio", volte: "Quante volte", partenza: "Partenza", destinazione: "Destinazione", note: "Note",
         fine: "Attendo conferma. Grazie.", oggetto: "Richiesta di trasporto - "
       }
     },

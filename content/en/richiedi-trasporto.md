@@ -68,6 +68,21 @@ Fill in the fields below and choose how to send it: **email** (your email app op
     <label class="pf-campo">Time
       <input type="time" name="ora">
     </label>
+    <label class="pf-campo">Journey
+      <select name="viaggio">
+        <option value="">Choose…</option>
+        <option>There and back</option>
+        <option>One way, there</option>
+        <option>One way, back</option>
+      </select>
+    </label>
+    <label class="pf-campo">How often
+      <select name="volte">
+        <option value="">Choose…</option>
+        <option>Just once</option>
+        <option>Several times, on a schedule</option>
+      </select>
+    </label>
     <label class="pf-campo pf-full">Pick-up
       <input type="text" name="partenza" placeholder="Address or facility">
     </label>

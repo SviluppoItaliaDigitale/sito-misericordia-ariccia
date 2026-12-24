@@ -1,0 +1,13 @@
+{
+  "modello": "carosello-copertina",
+  "campi": {
+    "tema-1": "COME",
+    "tema-2": "FUNZIONA",
+    "titolo-1": "Come chiedere",
+    "pillola": "un trasporto",
+    "titolo-2": "e che cosa<br>ci devi <span class=\"finale\">dire</span>.",
+    "foto": "foto/2026-12-03-mezzo-servizi-sociali.jpg",
+    "foto-posizione": "50% 50%",
+    "foto-alt": "Mezzo dei servizi sociali della Misericordia di Ariccia"
+  }
+}

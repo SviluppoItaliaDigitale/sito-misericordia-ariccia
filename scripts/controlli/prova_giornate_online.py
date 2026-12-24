@@ -31,14 +31,14 @@ class Risposta:
         return False
 
 
-def giro(registro, leggi, tentativi="1", pubblica_ok=True):
+def giro(registro, leggi, tentativi="1", pubblica_ok=True, scheda=None):
     """Esegue un giro con Meta finto. `leggi(pid)` è la risposta alla richiesta di conferma (o solleva)."""
     pubblicati = []
     with tempfile.TemporaryDirectory() as t:
         t = pathlib.Path(t)
         (t / "giornate").mkdir()
         (t / "giornate" / f"{GIORNO}.json").write_text(
-            json.dumps({"testo": "Prova.", "immagine": "/img/giornate/prova.jpg", "alt": "Prova"}), encoding="utf-8")
+            json.dumps(scheda or {"testo": "Prova.", "immagine": "/img/giornate/prova.jpg", "alt": "Prova"}), encoding="utf-8")
         reg = t / "pubblicati.json"
         reg.write_text(json.dumps(registro), encoding="utf-8")
         ps.GIORNATE_DIR, ps.REGISTRO = t / "giornate", reg
@@ -110,4 +110,11 @@ attesa(e == 0 and p == ["facebook", "instagram"] and v.get("facebook_online") an
 # la pubblicazione non riesce mai: esito 1 dopo i tentativi, registro vuoto
 e, p, v = giro({}, online, tentativi="3", pubblica_ok=False)
 attesa(e == 1 and v == {}, "pubblicazione mai riuscita")
+# carosello: tante immagini quanti testi alternativi, un solo post per rete
+car = {"testo": "Prova.", "immagini": ["/a-1.jpg", "/a-2.jpg"], "alt": ["Uno.", "Due."]}
+e, p, v = giro({}, online, scheda=car)
+attesa(e == 0 and p == ["facebook", "instagram"], "carosello")
+# carosello con un testo alternativo in meno: non esce
+e, p, v = giro({}, online, scheda={**car, "alt": ["Uno."]})
+attesa(e == 1 and p == [], "carosello senza un testo alternativo")
 print(f"Prova della conferma online delle giornate: {casi} casi su {casi} come atteso.")

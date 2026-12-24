@@ -1,0 +1,11 @@
+{
+  "modello": "carosello-elenco",
+  "campi": {
+    "tema-1": "COME",
+    "tema-2": "FUNZIONA",
+    "titolo": "Prima di chiamare...",
+    "introduzione": "tieni pronti questi dati:",
+    "voci": "data e orario\npartenza e destinazione\nnumero di persone\ncarrozzina, barella o accompagnatore",
+    "chiusura": "Diagnosi e referti non servono."
+  }
+}

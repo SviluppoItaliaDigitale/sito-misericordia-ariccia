@@ -83,6 +83,21 @@ Compila i campi qui sotto e scegli come inviare: **email** (si apre la tua app d
     <label class="pf-campo">Ora
       <input type="time" name="ora">
     </label>
+    <label class="pf-campo">Viaggio
+      <select name="viaggio">
+        <option value="">Scegli…</option>
+        <option>Andata e ritorno</option>
+        <option>Solo andata</option>
+        <option>Solo ritorno</option>
+      </select>
+    </label>
+    <label class="pf-campo">Quante volte
+      <select name="volte">
+        <option value="">Scegli…</option>
+        <option>Una volta sola</option>
+        <option>Più volte, con un calendario</option>
+      </select>
+    </label>
     <label class="pf-campo pf-full">Luogo di partenza
       <input type="text" name="partenza" placeholder="Indirizzo o struttura di partenza">
     </label>
