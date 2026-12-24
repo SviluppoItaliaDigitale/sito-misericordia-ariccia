@@ -53,6 +53,13 @@ La sola ricompensa del volontario è nella coscienza del dovere compiuto, saluta
 
 {{< video src="video/giornata-volontariato.mp4" poster="img/video/giornata-volontariato.jpg" verticale="si" dal="2026-12-05" titolo="Giornata del volontariato: grazie, e c'è posto anche per te" descrizione="Il grazie della Misericordia di Ariccia ai suoi volontari e l'invito a unirsi: trasporti, famiglie, eventi, dai 16 agli 80 anni." data="2026-12-05" didascalia="**5 dicembre, Giornata internazionale del volontariato**: il nostro grazie ai volontari e l'invito a unirti a noi. [Leggi l'articolo](/news/giornata-volontariato-2026/)." >}}
 
+## Hai meno di 30 anni?
+
+- **Dai 16 anni** puoi cominciare come volontario: i tre passi sono quelli qui sopra.
+- **Dai 18 ai 28 anni** c'è anche il [Servizio Civile Universale](/servizio-civile/), quando il bando è aperto.
+- **Per imparare subito** c'è la [Misericordia Academy](/academy/), gratuita e online, e ci sono i [corsi di primo soccorso](/servizi/formazione/).
+- **Sei un insegnante?** Nella pagina [Per bambini e scuole](/bambini-e-scuole/) trovi giochi e materiali da usare in classe.
+
 ## Contatti
 
 - **Per iscriverti:** sede amministrativa, Viale Antonietta Chigi, 46 — Ariccia · **Mezzi e servizi:** sede operativa, Piazzale Aldo Moro, 6 — Ariccia
@@ -60,4 +67,3 @@ La sola ricompensa del volontario è nella coscienza del dovere compiuto, saluta
 - **Telefono / WhatsApp:** [348 4068657](tel:+393484068657)
 - **Email:** [sede@misericordia-ariccia.it](mailto:sede@misericordia-ariccia.it)
 
-Hai tra i 18 e i 28 anni? Guarda anche il [**Servizio Civile Universale**](/servizio-civile/): un anno retribuito al servizio della comunità.
