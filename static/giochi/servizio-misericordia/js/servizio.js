@@ -2,9 +2,10 @@
 // Scheda della sala radio, controlli prima della partenza, attrezzatura da caricare, passi sul posto (fissare, avvisare, consegnare) e punteggio.
 // Nessun testo clinico, nessuna persona vera, nessun indirizzo vero. Gli errori sono spiegati nel riepilogo finale (testi.json, «errori»).
 
-import { avvia } from '../../motore-castelli/js/main.js';
-import { generaServizio, firma } from './generatore.js';
+import { avvia } from '../../motore-castelli/js/main.js?v=20261224';
+import { generaServizio, firma } from './generatore.js?v=20261224';
 import { creaRng } from '../../motore-castelli/js/util.js';
+import { creaPartenza } from './partenza.js';
 
 const ATTR = { carrozzina: 'Carrozzina in prestito', portantina: 'Sedia portantina', coperta: 'Coperta', documenti: 'Documenti e ricevuta del servizio' };
 const POSE = { 'carrozzina': 'usa la carrozzina', 'in-piedi': 'cammina e preferisce salire con il braccio di un operatore', 'barella': 'viene trasportata in barella' };
@@ -45,13 +46,14 @@ function inizio(ctx) {
   const voci = [];
   const stato = { carburante: { ok: 'Livello del carburante: metà serbatoio', basso: 'Livello del carburante: spia della riserva accesa' }, pedana: { ok: 'Pedana: sale e scende, pulita', guasta: 'Pedana: si blocca a metà corsa' }, dae: { ok: 'DAE: indicatore verde, elettrodi in corso di validità', 'elettrodi-scaduti': 'DAE: indicatore verde, elettrodi con data scaduta' }, barella: { ok: 'Barella: scatto di aggancio al pianale verificato, cinghie integre' } };
   const ctrlBox = el('div', { classe: 'sv-controlli' });
-  const go = ui.bottone('Parti', () => { scelte.attrezzatura = {}; for (const k of Object.keys(ATTR)) scelte.attrezzatura[k] = !!document.getElementById('sv-a-' + k).checked; H.inizia({ modalita: rL.checked ? 'libera' : 'con-aiuto', cinture: true, scelte }); }, 'btn mc-btn-primario');
-  const aggiorna = () => { go.disabled = !(cint.checked && voci.every((v) => scelte.controlli[v] !== undefined)); };
+  const { nota, go, aggiorna } = creaPartenza(ui, voci, () => { scelte.attrezzatura = {}; for (const k of Object.keys(ATTR)) scelte.attrezzatura[k] = !!document.getElementById('sv-a-' + k).checked; H.inizia({ modalita: rL.checked ? 'libera' : 'con-aiuto', cinture: true, scelte }); });
   const cint = el('input', { type: 'checkbox', id: 'sv-cint' }); cint.addEventListener('change', aggiorna);
-  ctrlBox.appendChild(el('div', { classe: 'mc-campo' }, [cint, el('label', { for: 'sv-cint', testo: 'Cinture allacciate: conducente e accompagnatore (si guida sempre con la cintura nei servizi programmati)' })]));
+  const cintBox = el('div', { classe: 'mc-campo' }, [cint, el('label', { for: 'sv-cint', testo: 'Cinture allacciate: conducente e accompagnatore (si guida sempre con la cintura nei servizi programmati)' })]);
+  ctrlBox.appendChild(cintBox); voci.push({ nodo: cintBox, fatto: () => cint.checked });
   for (const k of ['carburante', 'pedana', 'dae', 'barella']) {
-    const s = S.controlli[k]; if (s === null || s === undefined) continue; voci.push(k);
+    const s = S.controlli[k]; if (s === null || s === undefined) continue;
     const gr = el('fieldset', { classe: 'mc-scelte sv-ctrl' }, [el('legend', { testo: stato[k][s] })]);
+    voci.push({ nodo: gr, fatto: () => scelte.controlli[k] !== undefined });
     for (const [v, tx] of [['va', 'Va bene'], ['segnala', 'Non va bene: lo segnalo']]) {
       const r = el('input', { type: 'radio', name: 'sv-c-' + k, id: 'sv-c-' + k + '-' + v, value: v }); r.addEventListener('change', () => { scelte.controlli[k] = v; aggiorna(); });
       gr.appendChild(el('div', null, [r, el('label', { for: 'sv-c-' + k + '-' + v, testo: tx })]));
@@ -64,7 +66,7 @@ function inizio(ctx) {
   const corpo = el('div', null, [p(T.avviso_iniziale), p(T.modalita.intro), p(T.modalita.nota_piccoli), modo, el('h3', { testo: 'Scheda della sala radio' }), scheda,
     p('Indirizzi privati e strutture diverse dagli ospedali sono di fantasia; le persone sono inventate e senza dati sanitari.', 'mc-nota'),
     el('h3', { testo: 'Controlli prima della partenza' }), ctrlBox, attr, p(T.guida_reale), p(ctx.stato.senzaWebgl ? T.ui.senza_webgl : '', 'mc-nota'), p(T.nota_docenti, 'mc-nota'), p(T.simulazione_radio, 'mc-nota')]);
-  ui.pannello(T.titolo_prova, corpo, [go, ui.bottone(T.ui.nuovo_caso, H.nuovoCaso), ui.bottone(T.ui.impostazioni, () => ui.impostazioni(() => inizio(ctx)))], 'sv-pannello');
+  ui.pannello(T.titolo_prova, corpo, [nota, go, ui.bottone(T.ui.nuovo_caso, H.nuovoCaso), ui.bottone(T.ui.impostazioni, () => ui.impostazioni(() => inizio(ctx)))], 'sv-pannello');
   void seme;
 }
 

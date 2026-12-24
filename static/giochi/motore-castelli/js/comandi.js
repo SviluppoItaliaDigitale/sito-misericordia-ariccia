@@ -38,12 +38,15 @@ export function creaComandi(dCom, memoria, elArea, azioni) {
   // touch: joystick sinistro (sterzo) e destro (acceleratore/freno), oppure pulsanti
   const dita = {};
   const TJ = dCom.touch.joystick_raggio_px;
+  // schede, radio e fila dei pulsanti scorrono col dito: lì il trascinamento non guida il mezzo e non va fermato (24/12/2026, scheda iniziale bloccata sul telefono)
+  const scorre = (e) => !!(e.target.closest && e.target.closest('.mc-pannelli, .mc-radio, .mc-pulsanti'));
   elArea.addEventListener('touchstart', () => document.documentElement.classList.add('mc-tocco'), { passive: true, once: true }); // mostra i pulsanti a tocco anche sugli schermi larghi (LIM)
   elArea.addEventListener('touchstart', (e) => {
-    if (e.target.tagName === 'BUTTON') return;
+    if (e.target.tagName === 'BUTTON' || scorre(e)) return;
     for (const t of e.changedTouches) { const sx = t.clientX < window.innerWidth / 2 ? 'sx' : 'dx'; dita[t.identifier] = { lato: sx, x: t.clientX, y: t.clientY, dx: 0, dy: 0 }; }
   }, { passive: true });
   elArea.addEventListener('touchmove', (e) => {
+    if (scorre(e)) return;
     for (const t of e.changedTouches) { const d = dita[t.identifier]; if (d) { d.dx = clamp((t.clientX - d.x) / TJ, -1, 1); d.dy = clamp((t.clientY - d.y) / TJ, -1, 1); } }
     if (e.cancelable) e.preventDefault();
   }, { passive: false });

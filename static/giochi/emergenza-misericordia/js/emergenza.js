@@ -3,9 +3,10 @@
 // dichiarata), cambio di priorità via radio, consegna al pronto soccorso e ripristino del mezzo. Nessuna scena con ferite, nessun testo clinico.
 // Gli errori sono spiegati nel riepilogo finale (dati/testi.json, «errori»).
 
-import { avvia } from '../../motore-castelli/js/main.js';
-import { generaEmergenza, firma } from './generatore.js';
+import { avvia } from '../../motore-castelli/js/main.js?v=20261224';
+import { generaEmergenza, firma } from './generatore.js?v=20261224';
 import { creaRng } from '../../motore-castelli/js/util.js';
+import { creaPartenza } from '../../servizio-misericordia/js/partenza.js';
 
 function nuovoSeme(mem, dati) {
   const recenti = mem.leggi('firme-em', []);
@@ -39,11 +40,11 @@ function inizio(ctx) {
   const scelte = { controlli: {} }, voci = [];
   const stato = { carburante: { ok: 'Carburante: metà serbatoio', basso: 'Carburante: spia della riserva accesa' }, dae: { ok: 'DAE: indicatore verde, elettrodi in corso di validità', 'elettrodi-scaduti': 'DAE: indicatore verde, elettrodi con data scaduta' }, ossigeno: { ok: 'Bombola dell’ossigeno di bordo: manometro sulla carica piena', 'quasi-vuota': 'Bombola dell’ossigeno di bordo: manometro quasi a zero' }, barella: { ok: 'Barella: scatto di aggancio al pianale verificato, cinghie integre' } };
   const ctrlBox = el('div', { classe: 'sv-controlli' });
-  const go = ui.bottone('Parti', () => H.inizia({ modalita: rL.checked ? 'libera' : 'con-aiuto', cinture: true, scelte }), 'btn mc-btn-primario');
-  const aggiorna = () => { go.disabled = !voci.every((v) => scelte.controlli[v] !== undefined); };
+  const { nota, go, aggiorna } = creaPartenza(ui, voci, () => H.inizia({ modalita: rL.checked ? 'libera' : 'con-aiuto', cinture: true, scelte }));
   for (const k of ['carburante', 'dae', 'ossigeno', 'barella']) {
-    const s = S.controlli[k]; voci.push(k);
+    const s = S.controlli[k];
     const gr = el('fieldset', { classe: 'mc-scelte sv-ctrl' }, [el('legend', { testo: stato[k][s] })]);
+    voci.push({ nodo: gr, fatto: () => scelte.controlli[k] !== undefined });
     for (const [v, tx] of [['va', 'Va bene'], ['segnala', 'Non va bene: lo segnalo']]) {
       const r = el('input', { type: 'radio', name: 'em-c-' + k, id: 'em-c-' + k + '-' + v, value: v }); r.addEventListener('change', () => { scelte.controlli[k] = v; aggiorna(); });
       gr.appendChild(el('div', null, [r, el('label', { for: 'em-c-' + k + '-' + v, testo: tx })]));
@@ -54,7 +55,7 @@ function inizio(ctx) {
   const corpo = el('div', null, [p(T.dichiarazione, 'em-dichiarazione'), p(T.avviso_iniziale), p(T.modalita.intro), p(T.modalita.nota_piccoli), modo,
     el('h3', { testo: 'Centrale operativa (simulata)' }), scheda, p(T.codici_spiegati, 'mc-nota'),
     el('h3', { testo: 'Controlli prima della partenza' }), ctrlBox, p(T.guida_reale), p(ctx.stato.senzaWebgl ? T.ui.senza_webgl : '', 'mc-nota'), p(T.nota_docenti, 'mc-nota'), p(T.simulazione_radio, 'mc-nota')]);
-  ui.pannello(T.titolo_prova, corpo, [go, ui.bottone(T.ui.nuovo_caso, H.nuovoCaso), ui.bottone(T.ui.impostazioni, () => ui.impostazioni(() => inizio(ctx)))], 'sv-pannello');
+  ui.pannello(T.titolo_prova, corpo, [nota, go, ui.bottone(T.ui.nuovo_caso, H.nuovoCaso), ui.bottone(T.ui.impostazioni, () => ui.impostazioni(() => inizio(ctx)))], 'sv-pannello');
 }
 
 /** Obiettivo affidato a un altro mezzo (cambio di priorità): si salta e si passa al successivo. */

@@ -263,8 +263,9 @@ menu), feed `/podcast/index.xml`, issue automatica se il magazzino si svuota
   `python3 scripts/ottimizza-immagini.py static/img/news` (crea i `.webp`;
   lavora solo sulle immagini senza `.webp`, non ricomprime le `*-grafica.jpg`
   e non cancella nulla; `--prova` mostra cosa farebbe).
-- **Cache**: `.htaccess` mette CSS/JS/font in cache un anno (nomi con
-  impronta), immagini un mese, HTML mai.
+- **Cache**: `.htaccess` mette in cache un anno i font e i soli CSS/JS con
+  l'impronta nel nome; quelli a nome fisso (giochi, kit, `static/js`) si
+  ricontrollano a ogni visita (dal 24/12/2026); immagini un mese, HTML mai.
 - **Da fare fuori dal repo** (l'utente): Google Search Console e Bing
   Webmaster (inviare `https://www.misericordia-ariccia.it/sitemap.xml`),
   scheda Google Business Profile aggiornata con il sito, richiedere link
