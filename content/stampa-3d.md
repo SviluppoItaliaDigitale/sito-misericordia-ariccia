@@ -26,7 +26,7 @@ italianoSemplice: |
 
 1. **Stampane uno solo.** Abbiamo controllato i file al computer, ma non li abbiamo ancora stampati tutti: è scritto in ogni scheda. Fai un pezzo, provalo e poi, se va bene, stampa gli altri.
 2. **Misura.** Per la clip del bastone, la chiave, il telefono e i cavi le misure cambiano da persona a persona.
-3. **Usa il PETG**, più resistente del PLA al caldo e agli urti, con strati da 0,2 mm.
+3. **Usa il PETG**, con strati da 0,2 mm. Prusa, che produce stampanti e filo, [lo indica per supporti, morsetti e pezzi meccanici](https://help.prusa3d.com/article/petg_2059), perché è tenace e resiste al caldo.
 4. **Non girare il pezzo** nel programma di stampa: nella posizione in cui è salvato non servono supporti.
 5. **Per avere le scritte gialle** cambia il filo quando finisce la base: l'altezza è quella in cui cominciano le lettere. Con un colore solo si leggono per il rilievo.
 

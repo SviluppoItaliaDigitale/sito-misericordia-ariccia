@@ -2711,3 +2711,15 @@ dati:
   frequenza: "mensile"
   verificato: "2026-11-23"
   note: "Il sito blocca i programmi automatici: si apre a mano con un browser. Lo stesso servizio è indicato nel catalogo della Protezione Civile di Genzano."
+- id: "stampa-3d-petg"
+  cosa: "Materiale consigliato per gli oggetti da stampare in 3D: PETG, tenace e resistente al caldo, indicato dal produttore per supporti, morsetti e pezzi meccanici."
+  valore: "PETG, strati da 0,2 mm"
+  dove:
+  - "content/stampa-3d.md"
+  - "layouts/shortcodes/stampa-online.html"
+  fonte: "https://help.prusa3d.com/article/petg_2059"
+  tipo: "link"
+  delicato: false
+  frequenza: "annuale"
+  verificato: "2026-12-24"
+  note: "Guida del produttore Prusa, letta nell'estratto del motore di ricerca: la pagina è costruita con JavaScript."

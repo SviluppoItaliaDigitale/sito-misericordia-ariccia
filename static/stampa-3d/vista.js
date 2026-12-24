@@ -151,7 +151,7 @@ document.querySelectorAll('.s3-scheda').forEach(scheda => {
     if (aperta) aperta.chiudi();
     const box = scheda.querySelector('.s3-vista');
     box.hidden = false; foto.hidden = true;
-    try { aperta = { scheda, chiudi, vista: creaVista(box.querySelector('.s3-tela')) }; } catch (e) { chiudi(); stato.textContent = 'Questo browser non apre la vista 3D. Puoi scaricare il file lo stesso.'; return; }
+    try { aperta = { scheda, chiudi, vista: creaVista(box.querySelector('.s3-tela')) }; } catch (e) { chiudi(); stato.textContent = 'Questo browser non apre la vista 3D. Puoi scaricare il file lo stesso.'; if (campo) aggiorna(); return; }
     aggiorna();
     if (fuoco) box.querySelector('button').focus({ preventScroll: true });
   };
