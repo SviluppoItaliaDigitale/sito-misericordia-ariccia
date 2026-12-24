@@ -43,7 +43,7 @@ Una stampante 3D costruisce un oggetto un filo di plastica dopo l'altro. Sta in 
 Il catalogo ha tre parti.
 
 - **[Con il tuo incarico](/stampa-3d/#incarichi):** targhette e portachiavi per chi fa parte della Confraternita, da «Volontario» a «Infermiera».
-- **[Per chi soccorre](/stampa-3d/#soccorso):** etichette per riconoscere al volo la borsa giusta, il fodero per le forbici, la tessera con i passi da ricordare in un arresto cardiaco. Vanno bene per qualsiasi associazione.
+- **[Per chi soccorre](/stampa-3d/#soccorso):** etichette per riconoscere al volo la borsa giusta, il fodero per le forbici, la tessera con i passi da ricordare in un arresto cardiaco. Sul retro di molti oggetti è inciso il nome della Confraternita.
 - **[Per la vita di casa](/stampa-3d/#casa):** cose piccole, come la clip che tiene in piedi il bastone accanto al tavolo.
 
 Ogni oggetto si gira con il dito e si guarda da tutti i lati, prima di scaricarlo.

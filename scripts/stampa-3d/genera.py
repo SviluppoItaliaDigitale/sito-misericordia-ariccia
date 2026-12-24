@@ -7,7 +7,7 @@
   python3 scripts/stampa-3d/genera.py --affetta  prepara ogni file con PrusaSlicer, come per stamparlo davvero,
                                                  e riporta gli avvisi del programma, tempo e peso
   python3 scripts/stampa-3d/genera.py --prova-nomi   prova le targhette con il nome create dalla pagina (Playwright)
-Anteprime: node scripts/stampa-3d/anteprime.cjs. Dipendenze: numpy, trimesh, scipy, networkx, PyYAML.
+Anteprime: node scripts/stampa-3d/anteprime.cjs. Dipendenze: numpy, trimesh, scipy, shapely, networkx, PyYAML.
 """
 import re, subprocess, sys, tempfile, unicodedata
 from concurrent.futures import ThreadPoolExecutor
@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 import trimesh
 import yaml
+from shapely.ops import unary_union
 
 RADICE = Path(__file__).resolve().parents[2]
 FILE = RADICE / "static/stampa-3d/file"
@@ -94,9 +95,22 @@ def controlla(o, dove):
     if abs(m.bounds[0][2]) > 0.01:
         e.append("non appoggia sul piano")
     alto = m.triangles[:, :, 2].max(1)
-    sospeso = float(m.area_faces[(m.face_normals[:, 2] < -0.75) & (alto > 0.05)].sum())
+    # sul davanti i bordi delle lettere incise sporgono 0,6 mm: li regge lo strato di sotto
+    incise = (m.triangles[:, :, 1].max(1) < m.bounds[0][1] + 0.65) & (o.get("firma") == "fronte")
+    # il nome inciso sul retro è profondo al massimo 0,6 mm e largo un tratto di lettera: si chiude da solo
+    sospeso = float(m.area_faces[(m.face_normals[:, 2] < -0.75) & (alto > (0.65 if o.get("firma") == "retro" else 0.05)) & ~incise].sum())
     if sospeso > SOSPESO_MAX:
         e.append(f"{sospeso:.0f} mm² sospesi nel vuoto: chiederebbe supporti")
+    if o.get("firma") == "retro":  # l'incisione c'è e non arriva al bordo: il contorno del primo strato resta uno solo
+        strato = lambda z: m.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1]).to_2D(to_2D=trimesh.geometry.plane_transform([0, 0, z], [0, 0, 1]))[0].polygons_full
+        primo, sopra = strato(0.2), strato(1.0)
+        inciso = unary_union(sopra).difference(unary_union(primo))
+        if inciso.area < 40:
+            e.append("sul retro manca il nome della Confraternita")
+        if len(primo) != 1:
+            e.append("nel primo strato c'è un'isoletta che può staccarsi dal piano")
+        if not inciso.buffer(-0.75).is_empty:      # sopra le lettere la plastica fa da ponte per meno di 1,5 mm
+            e.append("una lettera incisa è troppo larga: il ponte sopra cederebbe")
     if o.get("in_uso") == "y":     # in uso poggia sulla faccia y = minimo: dev'essere piana, senza spigoli che sporgono sotto
         sotto = (m.face_normals[:, 1] < -0.99) & (m.triangles[:, :, 1].max(1) < m.bounds[0][1] + 0.05)
         if m.area_faces[sotto].sum() < 0.5 * m.extents[0] * m.extents[2]:
@@ -150,6 +164,9 @@ def affetta(o, dove):
         ore = re.search(r"normal mode\) = (.*)", testo)
         cm3 = re.search(r"used \[cm3\] = ([\d.]+)", testo)
         avvisi = [a.strip() for a in (r.stdout + r.stderr).splitlines() if AVVISI.search(a)]
+        if o.get("firma") == "retro" and "Long bridging extrusions" in r.stdout + r.stderr:
+            # il programma segnala i ponti sopra il nome inciso: controlla() ha misurato che sono sotto 1,5 mm
+            avvisi = [a for a in avvisi if re.search(r"adhesion|loose|floating|collapsing|empty layer", a, re.I)]
         return dove.name, f"{float(cm3[1]) * 1.27:.0f} g, {ore[1] if ore else '?'}" + (f"  AVVISI: {' | '.join(avvisi)}" if avvisi else "")
 
 

@@ -31,7 +31,7 @@
         <a class="s3-scarica" href="{{ (index $file 0).url | relURL }}" download><span>Scarica il file STL<span class="visually-hidden">: {{ $o.nome }}</span></span></a>
         {{ if $o.voci }}<noscript><details><summary>Tutti i file</summary><ul>{{ range $file }}<li><a href="{{ .url | relURL }}" download>{{ .nome }}</a></li>{{ end }}</ul></details></noscript>{{ end }}
         <details class="s3-dati"><summary>Misure e avvertenze</summary>
-          <ul><li>Ingombro: {{ $o.misura }}.</li>{{ range $o.note }}<li>{{ . }}</li>{{ end }}{{ with $o.scritte_z }}<li>Le scritte cominciano a {{ replace (string .) "." "," }} mm di altezza: è il punto in cui cambiare filo.</li>{{ end }}<li>Riempimento consigliato: {{ $o.riempimento | default "100%" }}.</li></ul></details>
+          <ul><li>Ingombro: {{ $o.misura }}.</li>{{ range $o.note }}<li>{{ . }}</li>{{ end }}{{ with $o.scritte_z }}<li>Le scritte cominciano a {{ replace (string .) "." "," }} mm di altezza: è il punto in cui cambiare filo.</li>{{ end }}{{ with $o.firma }}<li>«Confraternita di Misericordia di Ariccia» è inciso {{ if eq . "retro" }}sotto, nella faccia che sta sul piano di stampa: si legge girando il pezzo{{ else }}sul davanti{{ end }}.</li>{{ end }}<li>Riempimento consigliato: {{ $o.riempimento | default "100%" }}.</li></ul></details>
         <p class="s3-prova">{{ if $o.provato }}Provato in stampa il {{ $o.provato }}.{{ else }}Controllato al computer, <strong>non ancora stampato da noi</strong>.{{ end }}</p>
       </article>
     {{ end }}

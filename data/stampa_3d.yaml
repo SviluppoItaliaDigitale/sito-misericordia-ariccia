@@ -1,11 +1,11 @@
 # Oggetti da stampare in 3D (/stampa-3d/, dal 24/12/2026). Fonte unica: la leggono la pagina e scripts/stampa-3d/genera.py.
 # Dopo una modifica: python3 scripts/stampa-3d/genera.py (poi --check). scritte_z = altezza a cui cominciano le scritte;
-# verso = come si guarda un pezzo alto (su, oppure giu se si stampa capovolto); nome_facoltativo = la pagina offre il campo per il nome (nome.js); misura_grande = formato che la pagina usa da sola se il nome non entra;
+# verso = come si guarda un pezzo alto (su, oppure giu se si stampa capovolto); firma = dove è inciso «Confraternita di Misericordia di Ariccia» (retro o fronte); nome_facoltativo = la pagina offre il campo per il nome (nome.js); misura_grande = formato che la pagina usa da sola se il nome non entra;
 # in_uso: "y" = lato su cui appoggia quando si usa, da controllare; provato: "GG/MM/AAAA" quando qualcuno lo ha stampato e usato.
 servizio: {nome: "Craftcloud", indirizzo: "https://craftcloud3d.com/", verificato: "2026-11-23"}
 gruppi:
   - {id: "incarichi", titolo: "Con il tuo incarico", testo: "Per chi fa parte della Misericordia di Ariccia. Scegli l'incarico dall'elenco e scarica il file."}
-  - {id: "soccorso", titolo: "Per chi soccorre", testo: "Per borse, divise e sale corsi. Vanno bene per qualsiasi associazione: non portano stemmi."}
+  - {id: "soccorso", titolo: "Per chi soccorre", testo: "Per borse, divise e sale corsi. Portano inciso il nome della Confraternita, senza stemmi."}
   - {id: "casa", titolo: "Per la vita di casa", testo: "Piccole cose utili sul comodino, in cucina o vicino alla porta."}
 incarichi: &incarichi
   - ["Volontario"]
@@ -48,6 +48,7 @@ incarichi: &incarichi
 oggetti:
   - id: "targhetta-incarico"
     tipo: "incarico"
+    firma: "retro"
     nome_facoltativo: true
     gruppo: "incarichi"
     nome: "Targhetta con l'incarico"
@@ -59,6 +60,7 @@ oggetti:
     note: ["Fessura di 16 × 4 mm.", "Si indossa solo con l'incarico che si ha davvero. Non sostituisce il tesserino."]
   - id: "portachiavi-incarico"
     tipo: "chiaveincarico"
+    firma: "retro"
     nome_facoltativo: true
     misura_grande: "96 × 30 × 4,4 mm"
     gruppo: "incarichi"
@@ -71,6 +73,7 @@ oggetti:
     note: ["Foro di 6 mm: serve un anello per chiavi."]
   - id: "etichetta-borsa"
     tipo: "etichetta"
+    firma: "retro"
     gruppo: "soccorso"
     nome: "Etichetta per borse e cassetti"
     scritte_z: 3
@@ -81,6 +84,7 @@ oggetti:
     note: ["Fessura per cinghie larghe fino a 25 mm e spesse fino a 5 mm.", "L'etichetta aiuta a riordinare: il controllo del contenuto e delle scadenze resta a chi prepara la borsa."]
   - id: "gruppo-sanguigno"
     tipo: "sangue"
+    firma: "retro"
     nome_facoltativo: true
     misura_grande: "84 × 40 × 4 mm"
     gruppo: "soccorso"
@@ -93,6 +97,7 @@ oggetti:
     note: ["Con il nome la targhetta dice a chiunque la legga un dato sulla tua salute: decidi tu se aggiungerlo e dove tenerla.", "In ospedale non sostituisce nulla: prima di una trasfusione il gruppo si controlla sempre su un prelievo del paziente (decreto del Ministero della Salute 2 novembre 2015).", "Scrivi solo il gruppo che leggi su un documento sanitario. È un dato sulla salute: decidi tu se e dove mostrarlo.", "Foro di 5 mm."]
   - id: "tessera-massaggio-cardiaco"
     tipo: "rcp"
+    firma: "retro"
     gruppo: "soccorso"
     nome: "Tessera «Chiama il 112»"
     scritte_z: 2
@@ -101,6 +106,7 @@ oggetti:
     note: ["Foro di 5 mm per appenderla.", "È un promemoria, non sostituisce un corso: le manovre si imparano con un istruttore."]
   - id: "portachiavi-112"
     tipo: "portachiavi112"
+    firma: "retro"
     gruppo: "soccorso"
     nome: "Portachiavi 112"
     scritte_z: 3.4
@@ -117,6 +123,7 @@ oggetti:
     note: ["Per forbici che, chiuse, hanno le lame larghe fino a 32 mm e spesse fino a 10 mm. All'imbocco lo spazio è 44 × 13 mm: misura le tue prima di stampare.", "Clip per cinture alte fino a 45 mm e spesse fino a 4 mm. Con un urto forte può rompersi. Prova che le forbici non escano da sole piegandoti e correndo."]
   - id: "portarotoli-cerotti"
     tipo: "rotoli"
+    firma: "retro"
     verso: "su"
     gruppo: "soccorso"
     nome: "Portarotoli per cerotti e nastri"
@@ -133,6 +140,7 @@ oggetti:
     note: ["Servono due viti da 4 mm a testa svasata, con i tasselli adatti al muro.", "Per oggetti leggeri: il carico massimo non è stato provato."]
   - id: "organizer-banco"
     tipo: "organizer"
+    firma: "fronte"
     verso: "su"
     gruppo: "soccorso"
     nome: "Portaoggetti da banco"
@@ -150,6 +158,7 @@ oggetti:
     note: ["Foro di 5,5 mm. Il tracciato è un disegno, non un esempio da leggere.", "Tieni i pezzi piccoli lontano dai bambini sotto i 3 anni."]
   - id: "custodia-tessera"
     tipo: "tessera"
+    firma: "retro"
     gruppo: "casa"
     nome: "Custodia per la tessera sanitaria"
     testo: "Una custodia rigida, aperta davanti: la tessera scorre dentro dal lato corto e si spinge fuori con il pollice."
@@ -157,6 +166,7 @@ oggetti:
     note: ["Per una tessera di 85,6 × 54 mm, come la tessera sanitaria e la carta d'identità elettronica.", "Due dentini fermano la tessera. Prova quanto tengono prima di portarla in giro."]
   - id: "impugnatura-chiave"
     tipo: "girachiave"
+    firma: "retro"
     gruppo: "casa"
     nome: "Impugnatura larga per la chiave"
     testo: "La testa della chiave entra nella sede e si blocca con una vite. Le due ali danno più presa quando si gira."
@@ -173,6 +183,7 @@ oggetti:
     note: ["Per penne e matite di circa 8 mm di diametro: se la tua balla, avvolgila con un giro di nastro."]
   - id: "chiave-carrello"
     tipo: "carrello"
+    firma: "retro"
     nome_facoltativo: true
     misura_grande: "124 × 30 × 4,4 mm"
     gruppo: "casa"
@@ -192,6 +203,7 @@ oggetti:
     note: ["Tocca solo l'anello, non il cibo. Si lava a mano con acqua tiepida.", "Attenzione al bordo tagliente del coperchio."]
   - id: "fermabastone"
     tipo: "bastone"
+    firma: "retro"
     verso: "su"
     gruppo: "casa"
     nome: "Fermabastone da tavolo"

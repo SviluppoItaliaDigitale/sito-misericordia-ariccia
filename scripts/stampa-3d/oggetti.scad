@@ -1,4 +1,4 @@
-// Oggetti da stampare in 3D per chi soccorre e per la vita di casa, senza nomi né loghi.
+// Oggetti da stampare in 3D per chi soccorre e per la vita di casa, senza loghi; dove c'è posto è inciso il nome della Confraternita.
 // Ogni oggetto è un pezzo solo, chiuso, appoggiato sul piano, che si stampa senza supporti.
 // Licenza: CC BY-NC-SA 4.0 — Misericordia di Ariccia ODV.
 
@@ -36,6 +36,17 @@ module scritta(t, c, y = 0, x = 0) translate([x, y]) text(t, size = c, font = F,
 module cornice(l, h, r, w = 1.4, m = 1.6) difference() {
     offset(r - m) square([l - 2 * r, h - 2 * r], center = true);
     offset(r - m - w > 0 ? r - m - w : 0.01) square([l - 2 * r, h - 2 * r], center = true);
+}
+
+// Il nome della Confraternita, inciso: sul retro (che sta sul piano di stampa) è scritto a specchio
+// A stampino: un ponticello attraversa ogni riga e tiene uniti al pezzo gli occhielli di A, D, O, R, che nel primo strato si staccherebbero
+module confraternita(c) for (i = [0:2]) translate([0, c * 1.5 * (1 - i)]) difference() {
+    scritta(["CONFRATERNITA", "DI MISERICORDIA", "DI ARICCIA"][i], c);
+    translate([-60, c * 0.1]) square([120, 0.9]);
+}
+module firma(c, p = [0, 0], gira = 0, fondo = 0.6) difference() {
+    children();
+    translate([p[0], p[1], -0.01]) linear_extrude(fondo + 0.01) mirror([1, 0]) rotate(gira) confraternita(c);
 }
 
 // 1. Etichetta per le borse e i cassetti del soccorso: fessura per una cinghia fino a 25 mm
@@ -181,6 +192,7 @@ module organizer() {
         translate([27, 8, 3]) linear_extrude(80) offset(4) square([36, 12], center = true);
         for (x = [-41, -23, -5, 13, 31]) translate([x, -14.5, 3]) cylinder(d = 13, h = 80);
         translate([47, -14.5, 3]) cylinder(d = 11, h = 80);
+        translate([0, -24.4, 31]) rotate([90, 0, 0]) linear_extrude(2) confraternita(7);
         // smusso largo: si infila senza cercare il foro
         for (x = [-39, -13]) translate([x, 8, 60.6]) cylinder(d1 = 20, d2 = 23, h = 1.5);
     }
@@ -256,22 +268,22 @@ module cavo() {
     }
 }
 
-if (tipo == "incarico") targa_incarico();
-if (tipo == "chiaveincarico") chiave_incarico();
-if (tipo == "carrello") chiave_incarico(true);
-if (tipo == "sangue") sangue();
+if (tipo == "incarico") firma(6, [0, -2]) targa_incarico();
+if (tipo == "chiaveincarico") firma(4.6) chiave_incarico();
+if (tipo == "carrello") firma(4.6) chiave_incarico(true);
+if (tipo == "sangue") firma(4.6, [0, -2]) sangue();
 if (tipo == "forbici") forbici();
-if (tipo == "rotoli") rotoli();
+if (tipo == "rotoli") firma(5.8) rotoli();
 if (tipo == "penna") penna();
-if (tipo == "etichetta") etichetta();
-if (tipo == "rcp") rcp();
-if (tipo == "portachiavi112") portachiavi112();
+if (tipo == "etichetta") firma(5.6, [0, -6]) etichetta();
+if (tipo == "rcp") firma(6, [0, -2]) rcp();
+if (tipo == "portachiavi112") firma(4) portachiavi112();
 if (tipo == "cuore") cuore();
 if (tipo == "gancio") gancio();
 if (tipo == "organizer") organizer();
-if (tipo == "tessera") tessera();
-if (tipo == "girachiave") girachiave();
+if (tipo == "tessera") firma(5.4, [-6, 0], fondo = 0.4) tessera();
+if (tipo == "girachiave") firma(4.4, [0, -1.7]) girachiave();
 if (tipo == "linguette") linguette();
-if (tipo == "bastone") bastone();
+if (tipo == "bastone") firma(4, [-46, 0], 90) bastone();
 if (tipo == "telefono") telefono();
 if (tipo == "cavo") cavo();
