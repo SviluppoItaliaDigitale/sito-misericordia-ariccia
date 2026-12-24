@@ -176,8 +176,10 @@
     if (!w) return false;
     w.document.write('<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Attestato</title>'
       + '<style>@page{size:A4 landscape;margin:0}body{margin:0}svg{width:100vw;height:100vh;display:block}</style>'
-      + '</head><body>' + svg + '<script>window.onload=function(){setTimeout(function(){window.print()},200)}<\/script></body></html>');
+      + '</head><body>' + svg + '</body></html>');
     w.document.close();
+    // La stampa parte da qui e non da uno script dentro la finestra: una Content-Security-Policy severa lo bloccherebbe.
+    setTimeout(function () { try { w.focus(); w.print(); } catch (e) { console.log('[Attestato] stampa non partita:', e && e.message); } }, 300);
     return true;
   }
 

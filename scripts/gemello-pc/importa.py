@@ -181,8 +181,13 @@ def main():
         esito.update(extra)
     residui = [f"{r}: {m.group(0)}" for r, d in esito.items() if Path(r).suffix in {'.html', '.js'} and not r.startswith('comune/vendor')
                for m in re.finditer(r'[^\n]{0,40}(?:[Gg]ruppo [Cc]omunale|FE\.?PI\.?VOL|E10435833|362600)[^\n]{0,40}', d.decode())]
+    # telefoni componibili solo se sono quelli della Misericordia o dei servizi di emergenza; nessun nome di strumento nei file pubblicati
+    residui += [f"{r}: telefono {n}" for r, d in esito.items() if Path(r).suffix in {'.html', '.js'} and not r.startswith('comune/vendor')
+                for n in re.findall(r'tel:(\+?[0-9]+)', d.decode()) if n not in {'112', '114', '116117', '1522', '+39069333717', '+393288105399', '+393484068657'}]
+    residui += [f"{r}: nome di strumento {m}" for r, d in esito.items() if Path(r).suffix in TESTO and not r.startswith('comune/vendor')
+                for m in re.findall(r'(?i)chatgpt|claude|\bcodex\b|copilot', d.decode())]
     if residui:
-        raise SystemExit("❌ resta l'identità della Protezione Civile, serve una personalizzazione:\n  " + "\n  ".join(residui[:15]))
+        raise SystemExit("❌ qualcosa non è della Misericordia o non si può pubblicare, serve una personalizzazione:\n  " + "\n  ".join(residui[:15]))
     fontm = "montserrat-latin.woff2"
     esito["comune/css/misericordia.css"] = (QUI / "misericordia.css").read_text(encoding="utf-8").replace("@MONTSERRAT@", fontm).encode()
     esito["comune/js/veste.js"] = (QUI / "veste.js").read_bytes()

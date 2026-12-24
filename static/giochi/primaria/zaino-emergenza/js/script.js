@@ -106,11 +106,16 @@ document.addEventListener('DOMContentLoaded', () => {
             card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickItem(card, item); } });
             itemsGrid.appendChild(card);
         });
+        // La stanza in 3D (stanza3d.js), se c'è, ascolta questi avvisi; altrimenti restano le schede.
+        avvisa('zaino:inizio', { oggetti: items, schede: Array.prototype.slice.call(itemsGrid.children), daTrovare: correctTotal });
     }
+
+    function avvisa(nome, dati) { document.dispatchEvent(new CustomEvent(nome, { detail: dati })); }
 
     function pickItem(card, item) {
         if (finito || card.classList.contains('correct') || card.classList.contains('wrong')) return;
         card.setAttribute('aria-disabled', 'true');
+        avvisa('zaino:scelta', { scheda: card, giusto: item.correct });
         if (window.AudioSintetico) {
             if (item.correct) window.AudioSintetico.dingPositivo(); else window.AudioSintetico.tonoNeutro();
         }
@@ -122,6 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
             showToast(item.tip, true);
             if (found === correctTotal) {
                 finito = true;
+                setTimeout(() => avvisa('zaino:fine'), 900);
                 const questa = partita;
                 setTimeout(() => {
                     if (questa !== partita) return;
@@ -135,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     winScreen.classList.remove('hide');
                     var punti = Math.max(0, correctTotal - errors);
                     if (window.GiochiUtil) window.GiochiUtil.salvaEMostraAttestato('zaino-emergenza', punti, correctTotal, '#win-screen .win-box');
-                }, 600);
+                }, document.querySelector('.zaino-3d') ? 2600 : 600);
             }
         } else {
             card.classList.add('wrong');
