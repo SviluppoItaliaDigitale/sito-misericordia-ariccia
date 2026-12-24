@@ -1,0 +1,65 @@
+name: Storie a rotazione (social)
+
+# Una storia al giorno su Facebook e Instagram fra le proposte già uscite come post:
+# .github/social/storie/coda.json (scripts/pubblica_storie.py). Richiesta di Alessandro del 24/12/2026.
+# GitHub non garantisce gli orari: giri dalle 11 alle 21 italiane; dopo quello riuscito gli altri non
+# fanno nulla. Per fermare: "attiva": false nella coda, oppure disattivare questo workflow.
+on:
+  schedule:
+    - cron: "23 10-20 * * *"
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: "Solo prova (mostra cosa pubblicherebbe)"
+        type: boolean
+        default: true
+      anche_oggi:
+        description: "Pubblica anche se oggi è uscita la news della proposta"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: storie
+  cancel-in-progress: false
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: |
+            .github/social
+            scripts/pubblica_social.py
+            scripts/pubblica_storie.py
+          sparse-checkout-cone-mode: false
+
+      - name: Pubblica la storia di oggi
+        env:
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          DRY_RUN: ${{ inputs.prova && '1' || '' }}
+          ANCHE_OGGI: ${{ inputs.anche_oggi && '--anche-oggi' || '' }}
+        run: |
+          H=$((10#$(TZ=Europe/Rome date +%H)))
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$H" -lt 11 ] || [ "$H" -ge 22 ]; }; then
+            echo "Fuori dalla finestra 11:00-21:59: niente da fare."; exit 0
+          fi
+          python3 scripts/pubblica_storie.py $ANCHE_OGGI
+
+      - name: Salva il registro delle storie
+        if: always()
+        run: |
+          git diff --quiet -- .github/social/ && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add .github/social/storie/
+          git commit -m "Social: registro storie [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
