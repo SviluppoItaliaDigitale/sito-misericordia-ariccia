@@ -2709,8 +2709,8 @@ dati:
   tipo: "link"
   delicato: false
   frequenza: "mensile"
-  verificato: "2026-11-23"
-  note: "Il sito blocca i programmi automatici: si apre a mano con un browser. Lo stesso servizio è indicato nel catalogo della Protezione Civile di Genzano."
+  verificato: "2026-12-24"
+  note: "Il sito blocca i programmi automatici: si apre a mano con un browser (il 24/12/2026 riletto nell'estratto del motore di ricerca; aperto l'ultima volta il 23/11/2026). Lo stesso servizio è indicato nel catalogo della Protezione Civile di Genzano."
 - id: "stampa-3d-petg"
   cosa: "Materiale consigliato per gli oggetti da stampare in 3D: PETG, tenace e resistente al caldo, indicato dal produttore per supporti, morsetti e pezzi meccanici."
   valore: "PETG, strati da 0,2 mm"
