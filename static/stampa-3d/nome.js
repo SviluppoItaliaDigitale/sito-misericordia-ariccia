@@ -9,7 +9,10 @@ const ZONE = {
   incarico: { largo: 80, centro: -0.2, alto: 25, incarico: 10, nome: 7 },
   chiaveincarico: { largo: 59, centro: 0, alto: 18.6, incarico: 7, nome: 5.6 },
   'chiaveincarico-grande': { largo: 75, centro: 0, alto: 22.6, incarico: 8, nome: 6.4 },
+  sangue: { largo: 55, centro: 0, alto: 31, incarico: [13, 5.4], nome: 5.4 },      // gruppo in grande, poi «Rh …»
+  'sangue-grande': { largo: 75, centro: 0, alto: 31, incarico: [13, 5.4], nome: 6 },
 };
+for (const g of ['', '-grande']) ZONE['carrello' + g] = ZONE['chiaveincarico' + g];     // stesso manico
 const larga = (t, l) => [...t].reduce((s, c) => s + l[c][0], 0) / 1000 * 100 / 72;
 
 // quanto una riga sale e scende davvero (accenti, coda della Q), in proporzione all'altezza
@@ -33,11 +36,11 @@ function aCapo(nome) {
 export function impagina(tipo, incarico, nome, lettere) {
   const z = ZONE[tipo];
   nome = nome.trim().replace(/\s+/g, ' ').toUpperCase();
-  const strano = [...nome].find(c => !lettere[c]);
+  const strano = [...nome].find(c => !lettere[c] || c === 'h');
   if (strano) throw new Error('Il segno «' + strano + '» non si può stampare: usa solo lettere, spazi, apostrofi e trattini.');
   let scelta = null;
   for (const parti of aCapo(nome)) for (const stacco of [0.34, 0.2]) {
-    const righe = [...incarico.map(t => ({ t: t.toUpperCase(), c: z.incarico })), ...parti.map(t => ({ t, c: z.nome, nome: true }))];
+    const righe = [...incarico.map((t, i) => ({ t: t.toUpperCase().replace(/^RH /, 'Rh '), c: [].concat(z.incarico)[i] || z.incarico })), ...parti.map(t => ({ t, c: z.nome, nome: true }))];
     for (const r of righe) {
       const piena = larga(r.t, lettere);
       r.c = Math.min(r.c, Math.max(z.largo / piena, Math.min(MINIMO, z.largo / piena / STRETTO)));

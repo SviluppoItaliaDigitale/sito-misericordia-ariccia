@@ -1,15 +1,15 @@
-// Oggetti da stampare in 3D per chi soccorre e per la vita di casa, senza nomi né loghi.
+// Oggetti da stampare in 3D per chi soccorre e per la vita di casa, senza loghi; dove c'è posto è inciso il nome della Confraternita.
 // Ogni oggetto è un pezzo solo, chiuso, appoggiato sul piano, che si stampa senza supporti.
 // Licenza: CC BY-NC-SA 4.0 — Misericordia di Ariccia ODV.
 
-// incarico, chiaveincarico, sangue, etichetta, rcp, portachiavi112, cuore, gancio, organizer, tessera, girachiave, linguette, bastone, telefono, cavo
+// incarico, chiaveincarico, carrello, sangue, etichetta, rcp, portachiavi112, cuore, gancio, organizer, tessera, girachiave, linguette, bastone, telefono, cavo
 tipo = "etichetta";
 // testo dell'etichetta per le borse (una riga, al massimo 14 lettere)
 testo = "MEDICAZIONI";
 // incarico su una riga, oppure su due (la seconda vuota se non serve)
 incarico = "VOLONTARIO";
 incarico2 = "";
-// portachiavi più grande, per i nomi lunghi
+// formato più grande, per i nomi lunghi
 grande = false;
 // altezza delle lettere (mm): la calcola genera.py dalla larghezza vera del testo
 corpo = 8;
@@ -38,6 +38,17 @@ module cornice(l, h, r, w = 1.4, m = 1.6) difference() {
     offset(r - m - w > 0 ? r - m - w : 0.01) square([l - 2 * r, h - 2 * r], center = true);
 }
 
+// Il nome della Confraternita, inciso: sul retro (che sta sul piano di stampa) è scritto a specchio
+// A stampino: un ponticello attraversa ogni riga e tiene uniti al pezzo gli occhielli di A, D, O, R, che nel primo strato si staccherebbero
+module confraternita(c) for (i = [0:2]) translate([0, c * 1.5 * (1 - i)]) difference() {
+    scritta(["CONFRATERNITA", "DI MISERICORDIA", "DI ARICCIA"][i], c);
+    translate([-60, c * 0.1]) square([120, 0.9]);
+}
+module firma(c, p = [0, 0], gira = 0, fondo = 0.6) difference() {
+    children();
+    translate([p[0], p[1], -0.01]) linear_extrude(fondo + 0.01) mirror([1, 0]) rotate(gira) confraternita(c);
+}
+
 // 1. Etichetta per le borse e i cassetti del soccorso: fessura per una cinghia fino a 25 mm
 module etichetta() {
     L = 100; H = 42; S = 3;
@@ -56,11 +67,16 @@ module targa_incarico() {
     translate([0, 0, S - 0.01]) linear_extrude(R) { cornice(L, H, 5); righe_incarico(0.5); scritta("MISERICORDIA DI ARICCIA", 4.1, -16.3); }
 }
 
+// 17. Linguetta della chiave per il carrello: punta tonda e misura della moneta da 1 euro (23,25 × 2,33 mm, Banca centrale europea)
+module moneta(x) {
+    D = 23.25;
+    linear_extrude(2.2) { translate([x + 28 - D / 2, 0]) circle(d = D, $fn = 90); translate([x - 4, -D / 2]) square([32 - D / 2, D]); }
+}
 // 14. Portachiavi con l'incarico
-module chiave_incarico() {
+module chiave_incarico(linguetta = false) {
     S = 3.4; L = grande ? 84 : 68; H = grande ? 30 : 26;            // grande: per i nomi lunghi
     difference() {
-        union() { lastra(L, H, S, 6); translate([-L / 2 - 4, 0, 0]) cylinder(d = 16, h = S); translate([-L / 2 - 2, -8, 0]) cube([8, 16, S]); }
+        union() { lastra(L, H, S, 6); translate([-L / 2 - 4, 0, 0]) cylinder(d = 16, h = S); translate([-L / 2 - 2, -8, 0]) cube([8, 16, S]); if (linguetta) moneta(L / 2); }
         translate([-L / 2 - 5, 0, -1]) cylinder(d = 6, h = S + 2);
     }
     translate([0, 0, S - 0.01]) linear_extrude(R) { cornice(L, H, 6); righe_incarico(0); }
@@ -68,7 +84,7 @@ module chiave_incarico() {
 
 // 15. Gruppo sanguigno: la lettera in grande, il fattore Rh a parole
 module sangue() {
-    L = 64; H = 40; S = 3;
+    L = grande ? 84 : 64; H = 40; S = 3;
     difference() { lastra(L, H, S, 5); translate([-L / 2 + 7.5, H / 2 - 7.5, -1]) cylinder(d = 5, h = S + 2); }
     translate([0, 0, S - 0.01]) linear_extrude(R) {
         difference() { cornice(L, H, 5); translate([-L / 2 + 7.5, H / 2 - 7.5]) circle(d = 8); }
@@ -176,6 +192,7 @@ module organizer() {
         translate([27, 8, 3]) linear_extrude(80) offset(4) square([36, 12], center = true);
         for (x = [-41, -23, -5, 13, 31]) translate([x, -14.5, 3]) cylinder(d = 13, h = 80);
         translate([47, -14.5, 3]) cylinder(d = 11, h = 80);
+        translate([0, -24.4, 31]) rotate([90, 0, 0]) linear_extrude(2) confraternita(7);
         // smusso largo: si infila senza cercare il foro
         for (x = [-39, -13]) translate([x, 8, 60.6]) cylinder(d1 = 20, d2 = 23, h = 1.5);
     }
@@ -251,21 +268,22 @@ module cavo() {
     }
 }
 
-if (tipo == "incarico") targa_incarico();
-if (tipo == "chiaveincarico") chiave_incarico();
-if (tipo == "sangue") sangue();
+if (tipo == "incarico") firma(6, [0, -2]) targa_incarico();
+if (tipo == "chiaveincarico") firma(4.6) chiave_incarico();
+if (tipo == "carrello") firma(4.6) chiave_incarico(true);
+if (tipo == "sangue") firma(4.6, [0, -2]) sangue();
 if (tipo == "forbici") forbici();
-if (tipo == "rotoli") rotoli();
+if (tipo == "rotoli") firma(5.8) rotoli();
 if (tipo == "penna") penna();
-if (tipo == "etichetta") etichetta();
-if (tipo == "rcp") rcp();
-if (tipo == "portachiavi112") portachiavi112();
+if (tipo == "etichetta") firma(5.6, [0, -6]) etichetta();
+if (tipo == "rcp") firma(6, [0, -2]) rcp();
+if (tipo == "portachiavi112") firma(4) portachiavi112();
 if (tipo == "cuore") cuore();
 if (tipo == "gancio") gancio();
 if (tipo == "organizer") organizer();
-if (tipo == "tessera") tessera();
-if (tipo == "girachiave") girachiave();
+if (tipo == "tessera") firma(5.4, [-6, 0], fondo = 0.4) tessera();
+if (tipo == "girachiave") firma(4.4, [0, -1.7]) girachiave();
 if (tipo == "linguette") linguette();
-if (tipo == "bastone") bastone();
+if (tipo == "bastone") firma(4, [-46, 0], 90) bastone();
 if (tipo == "telefono") telefono();
 if (tipo == "cavo") cavo();

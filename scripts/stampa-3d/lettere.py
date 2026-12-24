@@ -9,7 +9,7 @@ from fontTools.ttLib import TTFont
 from shapely.geometry import Polygon
 from shapely.geometry.polygon import orient
 
-SEGNI = "ABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÄÃÅÆÇČĆÈÉÊËÌÍÎÏÑÒÓÔÖÕØŠÙÚÛÜÝŽĂȘȚÞŁŃŚŹŻĄĘĐ'’-. 0123456789"
+SEGNI = "ABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÄÃÅÆÇČĆÈÉÊËÌÍÎÏÑÒÓÔÖÕØŠÙÚÛÜÝŽĂȘȚÞŁŃŚŹŻĄĘĐ'’-. 0123456789h"
 f = TTFont(next(Path("/usr/share/fonts").rglob("LiberationSans-Bold.ttf")))
 mappa, gs, k = f.getBestCmap(), f.getGlyphSet(), 1000 / f["head"].unitsPerEm
 
@@ -47,6 +47,7 @@ for s in SEGNI:
     pezzi = [orient(p) for p in getattr(forma, "geoms", [forma]) if not p.is_empty]
     giro = lambda r: [round(v * k, 1) for xy in list(r.coords)[:-1] for v in xy]
     lettere[s] = [round(gs[n].width * k, 1), [[giro(p.exterior), *map(giro, p.interiors)] for p in pezzi]]
+# la «h» minuscola serve solo a «Rh»
 dove = Path(__file__).resolve().parents[2] / "static/stampa-3d/lettere.json"
 dove.write_text(json.dumps(lettere, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print(len(lettere), "segni,", dove.stat().st_size // 1024, "KB")

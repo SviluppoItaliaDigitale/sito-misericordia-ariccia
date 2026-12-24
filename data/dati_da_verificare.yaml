@@ -2723,3 +2723,15 @@ dati:
   frequenza: "annuale"
   verificato: "2026-12-24"
   note: "Guida del produttore Prusa, letta nell'estratto del motore di ricerca: la pagina è costruita con JavaScript."
+
+- id: "stampa-3d-moneta-1-euro"
+  cosa: "Misure della moneta da 1 euro, da cui nasce la linguetta della chiave per il carrello."
+  valore: "diametro 23,25 mm, spessore 2,33 mm"
+  dove:
+  - "data/stampa_3d.yaml"
+  - "scripts/stampa-3d/oggetti.scad"
+  fonte: "https://www.ecb.europa.eu/euro/coins/common/html/index.it.html"
+  tipo: "link"
+  delicato: false
+  frequenza: "annuale"
+  verificato: "2026-12-24"
