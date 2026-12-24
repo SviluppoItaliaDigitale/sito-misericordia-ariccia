@@ -9,6 +9,8 @@ testo = "MEDICAZIONI";
 // incarico su una riga, oppure su due (la seconda vuota se non serve)
 incarico = "VOLONTARIO";
 incarico2 = "";
+// portachiavi più grande, per i nomi lunghi
+grande = false;
 // altezza delle lettere (mm): la calcola genera.py dalla larghezza vera del testo
 corpo = 8;
 
@@ -56,12 +58,12 @@ module targa_incarico() {
 
 // 14. Portachiavi con l'incarico
 module chiave_incarico() {
-    S = 3.4;
+    S = 3.4; L = grande ? 84 : 68; H = grande ? 30 : 26;            // grande: per i nomi lunghi
     difference() {
-        union() { lastra(68, 26, S, 6); translate([-38, 0, 0]) cylinder(d = 16, h = S); translate([-36, -8, 0]) cube([8, 16, S]); }
-        translate([-39, 0, -1]) cylinder(d = 6, h = S + 2);
+        union() { lastra(L, H, S, 6); translate([-L / 2 - 4, 0, 0]) cylinder(d = 16, h = S); translate([-L / 2 - 2, -8, 0]) cube([8, 16, S]); }
+        translate([-L / 2 - 5, 0, -1]) cylinder(d = 6, h = S + 2);
     }
-    translate([0, 0, S - 0.01]) linear_extrude(R) { cornice(68, 26, 6); righe_incarico(0); }
+    translate([0, 0, S - 0.01]) linear_extrude(R) { cornice(L, H, 6); righe_incarico(0); }
 }
 
 // 15. Gruppo sanguigno: la lettera in grande, il fattore Rh a parole

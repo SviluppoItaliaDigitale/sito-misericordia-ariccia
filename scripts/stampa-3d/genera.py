@@ -36,6 +36,8 @@ def pezzi():
             yield o, v, FILE / (f"{o['id']}-{slug(v)}.stl" if v else f"{o['id']}.stl")
         if o.get("nome_facoltativo"):       # lastra con la sola cornice: il browser ci scrive incarico e nome (nome.js)
             yield o, [""], FILE / f"{o['id']}-base.stl"
+        if o.get("misura_grande"):          # stesso oggetto, più grande: per i nomi che non entrano
+            yield {**o, "misura": o["misura_grande"], "grande": "true"}, [""], FILE / f"{o['id']}-base-grande.stl"
 
 
 # Spazio per le scritte: larghezza utile dentro la cornice, corpo massimo su una riga e su due (mm)
@@ -63,6 +65,8 @@ def crea(o, voce, dove):
         maiuscole = [r.upper() if o["tipo"] != "sangue" else r.replace("positivo", "POSITIVO").replace("negativo", "NEGATIVO") for r in voce]
         par.update({"incarico": maiuscole[0], "incarico2": (maiuscole + [""])[1], "testo": maiuscole[0]})
     numeri = {"corpo": corpo_testo(o["tipo"], maiuscole)} if voce and o["tipo"] in SPAZIO else {}
+    if o.get("grande"):
+        numeri["grande"] = o["grande"]
     with tempfile.TemporaryDirectory() as t:
         grezzo = Path(t) / "p.stl"
         r = subprocess.run(["openscad", "-q", "-o", str(grezzo), *[a for k, v in par.items() for a in ("-D", f'{k}="{v}"')],
@@ -121,8 +125,9 @@ def prova_nomi():
         per_id = {o["id"]: o for o in DATI["oggetti"]}
         errori = [] if r.returncode == 0 and fatti else ["la pagina non ha creato i file con il nome"]
         for f in fatti:
-            errori += controlla(per_id[f.name.split("__")[0]], f)
-        for x in ([] if errori else map(lambda f: affetta(per_id[f.name.split("__")[0]], f), fatti[::7])):
+            o = per_id[f.name.split("__")[0]]
+            errori += controlla({**o, "misura": o["misura_grande"]} if "grande" in f.name else o, f)
+        for x in ([] if errori else map(lambda f: affetta(per_id[f.name.split("__")[0]], f), fatti[::12])):
             print(f"  {x[0]}: {x[1]}")
             errori += [x[0] + ": " + x[1]] if "AVVISI" in x[1] or "NON SI" in x[1] else []
     print("\n".join("❌ " + e for e in errori) or f"✅ {len(fatti)} targhette con il nome: chiuse, un pezzo solo, dentro la cornice")
