@@ -1,0 +1,27 @@
+{{- /* Tabelle di comunicazione con i simboli (25/12/2026). Titoli, parole e pittogrammi stanno in data/tabelle_caa.json,
+     importato dal sito della Protezione Civile di Genzano (scripts/gemello-pc/): non si cambia a mano.
+     Senza JavaScript restano le tabelle complete; con JavaScript (assets/js/strumenti.js) un simbolo toccato si ingrandisce. */ -}}
+<nav class="caa-indice" aria-label="Vai a una tabella">
+  {{- range site.Data.tabelle_caa }}
+  <a href="#{{ .titolo | anchorize }}">{{ .titolo }}</a>
+  {{- end }}
+</nav>
+<div data-caa>
+  {{- range site.Data.tabelle_caa }}
+  <section class="caa-tabella" id="{{ .titolo | anchorize }}">
+    <h2>{{ .titolo }}</h2>
+    <ul>
+      {{- range .voci }}
+      {{- if not (fileExists (printf "static%s" .img)) }}{{ errorf "tabelle-caa: manca %s" .img }}{{ end }}
+      <li class="caa-voce"><img src="{{ .img }}" alt="" width="500" height="500" decoding="async"><span>{{ .parola }}</span></li>
+      {{- end }}
+    </ul>
+    <p class="caa-firma">Misericordia di Ariccia · misericordia-ariccia.it · In emergenza chiama il 112 · Pittogrammi: Sergio Palao, ARASAAC, Governo di Aragona, CC BY-NC-SA 4.0</p>
+  </section>
+  {{- end }}
+  <div class="caa-grande" data-caa-grande hidden role="dialog" aria-modal="true" aria-label="Simbolo da mostrare">
+    <img src="/giochi/comune/pittogrammi/arasaac/aiuto.png" alt="" width="500" height="500" data-caa-img>
+    <p data-caa-parola></p>
+    <button type="button" class="btn btn-giallo btn-lg senza-freccia" data-caa-chiudi>Chiudi</button>
+  </div>
+</div>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suoni della Sicurezza — Abili a Proteggere — Misericordia di Ariccia</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/abili-a-proteggere/suoni-sicurezza/">
+  <meta name="description" content="Riconosci le situazioni e scegli il comportamento giusto: attività accessibile per persone con difficoltà.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="../scene.css">
+  <link rel="stylesheet" href="/giochi/assets/css/tts-bambini.css">
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/abili-a-proteggere/suoni-sicurezza/img/scena.jpg)" class="mis-abili abili">
+  <main id="main-content" tabindex="-1">
+    <div class="app-page-hero abili-hero">
+      <img class="abili-scena" src="img/scena.jpg" alt="" width="1280" height="720">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/argomenti/disabilita-e-fragilita/">Disabilità e fragilità</a></li>
+            <li class="breadcrumb-item"><a href="../index.html">Abili a Proteggere</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Suoni della Sicurezza</li>
+          </ol>
+        </nav>
+        <div class="abili-titolo"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/sirena.png" alt="" width="500" height="500"><h1>Suoni della Sicurezza</h1></div>
+      </div>
+    </div>
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+          <div id="intro-screen">
+            <p class="lead text-center mb-3">Cosa senti? Cosa fai?</p>
+            <div class="tts-bambini-wrap" data-tts-intro="true">
+              <button type="button" class="tts-bambini-btn" data-tts-target="#intro-screen p.lead" aria-label="Ascolta la presentazione">Ascolta</button>
+            </div>
+            <p class="text-center text-muted mb-4">Ti presentiamo delle situazioni. Per ogni situazione, scegli il comportamento corretto. Non c'è fretta!</p>
+            <div class="text-center">
+              <button id="start-btn" class="btn btn-primary btn-lg px-5 py-3" style="font-size: 1.3rem;"><i class="bi bi-play-fill me-1" aria-hidden="true"></i> Inizia</button>
+            </div>
+          </div>
+
+          <div id="game-screen" class="hide">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="fw-bold" style="font-size: 1.1rem;">Situazione <span id="current-q">1</span> di <span id="total-q">6</span></span>
+              <span class="text-muted">Giuste: <span id="score" class="fw-bold text-success">0</span></span>
+            </div>
+            <div id="situation-box" class="situation-box" role="region" aria-label="Situazione">
+              <div id="situation-emoji" class="situation-emoji" aria-hidden="true"></div>
+              <h2 id="situation-title" class="situation-title"></h2>
+              <p id="situation-desc" class="situation-desc"></p>
+            </div>
+            <p class="text-center fw-bold mt-3 mb-2" style="font-size: 1.1rem;">Cosa fai?</p>
+            <div id="actions" class="actions-list" role="group" aria-label="Azioni possibili"></div>
+            <div id="feedback-box" class="feedback-box hide" role="alert" aria-live="assertive"></div>
+          </div>
+
+          <div id="end-screen" class="hide">
+            <div class="text-center py-4">
+              <div class="mb-3" style="font-size: 4rem; color: #2e7d32;"><i class="bi bi-trophy-fill" aria-hidden="true"></i></div>
+              <h2 class="h3 mb-3" style="color: #2e7d32;">Attività completata!</h2>
+              <p class="lead mb-2">Risposte giuste: <strong id="final-score">0</strong> su <strong id="final-total">6</strong></p>
+              <p class="text-muted mb-4">Ora sai cosa fare in ogni situazione. Continua così!</p>
+              <div class="d-flex flex-wrap justify-content-center gap-2">
+                <button id="restart-btn" class="btn btn-primary btn-lg px-4 py-3"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i> Rifai</button>
+                <a href="../index.html" class="btn btn-outline-secondary btn-lg px-4 py-3"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Torna alle attività</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/comune/app-shared/avanti.js"></script>
+  <script src="js/script.js" defer></script>
+  <script src="/giochi/assets/js/tts-bambini.js" defer></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/attestato-inclusivo.js"></script>
+
+</body>
+</html>

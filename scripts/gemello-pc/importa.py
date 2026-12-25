@@ -16,6 +16,13 @@ DST = REPO / "static/giochi"
 ELENCO = QUI / "ELENCO.txt"
 
 
+def posto(rel: str) -> Path:
+    """Dove va un file importato: i giochi in static/giochi, le attività di Abili a Proteggere in una sezione loro, le tabelle con i simboli fra i dati."""
+    if rel.startswith("abili-a-proteggere/"):
+        return REPO / "static" / rel
+    return REPO / rel if rel.startswith("data/") else DST / rel
+
+
 def impronta(dati: bytes) -> str:
     return hashlib.sha256(dati).hexdigest()[:16]
 
@@ -25,9 +32,9 @@ def elenco():
 
 
 if "--integri" in sys.argv:
-    guasti = [r for r, h in elenco().items() if not (DST / r).exists() or impronta((DST / r).read_bytes()) != h]
+    guasti = [r for r, h in elenco().items() if not posto(r).exists() or impronta(posto(r).read_bytes()) != h]
     for r in guasti:
-        print(f"::error::static/giochi/{r} è importato dalla Protezione Civile e non si cambia a mano: vedi scripts/gemello-pc/LEGGIMI.md")
+        print(f"::error::{posto(r).relative_to(REPO)} è importato dalla Protezione Civile e non si cambia a mano: vedi scripts/gemello-pc/LEGGIMI.md")
     print("✅ giochi importati integri" if not guasti else f"❌ {len(guasti)} file cambiati a mano")
     sys.exit(1 if guasti else 0)
 PC = Path(sys.argv[1]).resolve()
@@ -38,8 +45,9 @@ QUI_URL = "https://www.misericordia-ariccia.it"
 CFG = json.loads((QUI / "personalizzazioni.json").read_text(encoding="utf-8"))
 # Pagine che esistono anche qui; le altre pagine interne diventano link al sito della Protezione Civile.
 PAGINE = {"/": "/", "/formazione/": "/bambini-e-scuole/", "/lim/": "/lim/", "/numeri-utili/": "/numeri-utili/", "/accessibilita/": "/accessibilita/",
-          "/privacy/": "/privacy/", "/diventa-volontario/": "/diventa-volontario/", "/assistente/": "/strumenti/a-chi-rivolgersi/", "/contatti/": "/contatti/"}
-SEZIONI = {p.name for p in (PC / "content").iterdir() if p.is_dir()} | {p.stem for p in (PC / "content").glob("*.md")} | {"formazione", "cerca", "quizpc", "formazionepc", "abili-a-proteggere"}
+          "/privacy/": "/privacy/", "/diventa-volontario/": "/diventa-volontario/", "/assistente/": "/strumenti/a-chi-rivolgersi/", "/contatti/": "/contatti/",
+          "/tabelle-comunicazione/": "/strumenti/tabelle-comunicazione/"}
+SEZIONI = {p.name for p in (PC / "content").iterdir() if p.is_dir()} | {p.stem for p in (PC / "content").glob("*.md")} | {"formazione", "cerca", "quizpc", "formazionepc", "manuali"}
 COLORI = [("#003366", "#003F85"), ("#001f42", "#002B5C"), ("#001a33", "#002B5C"), ("#002147", "#002B5C"), ("#ffbe2e", "#FCEB0C"), ("#E5A13A", "#FCEB0C"), ("#8a5300", "#a89800"), ("#f0b456", "#fff34d"), ("0,51,102", "0,63,133"), ("0, 51, 102", "0, 63, 133")]
 # La Protezione Civile ha il suo ambiente dei giochi (dal 25/12/2026); qui vale la veste di misericordia.css e veste.js.
 SOLO_PC = {"ambiente.css", "ambiente.js", "scheda.jpg"}
@@ -57,6 +65,9 @@ def sorgenti():
             rel = f.relative_to(PC / "static/giochi").as_posix()
             if f.is_file() and not escluso(rel) and "/prove/" not in rel and f.name not in SOLO_PC:
                 yield f, rel
+    for f in sorted((PC / "static/abili-a-proteggere").rglob("*")):
+        if f.is_file():
+            yield f, "abili-a-proteggere/" + f.relative_to(PC / "static/abili-a-proteggere").as_posix()
     comuni = [(PC / "static/app-shared", "app-shared", "*"), (PC / "static/pittogrammi/iso7010", "pittogrammi/iso7010", "*"), (PC / "static/pittogrammi/arasaac", "pittogrammi/arasaac", "*"),
               (PC / "static/vendor/bootstrap-icons", "vendor/bootstrap-icons", "*"), (PC / "static/vendor/bootstrap-italia/css", "vendor/bootstrap-italia/css", "*.css"),
               (PC / "static/vendor/bootstrap-italia/js", "vendor/bootstrap-italia/js", "*bundle.min.js"), (PC / "static/vendor/bootstrap-italia/svg", "vendor/bootstrap-italia/svg", "*"),
@@ -129,6 +140,27 @@ def veste(t, f, rel):
     return t if classe in t else t.replace("<body", f'<body style="--copertina:url({sfondo})" class="{classe}"', 1)
 
 
+def abili(t, f, rel):
+    """Attività semplici: la scena dell'attività in copertina e, sfumata, dietro al pannello."""
+    if not (f.parent / "img/scena.jpg").exists() or t.count('<body class="abili') != 1:
+        raise SystemExit(f"❌ {rel}: manca la scena dell'attività (img/scena.jpg) o è cambiata la struttura della pagina")
+    t, n = re.subn(r'<a href="/bambini-e-scuole/">Formazione</a>', '<a href="/argomenti/disabilita-e-fragilita/">Disabilità e fragilità</a>', t)
+    if n != 1:
+        raise SystemExit(f"❌ {rel}: non riconosco più il percorso in alto")
+    t = re.sub(r"<title>(.*?)(?: — Misericordia di Ariccia)?</title>", r"<title>\1 — Misericordia di Ariccia</title>", t, count=1)
+    return t.replace('<body class="abili', f'<body style="--copertina:url(/{Path(rel).parent.as_posix()}/img/scena.jpg)" class="mis-abili abili', 1)
+
+
+def tabelle():
+    """Le tabelle di comunicazione con i simboli (CAA): titoli, parole e pittogrammi dalla pagina originale."""
+    t = (PC / "content/tabelle-comunicazione/_index.md").read_text(encoding="utf-8")
+    esito = [{"titolo": titolo, "voci": [{"parola": p, "img": "/giochi/comune" + s} for s, p in re.findall(r'caa-voce src="([^"]+)" parola="([^"]+)"', corpo)]}
+             for titolo, corpo in re.findall(r'\{\{< caa-tabella titolo="([^"]+)" >\}\}(.*?)\{\{< /caa-tabella >\}\}', t, flags=re.S)]
+    if len(esito) < 5 or any(len(g["voci"]) < 3 for g in esito) or sum(len(g["voci"]) for g in esito) != t.count("{{< caa-voce "):
+        raise SystemExit("❌ tabelle di comunicazione: la pagina originale ha cambiato struttura")
+    return (json.dumps(esito, ensure_ascii=False, indent=1) + "\n").encode()
+
+
 def converti(f, rel):
     if f.suffix not in TESTO:
         return f.read_bytes(), []
@@ -173,7 +205,7 @@ def converti(f, rel):
             extra.append((str(Path(rel).with_name(nome)), corpo.strip("\n").encode() + b"\n"))
             return f'<script{attr} src="{nome}?v={hashlib.sha256(corpo.encode()).hexdigest()[:10]}"></script>'
         t = re.sub(r"<script([^>]*)>(.*?)</script>", fuori, t, flags=re.S)
-        t = veste(t, f, rel)
+        t = abili(t, f, rel) if rel.startswith("abili-a-proteggere/") else veste(t, f, rel)
         t = t.replace("</head>", '  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">\n</head>', 1)
     return t.encode(), extra
 
@@ -184,6 +216,7 @@ def main():
         dati, extra = converti(f, rel)
         esito[rel] = dati
         esito.update(extra)
+    esito["data/tabelle_caa.json"] = tabelle()
     residui = [f"{r}: {m.group(0)}" for r, d in esito.items() if Path(r).suffix in {'.html', '.js'} and not r.startswith('comune/vendor')
                for m in re.finditer(r'[^\n]{0,40}(?:[Gg]ruppo [Cc]omunale|FE\.?PI\.?VOL|E10435833|362600)[^\n]{0,40}', d.decode())]
     # telefoni componibili solo se sono quelli della Misericordia o dei servizi di emergenza; nessun nome di strumento nei file pubblicati
@@ -202,10 +235,10 @@ def main():
             raise SystemExit(f"❌ personalizzazioni.json: il file {rel} non esiste più nell'originale")
         usati.add(rel)
     prima = set(elenco())
-    propri = [r for r in esito if r not in prima and (DST / r).exists()]
+    propri = [r for r in esito if r not in prima and posto(r).exists()]
     if propri:
         raise SystemExit(f"❌ sovrascriverei file del sito non importati da qui: {propri[:5]}")
-    cambiati = [r for r, d in esito.items() if not (DST / r).exists() or (DST / r).read_bytes() != d]
+    cambiati = [r for r, d in esito.items() if not posto(r).exists() or posto(r).read_bytes() != d]
     tolti = sorted(prima - set(esito))
     print(f"{len(esito)} file: {len(cambiati)} da aggiornare, {len(tolti)} da togliere")
     if CONTROLLA:
@@ -213,10 +246,10 @@ def main():
             print("  ", r)
         sys.exit(1 if cambiati or tolti else 0)
     for r in cambiati:
-        (DST / r).parent.mkdir(parents=True, exist_ok=True)
-        (DST / r).write_bytes(esito[r])
+        posto(r).parent.mkdir(parents=True, exist_ok=True)
+        posto(r).write_bytes(esito[r])
     for r in tolti:
-        (DST / r).unlink(missing_ok=True)
+        posto(r).unlink(missing_ok=True)
     ELENCO.write_text("".join(f"{impronta(d)}  {r}\n" for r, d in sorted(esito.items())))
 
 

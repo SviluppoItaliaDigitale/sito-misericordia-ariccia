@@ -25,5 +25,6 @@ italianoSemplice: |
 
 - I giochi seguono le linee guida e le fonti indicate in ciascun gioco, ma **non sostituiscono un corso di primo soccorso**. Per imparare davvero, guarda i nostri [corsi](/servizi/formazione/).
 - In un'emergenza vera chiama subito il **112**.
+- Per chi ha bisogno di attività più semplici, senza limiti di tempo, c'è [Abili a Proteggere](/abili-a-proteggere/).
 - I giochi non raccolgono dati: i progressi restano solo nel tuo browser.
 - I giochi divisi per età nascono dai materiali della [Protezione Civile di Genzano di Roma](https://www.protezionecivilegenzano.it/giochi/), con licenza [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it), e si aggiornano insieme ai suoi.

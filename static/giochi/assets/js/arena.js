@@ -81,7 +81,9 @@
 
     col.innerHTML =
       '<a class="arena-card arena-card-' + b.fascia + (continua ? " arena-card-continua" : "") + '" href="' + esc(pathGioco(b)) + '" data-gid="' + esc(b.id) + '">' +
-        '<span class="arena-card-ico" aria-hidden="true"><i class="bi ' + esc(b.icona || "bi-controller") + '"></i></span>' +
+        (b.fascia === "tutti" && b.id !== "genzano-si-prepara"
+          ? '<span class="arena-card-ico" aria-hidden="true"><i class="bi ' + esc(b.icona || "bi-controller") + '"></i></span>'
+          : '<span class="arena-card-img" aria-hidden="true"><img src="' + esc(pathGioco(b).replace(/index\.html$/, "")) + 'img/scheda.jpg" alt="" width="640" height="360" loading="lazy"></span>') +
         '<span class="arena-card-nome">' + esc(b.nome) + '</span>' +
         '<span class="arena-card-fascia">' + (FASCIA_LABEL[b.fascia] || "") + '</span>' +
         '<span class="arena-card-stato ' + statoCls + '"><i class="bi ' + statoIco + '" aria-hidden="true"></i> ' + statoTxt + '</span>' +

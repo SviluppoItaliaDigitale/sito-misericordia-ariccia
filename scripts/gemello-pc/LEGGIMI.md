@@ -2,6 +2,7 @@
 
 I giochi di `/giochi/infanzia/`, `/giochi/primaria/` e `/giochi/ragazzi/` nascono nel repository `sito-pc-genzano` (stesso autore, CC BY-NC-SA 4.0) e arrivano qui con gli adattamenti della Misericordia (Alessandro, 24/12/2026: «Ah anche gli aggiornamenti, devono andare in parallelo!!»).
 
+- **Dal 25/12/2026 arrivano anche** le attività di [Abili a Proteggere](https://www.misericordia-ariccia.it/abili-a-proteggere/) (`static/abili-a-proteggere/`) e le tabelle di comunicazione con i simboli (`data/tabelle_caa.json`, mostrate da `/strumenti/tabelle-comunicazione/`). Scena e simbolo di ogni attività arrivano dall'originale; la veste è in `misericordia.css`.
 - **Si modificano solo nell'originale.** Entro circa due ore `.github/workflows/gemello-pc.yml` li importa, li prova e li pubblica. A mano: Actions → «Giochi: aggiornamenti dalla Protezione Civile» → Run workflow.
 - **Mai a mano nei file importati** (elencati con l'impronta in `ELENCO.txt`): lo ferma `importa.py --integri` su ogni PR.
 - **Gli adattamenti** stanno in `personalizzazioni.json` (testi e giochi esclusi, con il motivo), `testata.html`, `piede.html`, `barra-basso.html` e `misericordia.css`. Se nell'originale cambia un testo personalizzato, l'importazione si ferma e apre una issue: si rilegge e si aggiorna la coppia.

@@ -505,7 +505,7 @@
   // settimana da scripts/check-lim.py. Testo identico al partial lim-pronto.html e a
   // scripts/segno-lim-statiche.py: si cambiano insieme. Stile in custom.css. Sintassi ES5.
   function aggiungiProntoLim() {
-    var famiglie = ['/giochi/', 'https://www.protezionecivilegenzano.it/quizpc/', 'https://www.protezionecivilegenzano.it/formazionepc/', 'https://www.protezionecivilegenzano.it/abili-a-proteggere/',
+    var famiglie = ['/giochi/', 'https://www.protezionecivilegenzano.it/quizpc/', 'https://www.protezionecivilegenzano.it/formazionepc/', '/abili-a-proteggere/',
       'https://www.protezionecivilegenzano.it/formazione/schede-stampabili/', 'https://www.protezionecivilegenzano.it/formazione/storie-e-racconti/'];
     var percorso = window.location.pathname.replace(/^\/sito-pc-genzano/, '');
     var dentro = false;

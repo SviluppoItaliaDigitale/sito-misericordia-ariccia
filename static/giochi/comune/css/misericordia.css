@@ -102,3 +102,45 @@ body.mis-vetrina { background: #00203f; }
 @media (prefers-reduced-motion: reduce) { .mis-gioco .vg-cop-img, .mis-gioco .vg-cop-fascia { animation: none; } .mis-vetrina .gioco-card, .mis-vetrina .mis-scheda-img img, .mis-primo { transition: none; } }
 html.a11y-pause-anim .vg-cop-img, html.a11y-pause-anim .vg-cop-fascia, html.a11y-pause-animations .vg-cop-img, html.a11y-pause-animations .vg-cop-fascia { animation: none; }
 html.a11y-hide-images .mis-gioco::before { background: #00203f; }
+
+/* === Abili a Proteggere: scene e simboli arrivano dall'originale (scene.css); qui la copertina è a tutto schermo,
+   il pannello sale sopra la scena e l'ambiente dell'attività resta sullo sfondo. Niente movimento continuo. */
+body.mis-abili { position: relative; z-index: 0; min-height: 100vh; background: #00203f; }
+.mis-abili::before { content: ""; position: fixed; z-index: -1; top: -40px; right: -40px; bottom: -40px; left: -40px; background: linear-gradient(rgba(0,43,92,.6), rgba(0,24,54,.84)), var(--copertina) center / cover no-repeat, #00203f; -webkit-filter: blur(16px); filter: blur(16px); }
+.mis-abili .app-page-hero + .container.mt-3 { display: none; }
+.mis-abili .abili-hero { background: none; }
+.mis-abili .abili-hero::after { background: linear-gradient(to top, rgba(0,26,58,.96) 0, rgba(0,26,58,.7) 34%, rgba(0,26,58,.1) 68%, rgba(0,26,58,.3) 100%); }
+.mis-abili .abili-hero > .container { max-width: 1180px; min-height: 420px; min-height: clamp(330px, 58vh, 560px); padding-bottom: 5.4rem; }
+.mis-abili .abili-hero h1 { font-size: 2.6rem; font-size: clamp(2.3rem, 6vw, 5rem); font-weight: 900; line-height: 1; letter-spacing: -.03em; }
+.mis-abili .abili-hero .breadcrumb { background: rgba(0,43,92,.88); }
+.mis-abili .abili-titolo .abili-simbolo { width: 150px; height: 150px; border-width: 6px; border-radius: 24px; box-shadow: 0 16px 34px rgba(0,10,30,.45); }
+.mis-abili main > .container { position: relative; z-index: 2; max-width: 1180px; margin-top: -3.4rem; margin-bottom: 48px; padding: 34px 34px 40px !important; background: #fff; border-radius: 26px; box-shadow: 0 30px 70px rgba(0,10,30,.5); }
+.mis-abili main .col-lg-8.col-xl-6, .mis-abili main .col-lg-8.col-xl-7 { width: 100%; max-width: 900px; flex: 0 0 auto; }
+.mis-abili .text-muted { color: #44505f !important; font-size: 1.15rem; line-height: 1.6; }
+.mis-abili main > .container .lead { font-size: 1.6rem; font-weight: 800; color: #00244d; }
+.mis-abili .btn-lg { border-radius: 16px; font-weight: 800; }
+.mis-abili #start-btn { min-height: 76px; color: #001f42; background: #FCEB0C; border-color: #FCEB0C; box-shadow: 0 7px 0 #a89800, 0 18px 34px rgba(0,20,50,.25); }
+.mis-abili #start-btn:hover, .mis-abili #start-btn:focus { background: #fff34d; border-color: #fff34d; }
+.mis-abili .scenario-box, .mis-abili .situation-card, .mis-abili .situation-box { border-radius: 24px; background: #eaf3fc; }
+.mis-abili .choice-btn, .mis-abili .answer-btn { min-height: 96px; border-radius: 20px; }
+.mis-abili .mis-piede { margin-top: 0; background: rgba(0,43,92,.94); }
+.mis-abili.abili-indice-pagina .abili-hero > .container { min-height: 520px; min-height: clamp(480px, 82vh, 760px); }
+.mis-abili.abili-indice-pagina .abili-hero .lead { font-size: 1.5rem; }
+.mis-abili .abili-primo { min-height: 78px; padding: .8rem 2.2rem; font-size: 1.4rem; font-weight: 900; border-radius: 18px; box-shadow: 0 7px 0 #a89800, 0 20px 40px rgba(0,0,0,.45); }
+.mis-abili .abili-categoria { font-size: 2.3rem; font-weight: 900; letter-spacing: -.02em; }
+.mis-abili .abili-scheda { border: 0 !important; border-radius: 24px !important; background: #eaf3fc; }
+.mis-abili .abili-scheda h3 { font-size: 1.55rem; font-weight: 900; line-height: 1.15; }
+.mis-abili .abili-scheda:hover, .mis-abili .abili-scheda:focus { background: #fffbd0; }
+.mis-abili .abili-figura .abili-simbolo { width: 122px; height: 122px; border-radius: 20px; }
+.mis-abili .abili-indice a { border: 0; border-radius: 22px; background: #eaf3fc; font-weight: 800; }
+.mis-abili .abili-indice a:hover, .mis-abili .abili-indice a:focus { background: #fffbd0; }
+.mis-abili .abili-indice .abili-simbolo { width: 104px; height: 104px; padding: 6px; }
+@media (max-width: 575.98px) {
+  .mis-abili .abili-hero > .container { min-height: 300px; }
+  .mis-abili .abili-titolo .abili-simbolo { width: 98px; height: 98px; border-width: 4px; border-radius: 18px; }
+  .mis-abili main > .container { width: auto; margin-left: 10px; margin-right: 10px; padding: 22px 14px 26px !important; }
+  .mis-abili .abili-categoria { font-size: 1.7rem; }
+  .mis-abili .abili-indice .abili-simbolo { width: 84px; height: 84px; }
+  .mis-abili .abili-primo { padding: .8rem 1.2rem; font-size: 1.15rem; }
+}
+@media print { .mis-abili::before { display: none; } body.mis-abili { background: #fff; } .mis-abili main > .container { margin: 0; padding: 0 !important; box-shadow: none; } }

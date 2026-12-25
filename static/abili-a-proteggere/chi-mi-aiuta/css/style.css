@@ -1,0 +1,125 @@
+/* Chi Mi Aiuta? — Stile accessibile */
+
+.hide { display: none !important; }
+
+.situation-card {
+  background: linear-gradient(135deg, #f8f9fa, #e8f0fe);
+  border: 3px solid #003F85;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.sit-emoji {
+  font-size: 5rem;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+.sit-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #003F85;
+  margin-bottom: 0.5rem;
+}
+
+.sit-desc {
+  font-size: 1.15rem;
+  color: #444;
+  margin-bottom: 0;
+}
+
+.helpers-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.helper-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1rem;
+  border: 3px solid #dee2e6;
+  border-radius: 20px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 140px;
+}
+.helper-btn:hover:not(:disabled) {
+  border-color: #003F85;
+  background: #e8f0fe;
+  transform: translateY(-3px);
+}
+.helper-btn:focus-visible {
+  outline: 3px solid #ff6600;
+  outline-offset: 2px;
+}
+.helper-btn:disabled { cursor: default; }
+
+.helper-icon {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.helper-label {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #003F85;
+  text-align: center;
+}
+
+.helper-number {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #dc3545;
+}
+
+.helper-btn.correct {
+  border-color: #2e7d32;
+  background: #e8f5e9;
+  animation: helperPop 0.5s ease;
+}
+@keyframes helperPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.helper-btn.wrong {
+  border-color: #dc3545;
+  background: #fde8ea;
+  animation: helperShake 0.4s ease;
+}
+@keyframes helperShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.feedback-box {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.feedback-box.fb-ok {
+  background: #e8f5e9;
+  border: 2px solid #2e7d32;
+  color: #1b5e20;
+}
+.feedback-box.fb-no {
+  background: #fff3e0;
+  border: 2px solid #e65100;
+  color: #bf360c;
+}
+
+@media (max-width: 400px) {
+  .helpers-grid { grid-template-columns: 1fr; }
+  .helper-btn { min-height: 110px; }
+}
