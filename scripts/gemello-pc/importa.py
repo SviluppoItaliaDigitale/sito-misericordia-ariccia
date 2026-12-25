@@ -140,27 +140,15 @@ def veste(t, f, rel):
     return t if classe in t else t.replace("<body", f'<body style="--copertina:url({sfondo})" class="{classe}"', 1)
 
 
-def gruppi_abili():
-    """Lo sfondo di ogni attività di Abili a Proteggere, dal gruppo in cui sta nell'indice."""
-    t = (PC / "static/abili-a-proteggere/index.html").read_text(encoding="utf-8")
-    esito = {}
-    for ident, corpo in re.findall(r'<h2 class="abili-categoria" id="([a-z-]+)">(.*?)(?=<h2 class="abili-categoria"|</main>)', t, flags=re.S):
-        for n in re.findall(r'<a href="([a-z0-9-]+)/index\.html"', corpo):
-            esito[n] = CFG["sfondi_abili"][ident]
-    return esito
-
-
-def abili(t, rel):
-    """Attività semplici: titolo sempre in vista, un pannello chiaro, un ambiente tranquillo sullo sfondo."""
-    nome = rel.split("/")[1]
-    sfondo = CFG["sfondi_abili"]["indice"] if nome == "index.html" else gruppi_abili().get(nome)
-    if not sfondo or not (DST / "sfondi" / sfondo).exists():
-        raise SystemExit(f"❌ {rel}: manca lo sfondo; l'attività non è in un gruppo dell'indice o il gruppo è nuovo (personalizzazioni.json, «sfondi_abili»)")
+def abili(t, f, rel):
+    """Attività semplici: la scena dell'attività in copertina e, sfumata, dietro al pannello."""
+    if not (f.parent / "img/scena.jpg").exists() or t.count('<body class="abili') != 1:
+        raise SystemExit(f"❌ {rel}: manca la scena dell'attività (img/scena.jpg) o è cambiata la struttura della pagina")
     t, n = re.subn(r'<a href="/bambini-e-scuole/">Formazione</a>', '<a href="/argomenti/disabilita-e-fragilita/">Disabilità e fragilità</a>', t)
     if n != 1:
         raise SystemExit(f"❌ {rel}: non riconosco più il percorso in alto")
     t = re.sub(r"<title>(.*?)(?: — Misericordia di Ariccia)?</title>", r"<title>\1 — Misericordia di Ariccia</title>", t, count=1)
-    return t.replace("<body>", f'<body class="mis-abili{" mis-abili-indice" if nome == "index.html" else ""}" style="--copertina:url(/giochi/sfondi/{sfondo})">', 1)
+    return t.replace('<body class="abili', f'<body style="--copertina:url(/{Path(rel).parent.as_posix()}/img/scena.jpg)" class="mis-abili abili', 1)
 
 
 def tabelle():
@@ -217,7 +205,7 @@ def converti(f, rel):
             extra.append((str(Path(rel).with_name(nome)), corpo.strip("\n").encode() + b"\n"))
             return f'<script{attr} src="{nome}?v={hashlib.sha256(corpo.encode()).hexdigest()[:10]}"></script>'
         t = re.sub(r"<script([^>]*)>(.*?)</script>", fuori, t, flags=re.S)
-        t = abili(t, rel) if rel.startswith("abili-a-proteggere/") else veste(t, f, rel)
+        t = abili(t, f, rel) if rel.startswith("abili-a-proteggere/") else veste(t, f, rel)
         t = t.replace("</head>", '  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">\n</head>', 1)
     return t.encode(), extra
 

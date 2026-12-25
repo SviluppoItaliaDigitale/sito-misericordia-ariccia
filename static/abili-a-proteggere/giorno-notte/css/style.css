@@ -84,3 +84,8 @@
 @media (min-width: 576px) {
   .choices-grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* La scena di notte resta scura anche con la veste comune (scene.css) */
+body.abili .scenario-box { background: linear-gradient(135deg, #1a2440, #2c3e60); }
+body.abili .scenario-title { color: #fff; }
+body.abili .scenario-desc { color: #f2f5fa; }

@@ -125,7 +125,7 @@
         if (txt === correctText) b.classList.add('correct');
       });
       fb.className = 'feedback-box feedback-no';
-      fb.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>' + situation.feedback;
+      fb.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>La risposta giusta è un\'altra. ' + situation.feedback.replace(/^(Bravo|Giusto)!\s*/, '');
     }
     show(fb);
 

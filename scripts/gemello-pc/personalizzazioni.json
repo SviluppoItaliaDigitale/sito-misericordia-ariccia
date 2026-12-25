@@ -335,16 +335,5 @@
     "Prepararsi prima è importante."
    ]
   ]
- },
- "sfondi_abili": {
-  "_nota": "sfondo di static/giochi/sfondi per l'indice e per ogni gruppo di Abili a Proteggere",
-  "indice": "parco.jpg",
-  "abili-aiuto": "piazza.jpg",
-  "abili-sicuro": "casa.jpg",
-  "abili-prepararsi": "camera.jpg",
-  "abili-pericoli": "strada.jpg",
-  "abili-calma": "giardino.jpg",
-  "abili-imparare": "lago.jpg",
-  "abili-schede-caa": "scuola.jpg"
  }
 }

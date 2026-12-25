@@ -13,7 +13,7 @@ const server = http.createServer((q, r) => {
 });
 const pagine = [];
 for (const fascia of ['infanzia', 'primaria', 'ragazzi']) { pagine.push(fascia); for (const d of fs.readdirSync(path.join(GIOCHI, fascia))) if (fs.existsSync(path.join(GIOCHI, fascia, d, 'index.html'))) pagine.push(fascia + '/' + d); }
-pagine.push('../abili-a-proteggere'); for (const d of fs.readdirSync(path.join(SITO, 'abili-a-proteggere'))) if (d !== 'index.html') pagine.push('../abili-a-proteggere/' + d);
+pagine.push('../abili-a-proteggere'); for (const d of fs.readdirSync(path.join(SITO, 'abili-a-proteggere'))) if (fs.existsSync(path.join(SITO, 'abili-a-proteggere', d, 'index.html'))) pagine.push('../abili-a-proteggere/' + d);
 server.listen(0, '127.0.0.1', async () => {
   const base = 'http://127.0.0.1:' + server.address().port, browser = await chromium.launch(), coda = [...pagine]; let guasti = 0;
   const prova = async (p, largo, alto) => {

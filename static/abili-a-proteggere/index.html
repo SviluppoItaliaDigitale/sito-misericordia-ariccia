@@ -13,11 +13,13 @@
   <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
   <link rel="stylesheet" href="/giochi/comune/css/custom.css">
   <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="scene.css">
   <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
 </head>
-<body class="mis-abili mis-abili-indice" style="--copertina:url(/giochi/sfondi/parco.jpg)">
+<body style="--copertina:url(/abili-a-proteggere/img/scena.jpg)" class="mis-abili abili abili-indice-pagina">
   <main id="main-content" tabindex="-1">
-    <div class="app-page-hero">
+    <div class="app-page-hero abili-hero">
+      <img class="abili-scena" src="img/scena.jpg" alt="" width="1600" height="900">
       <div class="container">
         <nav aria-label="Percorso">
           <ol class="breadcrumb mb-2">
@@ -27,375 +29,305 @@
           </ol>
         </nav>
         <h1>Abili a Proteggere</h1>
-        <p class="lead">Attività educative per persone con difficoltà</p>
+        <p class="lead">Attività semplici per imparare che cosa fare in emergenza</p>
+        <a class="abili-primo" href="chiama-112/index.html"><i class="bi bi-play-fill" aria-hidden="true"></i> Comincia da qui: chiama il 112</a>
       </div>
     </div>
     <div class="container py-5">
-      <div class="row justify-content-center mb-4">
-        <div class="col-lg-8">
-          <div class="alert alert-info border-0" style="background: #e8f0fe; border-left: 4px solid #003F85 !important;" role="note">
-            <p class="mb-1"><strong><i class="bi bi-heart-fill me-1" aria-hidden="true"></i> A chi sono rivolte queste attività</strong></p>
-            <p class="mb-0">Queste attività sono <strong>ispirate al programma nazionale <a href="https://www.abiliaproteggere.net/" target="_blank" rel="noopener noreferrer">Abili a proteggere</a></strong> del Dipartimento della Protezione Civile e sono state sviluppate autonomamente dalla Protezione Civile di Genzano di Roma, che le condivide con la Misericordia di Ariccia. Sono pensate per <strong>persone con difficoltà cognitive o motorie</strong>, <strong>anziani</strong>, <strong>bambini fragili</strong> e chiunque abbia bisogno di strumenti semplici e accessibili per imparare i comportamenti corretti in caso di emergenza.</p>
-          </div>
-          <p class="text-muted text-center" style="font-size: 0.9rem;">Pulsanti grandi, testi chiari, nessun limite di tempo. Ogni attività può essere svolta con l'aiuto di un familiare, un insegnante o un operatore.</p>
-        </div>
-      </div>
+      <p class="abili-promessa">Pulsanti grandi, testi chiari, nessun limite di tempo.</p>
             <nav class="abili-indice" aria-label="Vai a un gruppo di attività">
-        <a href="#abili-aiuto">🆘 Chiedere aiuto</a>
-        <a href="#abili-sicuro">🏠 Mettersi al sicuro</a>
-        <a href="#abili-prepararsi">🎒 Prepararsi prima</a>
-        <a href="#abili-pericoli">⚠️ Riconoscere i pericoli</a>
-        <a href="#abili-calma">😌 Calma ed emozioni</a>
-        <a href="#abili-imparare">🧭 Imparare e orientarsi</a>
+        <a href="#abili-aiuto"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/aiuto.png" alt="" width="500" height="500"><span>Chiedere aiuto</span></a>
+        <a href="#abili-sicuro"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/casa.png" alt="" width="500" height="500"><span>Mettersi al sicuro</span></a>
+        <a href="#abili-prepararsi"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/zaino.png" alt="" width="500" height="500"><span>Prepararsi prima</span></a>
+        <a href="#abili-pericoli"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/pericolo.png" alt="" width="500" height="500"><span>Riconoscere i pericoli</span></a>
+        <a href="#abili-calma"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/calma.png" alt="" width="500" height="500"><span>Calma ed emozioni</span></a>
+        <a href="#abili-imparare"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/mappa.png" alt="" width="500" height="500"><span>Imparare e orientarsi</span></a>
       </nav>
-      <h2 class="abili-categoria" id="abili-aiuto">🆘 Chiedere aiuto</h2>
+      <h2 class="abili-categoria" id="abili-aiuto">Chiedere aiuto</h2>
       <div class="row g-4 justify-content-center">
-<div class="col-md-4">
-          <a href="chiama-112/index.html" class="app-card">
-            <div class="app-card-icon icon-red">
-              <i class="bi bi-telephone-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="chiama-112/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="chiama-112/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/telefonare.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Chiama il 112</h3>
             <p>Impara a fare una telefonata di emergenza con un telefono simulato e una guida passo dopo passo.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="chi-mi-aiuta/index.html" class="app-card">
-            <div class="app-card-icon icon-purple">
-              <i class="bi bi-people-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="chi-mi-aiuta/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="chi-mi-aiuta/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/vigile-fuoco.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Chi Mi Aiuta?</h3>
             <p>Scopri chi chiamare in ogni emergenza: vigili del fuoco, ambulanza o protezione civile?</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="scheda-emergenza/index.html" class="app-card">
-            <div class="app-card-icon icon-teal">
-              <i class="bi bi-card-text" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="scheda-emergenza/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="scheda-emergenza/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/carta-identita.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>La Mia Scheda</h3>
             <p>Crea la tua scheda di emergenza personale con nome, indirizzo e numeri importanti. Puoi stamparla!</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="indirizzo-veloce/index.html" class="app-card">
-            <div class="app-card-icon icon-blue">
-              <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="indirizzo-veloce/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="indirizzo-veloce/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/mappa.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>L'Indirizzo Veloce</h3>
             <p>Saper dire dove sei al 112: via, numero, città. Esercitati con cinque situazioni diverse.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="fischietto-sos/index.html" class="app-card">
-            <div class="app-card-icon icon-red">
-              <i class="bi bi-megaphone-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="fischietto-sos/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="fischietto-sos/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/fischietto.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Il Fischietto SOS</h3>
             <p>Sei fischi in un minuto: "aiuto, sono qui!". Il segnale per farsi trovare quando ti perdi.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="toc-toc-chi-e/index.html" class="app-card">
-            <div class="app-card-icon icon-purple">
-              <i class="bi bi-door-closed-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="toc-toc-chi-e/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="toc-toc-chi-e/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/aprire-porta.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Toc Toc — Chi è?</h3>
             <p>Controllare chi è prima di aprire la porta. Dopo un'emergenza, occhio ai raggiri.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="miei-vicini/index.html" class="app-card">
-            <div class="app-card-icon icon-teal">
-              <i class="bi bi-people-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="miei-vicini/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="miei-vicini/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/famiglia.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>I Miei Vicini</h3>
             <p>Chi chiamare per primo: vicino di casa, parente, custode o 112? Imparare la rete di prossimità.</p>
           </a>
         </div>
       </div>
-      <h2 class="abili-categoria" id="abili-sicuro">🏠 Mettersi al sicuro</h2>
+      <h2 class="abili-categoria" id="abili-sicuro">Mettersi al sicuro</h2>
       <div class="row g-4 justify-content-center">
-<div class="col-md-4">
-          <a href="dove-mi-riparo/index.html" class="app-card">
-            <div class="app-card-icon icon-blue">
-              <i class="bi bi-house-door-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="dove-mi-riparo/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="dove-mi-riparo/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/nascondersi-tavolo.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Dove Mi Riparo?</h3>
             <p>Tocca il posto sicuro dove ripararti durante un terremoto, un temporale o un incendio.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="al-sicuro-a-casa/index.html" class="app-card">
-            <div class="app-card-icon icon-green">
-              <i class="bi bi-house-check-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="al-sicuro-a-casa/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="al-sicuro-a-casa/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/casa.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Al Sicuro a Casa</h3>
             <p>Riconosci cosa è sicuro e cosa è pericoloso dentro casa. Una domanda alla volta, con spiegazioni chiare.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="posto-sicuro/index.html" class="app-card">
-            <div class="app-card-icon icon-green">
-              <i class="bi bi-shield-check" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="posto-sicuro/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="posto-sicuro/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/proteggere-testa.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Il Mio Posto Sicuro</h3>
             <p>Trova il punto sicuro in ogni stanza durante un terremoto. Camera, cucina, bagno, scale, cortile.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="trova-uscita/index.html" class="app-card">
-            <div class="app-card-icon icon-blue">
-              <i class="bi bi-door-open-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="trova-uscita/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="trova-uscita/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/uscire.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Trova l'Uscita</h3>
             <p>Riconosci la via di fuga giusta in casa, a scuola, al supermercato, sull'autobus. Cartelli verdi e porte sicure.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="punto-di-ritrovo/index.html" class="app-card">
-            <div class="app-card-icon icon-green">
-              <i class="bi bi-pin-map-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="punto-di-ritrovo/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="punto-di-ritrovo/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/piazza.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Il Punto di Ritrovo</h3>
             <p>Dove ritrovarsi con la famiglia se ci si separa. Scegliere bene oggi, ritrovarsi prima domani.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="ascensore-no/index.html" class="app-card">
-            <div class="app-card-icon icon-red">
-              <i class="bi bi-x-octagon-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="ascensore-no/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="ascensore-no/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/scendere-scale.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>L'Ascensore NO!</h3>
             <p>Quando l'ascensore è vietato: incendio, terremoto, blackout, fuga di gas. La regola universale.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="casa-al-buio/index.html" class="app-card">
-            <div class="app-card-icon icon-purple">
-              <i class="bi bi-lightbulb-off-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="casa-al-buio/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="casa-al-buio/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/torcia.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Casa al Buio</h3>
             <p>Quando va via la luce: torcia sì, candela no. Cosa fare con frigo, telefono, ascensore e riscaldamento.</p>
           </a>
         </div>
       </div>
-      <h2 class="abili-categoria" id="abili-prepararsi">🎒 Prepararsi prima</h2>
+      <h2 class="abili-categoria" id="abili-prepararsi">Prepararsi prima</h2>
       <div class="row g-4 justify-content-center">
-<div class="col-md-4">
-          <a href="zaino-facile/index.html" class="app-card">
-            <div class="app-card-icon icon-green">
-              <i class="bi bi-backpack2-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="zaino-facile/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="zaino-facile/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/zaino.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Lo Zaino Facile</h3>
             <p>Scegli gli oggetti giusti per lo zaino di emergenza. Pochi oggetti, pulsanti grandi e nessuna fretta.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="cassetta-soccorso/index.html" class="app-card">
-            <div class="app-card-icon icon-red">
-              <i class="bi bi-heart-pulse-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="cassetta-soccorso/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="cassetta-soccorso/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/farmaci.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Cassetta di Soccorso</h3>
             <p>Cosa mettere dentro la cassetta del primo soccorso: cerotti, garze, disinfettante. Sì o no?</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="vestiti-giusti/index.html" class="app-card">
-            <div class="app-card-icon icon-purple">
-              <i class="bi bi-cloud-sun-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="vestiti-giusti/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="vestiti-giusti/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/vestiti.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Vestiti Giusti</h3>
             <p>Scegli cosa mettere in base al tempo o alla situazione: pioggia, neve, sole forte, fumo.</p>
           </a>
         </div>
       </div>
-      <h2 class="abili-categoria" id="abili-pericoli">⚠️ Riconoscere i pericoli</h2>
+      <h2 class="abili-categoria" id="abili-pericoli">Riconoscere i pericoli</h2>
       <div class="row g-4 justify-content-center">
-<div class="col-md-4">
-          <a href="cartelli-amici/index.html" class="app-card">
-            <div class="app-card-icon icon-blue">
-              <i class="bi bi-sign-turn-right-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="cartelli-amici/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="cartelli-amici/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/cartello.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Cartelli Amici</h3>
             <p>Riconosci il cartello giusto per ogni situazione: uscita, pericolo, pronto soccorso, punto di raccolta.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="semaforo-facile/index.html" class="app-card">
-            <div class="app-card-icon icon-orange">
-              <i class="bi bi-stoplights-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="semaforo-facile/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="semaforo-facile/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/attenzione.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Semaforo della Sicurezza</h3>
             <p>Scegli il colore di allerta giusto: verde, giallo, arancione o rosso. Impara a leggere i livelli di rischio.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="suoni-sicurezza/index.html" class="app-card">
-            <div class="app-card-icon icon-orange">
-              <i class="bi bi-volume-up-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="suoni-sicurezza/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="suoni-sicurezza/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/sirena.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Suoni della Sicurezza</h3>
             <p>Ascolta i suoni e scegli cosa fare: ogni situazione ha un comportamento corretto da imparare.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="acqua-o-fuoco/index.html" class="app-card">
-            <div class="app-card-icon icon-red">
-              <i class="bi bi-droplet-half" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="acqua-o-fuoco/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="acqua-o-fuoco/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/fuoco.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Acqua o Fuoco?</h3>
             <p>Distingui i comportamenti corretti tra alluvione e incendio. Stesse azioni, regole diverse: imparale bene.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="casa-che-trema/index.html" class="app-card">
-            <div class="app-card-icon icon-red">
-              <i class="bi bi-activity" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="casa-che-trema/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="casa-che-trema/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/terremoto.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Casa che Trema</h3>
             <p>Cosa fare durante un terremoto in cucina, a letto, a scuola o in ascensore. Cinque scenari per imparare.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="acqua-sale/index.html" class="app-card">
-            <div class="app-card-icon icon-blue">
-              <i class="bi bi-water" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="acqua-sale/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="acqua-sale/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/alluvione.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>L'Acqua Sale!</h3>
             <p>Cosa fare quando arriva l'acqua per strada o in casa: salire ai piani alti, mai in cantina o sottopasso.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="nuvole-cattive/index.html" class="app-card">
-            <div class="app-card-icon icon-orange">
-              <i class="bi bi-cloud-lightning-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="nuvole-cattive/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="nuvole-cattive/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/temporale.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Nuvole Cattive</h3>
             <p>Riconoscere il cielo che porta temporale forte. Rientrare prima che inizi è la cosa più importante.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="caldo-o-freddo/index.html" class="app-card">
-            <div class="app-card-icon icon-orange">
-              <i class="bi bi-thermometer-half" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="caldo-o-freddo/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="caldo-o-freddo/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/caldo.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Caldo o Freddo?</h3>
             <p>Cosa bere, come vestirsi, come aiutare anziani durante caldo forte e gelo intenso.</p>
           </a>
         </div>
       </div>
-      <h2 class="abili-categoria" id="abili-calma">😌 Calma ed emozioni</h2>
+      <h2 class="abili-categoria" id="abili-calma">Calma ed emozioni</h2>
       <div class="row g-4 justify-content-center">
-<div class="col-md-4">
-          <a href="respiro-calmo/index.html" class="app-card">
-            <div class="app-card-icon icon-teal">
-              <i class="bi bi-wind" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="respiro-calmo/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="respiro-calmo/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/calma.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Respiro Calmo</h3>
             <p>Esercizio di respirazione guidato: segui il cerchio che si allarga e si restringe per calmarti.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="stop-penso-agisco/index.html" class="app-card">
-            <div class="app-card-icon icon-orange">
-              <i class="bi bi-3-circle-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="stop-penso-agisco/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="stop-penso-agisco/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/stop.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Stop, Penso, Agisco</h3>
             <p>Tre passi per affrontare ogni emergenza. Mettili in ordine: prima fermati, poi pensa, poi fai la cosa giusta.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="mie-emozioni/index.html" class="app-card">
-            <div class="app-card-icon icon-orange">
-              <i class="bi bi-heart-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="mie-emozioni/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="mie-emozioni/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/tranquillo.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Le Mie Emozioni</h3>
             <p>Riconosci paura, agitazione, confusione e impara cosa fare per ritrovare la calma. Per chi sente molto.</p>
           </a>
         </div>
       </div>
-      <h2 class="abili-categoria" id="abili-imparare">🧭 Imparare e orientarsi</h2>
+      <h2 class="abili-categoria" id="abili-imparare">Imparare e orientarsi</h2>
       <div class="row g-4 justify-content-center">
-<div class="col-md-4">
-          <a href="memoria-sicurezza/index.html" class="app-card">
-            <div class="app-card-icon icon-purple">
-              <i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="memoria-sicurezza/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="memoria-sicurezza/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/vedere.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Memoria della Sicurezza</h3>
             <p>Gioco di memoria con 6 coppie: abbina ogni oggetto utile (torcia, estintore, cerotto…) alla sua situazione.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="giorno-notte/index.html" class="app-card">
-            <div class="app-card-icon icon-blue">
-              <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="giorno-notte/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="giorno-notte/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/lampada.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Giorno e Notte</h3>
             <p>Cosa cambia in emergenza al buio: torcia, telefono, punti fissi. Anche di notte si fa tutto bene.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="trovare-il-nord/index.html" class="app-card">
-            <div class="app-card-icon icon-blue">
-              <i class="bi bi-compass-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="trovare-il-nord/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="trovare-il-nord/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/bussola.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Trovare il Nord</h3>
             <p>Orientarsi con sole, ombre e riferimenti del paesaggio: quando ti perdi, sai dire dove sei.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="animale-e-io/index.html" class="app-card">
-            <div class="app-card-icon icon-teal">
-              <i class="bi bi-heart" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="animale-e-io/index.html" class="app-card abili-scheda">
+            <span class="abili-figura"><img class="abili-anteprima" src="animale-e-io/img/anteprima.jpg" alt="" width="560" height="315" loading="lazy" decoding="async"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/cane.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Animale e Io</h3>
             <p>Cane, gatto, canarino: cosa portare e come comportarsi in emergenza. Mai lasciarli indietro.</p>
           </a>
         </div>
       </div>
-      <h2 class="abili-categoria" id="abili-schede-caa">📄 Schede con i simboli (CAA)</h2>
+      <h2 class="abili-categoria" id="abili-schede-caa">Schede con i simboli (CAA)</h2>
       <p style="text-align:center;max-width:760px;margin:0 auto 1.5rem;">Schede da scaricare e stampare: spiegano con i simboli cosa fare in caso di emergenza. Promosse dalla Protezione Civile con Abili a Proteggere. Pittogrammi ARASAAC (CC BY-NC-SA).</p>
       <div class="row g-4 justify-content-center">
-<div class="col-md-4">
-          <a href="https://www.protezionecivilegenzano.it/manuali/schede-caa/scheda-caa-terremoto.pdf" class="app-card">
-            <div class="app-card-icon icon-orange">
-              <i class="bi bi-file-earmark-pdf-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="https://www.protezionecivilegenzano.it/manuali/schede-caa/scheda-caa-terremoto.pdf" class="app-card abili-scheda abili-foglio">
+            <span class="abili-figura"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/terremoto.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Terremoto</h3>
             <p>Cosa fare in caso di terremoto, spiegato con i simboli. PDF da scaricare.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="https://www.protezionecivilegenzano.it/manuali/schede-caa/scheda-caa-alluvione.pdf" class="app-card">
-            <div class="app-card-icon icon-blue">
-              <i class="bi bi-file-earmark-pdf-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="https://www.protezionecivilegenzano.it/manuali/schede-caa/scheda-caa-alluvione.pdf" class="app-card abili-scheda abili-foglio">
+            <span class="abili-figura"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/alluvione.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Alluvione</h3>
             <p>Cosa fare in caso di alluvione, spiegato con i simboli. PDF da scaricare.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="https://www.protezionecivilegenzano.it/manuali/schede-caa/scheda-caa-incendi-boschivi.pdf" class="app-card">
-            <div class="app-card-icon icon-green">
-              <i class="bi bi-file-earmark-pdf-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="https://www.protezionecivilegenzano.it/manuali/schede-caa/scheda-caa-incendi-boschivi.pdf" class="app-card abili-scheda abili-foglio">
+            <span class="abili-figura"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/incendio.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Incendio nel bosco</h3>
             <p>Cosa fare per gli incendi boschivi, spiegato con i simboli. PDF da scaricare.</p>
           </a>
         </div>
-<div class="col-md-4">
-          <a href="/strumenti/tabelle-comunicazione/" class="app-card">
-            <div class="app-card-icon icon-blue">
-              <i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>
-            </div>
+<div class="col-sm-6 col-lg-4">
+          <a href="/strumenti/tabelle-comunicazione/" class="app-card abili-scheda abili-foglio">
+            <span class="abili-figura"><img class="abili-simbolo" src="/giochi/comune/pittogrammi/arasaac/ascoltare.png" alt="" loading="lazy" decoding="async" width="500" height="500"></span>
             <h3>Tabelle di comunicazione</h3>
             <p>Simboli da indicare per comunicare un bisogno o cosa succede. Da usare sullo schermo o da stampare.</p>
           </a>
         </div>
       </div>
+      <div class="row justify-content-center mt-5">
+        <div class="col-lg-8">
+          <div class="alert alert-info border-0" style="background: #e8f0fe; border-left: 4px solid #003F85 !important;" role="note">
+            <p class="mb-1"><strong><i class="bi bi-heart-fill me-1" aria-hidden="true"></i> A chi sono rivolte queste attività</strong></p>
+            <p class="mb-0">Queste attività sono <strong>ispirate al programma nazionale <a href="https://www.abiliaproteggere.net/" target="_blank" rel="noopener noreferrer">Abili a proteggere</a></strong> del Dipartimento della Protezione Civile e sono state sviluppate autonomamente dalla Protezione Civile di Genzano di Roma, che le condivide con la Misericordia di Ariccia. Sono pensate per <strong>persone con difficoltà cognitive o motorie</strong>, <strong>anziani</strong>, <strong>bambini fragili</strong> e chiunque abbia bisogno di strumenti semplici e accessibili per imparare i comportamenti corretti in caso di emergenza.</p>
+          </div>
+          <p class="text-center">Ogni attività può essere svolta con l'aiuto di un familiare, un insegnante o un operatore.</p>
+        </div>
+      </div>
       <div class="app-disclaimer mt-5">
-        <strong><i class="bi bi-info-circle me-1" aria-hidden="true"></i> Per famiglie, operatori e insegnanti:</strong> queste attività sono un'iniziativa autonoma della Protezione Civile di Genzano di Roma e della Misericordia di Ariccia, ispirata al programma nazionale "Abili a proteggere" del Dipartimento della Protezione Civile. Sono adatte a persone con disabilità cognitive o motorie, anziani e bambini fragili. Non ci sono limiti di tempo, i pulsanti sono grandi e i testi semplici. Si consiglia di svolgere le attività con l'accompagnamento di un adulto di riferimento.
+        <strong><i class="bi bi-info-circle me-1" aria-hidden="true"></i> Per famiglie, operatori e insegnanti:</strong> queste attività sono un'iniziativa autonoma della Protezione Civile di Genzano di Roma e della Misericordia di Ariccia, ispirata al programma nazionale "Abili a proteggere" del Dipartimento della Protezione Civile. Sono adatte a persone con disabilità cognitive o motorie, anziani e bambini fragili. Non ci sono limiti di tempo, i pulsanti sono grandi e i testi semplici. Si consiglia di svolgere le attività con l'accompagnamento di un adulto di riferimento. I simboli sono pittogrammi di Sergio Palao, origine <a href="https://arasaac.org" target="_blank" rel="noopener noreferrer">ARASAAC</a>, proprietà del Governo di Aragona, licenza CC BY-NC-SA 4.0.
       </div>
     </div>
   </main>

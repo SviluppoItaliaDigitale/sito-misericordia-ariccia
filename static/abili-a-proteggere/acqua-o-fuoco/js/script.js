@@ -113,7 +113,7 @@
       var corrBtn = document.querySelector('.ans-btn[data-key="' + action.correct + '"]');
       if (corrBtn) corrBtn.classList.add('correct');
       fb.className = 'feedback-box feedback-wrong';
-      fb.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>' + action.feedback;
+      fb.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>La risposta giusta è un\'altra. ' + action.feedback.replace(/^(Bravo|Giusto)!\s*/, '');
     }
     show(fb);
 
