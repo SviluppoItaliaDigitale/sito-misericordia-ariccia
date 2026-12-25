@@ -120,7 +120,7 @@ oggetti:
     nome: "Fodero per le forbici da soccorso"
     testo: "Tiene le forbici tagliabende alla cintura, con le punte protette. In fondo è aperto, così si pulisce e si asciuga."
     misura: "51 × 29 × 78 mm"
-    note: ["Per forbici che, chiuse, hanno le lame larghe fino a 32 mm e spesse fino a 10 mm. All'imbocco lo spazio è 44 × 13 mm: misura le tue prima di stampare.", "Clip per cinture alte fino a 45 mm e spesse fino a 4 mm. Con un urto forte può rompersi. Prova che le forbici non escano da sole piegandoti e correndo."]
+    note: ["Per forbici che, chiuse, hanno le lame larghe fino a 32 mm e spesse fino a 10 mm. All'imbocco lo spazio è 44 × 13 mm e verso le punte si stringe, così le forbici stanno più ferme: misura le tue prima di stampare. Lo spazio interno segue un fodero già usato in corsia, di josh3D (printables.com/model/29932).", "Clip per cinture alte fino a 45 mm e spesse da 3 a 4 mm: il dentino lascia 2,8 mm e tiene la cintura; per toglierla solleva la clip con un dito. Con un urto forte può rompersi. Prova che le forbici non escano da sole piegandoti e correndo."]
   - id: "portarotoli-cerotti"
     tipo: "rotoli"
     firma: "retro"

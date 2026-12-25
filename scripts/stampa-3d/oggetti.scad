@@ -100,18 +100,26 @@ module sangue() {
 }
 
 // 16. Fodero da cintura per le forbici da soccorso. Si stampa capovolto, con la bocca sul piano.
+// Rivisto il 25/12/2026: l'interno si stringe fino a 10,6 mm, come il canale di 9,5-10 mm di un fodero da tasca già usato in
+// corsia (josh3D, printables.com/model/29932, misurato sul file); dietro c'è una faccia dritta, perché la parete inclinata
+// lasciava al dentino 4,8 mm, più di una cintura; la clip è più spessa, perché piega di traverso agli strati.
 module ovale(l, s, r = 3) offset(r) square([l - 2 * r, s - 2 * r], center = true);
 module forbici() {
-    H = 78; T = 2.4;
+    H = 78; T = 2.4; DIETRO = 15 / 2 + T;
     difference() {
-        hull() { linear_extrude(1) ovale(46 + 2 * T, 15 + 2 * T, 3 + T); translate([0, 0, H - 1]) linear_extrude(1) ovale(34 + 2 * T, 12 + 2 * T, 3 + T); }
-        hull() { translate([0, 0, -1]) linear_extrude(1) ovale(46, 15); translate([0, 0, H + 0.1]) linear_extrude(1) ovale(34, 12); }
+        union() {
+            hull() { linear_extrude(1) ovale(46 + 2 * T, 15 + 2 * T, 3 + T); translate([0, 0, H - 1]) linear_extrude(1) ovale(34 + 2 * T, 10.6 + 2 * T, 3 + T); }
+            translate([-13, 0, 0]) cube([26, DIETRO, H]);
+        }
+        hull() { translate([0, 0, -1]) linear_extrude(1) ovale(46, 15); translate([0, 0, H + 0.1]) linear_extrude(1) ovale(34, 10.6); }
     }
-    // clip per la cintura: nasce dalla bocca, passa dietro e finisce con un dentino
+    // clip per la cintura: nasce dalla bocca, passa dietro e finisce con un dentino. Posto per la cintura 5 mm, passaggio 2,8
+    C = DIETRO + 5;
     translate([-13, 0, 0]) rotate([90, 0, 90]) linear_extrude(26) {
-        translate([8.6, 0]) square([10.6, 5]);
-        translate([15.6, 0]) square([3.6, 60]);
-        polygon([[15.7, 60], [15.7, 50], [13.6, 53], [13.6, 56]]);
+        translate([DIETRO - 1, 0]) square([C + 4.4 - DIETRO + 1, 5]);
+        translate([C, 0]) square([4.4, 60]);
+        polygon([[C + 0.1, 60], [C + 0.1, 49.9], [C - 2.2, 52.2], [C - 2.2, 55.5]]);
+        polygon([[C + 0.1, 4.9], [C + 0.1, 6.2], [C - 1.2, 4.9]]);      // raccordo alla radice
     }
 }
 
