@@ -24,6 +24,8 @@
         <button type="button" class="s3-foto" disabled><img src="{{ $img | relURL }}" alt="{{ $o.nome }}" width="960" height="720" loading="lazy" decoding="async"><span>Guarda in 3D<span class="visually-hidden">: {{ $o.nome }}</span></span></button>
         <div class="s3-vista" hidden><div class="s3-tela"></div><div class="s3-comandi" role="group" aria-label="Gira l'oggetto"></div></div>
         <p class="s3-stato visually-hidden" role="status"></p>
+        <button type="button" class="s3-uso" hidden>Guarda come si usa<span class="visually-hidden">: {{ $o.nome }}</span></button>
+        <p class="s3-uso-nota" role="status"></p>
         <h3>{{ $o.nome }}</h3>
         <p>{{ $o.testo }}</p>
         {{ with $o.voci }}<p class="s3-scelta" hidden><label for="s-{{ $o.id }}">{{ $o.scelta }}</label><select id="s-{{ $o.id }}">{{ range $i, $f := $file }}<option value="{{ .url | relURL }}" data-righe="{{ delimit (index $o.voci $i) "|" }}">{{ .nome }}</option>{{ end }}</select></p>{{ end }}
