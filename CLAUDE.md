@@ -201,7 +201,7 @@ menu), feed `/podcast/index.xml`, issue automatica se il magazzino si svuota
 
 ## Giochi in parallelo con la Protezione Civile (dal 24/12/2026)
 
-I giochi in `/giochi/infanzia/`, `/primaria/` e `/ragazzi/` si modificano solo in `sito-pc-genzano`: `gemello-pc.yml` li importa ogni due ore con gli adattamenti di `scripts/gemello-pc/` (`personalizzazioni.json`, testata, piede), li prova e li pubblica; se si ferma apre una issue. Mai a mano nei file elencati in `ELENCO.txt`. Guida: `scripts/gemello-pc/LEGGIMI.md`.
+I giochi in `/giochi/infanzia/`, `/primaria/` e `/ragazzi/` si modificano solo in `sito-pc-genzano`: `gemello-pc.yml` li importa ogni due ore con gli adattamenti di `scripts/gemello-pc/` (`personalizzazioni.json`, testata, piede), li prova e li pubblica; se si ferma apre una issue. Mai a mano nei file elencati in `ELENCO.txt`. Dal 25/12/2026 arrivano così anche `/abili-a-proteggere/` (32 attività semplici) e le tabelle con i simboli di `/strumenti/tabelle-comunicazione/`. Guida: `scripts/gemello-pc/LEGGIMI.md`.
 
 ## Kit in parallelo con la Protezione Civile (dal 25/12/2026)
 

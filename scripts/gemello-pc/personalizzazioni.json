@@ -280,6 +280,71 @@
     "re:\\n\\s*'<button type=\"button\" class=\"a11y-toggle\" data-pref=\"hideAssistantFab\"[^\\n]*",
     ""
    ]
+  ],
+  "abili-a-proteggere/index.html": [
+   [
+    "dal nostro Gruppo Comunale Volontari di Genzano di Roma",
+    "dalla Protezione Civile di Genzano di Roma, che le condivide con la Misericordia di Ariccia"
+   ],
+   [
+    "un'iniziativa autonoma del nostro Gruppo Comunale, ispirata",
+    "un'iniziativa autonoma della Protezione Civile di Genzano di Roma e della Misericordia di Ariccia, ispirata"
+   ]
+  ],
+  "abili-a-proteggere/scheda-emergenza/index.html": [
+   [
+    "Protezione Civile — Gruppo Comunale Volontari — Genzano di Roma",
+    "Misericordia di Ariccia — misericordia-ariccia.it"
+   ]
+  ],
+  "abili-a-proteggere/indirizzo-veloce/js/script.js": [
+   [
+    "e \"Genzano di Roma\"",
+    "e \"Ariccia\""
+   ],
+   [
+    "\"Via Italia 12, Genzano di Roma\"",
+    "\"Via Italia 12, Ariccia\""
+   ],
+   [
+    "numero Y a Genzano",
+    "numero Y ad Ariccia"
+   ]
+  ],
+  "abili-a-proteggere/caldo-o-freddo/js/script.js": [
+   [
+    "Sei a Genzano, è gennaio",
+    "È gennaio"
+   ]
+  ],
+  "abili-a-proteggere/trovare-il-nord/js/script.js": [
+   [
+    "campagna fuori Genzano",
+    "campagna fuori Ariccia"
+   ]
+  ],
+  "abili-a-proteggere/punto-di-ritrovo/js/script.js": [
+   [
+    "il punto di ritrovo: piazza Tommaso Frasconi a Genzano.",
+    "il punto di ritrovo: la piazza grande del paese."
+   ]
+  ],
+  "abili-a-proteggere/casa-che-trema/index.html": [
+   [
+    "Genzano è in zona sismica 2: prepararsi è importante.",
+    "Prepararsi prima è importante."
+   ]
   ]
+ },
+ "sfondi_abili": {
+  "_nota": "sfondo di static/giochi/sfondi per l'indice e per ogni gruppo di Abili a Proteggere",
+  "indice": "parco.jpg",
+  "abili-aiuto": "piazza.jpg",
+  "abili-sicuro": "casa.jpg",
+  "abili-prepararsi": "camera.jpg",
+  "abili-pericoli": "strada.jpg",
+  "abili-calma": "giardino.jpg",
+  "abili-imparare": "lago.jpg",
+  "abili-schede-caa": "scuola.jpg"
  }
 }

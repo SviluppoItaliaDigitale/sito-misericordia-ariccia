@@ -1,7 +1,7 @@
 ---
 title: "Strumenti"
 titoloSeo: "Strumenti gratuiti: metronomo RCP, orientamento ai servizi, checklist e frasario | Misericordia di Ariccia"
-description: "Piccoli strumenti gratuiti da usare sul telefono o da stampare: metronomo per esercitarsi nella RCP, a chi rivolgersi, checklist per il trasporto e per gli eventi, frasario in 7 lingue."
+description: "Piccoli strumenti gratuiti da usare sul telefono o da stampare: metronomo per esercitarsi nella RCP, a chi rivolgersi, checklist per il trasporto e per gli eventi, frasario in 7 lingue, tabelle per comunicare con i simboli."
 url: "/strumenti/"
 date: 2026-12-06
 italianoSemplice: |

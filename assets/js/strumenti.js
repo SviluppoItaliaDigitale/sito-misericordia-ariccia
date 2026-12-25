@@ -48,6 +48,32 @@
     grande.querySelector("[data-chiudi]").addEventListener("click", chiudi);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !grande.hidden) chiudi(); });
   }
+  /* Tabelle di comunicazione: il simbolo toccato a tutto schermo. */
+  var caa = document.querySelector("[data-caa]");
+  if (caa) {
+    var cg = caa.querySelector("[data-caa-grande]"), cc = cg.querySelector("[data-caa-chiudi]"), da = null;
+    caa.querySelectorAll(".caa-voce").forEach(function (v) {
+      var b = document.createElement("button");
+      b.type = "button";
+      while (v.firstChild) b.appendChild(v.firstChild);
+      v.appendChild(b);
+      b.addEventListener("click", function () {
+        da = b;
+        cg.querySelector("[data-caa-img]").src = b.querySelector("img").src;
+        cg.querySelector("[data-caa-parola]").textContent = b.querySelector("span").textContent;
+        cg.hidden = false;
+        document.body.classList.add("frasario-aperto");
+        cc.focus();
+      });
+    });
+    var via = function () {
+      cg.hidden = true;
+      document.body.classList.remove("frasario-aperto");
+      if (da) da.focus();
+    };
+    cc.addEventListener("click", via);
+    cg.addEventListener("keydown", function (e) { if (e.key === "Escape") via(); else if (e.key === "Tab") { e.preventDefault(); cc.focus(); } });
+  }
   /* T02 Metronomo RCP: battito con Web Audio (oscillatore breve), lampeggio e conteggio da 1 a 30. */
   var me = document.querySelector("[data-metronomo]");
   if (me) {

@@ -1,6 +1,6 @@
 name: "Giochi: aggiornamenti dalla Protezione Civile"
 
-# I giochi per le scuole nascono sul sito della Protezione Civile di Genzano: ogni due ore si guarda se sono cambiati
+# I giochi per le scuole, le attività di Abili a Proteggere e le tabelle con i simboli nascono sul sito della Protezione Civile di Genzano: ogni due ore si guarda se qualcosa è cambiato
 # e, se sì, si importano con gli adattamenti della Misericordia (scripts/gemello-pc/), si provano nel browser e si pubblicano.
 # Se qualcosa non va non si pubblica nulla e si apre la issue qui sotto, che si chiude da sola al rientro.
 on:
@@ -29,17 +29,17 @@ jobs:
       - name: Prende l'originale
         run: |
           git clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/SviluppoItaliaDigitale/sito-pc-genzano /tmp/pc
-          git -C /tmp/pc sparse-checkout set static/giochi static/app-shared static/pittogrammi static/vendor/bootstrap-icons static/vendor/bootstrap-italia themes/flavour-pcgenzano/static content
+          git -C /tmp/pc sparse-checkout set static/giochi static/abili-a-proteggere static/app-shared static/pittogrammi static/vendor/bootstrap-icons static/vendor/bootstrap-italia themes/flavour-pcgenzano/static content
       - name: Importa con gli adattamenti
         id: importa
         run: |
           python3 scripts/gemello-pc/importa.py --integri
           python3 scripts/gemello-pc/importa.py /tmp/pc
-          [ -n "$(git status --porcelain static/giochi scripts/gemello-pc)" ] && echo "novita=si" >> "$GITHUB_OUTPUT" || echo "Nessuna novità."
+          [ -n "$(git status --porcelain static/giochi static/abili-a-proteggere data/tabelle_caa.json scripts/gemello-pc)" ] && echo "novita=si" >> "$GITHUB_OUTPUT" || echo "Nessuna novità."
       - name: Prova nel browser
         if: steps.importa.outputs.novita == 'si'
         run: |
-          for f in $(git ls-files -mo --exclude-standard static/giochi | grep '\.js$' | grep -v vendor); do [ ! -f "$f" ] || grep -q '^import ' "$f" || node --check "$f"; done
+          for f in $(git ls-files -mo --exclude-standard static/giochi static/abili-a-proteggere | grep '\.js$' | grep -v vendor); do [ ! -f "$f" ] || grep -q '^import ' "$f" || node --check "$f"; done
           CGO_ENABLED=0 go install github.com/gohugoio/hugo@v0.154.5
           "$(go env GOPATH)/bin/hugo" --minify --quiet -d /tmp/sito
           mkdir -p /tmp/pw && (cd /tmp/pw && npm init -y >/dev/null && npm install --silent playwright@1.56.0 && npx playwright install --with-deps chromium)
@@ -49,7 +49,7 @@ jobs:
         run: |
           git config user.name "Alessandro Cuollo"
           git config user.email "65465537+SviluppoItaliaDigitale@users.noreply.github.com"
-          git add static/giochi scripts/gemello-pc/ELENCO.txt
+          git add static/giochi static/abili-a-proteggere data/tabelle_caa.json scripts/gemello-pc/ELENCO.txt
           git commit -m "Giochi: aggiornamento dal sito della Protezione Civile di Genzano"
           git pull --rebase origin main
           git push origin HEAD:main

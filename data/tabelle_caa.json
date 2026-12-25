@@ -1,0 +1,159 @@
+[
+ {
+  "titolo": "Ho bisogno di",
+  "voci": [
+   {
+    "parola": "Acqua",
+    "img": "/giochi/comune/pittogrammi/arasaac/acqua.png"
+   },
+   {
+    "parola": "Cibo",
+    "img": "/giochi/comune/pittogrammi/arasaac/cibo.png"
+   },
+   {
+    "parola": "Medicine",
+    "img": "/giochi/comune/pittogrammi/arasaac/farmaci.png"
+   },
+   {
+    "parola": "Coperta",
+    "img": "/giochi/comune/pittogrammi/arasaac/coperta.png"
+   },
+   {
+    "parola": "Vestiti",
+    "img": "/giochi/comune/pittogrammi/arasaac/vestiti.png"
+   },
+   {
+    "parola": "Luce",
+    "img": "/giochi/comune/pittogrammi/arasaac/torcia.png"
+   },
+   {
+    "parola": "Lavarmi",
+    "img": "/giochi/comune/pittogrammi/arasaac/lavarsi-mani.png"
+   }
+  ]
+ },
+ {
+  "titolo": "Dire sì, no, aiuto",
+  "voci": [
+   {
+    "parola": "Sì",
+    "img": "/giochi/comune/pittogrammi/arasaac/si.png"
+   },
+   {
+    "parola": "No",
+    "img": "/giochi/comune/pittogrammi/arasaac/no.png"
+   },
+   {
+    "parola": "Aiuto",
+    "img": "/giochi/comune/pittogrammi/arasaac/aiuto.png"
+   },
+   {
+    "parola": "Aspetta",
+    "img": "/giochi/comune/pittogrammi/arasaac/aspettare.png"
+   },
+   {
+    "parola": "Fermo",
+    "img": "/giochi/comune/pittogrammi/arasaac/stop.png"
+   }
+  ]
+ },
+ {
+  "titolo": "Cosa sta succedendo",
+  "voci": [
+   {
+    "parola": "Terremoto",
+    "img": "/giochi/comune/pittogrammi/arasaac/terremoto.png"
+   },
+   {
+    "parola": "Fuoco",
+    "img": "/giochi/comune/pittogrammi/arasaac/incendio.png"
+   },
+   {
+    "parola": "Acqua alta",
+    "img": "/giochi/comune/pittogrammi/arasaac/alluvione.png"
+   },
+   {
+    "parola": "Temporale",
+    "img": "/giochi/comune/pittogrammi/arasaac/temporale.png"
+   },
+   {
+    "parola": "Vento forte",
+    "img": "/giochi/comune/pittogrammi/arasaac/vento.png"
+   },
+   {
+    "parola": "Neve",
+    "img": "/giochi/comune/pittogrammi/arasaac/neve.png"
+   },
+   {
+    "parola": "Gas",
+    "img": "/giochi/comune/pittogrammi/arasaac/fuga-gas.png"
+   }
+  ]
+ },
+ {
+  "titolo": "Chi mi aiuta",
+  "voci": [
+   {
+    "parola": "Chiamo il 112",
+    "img": "/giochi/comune/pittogrammi/arasaac/112.png"
+   },
+   {
+    "parola": "Vigili del fuoco",
+    "img": "/giochi/comune/pittogrammi/arasaac/vigile-fuoco.png"
+   },
+   {
+    "parola": "Ambulanza",
+    "img": "/giochi/comune/pittogrammi/arasaac/ambulanza.png"
+   },
+   {
+    "parola": "Medico",
+    "img": "/giochi/comune/pittogrammi/arasaac/medico.png"
+   },
+   {
+    "parola": "Polizia e carabinieri",
+    "img": "/giochi/comune/pittogrammi/arasaac/poliziotto.png"
+   },
+   {
+    "parola": "Volontario",
+    "img": "/giochi/comune/pittogrammi/arasaac/volontario.png"
+   }
+  ]
+ },
+ {
+  "titolo": "Cosa faccio",
+  "voci": [
+   {
+    "parola": "Proteggo la testa",
+    "img": "/giochi/comune/pittogrammi/arasaac/proteggere-testa.png"
+   },
+   {
+    "parola": "Sotto il tavolo",
+    "img": "/giochi/comune/pittogrammi/arasaac/nascondersi-tavolo.png"
+   },
+   {
+    "parola": "Scappo",
+    "img": "/giochi/comune/pittogrammi/arasaac/scappare.png"
+   },
+   {
+    "parola": "Esco",
+    "img": "/giochi/comune/pittogrammi/arasaac/uscire.png"
+   },
+   {
+    "parola": "Chiudo il gas",
+    "img": "/giochi/comune/pittogrammi/arasaac/chiudere-gas.png"
+   },
+   {
+    "parola": "Prendo lo zaino",
+    "img": "/giochi/comune/pittogrammi/arasaac/zaino.png"
+   },
+   {
+    "parola": "Resto in casa",
+    "img": "/giochi/comune/pittogrammi/arasaac/casa.png"
+   },
+   {
+    "parola": "Fischietto",
+    "img": "/giochi/comune/pittogrammi/arasaac/fischietto.png"
+   }
+  ]
+ }
+]
