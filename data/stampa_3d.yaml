@@ -185,22 +185,22 @@ oggetti:
     tipo: "carrello"
     firma: "retro"
     nome_facoltativo: true
-    misura_grande: "124 × 30 × 4,4 mm"
+    misura_grande: "130 × 30 × 4,4 mm"
     gruppo: "casa"
     nome: "Chiave per il carrello della spesa"
     scritte_z: 3.4
     voci: [["La spesa"], ["Banco", "Alimentare"]]
     scelta: "Scritta"
     testo: "Sta sul mazzo delle chiavi e si infila nel carrello al posto della moneta da 1 euro. Utile anche a chi fa la spesa per il Banco Alimentare."
-    misura: "108 × 26 × 4,4 mm"
-    note: ["La linguetta ha la punta tonda, larga 23,25 mm e spessa 2,2 mm, come una moneta da 1 euro (23,25 × 2,33 mm, Banca centrale europea). Vicino al manico si ispessisce in rampa per 4,5 mm. Le serrature dei carrelli non sono tutte uguali: in qualcuna può entrare a fatica o non sbloccare. Non forzarla.", "Se la serratura trattiene la chiave, lasciala lì come una moneta e riprendila quando riagganci il carrello.", "Foro di 6 mm: serve un anello per chiavi."]
+    misura: "114 × 26 × 4,4 mm"
+    note: ["La linguetta è un disco da 24 mm, spesso 2,3 mm, con un collo da 10 mm: sta fra la moneta da 50 centesimi (24,25 mm) e quella da 1 euro (23,25 mm, Banca centrale europea). Misure ricontrollate su un modello stampato e usato da più di 300 persone («Shopping Cart Coin Key» di Platypus1987, printables.com/model/408121); il disegno è nostro.", "Le serrature dei carrelli non sono tutte uguali: in qualcuna può entrare a fatica o non sbloccare. Spingila diritta e non fare leva: il collo è stretto e, piegandolo, si può rompere.", "Se la serratura trattiene la chiave, lasciala lì come una moneta e riprendila quando riagganci il carrello.", "Foro di 6 mm: serve un anello per chiavi."]
   - id: "alza-linguetta"
     tipo: "linguette"
     gruppo: "casa"
     nome: "Alza-linguetta"
     testo: "Si infila sotto l'anello di una lattina o di una scatoletta e lo solleva facendo leva, senza usare le unghie."
-    misura: "125 × 11 × 16 mm"
-    note: ["La punta è spessa 1,3 mm e cresce a 2 mm in 4 mm: prova che entri sotto l'anello, senza forzare.", "Tocca solo l'anello, non il cibo. Si lava a mano con acqua tiepida.", "Attenzione al bordo tagliente del coperchio."]
+    misura: "125 × 11 × 20 mm"
+    note: ["La punta è larga 20 mm e spessa 1 mm, come in un modello per lattine già stampato e usato («OpenEDS» su printables.com/model/1011264). Prova che entri sotto l'anello, senza forzare.", "Tocca solo l'anello, non il cibo. Si lava a mano con acqua tiepida.", "Attenzione al bordo tagliente del coperchio."]
   - id: "fermabastone"
     tipo: "bastone"
     firma: "retro"
