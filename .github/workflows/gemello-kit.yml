@@ -1,0 +1,87 @@
+name: "Kit: aggiornamenti dalla Protezione Civile"
+
+# I kit per le emergenze nascono sul sito della Protezione Civile di Genzano, dove una routine li cura ogni settimana.
+# Ogni due ore si guarda se sono cambiati: le novità si fondono con le correzioni fatte qui (scripts/kit/aggiorna_da_pc.py),
+# si provano (stampa vera, sedi, sito) e si pubblicano. Un foglio che non passa o una riga cambiata in tutti e due i siti
+# apre la issue qui sotto, che si chiude da sola al rientro.
+on:
+  schedule:
+    - cron: "43 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: gemello-pc
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      TITOLO: "Kit: aggiornamento dalla Protezione Civile non riuscito"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false  # il permesso di scrivere serve solo ai passi che pubblicano e avvisano
+      - name: Prende l'originale
+        run: |
+          git clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/SviluppoItaliaDigitale/sito-pc-genzano /tmp/pc
+          git -C /tmp/pc sparse-checkout set static/formazione content/formazione
+          # serve anche la versione dell'ultimo allineamento, per la fusione a tre vie
+          git -C /tmp/pc fetch --quiet --depth 1 --filter=blob:none origin "$(cat scripts/kit/ALLINEATO.txt)"
+          git -C /tmp/pc checkout --quiet FETCH_HEAD
+          git -C /tmp/pc checkout --quiet main
+      - name: Fonde le novità
+        id: fondi
+        run: |
+          esito=0; python3 scripts/kit/aggiorna_da_pc.py /tmp/pc || esito=$?
+          [ "$esito" = 0 ] || [ "$esito" = 2 ] || exit "$esito"
+          echo "esito=$esito" >> "$GITHUB_OUTPUT"
+          [ -n "$(git status --porcelain static/kit content/kit)" ] && echo "novita=si" >> "$GITHUB_OUTPUT" || echo "Nessuna novità."
+      - name: Prova stampa e sito
+        if: steps.fondi.outputs.novita == 'si'
+        run: |
+          pip install --quiet playwright==1.56.0 pypdfium2==5.13.0 numpy==2.5.3 pillow==12.3.0 PyYAML==6.0.3
+          python3 -m playwright install --with-deps chromium
+          python3 scripts/controlli/controlla_fogli_kit.py
+          python3 scripts/controlli/prova_sede_legale.py
+          CGO_ENABLED=0 go install github.com/gohugoio/hugo@v0.154.5
+          "$(go env GOPATH)/bin/hugo" --minify --quiet -d /tmp/sito
+          python3 scripts/controlli/controlla_sito.py /tmp/sito
+      - name: Pubblica
+        if: steps.fondi.outputs.novita == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git config user.name "Alessandro Cuollo"
+          git config user.email "65465537+SviluppoItaliaDigitale@users.noreply.github.com"
+          git add static/kit content/kit scripts/kit/ALLINEATO.txt
+          git commit -m "Kit: aggiornamento dal sito della Protezione Civile di Genzano"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main
+      - name: Righe da fondere a mano
+        if: steps.fondi.outputs.esito == '2'
+        run: |
+          echo "::error::Alcune schede sono cambiate in tutti e due i siti: vedi il passo «Fonde le novità»"
+          exit 1
+      - name: Avvisa se non riesce, chiude al rientro
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(gh issue list --state open --label fonte-rotta --json number,title --jq ".[] | select(.title == env.TITOLO) | .number" | head -1)
+          RUN="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ "${{ job.status }}" = "success" ]; then
+            [ -z "$N" ] || gh issue close "$N" --comment "Rientrato: $RUN"
+          elif [ -z "$N" ]; then
+            gh issue create --title "$TITOLO" --label automazione --label fonte-rotta --body "Una o più schede dei kit non si sono aggiornate da sole. Dettagli: $RUN
+
+          Che cosa fare: \`scripts/kit/LEGGIMI.md\`, § «Aggiornamenti dalla Protezione Civile»."
+          fi

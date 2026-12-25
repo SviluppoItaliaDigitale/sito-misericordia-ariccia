@@ -20,7 +20,7 @@ In emergenza non tutte le persone hanno gli stessi bisogni. Alcuni cittadini pos
 Questa pagina raccoglie i nostri kit per le emergenze e aiuta a scegliere in fretta il materiale più adatto. Sono schede gratuite da stampare, adattate dai Kit Calamità della Protezione Civile di Genzano di Roma.
 
 <div class="alert alert-warning" role="note">
-<p class="mb-0"><i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>Questi materiali sono strumenti pratici di preparazione. Non sostituiscono indicazioni mediche, sanitarie, sociali, scolastiche, assistenziali o le procedure delle autorità competenti.</p>
+<p class="mb-0">Questi materiali sono strumenti pratici di preparazione. Non sostituiscono indicazioni mediche, sanitarie, sociali, scolastiche, assistenziali o le procedure delle autorità competenti.</p>
 </div>
 
 ## Quale kit scegliere
@@ -114,7 +114,7 @@ Non tentare spostamenti rischiosi o improvvisati se la persona non può muoversi
 
 ## Vedi anche
 
-- [Piano di emergenza familiare](https://www.protezionecivilegenzano.it/piano-familiare/) (Protezione Civile di Genzano di Roma) — organizzare contatti, ritrovo e bisogni familiari
+- [Piano di emergenza familiare](https://www.protezionecivilegenzano.it/piano-familiare/#compila-il-tuo-piano) (Protezione Civile di Genzano di Roma) — organizzare contatti, ritrovo e bisogni familiari, con le azioni e i kit adatti alle esigenze particolari di ciascuno
 - [Cosa fare in caso di emergenza](https://www.protezionecivilegenzano.it/formazione/cosa-fare-in-caso-di/) — comportamenti per scenario
 - [Numeri utili](/numeri-utili/) — 112 e recapiti essenziali
 - [Chiamare il 112](/dossier/chiamare-il-112/) — come parlare con l'operatore
