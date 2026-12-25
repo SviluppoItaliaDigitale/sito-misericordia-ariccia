@@ -84,6 +84,8 @@ export function creaVista(contenitore) {
     perno.remove(scenetta.gruppo);
     scenetta.libera();
     scenetta = null;
+    mesh.rotation.x = perno.rotation.x;      // l'orientamento torna all'oggetto: la scena si può rivedere
+    mesh.position.set(0, 0, 0);
     perno.rotation.x = 0;
     mira.set(0, 0, 0);
   };
