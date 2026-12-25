@@ -193,14 +193,14 @@ oggetti:
     scelta: "Scritta"
     testo: "Sta sul mazzo delle chiavi e si infila nel carrello al posto della moneta da 1 euro. Utile anche a chi fa la spesa per il Banco Alimentare."
     misura: "108 × 26 × 4,4 mm"
-    note: ["La linguetta ha la punta tonda, larga 23,25 mm e spessa 2,2 mm, come una moneta da 1 euro (23,25 × 2,33 mm, Banca centrale europea). Le serrature dei carrelli non sono tutte uguali: in qualcuna può entrare a fatica o non sbloccare. Non forzarla.", "Se la serratura trattiene la chiave, lasciala lì come una moneta e riprendila quando riagganci il carrello.", "Foro di 6 mm: serve un anello per chiavi."]
+    note: ["La linguetta ha la punta tonda, larga 23,25 mm e spessa 2,2 mm, come una moneta da 1 euro (23,25 × 2,33 mm, Banca centrale europea). Vicino al manico si ispessisce in rampa per 4,5 mm. Le serrature dei carrelli non sono tutte uguali: in qualcuna può entrare a fatica o non sbloccare. Non forzarla.", "Se la serratura trattiene la chiave, lasciala lì come una moneta e riprendila quando riagganci il carrello.", "Foro di 6 mm: serve un anello per chiavi."]
   - id: "alza-linguetta"
     tipo: "linguette"
     gruppo: "casa"
     nome: "Alza-linguetta"
     testo: "Si infila sotto l'anello di una lattina o di una scatoletta e lo solleva facendo leva, senza usare le unghie."
     misura: "125 × 11 × 16 mm"
-    note: ["Tocca solo l'anello, non il cibo. Si lava a mano con acqua tiepida.", "Attenzione al bordo tagliente del coperchio."]
+    note: ["La punta è spessa 1,3 mm e cresce a 2 mm in 4 mm: prova che entri sotto l'anello, senza forzare.", "Tocca solo l'anello, non il cibo. Si lava a mano con acqua tiepida.", "Attenzione al bordo tagliente del coperchio."]
   - id: "fermabastone"
     tipo: "bastone"
     firma: "retro"

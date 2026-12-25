@@ -1,7 +1,7 @@
 /* Vista 3D degli oggetti di /stampa-3d/. Disegna solo mentre l'oggetto si muove; una scena sola per pagina.
    Usata anche da scripts/stampa-3d/anteprime.cjs per le immagini del catalogo. */
 import * as T from '/giochi/motore-castelli/vendor/three.module.min.js';
-import { creaScena, frase } from './uso3d.js';
+import { creaScena, creaMisure, frase } from './uso3d.js';
 import { SCENE } from './uso3d-scene.js';
 
 export async function leggiStl(url) {
@@ -24,7 +24,9 @@ export function creaVista(contenitore) {
   contenitore.append(tela.domElement);
   const scena = new T.Scene(), camera = new T.PerspectiveCamera(28, 4 / 3, 1, 5000), perno = new T.Group();
   scena.background = new T.Color('#e4f0fb');
-  scena.add(perno, new T.HemisphereLight(0xffffff, 0xb9d2ea, 1.7));
+  const riflesso = new T.DirectionalLight(0xbfdcff, 1.1);      // luce fredda da dietro: stacca i bordi dal fondo
+  riflesso.position.set(80, 40, -90);
+  scena.add(perno, riflesso, new T.HemisphereLight(0xffffff, 0xb9d2ea, 1.6));
   const sole = new T.DirectionalLight(0xffffff, 2.6);
   sole.castShadow = true;
   sole.shadow.mapSize.set(1024, 1024);
@@ -34,7 +36,7 @@ export function creaVista(contenitore) {
   piano.rotation.x = -Math.PI / 2;
   piano.receiveShadow = true;
   scena.add(piano);
-  let raggio = 100, giro = 0.45, alto = 0.5, mesh = null, chiesto = 0, scenetta = null, passo = 0;
+  let raggio = 100, giro = 0.45, alto = 0.5, mesh = null, chiesto = 0, scenetta = null, passo = 0, quote = null, regia = false, fermo = null;
   const mira = new T.Vector3(), centro = new T.Vector3();
   const disegna = () => {
     chiesto = 0;
@@ -61,11 +63,13 @@ export function creaVista(contenitore) {
   tela.domElement.addEventListener('pointerdown', e => { da = [e.clientX, e.clientY]; tela.domElement.setPointerCapture(e.pointerId); });
   tela.domElement.addEventListener('pointermove', e => {
     if (!da) return;
+    regia = false;
     gira(-(e.clientX - da[0]) * 0.01, (e.clientY - da[1]) * 0.01);
     da = [e.clientX, e.clientY];
   });
   ['pointerup', 'pointercancel'].forEach(t => tela.domElement.addEventListener(t, () => { da = null; }));
   function gira(x, y) {
+    regia = false;
     giro += x;
     alto = Math.max(-1.35, Math.min(1.35, alto + y));
     ridisegna();
@@ -85,6 +89,7 @@ export function creaVista(contenitore) {
     scenetta.libera();
     scenetta = null;
     mesh.rotation.x = perno.rotation.x;      // l'orientamento torna all'oggetto: la scena si può rivedere
+    mesh.rotation.y = mesh.rotation.z = 0;
     mesh.position.set(0, 0, 0);
     perno.rotation.x = 0;
     mira.set(0, 0, 0);
@@ -93,6 +98,7 @@ export function creaVista(contenitore) {
   function uso(def, dici) {
     if (!mesh) return;
     fermaUso();
+    togliQuote();
     scenetta = creaScena(T, def);
     const inclina = mesh.rotation.x;
     mesh.rotation.x = 0;                     // gira tutto il perno: oggetto e scena insieme
@@ -100,20 +106,26 @@ export function creaVista(contenitore) {
     scenetta.gruppo.position.copy(centro).negate();
     perno.add(scenetta.gruppo);
     mira.set(...def.mira).sub(centro).applyAxisAngle(new T.Vector3(1, 0, 0), inclina);
-    const [x, y, z] = def.da, metti = t => {
-      mesh.position.fromArray(scenetta.applica(t));
+    const p = new T.Vector3(...(def.perno || [0, 0, 0])).sub(centro), r = Math.PI / 180;   // l'oggetto gira attorno al perno
+    const [x, y, z] = def.da, base = Math.atan2(x, z), largo = def.largo * 0.5 / Math.tan(14 * r) / camera.aspect / 1.95 * 1.1;
+    const metti = t => {
+      const m = scenetta.applica(t);
+      mesh.rotation.set(m[3] * r, m[4] * r, m[5] * r);
+      mesh.position.copy(p).applyEuler(mesh.rotation).negate().add(p).add(new T.Vector3(m[0], m[1], m[2]));
+      if (regia) { giro = base + 0.4 - 0.55 * t; raggio = largo * (1.12 - 0.12 * t); }   // la telecamera gira piano e si avvicina
       dici(frase(def, t));
       ridisegna();
     };
-    giro = Math.atan2(x, z); alto = Math.asin(y / Math.hypot(x, y, z));
-    raggio = def.largo * 0.5 / Math.tan(14 * Math.PI / 180) / camera.aspect / 1.95 * 1.1;
+    giro = base; alto = Math.asin(y / Math.hypot(x, y, z));
+    raggio = largo;
+    regia = true;
     luci();
     const fine = () => { metti(1); dici(def.frasi.map(f => f[1]).join(' ')); };
     if (pocoMoto()) { fine(); return; }
     const t0 = performance.now();
     const avanti = ora => {
       if (pocoMoto()) { fine(); return; }     // movimento fermato a metà: si va alla fine
-      const t = Math.max(0, Math.min(1, (ora - t0) / 6500));
+      const t = Math.max(0, Math.min(1, (ora - t0) / (def.durata || 7000)));
       metti(t);
       if (t < 1) passo = requestAnimationFrame(avanti);
     };
@@ -121,10 +133,39 @@ export function creaVista(contenitore) {
     passo = requestAnimationFrame(avanti);
   }
 
+  function togliQuote() {
+    if (!quote) return;
+    quote.userData.libera();
+    scena.remove(quote);
+    quote = null;
+    [giro, alto, raggio] = fermo;
+    ridisegna();
+  }
+  /* Accende o spegne le misure di ingombro attorno all'oggetto; restituisce la frase da leggere, vuota se le toglie. */
+  function misure() {
+    if (!mesh) return '';
+    if (quote) { togliQuote(); return ''; }
+    fermaUso();
+    cancelAnimationFrame(passo);
+    fermo = [0.45, alto, new T.Box3().setFromObject(mesh).getSize(new T.Vector3()).length()];
+    const dritta = mesh.rotation.x;
+    if (Math.abs(dritta) < 1) mesh.rotation.x = 0;          // le targhette si misurano diritte
+    mesh.updateMatrixWorld();
+    quote = creaMisure(T, new T.Box3().setFromObject(mesh, true), fermo[2] * 2.9, 'Montserrat, Arial, sans-serif', '#003F85');
+    mesh.rotation.x = dritta;
+    if (Math.abs(dritta) < 1) quote.rotation.x = dritta;
+    scena.add(quote);
+    giro = 0.32; alto = 0.25; raggio = fermo[2] * 1.45;
+    ridisegna();
+    return 'Ingombro: ' + quote.userData.testo + '.';
+  }
+
   return {
-    gira, uso,
+    gira, uso, misure,
     mostra(v, scritteZ, verso) {   // verso: 'su' = in piedi, 'giu' = si stampa capovolto
+      const nuovo = !mesh;
       fermaUso();
+      togliQuote();
       if (mesh) { perno.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); }
       const blu = new T.Color('#0b56ad'), giallo = new T.Color('#fceb0c'), colori = new Float32Array(v.length);
       for (let i = 0; i < v.length; i += 9) {
@@ -149,8 +190,20 @@ export function creaVista(contenitore) {
       luci();
       giro = 0.45; alto = scritteZ ? 0.18 : 0.5;
       misura();
+      if (nuovo && !pocoMoto()) {        // entra con mezzo giro, una volta sola; se si tocca, si ferma
+        const t0 = performance.now(), arrivo = giro;
+        regia = true;
+        const entra = ora => {
+          if (!regia || scenetta || quote) return;
+          const k = pocoMoto() ? 1 : Math.max(0, Math.min(1, (ora - t0) / 1700));
+          giro = arrivo + Math.pow(1 - k, 3) * 2.2;
+          ridisegna();
+          if (k < 1) passo = requestAnimationFrame(entra);
+        };
+        entra(t0);
+      }
     },
-    chiudi() { fermaUso(); osserva.disconnect(); tela.dispose(); tela.domElement.remove(); },
+    chiudi() { fermaUso(); cancelAnimationFrame(passo); togliQuote(); osserva.disconnect(); tela.dispose(); tela.domElement.remove(); },
   };
 }
 
@@ -160,12 +213,12 @@ let aperta = null;
 document.querySelectorAll('.s3-scheda').forEach(scheda => {
   const foto = scheda.querySelector('.s3-foto'), scelta = scheda.querySelector('select'), scarica = scheda.querySelector('.s3-scarica');
   const stato = scheda.querySelector('.s3-stato'), z = parseFloat(scheda.dataset.scritteZ) || 0;
-  const chiudi = () => { if (aperta && aperta.scheda === scheda) { aperta.vista.chiudi(); aperta = null; } scheda.querySelector('.s3-vista').hidden = true; foto.hidden = false; if (notaUso) notaUso.textContent = ''; };
+  const chiudi = () => { if (aperta && aperta.scheda === scheda) { aperta.vista.chiudi(); aperta = null; } if (metro) metro.setAttribute('aria-pressed', 'false'); scheda.querySelector('.s3-vista').hidden = true; foto.hidden = false; if (notaUso) notaUso.textContent = ''; };
   const riga = scheda.querySelector('[data-nome]'), campo = riga && riga.querySelector('input'), aiuto = riga && riga.querySelector('.s3-aiuto');
   const spiega = aiuto && aiuto.textContent, fisso = scarica.getAttribute('href');
   const scena = SCENE[scheda.id], tastoUso = scheda.querySelector('.s3-uso'), notaUso = scheda.querySelector('.s3-uso-nota');
-  let giro = 0, blob = '', usoChiesto = false, pronta = false;
-  const faiUso = () => aperta.vista.uso(scena, f => { if (notaUso.textContent !== f) notaUso.textContent = f; });
+  let giro = 0, blob = '', usoChiesto = false, pronta = false, metro = null;
+  const faiUso = () => { metro.setAttribute('aria-pressed', 'false'); aperta.vista.uso(scena, f => { if (notaUso.textContent !== f) notaUso.textContent = f; }); };
   // geometria da mostrare: il file pronto oppure, con un nome, la targhetta fatta qui
   const prendi = async () => {
     const nome = campo ? campo.value.trim() : '';
@@ -191,6 +244,7 @@ document.querySelectorAll('.s3-scheda').forEach(scheda => {
       if (mio !== giro || aperta !== mia) return;
       mia.vista.mostra(v, z, scheda.dataset.verso);
       pronta = true;
+      metro.setAttribute('aria-pressed', 'false');
       if (usoChiesto) { usoChiesto = false; faiUso(); } else if (notaUso) notaUso.textContent = '';
       stato.textContent = 'Vista 3D pronta' + (scelta ? ': ' + scelta.selectedOptions[0].textContent + (r.nome ? ', ' + r.nome : '') : '') + '.';
     } catch (e) {
@@ -222,6 +276,15 @@ document.querySelectorAll('.s3-scheda').forEach(scheda => {
     b.addEventListener('click', () => { if (aperta) aperta.vista.gira(x, y); });
     comandi.append(b);
   });
+  metro = document.createElement('button');
+  metro.type = 'button'; metro.textContent = 'Misure'; metro.setAttribute('aria-pressed', 'false');
+  metro.addEventListener('click', () => {
+    if (!aperta || !pronta) return;
+    const f = aperta.vista.misure();
+    metro.setAttribute('aria-pressed', f ? 'true' : 'false');
+    notaUso.textContent = f;
+  });
+  comandi.append(metro);
   const x = document.createElement('button');
   x.type = 'button'; x.textContent = 'Chiudi'; x.addEventListener('click', () => { chiudi(); foto.focus(); });
   comandi.append(x);
