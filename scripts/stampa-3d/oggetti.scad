@@ -71,6 +71,9 @@ module targa_incarico() {
 module moneta(x) {
     D = 23.25;
     linear_extrude(2.2) { translate([x + 28 - D / 2, 0]) circle(d = D, $fn = 90); translate([x - 4, -D / 2]) square([32 - D / 2, D]); }
+    // raccordo alla base: 4,5 mm in obliquo fino allo spessore del manico, dove si concentra lo sforzo (25/12/2026).
+    // Restano liberi 23,5 mm, più del diametro della moneta.
+    hull() { translate([x - 4, -D / 2, 0]) cube([4, D, 3.4]); translate([x - 4, -D / 2, 0]) cube([8.5, D, 2.2]); }
 }
 // 14. Portachiavi con l'incarico
 module chiave_incarico(linguetta = false) {
@@ -230,7 +233,7 @@ module girachiave() {
 // 9. Alza-linguetta per lattine e barattoli con l'anello
 module linguette() {
     fianco(16) hull() { translate([0, 5]) circle(d = 10); translate([95, 5]) circle(d = 10); }
-    linear_extrude(16) polygon([[-3, 8], [-3, 3], [-26, -1.5], [-26, -0.5], [-18, 1.8], [-6, 10], [0, 10]]);   // punta da 1 mm
+    linear_extrude(16) polygon([[-3, 8], [-3, 3], [-26, -1.5], [-26, -0.3], [-22, 1.35], [-18, 2.9], [-6, 10], [0, 10]]);   // punta da 1,3 mm, 2 mm dopo 4 mm: regge la leva
 }
 
 // 10. Fermabastone per il tavolo: la tavoletta sta sul piano, la clip tiene il bastone dritto con la punta a terra

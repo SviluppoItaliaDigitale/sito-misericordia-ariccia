@@ -1,0 +1,116 @@
+{
+ "targhetta-incarico": {
+  "grammi": 17,
+  "minuti": 90,
+  "file": "targhetta-incarico-volontario.stl",
+  "impronta": "5880fd23b57c913f"
+ },
+ "portachiavi-incarico": {
+  "grammi": 9,
+  "minuti": 44,
+  "file": "portachiavi-incarico-volontario.stl",
+  "impronta": "6c866f5b1a4018c1"
+ },
+ "etichetta-borsa": {
+  "grammi": 16,
+  "minuti": 83,
+  "file": "etichetta-borsa-medicazioni.stl",
+  "impronta": "dcc35620e82890d5"
+ },
+ "gruppo-sanguigno": {
+  "grammi": 10,
+  "minuti": 53,
+  "file": "gruppo-sanguigno-0-rh-positivo.stl",
+  "impronta": "f29a1a9f3486c306"
+ },
+ "tessera-massaggio-cardiaco": {
+  "grammi": 13,
+  "minuti": 87,
+  "file": "tessera-massaggio-cardiaco.stl",
+  "impronta": "9c886cd5f969a554"
+ },
+ "portachiavi-112": {
+  "grammi": 7,
+  "minuti": 35,
+  "file": "portachiavi-112.stl",
+  "impronta": "bcbc1a17c9e246f7"
+ },
+ "fodero-forbici": {
+  "grammi": 34,
+  "minuti": 149,
+  "file": "fodero-forbici.stl",
+  "impronta": "28e2cf88c727ce8b"
+ },
+ "portarotoli-cerotti": {
+  "grammi": 34,
+  "minuti": 145,
+  "file": "portarotoli-cerotti.stl",
+  "impronta": "1df0b4585e1d5c2e"
+ },
+ "gancio-stetoscopio": {
+  "grammi": 32,
+  "minuti": 132,
+  "file": "gancio-stetoscopio.stl",
+  "impronta": "7c1ebe83f17e93f5"
+ },
+ "organizer-banco": {
+  "grammi": 123,
+  "minuti": 514,
+  "file": "organizer-banco.stl",
+  "impronta": "ee8bbe84e352edee"
+ },
+ "cuore-battito": {
+  "grammi": 6,
+  "minuti": 29,
+  "file": "cuore-battito.stl",
+  "impronta": "e678bac278a63806"
+ },
+ "custodia-tessera": {
+  "grammi": 17,
+  "minuti": 103,
+  "file": "custodia-tessera.stl",
+  "impronta": "403e77a4b57b2c4c"
+ },
+ "impugnatura-chiave": {
+  "grammi": 31,
+  "minuti": 118,
+  "file": "impugnatura-chiave.stl",
+  "impronta": "80339398fcb35101"
+ },
+ "impugnatura-penna": {
+  "grammi": 19,
+  "minuti": 90,
+  "file": "impugnatura-penna.stl",
+  "impronta": "99f759c86ffa7762"
+ },
+ "chiave-carrello": {
+  "grammi": 10,
+  "minuti": 54,
+  "file": "chiave-carrello-la-spesa.stl",
+  "impronta": "50de880ddb3025c1"
+ },
+ "alza-linguetta": {
+  "grammi": 23,
+  "minuti": 81,
+  "file": "alza-linguetta.stl",
+  "impronta": "465a63a3d88694af"
+ },
+ "fermabastone": {
+  "grammi": 20,
+  "minuti": 78,
+  "file": "fermabastone.stl",
+  "impronta": "d6f037a6e743d47a"
+ },
+ "leggio-telefono": {
+  "grammi": 61,
+  "minuti": 230,
+  "file": "leggio-telefono.stl",
+  "impronta": "e3a9c9852f26f8c4"
+ },
+ "fermacavo": {
+  "grammi": 9,
+  "minuti": 36,
+  "file": "fermacavo.stl",
+  "impronta": "a24d6d965bc9a331"
+ }
+}

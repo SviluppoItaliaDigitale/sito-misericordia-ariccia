@@ -32,8 +32,23 @@
         {{ if $o.nome_facoltativo }}<p class="s3-scelta" hidden data-nome="{{ $o.tipo }}" data-base="{{ printf "stampa-3d/file/%s" $o.id | relURL }}"{{ with $o.misura_grande }} data-grande="{{ . }}"{{ end }}><label for="n-{{ $o.id }}">Nome (facoltativo)</label><input id="n-{{ $o.id }}" type="text" maxlength="60" autocomplete="off" spellcheck="false" aria-describedby="a-{{ $o.id }}"><span class="s3-aiuto" id="a-{{ $o.id }}">Compare sotto {{ if eq $o.tipo "sangue" }}il gruppo{{ else if eq $o.tipo "carrello" }}la scritta{{ else }}l'incarico{{ end }}. Resta su questo dispositivo: non lo inviamo e non lo salviamo.</span></p>{{ end }}
         <a class="s3-scarica" href="{{ (index $file 0).url | relURL }}" download><span>Scarica il file STL<span class="visually-hidden">: {{ $o.nome }}</span></span></a>
         {{ if $o.voci }}<noscript><details><summary>Tutti i file</summary><ul>{{ range $file }}<li><a href="{{ .url | relURL }}" download>{{ .nome }}</a></li>{{ end }}</ul></details></noscript>{{ end }}
-        <details class="s3-dati"><summary>Misure e avvertenze</summary>
-          <ul><li>Ingombro: {{ $o.misura }}.</li>{{ range $o.note }}<li>{{ . }}</li>{{ end }}{{ with $o.scritte_z }}<li>Le scritte cominciano a {{ replace (string .) "." "," }} mm di altezza: è il punto in cui cambiare filo.</li>{{ end }}{{ with $o.firma }}<li>«Confraternita di Misericordia di Ariccia» è inciso {{ if eq . "retro" }}sotto, nella faccia che sta sul piano di stampa: si legge girando il pezzo{{ else }}sul davanti{{ end }}.</li>{{ end }}<li>Riempimento consigliato: {{ $o.riempimento | default "100%" }}.</li></ul></details>
+        {{- $prova := index site.Data.stampa_3d_prova $o.id }}{{ if not $prova }}{{ errorf "stampa_3d_prova.json: manca %s (genera.py --affetta)" $o.id }}{{ end }}
+        {{- $min := mul 5 (int (math.Round (div (float $prova.minuti) 5))) }}{{ $ore := div $min 60 }}{{ $resto := mod $min 60 }}
+        {{- $tempo := printf "circa %d minuti" $min }}{{ if $ore }}{{ $tempo = printf "circa %d %s%s" $ore (cond (eq $ore 1) "ora" "ore") (cond (gt $resto 0) (printf " e %d minuti" $resto) "") }}{{ end }}
+        <details class="s3-dati"><summary>Scheda tecnica</summary>
+          <table class="s3-tecnica"><caption class="visually-hidden">Scheda tecnica: {{ $o.nome }}</caption><tbody>
+            <tr><th scope="row">Ingombro</th><td>{{ $o.misura }}{{ with $o.misura_grande }}; {{ . }} con un nome lungo{{ end }}</td></tr>
+            <tr><th scope="row">Peso</th><td>circa {{ $prova.grammi }} g</td></tr>
+            <tr><th scope="row">Tempo di stampa</th><td>{{ $tempo }}, stimato dal programma di stampa</td></tr>
+            <tr><th scope="row">Materiale</th><td>PETG, strati da 0,2 mm, 3 pareti</td></tr>
+            <tr><th scope="row">Riempimento</th><td>{{ $o.riempimento | default "100%" }}</td></tr>
+            <tr><th scope="row">Supporti</th><td>nessuno: stampalo nella posizione del file</td></tr>
+            {{ with $o.scritte_z }}<tr><th scope="row">Cambio di filo</th><td>a {{ replace (string .) "." "," }} mm di altezza, dove cominciano le scritte</td></tr>{{ end }}
+            {{ with $o.firma }}<tr><th scope="row">Nome inciso</th><td>«Confraternita di Misericordia di Ariccia» {{ if eq . "retro" }}sotto, nella faccia che sta sul piano di stampa{{ else }}sul davanti{{ end }}</td></tr>{{ end }}
+            <tr><th scope="row">File</th><td>STL in millimetri, un pezzo solo</td></tr>
+          </tbody></table>
+          <p class="s3-da-sapere">Da sapere</p>
+          <ul>{{ range $o.note }}<li>{{ . }}</li>{{ end }}</ul></details>
         <p class="s3-prova">{{ if $o.provato }}Provato in stampa il {{ $o.provato }}.{{ else }}Controllato al computer, <strong>non ancora stampato da noi</strong>.{{ end }}</p>
       </article>
     {{ end }}

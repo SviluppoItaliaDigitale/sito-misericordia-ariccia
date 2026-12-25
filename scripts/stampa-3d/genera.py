@@ -5,11 +5,12 @@
   python3 scripts/stampa-3d/genera.py --check    senza OpenSCAD: ogni file esiste, è chiuso, è un pezzo solo,
                                                  sta sul piano, non chiede supporti, entra in un piatto 220 × 220
   python3 scripts/stampa-3d/genera.py --affetta  prepara ogni file con PrusaSlicer, come per stamparlo davvero,
-                                                 e riporta gli avvisi del programma, tempo e peso
+                                                 e riporta gli avvisi del programma, tempo e peso; senza ID li
+                                                 scrive in data/stampa_3d_prova.json, per le schede tecniche
   python3 scripts/stampa-3d/genera.py --prova-nomi   prova le targhette con il nome create dalla pagina (Playwright)
 Anteprime: node scripts/stampa-3d/anteprime.cjs. Dipendenze: numpy, trimesh, scipy, shapely, networkx, PyYAML.
 """
-import re, subprocess, sys, tempfile, unicodedata
+import hashlib, json, re, subprocess, sys, tempfile, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -20,6 +21,7 @@ from shapely.ops import unary_union
 
 RADICE = Path(__file__).resolve().parents[2]
 FILE = RADICE / "static/stampa-3d/file"
+PROVA = RADICE / "data/stampa_3d_prova.json"      # peso e tempo stimati dal programma di stampa, con l'impronta del file
 DATI = yaml.safe_load((RADICE / "data/stampa_3d.yaml").read_text(encoding="utf-8"))
 SOSPESO_MAX = 32     # mm² di faccia rivolta in basso e staccata dal piano (archi dei fori piccoli)
 PIATTO = 220
@@ -170,6 +172,10 @@ def affetta(o, dove):
         return dove.name, f"{float(cm3[1]) * 1.27:.0f} g, {ore[1] if ore else '?'}" + (f"  AVVISI: {' | '.join(avvisi)}" if avvisi else "")
 
 
+def impronta(f):
+    return hashlib.sha256(f.read_bytes()).hexdigest()[:16]
+
+
 def main():
     arg = sys.argv[1:]
     tutti = list(pezzi())
@@ -186,7 +192,14 @@ def main():
             esiti = list(e.map(lambda x: affetta(*x), uno))
         for n, x in esiti:
             print(f"  {n}: {x}")
-        return 1 if any("AVVISI" in x or "NON SI" in x for _, x in esiti) else 0
+        male = any("AVVISI" in x or "NON SI" in x for _, x in esiti)
+        if not scelti and not male:
+            prova = {}
+            for (o, d), (_, x) in zip(uno, esiti):
+                g, h, m = re.match(r"(\d+) g, (?:(\d+)h )?(\d+)m", x).groups()
+                prova.setdefault(o["id"], {"grammi": int(g), "minuti": int(h or 0) * 60 + int(m), "file": d.name, "impronta": impronta(d)})
+            PROVA.write_text(json.dumps(prova, indent=1) + "\n", encoding="utf-8")
+        return 1 if male else 0
     if "--check" not in arg:
         if CARATTERE not in subprocess.run(["fc-list", ":family"], capture_output=True, text=True).stdout:
             sys.exit(f"Manca il carattere {CARATTERE} (apt-get install fonts-liberation): OpenSCAD ne userebbe un altro senza dirlo.")
@@ -199,6 +212,12 @@ def main():
         errori += controlla(o, d)
         if not (FILE.parent / "img" / f"{o['id']}.webp").is_file() and "--check" in arg:
             errori.append(f"img/{o['id']}.webp: manca l'anteprima")
+    if "--check" in arg:          # peso e tempo delle schede tecniche valgono per i file di adesso
+        prova = json.loads(PROVA.read_text(encoding="utf-8")) if PROVA.is_file() else {}
+        for o in DATI["oggetti"]:
+            r = prova.get(o["id"])
+            if not r or not (FILE / r["file"]).is_file() or impronta(FILE / r["file"]) != r["impronta"]:
+                errori.append(f"{o['id']}: peso e tempo da rifare (genera.py --affetta)")
     print("\n".join("❌ " + x for x in dict.fromkeys(errori)) or f"✅ {len(tutti)} file di {len(DATI['oggetti'])} oggetti: chiusi, un pezzo solo, sul piano, senza supporti, misure giuste")
     return 1 if errori else 0
 
