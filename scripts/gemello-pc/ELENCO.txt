@@ -74,7 +74,7 @@ a6eb6f2e285478cf  abili-a-proteggere/fischietto-sos/js/script.js
 e7fe67c524515d21  abili-a-proteggere/giorno-notte/index.html
 2a346907aae4d3da  abili-a-proteggere/giorno-notte/js/script.js
 539239b5f11af781  abili-a-proteggere/img/scena.jpg
-ea72d18c0f582304  abili-a-proteggere/index.html
+07cc075b4908986f  abili-a-proteggere/index.html
 68bc4e94c7daff94  abili-a-proteggere/indirizzo-veloce/css/style.css
 87254950f1fbb609  abili-a-proteggere/indirizzo-veloce/img/anteprima.jpg
 d90d74832f17483a  abili-a-proteggere/indirizzo-veloce/img/scena.jpg
