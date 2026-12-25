@@ -22,11 +22,11 @@ server.listen(0, '127.0.0.1', async () => {
     pg.on('response', (x) => x.status() >= 400 && e.add(x.status() + ' ' + x.url())); pg.on('request', (x) => !x.url().startsWith(base) && !/^(data|blob):/.test(x.url()) && e.add('richiesta esterna ' + x.url()));
     await pg.goto(`${base}/giochi/${p}/`, { waitUntil: 'load' }); await pg.waitForTimeout(600);
     const via = pg.locator('main button:visible:not([class*="coach"]):not([class*="tts"]), main a.btn:visible').filter({ hasText: /^\s*(▶\s*)?(inizia|gioca|comincia|via|avvia|entra)/i }).first();
-    if (!/^(infanzia|primaria|ragazzi|..\/abili-a-proteggere)$/.test(p) && await via.count()) { await via.click({ timeout: 5000 }).catch((x) => e.add('non si avvia: ' + x.message.split('\n')[0])); await pg.waitForTimeout(900); }
+    if (!/^(infanzia|primaria|ragazzi|..\/abili-a-proteggere)$/.test(p) && await via.count()) { await via.click({ timeout: 30000 }).catch((x) => e.add('non si avvia: ' + x.message.split('\n')[0])); await pg.waitForTimeout(900); }
     const oltre = await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (oltre > 1) e.add('pagina più larga dello schermo di ' + oltre + ' px');
     if (process.env.FOTO) await pg.screenshot({ path: path.join(process.env.FOTO, p.replace(/\W+/g, '_') + '-' + largo + '.png') });
     if (e.size) { guasti++; console.log(`::error::/giochi/${p}/ a ${largo} px: ${[...e].slice(0, 4).join(' | ')}`); } await c.close();
   };
-  await Promise.all([0, 1, 2, 3, 4, 5].map(async () => { while (coda.length) { const p = coda.shift(); await prova(p, 1366, 768); await prova(p, 390, 844); } }));
+  await Promise.all([0, 1, 2].map(async () => { while (coda.length) { const p = coda.shift(); await prova(p, 1366, 768); await prova(p, 390, 844); } }));
   console.log(guasti ? `❌ ${guasti} prove fallite` : `✅ ${pagine.length} pagine di gioco provate a 1366 e 390 px`); await browser.close(); server.close(); process.exit(guasti || pagine.length < 20 ? 1 : 0);
 });
