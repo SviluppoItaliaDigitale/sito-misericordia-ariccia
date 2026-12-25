@@ -67,13 +67,16 @@ module targa_incarico() {
     translate([0, 0, S - 0.01]) linear_extrude(R) { cornice(L, H, 5); righe_incarico(0.5); scritta("MISERICORDIA DI ARICCIA", 4.1, -16.3); }
 }
 
-// 17. Linguetta della chiave per il carrello: punta tonda e misura della moneta da 1 euro (23,25 × 2,33 mm, Banca centrale europea)
+// 17. Linguetta della chiave per il carrello: disco da 24 mm, spesso 2,3, con un collo da 10 mm. Sono le misure di un modello
+// stampato e usato da più di 300 persone (Platypus1987, printables.com/model/408121); il disegno è nostro.
+// Il collo si allarga e sale fino allo spessore del manico negli ultimi 4,5 mm, dove si concentra lo sforzo.
 module moneta(x) {
-    D = 23.25;
-    linear_extrude(2.2) { translate([x + 28 - D / 2, 0]) circle(d = D, $fn = 90); translate([x - 4, -D / 2]) square([32 - D / 2, D]); }
-    // raccordo alla base: 4,5 mm in obliquo fino allo spessore del manico, dove si concentra lo sforzo (25/12/2026).
-    // Restano liberi 23,5 mm, più del diametro della moneta.
-    hull() { translate([x - 4, -D / 2, 0]) cube([4, D, 3.4]); translate([x - 4, -D / 2, 0]) cube([8.5, D, 2.2]); }
+    D = 24; S = 2.3; LUNGA = 34; COLLO = 10;
+    linear_extrude(S) offset(r = -3, $fn = 60) offset(delta = 3) {
+        translate([x + LUNGA - D / 2, 0]) circle(d = D, $fn = 90);
+        translate([x - 4, -COLLO / 2]) square([4 + LUNGA - D / 2, COLLO]);
+    }
+    hull() { translate([x - 4, -11, 0]) cube([4, 22, 3.4]); translate([x - 4, -COLLO / 2, 0]) cube([8.5, COLLO, S]); }
 }
 // 14. Portachiavi con l'incarico
 module chiave_incarico(linguetta = false) {
@@ -232,8 +235,10 @@ module girachiave() {
 
 // 9. Alza-linguetta per lattine e barattoli con l'anello
 module linguette() {
-    fianco(16) hull() { translate([0, 5]) circle(d = 10); translate([95, 5]) circle(d = 10); }
-    linear_extrude(16) polygon([[-3, 8], [-3, 3], [-26, -1.5], [-26, -0.3], [-22, 1.35], [-18, 2.9], [-6, 10], [0, 10]]);   // punta da 1,3 mm, 2 mm dopo 4 mm: regge la leva
+    // punta larga 20 mm, 1 mm in cima: come un modello stampato e usato per le lattine (OpenEDS, printables.com/model/1011264).
+    // Poi cresce in fretta (1,6 mm dopo 2,5; 2,4 dopo 6), perché qui il manico è più lungo e la leva più forte.
+    fianco(20) hull() { translate([0, 5]) circle(d = 10); translate([95, 5]) circle(d = 10); }
+    linear_extrude(20) polygon([[-3, 8], [-3, 3], [-26, -1.5], [-26, -0.5], [-23.5, 0.62], [-20, 2.1], [-6, 10], [0, 10]]);
 }
 
 // 10. Fermabastone per il tavolo: la tavoletta sta sul piano, la clip tiene il bastone dritto con la punta a terra

@@ -32,14 +32,14 @@ export const SCENE = {
   },
   // il tallone poggia sul bordo della lattina e fa da perno: abbassando il manico la punta alza l'anello
   'alza-linguetta': {
-    mira: [6, -12, 8], largo: 210, da: [0.35, 0.5, 1], durata: 7500, perno: [-5, 0, 8],
+    mira: [6, -12, 10], largo: 210, da: [0.35, 0.5, 1], durata: 7500, perno: [-5, 0, 10],
     oggetto: [[0, 70, 25, 0, 0, 0, 12], [0.08, 70, 25, 0, 0, 0, 12], [0.4, 0, 0, 0, 0, 0, 12], [0.52, 0, 0, 0, 0, 0, 12], [0.85, 0, 0, 0, 0, 0, -10]],
     cose: [
-      { f: 'cilindro', d: [31, 60], p: [-36, -36, 8], colore: '#c0392b' },
-      { f: 'anello', d: [29, 31, 6], p: [-36, -3.2, 8], colore: FERRO, lucido: 1 },
-      { f: 'cilindro', d: [29, 1], p: [-36, -6.6, 8], colore: FERRO, lucido: 1 },
-      { f: 'cilindro', d: [3, 2], p: [-41, -5.4, 8], colore: FERRO, lucido: 1 },
-      { p: [-41, -4.6, 8], tappe: [[0], [0.52], [0.85, 0, 0, 0, 0, 0, 27]], pezzi: [
+      { f: 'cilindro', d: [31, 60], p: [-36, -36, 10], colore: '#c0392b' },
+      { f: 'anello', d: [29, 31, 6], p: [-36, -3.2, 10], colore: FERRO, lucido: 1 },
+      { f: 'cilindro', d: [29, 1], p: [-36, -6.6, 10], colore: FERRO, lucido: 1 },
+      { f: 'cilindro', d: [3, 2], p: [-41, -5.4, 10], colore: FERRO, lucido: 1 },
+      { p: [-41, -4.6, 10], tappe: [[0], [0.52], [0.85, 0, 0, 0, 0, 0, 27]], pezzi: [
         { f: 'toro', d: [6.5, 1.1], p: [11.5, 0, 0], colore: '#e2e6ea', lucido: 1 }, { f: 'scatola', d: [10, 1.2, 12], p: [1, 0, 0], colore: '#e2e6ea', lucido: 1 }] },
     ],
     frasi: [[0, 'La punta sottile va sotto l\'anello.'], [0.52, 'Abbassa il manico: il bordo fa da appoggio e l\'anello si alza.'], [0.88, 'Senza usare le unghie. Attenzione al bordo tagliente del coperchio.']],
@@ -141,7 +141,7 @@ export const SCENE = {
     frasi: [[0, 'La tessera scorre dentro dal lato corto.'], [0.75, 'Due dentini la fermano. Per toglierla, spingila con il pollice.']],
   },
   'chiave-carrello': {
-    mira: [62, 0, 0], largo: 330, da: [0.3, 0.8, 1], oggetto: [[0, -45, 0, 0], [0.15, -45, 0, 0], [0.6, 28, 0, 0]],
+    mira: [62, 0, 0], largo: 330, da: [0.3, 0.8, 1], oggetto: [[0, -45, 0, 0], [0.15, -45, 0, 0], [0.6, 23, 0, 0]],
     cose: [
       { p: [92, 0, 1.1], pezzi: [
         { f: 'scatola', d: [50, 40, 12], p: [0, 0, 8], colore: '#d9364c' },
