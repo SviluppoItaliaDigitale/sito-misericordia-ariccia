@@ -41,6 +41,8 @@ PAGINE = {"/": "/", "/formazione/": "/bambini-e-scuole/", "/lim/": "/lim/", "/nu
           "/privacy/": "/privacy/", "/diventa-volontario/": "/diventa-volontario/", "/assistente/": "/strumenti/a-chi-rivolgersi/", "/contatti/": "/contatti/"}
 SEZIONI = {p.name for p in (PC / "content").iterdir() if p.is_dir()} | {p.stem for p in (PC / "content").glob("*.md")} | {"formazione", "cerca", "quizpc", "formazionepc", "abili-a-proteggere"}
 COLORI = [("#003366", "#003F85"), ("#001f42", "#002B5C"), ("#001a33", "#002B5C"), ("#002147", "#002B5C"), ("#ffbe2e", "#FCEB0C"), ("#E5A13A", "#FCEB0C"), ("#8a5300", "#a89800"), ("#f0b456", "#fff34d"), ("0,51,102", "0,63,133"), ("0, 51, 102", "0, 63, 133")]
+# La Protezione Civile ha il suo ambiente dei giochi (dal 25/12/2026); qui vale la veste di misericordia.css e veste.js.
+SOLO_PC = {"ambiente.css", "ambiente.js", "scheda.jpg"}
 TESTO = {".html", ".js", ".css", ".json", ".svg", ".md", ".txt"}
 
 
@@ -53,7 +55,7 @@ def sorgenti():
     for cartella in ("assets", "infanzia", "primaria", "ragazzi"):
         for f in sorted((PC / "static/giochi" / cartella).rglob("*")):
             rel = f.relative_to(PC / "static/giochi").as_posix()
-            if f.is_file() and not escluso(rel) and "/prove/" not in rel:
+            if f.is_file() and not escluso(rel) and "/prove/" not in rel and f.name not in SOLO_PC:
                 yield f, rel
     comuni = [(PC / "static/app-shared", "app-shared", "*"), (PC / "static/pittogrammi/iso7010", "pittogrammi/iso7010", "*"), (PC / "static/pittogrammi/arasaac", "pittogrammi/arasaac", "*"),
               (PC / "static/vendor/bootstrap-icons", "vendor/bootstrap-icons", "*"), (PC / "static/vendor/bootstrap-italia/css", "vendor/bootstrap-italia/css", "*.css"),
@@ -153,6 +155,9 @@ def converti(f, rel):
     t = re.sub(r"@@([a-z-]+\.html)@@", lambda m: js_testo(m.group(1)), t)
     extra = []
     if f.suffix == ".html":
+        t = re.sub(r'\n[ \t]*(?:<link [^>]*ambiente\.css[^>]*>|<script [^>]*ambiente\.js[^>]*></script>|<a class="amb-primo".*?</a>)', "", t)
+        if "ambiente." in t or "amb-primo" in t:
+            raise SystemExit(f"❌ {rel}: resta un pezzo dell'ambiente dei giochi della Protezione Civile")
         # niente diciture sull'origine delle immagini (Alessandro, 24/12/2026)
         t = re.sub(r'\s*<(p|figcaption) class="[^"]*didascalia[^"]*"[^>]*>\s*Immagin[ei] illustrativ[^<]*</\1>', "", t)
         # schede dei giochi non importati
