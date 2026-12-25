@@ -23,10 +23,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      GH_TOKEN: ${{ github.token }}
       TITOLO: "Kit: aggiornamento dalla Protezione Civile non riuscito"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false  # il permesso di scrivere serve solo ai passi che pubblicano e avvisano
       - name: Prende l'originale
         run: |
           git clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/SviluppoItaliaDigitale/sito-pc-genzano /tmp/pc
@@ -45,7 +46,7 @@ jobs:
       - name: Prova stampa e sito
         if: steps.fondi.outputs.novita == 'si'
         run: |
-          pip install --quiet playwright==1.56.0 pypdfium2==5.13.0 numpy pillow pyyaml
+          pip install --quiet playwright==1.56.0 pypdfium2==5.13.0 numpy==2.5.3 pillow==12.3.0 PyYAML==6.0.3
           python3 -m playwright install --with-deps chromium
           python3 scripts/controlli/controlla_fogli_kit.py
           python3 scripts/controlli/prova_sede_legale.py
@@ -54,7 +55,10 @@ jobs:
           python3 scripts/controlli/controlla_sito.py /tmp/sito
       - name: Pubblica
         if: steps.fondi.outputs.novita == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          gh auth setup-git
           git config user.name "Alessandro Cuollo"
           git config user.email "65465537+SviluppoItaliaDigitale@users.noreply.github.com"
           git add static/kit content/kit scripts/kit/ALLINEATO.txt
@@ -69,6 +73,8 @@ jobs:
           exit 1
       - name: Avvisa se non riesce, chiude al rientro
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           N=$(gh issue list --state open --label fonte-rotta --json number,title --jq ".[] | select(.title == env.TITOLO) | .number" | head -1)
           RUN="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

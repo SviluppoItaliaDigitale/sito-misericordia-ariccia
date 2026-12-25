@@ -6,6 +6,7 @@ Il commit dell'ultimo allineamento sta in ALLINEATO.txt e avanza solo senza conf
   --controlla   dice che cosa cambierebbe
   --marcatori   scrive nei file in conflitto le due versioni fra <<<<<<< e >>>>>>>, da risolvere a mano
   --segna       dopo averli risolti, segna l'allineamento"""
+import re
 import subprocess
 import sys
 import tempfile
@@ -15,6 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from importa_da_pc import REPO, importa  # noqa: E402
 
 SEGNO = Path(__file__).with_name("ALLINEATO.txt")
+AMMESSI = {".html", ".css", ".md", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".pdf", ".woff2", ".txt"}
+SCRIPT = re.compile(rb"<script|\son[a-z]+\s*=|javascript:", re.I)
 PERCORSI = ["static/formazione", "content/formazione"]
 
 
@@ -43,6 +46,12 @@ def convertiti(pc, commit, dove):
     return {f.relative_to(dest).as_posix(): f.read_bytes() for f in dest.rglob("*") if f.is_file()}
 
 
+def righe_script(t):
+    """Le righe con script o gestori, senza quella di comune/stampa.js che l'importazione mette in ogni scheda."""
+    t = t.replace(b'<script src="../comune/stampa.js" defer></script>', b"")
+    return {r.strip() for r in t.splitlines() if SCRIPT.search(r)} if b"\0" not in t else set()
+
+
 def fondi(qui, base, nuovo, dove):
     f = []
     for n, d in (("qui", qui), ("base", base), ("nuovo", nuovo)):
@@ -68,6 +77,11 @@ def main():
             if b == n:
                 continue
             f = REPO / p
+            if n is not None and (f.suffix not in AMMESSI or Path(p).name.startswith(".")
+                                  or not re.match(r"(static|content)/kit/", p) or ".." in Path(p).parts):
+                raise SystemExit(f"❌ {p}: tipo di file o posto non previsto per i kit, da guardare a mano")
+            if n is not None and sorted(righe_script(n) - righe_script(b or b"")):
+                raise SystemExit(f"❌ {p}: nell'originale c'è uno script nuovo o cambiato, da guardare a mano")
             q = f.read_bytes() if f.exists() else None
             if q == n:
                 continue
