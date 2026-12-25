@@ -1,6 +1,8 @@
 /* Vista 3D degli oggetti di /stampa-3d/. Disegna solo mentre l'oggetto si muove; una scena sola per pagina.
    Usata anche da scripts/stampa-3d/anteprime.cjs per le immagini del catalogo. */
 import * as T from '/giochi/motore-castelli/vendor/three.module.min.js';
+import { creaScena, frase } from './uso3d.js';
+import { SCENE } from './uso3d-scene.js';
 
 export async function leggiStl(url) {
   const r = await fetch(url);
@@ -32,13 +34,14 @@ export function creaVista(contenitore) {
   piano.rotation.x = -Math.PI / 2;
   piano.receiveShadow = true;
   scena.add(piano);
-  let raggio = 100, giro = 0.45, alto = 0.5, mesh = null, chiesto = 0;
+  let raggio = 100, giro = 0.45, alto = 0.5, mesh = null, chiesto = 0, scenetta = null, passo = 0;
+  const mira = new T.Vector3(), centro = new T.Vector3();
   const disegna = () => {
     chiesto = 0;
     const d = raggio * 1.95;
-    camera.position.set(Math.sin(giro) * Math.cos(alto) * d, Math.sin(alto) * d, Math.cos(giro) * Math.cos(alto) * d);
-    camera.lookAt(0, 0, 0);
-    piano.visible = alto > 0;
+    camera.position.set(Math.sin(giro) * Math.cos(alto) * d, Math.sin(alto) * d, Math.cos(giro) * Math.cos(alto) * d).add(mira);
+    camera.lookAt(mira);
+    piano.visible = alto > 0 && !scenetta;
     tela.render(scena, camera);
   };
   const ridisegna = () => { if (!chiesto) chiesto = requestAnimationFrame(disegna); };
@@ -68,9 +71,60 @@ export function creaVista(contenitore) {
     ridisegna();
   }
 
+  const luci = () => {
+    sole.position.set(-raggio, raggio * 1.6, raggio * 1.3).add(mira);
+    sole.target.position.copy(mira);
+    Object.assign(sole.shadow.camera, { left: -raggio, right: raggio, top: raggio, bottom: -raggio, near: 1, far: raggio * 5 });
+    sole.shadow.camera.updateProjectionMatrix();
+  };
+  const pocoMoto = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-no-anim');
+  const fermaUso = () => {
+    cancelAnimationFrame(passo);
+    if (!scenetta) return;
+    perno.remove(scenetta.gruppo);
+    scenetta.libera();
+    scenetta = null;
+    mesh.rotation.x = perno.rotation.x;      // l'orientamento torna all'oggetto: la scena si può rivedere
+    mesh.position.set(0, 0, 0);
+    perno.rotation.x = 0;
+    mira.set(0, 0, 0);
+  };
+  /* L'oggetto vero e ciò a cui si aggancia. Con le animazioni ridotte si vede subito la fine. */
+  function uso(def, dici) {
+    if (!mesh) return;
+    fermaUso();
+    scenetta = creaScena(T, def);
+    const inclina = mesh.rotation.x;
+    mesh.rotation.x = 0;                     // gira tutto il perno: oggetto e scena insieme
+    perno.rotation.x = inclina;
+    scenetta.gruppo.position.copy(centro).negate();
+    perno.add(scenetta.gruppo);
+    mira.set(...def.mira).sub(centro).applyAxisAngle(new T.Vector3(1, 0, 0), inclina);
+    const [x, y, z] = def.da, metti = t => {
+      mesh.position.fromArray(scenetta.applica(t));
+      dici(frase(def, t));
+      ridisegna();
+    };
+    giro = Math.atan2(x, z); alto = Math.asin(y / Math.hypot(x, y, z));
+    raggio = def.largo * 0.5 / Math.tan(14 * Math.PI / 180) / camera.aspect / 1.95 * 1.1;
+    luci();
+    const fine = () => { metti(1); dici(def.frasi.map(f => f[1]).join(' ')); };
+    if (pocoMoto()) { fine(); return; }
+    const t0 = performance.now();
+    const avanti = ora => {
+      if (pocoMoto()) { fine(); return; }     // movimento fermato a metà: si va alla fine
+      const t = Math.max(0, Math.min(1, (ora - t0) / 6500));
+      metti(t);
+      if (t < 1) passo = requestAnimationFrame(avanti);
+    };
+    metti(0);
+    passo = requestAnimationFrame(avanti);
+  }
+
   return {
-    gira,
+    gira, uso,
     mostra(v, scritteZ, verso) {   // verso: 'su' = in piedi, 'giu' = si stampa capovolto
+      fermaUso();
       if (mesh) { perno.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); }
       const blu = new T.Color('#0b56ad'), giallo = new T.Color('#fceb0c'), colori = new Float32Array(v.length);
       for (let i = 0; i < v.length; i += 9) {
@@ -81,6 +135,8 @@ export function creaVista(contenitore) {
       g.setAttribute('position', new T.BufferAttribute(v, 3));
       g.setAttribute('color', new T.BufferAttribute(colori, 3));
       g.computeVertexNormals();
+      g.computeBoundingBox();
+      g.boundingBox.getCenter(centro);
       g.center();
       mesh = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.42 }));
       mesh.castShadow = mesh.receiveShadow = true;
@@ -90,13 +146,11 @@ export function creaVista(contenitore) {
       const b = new T.Box3().setFromObject(perno);
       raggio = b.getSize(new T.Vector3()).length();
       piano.position.y = b.min.y - 1;
-      sole.position.set(-raggio, raggio * 1.6, raggio * 1.3);
-      Object.assign(sole.shadow.camera, { left: -raggio, right: raggio, top: raggio, bottom: -raggio, near: 1, far: raggio * 5 });
-      sole.shadow.camera.updateProjectionMatrix();
+      luci();
       giro = 0.45; alto = scritteZ ? 0.18 : 0.5;
       misura();
     },
-    chiudi() { osserva.disconnect(); tela.dispose(); tela.domElement.remove(); },
+    chiudi() { fermaUso(); osserva.disconnect(); tela.dispose(); tela.domElement.remove(); },
   };
 }
 
@@ -106,10 +160,12 @@ let aperta = null;
 document.querySelectorAll('.s3-scheda').forEach(scheda => {
   const foto = scheda.querySelector('.s3-foto'), scelta = scheda.querySelector('select'), scarica = scheda.querySelector('.s3-scarica');
   const stato = scheda.querySelector('.s3-stato'), z = parseFloat(scheda.dataset.scritteZ) || 0;
-  const chiudi = () => { if (aperta && aperta.scheda === scheda) { aperta.vista.chiudi(); aperta = null; } scheda.querySelector('.s3-vista').hidden = true; foto.hidden = false; };
+  const chiudi = () => { if (aperta && aperta.scheda === scheda) { aperta.vista.chiudi(); aperta = null; } scheda.querySelector('.s3-vista').hidden = true; foto.hidden = false; if (notaUso) notaUso.textContent = ''; };
   const riga = scheda.querySelector('[data-nome]'), campo = riga && riga.querySelector('input'), aiuto = riga && riga.querySelector('.s3-aiuto');
   const spiega = aiuto && aiuto.textContent, fisso = scarica.getAttribute('href');
-  let giro = 0, blob = '';
+  const scena = SCENE[scheda.id], tastoUso = scheda.querySelector('.s3-uso'), notaUso = scheda.querySelector('.s3-uso-nota');
+  let giro = 0, blob = '', usoChiesto = false, pronta = false;
+  const faiUso = () => aperta.vista.uso(scena, f => { if (notaUso.textContent !== f) notaUso.textContent = f; });
   // geometria da mostrare: il file pronto oppure, con un nome, la targhetta fatta qui
   const prendi = async () => {
     const nome = campo ? campo.value.trim() : '';
@@ -134,6 +190,8 @@ document.querySelectorAll('.s3-scheda').forEach(scheda => {
       const mia = aperta, v = r.v || await leggiStl(r.url);
       if (mio !== giro || aperta !== mia) return;
       mia.vista.mostra(v, z, scheda.dataset.verso);
+      pronta = true;
+      if (usoChiesto) { usoChiesto = false; faiUso(); } else if (notaUso) notaUso.textContent = '';
       stato.textContent = 'Vista 3D pronta' + (scelta ? ': ' + scelta.selectedOptions[0].textContent + (r.nome ? ', ' + r.nome : '') : '') + '.';
     } catch (e) {
       if (mio !== giro) return;
@@ -150,6 +208,7 @@ document.querySelectorAll('.s3-scheda').forEach(scheda => {
   };
   const apri = (fuoco = true) => {
     if (aperta) aperta.chiudi();
+    pronta = false;
     const box = scheda.querySelector('.s3-vista');
     box.hidden = false; foto.hidden = true;
     try { aperta = { scheda, chiudi, vista: creaVista(box.querySelector('.s3-tela')) }; } catch (e) { chiudi(); stato.textContent = 'Questo browser non apre la vista 3D. Puoi scaricare il file lo stesso.'; if (campo) aggiorna(); return; }
@@ -167,6 +226,14 @@ document.querySelectorAll('.s3-scheda').forEach(scheda => {
   x.type = 'button'; x.textContent = 'Chiudi'; x.addEventListener('click', () => { chiudi(); foto.focus(); });
   comandi.append(x);
   foto.disabled = false;
+  if (scena && tastoUso) {
+    tastoUso.hidden = false;
+    tastoUso.addEventListener('click', () => {
+      if (aperta && aperta.scheda === scheda && pronta) { faiUso(); return; }
+      usoChiesto = true;
+      if (!(aperta && aperta.scheda === scheda)) apri(false);
+    });
+  }
   foto.addEventListener('click', () => apri());
   if (scelta) {
     scelta.closest('.s3-scelta').hidden = false;
