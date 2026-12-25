@@ -2,12 +2,12 @@
 e4e2ec169ede083d  abili-a-proteggere/acqua-o-fuoco/img/anteprima.jpg
 77f09a0322ec3e03  abili-a-proteggere/acqua-o-fuoco/img/scena.jpg
 dd5cc2935ef77894  abili-a-proteggere/acqua-o-fuoco/index.html
-f702900e2c5c396d  abili-a-proteggere/acqua-o-fuoco/js/script.js
+b692e9341346795c  abili-a-proteggere/acqua-o-fuoco/js/script.js
 4c1c143ac44c2540  abili-a-proteggere/acqua-sale/css/style.css
 e1d1a074e56ad5ef  abili-a-proteggere/acqua-sale/img/anteprima.jpg
 10b9cd9ba860fd61  abili-a-proteggere/acqua-sale/img/scena.jpg
 6f942b6a257dd108  abili-a-proteggere/acqua-sale/index.html
-c052739f80209ba9  abili-a-proteggere/acqua-sale/js/script.js
+938fbedc1ad96a48  abili-a-proteggere/acqua-sale/js/script.js
 3c117a715139d1b2  abili-a-proteggere/al-sicuro-a-casa/css/style.css
 f3c4f2b1c1695331  abili-a-proteggere/al-sicuro-a-casa/img/anteprima.jpg
 72e1c9de27f27476  abili-a-proteggere/al-sicuro-a-casa/img/scena.jpg
@@ -74,7 +74,7 @@ a6eb6f2e285478cf  abili-a-proteggere/fischietto-sos/js/script.js
 e7fe67c524515d21  abili-a-proteggere/giorno-notte/index.html
 2a346907aae4d3da  abili-a-proteggere/giorno-notte/js/script.js
 539239b5f11af781  abili-a-proteggere/img/scena.jpg
-5ecb9239ae78aa0d  abili-a-proteggere/index.html
+ea72d18c0f582304  abili-a-proteggere/index.html
 68bc4e94c7daff94  abili-a-proteggere/indirizzo-veloce/css/style.css
 87254950f1fbb609  abili-a-proteggere/indirizzo-veloce/img/anteprima.jpg
 d90d74832f17483a  abili-a-proteggere/indirizzo-veloce/img/scena.jpg
@@ -84,7 +84,7 @@ a28cf20153367527  abili-a-proteggere/indirizzo-veloce/js/script.js
 4649761e8b1fa41a  abili-a-proteggere/memoria-sicurezza/img/anteprima.jpg
 4309cd7021fd51a8  abili-a-proteggere/memoria-sicurezza/img/scena.jpg
 cdba7f31df68e33b  abili-a-proteggere/memoria-sicurezza/index.html
-2674ad649ef88759  abili-a-proteggere/memoria-sicurezza/js/script.js
+43e8c5e2a7b02153  abili-a-proteggere/memoria-sicurezza/js/script.js
 7eda1d270e0593d0  abili-a-proteggere/mie-emozioni/css/style.css
 7c6e4427bedce4a5  abili-a-proteggere/mie-emozioni/img/anteprima.jpg
 5f38af6981bf2d18  abili-a-proteggere/mie-emozioni/img/scena.jpg
@@ -99,7 +99,7 @@ fda28b3f95fda0c4  abili-a-proteggere/miei-vicini/img/scena.jpg
 aa38eb8692b60f12  abili-a-proteggere/nuvole-cattive/img/anteprima.jpg
 28448e64e50a1af7  abili-a-proteggere/nuvole-cattive/img/scena.jpg
 2b3834b79da8581a  abili-a-proteggere/nuvole-cattive/index.html
-10d5b5025c33c943  abili-a-proteggere/nuvole-cattive/js/script.js
+2997be70dad79a7e  abili-a-proteggere/nuvole-cattive/js/script.js
 e7e5be3754a9dc5e  abili-a-proteggere/posto-sicuro/css/style.css
 77c1ee46d3d4157b  abili-a-proteggere/posto-sicuro/img/anteprima.jpg
 d3fafcd4f8d64e78  abili-a-proteggere/posto-sicuro/img/scena.jpg
@@ -115,7 +115,7 @@ fdb714fceb9ec019  abili-a-proteggere/respiro-calmo/img/anteprima.jpg
 512aaf9a4f524ad1  abili-a-proteggere/respiro-calmo/img/scena.jpg
 4fb7bedaabb4a0c9  abili-a-proteggere/respiro-calmo/index.html
 70e8c005a3d3dff5  abili-a-proteggere/respiro-calmo/js/script.js
-10fb36c1e2a67e91  abili-a-proteggere/scene.css
+10c292f15dcf66b1  abili-a-proteggere/scene.css
 1ac63815088af51b  abili-a-proteggere/scheda-emergenza/css/style.css
 32f6d900198199be  abili-a-proteggere/scheda-emergenza/img/anteprima.jpg
 ff2fdecf6e38b1eb  abili-a-proteggere/scheda-emergenza/img/scena.jpg

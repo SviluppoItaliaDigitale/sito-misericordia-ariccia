@@ -52,3 +52,4 @@
 }
 @media print { .abili-hero, .abili-indice { display: none; } }
 .abili-promessa { margin: 0 0 1.4rem; font-size: 1.35rem; font-weight: 700; text-align: center; color: #003F85; }
+.abili-fonti ul { padding-left: 1.2rem; font-size: 1.08rem; line-height: 1.6; } .abili-fonti li { margin-bottom: .5rem; }

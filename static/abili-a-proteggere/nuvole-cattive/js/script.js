@@ -34,7 +34,7 @@
         { text: 'Solo aria fresca, non importa', icon: '🍃', correct: false },
         { text: 'È normale, può restare cosi tutto il giorno', icon: '😌', correct: false }
       ],
-      feedback: 'Bravo! Vento forte improvviso è il segnale che arriva la corrente fredda del temporale. In 10-15 minuti piove e fulmina. Rientra subito.'
+      feedback: 'Bravo! Vento forte improvviso è il segnale che arriva la corrente fredda del temporale. La pioggia e i fulmini possono arrivare in pochi minuti. Rientra subito.'
     },
     {
       icon: '🌥️',
