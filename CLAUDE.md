@@ -203,6 +203,10 @@ menu), feed `/podcast/index.xml`, issue automatica se il magazzino si svuota
 
 I giochi in `/giochi/infanzia/`, `/primaria/` e `/ragazzi/` si modificano solo in `sito-pc-genzano`: `gemello-pc.yml` li importa ogni due ore con gli adattamenti di `scripts/gemello-pc/` (`personalizzazioni.json`, testata, piede), li prova e li pubblica; se si ferma apre una issue. Mai a mano nei file elencati in `ELENCO.txt`. Guida: `scripts/gemello-pc/LEGGIMI.md`.
 
+## Kit in parallelo con la Protezione Civile (dal 25/12/2026)
+
+Anche i kit (`static/kit/`, `content/kit/`) seguono `sito-pc-genzano`: `gemello-kit.yml` porta ogni due ore le novità con una fusione a tre vie che conserva le correzioni di Ariccia, prova la stampa e pubblica; se una riga è cambiata in tutti e due i siti apre una issue. Un errore di contenuto si corregge prima là. Le schede didattiche della Protezione Civile qui sono solo collegate, quindi sempre aggiornate. Guida: `scripts/kit/LEGGIMI.md`.
+
 ## Infrastruttura
 
 - **Generatore**: Hugo 0.154.5 (extended)

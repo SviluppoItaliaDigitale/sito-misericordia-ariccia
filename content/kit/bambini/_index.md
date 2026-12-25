@@ -156,7 +156,7 @@ Quando una scheda riprende un documento preciso, lo indica nel piè di pagina; l
 
 ### Riferimenti italiani
 
-- **Dipartimento della Protezione Civile (DPC)** — D.Lgs. 1/2018 (Codice della Protezione Civile), Direttiva PCM 30 aprile 2021, campagne nazionali "Io non rischio" (sismico, vulcanico, alluvione, incendio boschivo)
+- **Dipartimento della Protezione Civile (DPC)** — D.Lgs. 1/2018 (Codice della Protezione Civile), Direttiva PCM 30 aprile 2021 (indirizzi per la pianificazione di protezione civile) e campagna nazionale "Io non rischio" (terremoto, maremoto, alluvione, rischio vulcanico, incendio boschivo)
 - **Direttiva del Presidente del Consiglio dei ministri 13 giugno 2006** — criteri di massima sugli interventi psicosociali da attuare nelle catastrofi (Gazzetta Ufficiale n. 200 del 29 agosto 2006)
 - **Centro Funzionale Regionale del Lazio** — codici colore allerta meteo (verde, giallo, arancione, rosso)
 - **EENA — European Emergency Number Association** — riferimento per il Numero Unico Europeo 112
