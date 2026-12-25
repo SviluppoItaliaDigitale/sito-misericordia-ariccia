@@ -1,0 +1,45 @@
+{
+  "data": "2027-01-01",
+  "titolo": "La Parola della festa",
+  "giorno_liturgico": "Maria Santissima Madre di Dio, solennità",
+  "opera": {
+    "autore": "Bernardo Cavallino",
+    "titolo": "L'adorazione dei pastori",
+    "anno": "1650 circa",
+    "luogo": "Cleveland Museum of Art",
+    "licenza": "CC0 (pubblico dominio)",
+    "fonte": "https://clevelandart.org/art/1968.100",
+    "illustra": "Vangelo, Lc 2,16-21",
+    "scena": "Maria, con la mano sul cuore, veglia il Bambino nella mangiatoia mentre i pastori si chinano su di lui."
+  },
+  "pagine": [
+    {
+      "lettura": "Prima lettura",
+      "fonte_lettura": "Dal libro dei Numeri",
+      "riferimento": "Nm 6,24-26",
+      "versetto": "Ti benedica il Signore e ti custodisca. Il Signore faccia risplendere per te il suo volto e ti faccia grazia. Il Signore rivolga a te il suo volto e ti conceda pace.",
+      "evidenza": "Ti benedica il Signore e ti custodisca"
+    },
+    {
+      "lettura": "Seconda lettura",
+      "fonte_lettura": "Dalla lettera di san Paolo apostolo ai Galati",
+      "riferimento": "Gal 4,4",
+      "versetto": "Quando venne la pienezza del tempo, Dio mandò il suo Figlio, nato da donna.",
+      "evidenza": "Dio mandò il suo Figlio"
+    },
+    {
+      "lettura": "Vangelo",
+      "fonte_lettura": "Dal Vangelo secondo Luca",
+      "riferimento": "Lc 2,19",
+      "versetto": "Maria, da parte sua, custodiva tutte queste cose, meditandole nel suo cuore.",
+      "evidenza": "meditandole nel suo cuore"
+    }
+  ],
+  "parole_papi": {
+    "testo": "La festa del Natale porta oggi il nostro sguardo su Maria, che fu la prima a sentir battere il cuore di Cristo. Nel silenzio del suo grembo verginale, il Verbo della vita si annuncia come palpito di grazia. (…) Facendosi uomo, Egli ci fa conoscere il suo: perciò il cuore di Gesù batte per ogni uomo e ogni donna.",
+    "fonte": "Leone XIV - Angelus, 1° gennaio 2026"
+  },
+  "testo_social": "Il nuovo anno si apre con una benedizione e con lo sguardo di Maria, che custodisce nel cuore ciò che ha visto. Il Dio che si fa piccolo ci chiede di prenderci cura gli uni degli altri, a cominciare da chi è più fragile. Per noi della Misericordia è il modo di cominciare ogni giorno. Buon anno e buona festa!",
+  "preparata_da": "Alessandro Cuollo, 2026-12-25",
+  "traduzione": "CEI 2008 (chiesacattolica.it)"
+}
