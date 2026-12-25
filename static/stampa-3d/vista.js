@@ -77,6 +77,7 @@ export function creaVista(contenitore) {
     Object.assign(sole.shadow.camera, { left: -raggio, right: raggio, top: raggio, bottom: -raggio, near: 1, far: raggio * 5 });
     sole.shadow.camera.updateProjectionMatrix();
   };
+  const pocoMoto = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-no-anim');
   const fermaUso = () => {
     cancelAnimationFrame(passo);
     if (!scenetta) return;
@@ -99,15 +100,17 @@ export function creaVista(contenitore) {
     mira.set(...def.mira).sub(centro).applyAxisAngle(new T.Vector3(1, 0, 0), inclina);
     const [x, y, z] = def.da, metti = t => {
       mesh.position.fromArray(scenetta.applica(t));
-      dici(frase(def, t), t === 1);
+      dici(frase(def, t));
       ridisegna();
     };
     giro = Math.atan2(x, z); alto = Math.asin(y / Math.hypot(x, y, z));
     raggio = def.largo * 0.5 / Math.tan(14 * Math.PI / 180) / camera.aspect / 1.95 * 1.1;
     luci();
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { metti(1); dici(def.frasi.map(f => f[1]).join(' '), true); return; }
+    const fine = () => { metti(1); dici(def.frasi.map(f => f[1]).join(' ')); };
+    if (pocoMoto()) { fine(); return; }
     const t0 = performance.now();
     const avanti = ora => {
+      if (pocoMoto()) { fine(); return; }     // movimento fermato a metà: si va alla fine
       const t = Math.max(0, Math.min(1, (ora - t0) / 6500));
       metti(t);
       if (t < 1) passo = requestAnimationFrame(avanti);
