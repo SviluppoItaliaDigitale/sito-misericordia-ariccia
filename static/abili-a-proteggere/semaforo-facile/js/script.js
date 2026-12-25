@@ -16,7 +16,7 @@
       desc: 'Oggi il tempo è bello e non ci sono pericoli.',
       correct: 'verde',
       wrong: 'giallo',
-      feedback: 'Verde: non sono previsti pericoli. Puoi uscire.'
+      feedback: 'Verde: ora non si vedono pericoli. Fai sempre attenzione e ascolta gli adulti.'
     },
     {
       emoji: '\u26C5',
@@ -40,7 +40,7 @@
       desc: 'L’acqua è salita tanto e ha invaso le strade.',
       correct: 'rosso',
       wrong: 'arancione',
-      feedback: 'Rosso: grave. Sali ai piani alti e chiama il 112 se serve aiuto.'
+      feedback: 'Rosso: grave. Se sei in casa, sali ai piani alti. Non usare l’ascensore. Chiama il 112 se serve aiuto.'
     },
     {
       emoji: '\uD83C\uDF2C\uFE0F',
@@ -56,7 +56,7 @@
       desc: 'Si vedono fiamme e tanto fumo vicino al paese.',
       correct: 'rosso',
       wrong: 'giallo',
-      feedback: 'Rosso: grave. Chiudi porte e finestre e chiama il 112.'
+      feedback: 'Rosso: grave. Avvisa un adulto e chiama il 112. Allontanatevi dal fuoco e dal fumo.'
     }
   ];
 

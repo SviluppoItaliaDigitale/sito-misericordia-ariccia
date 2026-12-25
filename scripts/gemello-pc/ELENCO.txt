@@ -74,7 +74,7 @@ a6eb6f2e285478cf  abili-a-proteggere/fischietto-sos/js/script.js
 e7fe67c524515d21  abili-a-proteggere/giorno-notte/index.html
 2a346907aae4d3da  abili-a-proteggere/giorno-notte/js/script.js
 539239b5f11af781  abili-a-proteggere/img/scena.jpg
-07cc075b4908986f  abili-a-proteggere/index.html
+924a2411a287649b  abili-a-proteggere/index.html
 68bc4e94c7daff94  abili-a-proteggere/indirizzo-veloce/css/style.css
 87254950f1fbb609  abili-a-proteggere/indirizzo-veloce/img/anteprima.jpg
 d90d74832f17483a  abili-a-proteggere/indirizzo-veloce/img/scena.jpg
@@ -124,8 +124,8 @@ c2b3f3b01ed8db13  abili-a-proteggere/scheda-emergenza/index.html
 ac9932453d84471b  abili-a-proteggere/semaforo-facile/css/style.css
 d2d8e18809b1282c  abili-a-proteggere/semaforo-facile/img/anteprima.jpg
 ed52a952bd5c8f95  abili-a-proteggere/semaforo-facile/img/scena.jpg
-b5848fd60970ffda  abili-a-proteggere/semaforo-facile/index.html
-acf0a026fd7a4d19  abili-a-proteggere/semaforo-facile/js/script.js
+b025677ef11bc8f6  abili-a-proteggere/semaforo-facile/index.html
+6eb613f7771e24e4  abili-a-proteggere/semaforo-facile/js/script.js
 6f911b4a9aee27f6  abili-a-proteggere/stop-penso-agisco/css/style.css
 df5df36c2013c8ed  abili-a-proteggere/stop-penso-agisco/img/anteprima.jpg
 aef7ae180514a46d  abili-a-proteggere/stop-penso-agisco/img/scena.jpg
@@ -188,7 +188,7 @@ fcb5c13664c8ed68  comune/app-shared/app-common.css
 45124c1756a48285  comune/app-shared/avanti.js
 e84b810cc757834a  comune/app-shared/site-chrome.js
 74b14aea2e419866  comune/css/a11y-toolbar.css
-66e0a468f59b7d08  comune/css/custom.css
+e1cc9b112bc4a307  comune/css/custom.css
 79acd838f91951c3  comune/css/misericordia.css
 caafcccfb70fc724  comune/fonts/opendyslexic/OFL.txt
 a20d82c2a1a0a6ab  comune/fonts/opendyslexic/OpenDyslexic-Bold-Italic.woff2

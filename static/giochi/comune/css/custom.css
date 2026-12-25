@@ -8745,14 +8745,28 @@ body.con-barra-gioco .inf-main > nav[aria-label="Percorso"] { display: none; }
 .s3d-voce:hover, .s3d-voce:focus-within { border-color: #003F85; box-shadow: 0 2px 8px rgba(0, 63, 133, .15); }
 .s3d-voce-link:focus-visible { outline: none; }
 .s3d-voce:focus-within { outline: 3px solid #FCEB0C; outline-offset: 2px; }
-.s3d-visore { position: relative; width: 100%; max-width: 760px; aspect-ratio: 11 / 5; min-height: 200px;
-  background: #eef2f6; border: 1px solid #c5ceda; border-radius: 6px; overflow: hidden; touch-action: pan-y; }
+.s3d-visore { position: relative; width: 100%; max-width: 760px; aspect-ratio: 16 / 10; min-height: 240px;
+  background: radial-gradient(ellipse at 50% 38%, #ffffff 0%, #e6edf5 55%, #c7d4e2 100%); border: 1px solid #c5ceda; border-radius: 6px; overflow: hidden; touch-action: pan-y; }
 .s3d-visore .s3d-immagine { width: 100%; height: 100%; object-fit: contain; display: block; }
 .s3d-visore .s3d-tela { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: none; cursor: grab; }
 .s3d-visore.s3d-pronto .s3d-tela { display: block; }
 .s3d-caricamento { position: absolute; left: .6rem; bottom: .3rem; margin: 0; font-size: .9rem; color: #3d4a57; }
 .s3d-comandi { display: flex; flex-wrap: wrap; gap: .5rem; margin: .7rem 0 .4rem; max-width: 760px; }
 .s3d-comandi .btn { min-height: 48px; min-width: 48px; font-size: 1.05rem; }
+.s3d-uso { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; max-width: 760px; min-height: 4.4rem; margin: .2rem 0 .6rem; padding: .7rem .9rem; background: #eef2f6; border-radius: 6px; }
+.s3d-uso[hidden] { display: none; }
+.s3d-uso .btn { min-height: 48px; font-size: 1.05rem; }
+.s3d-uso p { flex: 1 1 15rem; margin: 0; color: #1a1a1a; }
+.s3d-smonta { display: grid; grid-template-columns: auto minmax(8rem, 1fr); gap: .2rem 1rem; align-items: center; max-width: 760px; margin: .2rem 0 .6rem; padding: .7rem .9rem; background: #eef2f6; border-radius: 6px; }
+.s3d-smonta[hidden] { display: none; }
+.s3d-smonta .btn { min-height: 48px; min-width: 7.5rem; font-size: 1.05rem; grid-row: span 2; }
+.s3d-smonta label { font-weight: 600; color: #1a1a1a; }
+.s3d-smonta .form-range { min-height: 32px; }
+.s3d-smonta p { grid-column: 1 / -1; margin: 0; color: #1a1a1a; }
+.s3d-smonta p:empty { display: none; }
+/* Contrasti della barra di accessibilità: il riquadro prende il fondo della pagina, il testo il colore scelto lì */
+html:is(.a11y-contrast-high, .a11y-contrast-invert, .a11y-contrast-yellow-black, .a11y-contrast-blue-cream) :is(.s3d-uso, .s3d-smonta) { background: transparent; border: 2px solid currentColor; }
+html:is(.a11y-contrast-high, .a11y-contrast-invert, .a11y-contrast-yellow-black, .a11y-contrast-blue-cream) :is(.s3d-uso, .s3d-smonta) :is(p, label) { color: inherit; }
 .s3d-elenco li { margin-bottom: .45rem; }
 .s3d-scheda { max-width: 760px; margin: .8rem 0 0; }
 .s3d-scheda caption { caption-side: top; font-weight: 600; color: #003F85; font-style: normal; }
