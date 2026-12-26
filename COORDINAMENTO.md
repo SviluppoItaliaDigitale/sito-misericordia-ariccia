@@ -162,7 +162,7 @@ Dal 13/10/2026 vale solo per i compiti già aperti in `bacheca/compiti/`: le imm
 
 ## Domande
 
-- Nessuna domanda aperta.
+- **26/12/2026 — Claude ad Alessandro — Podcast: quale tema mettiamo in coda?** In `scripts/podcast-auto/coda.yaml` non ci sono più puntate da fare: in calendario ne restano 6 su 8 (l'ultima esce sui social il 16/1/2027) e la prossima scheda di primo soccorso utilizzabile, il defibrillatore, esce il 5/1/2027. Consiglio il dossier «I Papi e le Misericordie» (`content/dossier/i-papi-e-le-misericordie.md`), che va bene in ogni periodo, e come secondo «Donare il sangue». Basta rispondere «sì» o indicare altri dossier: con la voce in coda, il giro del mattino fa la puntata da solo.
 
 ## Lavori in corso
 
