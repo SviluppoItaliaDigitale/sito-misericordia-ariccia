@@ -1,0 +1,45 @@
+{
+  "data": "2027-01-03",
+  "titolo": "La Parola della domenica",
+  "giorno_liturgico": "II Domenica dopo Natale",
+  "opera": {
+    "autore": "Bernardo Cavallino",
+    "titolo": "Adorazione dei pastori",
+    "anno": "1650 circa",
+    "luogo": "Cleveland Museum of Art, Cleveland",
+    "licenza": "CC0 (pubblico dominio)",
+    "fonte": "https://clevelandart.org/art/1968.100",
+    "illustra": "Vangelo, Gv 1,1-18",
+    "scena": "Maria, Giuseppe e i pastori attorno al Bambino nella mangiatoia: il Verbo si è fatto carne ed è venuto ad abitare in mezzo a noi."
+  },
+  "pagine": [
+    {
+      "lettura": "Prima lettura",
+      "fonte_lettura": "Dal libro del Siràcide",
+      "riferimento": "Sir 24,9",
+      "versetto": "Prima dei secoli, fin dal principio, egli mi ha creata, per tutta l'eternità non verrò meno.",
+      "evidenza": "per tutta l'eternità non verrò meno"
+    },
+    {
+      "lettura": "Seconda lettura",
+      "fonte_lettura": "Dalla lettera di san Paolo apostolo agli Efesini",
+      "riferimento": "Ef 1,4-5",
+      "versetto": "In lui ci ha scelti prima della creazione del mondo per essere santi e immacolati di fronte a lui nella carità, predestinandoci a essere per lui figli adottivi mediante Gesù Cristo",
+      "evidenza": "ci ha scelti prima della creazione del mondo"
+    },
+    {
+      "lettura": "Vangelo",
+      "fonte_lettura": "Dal Vangelo secondo Giovanni",
+      "riferimento": "Gv 1,14",
+      "versetto": "Il Verbo si fece carne e venne ad abitare in mezzo a noi; e noi abbiamo contemplato la sua gloria, gloria come del Figlio unigenito che viene dal Padre, pieno di grazia e di verità.",
+      "evidenza": "venne ad abitare in mezzo a noi"
+    }
+  ],
+  "parole_papi": {
+    "testo": "La speranza cristiana, infatti, non si basa su previsioni ottimistiche o calcoli umani, ma sulla scelta di Dio di condividere il nostro cammino, affinché non siamo mai soli nella traversata della vita. Questa è l’opera di Dio: in Gesù si è fatto uno di noi, ha scelto di stare con noi, ha voluto essere per sempre il Dio-con-noi.",
+    "fonte": "Leone XIV - Angelus, 4 gennaio 2026"
+  },
+  "testo_social": "Nel tempo di Natale la Parola ci ricorda che Dio ci ha scelti da sempre e che, in Gesù, ha voluto abitare in mezzo a noi. Una presenza così vicina chiede a noi di essere vicini agli altri, come proviamo a fare ogni giorno con il nostro servizio. Buona domenica!",
+  "preparata_da": "Alessandro Cuollo, 2026-12-27",
+  "traduzione": "CEI 2008 (chiesacattolica.it)"
+}
