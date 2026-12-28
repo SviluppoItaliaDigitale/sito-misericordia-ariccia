@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="it" data-base="https://www.protezionecivilegenzano.it/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La città dell’emergenza: modello 3D e gioco | Misericordia di Ariccia</title>
+<link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/citta-dell-emergenza/">
+<meta name="description" content="Una città in miniatura da girare in 3D, con 24 luoghi che si aprono: terremoto, alluvione, frana, incendi, neve, caldo, gas, 112, defibrillatore, aree di attesa. Per ognuno che cosa fare, che cosa evitare e i casi particolari. Si gioca da soli o a squadre, anche sulla LIM.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#003F85">
+<link rel="icon" type="image/png" href="/img/favicon-32.png">
+<meta property="og:title" content="La città dell’emergenza"><meta property="og:type" content="website"><meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://www.misericordia-ariccia.it/giochi/citta-dell-emergenza/">
+<meta property="og:image" content="https://www.misericordia-ariccia.it/giochi/citta-dell-emergenza/img/copertina.jpg">
+<meta property="og:description" content="Una città in 3D da girare col dito: 24 luoghi, che cosa fare in ogni emergenza e un gioco da fare anche a squadre.">
+<style>
+@font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(/kit/comune/montserrat-latin.woff2) format("woff2")}
+</style>
+<style>
+:root {
+  --blu:#003F85;
+  --ink:#14253d;
+  --arancio:#FCEB0C;
+  --carta:#fff;
+  --linea:#cfd9e6;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  background: #8fc4e6;
+  color: var(--ink);
+  font:
+    17px/1.5 Montserrat,
+    system-ui,
+    sans-serif;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px #fff;
+}
+[hidden] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+<style>
+/* veste della Misericordia: fascia blu con il filo giallo, pulsante d'azione giallo */
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:8px;background:#003F85;border-bottom:3px solid #FCEB0C;z-index:9;box-sizing:border-box;pointer-events:none}
+body #azione>button{color:#002B5C}body #azione input{accent-color:#003F85}
+body #barra button,body #filtri button{letter-spacing:-.02em}body h1{letter-spacing:-.025em}
+@media(max-width:760px){body #barra button{padding:0 8px;font-size:13px}body #filtri button{padding:0 9px;font-size:13px}body h1{font-size:22px;white-space:nowrap}body #sotto{letter-spacing:-.03em}}
+@media(max-width:760px){body #sotto{font-size:clamp(10px,3.15vw,15px)}}
+</style>
+</head>
+<body>
+<style>
+#scena {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  touch-action: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+header {
+  position: fixed;
+  left: 16px;
+  top: 14px;
+  max-width: calc(100% - 32px);
+  pointer-events: none;
+  color: #08264d;
+}
+h1 {
+  font-size: clamp(25px, 5.4vw, 42px);
+  line-height: 1.05;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+header p {
+  margin: 5px 0 0;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+#barra {
+  position: fixed;
+  right: 14px;
+  top: 14px;
+  display: flex;
+  gap: 4px;
+  background: var(--carta);
+  border-radius: 14px;
+  padding: 4px;
+  box-shadow: 0 4px 16px #08264d33;
+}
+#barra button {
+  border: 0;
+  background: none;
+  border-radius: 10px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--blu);
+}
+#barra button:hover,
+#barra button[aria-pressed=true] {
+  background: #dfeaf7;
+}
+@media (max-width: 1000px) {
+  #barra {
+    top: auto;
+    bottom: 16px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: max-content;
+  }
+  #barra button {
+    white-space: nowrap;
+  }
+  body.aperta #barra {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  #barra button {
+    padding: 0 11px;
+    font-size: 14px;
+  }
+}
+body.aperta header {
+  clip-path: inset(50%);
+}
+#filtri {
+  position: fixed;
+  left: 16px;
+  top: 92px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: calc(100% - 32px);
+}
+#filtri button {
+  border: 0;
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 0 14px;
+  background: #fff;
+  color: var(--blu);
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow: 0 2px 8px #08264d33;
+}
+#filtri button[aria-pressed=true] {
+  background: var(--blu);
+  color: #fff;
+}
+@media (max-width: 760px) {
+  #filtri {
+    top: 82px;
+    gap: 5px;
+    flex-wrap: nowrap;
+  }
+  #filtri button {
+    padding: 0 11px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}
+body.aperta #filtri {
+  display: none;
+}
+#spilli button {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border: 0;
+  background: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  will-change: transform;
+}
+#spilli i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--blu);
+  color: #fff;
+  border: 2px solid #fff;
+  font: 700 15px/1 Montserrat, sans-serif;
+  box-shadow: 0 2px 8px #0006;
+}
+#spilli i.g1 {
+  background: #FCEB0C;
+  color: #002B5C;
+}
+#spilli i.g2 {
+  background: #b3221b;
+}
+#spilli span {
+  position: absolute;
+  left: 41px;
+  top: 9px;
+  white-space: nowrap;
+  background: #fff;
+  color: var(--blu);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 26px;
+  padding: 0 9px;
+  border-radius: 7px;
+  box-shadow: 0 2px 6px #0003;
+}
+#spilli button:hover i,
+#spilli button:focus-visible i {
+  background: #111;
+}
+#spilli button:hover,
+#spilli button:focus-visible {
+  z-index: 3;
+}
+@media (max-width: 600px) {
+  #targhe b {
+    font-size: 13px;
+    line-height: 21px;
+    padding: 0 6px;
+  }
+}
+@media (max-width: 1500px) {
+  body.tutti #spilli span {
+    display: none;
+  }
+  body.tutti #spilli button:hover span,
+  body.tutti #spilli button:focus-visible span {
+    display: block;
+  }
+}
+@media (max-width: 900px) {
+  #spilli span {
+    display: none;
+  }
+  #spilli button:hover span,
+  #spilli button:focus-visible span {
+    display: block;
+  }
+}
+#targhe b {
+  position: fixed;
+  left: 0;
+  top: 0;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px #0004;
+  pointer-events: none;
+}
+</style>
+<style>
+header,
+#barra,
+#filtri,
+#scheda,
+#gioco,
+#mossa,
+dialog {
+  zoom: var(--z,1);
+}
+#barra button {
+  white-space: nowrap;
+}
+#mossa {
+  z-index: 6;
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 6px;
+}
+#mossa button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--blu);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 4px 14px #08264d33;
+  touch-action: none;
+}
+#mossa svg {
+  display: block;
+  margin: auto;
+}
+#bSuoni .cro {
+  display: none;
+}
+#bSuoni.muto .cro {
+  display: inline;
+}
+#bSuoni.muto .ond {
+  display: none;
+}
+#pSuoni {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  background: #fff;
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 6px 22px #08264d55;
+  width: 176px;
+}
+#pSuoni[hidden] {
+  display: none;
+}
+#mossa #pSuoni button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 48px;
+  padding: 0 10px;
+  font-size: 17px;
+  font-weight: 600;
+  box-shadow: none;
+  border-radius: 10px;
+  margin: 0;
+  background: none;
+}
+#pSuoni i {
+  width: 46px;
+  height: 26px;
+  border-radius: 13px;
+  background: #5d6b7d;
+  position: relative;
+}
+#pSuoni i::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+}
+#pSuoni [aria-checked=true] i {
+  background: #11733a;
+}
+#pSuoni [aria-checked=true] i::after {
+  left: 23px;
+}
+.senza-gap #filtri button,
+.senza-gap #mossa button,
+.senza-gap #gPiede button {
+  margin: 0 6px 6px 0;
+}
+.senza-gap #piede > * {
+  margin-right: 8px;
+}
+.senza-gap #piede > *:last-child {
+  margin-right: 0;
+}
+#mossa button:active {
+  background: #dfeaf7;
+}
+#spilli button {
+  width: calc(44px*var(--z,1));
+  height: calc(44px*var(--z,1));
+  margin: calc(-22px*var(--z,1)) 0 0 calc(-22px*var(--z,1));
+}
+#spilli i {
+  width: calc(32px*var(--z,1));
+  height: calc(32px*var(--z,1));
+  font-size: calc(15px*var(--z,1));
+}
+#spilli span {
+  left: calc(41px*var(--z,1));
+  top: calc(9px*var(--z,1));
+  font-size: calc(14px*var(--z,1));
+  line-height: calc(26px*var(--z,1));
+}
+#targhe b {
+  font-size: calc(14px*var(--z,1));
+  line-height: calc(24px*var(--z,1));
+}
+body.tutti #spilli span {
+  display: none;
+}
+body.tutti #spilli button:hover span,
+body.tutti #spilli button:focus-visible span {
+  display: block;
+}
+@media (max-width: 1000px) {
+  #bLim,
+  #bPieno {
+    display: none;
+  }
+  #mossa {
+    flex-direction: column;
+    bottom: 84px;
+  }
+  #pSuoni {
+    left: calc(100% + 8px);
+    bottom: 0;
+  }
+  body.aperta #mossa,
+  body.gioca #mossa {
+    bottom: 16px;
+  }
+}
+@media (max-width: 760px) {
+  #mossa {
+    flex-direction: row;
+  }
+  #pSuoni {
+    left: 0;
+    bottom: calc(100% + 8px);
+  }
+  #mossa button {
+    width: 46px;
+    height: 46px;
+  }
+  body.aperta #mossa,
+  body.gioca #mossa {
+    top: 12px;
+    bottom: auto;
+  }
+  body.aperta #pSuoni,
+  body.gioca #pSuoni {
+    bottom: auto;
+    top: calc(100% + 8px);
+  }
+  #targhe b {
+    font-size: 13px;
+    line-height: 21px;
+  }
+}
+@media (max-height: 520px) and (min-width: 600px) {
+  header p {
+    display: none;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  #filtri {
+    top: 46px;
+  }
+  #filtri button {
+    min-height: 44px;
+    padding: 0 11px;
+    font-size: 14px;
+  }
+  #barra {
+    bottom: 10px;
+  }
+  #mossa,
+  body.aperta #mossa,
+  body.gioca #mossa {
+    flex-direction: column;
+    top: auto;
+    bottom: 12px;
+    left: 12px;
+    gap: 4px;
+  }
+  #mossa button {
+    width: 44px;
+    height: 44px;
+  }
+  #mossa #pSuoni,
+  body.aperta #pSuoni,
+  body.gioca #pSuoni {
+    left: calc(100% + 8px);
+    top: auto;
+    bottom: 0;
+  }
+  #scheda,
+  #gioco {
+    left: auto;
+    right: 10px;
+    top: 10px;
+    bottom: 10px;
+    width: 360px;
+    max-height: calc(100% - 20px);
+    border-radius: 16px;
+  }
+  #scheda h2 {
+    font-size: 21px;
+  }
+  #scheda .testa,
+  #gioco .testa {
+    padding-top: 8px;
+  }
+  #piede,
+  #gPiede {
+    padding: 6px 12px 8px;
+  }
+}
+body.lim #barra {
+  top: auto;
+  bottom: 16px;
+  right: 16px;
+  left: auto;
+  transform: none;
+}
+body.lim #barra button {
+  height: 54px;
+  font-size: 17px;
+  padding: 0 15px;
+}
+body.lim #barra {
+  max-width: calc(100% - 270px);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+body.lim.aperta #barra {
+  display: none;
+}
+body.lim #filtri button {
+  min-height: 52px;
+  font-size: 17px;
+  padding: 0 18px;
+}
+body.lim #scheda {
+  top: 16px;
+  bottom: 16px;
+  max-height: calc(100% - 32px);
+}
+body.lim #piede button {
+  min-height: 56px;
+  min-width: 56px;
+}
+body.lim #azione > button {
+  min-height: 56px;
+}
+body.lim .risp button {
+  min-height: 60px;
+}
+body.lim #mossa button {
+  width: 58px;
+  height: 58px;
+}
+</style>
+<canvas id="scena" tabindex="0" role="application" aria-label="Modello 3D della città. Trascina per girare, usa due dita o la rotella per avvicinarti. Da tastiera: frecce per girare, più e meno per lo zoom, N e P per cambiare luogo, Pagina giù e Pagina su per il telecomando della LIM, Esc per tornare alla vista d’insieme."></canvas>
+<header><a class="indietro" href="/giochi/" aria-label="Torna ai giochi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div><p class="ente">Misericordia di Ariccia <a class="lim-pronto" href="/lim/">Pronto per la LIM</a></p><h1>La città dell’emergenza</h1><p id="sotto">Gira, tocca un numero o gioca.<i> Città inventata.</i></p></div></header>
+<div id="filtri" role="group" aria-label="Scegli quali luoghi mostrare"></div>
+<nav id="spilli" aria-label="Luoghi sul modello"></nav>
+<div id="targhe" aria-hidden="true"></div>
+<div id="mossa" role="group" aria-label="Muovi il modello"><button type="button" data-m="sx" aria-label="Gira a sinistra"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 3.5V8.5H9"/></svg></button><button type="button" data-m="dx" aria-label="Gira a destra"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:scaleX(-1)"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 3.5V8.5H9"/></svg></button><button type="button" data-m="piu" aria-label="Avvicina">+</button><button type="button" data-m="meno" aria-label="Allontana">−</button><button type="button" id="bSuoni" aria-expanded="false" aria-controls="pSuoni" aria-label="Suoni"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="ond" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/><path class="cro" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><div id="pSuoni" role="group" aria-label="Suoni" hidden><button type="button" role="switch" data-s="musica">Musica<i aria-hidden="true"></i></button><button type="button" role="switch" data-s="effetti">Effetti<i aria-hidden="true"></i></button></div></div>
+<div id="barra" role="group" aria-label="Comandi">
+<button id="bElenco" type="button">Luoghi</button><button id="bGioca" type="button">Gioca</button><button id="bTour" type="button" aria-pressed="false">Visita guidata</button><button id="bPausa" type="button" aria-pressed="false">Pausa</button><button id="bCasa" type="button" aria-label="Vista intera"><span>Vista </span>intera</button><button id="bLim" type="button" aria-pressed="false">LIM</button><button id="bPieno" type="button">Schermo intero</button>
+</div>
+
+<style>
+#scheda {
+  position: fixed;
+  right: 16px;
+  top: 78px;
+  bottom: 16px;
+  width: 390px;
+  height: fit-content;
+  max-height: calc(100% - 94px);
+  background: var(--carta);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 34px #08264d40;
+}
+#scheda .testa {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 16px 12px 6px 20px;
+}
+#scheda h2 {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.12;
+  color: var(--blu);
+  flex: 1;
+}
+#scheda h2:focus {
+  outline: 0;
+  box-shadow: none;
+}
+#chiudi {
+  border: 0;
+  background: #e8eff8;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--blu);
+}
+#corpo {
+  overflow: auto;
+  padding: 0 20px 8px;
+  overscroll-behavior: contain;
+}
+#corpo p {
+  margin: 4px 0 12px;
+}
+#corpo h3 {
+  font-size: 17px;
+  margin: 14px 0 4px;
+  color: var(--ink);
+}
+#corpo ul {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+#corpo li {
+  margin: 4px 0;
+}
+#casi details {
+  border-top: 1px solid var(--linea);
+}
+#casi details:last-child {
+  border-bottom: 1px solid var(--linea);
+  margin-bottom: 12px;
+}
+#casi summary {
+  font-weight: 600;
+  color: var(--blu);
+}
+#corpo a {
+  color: #0050b3;
+  font-weight: 600;
+}
+#azione {
+  margin: 4px 0 12px;
+}
+#azione > button {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--arancio);
+  color: #fff;
+  font-weight: 700;
+}
+#azione label {
+  display: block;
+  font-weight: 700;
+}
+#azione input {
+  width: 100%;
+  height: 44px;
+  accent-color: var(--arancio);
+  margin: 0;
+}
+.colori {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.colori button {
+  min-height: 46px;
+  border: 2px solid #0000;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 0;
+}
+.colori button[aria-pressed=true] {
+  border-color: #111;
+  text-decoration: underline;
+}
+#esito {
+  background: #eef4fb;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 8px 0 0 !important;
+}
+#piede {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 14px 14px;
+  border-top: 1px solid var(--linea);
+}
+#piede button {
+  min-height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: #e3ecf7;
+  color: var(--blu);
+  font-weight: 700;
+  padding: 0 14px;
+  min-width: 46px;
+  flex: none;
+}
+#ascolta {
+  flex: 1 !important;
+  background: var(--blu) !important;
+  color: #fff !important;
+}
+@media (max-width: 760px) {
+  #scheda {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    width: auto;
+    max-height: 50%;
+    border-radius: 18px 18px 0 0;
+  }
+  #scheda h2 {
+    font-size: 22px;
+  }
+  #scheda .testa {
+    padding-top: 12px;
+  }
+  #piede {
+    padding: 8px 12px 12px;
+  }
+}
+dialog {
+  border: 0;
+  border-radius: 18px;
+  padding: 0;
+  width: min(680px, calc(100% - 24px));
+  max-height: calc(100% - 32px);
+  color: var(--ink);
+  background: #fff;
+}
+dialog::backdrop {
+  background: #08264d99;
+}
+dialog .in {
+  padding: 20px;
+}
+dialog h2 {
+  margin: 0 0 4px;
+  color: var(--blu);
+  font-size: 26px;
+}
+#gruppi h3 {
+  margin: 16px 0 0;
+  color: var(--ink);
+  font-size: 18px;
+}
+.lista {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 6px;
+}
+.lista button {
+  width: 100%;
+  min-height: 48px;
+  text-align: left;
+  border: 0;
+  border-radius: 10px;
+  background: #eaf1fa;
+  padding: 6px 12px;
+  font-weight: 600;
+  color: var(--blu);
+}
+summary {
+  min-height: 44px;
+  font-weight: 700;
+  padding: 10px 0;
+  cursor: pointer;
+}
+#tutto h3 {
+  color: var(--blu);
+  margin: 18px 0 2px;
+}
+#tutto h4 {
+  margin: 8px 0 2px;
+  font-size: 16px;
+}
+#tutto ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.via {
+  min-height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--blu);
+  color: #fff;
+  font-weight: 700;
+  padding: 0 20px;
+}
+#attesa {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #8fc4e6;
+  color: #08264d;
+  font-weight: 700;
+  font-size: 20px;
+  padding: 20px;
+}
+</style>
+<section id="scheda" hidden aria-labelledby="tit">
+<div class="testa"><h2 id="tit" tabindex="-1"></h2><button id="chiudi" type="button" aria-label="Chiudi la scheda">×</button></div>
+<div id="corpo"><p id="intro"></p><div id="azione"></div><h3>Cosa fare</h3><ul id="si"></ul><h3>Cosa evitare</h3><ul id="no"></ul><h3>Casi particolari</h3><div id="casi"></div><p id="link"></p><details><summary>Fonti delle indicazioni</summary><ul id="fonti"></ul></details></div>
+<div id="piede"><button id="prec" type="button" aria-label="Luogo precedente">‹</button><button id="ascolta" type="button">Ascolta</button><span id="conta"></span><button id="succ" type="button" aria-label="Luogo successivo">›</button></div>
+</section>
+<style>
+#gioco {
+  position: fixed;
+  right: 16px;
+  top: 16px;
+  width: 410px;
+  max-height: calc(100% - 32px);
+  background: #fff;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 34px #08264d40;
+}
+#gioco .testa {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 12px 4px 20px;
+}
+#gioco h2 {
+  margin: 0;
+  flex: 1;
+  font-size: 23px;
+  line-height: 1.15;
+  color: var(--blu);
+}
+#gioco h2:focus {
+  outline: 0;
+  box-shadow: none;
+}
+#gPunti {
+  font-weight: 700;
+  white-space: nowrap;
+}
+#gChiudi {
+  border: 0;
+  background: #e8eff8;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--blu);
+}
+#gCorpo {
+  overflow: auto;
+  padding: 0 20px 8px;
+}
+.sit {
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 600;
+  margin: 4px 0 12px;
+}
+.risp {
+  display: grid;
+  gap: 8px;
+}
+.risp button {
+  min-height: 50px;
+  text-align: left;
+  border: 2px solid #b7c6da;
+  border-radius: 12px;
+  background: #fff;
+  padding: 8px 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.risp button:hover:enabled {
+  border-color: var(--blu);
+  background: #eef4fb;
+}
+.risp button:disabled {
+  color: #4a5668;
+  cursor: default;
+}
+.risp .ok {
+  border-color: #11733a !important;
+  background: #e4f5ea !important;
+  color: #0b4f28 !important;
+}
+.risp .ko {
+  border-color: #b3221b !important;
+  background: #fdeae8 !important;
+  color: #7d1510 !important;
+}
+.tot {
+  font-size: 22px;
+  margin: 4px 0;
+}
+.tot b {
+  font-size: 58px;
+  line-height: 1;
+  color: var(--blu);
+}
+.rip {
+  margin: 8px 0 !important;
+  grid-template-columns: 1fr !important;
+}
+#gPiede {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 20px 16px;
+}
+#gPiede:empty {
+  padding: 4px;
+}
+#gPiede .via {
+  flex: 1;
+}
+#gFine {
+  min-height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: #e3ecf7;
+  color: var(--blu);
+  font-weight: 700;
+  padding: 0 16px;
+}
+.largo {
+  width: 100%;
+}
+.tsq {
+  margin: 18px 0 6px;
+  font-size: 20px;
+  color: var(--blu);
+}
+.scelta {
+  margin: 0 0 12px;
+}
+.scelta b {
+  display: block;
+  margin-bottom: 4px;
+}
+.scelta div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.scelta button {
+  min-height: 46px;
+  border: 2px solid #b7c6da;
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 700;
+  color: var(--blu);
+}
+.scelta button[aria-pressed=true] {
+  background: var(--blu);
+  border-color: var(--blu);
+  color: #fff;
+}
+.reg {
+  font-size: 15px;
+  margin: 4px 0 6px;
+}
+.sq {
+  display: inline-block;
+  border-radius: 7px;
+  padding: 0 9px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+#gTab {
+  list-style: none;
+  margin: 2px 0 10px;
+  padding: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+#gTab li {
+  background: var(--c);
+  color: var(--k);
+  border-radius: 12px;
+  padding: 5px 4px 6px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.15;
+  border: 3px solid #fff;
+  outline: 3px solid #0000;
+}
+#gTab li.ora {
+  outline-color: #14253d;
+}
+#gTab b {
+  display: block;
+  font-size: 27px;
+  line-height: 1.05;
+}
+#gTab span {
+  font-weight: 600;
+}
+#gTurno {
+  margin: 0 0 8px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+.vince {
+  font-size: 23px;
+  font-weight: 700;
+  margin: 4px 0 12px;
+  line-height: 1.6;
+}
+.clas {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+.clas li {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) 72px;
+  gap: 10px;
+  align-items: center;
+  margin: 8px 0;
+}
+.clas .sq {
+  text-align: center;
+}
+.clas i {
+  height: 22px;
+  background: #e8eef6;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.clas u {
+  display: block;
+  height: 100%;
+}
+.clas b {
+  text-align: right;
+  white-space: nowrap;
+}
+#gStop {
+  min-height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: #e3ecf7;
+  color: var(--blu);
+  font-weight: 700;
+  padding: 0 16px;
+}
+.chiede {
+  width: 100%;
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+body.gioca #barra,
+body.gioca #filtri,
+body.gioca #spilli {
+  display: none;
+}
+body.gioca header {
+  clip-path: inset(50%);
+}
+@media (max-width: 760px) {
+  #gioco {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    width: auto;
+    max-height: 66%;
+    border-radius: 18px 18px 0 0;
+  }
+  #gTab b {
+    font-size: 22px;
+  }
+  .sit {
+    font-size: 18px;
+  }
+  #gPiede {
+    padding-bottom: 12px;
+  }
+  #bCasa span {
+    display: none;
+  }
+  #bCasa::first-letter {
+    text-transform: uppercase;
+  }
+}
+</style>
+<section id="gioco" hidden aria-labelledby="gTit"><div class="testa"><h2 id="gTit" tabindex="-1"></h2><span id="gPunti"></span><button id="gChiudi" type="button" aria-label="Esci dal gioco">×</button></div><div id="gCorpo"></div><div id="gPiede"></div></section>
+<dialog id="elenco" aria-labelledby="eTit"><div class="in"><h2 id="eTit">I 24 luoghi</h2><p style="margin:0">Scegli dove andare, oppure leggi tutte le indicazioni in versione testuale.</p>
+<div id="gruppi"></div><details id="dett"><summary>Versione testuale completa</summary><div id="tutto"><h3>1. Allerta meteo</h3><p>Il colore dell’allerta dice quanto possono essere gravi gli effetti previsti nella tua zona.</p><h4>Cosa fare</h4><ul><li>Controlla il colore della tua zona quando è previsto maltempo.</li><li>Segui gli avvisi del Comune.</li><li>Fissa o porta in casa vasi e oggetti che il vento può far cadere.</li></ul><h4>Cosa evitare</h4><ul><li>Non pensare che verde significhi rischio zero: un temporale improvviso è sempre possibile.</li><li>Non aspettare l’ultimo momento per organizzarti.</li></ul><h4>Se organizzi un evento all’aperto</h4><ul><li>Controlla il bollettino il giorno prima e la mattina stessa.</li><li>Segui le ordinanze del Comune: può rinviare o annullare l’evento.</li></ul><h4>Se abiti in un seminterrato</h4><ul><li>Con allerta per pioggia non dormire e non restare ai piani interrati.</li></ul><p><a href="https://www.protezionecivilegenzano.it/allerte-meteo/">Guarda l’allerta di oggi</a></p><h4>Fonti</h4><ul><li><a href="https://www.protezionecivilegenzano.it/allerte-meteo/">Allerte meteo: che cosa significano i colori</a></li><li><a href="https://rischi.protezionecivile.gov.it/it/meteo-idro/sei-preparato/">Dipartimento della Protezione Civile, «Sei preparato?»: temporali, vento, neve, frane, alluvioni e crisi idriche</a></li></ul>
+<h3>2. Temporali e vento</h3><p>Se senti un tuono, anche lontano, il temporale è già vicino. Cerca subito un riparo.</p><h4>Cosa fare</h4><ul><li>Entra in un edificio. Se non ce ne sono, ripara in auto con i finestrini chiusi.</li><li>Se sei in acqua, esci e allontanati dalla riva.</li><li>Aspetta 30 minuti dopo l’ultimo tuono prima di uscire.</li><li>Con vento forte stai lontano da alberi, impalcature e cartelloni.</li></ul><h4>Cosa evitare</h4><ul><li>Non ripararti sotto un albero isolato.</li><li>Non restare vicino a recinzioni e strutture metalliche.</li><li>In casa non usare apparecchi collegati alla corrente.</li></ul><h4>In montagna</h4><ul><li>Scendi di quota ed evita creste e vette.</li><li>Tieni i piedi uniti, non sdraiarti e stai lontano dalle altre persone.</li></ul><h4>In campeggio</h4><ul><li>Ripara in un edificio in muratura o in auto.</li><li>In tenda non toccare le pareti e isolati dal terreno.</li></ul><h4>In casa</h4><ul><li>Usa il cellulare, non il telefono fisso.</li><li>Evita di usare l’acqua e stai lontano da porte e finestre.</li></ul><h4>In auto con vento forte</h4><ul><li>Vai piano e fai attenzione all’uscita di gallerie e viadotti.</li></ul><p><a href="https://www.protezionecivilegenzano.it/rischi-prevenzione/temporali-intensi/">Approfondisci temporali e fulmini</a></p><h4>Fonti</h4><ul><li><a href="https://rischi.protezionecivile.gov.it/it/meteo-idro/sei-preparato/">Dipartimento della Protezione Civile, «Sei preparato?»: temporali, vento, neve, frane, alluvioni e crisi idriche</a></li><li><a href="https://www.protezionecivilegenzano.it/rischi-prevenzione/temporali-intensi/">Temporali intensi</a></li></ul>
+<h3>3. Alluvione</h3><p>L’acqua sale in fretta. Sottopassi, garage e cantine sono i primi ad allagarsi.</p><h4>Cosa fare</h4><ul><li>Sali ai piani superiori senza usare l’ascensore.</li><li>Chiudi il gas e disattiva l’impianto elettrico, solo se puoi farlo in sicurezza.</li><li>All’aperto raggiungi un punto più alto, lontano da pendii e scarpate.</li><li>Dopo, aspetta le indicazioni delle autorità prima di rientrare.</li></ul><h4>Cosa evitare</h4><ul><li>Non scendere in cantina o in garage per salvare l’auto o altri beni.</li><li>Non entrare in un sottopasso allagato, a piedi o in auto.</li><li>Non camminare nell’acqua: anche pochi centimetri possono farti cadere.</li><li>Non fermarti su ponti e argini.</li></ul><h4>In auto</h4><ul><li>Non entrare in sottopassi e strade allagate.</li><li>Se l’acqua ti blocca e puoi uscire senza entrare nella corrente, lascia l’auto e raggiungi un punto più alto.</li><li>Se la corrente è forte, resta dentro e chiama il 112.</li></ul><h4>Al piano terra o in un seminterrato</h4><ul><li>Sali subito ai piani superiori.</li><li>Aiuta anziani e persone con disabilità.</li></ul><h4>Durante l’allerta</h4><ul><li>Proteggi i locali al piano strada, solo se non corri pericoli.</li><li>Non rischiare per mettere al sicuro l’auto.</li></ul><h4>Quando l’acqua si ritira</h4><ul><li>Non bere dal rubinetto finché è vietato.</li><li>Butta i cibi toccati dall’acqua.</li><li>Non passare sulle strade allagate: possono nascondere buche e tombini aperti.</li></ul><p><a href="https://www.protezionecivilegenzano.it/rischi-prevenzione/rischio-idrogeologico/">Approfondisci il rischio idrogeologico</a></p><h4>Fonti</h4><ul><li><a href="https://rischi.protezionecivile.gov.it/it/meteo-idro/sei-preparato/">Dipartimento della Protezione Civile, «Sei preparato?»: temporali, vento, neve, frane, alluvioni e crisi idriche</a></li><li><a href="https://www.protezionecivilegenzano.it/rischi-prevenzione/rischio-idrogeologico/">Rischio idrogeologico</a></li></ul>
+<h3>4. Frana</h3><p>Dopo piogge intense un pendio può cedere. Crepe nel terreno e muri che si inclinano sono segnali da non ignorare.</p><h4>Cosa fare</h4><ul><li>Allontanati subito, di lato rispetto alla frana, verso un punto più alto e stabile.</li><li>Se non riesci a scappare, rannicchiati e proteggi la testa.</li><li>Se sei in strada, segnala il pericolo alle altre auto.</li><li>Segnala al Comune crepe, muri inclinati e piccole frane.</li></ul><h4>Cosa evitare</h4><ul><li>Non fermarti sotto pali e tralicci.</li><li>Non avvicinarti al bordo della frana.</li><li>Non tornare nella zona: il terreno può muoversi ancora.</li></ul><h4>In auto</h4><ul><li>Fermati prima della frana e avvisa chi arriva.</li><li>Resta lontano dai detriti e chiama il 112.</li></ul><h4>Se la frana ha colpito una casa</h4><ul><li>Se qualcuno è rimasto intrappolato, chiama il 112 e non entrare nell’area.</li><li>Se senti odore di gas non entrare e chiama il 112.</li></ul><p><a href="https://www.protezionecivilegenzano.it/comunicazioni/2026-11-12-frane-video-3d/">Guarda il video in 3D sulle frane</a></p><h4>Fonti</h4><ul><li><a href="https://rischi.protezionecivile.gov.it/it/meteo-idro/sei-preparato/">Dipartimento della Protezione Civile, «Sei preparato?»: temporali, vento, neve, frane, alluvioni e crisi idriche</a></li><li><a href="https://www.protezionecivilegenzano.it/comunicazioni/2026-11-12-frane-video-3d/">Frane: riconoscerle e mettersi al sicuro</a></li></ul>
+<h3>5. Terremoto</h3><p>Durante la scossa resta dove sei e riparati. Non correre fuori.</p><h4>Cosa fare</h4><ul><li>Riparati sotto un tavolo resistente, sotto una trave o nel vano di una porta in un muro portante.</li><li>All’aperto allontanati da edifici, alberi, lampioni e linee elettriche.</li><li>Dopo la scossa metti le scarpe, chiudi gas, acqua e luce ed esci con prudenza.</li><li>Raggiungi l’area di attesa più vicina.</li></ul><h4>Cosa evitare</h4><ul><li>Non precipitarti verso le scale e non usare l’ascensore.</li><li>Non restare al centro della stanza o vicino a mobili alti.</li><li>Non occupare telefono e strade: servono ai soccorsi.</li></ul><h4>A scuola o al lavoro</h4><ul><li>Riparati sotto il banco o la scrivania.</li><li>Alla fine della scossa segui il piano di evacuazione.</li></ul><h4>All’aperto</h4><ul><li>Allontanati da edifici, alberi, lampioni e linee elettriche.</li></ul><h4>In spiaggia</h4><ul><li>Allontanati dalla riva e raggiungi un luogo più alto: può arrivare un maremoto.</li></ul><h4>In sedia a rotelle</h4><ul><li>Blocca le ruote, piegati in avanti e copri testa e collo con le braccia o con un cuscino.</li><li>Finita la scossa, allontanati dalle finestre e non usare l’ascensore.</li></ul><p><a href="https://www.protezionecivilegenzano.it/rischi-prevenzione/rischio-sismico/">Approfondisci il rischio sismico</a></p><h4>Fonti</h4><ul><li><a href="https://www.protezionecivilegenzano.it/rischi-prevenzione/rischio-sismico/">Rischio sismico, sulle indicazioni di «Io non rischio»</a></li></ul>
+<h3>6. Incendio di bosco</h3><p>Il fuoco segue il vento e può cambiare direzione in pochi minuti. Quasi sempre lo provoca l’uomo.</p><h4>Cosa fare</h4><ul><li>Se vedi fumo o fiamme chiama subito il 112 e spiega dove sei.</li><li>Cerca una via di fuga sicura, come una strada o un corso d’acqua.</li><li>Allontanati dalla direzione in cui il vento spinge il fumo.</li><li>Lascia libere le strade per i mezzi di soccorso.</li></ul><h4>Cosa evitare</h4><ul><li>Non gettare mozziconi o fiammiferi accesi.</li><li>Non parcheggiare con la marmitta sull’erba secca.</li><li>Non accendere fuochi quando c’è vento.</li><li>Non fermarti a guardare l’incendio.</li></ul><h4>Se il fuoco è vicino a casa</h4><ul><li>Segui subito l’ordine di evacuazione.</li><li>Se non puoi uscire, chiudi porte e finestre e sigilla le fessure con panni bagnati.</li></ul><h4>In auto</h4><ul><li>Non fermarti lungo la strada.</li><li>Lascia passare i mezzi di soccorso.</li></ul><h4>Se sei circondato dal fumo</h4><ul><li>Cerca un punto senza vegetazione e stenditi a terra: il fumo sale e così ne respiri meno.</li><li>In auto chiudi i finestrini, accendi i fari e rallenta.</li></ul><p><a href="https://www.protezionecivilegenzano.it/rischi-prevenzione/rischio-incendio/">Approfondisci il rischio incendio</a></p><h4>Fonti</h4><ul><li><a href="https://www.protezionecivilegenzano.it/rischi-prevenzione/rischio-incendio/">Rischio incendi boschivi, sulle indicazioni di «Io non rischio»</a></li></ul>
+<h3>7. Neve e ghiaccio</h3><p>Spostati solo se serve e lascia libera la strada ai mezzi che la puliscono.</p><h4>Cosa fare</h4><ul><li>Tieni pronti pala, sale e catene o pneumatici invernali.</li><li>Se devi guidare, vai piano, usa il freno motore e tieni la distanza.</li><li>Togli la neve davanti all’ingresso.</li><li>Fai attenzione alle lastre di neve che cadono dai tetti.</li></ul><h4>Cosa evitare</h4><ul><li>Non buttare in strada la neve che togli.</li><li>Non usare moto, bici e monopattini.</li><li>Non intralciare i mezzi spazzaneve.</li></ul><h4>Se devi guidare</h4><ul><li>Libera tutta l’auto dalla neve e tieni le luci accese.</li><li>Evita frenate e sterzate brusche e non fermarti in salita.</li></ul><h4>A piedi</h4><ul><li>Metti scarpe con suola antiscivolo.</li><li>Cammina lontano dai cornicioni.</li></ul><h4>Se il tetto è carico di neve</h4><ul><li>Fai controllare che regga il peso.</li><li>Non salire sul tetto: guardalo da terra e chiama un’impresa.</li></ul><p><a href="https://www.protezionecivilegenzano.it/conoscere/catalogo-dei-rischi/rischio-neve-gelo/">Approfondisci neve e gelo</a></p><h4>Fonti</h4><ul><li><a href="https://rischi.protezionecivile.gov.it/it/meteo-idro/sei-preparato/">Dipartimento della Protezione Civile, «Sei preparato?»: temporali, vento, neve, frane, alluvioni e crisi idriche</a></li><li><a href="https://www.protezionecivilegenzano.it/comunicazioni/2026-12-02-neve-e-ghiaccio-preparazione/">Neve e ghiaccio: come prepararsi</a></li></ul>
+<h3>8. Ondata di calore</h3><p>Il caldo intenso può mettere in pericolo la salute, soprattutto di anziani, bambini piccoli e persone malate.</p><h4>Cosa fare</h4><ul><li>Bevi acqua anche se non hai sete.</li><li>Stai al fresco o all’ombra dalle 11 alle 18.</li><li>Abbassa le tapparelle quando il sole batte sulle finestre.</li><li>Chiama o visita i vicini anziani e chi vive da solo.</li><li>Controlla il bollettino sul caldo del Ministero della Salute.</li></ul><h4>Cosa evitare</h4><ul><li>Non lasciare mai persone o animali in un’auto parcheggiata al sole.</li><li>Non fare sforzi nelle ore più calde.</li><li>Non bere alcolici.</li></ul><h4>Se qualcuno ha un colpo di calore</h4><ul><li>Se è confuso, ha convulsioni o perde i sensi chiama subito il 112.</li><li>Portalo all’ombra, togli i vestiti in più, bagnalo e fagli aria.</li><li>Dagli da bere solo se è del tutto sveglio.</li></ul><h4>Se lavori all’aperto</h4><ul><li>Fai pause all’ombra e bevi spesso.</li><li>Evita i lavori pesanti nelle ore più calde.</li></ul><h4>Se prendi medicine</h4><ul><li>Tienile lontano dal caldo.</li><li>Non cambiare la terapia senza parlare con il medico.</li></ul><p><a href="https://www.misericordia-ariccia.it/dossier/primo-soccorso/#colpo-calore">Guarda che cosa fare per un colpo di calore</a></p><h4>Fonti</h4><ul><li><a href="https://www.protezionecivilegenzano.it/rischi-prevenzione/ondate-di-calore/">Ondate di calore, sulle indicazioni del Ministero della Salute</a></li></ul>
+<h3>9. Siccità e crisi idrica</h3><p>Quando manca la pioggia l’acqua può essere razionata. Ogni litro risparmiato conta.</p><h4>Cosa fare</h4><ul><li>Rispetta le ordinanze del Comune sull’uso dell’acqua.</li><li>Fai docce brevi e chiudi il rubinetto mentre ti lavi i denti.</li><li>Usa lavatrice e lavastoviglie solo a pieno carico.</li><li>Ripara le perdite in casa e segnala al gestore quelle in strada.</li><li>Controlla che i vicini fragili abbiano acqua.</li></ul><h4>Cosa evitare</h4><ul><li>Non bere da pozzi, sorgenti o fontanili non controllati.</li><li>Non usare acqua potabile per lavare auto e cortili.</li><li>Non accumulare scorte eccessive.</li></ul><h4>Se l’acqua arriva solo in alcune ore</h4><ul><li>Riempi contenitori puliti, coprili e tienili al fresco.</li></ul><h4>Quando l’acqua torna</h4><ul><li>Falla scorrere qualche minuto prima di berla.</li><li>Segui gli avvisi del gestore.</li></ul><h4>In giardino e nell’orto</h4><ul><li>Annaffia la sera e copri il terreno per tenerlo umido.</li></ul><p><a href="https://www.protezionecivilegenzano.it/rischi-prevenzione/siccita/">Approfondisci siccità e crisi idrica</a></p><h4>Fonti</h4><ul><li><a href="https://rischi.protezionecivile.gov.it/it/meteo-idro/sei-preparato/">Dipartimento della Protezione Civile, «Sei preparato?»: temporali, vento, neve, frane, alluvioni e crisi idriche</a></li><li><a href="https://www.protezionecivilegenzano.it/rischi-prevenzione/siccita/">Siccità e crisi idrica</a></li></ul>
+<h3>10. Il kit di emergenza</h3><p>Prepara uno zaino pronto da prendere e tienilo vicino all’uscita. Accordati prima con la tua famiglia.</p><h4>Cosa fare</h4><ul><li>Metti nello zaino acqua, cibo a lunga conservazione, torcia, radio a pile e medicine.</li><li>Aggiungi le copie dei documenti e i numeri importanti scritti su carta.</li><li>Scegli con la famiglia due punti di ritrovo: uno vicino a casa e uno più lontano.</li><li>Impara dove si chiudono gas, acqua e luce.</li><li>Controlla lo zaino almeno due volte l’anno.</li></ul><h4>Cosa evitare</h4><ul><li>Non riempire troppo lo zaino: devi riuscire a portarlo.</li><li>Non dimenticare le necessità di bambini, anziani, persone con disabilità e animali.</li></ul><h4>Se hai bambini piccoli</h4><ul><li>Aggiungi pannolini, latte e un oggetto che li tranquillizzi.</li><li>Insegna loro nome, indirizzo e un numero da chiamare.</li></ul><h4>Se prendi medicine o usi apparecchi medici</h4><ul><li>Metti nello zaino le medicine per alcuni giorni e la lista delle terapie.</li><li>Prepara una batteria di riserva per gli apparecchi.</li></ul><h4>In auto</h4><ul><li>Tieni acqua, torcia, coperta termica, giubbotto ad alta visibilità e caricatore.</li></ul><p><a href="https://www.protezionecivilegenzano.it/rischi-prevenzione/kit-emergenza/">Prepara il tuo kit</a></p><h4>Fonti</h4><ul><li><a href="https://www.protezionecivilegenzano.it/rischi-prevenzione/kit-emergenza/">Kit di emergenza</a></li><li><a href="https://www.protezionecivilegenzano.it/piano-familiare/">Piano familiare</a></li></ul>
+<h3>11. Incendio in casa</h3><p>Il fumo è più pericoloso delle fiamme. Una porta chiusa rallenta il fuoco e ti fa guadagnare tempo.</p><h4>Cosa fare</h4><ul><li>Esci subito e chiudi le porte dietro di te.</li><li>Usa le scale e chiama il 112 quando sei al sicuro.</li><li>Se c’è fumo abbassati: vicino al pavimento si respira meglio.</li><li>Se non puoi uscire, chiudi la porta, metti panni bagnati nelle fessure e fatti vedere dalla finestra.</li></ul><h4>Cosa evitare</h4><ul><li>Non usare l’ascensore.</li><li>Non aprire una porta calda: dall’altra parte c’è il fuoco.</li><li>Non rientrare per recuperare oggetti.</li><li>Non gettare acqua sull’olio che brucia.</li><li>Non usare acqua su apparecchi elettrici in tensione.</li></ul><h4>Se prende fuoco una padella</h4><ul><li>Spegni il fornello e copri con un coperchio, se puoi farlo senza bruciarti.</li><li>Non usare acqua e non spostare la padella.</li></ul><h4>Se le scale sono piene di fumo</h4><ul><li>Resta in casa, chiudi la porta e metti panni bagnati sotto.</li><li>Vai alla finestra e fatti vedere.</li></ul><h4>Se brucia un apparecchio elettrico</h4><ul><li>Stacca la corrente dal quadro generale, se puoi farlo in sicurezza.</li><li>Non usare acqua.</li><li>Se il fuoco non si ferma subito, esci e chiama il 112.</li></ul><p><a href="https://www.protezionecivilegenzano.it/comunicazioni/2026-05-13-incendi-domestici-cucina-elettrodomestici/">Approfondisci gli incendi in casa</a></p><h4>Fonti</h4><ul><li><a href="https://www.protezionecivilegenzano.it/comunicazioni/2026-05-13-incendi-domestici-cucina-elettrodomestici/">Incendi domestici</a></li><li><a href="https://www.protezionecivilegenzano.it/formazione/cosa-fare-in-caso-di/">Cosa fare in caso di emergenza</a></li></ul>
+<h3>12. Gas e monossido</h3><p>Il gas di casa ha un odore forte. Il monossido di carbonio invece non si vede e non si sente: per questo è più insidioso.</p><h4>Cosa fare</h4><ul><li>Se senti odore di gas apri porte e finestre. Chiudi il rubinetto solo se lo raggiungi subito.</li><li>Esci e chiama il 112 da fuori.</li><li>Fai controllare ogni anno caldaia, stufe e canna fumaria da un tecnico.</li><li>Se più persone in casa hanno mal di testa, nausea o vertigini, aprite le finestre, uscite tutti e chiamate il 112 da fuori.</li></ul><h4>Cosa evitare</h4><ul><li>Non accendere luci, fiamme o apparecchi elettrici e non usare il telefono in casa.</li><li>Non usare bracieri, barbecue o generatori al chiuso.</li><li>Non tappare le prese d’aria.</li></ul><h4>Se rientri e senti odore di gas</h4><ul><li>Non suonare il campanello e non accendere la luce.</li><li>Esci subito e avvisa i vicini a voce.</li></ul><h4>Se usi una bombola di GPL</h4><ul><li>Il GPL è più pesante dell’aria e si raccoglie in basso, anche negli scantinati.</li><li>Non lasciare le bombole al sole o vicino a fonti di calore.</li></ul><h4>Se qualcuno è svenuto</h4><ul><li>Chiama subito il 112: può essere monossido.</li><li>Non entrare in una stanza piena di fumi. Porta fuori la persona solo se puoi farlo senza rischi.</li></ul><p><a href="https://www.misericordia-ariccia.it/dossier/primo-soccorso/#monossido">Guarda che cosa fare con il monossido di carbonio</a></p><h4>Fonti</h4><ul><li><a href="https://www.vigilfuoco.it/sites/default/files/noi-docs/14_noivvf_02_2016_attenti%20al%20monossido.pdf">Vigili del Fuoco, «Attenti al monossido» (PDF)</a></li><li><a href="https://www.protezionecivilegenzano.it/comunicazioni/2026-10-02-monossido-carbonio-intossicazioni/">Monossido di carbonio</a></li><li><a href="https://www.protezionecivilegenzano.it/rischi-prevenzione/idee-sbagliate/">Idee sbagliate: odore di gas</a></li></ul>
+<h3>13. Blackout</h3><p>Di solito la corrente torna presto. Con una torcia e una radio a pile puoi aspettare in sicurezza.</p><h4>Cosa fare</h4><ul><li>Usa la torcia, non le candele.</li><li>Stacca gli elettrodomestici e lascia accesa una sola lampada, per capire quando torna la corrente.</li><li>Tieni chiusi frigorifero e congelatore.</li><li>Quando torna la corrente, riaccendi gli apparecchi uno alla volta.</li></ul><h4>Cosa evitare</h4><ul><li>Non usare generatori, barbecue o fornelli da campeggio al chiuso.</li><li>Non usare l’ascensore.</li><li>Non chiamare il 112 se non c’è un pericolo reale.</li></ul><h4>Se sei bloccato in ascensore</h4><ul><li>Premi il pulsante di allarme e aspetta.</li><li>Non forzare le porte.</li></ul><h4>Se usi un apparecchio medico</h4><ul><li>Attiva la batteria di riserva.</li><li>Se l’apparecchio è salvavita e resta senza corrente, chiama il 112.</li></ul><h4>Il cibo nel congelatore</h4><ul><li>Se resta chiuso si conserva fino a 24 ore.</li></ul><p><a href="https://www.protezionecivilegenzano.it/rischi-prevenzione/blackout/">Approfondisci il blackout</a></p><h4>Fonti</h4><ul><li><a href="https://www.protezionecivilegenzano.it/rischi-prevenzione/blackout/">Blackout</a></li></ul>
+<h3>14. Emergenza a scuola</h3><p>Ogni scuola ha un piano di emergenza e un punto di raccolta. Le prove servono a sapere già cosa fare.</p><h4>Cosa fare</h4><ul><li>Ascolta l’insegnante e segui il percorso indicato.</li><li>Con il terremoto riparati sotto il banco ed esci solo quando te lo dicono.</li><li>Raggiungi il punto di raccolta con la tua classe.</li><li>Avvisa subito se manca un compagno o se qualcuno sta male.</li></ul><h4>Cosa evitare</h4><ul><li>Non correre e non usare l’ascensore.</li><li>Non tornare indietro per zaino o telefono.</li><li>Non diffondere voci o messaggi non verificati.</li></ul><h4>Se sei un genitore</h4><ul><li>Non andare subito a scuola e non intasare le linee.</li><li>Segui le comunicazioni della scuola e del Comune.</li></ul><h4>Se sei in bagno o in corridoio</h4><ul><li>Esci con il primo adulto che incontri.</li><li>Raggiungi la tua classe al punto di raccolta.</li></ul><h4>Se un compagno ha una disabilità</h4><ul><li>L’aiuto è già previsto dal piano: segui le indicazioni dell’insegnante.</li></ul><p><a href="/bambini-e-scuole/">Guarda i giochi e i materiali della Misericordia per le scuole</a></p><h4>Fonti</h4><ul><li><a href="https://www.protezionecivilegenzano.it/rischi-prevenzione/scuole-genzano-rischi-locali/">Scuole di Genzano e rischi del territorio</a></li><li><a href="https://www.protezionecivilegenzano.it/formazione/schede-stampabili/kit-docente-supplente/">Kit per il docente supplente</a></li></ul>
+<h3>15. Sostanze pericolose</h3><p>Un incidente a uno stabilimento o a un’autocisterna può liberare sostanze tossiche. La regola è: entra, chiudi, ascolta.</p><h4>Cosa fare</h4><ul><li>Entra nell’edificio più vicino.</li><li>Chiudi porte e finestre e spegni ventilazione e condizionatori.</li><li>Sigilla le fessure con nastro o panni umidi. Se l’edificio ha più piani, sali ai piani alti: di solito le nubi tossiche pesano più dell’aria. Se le autorità dicono altro, segui le loro istruzioni.</li><li>Ascolta radio e canali ufficiali e aspetta il cessato allarme. Se le autorità ordinano di evacuare, esci e segui le istruzioni.</li></ul><h4>Cosa evitare</h4><ul><li>Non attraversare la nube, a piedi o in auto.</li><li>Non avvicinarti per curiosità o per fare video.</li><li>Non andare a prendere i bambini a scuola durante l’allarme: la scuola applica il proprio piano.</li></ul><h4>In auto</h4><ul><li>Chiudi i finestrini e spegni la ventilazione.</li><li>Segui le indicazioni delle autorità per allontanarti.</li></ul><h4>Se un’autocisterna con pannelli arancioni ha un incidente o una perdita</h4><ul><li>Allontanati e chiama il 112. Fallo anche se vedi fumo o senti un odore insolito.</li><li>Riferisci i numeri del pannello solo se li leggi da lontano, senza avvicinarti.</li></ul><h4>Dopo l’allarme</h4><ul><li>Arieggia bene la casa.</li><li>Non mangiare frutta e verdura dell’orto finché le autorità non lo permettono.</li><li>Se hai tosse o bruciore agli occhi chiama il 112.</li></ul><p><a href="https://www.protezionecivilegenzano.it/rischi-prevenzione/rischio-industriale/">Approfondisci l’incidente chimico-industriale</a></p><h4>Fonti</h4><ul><li><a href="https://www.protezionecivilegenzano.it/rischi-prevenzione/rischio-industriale/">Rischio chimico-industriale</a></li><li><a href="https://iononrischio.protezionecivile.gov.it/it/preparati/industriale/cosa-fare/">Io non rischio: industrie, cosa fare</a></li><li><a href="https://www.protezionecivile.gov.it/static/20052ad37957f026e7d7ece33e7ea357/parte-2-linee-guida-linformazione-alla-popolazione.pdf">Dipartimento della Protezione Civile: informazione alla popolazione sul rischio industriale (PDF)</a></li></ul>
+<h3>16. Animali in emergenza</h3><p>Anche gli animali fanno parte del piano familiare. Prepara prima tutto quello che serve a loro.</p><h4>Cosa fare</h4><ul><li>Prepara cibo, acqua, ciotola, medicine, guinzaglio e trasportino.</li><li>Tieni con te il libretto sanitario e una foto recente.</li><li>Controlla che il microchip sia registrato con i tuoi dati attuali.</li><li>Scrivi nel piano familiare il numero del veterinario.</li><li>Con il caldo garantisci sempre acqua e ombra.</li></ul><h4>Cosa evitare</h4><ul><li>Non lasciare mai un animale in auto al sole.</li><li>Non portare il cane sull’asfalto rovente.</li><li>Non metterti in pericolo per recuperarlo: avvisa i soccorritori.</li></ul><h4>Se la casa non è agibile</h4><ul><li>Scegli prima un parente, un amico o un luogo che possa ospitare l’animale.</li></ul><h4>Se l’animale è rimasto in una zona evacuata</h4><ul><li>Non rientrare: segnala ai soccorritori che è lì.</li></ul><h4>Se trovi un animale ferito</h4><ul><li>Ai Castelli Romani avvisa il servizio veterinario della ASL Roma 6 o i Carabinieri forestali.</li><li>Se c’è un pericolo immediato chiama il 112.</li></ul><p><a href="https://www.protezionecivilegenzano.it/formazione/kit-calamita-animali/">Prepara il kit per gli animali</a></p><h4>Fonti</h4><ul><li><a href="https://www.protezionecivilegenzano.it/formazione/kit-calamita-animali/">Kit calamità per gli animali</a></li><li><a href="https://www.protezionecivilegenzano.it/piano-familiare/">Piano familiare</a></li><li><a href="https://www.protezionecivilegenzano.it/dossier/animali-nell-emergenza/">Dossier: gli animali nell’emergenza</a></li></ul>
+<h3>17. IT-alert</h3><p>IT-alert è il sistema nazionale di allarme pubblico. Il messaggio arriva sui telefoni accesi nella zona in pericolo, senza app.</p><h4>Cosa fare</h4><ul><li>Leggi tutto il messaggio: dice che cosa succede e che cosa fare.</li><li>Avvisa familiari e vicini che potrebbero non averlo ricevuto.</li><li>Segui radio, televisione e canali ufficiali.</li><li>Se il messaggio inizia con TEST, non devi fare nulla.</li></ul><h4>Cosa evitare</h4><ul><li>Non chiamare il 112 per chiedere informazioni sul messaggio.</li><li>Non dare dati o denaro a chi scrive a nome di IT-alert: è una truffa.</li><li>Non aspettarti un IT-alert per terremoti, incendi o allerte meteo: per questi non è attivo.</li></ul><h4>Se il telefono è spento o senza rete</h4><ul><li>Il messaggio non arriva: chiedi a chi ti sta vicino e ascolta la radio.</li></ul><h4>Se il telefono è silenzioso</h4><ul><li>Il messaggio arriva, ma il suono può non partire.</li></ul><h4>Se non senti bene</h4><ul><li>Tieni attivi la vibrazione e il segnale luminoso del telefono.</li><li>In base al modello, il messaggio può arrivare anche allo smartwatch collegato.</li></ul><p><a href="https://www.protezionecivilegenzano.it/comunicazioni/2026-06-11-it-alert-come-funziona-reagire/">Scopri come funziona IT-alert</a></p><h4>Fonti</h4><ul><li><a href="https://www.it-alert.gov.it/it/faq/">IT-alert, domande frequenti</a></li><li><a href="https://www.protezionecivilegenzano.it/comunicazioni/2026-06-11-it-alert-come-funziona-reagire/">IT-alert: come funziona e come reagire</a></li></ul>
+<h3>18. Chiama il 112</h3><p>Il 112 è il numero unico per le emergenze. È gratuito e funziona anche senza credito.</p><h4>Cosa fare</h4><ul><li>Spiega dove sei: comune, via, numero civico o un punto riconoscibile.</li><li>Racconta che cosa è successo e quante persone sono coinvolte.</li><li>Rispondi con calma alle domande.</li><li>Di’ come ti chiami e lascia il tuo numero di telefono.</li></ul><h4>Cosa evitare</h4><ul><li>Non chiudere la chiamata prima che te lo dica l’operatore.</li><li>Non chiamare il 112 per chiedere informazioni sul meteo o sulla viabilità.</li><li>Non dare per scontato che abbia già chiamato qualcun altro.</li></ul><h4>Se non puoi parlare</h4><ul><li>Usa l’app «112 Where Are U»: permette una chiamata muta e invia la tua posizione.</li></ul><h4>Se non parli italiano</h4><ul><li>Chiama lo stesso e di’ subito quale lingua parli: possono passarti un interprete.</li></ul><h4>Se è una segnalazione di protezione civile non urgente</h4><ul><li>Chiama la Sala operativa della Regione Lazio all’803 555. Se qualcuno è in pericolo chiama sempre il 112.</li></ul><p><a href="/numeri-utili/">Salva i numeri utili</a></p><h4>Fonti</h4><ul><li><a href="/numeri-utili/">Numeri utili</a></li><li><a href="https://www.protezionecivilegenzano.it/comunicazioni/2026-10-08-segnalare-emergenze-112-come-fare/">Segnalare un’emergenza al 112</a></li><li><a href="https://www.protezionecivilegenzano.it/comunicazioni/2026-04-27-app-where-are-u-112-localizzazione-emergenza/">L’app Where Are U</a></li></ul>
+<h3>19. Arresto cardiaco</h3><p>Se una persona non risponde e non respira normalmente, il cuore può essersi fermato. I primi minuti sono decisivi e tutti possono aiutare.</p><h4>Cosa fare</h4><ul><li>Se non risponde, chiama subito il 112 e metti il vivavoce. Intanto controlla se respira.</li><li>Se non respira normalmente comincia il massaggio cardiaco: mani al centro del torace, da 100 a 120 compressioni al minuto, profonde 5-6 centimetri in un adulto.</li><li>Manda qualcuno a prendere il defibrillatore (DAE), accendilo e segui la voce.</li><li>Continua fino all’arrivo dei soccorsi.</li></ul><h4>Cosa evitare</h4><ul><li>Non perdere tempo aspettando l’ambulanza senza fare nulla.</li><li>Non toccare la persona quando il defibrillatore analizza il ritmo o dà la scarica.</li></ul><h4>Se non hai mai fatto un corso</h4><ul><li>Fai solo le compressioni: l’operatore del 112 ti guida.</li><li>Poi impara dal vivo: la Misericordia di Ariccia organizza corsi di primo soccorso e BLSD.</li></ul><h4>Se siete in due</h4><ul><li>Uno fa il massaggio, l’altro chiama il 112 e cerca il defibrillatore.</li></ul><h4>Se la persona respira normalmente</h4><ul><li>Resta con lei, chiama il 112 e controlla che continui a respirare.</li></ul><p><a href="https://www.misericordia-ariccia.it/dossier/primo-soccorso/">Guarda che cosa fare con i nostri video</a></p><h4>Fonti</h4><ul><li><a href="https://www.ircouncil.it/wp-content/uploads/2026/02/CAPITOLO_4-BLS-ADULTO.pdf">Italian Resuscitation Council, Linee guida 2025, capitolo 4 (PDF)</a></li><li><a href="https://www.protezionecivilegenzano.it/formazione/primo-soccorso/massaggio-cardiaco/">Massaggio cardiaco</a></li></ul>
+<h3>20. Persona dispersa</h3><p>Perdersi in un bosco può capitare a tutti. Prima si avvisano i soccorsi, prima iniziano le ricerche.</p><h4>Cosa fare</h4><ul><li>Se ti perdi fermati, mantieni la calma e chiama il 112.</li><li>Descrivi che cosa vedi e da dove sei partito.</li><li>Torna sui tuoi passi solo se riconosci la strada ed è sicura.</li><li>Prima di partire di’ a qualcuno dove vai e quando torni.</li></ul><h4>Cosa evitare</h4><ul><li>Non andare avanti alla cieca.</li><li>Non andare nel bosco da solo o senza telefono carico.</li><li>Non aspettare ore prima di segnalare una persona scomparsa.</li></ul><h4>Se qualcuno non rientra</h4><ul><li>Chiama subito il 112.</li><li>Racconta come è vestito, dove andava e se ha bisogno di medicine.</li></ul><h4>Prima di un’escursione</h4><ul><li>Installa le app «112 Where Are U» e GeoResQ.</li><li>Porta acqua, torcia, fischietto e telefono carico.</li></ul><h4>Se arriva il buio</h4><ul><li>Copriti, resta fermo e usa la torcia per farti vedere.</li><li>Fischia sei volte in un minuto, poi fai una pausa di un minuto e ripeti.</li></ul><p><a href="https://www.protezionecivilegenzano.it/comunicazioni/2026-05-21-perdersi-nei-boschi-castelli-romani/">Leggi come non perdersi nei boschi</a></p><h4>Fonti</h4><ul><li><a href="https://www.protezionecivilegenzano.it/comunicazioni/2026-05-21-perdersi-nei-boschi-castelli-romani/">Perdersi nei boschi dei Castelli Romani</a></li><li><a href="https://www.protezionecivilegenzano.it/comunicazioni/2026-05-25-ricerca-dispersi-soccorso-volontariato/">La ricerca dei dispersi</a></li></ul>
+<h3>21. Area di attesa</h3><p>È un luogo sicuro all’aperto dove ritrovarsi subito dopo un terremoto o un’evacuazione. Qui ricevi le prime informazioni.</p><h4>Cosa fare</h4><ul><li>Scopri oggi qual è l’area più vicina a casa, alla scuola e al lavoro.</li><li>Vai a piedi, se puoi.</li><li>Fatti registrare e segui le indicazioni di chi gestisce l’area.</li><li>Cerca le aree di attesa nel piano di protezione civile del tuo Comune.</li></ul><h4>Cosa evitare</h4><ul><li>Non usare l’auto se non è necessario: le strade servono ai soccorsi.</li><li>Non tornare in casa finché le autorità non lo permettono.</li></ul><h4>Se non puoi muoverti da solo</h4><ul><li>Individua già oggi almeno due persone di fiducia che possano aiutarti a uscire.</li><li>Prepara una scheda con medicine, ausili e contatti.</li></ul><h4>Se i tuoi figli sono a scuola</h4><ul><li>Non correre a prenderli: la scuola segue il proprio piano.</li><li>Chiedi oggi alla scuola dove troverai le comunicazioni per le famiglie.</li></ul><p><a href="https://www.protezionecivilegenzano.it/aree-attesa/">Un esempio: le aree di attesa di Genzano di Roma</a></p><h4>Fonti</h4><ul><li><a href="https://www.protezionecivilegenzano.it/aree-attesa/">Le aree di attesa di Genzano di Roma</a></li><li><a href="https://www.protezionecivilegenzano.it/piano-familiare/">Piano familiare</a></li></ul>
+<h3>22. Centro operativo comunale</h3><p>Nelle emergenze il Comune apre il Centro operativo comunale (COC). Da qui il sindaco coordina soccorsi e assistenza.</p><h4>Cosa fare</h4><ul><li>Segui le comunicazioni ufficiali del Comune.</li><li>Segnala al Comune chi ha bisogno di assistenza, come persone sole o con disabilità.</li><li>Leggi il piano di protezione civile del tuo Comune prima che serva.</li></ul><h4>Cosa evitare</h4><ul><li>Non diffondere notizie che non arrivano da fonti ufficiali.</li><li>Non chiamare il 112 per avere informazioni: serve a chi è in pericolo.</li></ul><h4>Se assisti una persona fragile</h4><ul><li>Segnala oggi la sua situazione al Comune o ai servizi sociali. Se ti serve un consiglio, ad Ariccia c’è anche il Centro di Ascolto della Misericordia.</li></ul><h4>Se leggi una notizia allarmante</h4><ul><li>Controllala sui canali del Comune prima di condividerla.</li></ul><p><a href="https://www.protezionecivilegenzano.it/piano-emergenza/">Un esempio: il piano di emergenza di Genzano di Roma</a></p><h4>Fonti</h4><ul><li><a href="https://www.protezionecivilegenzano.it/piano-emergenza/">Piano di emergenza comunale</a></li><li><a href="https://www.protezionecivilegenzano.it/conoscere/le-quattro-fasi/modello-di-intervento/">Il modello di intervento</a></li></ul>
+<h3>23. Area di ricovero</h3><p>Qui trova un alloggio temporaneo chi non può tornare a casa. I volontari montano tende e servizi e assistono le persone.</p><h4>Cosa fare</h4><ul><li>Fatti registrare all’arrivo.</li><li>Mostra la scheda con medicine, allergie e altri bisogni a chi ti accoglie.</li><li>Porta con te lo zaino di emergenza.</li><li>Se vuoi aiutare, diventa volontario: la formazione si fa prima dell’emergenza.</li></ul><h4>Cosa evitare</h4><ul><li>Non andare nelle zone colpite di tua iniziativa: puoi intralciare i soccorsi.</li><li>Non confonderla con l’area di attesa, dove si va subito dopo l’evento.</li></ul><h4>Se hai una terapia salvavita</h4><ul><li>Porta le medicine per alcuni giorni e la lista delle terapie.</li><li>Dillo subito a chi ti accoglie.</li></ul><h4>Se hai animali</h4><ul><li>Porta guinzaglio, trasportino e libretto sanitario.</li><li>Chiedi prima al Comune come è prevista l’accoglienza degli animali.</li></ul><p><a href="/diventa-volontario/">Diventa volontario della Misericordia di Ariccia</a></p><h4>Fonti</h4><ul><li><a href="https://www.protezionecivilegenzano.it/cartografia/">Cartografia: le aree di ricovero</a></li><li><a href="https://www.protezionecivilegenzano.it/piano-familiare/">Piano familiare</a></li></ul>
+<h3>24. Volontari della Misericordia</h3><p>Dalla sede partono i mezzi per chi deve curarsi. I volontari assistono anche agli eventi e aiutano le famiglie in difficoltà.</p><h4>Cosa fare</h4><ul><li>In emergenza chiama il 112: è la centrale a mandare i soccorsi.</li><li>Per prenotare un trasporto o l’assistenza a un evento chiama la Misericordia di Ariccia: 348 4068657.</li><li>Se vuoi aiutare, puoi cominciare dai 16 anni: la formazione si fa insieme.</li></ul><h4>Cosa evitare</h4><ul><li>Non chiamare la sede per chiedere un soccorso urgente.</li><li>Non partire da solo verso le zone colpite.</li><li>Non intralciare i mezzi di soccorso.</li></ul><h4>Se vuoi diventare volontario</h4><ul><li>Passa in sede o chiama il 328 8105399 o lo 06 933 3717: ti raccontiamo che cosa facciamo.</li></ul><h4>Se devi andare a una visita e non puoi muoverti da solo</h4><ul><li>La Misericordia di Ariccia ti accompagna in ambulanza, in auto o con il mezzo con la pedana. Prenota al 348 4068657.</li></ul><h4>Se una famiglia è in difficoltà</h4><ul><li>Il Centro di Ascolto e il Banco Alimentare della Misericordia di Ariccia possono aiutarla: chiama il 348 4068657.</li></ul><h4>Se incontri una squadra al lavoro</h4><ul><li>Resta fuori dall’area e segui le indicazioni.</li></ul><p><a href="/diventa-volontario/">Diventa volontario della Misericordia di Ariccia</a></p><h4>Fonti</h4><ul><li><a href="/diventa-volontario/">Diventa volontario della Misericordia di Ariccia</a></li><li><a href="/numeri-utili/">Numeri utili</a></li></ul></div></details>
+<p style="font-size:15px">In caso di pericolo chiama il 112. Le indicazioni riprendono quelle della campagna «Io non rischio», del Dipartimento della Protezione civile e del sito della Protezione Civile di Genzano di Roma.<br>Il gioco nasce con la Protezione Civile di Genzano di Roma ed è pubblicato anche qui, con la veste della Misericordia di Ariccia.<br>Indicazioni ricontrollate il 28 dicembre 2026: le fonti sono in fondo a ogni scheda.<br>Grafica 3D: three.js (licenza MIT). Musica ed effetti sono generati dalla pagina. Testi e scene: licenza CC BY-NC-SA 4.0.</p>
+<p><a class="tasto" href="/giochi/">Torna ai giochi</a> <a class="tasto" href="/lim/">Pronto per la LIM</a> <a class="tasto" href="https://www.misericordia-ariccia.it/dossier/primo-soccorso/">Primo soccorso</a> <a class="tasto" href="/diventa-volontario/">Diventa volontario</a></p>
+<button class="via" id="eChiudi" type="button">Chiudi</button></div></dialog>
+<div id="attesa" role="status">Costruisco la città…</div>
+<audio id="voce" preload="none"></audio>
+<div class="micro" aria-hidden="true">Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · Misericordia di Ariccia · misericordia-ariccia.it · 2026 · </div>
+<style>
+#sotto i {
+  font-style: normal;
+}
+header {
+  display: flex;
+  align-items: flex-start;
+}
+header > div {
+  flex: 1;
+}
+.indietro {
+  pointer-events: auto;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 2px 10px 0 0;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--blu);
+  box-shadow: 0 2px 8px #08264d33;
+}
+header .ente {
+  margin: 0 0 1px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.ente a {
+  pointer-events: auto;
+  color: #08264d;
+  display: inline-block;
+  padding: 3px 6px;
+  margin: -3px 0 -3px 6px;
+}
+#filtri {
+  top: 112px;
+}
+body.lim #filtri {
+  top: 116px;
+}
+.tasto {
+  display: inline-block;
+  min-height: 44px;
+  padding: 9px 16px;
+  margin: 0 6px 6px 0;
+  border-radius: 12px;
+  background: #e3ecf7;
+  color: var(--blu);
+  font-weight: 700;
+}
+#fonti {
+  font-size: 16px;
+}
+.micro {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  font-size: 5px;
+  line-height: 6px;
+  height: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  color: #08264d;
+  opacity: .55;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .ente a {
+    display: none;
+  }
+  #sotto {
+    font-size: clamp(12px, 3.7vw, 15px);
+    white-space: nowrap;
+  }
+  #filtri {
+    top: 100px;
+  }
+}
+@media (max-width: 380px) {
+  #sotto i {
+    display: none;
+  }
+}
+@media (max-height: 520px) and (min-width: 600px) {
+  #filtri {
+    top: 66px;
+  }
+  header .ente {
+    display: block;
+    font-size: 13px;
+  }
+  .indietro {
+    margin-top: 4px;
+  }
+}
+.solo-testo,
+.solo-testo body {
+  height: auto;
+  overflow: auto;
+  background: #fff;
+}
+.solo-testo #scena,
+.solo-testo #attesa,
+.solo-testo #barra,
+.solo-testo #mossa,
+.solo-testo #filtri,
+.solo-testo #gruppi,
+.solo-testo #targhe,
+.solo-testo #eChiudi {
+  display: none;
+}
+.solo-testo header {
+  position: static;
+  padding: 14px 16px;
+  max-width: none;
+}
+.solo-testo dialog {
+  display: block;
+  position: static;
+  width: auto;
+  max-width: 760px;
+  max-height: none;
+  margin: 0 auto;
+}
+</style>
+<noscript><style>
+html,
+body {
+  height: auto;
+  overflow: auto;
+  background: #fff;
+}
+#scena,
+#attesa,
+#barra,
+#mossa,
+#gruppi,
+#targhe,
+#eChiudi {
+  display: none;
+}
+header {
+  position: static;
+  padding: 14px 16px;
+}
+dialog {
+  display: block;
+  position: static;
+  width: auto;
+  max-width: 760px;
+  max-height: none;
+  margin: 0 auto;
+}
+</style></noscript>
+
+<script src="index-script1.js?v=7257ca704f"></script>
+<script src="citta.js?v=25e401a79e"></script>
+</body>
+</html>

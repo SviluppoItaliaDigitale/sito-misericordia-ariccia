@@ -19,6 +19,13 @@
       {{ end }}
     </div>
   </section>
+  <section class="container" aria-labelledby="vet-citta">
+    <h2 id="vet-citta">Una città da esplorare insieme</h2>
+    <div class="vet-griglia">
+      {{ range site.Data.giochi.citta }}<a class="vet-scheda vet-grande vet-larga" href="{{ .url | relURL }}"><span class="vet-img"><img src="{{ printf "giochi/%s" .img | relURL }}" alt="" width="1600" height="900" loading="lazy" decoding="async"></span><h3>{{ .titolo }}</h3><p>{{ .testo }}</p></a>
+      {{ end }}
+    </div>
+  </section>
   <section class="container" aria-labelledby="vet-mise">
     <h2 id="vet-mise">Con la divisa della Misericordia</h2>
     <p class="vet-nota">Casi, luoghi e imprevisti cambiano a ogni partita.</p>

@@ -3,6 +3,8 @@ eta:
   - {titolo: "Piccoli Esploratori", eta: "3-6 anni", url: "/giochi/infanzia/", img: "infanzia/rifugio-tina/img/copertina.jpg", testo: "La tartaruga Tina, i segnali, il 112, i suoni dell'emergenza. Meglio con un adulto accanto."}
   - {titolo: "Scuola primaria", eta: "6-11 anni", url: "/giochi/primaria/", img: "primaria/labirinto-evacuazione/img/copertina.jpg", testo: "Il labirinto di evacuazione in 3D, lo zaino di emergenza, quiz, cruciverba e cartelli."}
   - {titolo: "Ragazzi", eta: "11-19 anni", url: "/giochi/ragazzi/", img: "ragazzi/emergency-responder/img/copertina.jpg", testo: "Vero o bufala, radio, triage, scelte difficili e il simulatore del centro operativo."}
+citta:
+  - {titolo: "La città dell'emergenza", url: "/giochi/citta-dell-emergenza/", img: "citta-dell-emergenza/img/copertina.jpg", testo: "Una città inventata, in 3D, da girare col dito: apri 24 luoghi, dal terremoto al defibrillatore, guarda che cosa succede e che cosa fare. Poi gioca da solo o sfida un'altra squadra, anche sulla LIM. Dagli 8 anni."}
 misericordia:
   - {titolo: "Servizio con i nostri mezzi", url: "/giochi/servizio-misericordia/", img: "sfondi/fermata.jpg", testo: "Simulatore di guida in 3D sulla cartina dei Castelli Romani: la sala operativa assegna il servizio, tu controlli il mezzo, prendi a bordo la persona e la porti a destinazione con prudenza."}
   - {titolo: "Emergenza simulata", url: "/giochi/emergenza-misericordia/", img: "sfondi/stazione.jpg", testo: "Lo stesso simulatore in modalità Emergenza: tre missioni in fila, sirena e lampeggiante solo quando servono, cambi di priorità via radio. È una simulazione: la Misericordia di Ariccia fa trasporti programmati e servizi sociali; in un'emergenza vera si chiama il 112."}

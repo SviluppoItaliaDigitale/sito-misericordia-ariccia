@@ -35,6 +35,10 @@ Nelle pagine per le scuole c'è il pulsante **«Modalità Aula: proietta questa 
 - **Proietta**: con Chrome o Edge, la pagina va su un altro schermo (Chromecast, TV, secondo monitor) e il vostro computer o tablet fa da telecomando;
 - **Esci** (o il tasto Esc): si torna alla pagina.
 
+## Un gioco per tutta la classe
+
+[La città dell'emergenza](/giochi/citta-dell-emergenza/) è una città in 3D con 24 luoghi da aprire. Il pulsante «LIM» ingrandisce le scritte e porta i comandi vicino a chi sta alla lavagna. Con la **sfida a squadre** giocano da 2 a 4 squadre, a turno. Musica ed effetti si spengono dal pulsante con l'altoparlante.
+
 ## Usarli col dito
 
 I pulsanti per scaricare i materiali e quelli della Modalità Aula sono alti almeno 44 pixel, la misura consigliata dalle linee guida sull'accessibilità (WCAG 2.2) per i comandi da toccare, e niente richiede il doppio clic, il trascinamento o il passaggio del mouse.

@@ -275,6 +275,8 @@ dati:
   dove:
   - "content/en/numeri-utili.md"
   - "content/numeri-utili.md"
+  - "static/giochi/citta-dell-emergenza/index.html"
+  - "static/giochi/citta-dell-emergenza/citta.js"
   fonte: "https://regione.lazio.it/protezione-civile/sala-operativa-regionale"
   tipo: "emergenza"
   delicato: false
@@ -1736,6 +1738,7 @@ dati:
   cosa: "Cellulare per servizi e trasporti (anche WhatsApp)."
   valore: "348 4068657"
   dove:
+  - "scripts/gemello-pc/personalizzazioni.json"
   - "content/news/2027-05-01-primo-maggio-lavoro-e-volontariato.md"
   - "content/news/2027-05-08-festa-della-mamma-ti-accompagniamo.md"
   - "content/news/2027-05-14-pentecoste-opere-misericordia-spirituale.md"
@@ -1804,6 +1807,7 @@ dati:
   cosa: "Telefono fisso della sede operativa; per amministrazione, corsi e formazione va accanto al 328 8105399; per il Centro di Ascolto si dà il fisso dell'ufficio (Alessandro, 13/12/2026)."
   valore: "06 933 3717"
   dove:
+  - "scripts/gemello-pc/personalizzazioni.json"
   - "content/news/2026-12-17-letterine-babbo-natale.md"
   - "scripts/natale-letterine/pagina.html"
   - "content/servizi/formazione.md"
@@ -1829,6 +1833,7 @@ dati:
   cosa: "Cellulare per amministrazione, corsi, formazione, iscrizioni, Servizio Civile e ogni attività che non riguarda ambulanze e auto speciali, accanto al fisso 06 933 3717 (Alessandro, 19/11/2026)."
   valore: "328 8105399"
   dove:
+  - "scripts/gemello-pc/personalizzazioni.json"
   - "content/servizi/formazione.md"
   - "content/en/formazione.md"
   - "content/faq.md"

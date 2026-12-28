@@ -51,6 +51,8 @@ SEZIONI = {p.name for p in (PC / "content").iterdir() if p.is_dir()} | {p.stem f
 COLORI = [("#003366", "#003F85"), ("#001f42", "#002B5C"), ("#001a33", "#002B5C"), ("#002147", "#002B5C"), ("#ffbe2e", "#FCEB0C"), ("#E5A13A", "#FCEB0C"), ("#8a5300", "#a89800"), ("#f0b456", "#fff34d"), ("0,51,102", "0,63,133"), ("0, 51, 102", "0, 63, 133")]
 # La Protezione Civile ha il suo ambiente dei giochi (dal 25/12/2026); qui vale la veste di misericordia.css e veste.js.
 SOLO_PC = {"ambiente.css", "ambiente.js", "scheda.jpg"}
+# Giochi a tutto schermo con la loro impaginazione: niente testata, copertina e veste comuni; colori e caratteri in personalizzazioni.json.
+AUTONOMI = ("citta-dell-emergenza",)
 TESTO = {".html", ".js", ".css", ".json", ".svg", ".md", ".txt"}
 
 
@@ -60,7 +62,7 @@ def escluso(rel: str) -> bool:
 
 def sorgenti():
     """(file originale, percorso sotto static/giochi)"""
-    for cartella in ("assets", "infanzia", "primaria", "ragazzi"):
+    for cartella in ("assets", "infanzia", "primaria", "ragazzi", *AUTONOMI):
         for f in sorted((PC / "static/giochi" / cartella).rglob("*")):
             rel = f.relative_to(PC / "static/giochi").as_posix()
             if f.is_file() and not escluso(rel) and "/prove/" not in rel and f.name not in SOLO_PC:
@@ -163,7 +165,8 @@ def tabelle():
 
 def converti(f, rel):
     if f.suffix not in TESTO:
-        return f.read_bytes(), []
+        nostro = QUI / "proprie" / rel  # voci registrate di nuovo per i testi della Misericordia
+        return (nostro if nostro.exists() else f).read_bytes(), []
     t = f.read_text(encoding="utf-8")
     if "/vendor/" in rel or "/pittogrammi/" in rel:
         if rel.endswith("bootstrap-italia.min.css"):
@@ -205,6 +208,8 @@ def converti(f, rel):
             extra.append((str(Path(rel).with_name(nome)), corpo.strip("\n").encode() + b"\n"))
             return f'<script{attr} src="{nome}?v={hashlib.sha256(corpo.encode()).hexdigest()[:10]}"></script>'
         t = re.sub(r"<script([^>]*)>(.*?)</script>", fuori, t, flags=re.S)
+        if rel.startswith(AUTONOMI):
+            return t.encode(), extra
         t = abili(t, f, rel) if rel.startswith("abili-a-proteggere/") else veste(t, f, rel)
         t = t.replace("</head>", '  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">\n</head>', 1)
     return t.encode(), extra
