@@ -4,6 +4,7 @@ titoloSeo: "Banco Alimentare 2026 ad Ariccia: 31 famiglie e 82 persone aiutate d
 date: 2026-12-29
 canale: "misericordia"
 slug: "banco-alimentare-persone-aiutate-2026"
+controllo_editoriale: "2026-12-28"
 description: "Nel 2026 la Misericordia di Ariccia ha sostenuto con gli aiuti del Banco Alimentare 31 nuclei familiari, 82 persone: il bilancio dell'anno, con i dati aggiornati a dicembre."
 immagine: "/img/news/2026-12-29-banco-alimentare-persone-aiutate-2026-grafica.jpg"
 social_alt: "Grafica della Misericordia di Ariccia: scatoloni del Banco Alimentare e sacchetti arancioni con la spesa raccolta. Scritta: «Banco Alimentare. Nel 2026: 31 famiglie, 82 persone aiutate. Grazie a chi ci ha dato una mano»."
