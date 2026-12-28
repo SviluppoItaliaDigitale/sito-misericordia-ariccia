@@ -4,6 +4,7 @@ titoloSeo: "Le Misericordie nei libri, nei quadri e nelle fotografie | Dossier"
 date: 2026-12-30
 canale: "approfondimenti"
 slug: "dossier-nei-libri-e-nell-arte"
+controllo_editoriale: "2026-12-28"
 description: "Charles Dickens, Edmondo De Amicis, Thomas Adolphus Trollope, Emma Perodi, Alberto Savinio, il quadro di Pagliano e le fotografie degli Alinari: come scrittori e artisti hanno visto i confratelli della Misericordia. E i falsi miti, da Pinocchio a Camera con vista."
 immagine: "/img/news/dossier-libri-arte-grafica.jpg"
 social_testo: "📚 Nuovo dossier: Le Misericordie nei libri e nell'arte. Charles Dickens vide il Granduca di Toscana girare per Firenze con la veste nera e il cappuccio dei confratelli. Edmondo De Amicis, nel deserto del Marocco, si coprì il capo «come fratelli della Misericordia». Emma Perodi li mise in una fiaba, con un gatto che segue la bara. Abbiamo controllato ogni citazione sul testo originale. E una sorpresa: in Pinocchio, contrariamente a quanto si legge, la Misericordia non c'è."

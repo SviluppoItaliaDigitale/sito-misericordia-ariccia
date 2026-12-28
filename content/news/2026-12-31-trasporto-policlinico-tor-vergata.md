@@ -4,6 +4,7 @@ titoloSeo: "Trasporto al Policlinico Tor Vergata da Ariccia e Castelli Romani"
 date: 2026-12-31
 canale: "misericordia"
 slug: "trasporto-policlinico-tor-vergata"
+controllo_editoriale: "2026-12-28"
 description: "TAC, risonanza o ecografia prenotata al Policlinico Tor Vergata e fai fatica a spostarti? La Misericordia di Ariccia organizza il trasporto: 348 4068657."
 immagine: "/img/news/2026-12-31-trasporto-policlinico-tor-vergata-grafica.jpg"
 social_testo: "Hai un esame? Ci siamo per il viaggio. Trasporto programmato al Policlinico Tor Vergata e in tante altre strutture del Lazio. Chiamaci o scrivici su WhatsApp al 348 4068657, con anticipo: disponibilità e contributo si confermano prima del viaggio. In emergenza chiama il 112. #MisericordiaDiAriccia #TrasportoSanitario #TorVergata #CastelliRomani"

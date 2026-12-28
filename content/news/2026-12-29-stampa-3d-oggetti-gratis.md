@@ -4,6 +4,7 @@ titoloSeo: "Oggetti da stampare in 3D gratis: targhette, 112, gruppo sanguigno, 
 date: 2026-12-29
 canale: "misericordia"
 slug: "stampa-3d-oggetti-gratis"
+controllo_editoriale: "2026-12-28"
 description: "Sul sito della Misericordia di Ariccia c'è un catalogo di oggetti da stampare in 3D: targhette, etichette per le borse del soccorso, piccoli aiuti per la casa."
 immagine: "/img/news/2026-12-29-stampa-3d-oggetti-gratis-grafica.jpg"
 social_alt: "Grafica della Misericordia di Ariccia: targhette, portachiavi, un cuore con il battito e tre portaoggetti stampati in 3D. Scritta: «Stampa 3D: oggetti gratis per tutti. Per chi soccorre e per la vita di casa: scegli, scarica, stampa»."
