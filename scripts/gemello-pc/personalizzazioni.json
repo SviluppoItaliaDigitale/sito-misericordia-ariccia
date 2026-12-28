@@ -341,6 +341,58 @@
   ],
   "citta-dell-emergenza/index.html": [
    [
+    "Volontari e sala radio",
+    "Volontari della Misericordia"
+   ],
+   [
+    "Dalla sede partono squadre e mezzi. La sala radio tiene i contatti anche quando i telefoni non funzionano.",
+    "Dalla sede partono i mezzi per chi deve curarsi. I volontari assistono anche agli eventi e aiutano le famiglie in difficoltà."
+   ],
+   [
+    "In emergenza chiama il 112: sono le autorità ad attivare i volontari.",
+    "In emergenza chiama il 112: è la centrale a mandare i soccorsi."
+   ],
+   [
+    "Per segnalazioni di protezione civile non urgenti chiama la Sala operativa della Regione Lazio: 803 555.",
+    "Per prenotare un trasporto o l’assistenza a un evento chiama la Misericordia di Ariccia: 348 4068657."
+   ],
+   [
+    "Se vuoi aiutare, iscriviti e segui il corso: i volontari si formano prima dell’emergenza.",
+    "Se vuoi aiutare, puoi cominciare dai 16 anni: la formazione si fa insieme."
+   ],
+   [
+    "Leggi i requisiti e compila la domanda sul sito.",
+    "Passa in sede o chiama il 328 8105399 o lo 06 933 3717: ti raccontiamo che cosa facciamo."
+   ],
+   [
+    "Segnala oggi la sua situazione al Comune o ai servizi sociali.",
+    "Segnala oggi la sua situazione al Comune o ai servizi sociali. Se ti serve un consiglio, ad Ariccia c’è anche il Centro di Ascolto della Misericordia."
+   ],
+   [
+    "<h4>Se incontri una squadra al lavoro</h4>",
+    "<h4>Se devi andare a una visita e non puoi muoverti da solo</h4><ul><li>La Misericordia di Ariccia ti accompagna in ambulanza, in auto o con il mezzo con la pedana. Prenota al 348 4068657.</li></ul><h4>Se una famiglia è in difficoltà</h4><ul><li>Il Centro di Ascolto e il Banco Alimentare della Misericordia di Ariccia possono aiutarla: chiama il 348 4068657.</li></ul><h4>Se incontri una squadra al lavoro</h4>"
+   ],
+   [
+    "<li>Fai solo le compressioni: l’operatore del 112 ti guida.</li>",
+    "<li>Fai solo le compressioni: l’operatore del 112 ti guida.</li><li>Poi impara dal vivo: la Misericordia di Ariccia organizza corsi di primo soccorso e BLSD.</li>"
+   ],
+   [
+    "<a href=\"/rischi-prevenzione/scuole-genzano-rischi-locali/\">Approfondisci scuole e rischi locali</a>",
+    "<a href=\"/bambini-e-scuole/\">Guarda i giochi e i materiali della Misericordia per le scuole</a>"
+   ],
+   [
+    "<a href=\"/rischi-prevenzione/ondate-di-calore/\">Approfondisci caldo e ondate di calore</a>",
+    "<a href=\"https://www.misericordia-ariccia.it/dossier/primo-soccorso/#colpo-calore\">Guarda che cosa fare per un colpo di calore</a>"
+   ],
+   [
+    "<a href=\"/comunicazioni/2026-10-02-monossido-carbonio-intossicazioni/\">Approfondisci il monossido di carbonio</a>",
+    "<a href=\"https://www.misericordia-ariccia.it/dossier/primo-soccorso/#monossido\">Guarda che cosa fare con il monossido di carbonio</a>"
+   ],
+   [
+    "<a href=\"/diventa-volontario/\">Diventa volontario</a>",
+    "<a href=\"/diventa-volontario/\">Diventa volontario della Misericordia di Ariccia</a>"
+   ],
+   [
     "https://www.protezionecivilegenzano.it/giochi/citta-dell-emergenza/img/copertina.jpg",
     "https://www.misericordia-ariccia.it/giochi/citta-dell-emergenza/img/copertina.jpg"
    ],
@@ -414,6 +466,78 @@
    ]
   ],
   "citta-dell-emergenza/citta.js": [
+   [
+    "Volontari e sala radio",
+    "Volontari della Misericordia"
+   ],
+   [
+    "Dalla sede partono squadre e mezzi. La sala radio tiene i contatti anche quando i telefoni non funzionano.",
+    "Dalla sede partono i mezzi per chi deve curarsi. I volontari assistono anche agli eventi e aiutano le famiglie in difficoltà."
+   ],
+   [
+    "In emergenza chiama il 112: sono le autorità ad attivare i volontari.",
+    "In emergenza chiama il 112: è la centrale a mandare i soccorsi."
+   ],
+   [
+    "Per segnalazioni di protezione civile non urgenti chiama la Sala operativa della Regione Lazio: 803 555.",
+    "Per prenotare un trasporto o l’assistenza a un evento chiama la Misericordia di Ariccia: 348 4068657."
+   ],
+   [
+    "Se vuoi aiutare, iscriviti e segui il corso: i volontari si formano prima dell’emergenza.",
+    "Se vuoi aiutare, puoi cominciare dai 16 anni: la formazione si fa insieme."
+   ],
+   [
+    "Leggi i requisiti e compila la domanda sul sito.",
+    "Passa in sede o chiama il 328 8105399 o lo 06 933 3717: ti raccontiamo che cosa facciamo."
+   ],
+   [
+    "Segnala oggi la sua situazione al Comune o ai servizi sociali.",
+    "Segnala oggi la sua situazione al Comune o ai servizi sociali. Se ti serve un consiglio, ad Ariccia c’è anche il Centro di Ascolto della Misericordia."
+   ],
+   [
+    "[\"Se incontri una squadra al lavoro\",",
+    "[\"Se devi andare a una visita e non puoi muoverti da solo\",[\"La Misericordia di Ariccia ti accompagna in ambulanza, in auto o con il mezzo con la pedana. Prenota al 348 4068657.\"]],[\"Se una famiglia è in difficoltà\",[\"Il Centro di Ascolto e il Banco Alimentare della Misericordia di Ariccia possono aiutarla: chiama il 348 4068657.\"]],[\"Se incontri una squadra al lavoro\","
+   ],
+   [
+    "\"Fai solo le compressioni: l’operatore del 112 ti guida.\"",
+    "\"Fai solo le compressioni: l’operatore del 112 ti guida.\",\"Poi impara dal vivo: la Misericordia di Ariccia organizza corsi di primo soccorso e BLSD.\""
+   ],
+   [
+    "l:[\"rischi-prevenzione/scuole-genzano-rischi-locali/\",\"Approfondisci scuole e rischi locali\"]",
+    "l:[\"/bambini-e-scuole/\",\"Guarda i giochi e i materiali della Misericordia per le scuole\"]"
+   ],
+   [
+    "l:[\"rischi-prevenzione/ondate-di-calore/\",\"Approfondisci caldo e ondate di calore\"]",
+    "l:[\"https://www.misericordia-ariccia.it/dossier/primo-soccorso/#colpo-calore\",\"Guarda che cosa fare per un colpo di calore\"]"
+   ],
+   [
+    "l:[\"comunicazioni/2026-10-02-monossido-carbonio-intossicazioni/\",\"Approfondisci il monossido di carbonio\"]",
+    "l:[\"https://www.misericordia-ariccia.it/dossier/primo-soccorso/#monossido\",\"Guarda che cosa fare con il monossido di carbonio\"]"
+   ],
+   [
+    "\"numeri-utili/\"",
+    "\"/numeri-utili/\""
+   ],
+   [
+    "[\"Diventa volontario\",\"diventa-volontario/\"]",
+    "[\"Diventa volontario della Misericordia di Ariccia\",\"/diventa-volontario/\"]"
+   ],
+   [
+    "re:\"PROTEZIONE CIVILE\",5\\.6,\\.5,-26\\.4,9\\.82,-3[78][.0-9]*,",
+    "\"MISERICORDIA\",5.6,.5,-26.4,9.82,-37.9,"
+   ],
+   [
+    "[\"sede\",\"C’è stata un’alluvione in un altro paese e vuoi aiutare.\",\"Contatti un’organizzazione di volontariato e segui le indicazioni\",\"Parti da solo con una pala\",\"Vai a vedere e pubblichi un video\",\"Chi arriva senza coordinamento può mettersi in pericolo e intralciare i soccorsi.\"]",
+    "[\"sede\",\"Una vicina anziana ha una visita in ospedale la prossima settimana e non può muoversi da sola.\",\"Chiami la Misericordia e prenoti un trasporto\",\"Chiami il 112 la mattina della visita\",\"Le consigli di rinunciare alla visita\",\"Il 112 serve per le emergenze. Per una visita il trasporto si prenota prima.\"]"
+   ],
+   [
+    "Tutte giuste. Ora spiega queste regole a chi vive con te.",
+    "Tutte giuste. Ora spiega queste regole a chi vive con te: anche questo è aiutare il prossimo."
+   ],
+   [
+    "Dalla sede partono squadre e mezzi. E la sala radio tiene i contatti, anche quando i telefoni non funzionano. In emergenza chiama sempre l’uno uno due. Vuoi aiutare? Diventa volontario.",
+    "Dalla sede partono i mezzi per chi deve curarsi. I volontari assistono anche agli eventi, e aiutano le famiglie in difficoltà. In emergenza chiama sempre l’uno uno due. Vuoi aiutare? Diventa volontario."
+   ],
    [
     "l:[\"formazione/primo-soccorso/\",\"Impara il primo soccorso\"]",
     "l:[\"https://www.misericordia-ariccia.it/dossier/primo-soccorso/\",\"Guarda che cosa fare con i nostri video\"]"

@@ -165,7 +165,8 @@ def tabelle():
 
 def converti(f, rel):
     if f.suffix not in TESTO:
-        return f.read_bytes(), []
+        nostro = QUI / "proprie" / rel  # voci registrate di nuovo per i testi della Misericordia
+        return (nostro if nostro.exists() else f).read_bytes(), []
     t = f.read_text(encoding="utf-8")
     if "/vendor/" in rel or "/pittogrammi/" in rel:
         if rel.endswith("bootstrap-italia.min.css"):
