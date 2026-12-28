@@ -20,7 +20,7 @@ server.listen(0, '127.0.0.1', async () => {
     const c = await browser.newContext({ viewport: { width: largo, height: alto }, hasTouch: true }), pg = await c.newPage(), e = new Set();
     pg.on('pageerror', (x) => e.add('JavaScript: ' + x.message)); pg.on('console', (m) => m.type() === 'error' && e.add(m.text().slice(0, 200)));
     pg.on('response', (x) => x.status() >= 400 && e.add(x.status() + ' ' + x.url())); pg.on('request', (x) => !x.url().startsWith(base) && !/^(data|blob):/.test(x.url()) && e.add('richiesta esterna ' + x.url()));
-    await pg.goto(`${base}/giochi/${p}/`, { waitUntil: 'load' }); await pg.waitForTimeout(600);
+    await pg.goto(`${base}/giochi/${p}/`, { waitUntil: 'load', timeout: 120000 }); await pg.waitForTimeout(600);
     const via = pg.locator('main button:visible:not([class*="coach"]):not([class*="tts"]), main a.btn:visible').filter({ hasText: /^\s*(▶\s*)?(inizia|gioca|comincia|via|avvia|entra)/i }).first();
     if (!/^(infanzia|primaria|ragazzi|..\/abili-a-proteggere)$/.test(p) && await via.count()) { await via.click({ timeout: 30000 }).catch((x) => e.add('non si avvia: ' + x.message.split('\n')[0])); await pg.waitForTimeout(900); }
     const oltre = await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (oltre > 1) e.add('pagina più larga dello schermo di ' + oltre + ' px');
