@@ -187,7 +187,7 @@ bd8e0eeb070ac2e4  assets/js/suoni-gioco.js
 64fa03140a57c914  citta-dell-emergenza/citta.js
 44c74cdd27724dd7  citta-dell-emergenza/img/copertina.jpg
 3521a30657af14e4  citta-dell-emergenza/index-script1.js
-e59cf20ab054c0a2  citta-dell-emergenza/index.html
+8d6321ba273d87aa  citta-dell-emergenza/index.html
 00fe75409aea34d8  citta-dell-emergenza/voci/allerta.mp3
 625ab85f6611d7c9  citta-dell-emergenza/voci/alluvione.mp3
 892ebf21c29d73bc  citta-dell-emergenza/voci/animali.mp3
