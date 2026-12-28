@@ -402,7 +402,7 @@
    ],
    [
     "</head>",
-    "<style>\n/* veste della Misericordia: fascia blu con il filo giallo, pulsante d'azione giallo */\nbody::before{content:\"\";position:fixed;left:0;right:0;top:0;height:8px;background:#003F85;border-bottom:3px solid #FCEB0C;z-index:9;box-sizing:border-box;pointer-events:none}\nbody #azione>button{color:#002B5C}body #azione input{accent-color:#003F85}\nbody #barra button,body #filtri button{letter-spacing:-.02em}body h1{letter-spacing:-.025em}\n@media(max-width:760px){body #barra button{padding:0 8px;font-size:13px}body #filtri button{padding:0 9px;font-size:13px}body h1{font-size:22px;white-space:nowrap}body #sotto{letter-spacing:-.03em}}\n</style>\n</head>"
+    "<style>\n/* veste della Misericordia: fascia blu con il filo giallo, pulsante d'azione giallo */\nbody::before{content:\"\";position:fixed;left:0;right:0;top:0;height:8px;background:#003F85;border-bottom:3px solid #FCEB0C;z-index:9;box-sizing:border-box;pointer-events:none}\nbody #azione>button{color:#002B5C}body #azione input{accent-color:#003F85}\nbody #barra button,body #filtri button{letter-spacing:-.02em}body h1{letter-spacing:-.025em}\n@media(max-width:760px){body #barra button{padding:0 8px;font-size:13px}body #filtri button{padding:0 9px;font-size:13px}body h1{font-size:22px;white-space:nowrap}body #sotto{letter-spacing:-.03em}}\n@media(max-width:760px){body #sotto{font-size:clamp(10px,3.15vw,15px)}}\n</style>\n</head>"
    ],
    [
     "A Genzano di Roma le aree di attesa sono 10: segui i cartelli.",
