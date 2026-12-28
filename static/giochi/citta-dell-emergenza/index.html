@@ -406,6 +406,30 @@ dialog {
 #mossa button:active {
   background: #dfeaf7;
 }
+#mossa #bMenu {
+  align-content: center;
+  gap: 1px;
+  background: var(--blu);
+  color: #fff;
+}
+#bMenu svg {
+  width: 20px;
+  height: 20px;
+}
+#bMenu span {
+  font-size: 12px;
+  line-height: 1;
+}
+@media (max-width: 350px) {
+  #mossa {
+    gap: 3px;
+    left: 12px;
+  }
+  #mossa button {
+    width: 44px;
+    height: 44px;
+  }
+}
 #spilli button {
   width: calc(44px*var(--z,1));
   height: calc(44px*var(--z,1));
@@ -487,6 +511,7 @@ body.tutti #spilli button:focus-visible span {
   }
   #filtri {
     top: 46px;
+    left: 70px;
   }
   #filtri button {
     min-height: 44px;
@@ -588,7 +613,7 @@ body.lim #mossa button {
 <div id="filtri" role="group" aria-label="Scegli quali luoghi mostrare"></div>
 <nav id="spilli" aria-label="Luoghi sul modello"></nav>
 <div id="targhe" aria-hidden="true"></div>
-<div id="mossa" role="group" aria-label="Muovi il modello"><button type="button" data-m="sx" aria-label="Gira a sinistra"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 3.5V8.5H9"/></svg></button><button type="button" data-m="dx" aria-label="Gira a destra"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:scaleX(-1)"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 3.5V8.5H9"/></svg></button><button type="button" data-m="piu" aria-label="Avvicina">+</button><button type="button" data-m="meno" aria-label="Allontana">−</button><button type="button" id="bSuoni" aria-expanded="false" aria-controls="pSuoni" aria-label="Suoni"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="ond" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/><path class="cro" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><div id="pSuoni" role="group" aria-label="Suoni" hidden><button type="button" role="switch" data-s="musica">Musica<i aria-hidden="true"></i></button><button type="button" role="switch" data-s="effetti">Effetti<i aria-hidden="true"></i></button></div></div>
+<div id="mossa" role="group" aria-label="Menu e movimento"><button type="button" id="bMenu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.500 7.500M6 10v10h12V10"/></svg><span>Menu</span></button><button type="button" data-m="sx" aria-label="Gira a sinistra"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 3.5V8.5H9"/></svg></button><button type="button" data-m="dx" aria-label="Gira a destra"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:scaleX(-1)"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 3.5V8.5H9"/></svg></button><button type="button" data-m="piu" aria-label="Avvicina">+</button><button type="button" data-m="meno" aria-label="Allontana">−</button><button type="button" id="bSuoni" aria-expanded="false" aria-controls="pSuoni" aria-label="Suoni"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="ond" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/><path class="cro" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><div id="pSuoni" role="group" aria-label="Suoni" hidden><button type="button" role="switch" data-s="musica">Musica<i aria-hidden="true"></i></button><button type="button" role="switch" data-s="effetti">Effetti<i aria-hidden="true"></i></button></div></div>
 <style>
 #avvio {
   position: fixed;
@@ -1519,6 +1544,6 @@ dialog {
 </style></noscript>
 
 <script src="index-script1.js?v=7257ca704f"></script>
-<script src="citta.js?v=953846e3b1"></script>
+<script src="citta.js?v=3ffaffeea0"></script>
 </body>
 </html>
