@@ -33,6 +33,11 @@
 .vet-scheda p { margin: 0 1.3rem; line-height: 1.45; color: #e6f0fb; }
 .vet-scheda:hover, .vet-scheda:focus-visible, .vet-porta:hover, .vet-porta:focus-visible { color: #fff; outline: 0; transform: translateY(-8px); box-shadow: 0 0 0 4px #FCEB0C, 0 30px 54px rgba(0,8,24,.6); }
 .vet-scheda:hover img, .vet-porta:hover img { transform: scale(1.06); }
+.vet-larga { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; align-content: center; column-gap: 1.2rem; padding: 0; }
+.vet-larga .vet-img { grid-row: 1 / span 2; aspect-ratio: 16 / 9; }
+.vet-larga h3 { align-self: end; margin-top: 1.6rem; font-size: 2.6rem; }
+.vet-larga p { font-size: 1.1rem; margin-bottom: 1.6rem; }
+@media (max-width: 991.98px) { .vet-larga { display: block; } .vet-larga h3 { font-size: 2rem; } }
 @media (max-width: 991.98px) { .vet-scheda { grid-column: span 6; } }
 @media (max-width: 599.98px) { .vet-scheda, .vet-grande { grid-column: span 12; } .vet-porta { min-height: 380px; } .vet-apertura { min-height: 70vh; padding-bottom: 44px; } }
 @keyframes vet-entra { from { transform: scale(1.1); } to { transform: scale(1); } }

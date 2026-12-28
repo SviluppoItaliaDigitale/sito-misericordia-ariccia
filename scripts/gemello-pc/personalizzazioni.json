@@ -338,6 +338,114 @@
     "Genzano è in zona sismica 2: prepararsi è importante.",
     "Prepararsi prima è importante."
    ]
+  ],
+  "citta-dell-emergenza/index.html": [
+   [
+    "https://www.protezionecivilegenzano.it/giochi/citta-dell-emergenza/img/copertina.jpg",
+    "https://www.misericordia-ariccia.it/giochi/citta-dell-emergenza/img/copertina.jpg"
+   ],
+   [
+    "re:<style>\\s*@font-face.*?</style>",
+    "<style>\n@font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(/kit/comune/montserrat-latin.woff2) format(\"woff2\")}\n</style>"
+   ],
+   [
+    "\"Titillium Web\",",
+    "Montserrat,"
+   ],
+   [
+    "--blu:#0b3a75",
+    "--blu:#003F85"
+   ],
+   [
+    "--arancio:#c44a00",
+    "--arancio:#FCEB0C"
+   ],
+   [
+    "background: #7a2e8c;",
+    "background: #FCEB0C;\n  color: #002B5C;"
+   ],
+   [
+    "background: #b3361b;",
+    "background: #b3221b;"
+   ],
+   [
+    "content=\"#0b3a75\"",
+    "content=\"#003F85\""
+   ],
+   [
+    "data-base=\"/\"",
+    "data-base=\"https://www.protezionecivilegenzano.it/\""
+   ],
+   [
+    "protezionecivilegenzano.it · 2026",
+    "misericordia-ariccia.it · 2026"
+   ],
+   [
+    "e del sito del Gruppo comunale di Genzano di Roma.<br>",
+    "e del sito della Protezione Civile di Genzano di Roma.<br>Il gioco nasce con la Protezione Civile di Genzano di Roma ed è pubblicato anche qui, con la veste della Misericordia di Ariccia.<br>"
+   ],
+   [
+    " <a class=\"tasto\" href=\"/catalogo-giochi/citta-dell-emergenza/\">Scheda per i docenti</a>",
+    " <a class=\"tasto\" href=\"https://www.misericordia-ariccia.it/dossier/primo-soccorso/\">Primo soccorso</a> <a class=\"tasto\" href=\"/diventa-volontario/\">Diventa volontario</a>"
+   ],
+   [
+    "<a href=\"/formazione/primo-soccorso/\">Impara il primo soccorso</a>",
+    "<a href=\"https://www.misericordia-ariccia.it/dossier/primo-soccorso/\">Guarda che cosa fare con i nostri video</a>"
+   ],
+   [
+    "Trova la tua area di attesa</a>",
+    "Un esempio: le aree di attesa di Genzano di Roma</a>"
+   ],
+   [
+    "Leggi il piano di emergenza comunale</a>",
+    "Un esempio: il piano di emergenza di Genzano di Roma</a>"
+   ],
+   [
+    "</head>",
+    "<style>\n/* veste della Misericordia: fascia blu con il filo giallo, pulsante d'azione giallo */\nbody::before{content:\"\";position:fixed;left:0;right:0;top:0;height:8px;background:#003F85;border-bottom:3px solid #FCEB0C;z-index:9;box-sizing:border-box;pointer-events:none}\nbody #azione>button{color:#002B5C}body #azione input{accent-color:#003F85}\nbody #barra button,body #filtri button{letter-spacing:-.02em}body h1{letter-spacing:-.025em}\n@media(max-width:760px){body #barra button{padding:0 8px;font-size:13px}body #filtri button{padding:0 9px;font-size:13px}body h1{font-size:22px;white-space:nowrap}body #sotto{letter-spacing:-.03em}}\n</style>\n</head>"
+   ],
+   [
+    "A Genzano di Roma le aree di attesa sono 10: segui i cartelli.",
+    "Cerca le aree di attesa nel piano di protezione civile del tuo Comune."
+   ],
+   [
+    "A Genzano avvisa il servizio veterinario",
+    "Ai Castelli Romani avvisa il servizio veterinario"
+   ]
+  ],
+  "citta-dell-emergenza/citta.js": [
+   [
+    "l:[\"formazione/primo-soccorso/\",\"Impara il primo soccorso\"]",
+    "l:[\"https://www.misericordia-ariccia.it/dossier/primo-soccorso/\",\"Guarda che cosa fare con i nostri video\"]"
+   ],
+   [
+    "l:[\"diventa-volontario/\",\"Diventa volontario\"]",
+    "l:[\"/diventa-volontario/\",\"Diventa volontario della Misericordia di Ariccia\"]"
+   ],
+   [
+    "l:[\"aree-attesa/\",\"Trova la tua area di attesa\"]",
+    "l:[\"aree-attesa/\",\"Un esempio: le aree di attesa di Genzano di Roma\"]"
+   ],
+   [
+    "l:[\"piano-emergenza/\",\"Leggi il piano di emergenza comunale\"]",
+    "l:[\"piano-emergenza/\",\"Un esempio: il piano di emergenza di Genzano di Roma\"]"
+   ],
+   [
+    "A Genzano di Roma le aree di attesa sono 10: segui i cartelli.",
+    "Cerca le aree di attesa nel piano di protezione civile del tuo Comune."
+   ],
+   [
+    "A Genzano avvisa il servizio veterinario",
+    "Ai Castelli Romani avvisa il servizio veterinario"
+   ],
+   [
+    "/* La città dell'emergenza, Protezione Civile Genzano di Roma, CC BY-NC-SA 4.0.",
+    "/* La città dell'emergenza, di Alessandro Cuollo, dal sito della Protezione Civile di Genzano di Roma, CC BY-NC-SA 4.0."
+   ],
+   [
+    "re:Titillium Web(\"?),Arial",
+    "Montserrat\\1,Arial"
+   ]
   ]
  }
 }
