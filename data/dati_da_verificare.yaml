@@ -275,6 +275,8 @@ dati:
   dove:
   - "content/en/numeri-utili.md"
   - "content/numeri-utili.md"
+  - "static/giochi/citta-dell-emergenza/index.html"
+  - "static/giochi/citta-dell-emergenza/citta.js"
   fonte: "https://regione.lazio.it/protezione-civile/sala-operativa-regionale"
   tipo: "emergenza"
   delicato: false
