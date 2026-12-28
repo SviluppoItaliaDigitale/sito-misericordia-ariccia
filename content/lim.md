@@ -37,7 +37,7 @@ Nelle pagine per le scuole c'è il pulsante **«Modalità Aula: proietta questa 
 
 ## Un gioco per tutta la classe
 
-[La città dell'emergenza](/giochi/citta-dell-emergenza/) è una città in 3D con 24 luoghi da aprire. Il pulsante «LIM» ingrandisce le scritte e porta i comandi vicino a chi sta alla lavagna. Con la **sfida a squadre** giocano da 2 a 4 squadre, a turno. Musica ed effetti si spengono dal pulsante con l'altoparlante.
+[La città dell'emergenza](/giochi/citta-dell-emergenza/) è una città in 3D con 31 luoghi da aprire. Il pulsante «LIM» ingrandisce le scritte e porta i comandi vicino a chi sta alla lavagna. Con la **sfida a squadre** giocano da 2 a 4 squadre, a turno. Musica ed effetti si spengono dal pulsante con l'altoparlante.
 
 ## Usarli col dito
 
