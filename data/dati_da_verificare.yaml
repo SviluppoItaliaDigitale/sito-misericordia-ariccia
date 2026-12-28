@@ -1,6 +1,6 @@
 # Inventario dei dati del sito che invecchiano (numeri, norme, importi, date, recapiti, link ufficiali).
 # Lo usa l'agente automatico che ogni giorno li ricontrolla sulla fonte ufficiale e aggiorna il sito o apre una segnalazione.
-aggiornato: "2026-12-21"
+aggiornato: "2026-12-28"
 dati:
 - id: "nue-112-lazio"
   cosa: "Il 112 è il Numero Unico di Emergenza nel Lazio: gratuito, 24 ore su 24, per ambulanza, forze dell'ordine e vigili del fuoco; i vecchi 113, 115, 118 rispondono tramite la centrale del 112."
@@ -53,7 +53,7 @@ dati:
   tipo: "emergenza"
   delicato: true
   frequenza: "settimanale"
-  verificato: "2026-12-21"
+  verificato: "2026-12-28"
   note: "Voce generale: compare in quasi tutte le pagine (anche annunci e layout). Cambia solo se cambia l'organizzazione regionale dell'emergenza."
 - id: "nue-112-attivo-dal"
   cosa: "Nel Lazio il 112 è attivo dal 18 novembre 2015."
@@ -173,7 +173,7 @@ dati:
   tipo: "emergenza"
   delicato: true
   frequenza: "settimanale"
-  verificato: "2026-12-21"
+  verificato: "2026-12-28"
   note: "Confermato sul comunicato regionale (attivo dal 24/08/2026, risponde ARES 118, h24, anche multilingue)."
 - id: "guardia-medica-orari"
   cosa: "La guardia medica (continuità assistenziale) è attiva tutte le notti dalle 20 alle 8 e nei giorni prefestivi e festivi."
@@ -215,7 +215,7 @@ dati:
   tipo: "emergenza"
   delicato: false
   frequenza: "mensile"
-  verificato: "2026-11-25"
+  verificato: "2026-12-28"
   note: "Lingue, anonimato e gratuità: pagina «Il servizio» del sito 1522.eu; app: https://www.1522.eu/per-te/app.html."
 - id: "numero-114"
   cosa: "Il 114 Emergenza infanzia è gratuito, attivo 24 ore su 24, anche in chat, per segnalare bambini e ragazzi in pericolo."
@@ -441,7 +441,7 @@ dati:
   tipo: "legge"
   delicato: true
   frequenza: "settimanale"
-  verificato: "2026-12-21"
+  verificato: "2026-12-28"
   note: "Confermato: terza fase sperimentale dal 1/3/2026 con Roma (art. 7 DL 19/2026; messaggio INPS 637/2026). 9/11/2026: per chi ha 70 anni o più, anche a Roma, vale ancora la procedura precedente fino al 31/12/2027 al massimo (art. 28, c. 7, d.lgs. 29/2024 come modificato dal DL 19/2026, citato nel messaggio INPS 1377 del 23/4/2026; istruzioni operative nel messaggio INPS 1750 del 27/5/2026, in vigore dal 1/6/2026): domanda amministrativa entro 90 giorni se ci sono patologie croniche e perdita di autonomia. Il sito non lo dice: proposta nella issue #147."
 - id: "invalidita-riforma-nazionale-2027"
   cosa: "Dal 1° gennaio 2027 la riforma della disabilità vale in tutta Italia."
@@ -452,8 +452,8 @@ dati:
   tipo: "legge"
   delicato: true
   frequenza: "settimanale"
-  verificato: "2026-12-21"
-  note: "Confermato (DL 202/2024: sperimentazione fino al 31/12/2026). A gennaio 2027 riscrivere la scheda: non più «sperimentazione» ma regola nazionale; controllare eventuali nuovi rinvii. 14/12/2026: notizia INPS del 10/12/2026 (messaggio 9/12/2026 n. 4115) conferma la nuova modalità su tutto il territorio dal 1° gennaio 2027, nessun rinvio."
+  verificato: "2026-12-28"
+  note: "Confermato (DL 202/2024: sperimentazione fino al 31/12/2026). A gennaio 2027 riscrivere la scheda: non più «sperimentazione» ma regola nazionale; controllare eventuali nuovi rinvii. 14/12/2026: notizia INPS del 10/12/2026 (messaggio 9/12/2026 n. 4115) conferma la nuova modalità su tutto il territorio dal 1° gennaio 2027, nessun rinvio. 28/12/2026: nessun rinvio. Il decreto Milleproroghe approvato dal Consiglio dei ministri il 22/12/2026 non era ancora in Gazzetta (lette le GU n. 297-299): leggerne il testo alla prossima verifica."
 - id: "invalidita-tempi"
   cosa: "Tempi previsti per la valutazione di base: 90 giorni, 15 per le malattie oncologiche, 30 per i minori."
   valore: "90 / 15 / 30 giorni"
@@ -859,7 +859,7 @@ dati:
   tipo: "sanita"
   delicato: true
   frequenza: "mensile"
-  verificato: "2026-11-23"
+  verificato: "2026-12-28"
   note: "Correzione approvata da Alessandro il 21/10/2026 (issue #147)."
 - id: "rubrica-112-se-non-risponde"
   cosa: "Rubrica primo soccorso, regola comune (IRC 2025, cap. 4, 9 e 12): chi non risponde, dopo una crisi convulsiva, uno svenimento che non passa, una caduta, una crisi d'asma o un'ipoglicemia, va gestito chiamando il 112 e guardando se respira normalmente; se non respira normalmente si inizia la rianimazione. Svenimento: sdraiato a pancia in su, gambe sollevate se si può (incinta: sul fianco sinistro); se non si riprende ma respira normalmente e non ha un trauma, su un fianco (IRC 2025, cap. 12, p. 8; dal 1/11/2026). Cadute: niente cuscino, testa ferma se ha battuto la testa o ha male al collo. Parte amputata: garza bagnata, sacchetto chiuso dentro un sacchetto con acqua e ghiaccio, mai a contatto col ghiaccio, in ospedale con il ferito. Asma: spray con distanziatore se c'è; se sembra anafilassi 112 subito e autoiniettore nella coscia. Corretto il 21/10/2026."
@@ -903,8 +903,8 @@ dati:
   tipo: "sanita"
   delicato: true
   frequenza: "mensile"
-  verificato: "2026-11-23"
-  note: "Le forme tolte sono bloccate da FORME_SBAGLIATE in scripts/controlli/controlla_sito.py."
+  verificato: "2026-12-28"
+  note: "Le forme tolte sono bloccate da FORME_SBAGLIATE in scripts/controlli/controlla_sito.py. 28/12/2026: 43 link delle fonti controllati; unaltrastrada.it (Regione Veneto) non esiste più (DNS NXDOMAIN, nessun sostituto ufficiale): tolto il link nella news del 13/11 lasciando il testo e la nota."
 - id: "anafilassi-adrenalina"
   cosa: "Anafilassi (IRC 2025, cap. 12): 112 subito; autoiniettore di adrenalina nella coscia il prima possibile; seconda dose se i sintomi PERSISTONO dopo 5 minuti (non solo «se non migliora»: errore corretto il 21/10/2026)."
   valore: "seconda dose se i sintomi persistono dopo 5 minuti"
@@ -917,7 +917,7 @@ dati:
   tipo: "sanita"
   delicato: true
   frequenza: "mensile"
-  verificato: "2026-11-23"
+  verificato: "2026-12-28"
   note: ""
 - id: "adrenalina-nasale-aifa"
   cosa: "Adrenalina spray nasale in commercio in Italia (AIFA): EURNEFFY (epinefrina, ALK-Abelló A/S, AIC 051483), autorizzata; la confezione da 2 mg con 2 flaconi (AIC 051483028, GU del 13/08/2025) risulta «in commercio»; classe C, con prescrizione medica (RR). Le schede dicono: se non ha l'autoiniettore ma ha uno spray nasale di adrenalina prescritto dal medico, aiutala a usarlo (IRC 2025, cap. 12, p. 11: «Se non è disponibile un autoiniettore, utilizzare un dispositivo per somministrazione intranasale»)."
@@ -1101,7 +1101,7 @@ dati:
   tipo: "evento"
   delicato: false
   frequenza: "mensile"
-  verificato: "2026-11-23"
+  verificato: "2026-12-28"
   note: "Dal 19/10/2026 la frase in formazione.md è al passato (edizione 2026). Quando IRC annuncia le date 2027 su settimanaviva.it, aggiornarla con le nuove date."
 - id: "antinfluenzale-2026-27-gratuita"
   cosa: "Campagna antinfluenzale 2026-2027 da ottobre; vaccino gratuito dai 60 anni, in gravidanza e post parto, bambini 6 mesi-6 anni, malati cronici, familiari di persone a rischio, sanitari, forze dell'ordine, vigili del fuoco, donatori di sangue."
@@ -1113,7 +1113,7 @@ dati:
   tipo: "vaccini"
   delicato: true
   frequenza: "settimanale"
-  verificato: "2026-12-21"
+  verificato: "2026-12-28"
   note: "Confermato: circolare del Ministero della Salute del 23/06/2026 (offerta gratuita dai 60 anni, gravidanza, 6 mesi-6 anni, cronici). 21/12/2026: Salute Lazio conferma «La campagna di vaccinazione antinfluenzale 2026-2027 è partita il 1° di ottobre» (https://salutelazio.it/it/servizi/campagna-di-vaccinazione-antinfluenzale); il dossier dice «parte a ottobre», coerente. A settembre 2027 sostituire con la circolare 2027-2028."
 - id: "bollettino-ondate-calore"
   cosa: "Il Ministero della Salute pubblica d'estate il bollettino sulle ondate di calore per 27 città (Roma compresa), livelli 0-3; nel 2026 dal 25 maggio al 20 settembre, lunedì-venerdì."
@@ -1495,7 +1495,7 @@ dati:
   tipo: "evento"
   delicato: false
   frequenza: "settimanale"
-  verificato: "2026-12-21"
+  verificato: "2026-12-28"
   note: "Al 9/10/2026 aperto solo il bando straordinario (agricolo, ambientale, digitale; 3.767 posti, scadenza 6/11/2026): non riguarda l'assistenza. Controllare ogni settimana l'uscita del bando ordinario 2027."
 - id: "scu-tabella-bandi"
   cosa: "Tabella dei giovani impiegati per bando e totale «oltre 35» giovani dal 2015."
@@ -1716,7 +1716,7 @@ dati:
   tipo: "link"
   delicato: false
   frequenza: "settimanale"
-  verificato: "2026-12-21"
+  verificato: "2026-12-28"
   note: "Controllato ogni sera dal workflow. Al 9/10/2026 il n. 3/2023 sul sito nazionale punta ancora al PDF del 2/2023: resta il rimando all'archivio."
 - id: "vestizione-20-gennaio"
   cosa: "Molte Misericordie celebrano la vestizione dei nuovi confratelli nella festa del proprio patrono, spesso San Sebastiano (20 gennaio)."
@@ -2222,7 +2222,7 @@ dati:
   tipo: "evento"
   delicato: true
   frequenza: "settimanale"
-  verificato: "2026-12-21"
+  verificato: "2026-12-28"
   note: "Avviso approvato con determinazione direttoriale n. 178 del 07/12/2026 (pagina del Comune di Ariccia del 16/12/2026): artt. 3 (importi e soglia ISEE), 4 (requisiti: residenza dell'assistito nei sei comuni, Card Giver o domanda al PUA prima dell'istanza, ISEE solo per budget e psicologo) e 6 (SPID o CIE, 23:59 del 28/02/2027, numero verde) letti sul PDF. Il riquadro nella guida ha avviso_fino 2027-02-28 e sparisce da solo dal 1/3/2027: allora togliere anche avviso e avviso_fino dal file e la fonte dall'elenco."
 - id: "mostra-alluvione-firenze-2026"
   cosa: "Per i 60 anni dell'alluvione di Firenze l'Archivio di Stato di Firenze dedica la mostra «Ri-Emergere», aperta al pubblico dal 5 novembre 2026 al 5 febbraio 2027 (inaugurazione su invito il 4 novembre)."
@@ -2506,7 +2506,7 @@ dati:
   tipo: "sanita"
   delicato: true
   frequenza: "mensile"
-  verificato: "2026-11-22"
+  verificato: "2026-12-28"
   note: "Testi dentro il video: se cambiano le linee guida, il video va rifatto (scripts/video-3d-dae/BOZZA.md). Revisione sanitaria dell'agente medico-emergenza del 22/11/2026: APPROVATO SANITARIAMENTE. I manuali ZOLL su manualslib rispondono 403 alle richieste automatiche (anti-bot)."
 - id: "cav-piccoli-passi-ariccia"
   cosa: "Centro antiviolenza «Piccoli Passi» di Ariccia: via delle Cerquette 2, telefono 379 1677172; sede aperta lunedì, martedì e venerdì dalle 9 alle 13, mercoledì e giovedì dalle 15 alle 19; sabato e domenica risponde al telefono. La mappa del 1522 indica il numero come attivo 24 ore su 24."
@@ -2520,7 +2520,7 @@ dati:
   tipo: "emergenza"
   delicato: true
   frequenza: "mensile"
-  verificato: "2026-11-25"
+  verificato: "2026-12-28"
   note: "Mappa ufficiale del Dipartimento per le Pari Opportunità; stessi dati nell'opuscolo della Regione Lazio «Non sei sola» 2025 (https://progetti.regione.lazio.it/app/uploads/sites/18/Brochure_Non-sei-sola_2025.pdf), che riporta anche l'email del centro. Sul telefono: la mappa scrive «h24» accanto al numero, l'opuscolo «sabato: h24; domenica: h24 telefonico»; per questo l'articolo attribuisce il «24 ore su 24» alla mappa e rimanda al 1522 se nessuno risponde. Il 25/11/2026 il sito dell'ASL Roma 6 non risponde (connessione chiusa, HTTP 502): non usato come fonte."
 - id: "cav-ricomincio-da-me-rocca-priora"
   cosa: "Centro antiviolenza «Ricomincio da me» di Rocca Priora: presso la Casa della Salute, via Malpasso d'Acqua, telefono 379 1011237; sede aperta lunedì, martedì e venerdì dalle 15 alle 19, mercoledì e giovedì dalle 9 alle 13. La mappa del 1522 indica il numero come attivo 24 ore su 24."
@@ -2531,7 +2531,7 @@ dati:
   tipo: "emergenza"
   delicato: true
   frequenza: "mensile"
-  verificato: "2026-11-25"
+  verificato: "2026-12-28"
   note: "Sul sabato le fonti non coincidono: la mappa del 1522 indica 9-13, l'opuscolo regionale 2025 (https://progetti.regione.lazio.it/app/uploads/sites/18/Brochure_Non-sei-sola_2025.pdf) solo il telefono. Nell'articolo ci sono solo gli orari su cui concordano."
 - id: "violenza-donne-istat"
   cosa: "ISTAT: il 31,9% delle cittadine italiane tra 16 e 75 anni (circa 6 milioni e 400 mila) ha subito almeno una violenza fisica o sessuale nella vita, il 27,4% tra le straniere; il 10,5% ha denunciato la violenza subita dal partner o dall'ex negli ultimi cinque anni; al 1522 nel 2025 sono arrivate 72.410 chiamate, 25.970 da chi ha detto di essere una vittima; nel 2024 i centri antiviolenza attivi erano 409 e hanno seguito poco più di 36.400 donne."
