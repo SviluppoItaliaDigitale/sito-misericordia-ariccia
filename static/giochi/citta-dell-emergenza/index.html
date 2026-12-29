@@ -323,18 +323,26 @@ body.aperta #filtri {
 }
 #azione .tre {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 #azione .tre button {
-  flex: 1;
+  flex: 1 1 90px;
   margin: 0;
+  min-height: 48px;
   padding: 10px 4px;
+  border: 0;
+  border-radius: 12px;
   font-size: 15px;
+  font-weight: 700;
   line-height: 1.2;
+  color: #fff;
   background: #0b3a75;
 }
 #azione .tre button[aria-pressed=true] {
-  background: #c44a00;
+  background: #a83f00;
+  box-shadow: inset 0 0 0 3px #fff, 0 0 0 2px #a83f00;
+  text-decoration: underline;
 }
 #azione #due {
   margin-top: 8px;
@@ -1613,6 +1621,6 @@ dialog {
 </style></noscript>
 
 <script src="index-script1.js?v=7257ca704f"></script>
-<script src="citta.js?v=f1076db8f8"></script>
+<script src="citta.js?v=8be50dc941"></script>
 </body>
 </html>
