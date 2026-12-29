@@ -15,6 +15,8 @@ Bloccante (exit 1), per ogni scheda:
     vero, <article class="scheda"> con il piè di pagina, alt su ogni <img>;
   - residui dell'importazione dalla PC (recapiti, codici, percorsi) e la sede legale, che nei contenuti operativi non
     va mai (CLAUDE.md § «Sedi»);
+  - logo deformato, cioè con proporzioni diverse dall'originale (dal 29/12/2026: schede 88-92 importate con il logo in un
+    quadrato di 13 mm);
   - errore JavaScript, risorsa del sito che non si carica (404), immagine rotta;
   - Montserrat (il carattere del kit nazionale, in comune/) non caricato;
   - foglio completamente bianco, in qualunque posizione;
@@ -66,6 +68,11 @@ ATTENDI = """async () => { await document.fonts.ready;
   await Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
   return { montserrat: [...document.fonts].some(f => f.family.replace(/['"]/g, '') === 'Montserrat' && f.status === 'loaded'),
            rotte: imgs.filter(i => i.complete && i.naturalWidth === 0).map(i => i.getAttribute('src')) }; }"""
+# In stampa le proporzioni dei loghi non cambiano mai (tolleranza 3%: gli arrotondamenti dei pixel).
+LOGHI = """() => [...document.querySelectorAll('img.logo, img[src*="triangolo-misericordie"]')].filter(i => {
+  const s = getComputedStyle(i), l = parseFloat(s.width), a = parseFloat(s.height);
+  return i.naturalWidth && l && a && s.objectFit === 'fill' && Math.abs(l / a / (i.naturalWidth / i.naturalHeight) - 1) > .03;
+}).map(i => i.getAttribute('src'))"""
 
 
 def schede() -> list[str]:
@@ -170,6 +177,7 @@ async def stampa(browser, porta: int, rel: str, png: Path | None, sem) -> tuple[
                 err.append("Montserrat non caricato: la scheda si stampa con il carattere del computer")
             err += [f"immagine rotta: {s}" for s in stato["rotte"]]
             await pagina.emulate_media(media="print")
+            err += [f"logo deformato: {s} (serve height:auto)" for s in await pagina.evaluate(LOGHI)]
             pdf = await pagina.pdf(format="A4", prefer_css_page_size=True, print_background=True)
         finally:
             await pagina.close()
@@ -252,6 +260,7 @@ def autotest() -> int:
                        'scritta sopra la cornice</p>', ["tocca la cornice a sinistra"]),
         "senza-cornice.html": ('<style>@page{@bottom-center{content:none}}</style><p>Testo.</p>',
                                ["manca la cornice di microtesto in basso"]),
+        "logo.html": ('<img src="../comune/triangolo-misericordie.png" alt="Logo" style="width:13mm;height:13mm">', ["logo deformato"]),
         "residui.html": ('<img src="../comune/triangolo-misericordie.png"><p>protezionecivilegenzano.it, '
                          'via Beata Rosa Venerini</p><img src="manca.png" alt="x">',
                          ["immagine senza alt", "residuo", "sede legale", "risorsa 404"]),
