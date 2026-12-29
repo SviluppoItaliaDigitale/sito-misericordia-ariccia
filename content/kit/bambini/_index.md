@@ -40,6 +40,7 @@ Alla Misericordia di Ariccia lo sappiamo bene: accanto a chi soffre, la prima cu
 | # | Scheda | Quando usarla |
 |---|---|---|
 | 11 | [Color by number — l’elicottero](/kit/bambini/11-color-by-number-elicottero.html) | Attività numero-colore con mezzo di soccorso e legenda semplice. |
+| 12 | [Unisci i puntini — il casco di protezione](/kit/bambini/12-unisci-puntini-casco.html) | Per seguire i numeri da 1 a 20, scoprire il disegno e colorarlo. |
 | 13 | [Labirinto medio — il volontario raggiunge la tenda](/kit/bambini/13-labirinto-medio.html) | Per concentrazione e orientamento nello spazio. |
 | 14 | [Trova le 7 differenze — la squadra al lavoro](/kit/bambini/14-trova-7-differenze.html) | Per attenzione visiva, anche in coppia o piccolo gruppo. |
 | 15 | [Cruciverba semplice della sicurezza](/kit/bambini/15-cruciverba-semplice.html) | Per imparare parole chiave come casco, aiuto, radio, tenda e amico. |

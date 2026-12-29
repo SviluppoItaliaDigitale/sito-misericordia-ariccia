@@ -23,6 +23,7 @@ meta:
   - "dal **1244** a oggi"
   - "**1911** la prima ambulanza a motore"
   - "fonti citate"
+documentario: "Il documentario, in due minuti"
 cover_cta:
   testo: "Inizia la lettura"
   ancora: "#introduzione"
@@ -177,3 +178,47 @@ fonti:
   - titolo: "gonews, l'ambulanza a pressione negativa di Empoli (2021)"
     url: "https://www.gonews.it/2021/07/14/ambulanza-biocontenimento-misericordia-empoli-inaugurazione/amp/"
 ---
+
+{{< video src="video/dalla-barella-all-ambulanza.mp4" poster="img/video/dalla-barella-all-ambulanza.jpg" titolo="Dalla barella all'ambulanza: otto secoli di soccorso" descrizione="Un breve documentario sulla storia dei mezzi di soccorso delle Misericordie: la zana, il cataletto del 1478, il carro-lettiga del 1903, la prima autoambulanza di Firenze del 1911, il 118 e i mezzi di oggi." durata="PT2M19S" data="2026-12-29" didascalia="Video della Misericordia di Ariccia, con voce e sottotitoli. Le fotografie e i loro crediti sono nella linea del tempo qui sotto e nell'elenco che segue." >}}
+
+<details class="faq-item">
+<summary>Trascrizione del video</summary>
+
+Oggi basta aprire le porte di un'ambulanza per scoprire un piccolo mondo di tecnologia. Ma come si trasportavano i malati quando non esistevano i motori?
+
+La tradizione delle Misericordie ci riporta a Firenze, nel 1244. Uno dei mezzi più antichi ricordati dalle fonti è la zana: una cesta intrecciata, trasportata sulle spalle. Non era ancora una barella, ma racconta già la volontà di aiutare chi non poteva muoversi da solo.
+
+Nel 1478, a Firenze, compare il cataletto. Una lettiga di legno portata a spalla dai confratelli, protetta da una copertura di tela. La veste storica nascondeva l'identità di chi prestava il soccorso: il servizio era un gesto di carità, non un'occasione per farsi riconoscere.
+
+Nell'Ottocento arrivano i mezzi su ruote e i carri trainati da cavalli. Le distanze diventano più facili da percorrere, ma le barelle a spalla continuano a essere utilizzate.
+
+Il carro-lettiga, introdotto a Firenze nel 1903, rende il trasporto più rapido e meno faticoso.
+
+Il 28 maggio del 1911 Firenze inaugura la sua prima autoambulanza. Un telaio Fiat, una carrozzeria in legno, barelle con sospensioni. Persino un tubo acustico permette di comunicare con l'autista. Il nuovo mezzo, finanziato grazie alle donazioni, apre una nuova epoca.
+
+Durante la guerra le vecchie lettighe tornano in servizio. Nel dopoguerra arrivano nuove vetture, poi furgoni più spaziosi. L'ambulanza cambia: non è più soltanto un veicolo per raggiungere l'ospedale, ma può ospitare attrezzature e personale per assistere chi viaggia.
+
+Nel 1992 il sistema nazionale di emergenza sanitaria si struttura attorno al 118. Oggi nel Lazio, per le emergenze, il numero da chiamare è il 112.
+
+Dal 1994, anche la Misericordia di Ariccia porta avanti questa storia. Ambulanze, mezzi attrezzati e volontari accompagnano le persone che hanno bisogno di assistenza e trasporto.
+
+Sono cambiati i materiali, le ruote, i motori e gli strumenti. Non è cambiata la ragione del viaggio: stare accanto a chi ha bisogno.
+
+Misericordia di Ariccia. La solidarietà continua, da otto secoli.
+
+</details>
+
+<details class="faq-item">
+<summary>Fotografie e licenze del video</summary>
+
+- Cataletto a Firenze, 1889 circa: Fratelli Alinari, pubblico dominio, Wikimedia Commons.
+- Lettiga a spalla a Pisa, 1900 circa, e autoambulanza degli anni Dieci: autore ignoto, pubblico dominio, Wikimedia Commons.
+- Lettiga di Pontremoli, 1890: Syrio, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.it), Wikimedia Commons.
+- Carro-lettiga di Settignano, 1903: [Sailko](https://commons.wikimedia.org/wiki/File:Settignano,_misericordia,_ingresso_con_carro-lettiga_del_1903.jpg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.it), Wikimedia Commons.
+- Fiat Campagnola della Misericordia di Avellino: Corvettec6r, pubblico dominio, Wikimedia Commons.
+- Ambulanze della Misericordia di Pisa, 27 giugno 2004: [Edoardo-pisa](https://commons.wikimedia.org/wiki/File:AmbulanzePartenza.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.it), Wikimedia Commons.
+- Mezzi e volontari di oggi: Misericordia di Ariccia.
+
+Le fotografie sono ritagliate e animate con movimenti di avvicinamento; le versioni adattate delle foto CC BY-SA restano con la stessa licenza.
+
+</details>
