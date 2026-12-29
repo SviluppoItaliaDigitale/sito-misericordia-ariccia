@@ -82,6 +82,20 @@ tappe:
     epoca: "Ai Castelli Romani"
     titolo: "All'Ospedale dei Castelli e con le associazioni"
     testo: "Il centro di raccolta più vicino ad Ariccia è all'**Ospedale dei Castelli**, in via Nettunense: la ASL Roma 6 indica come giorni lunedì, mercoledì e venerdì dalle 8 alle 11, con **prenotazione online** sul sito della ASL. C'è anche il centro dell'Ospedale di Anzio; quello dell'Ospedale di Marino è temporaneamente chiuso per lavori. Nei comuni del territorio raccolgono sangue anche le **associazioni di donatori** (le sezioni AVIS di molti comuni e la Croce Rossa), con recapiti e orari elencati nella [pagina Donare il sangue della ASL Roma 6](https://www.aslroma6.it/donare-il-sangue), da controllare prima di andare. Si porta un documento d'identità e la tessera sanitaria. Per trovare il **gruppo Fratres** più vicino c'è la [ricerca dei gruppi](https://www.fratres.it/sedi-locali) sul sito nazionale."
+    avviso_fino: "2027-01-14"
+    avviso: |
+      **Raccolta straordinaria nel Lazio, fino al 14 gennaio 2027.** La organizzano la Regione Lazio e le associazioni dei donatori di sangue, prevalentemente dalle 8:00 alle 11:30. Date annunciate ai Castelli Romani dal 30 dicembre:
+
+      - **Albano Laziale**, via Giuseppe Verdi 10/12: 3 gennaio
+      - **Castel Gandolfo**, piazzale Luciano Toti: 10 gennaio
+      - **Frascati**, via Duca d'Aosta 8: 10 gennaio
+      - **Genzano di Roma**, via Enrico Mattei 14/16: 9 e 11 gennaio
+      - **Grottaferrata**, via G. Verdi 12: 11 gennaio
+      - **Lariano**, via 28 Agosto 25: 4 gennaio
+      - **Rocca di Papa**, via Campi d'Annibale 135/B: 8 e 10 gennaio; via Malpasso d'Acqua 9: 9 gennaio
+      - **Velletri**, via Bruno Buozzi 2: 30 e 31 dicembre; 7, 8, 10, 13 e 14 gennaio
+
+      Date, orari e indirizzi possono cambiare: prima di andare controlla l'[elenco ufficiale di Salute Lazio](https://salutelazio.it/it/salute-lazio-comunica/dona-il-sangue) (pubblicato il 23 dicembre 2026, letto il 29 dicembre) e chiedi agli organizzatori se serve prenotare.
     img: "/img/storia/sangue-ospedale-dei-castelli.jpg"
     img_alt: "L'Ospedale dei Castelli visto dall'alto, con le facciate rosse dei cortili interni e i parcheggi intorno"
     img_didascalia: "L'Ospedale dei Castelli, ad Ariccia in località Fontana di Papa: qui c'è un centro di raccolta del sangue della ASL Roma 6."
@@ -122,6 +136,8 @@ fonti:
     note: "verificato il 18/11/2026; la modifica del 1° agosto 2019 riguarda solo l'art. 20 e l'allegato X"
   - titolo: "Legge 21 ottobre 2005, n. 219, art. 8 (Normattiva)"
     url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2005-10-21;219~art8"
+  - titolo: "Regione Lazio, Salute Lazio, Dona il sangue (raccolta straordinaria 14 dicembre 2026 - 14 gennaio 2027)"
+    url: "https://salutelazio.it/it/salute-lazio-comunica/dona-il-sangue"
   - titolo: "ASL Roma 6, Donare il sangue (centri di raccolta, orari, consigli)"
     url: "https://www.aslroma6.it/donare-il-sangue"
   - titolo: "Organizzazione mondiale della sanità, World Blood Donor Day"

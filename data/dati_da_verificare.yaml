@@ -2728,3 +2728,15 @@ dati:
   delicato: false
   frequenza: "annuale"
   verificato: "2026-12-24"
+
+- id: "raccolta-sangue-feste-2026-2027"
+  cosa: "Date e indirizzi della raccolta straordinaria di sangue ai Castelli Romani (riquadro a scadenza nel dossier sul sangue)."
+  valore: "14/12/2026 - 14/1/2027, prevalentemente 8:00-11:30"
+  dove:
+  - "content/dossier/donare-il-sangue.md"
+  fonte: "https://salutelazio.it/it/salute-lazio-comunica/dona-il-sangue"
+  tipo: "link"
+  delicato: true
+  frequenza: "settimanale"
+  verificato: "2026-12-29"
+  note: "Il riquadro sparisce da solo dal 15/1/2027 (avviso_fino); dopo quella data si possono togliere riquadro e questa voce."
