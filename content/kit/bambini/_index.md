@@ -128,6 +128,33 @@ Attività di prima accoglienza ispirate al **primo soccorso psicologico** (in in
 | 79 | [Il patto del nostro campo](/kit/bambini/79-patto-del-campo.html) | Per concordare insieme le regole per stare bene al campo; nessuno è obbligato a firmare. |
 | 80 | [So dire cosa mi serve](/kit/bambini/80-so-dire-cosa-mi-serve.html) | Per chiedere agli adulti ciò che serve con una frase in tre parti. |
 
+### In cucina insieme
+
+Ricette per ritrovare la quotidianità, a casa o durante l'accoglienza. Si fanno solo dopo i soccorsi, in uno spazio autorizzato e con un adulto responsabile, che taglia, cuoce e controlla allergie e conservazione. Ogni scheda ha le dosi per 4 e per 10 e un'attività su carta, per quando il cibo non si può usare.
+
+| # | Scheda | Quando usarla |
+|---|---|---|
+| 29 | [Ricetta del biscotto della speranza](/kit/bambini/29-ricetta-biscotto-speranza.html) | Per un'attività semplice da fare con un adulto. |
+| 81 | [Panini della fantasia](/kit/bambini/81-panini-della-fantasia.html) | Senza cottura: pane morbido, formaggio e carote già cotte. |
+| 82 | [Crema di banana e cacao](/kit/bambini/82-crema-banana-cacao.html) | Senza cottura: si schiaccia, si mescola e si serve subito. |
+| 83 | [Tartine sorridenti](/kit/bambini/83-tartine-sorridenti.html) | Senza cottura: si disegna sul pane con la crema di zucca. |
+| 84 | [Macedonia colorata](/kit/bambini/84-macedonia-colorata.html) | Senza cottura: frutta morbida, lavata e tagliata da un adulto. |
+| 85 | [Pizzette della solidarietà](/kit/bambini/85-pizzette-della-solidarieta.html) | Con il forno, che usa solo l'adulto. |
+| 86 | [Focaccine della speranza](/kit/bambini/86-focaccine-della-speranza.html) | Con il forno, che usa solo l'adulto: si impasta e si aspetta la lievitazione. |
+| 87 | [Torta semplice da condividere](/kit/bambini/87-torta-semplice-da-condividere.html) | Con il forno, che usa solo l'adulto: una torta da dividere in 4 o in 10. |
+
+### Giochiamo e creiamo insieme
+
+Laboratori e giochi per fasce d'età diverse, anche tutti insieme. Nessuno viene eliminato, si può solo guardare e non si chiede mai di raccontare che cosa è successo. Le forbici le usa l'adulto.
+
+| # | Scheda | Quando usarla |
+|---|---|---|
+| 88 | [Il teatrino delle storie inventate](/kit/bambini/88-teatrino-di-carta.html) | Per inventare una storia a più voci con le sagome di carta. |
+| 89 | [Mimo, statue e segnali](/kit/bambini/89-mimo-statue-e-segnali.html) | Per giocare con i gesti, anche da seduti e senza parlare. |
+| 90 | [Forme che diventano storie](/kit/bambini/90-forme-che-diventano-storie.html) | Per comporre figure con il tangram e il mosaico di carta. |
+| 91 | [Il giornalino delle invenzioni](/kit/bambini/91-giornalino-del-campo.html) | Per inventare titoli, disegni e notizie di fantasia. |
+| 92 | [Giochi da tavolo insieme](/kit/bambini/92-giochi-da-tavolo-insieme.html) | Tris, domino, scacchiera e percorso, da giocare con le regole scritte sul foglio. |
+
 ### Schede dedicate inclusione
 
 | # | Scheda | Per chi |

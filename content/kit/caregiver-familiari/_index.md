@@ -19,6 +19,21 @@ Questo kit raccoglie schede semplici e stampabili per preparare in anticipo info
 | [Piano di emergenza per persona allettata](/kit/caregiver-familiari/02-piano-emergenza-allettato.html) | Per preparare azioni prima dell'emergenza, decisioni in caso di evacuazione, continuità assistenziale e cura del caregiver stesso. |
 | [Checklist materiale 72 ore della persona assistita](/kit/caregiver-familiari/03-checklist-materiale-72h.html) | Per tenere pronto il materiale essenziale: farmaci con schema orari, presidi, ausili, documentazione sanitaria, alimentazione speciale, igiene a letto, batterie dei dispositivi medici e contatti scritti. |
 
+### Prendersi cura anche di sé
+
+Attività piacevoli per chi assiste e per la persona assistita, da scegliere insieme e solo se se ne ha voglia. Non sono terapie e non sostituiscono cure, farmaci o assistenza. La persona che ha bisogno di aiuto non resta mai senza supporto.
+
+| Scheda | Quando usarla |
+|---|---|
+| [Una pausa scelta da me](/kit/caregiver-familiari/04-pausa-scelta-da-me.html) | Per scegliere una piccola pausa, con l'assistenza garantita. |
+| [La mappa degli aiuti e delle pause](/kit/caregiver-familiari/05-mappa-degli-aiuti.html) | Per capire di quale aiuto c'è bisogno e a chi chiederlo. |
+| [Un tempo per ascoltarsi](/kit/caregiver-familiari/06-dialogo-tra-caregiver.html) | Per parlare fra caregiver, solo di ciò che si vuole. |
+| [Suoni e ricordi scelti](/kit/caregiver-familiari/07-musica-e-ricordi-graditi.html) | Per ascoltare insieme una musica gradita. |
+| [Leggere insieme, parlare di immagini](/kit/caregiver-familiari/08-lettura-e-immagini.html) | Per leggere, guardare e conversare senza domande di memoria. |
+| [Un gioco da fare insieme](/kit/caregiver-familiari/09-giochi-adattati.html) | Carte grandi, puzzle a quattro pezzi e tris, anche senza ritagliare. |
+| [Un quaderno creativo](/kit/caregiver-familiari/10-quaderno-creativo.html) | Per disegnare, incollare o dettare, e tenere il foglio per sé. |
+| [Un calendario di attività gradevoli](/kit/caregiver-familiari/11-calendario-delle-piccole-cose.html) | Per mettere in fila piccole cose piacevoli nella settimana. |
+
 ## Se ti serve una mano
 
 Chi assiste un familiare non deve fare tutto da solo. La Misericordia di Ariccia può alleggerire una parte del carico:
