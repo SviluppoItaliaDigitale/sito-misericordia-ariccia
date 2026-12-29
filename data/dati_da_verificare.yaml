@@ -2740,3 +2740,14 @@ dati:
   frequenza: "settimanale"
   verificato: "2026-12-29"
   note: "Il riquadro sparisce da solo dal 15/1/2027 (avviso_fino); dopo quella data si possono togliere riquadro e questa voce."
+- id: "scu-elezioni-delegati-2027"
+  cosa: "Elezione dei delegati degli operatori volontari del Servizio Civile: voto online su EVOL dal 20 gennaio alle ore 15:00 del 28 gennaio 2027, per chi era in servizio il 16 novembre 2026; risultati dal 29 gennaio."
+  valore: "20-28 gennaio 2027, ore 15:00"
+  dove:
+  - "content/servizio-civile.md"
+  fonte: "https://www.politichegiovanili.gov.it/servizio-civile/operatori-volontari/elezioni/"
+  tipo: "scadenza"
+  delicato: false
+  frequenza: "mensile"
+  verificato: "2026-12-29"
+  note: "Letto il 29/12/2026 sulla pagina del Dipartimento (candidature prorogate al 28/12). Dopo il 28 gennaio 2027 togliere l'avviso dalla pagina."
