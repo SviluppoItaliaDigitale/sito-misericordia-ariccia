@@ -1,6 +1,6 @@
 ---
 title: "Assistenza sanitaria per eventi"
-titoloSeo: "Assistenza sanitaria agli eventi"
+titoloSeo: "Assistenza eventi ai Castelli Romani"
 servizio: "Assistenza sanitaria per eventi"
 description: "Presidio sanitario con ambulanza e soccorritori per gare sportive, sagre, concerti e manifestazioni nei Castelli Romani: richiedi un preventivo alla Misericordia di Ariccia."
 italianoSemplice: |

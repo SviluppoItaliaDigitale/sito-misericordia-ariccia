@@ -37,6 +37,12 @@ Le candidature per questo progetto sono **chiuse**: quando uscirà il nuovo band
 
 Il ciclo precedente si è concluso a giugno 2026: grazie ad **Antonio, Francesca e Gabriele** per l'anno donato alla comunità.
 
+## Sei già in servizio? Dal 20 gennaio si vota
+
+Gli operatori volontari in servizio il **16 novembre 2026** eleggono i loro delegati delle Regioni, delle Province autonome e dell'estero. Si vota online **dal 20 gennaio alle ore 15:00 del 28 gennaio 2027** sulla piattaforma EVOL, con SPID, CIE o le credenziali dell'area riservata volontari. I risultati si leggono dal 29 gennaio.
+
+L'elenco dei candidati e il calendario completo sono sul sito del Dipartimento: [candidati a delegato](https://www.politichegiovanili.gov.it/comunicazione/news/2026/12/candidati-a-delegato-regionale/) e [pagina delle elezioni](https://www.politichegiovanili.gov.it/servizio-civile/operatori-volontari/elezioni/). Non è un nuovo bando.
+
 ## I nostri bandi
 
 | Anno | Giovani impiegati |
