@@ -1,6 +1,6 @@
 ---
 title: "Primo soccorso: cosa fare"
-titoloSeo: "Primo soccorso: cosa fare in caso di emergenza (guida pratica)"
+titoloSeo: "Guida al primo soccorso"
 description: "Guida di primo soccorso della Misericordia di Ariccia: cosa fare in caso di soffocamento, arresto cardiaco, svenimento, emorragia, ustione, colpo di calore e convulsioni. In emergenza chiama sempre il 112."
 italianoSemplice: |
   **Cosa fare in caso di emergenza.**
@@ -15,6 +15,7 @@ italianoSemplice: |
   - Se c'è una **ustione**: metti la parte sotto l'acqua fresca per almeno 20 minuti.
 
   Queste sono solo indicazioni semplici. Per imparare davvero, fai un **corso di primo soccorso** con noi.
+descrizioneSeo: "Consulta le schede sul primo soccorso della Misericordia di Ariccia per soffocamento, arresto cardiaco, svenimento ed emorragie."
 ---
 
 <div class="avviso-emergenza rounded p-3 px-4" role="note">

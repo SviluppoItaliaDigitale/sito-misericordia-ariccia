@@ -7,7 +7,13 @@
   <div class="container">
     <a class="auguri-foto" href="{{ "/news/buone-feste-2026/" | relURL }}">
       <picture>
-        <source srcset="{{ "img/news/2026-12-22-buone-feste-grafica.webp" | relURL }}" type="image/webp">
+        {{- $foto := resources.Get "img/news/2026-12-22-buone-feste-grafica.jpg" }}
+        <source type="image/webp"
+          sizes="(min-width: 992px) 860px, (min-width: 768px) 696px, (min-width: 576px) 516px, calc(100vw - 24px)"
+          srcset="{{ ($foto.Resize "480x webp q82").RelPermalink }} 480w,
+                  {{ ($foto.Resize "800x webp q82").RelPermalink }} 800w,
+                  {{ ($foto.Resize "1200x webp q82").RelPermalink }} 1200w,
+                  {{ "img/news/2026-12-22-buone-feste-grafica.webp" | relURL }} 1586w">
         <img src="{{ "img/news/2026-12-22-buone-feste-grafica.jpg" | relURL }}" width="1586" height="992" fetchpriority="high" decoding="async"
              alt="Buone Feste. Il Natale non è quello che riceviamo ma quello che doniamo. Auguri! Biglietto della Misericordia di Ariccia: leggi l'articolo">
       </picture>
@@ -232,9 +238,9 @@
           <a class="btn btn-bianco btn-lg px-4" href="{{ "/news/giornata-volontariato-2026/" | relURL }}">Leggi l'articolo</a>
         </div>
       </div>
-      {{- $poster := "img/video/giornata-volontariato.jpg" }}
+      {{- $poster := (resources.Get "img/video/giornata-volontariato.jpg").Resize "560x webp q82" }}
       <figure class="cv-video video-riq video-riq--verticale">
-        <video controls preload="none" playsinline poster="{{ $poster | relURL }}" width="1080" height="1920" title="Giornata del volontariato: grazie, e c'è posto anche per te">
+        <video controls preload="none" playsinline poster="{{ $poster.RelPermalink }}" width="1080" height="1920" title="Giornata del volontariato: grazie, e c'è posto anche per te">
           <source src="{{ "video/giornata-volontariato.mp4" | relURL }}" type="video/mp4">{{ partial "traccia-vtt.html" "video/giornata-volontariato.mp4" }}
           Il tuo browser non riproduce i video: <a href="{{ "video/giornata-volontariato.mp4" | relURL }}">scarica il file</a>.
         </video>

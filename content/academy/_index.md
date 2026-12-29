@@ -1,6 +1,6 @@
 ---
 title: "Misericordia Academy"
-titoloSeo: "Misericordia Academy: percorsi online di primo soccorso secondo le linee guida 2025 | Misericordia di Ariccia"
+titoloSeo: "Academy di primo soccorso"
 description: "Percorsi online gratuiti di primo soccorso secondo le linee guida ERC/IRC 2025: le basi per tutti, genitori, nonni e caregiver, insegnanti, sport e tempo libero, aspiranti volontari. Schede verificate, slide dei corsi, quiz di ripasso e attestato di completamento da stampare."
 url: "/academy/"
 date: 2026-12-06
@@ -22,6 +22,7 @@ dopo: |
   **Contenuti aggiornati.** Schede e slide seguono le [linee guida ERC/IRC 2025](https://www.ircouncil.it/linee-guida-rcp-2025/) e, dove lo Stato tratta il tema, le fonti ufficiali italiane (Ministero della Salute, Istituto Superiore di Sanità, Regione Lazio), citate in ogni scheda. Le ricontrolliamo regolarmente: quando una linea guida o una norma cambia si aggiorna la scheda, e le domande del quiz che la citano vengono ricontrollate prima di restare online. In fondo a ogni percorso trovi le fonti e la data dell'ultima revisione.
 
   **L'attestato di completamento non è un attestato ufficiale** e non abilita a nulla: dice solo che hai completato il percorso online. Le manovre si imparano davvero con le mani, sul manichino e con un istruttore: l'**attestato di formazione** si rilascia al termine dei nostri [corsi di primo soccorso in presenza](/servizi/formazione/). Per iscriverti chiama il **[328 8105399](tel:+393288105399)** o il **[06 933 3717](tel:+39069333717)**.
+descrizioneSeo: "Percorsi gratuiti online per conoscere le basi del primo soccorso, con lezioni per genitori, nonni e persone che assistono un familiare."
 ---
 
 Brevi percorsi online per ripassare che cosa fare nei primi minuti di un'emergenza: si parte dalle basi, uguali per tutti, poi si sceglie il percorso pensato per chi ha accanto bambini, persone anziane, una classe o una squadra, o per chi vuole diventare volontario. Si fanno con calma, anche in più volte: leggi le schede e le slide, guarda i video, poi metti alla prova quello che hai imparato con il quiz.

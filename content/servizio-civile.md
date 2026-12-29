@@ -1,6 +1,6 @@
 ---
 title: "Servizio Civile Universale"
-titoloSeo: "Servizio Civile Universale ad Ariccia: progetti, requisiti e bando"
+titoloSeo: "Servizio civile universale"
 description: "Servizio Civile Universale alla Misericordia di Ariccia: requisiti (18-28 anni), assegno mensile, domanda sulla piattaforma DOL e progetti attivi ad Ariccia."
 italianoSemplice: |
   **Il Servizio Civile è un anno di aiuto alla comunità.**

@@ -1,6 +1,6 @@
 ---
 title: "I nostri servizi"
-titoloSeo: "Servizi sanitari e sociali ad Ariccia e Castelli Romani"
+titoloSeo: "Servizi sanitari e sociali"
 description: "Servizi sanitari e sociali della Misericordia di Ariccia: trasporto in ambulanza, trasporto disabili con pedana, assistenza eventi, Banco Alimentare, Centro di Ascolto e corsi di primo soccorso ai Castelli Romani."
 italianoSemplice: |
   **La Misericordia di Ariccia offre servizi sanitari e sociali.**
@@ -15,6 +15,7 @@ italianoSemplice: |
   Abbiamo due ambulanze, un mezzo con la pedana per le carrozzine e altri automezzi per i servizi sociali.
 
   Se non hai la carrozzina o le stampelle, te le prestiamo per il viaggio.
+descrizioneSeo: "Come richiedere il trasporto in ambulanza o con pedana, l’assistenza a un evento e i servizi sociali della Misericordia di Ariccia."
 ---
 
 La Misericordia di Ariccia è al servizio della comunità con servizi sanitari e sociali. Non tutti funzionano allo stesso modo:

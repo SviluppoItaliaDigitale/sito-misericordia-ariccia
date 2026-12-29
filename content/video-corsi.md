@@ -1,6 +1,6 @@
 ---
 title: "Video 3D per i corsi di primo soccorso"
-titoloSeo: "Video 3D per i corsi di primo soccorso, BLSD e P-BLSD (linee guida IRC 2025)"
+titoloSeo: "Video per i corsi di primo soccorso"
 description: "Cinque video in 3D da proiettare nei corsi di primo soccorso, BLSD e P-BLSD: come funziona la rianimazione, infarto, ictus, soffocamento nell'adulto e nel lattante, secondo le Linee guida RCP 2025 di Italian Resuscitation Council."
 date: 2026-11-21
 type: "scuole"
@@ -22,6 +22,7 @@ italianoSemplice: |
   I video non bastano: le manovre si imparano in un corso, con un istruttore.
 
   In ogni emergenza chiama il **112**.
+descrizioneSeo: "Cinque video in 3D per i corsi di primo soccorso, BLSD e P-BLSD dedicati a rianimazione, infarto, ictus e soffocamento."
 ---
 
 Cinque video in **tre dimensioni**, di due o tre minuti l'uno, da proiettare nei corsi di **primo soccorso**, **BLSD** e **P-BLSD**: li usano i formatori della Misericordia di Ariccia e sono a disposizione di tutti, istruttori, insegnanti e corsisti che vogliono rivederli a casa. Seguono le **Linee guida RCP 2025 di Italian Resuscitation Council**. Tutti gli altri video del sito, compresa la rubrica «Primo soccorso passo passo», sono nella [videoteca](/videoteca/).

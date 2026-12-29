@@ -1,6 +1,6 @@
 ---
 title: "Diventa volontario"
-titoloSeo: "Diventa volontario ad Ariccia e nei Castelli Romani"
+titoloSeo: "Diventa volontario"
 italianoSemplice: |
   **Puoi diventare volontario della Misericordia.**
 
@@ -14,6 +14,7 @@ italianoSemplice: |
 
   Puoi anche rispondere alle domande dell'assistente in questa pagina. Alla fine mandi tu il messaggio su WhatsApp o per email.
 description: "Se hai un cuore grande e il desiderio di aiutare chi ha bisogno, c'è un posto anche per te alla Misericordia di Ariccia. Nessuna competenza richiesta: la formazione la facciamo insieme."
+descrizioneSeo: "Scopri come diventare volontario della Misericordia di Ariccia, quali attività puoi svolgere e a chi rivolgerti per cominciare."
 ---
 
 > «La misericordia di Dio non è una bella idea, ma un'azione concreta.»

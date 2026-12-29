@@ -1,6 +1,6 @@
 ---
 title: "Materiali per le scuole"
-titoloSeo: "Materiali gratuiti per le scuole su 112, sicurezza e primo soccorso | Misericordia di Ariccia"
+titoloSeo: "Materiali didattici per le scuole"
 description: "Schede da stampare, slide per la lezione e guide per gli insegnanti, dalla scuola dell'infanzia alle superiori: il 112, la sicurezza in casa e in strada, il primo soccorso. Gratuiti, dalla Misericordia di Ariccia."
 date: 2026-11-18
 layout: "list"
@@ -17,6 +17,7 @@ italianoSemplice: |
   Ci sono materiali per i bambini piccoli, per la primaria, per le medie e per le superiori.
 
   Sono gratis.
+descrizioneSeo: "Schede da stampare, presentazioni e guide per gli insegnanti sul 112 e sulla sicurezza, dalla scuola dell’infanzia alle superiori."
 ---
 
 Schede da stampare, slide da proiettare e una guida per l'insegnante per ogni fascia d'età. Sono **gratuiti** e si possono stampare e usare in classe liberamente, così come sono. Parlano del **112**, della sicurezza in casa e in strada e, per i più grandi, del primo soccorso.

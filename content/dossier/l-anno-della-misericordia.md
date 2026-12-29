@@ -1,7 +1,7 @@
 ---
 tema: "fede"
 title: "L'anno della Misericordia"
-titoloSeo: "L'anno della Misericordia: da San Martino alla Pasqua, dal mese di maggio ai defunti, le proposte di fede della Confederazione per le Misericordie"
+titoloSeo: "L’anno liturgico delle Misericordie"
 description: "L'anno liturgico visto dalle Misericordie: San Martino e la Giornata dei poveri, Cristo Re, Avvento e Natale, San Sebastiano e la Domenica della Parola, la Giornata del Malato, Quaresima e Pasqua, il mese di maggio, il Santo Patrono, i defunti. Per ogni tappa le date del 2027, ciò che celebra la Chiesa e ciò che propone il Vademecum della Confederazione."
 date: 2026-11-29
 italianoSemplice: |
@@ -231,4 +231,5 @@ fonti:
     url: "https://litcal.johnromanodorazio.com/api/dev/calendar/nation/IT/2027?year_type=CIVIL"
   - titolo: "Misericordia di Ariccia, Servizi sociali"
     url: "/servizi/servizi-sociali/"
+descrizioneSeo: "Il calendario delle Misericordie racconta il legame tra le feste dell’anno liturgico e il servizio ai più fragili, da San Martino al Natale e oltre."
 ---

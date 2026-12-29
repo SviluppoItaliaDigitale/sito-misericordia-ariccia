@@ -1,6 +1,6 @@
 ---
 title: "Kit per le emergenze"
-titoloSeo: "Kit per le emergenze: schede gratuite da stampare | Misericordia di Ariccia"
+titoloSeo: "Kit per le emergenze da stampare"
 description: "Schede gratuite da stampare in A4 per prepararsi a terremoti, alluvioni ed evacuazioni: kit per bambini, neonati, gravidanza, anziani, disabilità, terapie salvavita, animali e volontari."
 italianoSemplice: |
   **Kit per le emergenze.**
@@ -17,6 +17,7 @@ menus:
     parent: "chisiamo"
     name: "Kit per le emergenze"
     weight: 10
+descrizioneSeo: "Schede da stampare per preparare un kit in caso di terremoto, alluvione o evacuazione, con indicazioni per bambini, anziani e persone con disabilità."
 ---
 
 Un terremoto, un'alluvione, un incendio o una notte senza corrente arrivano senza avvisare. In quei momenti chi è più fragile ha bisogno di qualcuno che abbia pensato a lui prima: i farmaci giusti, un numero di telefono scritto in grande, la borsa pronta vicino alla porta.

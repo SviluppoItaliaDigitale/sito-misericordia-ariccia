@@ -1,6 +1,6 @@
 ---
 title: "Servizi sociali"
-titoloSeo: "Servizi sociali: trasporto disabili, Banco Alimentare e Centro di Ascolto ad Ariccia"
+titoloSeo: "Servizi sociali e ascolto"
 description: "Trasporto per persone con disabilità, Banco Alimentare, Centro d'Ascolto e sostegno psicologico: i servizi sociali della Misericordia di Ariccia per chi è in difficoltà nei Castelli Romani."
 italianoSemplice: |
   **I servizi sociali della Misericordia.**
@@ -36,6 +36,7 @@ contatto:
   label: "Per informazioni"
   tel: "348 4068657"
   email: "sede@misericordia-ariccia.it"
+descrizioneSeo: "Trasporto per persone con disabilità, Banco Alimentare, Centro di ascolto e sostegno psicologico. Scopri come chiedere aiuto ad Ariccia."
 ---
 
 <div class="galleria-griglia">

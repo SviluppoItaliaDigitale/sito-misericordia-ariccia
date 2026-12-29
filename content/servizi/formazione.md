@@ -1,6 +1,6 @@
 ---
 title: "Formazione"
-titoloSeo: "Corsi di primo soccorso e BLSD ad Ariccia e Castelli Romani"
+titoloSeo: "Corsi di primo soccorso e BLSD"
 description: "Corsi di primo soccorso, BLSD e P-BLSD, soccorritore di I e II livello e autisti dei mezzi di emergenza: la formazione della Misericordia di Ariccia, aperta a tutti, con istruttori abilitati ARES 118."
 italianoSemplice: |
   **La Misericordia organizza corsi di formazione.**
@@ -35,6 +35,7 @@ contatto:
   documenti:
     - testo: "Manuale del soccorritore (edizione 2015)"
       url: "documenti/manuale-del-soccorritore.pdf"
+descrizioneSeo: "Scopri i corsi di primo soccorso, BLSD e P-BLSD e i percorsi per soccorritori e autisti di mezzi di emergenza della Misericordia di Ariccia."
 ---
 
 Con la collaborazione di medici, infermieri e avvocati, i nostri istruttori formano i futuri soccorritori della Misericordia.

@@ -1,6 +1,6 @@
 ---
 title: "Il podcast della Misericordia di Ariccia"
-titoloSeo: "Il podcast della Misericordia di Ariccia: primo soccorso, kit per le emergenze e i nostri servizi"
+titoloSeo: "Podcast sul soccorso e le emergenze"
 description: "Puntate brevi della Misericordia di Ariccia da ascoltare: primo soccorso passo passo, i nostri dossier, i kit per le emergenze, chi siamo e i servizi. Con il testo completo di ogni puntata."
 menus:
   main:
@@ -32,6 +32,7 @@ params:
   # Indirizzi delle piattaforme: si compilano dopo l'iscrizione del feed.
   podcast_spotify: ""
   podcast_apple: ""
+descrizioneSeo: "Ascolta le brevi puntate della Misericordia di Ariccia sul primo soccorso, sui kit per le emergenze e sulle storie delle Misericordie."
 ---
 
 Puntate brevi da ascoltare quando vuoi: a casa, in auto, mentre cammini. Parliamo di **primo soccorso passo passo**, dei **nostri dossier**, dei **kit per le emergenze** e della **Confraternita**, con i servizi che facciamo ogni giorno ad Ariccia e ai Castelli Romani.

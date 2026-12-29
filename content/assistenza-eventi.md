@@ -1,6 +1,6 @@
 ---
 title: "Assistenza sanitaria per eventi"
-titoloSeo: "Assistenza sanitaria per eventi e manifestazioni ai Castelli Romani"
+titoloSeo: "Assistenza sanitaria agli eventi"
 servizio: "Assistenza sanitaria per eventi"
 description: "Presidio sanitario con ambulanza e soccorritori per gare sportive, sagre, concerti e manifestazioni nei Castelli Romani: richiedi un preventivo alla Misericordia di Ariccia."
 italianoSemplice: |
@@ -13,6 +13,7 @@ italianoSemplice: |
   Per chiedere il servizio chiama il **348 4068657** o compila il modulo in questa pagina.
 
   Chiama qualche settimana prima dell'evento.
+descrizioneSeo: "Come richiedere un presidio sanitario con ambulanza e soccorritori per gare sportive, sagre, concerti e manifestazioni ai Castelli Romani."
 ---
 
 Gare sportive, sagre di paese, concerti, saggi di danza, processioni, manifestazioni pubbliche: per molti eventi la presenza di un **presidio sanitario è necessaria** (e per tutti è una buona idea). La Misericordia di Ariccia garantisce l'assistenza con **ambulanze, soccorritori formati e DAE**, come facciamo da anni per gli eventi dei Castelli Romani.

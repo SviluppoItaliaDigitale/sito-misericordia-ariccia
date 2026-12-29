@@ -1,6 +1,6 @@
 ---
 title: "Servizi, costi e contatti in breve"
-titoloSeo: "Servizi della Misericordia di Ariccia: quali sono gratuiti, quali con contributo, come chiederli"
+titoloSeo: "Guida rapida ai servizi"
 description: "Tutti i servizi della Misericordia di Ariccia in una pagina: quali sono gratuiti, per quali chiediamo un contributo, come si chiedono, dove andare e chi chiamare."
 date: 2026-12-24
 italianoSemplice: |
@@ -15,6 +15,7 @@ italianoSemplice: |
   Per corsi e iscrizioni chiama il **328 8105399**.
 
   In sede si viene solo con un appuntamento. Prima telefona.
+descrizioneSeo: "Scopri quali servizi sono gratuiti, quando è previsto un contributo e chi contattare per ricevere assistenza dalla Misericordia di Ariccia."
 ---
 
 <div class="avviso-emergenza rounded p-3 px-4" role="note">

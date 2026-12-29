@@ -11,6 +11,7 @@ italianoSemplice: |
   Trovi anche i numeri del nostro aiuto: nel 2025 abbiamo sostenuto 96 persone con il cibo.
 
   Il nostro codice fiscale è **90031910582**.
+descrizioneSeo: "Consulta lo statuto, le rendicontazioni del 5 per mille, i contributi pubblici e la composizione degli organi sociali della Misericordia di Ariccia."
 ---
 
 In questa sezione pubblichiamo i documenti previsti dagli **obblighi di trasparenza per gli Enti del Terzo Settore** (D.Lgs. 117/2017 — Codice del Terzo Settore) e dalla **Legge 124/2017, art. 1 commi 125–129**, sulla pubblicità dei contributi pubblici ricevuti.

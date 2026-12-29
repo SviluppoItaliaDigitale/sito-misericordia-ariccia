@@ -1,0 +1,4 @@
+Contact: mailto:sede@misericordia-ariccia.it
+Expires: 2027-12-01T00:00:00Z
+Canonical: https://www.misericordia-ariccia.it/.well-known/security.txt
+Preferred-Languages: it

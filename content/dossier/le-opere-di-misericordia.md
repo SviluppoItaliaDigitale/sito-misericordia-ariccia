@@ -121,6 +121,7 @@ video_confederazione:
       video: "https://www.youtube.com/watch?v=mo2R5wGhRj8"
       libretto: "6° sussidio Opere di M - Seppellire_Pregare"
       libretto_pdf: "/documenti/vademecum/opere-6-seppellire-pregare.pdf"
+descrizioneSeo: "Le sette opere di misericordia corporale e le sette opere di misericordia spirituale spiegate attraverso i gesti quotidiani di carità."
 ---
 
 Le **Opere di Misericordia** sono i gesti concreti con cui, da sempre, le Misericordie mettono in pratica la carità: quattordici atti — sette **corporali** e sette **spirituali** — che rispondono ai bisogni del corpo e dell'animo. Sono la radice e il senso del nostro nome.

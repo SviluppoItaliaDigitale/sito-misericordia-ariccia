@@ -63,13 +63,13 @@
   # (ricerca, moduli, strumenti, kit, service worker) senza violazioni.
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-Wmwm8dZAQ24a0W60CzIylPDYkmZTln7lcHdV3XNAXZY=' 'sha256-JWmOvZ/AP+i72UYB5jeLYM0toq17VhI6aF4VMz1vlYY=' 'sha256-GTwJlo6S2LUBX7mxi8CZ2VyQCNBb/tp+FnBX/hYGgl0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 
-  # HSTS: il browser, dopo la prima visita, per 6 mesi usa SOLO https
+  # HSTS: il browser, dopo la prima visita, per un anno usa SOLO https
   # (niente primo collegamento "in chiaro" che si potrebbe intercettare).
   # Solo per www.misericordia-ariccia.it: niente includeSubDomains (PEC e
   # webmail Aruba restano fuori) e niente preload. HTTPS attivo dal
   # 15/07/2026 con certificato rinnovato da Aruba. Per annullarlo:
   # max-age=0 per qualche settimana, poi togliere la riga.
-  Header always set Strict-Transport-Security "max-age=15552000"
+  Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>
 
 # Tipi MIME corretti per WebP e font (alcuni server non li conoscono).
