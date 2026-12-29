@@ -42,7 +42,7 @@ materiali:
     tipo: "scheda"
     file: "/documenti/scuole/medie/scheda-controlla-chiama-comprimi.pdf"
     pagine: 2
-    descrizione: "Che cosa può fare un ragazzo se una persona crolla e non risponde: controllare che sia sicuro, chiamare il 112 con il vivavoce, farsi portare il DAE. Con tre attività per la classe e una pagina per l'insegnante. Le compressioni si imparano solo con un istruttore."
+    descrizione: "Che cosa può fare un ragazzo se una persona crolla e non risponde: controllare che sia sicuro, chiamare il 112 con il vivavoce, farsi portare il DAE. Con tre attività per la classe e una pagina per l'insegnante. Le compressioni si fanno anche senza corso, guidati dal 112; per impararle bene serve un istruttore."
   - titolo: "Help, please! Chiedere aiuto in inglese"
     tipo: "scheda"
     file: "/documenti/scuole/medie/scheda-aiuto-in-inglese.pdf"
