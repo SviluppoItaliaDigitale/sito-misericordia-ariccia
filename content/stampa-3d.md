@@ -1,6 +1,6 @@
 ---
 title: "Oggetti da stampare in 3D"
-titoloSeo: "Oggetti da stampare in 3D gratis: targhette per soccorritori, 112, gruppo sanguigno, casa"
+titoloSeo: "Stampa 3D per il soccorso"
 sottotitolo: "Targhette con l'incarico, etichette per le borse del soccorso e piccole cose utili in casa. Li guardi in 3D, scarichi il file e lo stampi, da solo o con un servizio online."
 description: "File STL gratuiti della Misericordia di Ariccia: targhette con l'incarico, gruppo sanguigno, etichette per le borse del soccorso, tessera del 112 e oggetti utili in casa."
 date: 2026-12-24
@@ -20,6 +20,7 @@ italianoSemplice: |
   Se non hai una stampante 3D, puoi mandare il file a un negozio o a un servizio online.
 
   Prima stampa un solo pezzo e controlla che vada bene.
+descrizioneSeo: "Scarica i file STL gratuiti per stampare in 3D targhette per i volontari ed etichette per le borse di soccorso della Misericordia."
 ---
 
 ## Prima di stampare

@@ -1,6 +1,6 @@
 ---
 title: "Giochi: impara a soccorrere giocando"
-titoloSeo: "Giochi educativi su 112, rianimazione, ambulanza e opere di misericordia | Misericordia di Ariccia"
+titoloSeo: "Giochi sul primo soccorso"
 description: "Giochi gratuiti della Misericordia di Ariccia per bambini, ragazzi, famiglie e scuole: primo soccorso, 112, ambulanza, segnali di sicurezza, terremoto, incendio ed evacuazione. Divisi per età, si usano anche sulla LIM."
 date: 2026-12-16
 layout: "giochi"
@@ -19,6 +19,7 @@ italianoSemplice: |
   Ogni volta il gioco cambia.
 
   I giochi insegnano, ma non sostituiscono un corso di primo soccorso.
+descrizioneSeo: "Giochi gratuiti per bambini e ragazzi sul primo soccorso, sulla chiamata al 112 e sull’ambulanza, da provare in famiglia o a scuola."
 ---
 
 ## Prima di giocare

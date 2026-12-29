@@ -22,7 +22,8 @@ enableGitInfo = true
 
 [params]
   # Titolo della home per i motori di ricerca (l'H1 in pagina resta quello del layout)
-  titoloHome = "Misericordia di Ariccia ODV — Trasporto infermi, volontariato e servizi ai Castelli Romani"
+  titoloHome = "Misericordia di Ariccia ODV — Trasporti e volontariato"
+  descrizioneHome = "Dal 1994 la Misericordia di Ariccia offre trasporti sanitari, ascolto e aiuti alimentari ai Castelli Romani. Scopri i servizi e come diventare volontario."
   descrizione = "Confraternita di Misericordia di Ariccia ODV — volontariato, servizi alla persona, Centro di Ascolto e Banco Alimentare, formazione e Servizio Civile Universale ai Castelli Romani dal 1994."
   telefono = "348 4068657"
   telefonoFisso = "06 933 3717"
@@ -346,3 +347,6 @@ enableGitInfo = true
   [[module.mounts]]
     source = "static/img/news"
     target = "assets/img/news"
+  [[module.mounts]]
+    source = "static/img/video"
+    target = "assets/img/video"

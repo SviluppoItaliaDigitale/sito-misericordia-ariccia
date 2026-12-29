@@ -77,7 +77,14 @@
   var modaleEl = document.getElementById("lightbox");
   if (modaleEl && window.bootstrap) {
     var modale = new bootstrap.Modal(modaleEl);
-    var img = modaleEl.querySelector("img");
+    var origine;
+    var img = document.createElement("img");
+    img.className = "img-fluid rounded";
+    modaleEl.addEventListener("hidden.bs.modal", function () {
+      img.remove();
+      if (origine && origine.isConnected) origine.focus({ preventScroll: true });
+      origine = null;
+    });
     var didascalia = modaleEl.querySelector(".modal-didascalia");
     var EN_LB = document.documentElement.lang === "en";
     document.querySelectorAll(".contenuto img, .galleria-griglia img").forEach(function (mini) {
@@ -89,8 +96,12 @@
       /* Il lettore di schermo dice che cosa fa il pulsante, poi la descrizione della foto (6/12/2026). */
       mini.setAttribute("aria-label", (EN_LB ? "Enlarge the photo: " : "Ingrandisci la foto: ") + mini.alt);
       function apri() {
-        img.src = mini.src; img.alt = mini.alt || "";
-        didascalia.textContent = mini.alt || "";
+        if (!mini.src) return;
+        origine = mini;
+        img.alt = mini.alt;
+        img.src = mini.src;
+        didascalia.textContent = mini.alt;
+        didascalia.before(img);
         modale.show();
       }
       mini.addEventListener("click", apri);

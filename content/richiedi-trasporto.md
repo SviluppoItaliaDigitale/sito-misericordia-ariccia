@@ -1,6 +1,6 @@
 ---
 title: "Richiedi un trasporto"
-titoloSeo: "Richiedi un trasporto sanitario o sociale ad Ariccia e Castelli Romani"
+titoloSeo: "Richiedi un trasporto sanitario"
 servizio: "Trasporto sanitario e sociale"
 description: "Richiedi un trasporto sanitario o sociale con la Misericordia di Ariccia: ambulanza, auto o mezzi con pedana. Modulo online, telefono 348 4068657 e WhatsApp."
 italianoSemplice: |

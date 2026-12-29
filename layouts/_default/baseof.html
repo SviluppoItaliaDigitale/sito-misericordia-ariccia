@@ -10,9 +10,16 @@
   {{- /* Titolo per i motori di ricerca: "titoloSeo" nel front matter permette un
        titolo più descrittivo (con luogo e servizio) senza cambiare l'H1 in pagina. */ -}}
   {{ $titoloPagina := .Params.titoloSeo | default .Title }}
-  {{ $titolo := cond .IsHome (site.Params.titoloHome | default site.Title) (printf "%s — %s" $titoloPagina site.Title) }}
+  {{ $titolo := $titoloPagina }}
+  {{ if .IsHome }}
+    {{ $titolo = site.Params.titoloHome | default site.Title }}
+  {{ else if not (strings.Contains (lower $titoloPagina) "misericordia di ariccia") }}
+    {{ $titolo = printf "%s — %s" $titoloPagina site.Title }}
+  {{ end }}
   <title>{{ $titolo }}</title>
-  {{ $descr := .Description | default (.Summary | plainify | truncate 158) | default site.Params.descrizione }}
+  {{- /* La sintesi per i motori di ricerca lascia intatte le descrizioni delle schede. */ -}}
+  {{ $descr := .Params.descrizioneSeo | default .Description | default (.Summary | plainify | truncate 158) | default site.Params.descrizione }}
+  {{ if .IsHome }}{{ $descr = site.Params.descrizioneHome | default $descr }}{{ end }}
   <meta name="description" content="{{ $descr }}">
   <link rel="canonical" href="{{ .Permalink }}">
   {{ if .Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ else }}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">{{ end }}
@@ -282,12 +289,11 @@
   </a>
 
   <!-- Lightbox per le immagini dei contenuti -->
-  <div class="modal fade" id="lightbox" tabindex="-1" aria-hidden="true">
+  <div class="modal fade" id="lightbox" aria-labelledby="lightbox-didascalia" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-centered">
       <div class="modal-content bg-transparent border-0 shadow-none">
         <div class="modal-body p-0 text-center">
-          <img src="" alt="" class="img-fluid rounded">
-          <p class="modal-didascalia text-white mt-2 mb-0"></p>
+          <p id="lightbox-didascalia" class="modal-didascalia text-white mt-2 mb-0"></p>
         </div>
         <button type="button" class="btn-close btn-close-white lightbox-chiudi" data-bs-dismiss="modal" aria-label="{{ cond $en "Close" "Chiudi" }}"></button>
       </div>

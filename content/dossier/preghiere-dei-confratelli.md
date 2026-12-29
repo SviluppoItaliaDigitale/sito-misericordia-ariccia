@@ -1,7 +1,7 @@
 ---
 tema: "fede"
 title: "Le preghiere dei confratelli"
-titoloSeo: "Le preghiere delle Misericordie: il motto, la preghiera al ritorno dal servizio, i patroni e le opere di misericordia"
+titoloSeo: "Le preghiere dei confratelli"
 description: "La spiritualità delle Misericordie: le opere di misericordia, il motto «Che Iddio te ne renda merito», le preghiere al ritorno dal servizio, il Requiem per i defunti, San Sebastiano e la Madonna della Misericordia, e la differenza con la devozione alla Divina Misericordia."
 date: 2026-10-09
 italianoSemplice: |
@@ -116,4 +116,5 @@ fonti:
     url: "https://it.wikipedia.org/wiki/Laudario_di_Cortona"
   - titolo: "Giovanni Paolo II, omelia per la canonizzazione di Santa Faustina (30 aprile 2000)"
     url: "https://www.vatican.va/content/john-paul-ii/it/homilies/2000/documents/hf_jp-ii_hom_20000430_faustina.html"
+descrizioneSeo: "Le preghiere dei confratelli, il significato del motto «Che Iddio te ne renda merito» e il legame tra la fede e il servizio nelle Misericordie."
 ---

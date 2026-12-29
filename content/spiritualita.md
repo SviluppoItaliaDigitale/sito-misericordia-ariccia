@@ -1,6 +1,6 @@
 ---
 title: "Spiritualità"
-titoloSeo: "Spiritualità e fede nella Misericordia di Ariccia: Liturgia del giorno, preghiere, dossier e sussidi"
+titoloSeo: "Spiritualità e liturgia del giorno"
 description: "La vita di fede della Misericordia di Ariccia in una pagina: la Liturgia del giorno, l'anno liturgico vissuto dalle Misericordie, il senso del presepe, le preghiere dei confratelli, le opere di misericordia e i sussidi della Confederazione da scaricare."
 italianoSemplice: |
   **In questa pagina trovi tutto quello che riguarda la fede.**
@@ -12,6 +12,7 @@ italianoSemplice: |
   Ci sono dei racconti sul Natale, sulla Pasqua e sulle opere di misericordia.
 
   Ci sono anche dei libretti da scaricare per pregare.
+descrizioneSeo: "Consulta la liturgia del giorno, il calendario delle feste e i testi per la preghiera dei confratelli della Misericordia di Ariccia."
 ---
 
 Le Misericordie sono nate a Firenze nel Duecento da fedeli che volevano vivere il Vangelo servendo chi soffre: nel 1244 san Pietro da Verona ne stabilì le prime Costituzioni. Il servizio di oggi, le ambulanze, il Banco Alimentare, l'accompagnamento delle persone sole, viene da lì: dalla fede. In questa pagina raccogliamo tutto ciò che sul sito parla di preghiera, di Parola di Dio e di vita cristiana. A guidare la Confraternita nel cammino spirituale è il Correttore, come spiega il [glossario](/glossario/).

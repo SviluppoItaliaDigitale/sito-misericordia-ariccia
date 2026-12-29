@@ -1,6 +1,6 @@
 ---
 title: "Chi siamo"
-titoloSeo: "Chi siamo: la Confraternita di Misericordia di Ariccia ODV"
+titoloSeo: "Chi siamo e come operiamo"
 description: "La Confraternita di Misericordia di Ariccia ODV: storia, missione, iscrizione RUNTS e organi sociali dell'associazione di volontariato attiva dal 1994 nei Castelli Romani."
 italianoSemplice: |
   **La Misericordia di Ariccia aiuta le persone dal 1994.**
@@ -51,6 +51,7 @@ magistrato:
     nome: "Franco Santini"
   - ruolo: "Membro del Magistrato"
     nome: "Fausto Cecchini"
+descrizioneSeo: "La storia della Misericordia di Ariccia, la missione dei volontari, gli organi sociali e l’iscrizione al Registro unico nazionale del Terzo settore."
 ---
 
 La nostra missione è dare soccorso a chi si trova in situazioni di bisogno e di sofferenza, con un aiuto materiale e morale. Ispirati dai principi evangelici e dalle Opere di Misericordia, lavoriamo per restituire dignità alle persone attraverso l'assistenza e l'aiuto.

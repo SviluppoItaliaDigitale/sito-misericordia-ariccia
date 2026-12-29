@@ -1,7 +1,7 @@
 ---
 tema: "fede"
 title: "Il senso del Presepe"
-titoloSeo: "Il senso del Presepe: le locandine delle Misericordie d'Italia, i suoi segni spiegati e le riflessioni per vivere il Natale"
+titoloSeo: "Il senso del presepe"
 description: "Le nove locandine «Il senso del Presepe» dell'Area Valori della Confederazione delle Misericordie spiegate una per una: Greccio, i pastori, i Magi, la Natività, l'acqua, il fuoco, l'ulivo, con la Parola di Dio, papa Francesco e una riflessione per ogni segno."
 date: 2026-11-29
 italianoSemplice: |
@@ -259,4 +259,5 @@ fonti:
     url: "https://www.vatican.va/archive/catechism_it/p2s2c1a2_it.htm"
   - titolo: "Misericordia di Ariccia, Servizi sociali"
     url: "/servizi/servizi-sociali/"
+descrizioneSeo: "Le nove locandine della Confederazione delle Misericordie raccontano il significato del presepe, a partire dalla storia di Greccio."
 ---

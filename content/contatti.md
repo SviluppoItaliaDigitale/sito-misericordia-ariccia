@@ -1,6 +1,6 @@
 ---
 title: "Contatti"
-titoloSeo: "Contatti e sedi della Misericordia di Ariccia: telefono, WhatsApp, email"
+titoloSeo: "Recapiti e sedi"
 description: "Sedi e recapiti della Misericordia di Ariccia: telefono 06 933 3717, cellulare 348 4068657 (anche WhatsApp), email e PEC. Sede operativa in Piazzale Aldo Moro 6."
 italianoSemplice: |
   **Come contattare la Misericordia di Ariccia.**
@@ -14,6 +14,7 @@ italianoSemplice: |
   Se vuoi venire in sede, **devi prima telefonare** per prendere un appuntamento.
 
   In tutte e due le sedi si entra senza scale. C'è il parcheggio.
+descrizioneSeo: "Telefono, WhatsApp, email, PEC e indirizzi della Misericordia di Ariccia. Trova il recapito per chiedere informazioni sui servizi."
 ---
 
 ## Dove siamo

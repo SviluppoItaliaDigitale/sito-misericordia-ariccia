@@ -9,6 +9,7 @@ italianoSemplice: |
   Per esempio: il "Magistrato" è il gruppo di persone che guida la Misericordia. Il "DAE" è il defibrillatore, la macchina che aiuta un cuore fermo.
 
   Se una parola non è chiara, cercala qui.
+descrizioneSeo: "Che cosa significano ODV, RUNTS, BLSD e DAE? Il glossario spiega anche i termini della tradizione delle Misericordie, da confratello a governatore."
 ---
 
 Le Misericordie hanno quasi otto secoli di storia e un linguaggio tutto loro; e il mondo del soccorso è pieno di sigle. Qui trovi spiegate, in ordine sparso ma per famiglie, le parole che incontri su questo sito.

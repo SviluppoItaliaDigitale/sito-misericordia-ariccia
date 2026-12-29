@@ -1,6 +1,6 @@
 ---
 title: "Per bambini e scuole"
-titoloSeo: "Il 112 spiegato ai bambini, quiz del piccolo soccorritore e materiali per le scuole | Misericordia di Ariccia"
+titoloSeo: "Il 112 per bambini e scuole"
 description: "Una pagina per bambini, famiglie e insegnanti: come insegnare ai bambini a chiamare il 112, il trucco dei pollici, i numeri amici 114 e 1.96.96, un quiz di 10 domande, Kids Save Lives, la legge 116/2021 sul primo soccorso a scuola e le attività della Protezione civile."
 date: 2026-10-09
 layout: "bambini"
@@ -110,6 +110,7 @@ fonti:
     url: "https://famiglia.governo.it/media/bnrhjtgu/nuovo-avviso-pubblico-servizio-telefonico-114_luglio-2026.pdf"
   - titolo: "Telefono Azzurro"
     url: "https://azzurro.it/"
+descrizioneSeo: "Attività per insegnare ai bambini a chiamare il 112. Genitori e insegnanti trovano esempi, giochi e il trucco dei pollici per ricordare il numero."
 ---
 
 ## Che cos'è il 112

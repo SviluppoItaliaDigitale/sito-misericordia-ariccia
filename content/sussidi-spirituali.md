@@ -1,6 +1,6 @@
 ---
 title: "Sussidi per la vita spirituale"
-titoloSeo: "Sussidi per la vita spirituale delle Misericordie: Avvento, Quaresima, mese mariano e opere di misericordia (PDF)"
+titoloSeo: "Sussidi spirituali in PDF"
 description: "I sussidi della Confederazione Nazionale delle Misericordie d'Italia da scaricare in PDF: Tempo di S.M.A.N., Domenica della Parola, Quaresima, preghiere del mese mariano, i sette libretti sulle opere di misericordia e «Innamorati della Sua misericordia»."
 italianoSemplice: |
   **Qui trovi dei libretti da scaricare per pregare e riflettere.**
@@ -12,6 +12,7 @@ italianoSemplice: |
   Ci sono anche sette libretti sulle opere di misericordia.
 
   Si possono stampare e usare liberamente.
+descrizioneSeo: "Scarica i sussidi in PDF della Confederazione Nazionale delle Misericordie d’Italia per accompagnare la preghiera e la riflessione dei volontari."
 ---
 
 In queste pagine raccogliamo i **sussidi dell'Area Spiritualità e valori della Confederazione Nazionale delle Misericordie d'Italia**, pubblicati nel suo [Vademecum](https://www.misericordie.it/vademecum/) per le confraternite. La Confederazione li mette a disposizione di tutti: *«i materiali presenti in questo VADEMECUM… sono comunque tutti liberamente scaricabili, utilizzabili e divulgabili: siamo lieti se possono risultare utili e saremo grati se ne verrà citata l'origine!»*. Li riportiamo così come sono, in PDF; i documenti nati in formato Word li abbiamo solo convertiti, senza cambiare il testo.

@@ -1,6 +1,6 @@
 ---
 title: "Trasporto infermi e disabili"
-titoloSeo: "Trasporto infermi e disabili ad Ariccia e Castelli Romani: ambulanza e mezzi con pedana"
+titoloSeo: "Trasporto infermi in ambulanza"
 italianoSemplice: |
   **La Misericordia accompagna le persone che non possono muoversi da sole.**
 
@@ -25,6 +25,7 @@ mezzi:
   - icona: "♿"
     titolo: "Mezzo con pedana"
     testo: "Attrezzato con **pedana per carrozzina**: si sale comodamente restando sulla propria sedia a rotelle, senza trasferimenti faticosi."
+descrizioneSeo: "Trasporto di malati, anziani e persone con disabilità ai Castelli Romani e in Italia. Scopri come richiedere un’ambulanza, un’auto o un mezzo attrezzato."
 ---
 
 {{< video src="video/misericordia-servizi.mp4" poster="img/video/misericordia-servizi.jpg" verticale="si" didascalia="I nostri servizi in un minuto: [guarda la news](/news/servizi-misericordia-video/)." >}}
