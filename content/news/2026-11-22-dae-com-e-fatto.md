@@ -38,7 +38,7 @@ Il **DAE**, defibrillatore automatico esterno, è un apparecchio **leggero, port
 
 ## Le due piastre
 
-Le **piastre** sono due cuscinetti adesivi con dei **sensori**, gli elettrodi: si attaccano sul torace e leggono il ritmo del cuore. Su ognuna c'è un disegno che mostra dove va. Una si mette **sotto la clavicola destra**, accanto allo sterno; l'altra **sul fianco sinistro, sotto l'ascella**, e non sul braccio. Se serve la scarica, passa proprio dalle piastre.
+Le **piastre** sono due cuscinetti adesivi con dei **sensori**, gli elettrodi: si attaccano sul **torace nudo e asciutto** e leggono il ritmo del cuore. Su ognuna c'è un disegno che mostra dove va. Una si mette **sotto la clavicola destra**, accanto allo sterno; l'altra **sul fianco sinistro, sotto l'ascella**, e non sul braccio. Se serve la scarica, passa proprio dalle piastre.
 
 ## Il computer, la memoria e la batteria
 
