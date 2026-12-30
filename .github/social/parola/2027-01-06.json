@@ -1,0 +1,45 @@
+{
+  "data": "2027-01-06",
+  "titolo": "La Parola della festa",
+  "giorno_liturgico": "Epifania del Signore, solennità",
+  "opera": {
+    "autore": "Guido Reni",
+    "titolo": "L'adorazione dei Magi",
+    "anno": "1642",
+    "luogo": "Cleveland Museum of Art",
+    "licenza": "CC0 (pubblico dominio)",
+    "fonte": "https://clevelandart.org/art/1969.132",
+    "illustra": "Vangelo, Mt 2,1-12",
+    "scena": "I Magi si prostrano davanti al Bambino in braccio a Maria, mentre uno di loro tiene in mano il dono prezioso."
+  },
+  "pagine": [
+    {
+      "lettura": "Prima lettura",
+      "fonte_lettura": "Dal libro del profeta Isaia",
+      "riferimento": "Is 60,1",
+      "versetto": "Àlzati, rivestiti di luce, perché viene la tua luce, la gloria del Signore brilla sopra di te.",
+      "evidenza": "rivestiti di luce"
+    },
+    {
+      "lettura": "Seconda lettura",
+      "fonte_lettura": "Dalla lettera di san Paolo apostolo agli Efesini",
+      "riferimento": "Ef 3,6",
+      "versetto": "Le genti sono chiamate, in Cristo Gesù, a condividere la stessa eredità, a formare lo stesso corpo e ad essere partecipi della stessa promessa per mezzo del Vangelo.",
+      "evidenza": "condividere la stessa eredità"
+    },
+    {
+      "lettura": "Vangelo",
+      "fonte_lettura": "Dal Vangelo secondo Matteo",
+      "riferimento": "Mt 2,10-11",
+      "versetto": "Al vedere la stella, provarono una gioia grandissima. Entrati nella casa, videro il bambino con Maria sua madre, si prostrarono e lo adorarono.",
+      "evidenza": "provarono una gioia grandissima"
+    }
+  ],
+  "parole_papi": {
+    "testo": "Inginocchiarsi come i Magi davanti al Bambino di Betlemme significa, anche per noi, confessare di avere trovato la vera umanità, in cui risplende la gloria di Dio. (…) Nei doni dei Magi, allora, vediamo ciò che ognuno di noi può mettere in comune, può non tenere più per sé ma condividere, perché Gesù cresca in mezzo a noi.",
+    "fonte": "Papa Leone XIV, Angelus, 6 gennaio 2026"
+  },
+  "testo_social": "I Magi si mettono in cammino dietro a una stella e, quando trovano il Bambino, provano una gioia grandissima. Poi aprono i loro scrigni: ciascuno porta ciò che ha. Anche noi della Misericordia crediamo che il dono di ognuno, piccolo o grande, diventi servizio per chi ha bisogno. Buona festa!",
+  "preparata_da": "Alessandro Cuollo, 2026-12-30",
+  "traduzione": "CEI 2008 (chiesacattolica.it)"
+}
