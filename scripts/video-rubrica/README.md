@@ -105,6 +105,26 @@ Prima di montare controlla che i tempi siano gli stessi (sottotitoli calcolati u
 `.vtt` accanto al video, durata entro 0,2 s), poi copia l'audio del video così com'è,
 senza ricodificarlo. Un video per volta.
 
+### Copia per i social con l'anno nuovo (dal 30/12/2026)
+
+Un video già online che esce sui social l'anno dopo non si sostituisce: si fa una copia con l'anno della news nella
+cornice (lo sceglie `anno_video()` di `comune.py`), la si mette in `static/video/social-AAAA/` con lo **stesso nome** e la
+si indica nella news con `social_video_file:`. `social_video:` resta sull'originale, che è l'unico visibile sul sito.
+
+```bash
+python3 pipeline.py dae --audio-da ../../static/video/primo-soccorso-dae.mp4
+mkdir -p ../../static/video/social-2027 && mv out/primo-soccorso-dae.mp4 ../../static/video/social-2027/
+python3 ../controlli/prova_video_social.py
+```
+
+Se dopo il montaggio dell'originale sono cambiati disegni o impaginazione, `pipeline.py` di oggi non lo rifà uguale (i
+controlli sui tempi passano lo stesso): si usa il generatore del commit che ha creato il video (`git log -- static/video/FILE`,
+poi `git archive` in una cartella fuori dal repository), cambiando solo l'anno nel motore della cornice. Le dieci copie
+del 2027 vengono dal generatore di `1afce97` (1/11/2026).
+
+Prima di usarla: stesso audio (`ffmpeg -i FILE -map 0:a -c copy -f md5 -`), stessi fotogrammi, immagini uguali
+all'originale fuori dalla cornice, anno letto ingrandendo i quattro bordi.
+
 Per un singolo fotogramma di controllo (dopo un'anteprima o un render):
 `cd out && KEY=ictus T=2:0.6,5:0.9 node ../shot.js` → `out/ictus/s0.png`, `s1.png`.
 

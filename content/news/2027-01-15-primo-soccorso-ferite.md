@@ -7,6 +7,7 @@ slug: "primo-soccorso-ferite"
 description: "Piccole ferite: lavare con acqua corrente, il disinfettante giusto, il cerotto, quando serve il pronto soccorso e quando controllare l'antitetanica."
 immagine: "/img/news/2027-02-02-primo-soccorso-ferite-grafica.jpg"
 social_video: "/video/primo-soccorso-ferite.mp4"
+social_video_file: "/video/social-2027/primo-soccorso-ferite.mp4"
 social_video_copertina: 1
 social_testo: "🩺 Primo soccorso passo passo · 3ª serie 4/10 — Ferite e tagli. Piccole ferite: lavare con acqua corrente, il disinfettante giusto, il cerotto, quando serve il pronto soccorso e quando controllare l'antitetanica. 📞 In ogni emergenza chiama il 112. Per imparare davvero, vieni ai corsi di primo soccorso, BLSD e P-BLSD: 328 8105399."
 italianoSemplice: |

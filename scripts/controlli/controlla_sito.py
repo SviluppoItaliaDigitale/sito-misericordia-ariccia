@@ -487,7 +487,7 @@ def file_news_programmate():
         d = re.search(r'^date:\s*"?(\d{4}-\d{2}-\d{2})', fm, re.M)
         if not d or dt.date.fromisoformat(d.group(1)) <= oggi: continue
         if re.search(r'^draft:\s*true', fm, re.M): continue   # bozze (es. in attesa di revisione sanitaria): non escono
-        rif = re.findall(r'^(?:immagine|social_video|social_video_copertina_file):\s*"?(/[^"\s]+)"?', fm, re.M)
+        rif = re.findall(r'^(?:immagine|social_video|social_video_file|social_video_copertina_file):\s*"?(/[^"\s]+)"?', fm, re.M)
         rif += ["/" + x for x in re.findall(r'\{\{<\s*video\s+src="([^"]+)"', t)]
         rif += ["/" + x for x in re.findall(r'\{\{<\s*video\b[^>]*\bposter="([^"]+)"', t)]
         rif += re.findall(r'!\[[^\]]*\]\((/[^)\s]+)\)', t)

@@ -457,6 +457,12 @@ def pubblica_facebook(n):
     return r["id"]
 
 
+def file_reel(n):
+    """File da caricare come Reel: la copia per i social (social_video_file del front matter, dal 30/12/2026: stesso
+    video con l'anno di uscita nella cornice), se c'è, altrimenti il video della pagina (social_video)."""
+    return n.get("video_file") or n["video"]
+
+
 def pubblica_facebook_reel(n):
     """Reel sulla pagina Facebook con la Reels API ufficiale (tre fasi: start,
     upload del file da URL, finish). È la stessa via di Meta Business Suite:
@@ -467,7 +473,7 @@ def pubblica_facebook_reel(n):
     # Fase 2: Facebook scarica il file dall'URL pubblico del sito.
     req = urllib.request.Request(f"https://rupload.facebook.com/video-upload/{GRAPH.rsplit('/', 1)[1]}/{vid}",
                                  data=b"", method="POST",
-                                 headers={"Authorization": f"OAuth {PAGE_TOKEN}", "file_url": n["video"]})
+                                 headers={"Authorization": f"OAuth {PAGE_TOKEN}", "file_url": file_reel(n)})
     try:
         with urllib.request.urlopen(req, timeout=120) as resp:
             esito = json.load(resp)
@@ -484,7 +490,7 @@ def pubblica_facebook_reel(n):
         if fase.get("status") == "complete" or stato.get("video_status") == "ready":
             return vid
         if stato.get("video_status") == "error" or fase.get("status") == "error":
-            raise RuntimeError(f"Facebook ha rifiutato il Reel {n['video']}: {stato}")
+            raise RuntimeError(f"Facebook ha rifiutato il Reel {file_reel(n)}: {stato}")
         time.sleep(3)
     print(f"   facebook_reel: ancora in elaborazione (id {vid}), si considera pubblicato")
     return vid
@@ -495,7 +501,7 @@ def pubblica_instagram(n):
     # 2) attesa elaborazione  3) pubblicazione
     if n.get("video"):
         # niente testo alternativo: Instagram non lo accetta per i Reel
-        parametri = {"media_type": "REELS", "video_url": n["video"], "caption": testo_instagram(n),
+        parametri = {"media_type": "REELS", "video_url": file_reel(n), "caption": testo_instagram(n),
                      "share_to_feed": "true"}
         if n.get("video_copertina"):  # secondo del video da usare come copertina del Reel
             parametri["thumb_offset"] = str(int(float(n["video_copertina"]) * 1000))
@@ -964,7 +970,7 @@ def main():
                 continue
             if prova:
                 testo = testo_instagram(n) if rete == "instagram" else testo_facebook(n)
-                formato = " come Reel" if (rete == "facebook_reel" or (rete == "instagram" and n.get("video"))) else ""
+                formato = f" come Reel ({file_reel(n)})" if (rete == "facebook_reel" or (rete == "instagram" and n.get("video"))) else ""
                 print(f"   {rete}: pubblicherebbe{formato} →\n" + "\n".join("      " + r for r in testo.splitlines()))
                 if rete == "instagram":
                     print(f"   {rete}: {riga_alt_instagram(n)}")

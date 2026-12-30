@@ -7,6 +7,7 @@ slug: "primo-soccorso-dae"
 description: "Cos'è il DAE, perché per la legge 116 del 2021 anche chi non è formato può usarlo se non c'è personale formato, come riconoscerlo dal cartello verde e come si usa, piastre, analisi e scarica, passo passo."
 immagine: "/img/news/2027-01-12-primo-soccorso-dae-grafica.jpg"
 social_video: "/video/primo-soccorso-dae.mp4"
+social_video_file: "/video/social-2027/primo-soccorso-dae.mp4"
 # Video oltre i 90 s: su Facebook resta il post con il link (la Reels API accetta al massimo 90 s)
 social_reel_facebook: false
 social_video_copertina: 1

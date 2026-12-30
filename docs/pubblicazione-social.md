@@ -47,6 +47,7 @@ social_testo: "Testo personalizzato per il post, al posto del riassunto automati
 social_alt: "Testo alternativo dell'immagine su Instagram, al posto dell'alt dell'immagine nell'articolo."
 data_evento: "2026-09-26"        # giorno dell'evento, se diverso dalla data della news
 social_video: "/video/nome.mp4"  # pubblica il VIDEO: Reel su Instagram, video su Facebook
+social_video_file: "/video/social-2027/nome.mp4"  # copia dello stesso video da caricare sui social (facoltativo, vedi sotto)
 social_video_copertina: 16       # secondo del video da usare come copertina del Reel (facoltativo)
 ---
 ```
@@ -59,6 +60,11 @@ social_video_copertina: 16       # secondo del video da usare come copertina del
 - **Video oltre i 90 secondi**: il Reel di Facebook con la Reels API dura da 3 a 90 s.
   Per un video più lungo si aggiunge `social_reel_facebook: false`: su Facebook esce
   solo il post con il link all'articolo (dove c'è il video intero), su Instagram il Reel.
+- **Copia del video per i social** (`social_video_file:`, dal 30/12/2026): serve quando il video è già online sul
+  sito e la news esce l'anno dopo. Il sito continua a mostrare l'originale (`social_video:`); il Reel usa la copia in
+  `static/video/social-AAAA/`, con lo stesso nome, lo stesso audio e l'anno di uscita nella cornice di microtesto. La
+  copia non va citata da nessuna pagina: la controlla `scripts/controlli/prova_video_social.py`. Si fa con
+  `scripts/video-rubrica/pipeline.py <chiave> --audio-da …` (README, § «Copia per i social con l'anno nuovo»).
 
 - **Post in ritardo**: se il post esce *dopo* la data della news, il testo
   si apre con la data dell'evento (es. «📅 Sabato 26 settembre 2026»), così

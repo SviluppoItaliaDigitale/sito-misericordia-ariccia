@@ -359,6 +359,8 @@ Anche i kit (`static/kit/`, `content/kit/`) seguono `sito-pc-genzano`: `gemello-
   uguale: «Scrivi VOLONTARIO su WhatsApp al 348 4068657» (`https://wa.me/393484068657?text=VOLONTARIO`).
 - Social: `social_video` + `social_video_copertina` nel front matter → Reel su
   Instagram e video su Facebook; `social_testo` per il testo su misura.
+  `social_video_file` (dal 30/12/2026): copia dello stesso video per i soli social, con l'anno di uscita nella cornice, in
+  `static/video/social-AAAA/`; il sito mostra sempre `social_video`. Usata dalle dieci news della 3ª serie del 2027.
 
 ## FLUSSO EDITORIALE — foto + testi → articolo, grafica e social
 

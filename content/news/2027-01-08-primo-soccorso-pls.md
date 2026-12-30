@@ -7,6 +7,7 @@ slug: "primo-soccorso-pls"
 description: "Per chi non risponde ma respira normalmente: quando usare la posizione laterale di sicurezza, i passaggi per girare la persona su un fianco, cosa controllare e quando non usarla."
 immagine: "/img/news/2027-01-19-primo-soccorso-pls-grafica.jpg"
 social_video: "/video/primo-soccorso-pls.mp4"
+social_video_file: "/video/social-2027/primo-soccorso-pls.mp4"
 # Video oltre i 90 s: su Facebook resta il post con il link (la Reels API accetta al massimo 90 s)
 social_reel_facebook: false
 social_video_copertina: 1

@@ -7,6 +7,7 @@ slug: "primo-soccorso-zecche"
 description: "Zecche nei prati e nei boschi: come prevenirle, come toglierle con la pinzetta, cosa non usare mai, come disinfettare e quali segni osservare nel mese dopo."
 immagine: "/img/news/2027-04-13-primo-soccorso-zecche-grafica.jpg"
 social_video: "/video/primo-soccorso-zecche.mp4"
+social_video_file: "/video/social-2027/primo-soccorso-zecche.mp4"
 social_video_copertina: 1
 social_testo: "🩺 Primo soccorso passo passo · 3ª serie 7/10 — Zecche. Zecche nei prati e nei boschi: come prevenirle, come toglierle con la pinzetta, cosa non usare mai, come disinfettare e quali segni osservare nel mese dopo. 📞 In ogni emergenza chiama il 112. Per imparare davvero, vieni ai corsi di primo soccorso, BLSD e P-BLSD: 328 8105399."
 italianoSemplice: |

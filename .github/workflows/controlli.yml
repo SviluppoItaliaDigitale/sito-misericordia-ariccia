@@ -127,6 +127,11 @@ jobs:
       - name: Prova del testo alternativo dei post
         run: python3 scripts/controlli/prova_testo_alternativo.py public/news/index.json
 
+      # Copie dei video per i soli social (social_video_file, dal 30/12/2026): il file c'è, è lo stesso video con l'anno
+      # di uscita, i Reel usano quello e nessuna pagina del sito lo mostra. Meta è sostituita da una finta.
+      - name: Prova delle copie dei video per i social
+        run: python3 scripts/controlli/prova_video_social.py public
+
       - name: Storie a rotazione (coda valida e regole di scelta)
         run: python3 scripts/controlli/prova_storie.py
 
