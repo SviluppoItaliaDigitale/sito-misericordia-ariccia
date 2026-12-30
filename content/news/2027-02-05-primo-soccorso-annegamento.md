@@ -7,6 +7,7 @@ slug: "primo-soccorso-annegamento"
 description: "Annegamento: perché non entrare in acqua se non sei addestrato, cosa lanciare da terra, come rianimare (compressioni subito, 5 soffi iniziali se sei formato), il DAE sul torace asciutto e come prevenire."
 immagine: "/img/news/2027-06-08-primo-soccorso-annegamento-grafica.jpg"
 social_video: "/video/primo-soccorso-annegamento.mp4"
+social_video_file: "/video/social-2027/primo-soccorso-annegamento.mp4"
 social_video_copertina: 1
 social_testo: "🩺 Primo soccorso passo passo · 3ª serie 10/10 — Annegamento. Annegamento: perché non entrare in acqua se non sei addestrato, cosa lanciare da terra, come rianimare (compressioni subito, 5 soffi iniziali se sei formato), il DAE sul torace asciutto e come prevenire. 📞 In ogni emergenza chiama il 112. Per imparare davvero, vieni ai corsi di primo soccorso, BLSD e P-BLSD: 328 8105399."
 italianoSemplice: |

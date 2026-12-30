@@ -7,6 +7,7 @@ slug: "primo-soccorso-sangue-naso"
 description: "Sangue dal naso: perché la testa va in avanti e non indietro, dove e per quanto stringere il naso, cosa non mettere nel naso e quando andare dal medico o chiamare il 112."
 immagine: "/img/news/2027-01-26-primo-soccorso-sangue-naso-grafica.jpg"
 social_video: "/video/primo-soccorso-sangue-naso.mp4"
+social_video_file: "/video/social-2027/primo-soccorso-sangue-naso.mp4"
 social_video_copertina: 1
 social_testo: "🩺 Primo soccorso passo passo · 3ª serie 3/10 — Sangue dal naso. Sangue dal naso: perché la testa va in avanti e non indietro, dove e per quanto stringere il naso, cosa non mettere nel naso e quando andare dal medico o chiamare il 112. 📞 In ogni emergenza chiama il 112. Per imparare davvero, vieni ai corsi di primo soccorso, BLSD e P-BLSD: 328 8105399."
 italianoSemplice: |

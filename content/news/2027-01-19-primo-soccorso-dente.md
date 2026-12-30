@@ -7,6 +7,7 @@ slug: "primo-soccorso-dente"
 description: "Un dente uscito per un colpo si può salvare: come prenderlo, dove conservarlo (latte o soluzione fisiologica), perché un dente da latte non va rimesso e quando correre dal dentista o al pronto soccorso."
 immagine: "/img/news/2027-02-09-primo-soccorso-dente-grafica.jpg"
 social_video: "/video/primo-soccorso-dente.mp4"
+social_video_file: "/video/social-2027/primo-soccorso-dente.mp4"
 # Video oltre i 90 s: su Facebook resta il post con il link (la Reels API accetta al massimo 90 s)
 social_reel_facebook: false
 social_video_copertina: 1

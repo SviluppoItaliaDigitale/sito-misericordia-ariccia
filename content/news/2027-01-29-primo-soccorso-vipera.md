@@ -7,6 +7,7 @@ slug: "primo-soccorso-vipera"
 description: "Morso di vipera: come riconoscerlo, chiamare il 112, tenere fermi la persona e l'arto, togliere gli anelli, e perché niente lacci, tagli, succhiare il veleno o ghiaccio."
 immagine: "/img/news/2027-04-20-primo-soccorso-vipera-grafica.jpg"
 social_video: "/video/primo-soccorso-vipera.mp4"
+social_video_file: "/video/social-2027/primo-soccorso-vipera.mp4"
 social_video_copertina: 1
 social_testo: "🩺 Primo soccorso passo passo · 3ª serie 8/10 — Morso di vipera. Morso di vipera: come riconoscerlo, chiamare il 112, tenere fermi la persona e l'arto, togliere gli anelli, e perché niente lacci, tagli, succhiare il veleno o ghiaccio. 📞 In ogni emergenza chiama il 112. Per imparare davvero, vieni ai corsi di primo soccorso, BLSD e P-BLSD: 328 8105399."
 italianoSemplice: |
