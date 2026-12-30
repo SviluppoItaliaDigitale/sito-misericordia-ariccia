@@ -169,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 { text: 'Per non farsi vedere dalle fiamme', correct: false },
                 { text: 'Perché è più facile correre', correct: false }
             ],
-            explanation: 'Il fumo tossico sale verso l\'alto. Vicino al pavimento l\'aria è più pulita e puoi respirare meglio.'
+            explanation: 'Il fumo è tossico e sale verso l\'alto: per questo si sta bassi mentre si raggiunge un\'uscita libera. Dove il fumo riempie scale o corridoi non si entra.'
         },
         {
             category: 'incendio',
@@ -860,14 +860,14 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             category: 'incendio',
-            question: 'Se in casa c’è fumo denso, come ti muovi per uscire?',
+            question: 'C’è un incendio e le scale sono piene di fumo. Che cosa fai?',
             answers: [
-                { text: 'Corro in piedi per fare prima', correct: false },
-                { text: 'Mi abbasso e striscio, l’aria pulita è vicino al pavimento', correct: true },
-                { text: 'Mi metto in piedi sulla sedia', correct: false },
+                { text: 'Corro giù per le scale', correct: false },
+                { text: 'Resto in casa, chiudo la porta e chiamo il 112', correct: true },
+                { text: 'Prendo l’ascensore', correct: false },
                 { text: 'Mi nascondo sotto il letto', correct: false }
             ],
-            explanation: 'Il fumo caldo sale verso il soffitto. Vicino al pavimento c’è aria più pulita e più fresca: strisciando respiri meglio.'
+            explanation: 'Nel fumo non si entra: è tossico e non fa vedere niente. Chiudi la porta, metti panni bagnati nelle fessure e fatti vedere dalla finestra senza sporgerti. Se invece la via è libera, si esce subito.'
         },
         {
             category: 'incendio',

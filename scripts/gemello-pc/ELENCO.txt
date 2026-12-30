@@ -511,12 +511,12 @@ cf22d12da4bf4778  primaria/memory/js/script.js
 5c0a08c03d92c16b  primaria/posiziona-cartelli/index-script1.js
 1a46980b23a841fd  primaria/posiziona-cartelli/index.html
 90edf66c2ed5770e  primaria/puzzle-scenari/img/copertina.jpg
-4cb49d0d6d4ea2f2  primaria/puzzle-scenari/index-script1.js
-dbd7c00da3b0650d  primaria/puzzle-scenari/index.html
+6f0933470792893b  primaria/puzzle-scenari/index-script1.js
+7127f631d6f10782  primaria/puzzle-scenari/index.html
 755535d4ff265971  primaria/quiz/css/style.css
 ece6159bd8f22c63  primaria/quiz/img/copertina.jpg
-ac54b6d7a336ac01  primaria/quiz/index.html
-44e35243e0470e78  primaria/quiz/js/script.js
+85251aff6dc2a752  primaria/quiz/index.html
+f073d0b9a697ef97  primaria/quiz/js/script.js
 2f3e69eaedfe0985  primaria/semaforo-rischio/css/style.css
 96409c7c49d864c4  primaria/semaforo-rischio/img/copertina.jpg
 950e2a4d939e2ac0  primaria/semaforo-rischio/index.html

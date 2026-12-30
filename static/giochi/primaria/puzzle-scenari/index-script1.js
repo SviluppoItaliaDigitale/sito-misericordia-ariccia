@@ -30,8 +30,8 @@
         desc: 'Senti odore di bruciato e vedi del fumo: qual è la sequenza giusta?',
         passi: [
           'Avvisa subito un adulto gridando "Fuoco!".',
-          'Abbassati vicino al pavimento dove l\'aria è più pulita.',
-          'Esci dalla casa senza fermarti a prendere nulla.',
+          'Resta basso, perché il fumo sale, e guarda se la via di uscita è libera.',
+          'Se è libera, esci di casa senza fermarti a prendere nulla.',
           'Chiama o fai chiamare il 112, il numero unico di emergenza.',
           'Aspetta i soccorsi lontano dall\'edificio.'
         ]
