@@ -193,7 +193,7 @@ for key in CHIAVI:
     subprocess.run([FF,'-v','error','-y','-i',str(d/'voce.wav'),'-i',str(d/'musica.wav'),'-filter_complex',
         '[0]aresample=44100,asplit[v][vs];[1]volume=0.30[m];[m][vs]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md];[v][md]amix=inputs=2:normalize=0,loudnorm=I=-16:TP=-1.5[o]',
         '-map','[o]','-ar','44100','-ac','1','-b:a','128k',str(d/'audio.mp3')],check=True)
-    (d/'video.html').write_text(pagina(v, D, conta, 'data:audio/mpeg;base64,' + b64(d/'audio.mp3')))
+    (d/'video.html').write_text(pagina(v, D, conta, 'data:audio/mpeg;base64,' + b64(d/'audio.mp3'), key))
     env = {**os.environ, 'FF': FF, 'KEY': key, 'PATH': '/opt/node22/bin:' + os.environ.get('PATH', '/usr/bin:/bin')}
     if ANTE:
         r = subprocess.run(['node',str(W/'anteprima.js')],cwd=OUT,env=env,capture_output=True,text=True)

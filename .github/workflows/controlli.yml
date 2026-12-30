@@ -48,6 +48,15 @@ jobs:
       - name: Compila il sito (come il deploy)
         run: hugo --minify
 
+      # Anno del microtesto e delle grafiche (30/12/2026): casi limite del cambio d'anno a Roma, poi le pagine vive come
+      # nel deploy, secondo giro senza cambi e controllo che nessuna pagina porti l'anno scritto a mano fuori elenco.
+      - name: Anno del microtesto
+        run: |
+          python3 scripts/anno_grafica.py --prova
+          python3 scripts/aggiorna_anno_microtesto.py --prova
+          python3 scripts/aggiorna_anno_microtesto.py public
+          python3 scripts/aggiorna_anno_microtesto.py public --controlla
+
       - name: Controlli
         id: controlli
         run: |
@@ -219,7 +228,7 @@ jobs:
       - name: La PR tocca la grafica?
         id: tocca
         run: |
-          if git diff --name-only HEAD^1 HEAD | grep -qE '^(scripts/grafica-brand/|\.claude/skills/grafiche-modelli-nazionali/|scripts/controlli/prova_cornice_pdf\.py$|\.github/workflows/controlli\.yml$)'; then
+          if git diff --name-only HEAD^1 HEAD | grep -qE '^(scripts/anno_grafica\.py$|scripts/grafica-brand/|\.claude/skills/grafiche-modelli-nazionali/|scripts/controlli/prova_cornice_pdf\.py$|\.github/workflows/controlli\.yml$)'; then
             echo "si=1" >> "$GITHUB_OUTPUT"
           else
             echo "La PR non tocca motore, modelli, skill o prova della cornice: prova dei PDF e autotest non servono."

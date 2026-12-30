@@ -450,8 +450,9 @@ def raggruppa(problemi: list[str]) -> list[str]:
     return [f"{elenco_pagine(numeri)}: {testo}" if numeri else testo for testo, numeri in gruppi.items()]
 
 
-def cornice_su_pdf(file: Path, uscita: Path | None, firma: dict | None, forza: bool, browser) -> int:
-    """--cornice per un PDF: scrive FILE-cornice.pdf (o --uscita). Restituisce 0 se va bene (o se è già fatto), 1 se no."""
+def cornice_su_pdf(file: Path, uscita: Path | None, firma: dict | None, forza: bool, browser, anno: int | None = None) -> int:
+    """--cornice per un PDF: scrive FILE-cornice.pdf (o --uscita). anno: della data di pubblicazione (senza, il motore
+    mette quello corrente a Roma). Restituisce 0 se va bene (o se è già fatto), 1 se no."""
     np, pypdf, pdfium = librerie()
     dest = uscita or file.with_name(f"{file.stem}-cornice.pdf")
     if dest.resolve() == file.resolve():
@@ -630,7 +631,7 @@ def cornice_su_pdf(file: Path, uscita: Path | None, firma: dict | None, forza: b
                                    if any("non è uniforme" in y for y in mancano.values()) else ""))
                 continue
             esito = pagina_web.evaluate("(o) => window.corniceVettoriale(o)", {
-                "corpo": corpo, "margine": margine, "larghezza": W, "altezza": H, "strisce": strisce})
+                "corpo": corpo, "margine": margine, "larghezza": W, "altezza": H, "strisce": strisce, "anno": anno})
             scritti = {x["lato"]: x["testo"] for x in esito["strisce"]}
             corti = [x["lato"] for x in strisce if PRIMO_PEZZO not in scritti.get(x["lato"], "")]
             if esito["tocchi"]:

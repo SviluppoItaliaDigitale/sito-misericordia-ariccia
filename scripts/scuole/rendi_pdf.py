@@ -24,6 +24,7 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parents[2]
 RENDI = RADICE / ".claude/skills/grafiche-modelli-nazionali/rendi.py"
+DATA: list[str] = []   # --data-uscita per rendi.py: anno della cornice (senza, quello corrente a Roma)
 
 
 def meta(html: str, nome: str) -> str:
@@ -102,7 +103,7 @@ def rendi_slide(browser, sorgente: Path, html: str, uscita: Path, anteprime: Pat
                 el.screenshot(path=str(f))
                 png.append(f)
             pagina.close()
-            r = subprocess.run([sys.executable, str(RENDI), "--cornice", *map(str, png)], capture_output=True, text=True)
+            r = subprocess.run([sys.executable, str(RENDI), "--cornice", *map(str, png), *DATA], capture_output=True, text=True)
             if r.returncode:
                 print(f"PROBLEMA {sorgente.name}: cornice non applicata\n{r.stdout.strip()}\n{r.stderr.strip()}")
                 return False
@@ -184,7 +185,7 @@ def rendi(browser, sorgente: Path, anteprime: Path | None) -> bool:
         if pagine_pdf != n:
             print(f"PROBLEMA {sorgente.name}: {n} pagine nell'HTML ma {pagine_pdf} nel PDF (un contenuto va a capo su una pagina in più)")
             return False
-        r = subprocess.run([sys.executable, str(RENDI), "--cornice", str(grezzo), "--uscita", str(uscita)],
+        r = subprocess.run([sys.executable, str(RENDI), "--cornice", str(grezzo), "--uscita", str(uscita), *DATA],
                            capture_output=True, text=True)
         if r.returncode:
             print(f"PROBLEMA {sorgente.name}: cornice non applicata\n{r.stdout.strip()}\n{r.stderr.strip()}")
@@ -213,7 +214,10 @@ def main() -> int:
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     a.add_argument("html", nargs="+", type=Path)
     a.add_argument("--anteprime", type=Path, help="cartella dove salvare un PNG per pagina, da guardare prima di consegnare")
+    a.add_argument("--data-uscita", metavar="AAAA-MM-GG", help="data di pubblicazione: ne viene l'anno della cornice")
     arg = a.parse_args()
+    if arg.data_uscita:
+        DATA[:] = ["--data-uscita", arg.data_uscita]
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         browser = p.chromium.launch()

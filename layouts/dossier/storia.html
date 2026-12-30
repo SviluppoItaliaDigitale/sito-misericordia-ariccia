@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ $anni := sub now.Year 1244 }}
+{{ $anni := sub (time.In "Europe/Rome" now).Year 1244 }}
 {{ $en := eq (partial "lingua.html" .) "en" }}
 
 <article class="dossier" data-dossier>

@@ -109,7 +109,7 @@
     </section>
 
     <div class="attestato" data-attestato aria-hidden="true">
-      {{- $micro := printf "Misericordia di Ariccia · www.misericordia-ariccia.it · attestato della Confraternita di Misericordia di Ariccia ODV · %d · " now.Year }}
+      {{- $micro := printf "Misericordia di Ariccia · www.misericordia-ariccia.it · attestato della Confraternita di Misericordia di Ariccia ODV · %d · " (time.In "Europe/Rome" now).Year }}
       <div class="attestato-cornice" aria-hidden="true">{{ range seq 4 }}<span>{{ strings.Repeat 6 $micro }}</span>{{ end }}</div>
       <div class="attestato-corpo">
         <img src="/kit/comune/triangolo-misericordie.png" alt="" class="attestato-logo" data-logo>

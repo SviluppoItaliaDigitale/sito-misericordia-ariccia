@@ -1,0 +1,66 @@
+{
+ "static/img/news/2026-12-31-trasporto-policlinico-tor-vergata-grafica.jpg": {
+  "anno": 2026,
+  "sha256": "6230ed4e62876c23c7779c770c9fd82df3ef35cc12d90ded98d2df67789b14ba"
+ },
+ "static/img/news/2026-12-31-trasporto-policlinico-tor-vergata-grafica.webp": {
+  "anno": 2026,
+  "sha256": "4c0f0787e1721a555556ea8078655ef9a04d346717d73f3ffa0066c17f531451"
+ },
+ "static/img/news/dossier-libri-arte-grafica.jpg": {
+  "anno": 2026,
+  "sha256": "af32b44e8af53e37c6a57323bec4c440c42a8afcc13d7fc348de8512e5338031"
+ },
+ "static/img/news/dossier-libri-arte-grafica.webp": {
+  "anno": 2026,
+  "sha256": "b4c5da9601c2e88d2a4885d4ad2b8cab48e2cd6716387678308ad7a6ee74feb1"
+ },
+ "static/img/video/bibbia-passo-lento-battesimo.jpg": {
+  "anno": 2027,
+  "sha256": "c49983ea42ed9d739c56cf569cbba5eff441d42c24f79df0bd5fbf589785533e"
+ },
+ "static/img/video/bibbia-passo-lento-battesimo.webp": {
+  "anno": 2027,
+  "sha256": "d987e013f9ef4eb981fc85a2de4f9a9a35c687d26af5bb53bcf825302c20a425"
+ },
+ "static/img/video/bibbia-passo-lento-beatitudini.jpg": {
+  "anno": 2027,
+  "sha256": "6fc18efe7f95270299f0ba1e1ac03cad156c73ef5688c6fe1a5642c05e3ad375"
+ },
+ "static/img/video/bibbia-passo-lento-beatitudini.webp": {
+  "anno": 2027,
+  "sha256": "4efcfea5130fb983d323c9d3bf410ac09b4ce49c3fb0b7c3dac32d8b12922cbd"
+ },
+ "static/img/video/bibbia-passo-lento-magi.jpg": {
+  "anno": 2027,
+  "sha256": "1c2727bf29d1dc06dec3388726e19d5d7a3f252a6efa88ad4a746a548e86850f"
+ },
+ "static/img/video/bibbia-passo-lento-magi.webp": {
+  "anno": 2027,
+  "sha256": "1cca79071c23a764b1d3c18ee236e866cc74ed39ea638d3f09165fad2abe00b0"
+ },
+ "static/img/video/bibbia-passo-lento-mela.jpg": {
+  "anno": 2027,
+  "sha256": "c67f9a5ce880da7161e8c9b9d067e5e04eff54bace784799cfa9cc1174088f5a"
+ },
+ "static/img/video/bibbia-passo-lento-mela.webp": {
+  "anno": 2027,
+  "sha256": "4d43ef811690a350b6e8402f8aa108a46ad98b9d386480916489831e764ede57"
+ },
+ "static/img/video/bibbia-passo-lento-sale-luce.jpg": {
+  "anno": 2027,
+  "sha256": "4f5cee0f756c0b698193a68220f6c6f438df3577cd26b353f93572f167c0731f"
+ },
+ "static/img/video/bibbia-passo-lento-sale-luce.webp": {
+  "anno": 2027,
+  "sha256": "f2997c301cb49f351ac758f0918e268d5abe82313f9f2fdfab4dc8f0c7b0ca2b"
+ },
+ "static/img/video/bibbia-passo-lento-samaritano.jpg": {
+  "anno": 2027,
+  "sha256": "41c9de60e26918dc204d58e085d09a13e8522a97f7d24510a462d0b371264340"
+ },
+ "static/img/video/bibbia-passo-lento-samaritano.webp": {
+  "anno": 2027,
+  "sha256": "5645ed6de68bf2c9e130a1def8a2c0d26013b42ffd2dccf12c84f5964dbf93ac"
+ }
+}

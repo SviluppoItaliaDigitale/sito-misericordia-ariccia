@@ -3,6 +3,8 @@ import base64, json, os, re, sys
 from pathlib import Path
 
 W = Path(__file__).resolve().parent; REPO = W.parents[1]
+sys.path.insert(0, str(REPO / 'scripts'))
+from anno_grafica import anno
 MODELLI = REPO / 'scripts' / 'grafica-brand' / 'modelli-nazionali'   # caratteri e loghi dei modelli nazionali
 MOTORE = REPO / 'scripts' / 'grafica-brand' / 'firma-e-cornice.js'  # firma e cornice di microtesto
 
@@ -47,14 +49,21 @@ def disegni():
         sys.exit('nomi globali ripetuti nei disegni: ' + ', '.join(doppi) + ' (usa un prefisso del file, es. s5…)')
     return nomi
 
-def pagina(v, D, conta, audio):
+def anno_video(chiave):
+    """Anno della cornice (30/12/2026): quello della data della news che pubblica il video (social_video o shortcode
+    video), la prima se sono più d'una; DATA_USCITA=AAAA-MM-GG se la news non c'è ancora; altrimenti quello corrente."""
+    date = [m[1] for f in sorted((REPO / 'content' / 'news').glob('*.md')) if (t := f.read_text(encoding='utf-8'))
+            and re.search(rf'video/(?:primo-soccorso-)?{re.escape(chiave)}(?:-\d+)?\.mp4', t) and (m := re.search(r'^date:\s*"?(\d{4}-\d{2}-\d{2})', t, re.M))]
+    return anno(os.environ.get('DATA_USCITA') or min(date, default=None))
+
+def pagina(v, D, conta, audio, chiave=None):
     """Pagina animata di un video (appro.src.html) con caratteri, loghi ufficiali dei modelli nazionali, motore di
     firma e cornice, disegni, tempi (D, conta) e dati del video (v). audio: indirizzo dell'audio (data:… o file)."""
     s = (W / 'appro.src.html').read_text()
     s = s.replace('/*FONTS*/', caratteri())
     s = s.replace('/*LOGO*/', 'data:image/png;base64,' + b64(MODELLI / 'loghi' / 'triangolo-misericordie.png'))
     s = s.replace('/*STEMMA*/', 'data:image/png;base64,' + b64(MODELLI / 'loghi' / 'stemma-misericordie.png'))
-    s = s.replace('/*CORNICE*/', MOTORE.read_text())
+    s = s.replace('/*CORNICE*/', f'window.ANNO_GRAFICA={anno_video(chiave) if chiave else anno(os.environ.get("DATA_USCITA"))};\n' + MOTORE.read_text())
     s = s.replace('/*ILL*/', '\n'.join((W / f).read_text() for f in disegni()))
     s = s.replace('/*DUR*/[]', json.dumps(D)).replace('/*CONTA*/{}', json.dumps(conta)).replace('/*CFG*/{}', json.dumps(v, ensure_ascii=False))
     return s.replace('src="/*AUDIO*/"', f'src="{audio}"')

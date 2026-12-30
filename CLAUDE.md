@@ -430,6 +430,14 @@ comunicazione della Confederazione pubblicati su YouTube.
   un fondo libero (si ferma se sotto c'è un disegno o una scritta); le copertine
   dei video della rubrica, che hanno già firma e cornice nei pixel, prendono solo il
   segno con `rendi.py --segno FILE`. Le grafiche già pubblicate restano come sono.
+- **Anno della cornice (dal 30/12/2026).** Alessandro: «Accertati che l'anno 2026 cambi in 2027», «Fai uno script
+  automatico che cambia». L'anno è quello della **data di pubblicazione** a Roma, anche se la grafica si fa l'anno
+  prima; senza data, quello corrente (`scripts/anno_grafica.py`, identico in tutti i repository). `rendi.py` lo prende da
+  `--data-uscita`, da `"data"` nei dati o dal nome del file; Parola, podcast, Bibbia a passo lento e video dalla loro
+  data (`DATA_USCITA=` per i video senza news). Il motore lo scrive anche nel segno del file e sulle PR
+  `prova_cornice.py` ferma le grafiche in uscita con l'anno sbagliato (`controlla_anno_grafiche.py`, eccezioni storiche
+  con il motivo). Le pagine vive (giochi, kit) le aggiorna a ogni pubblicazione `scripts/aggiorna_anno_microtesto.py`
+  sul sito costruito: una pagina nuova con l'anno scritto a mano va nel suo elenco. Mai una sostituzione globale.
 - **Se nessun modello va bene**: si parte dal modello più vicino e si usano
   solo gli elementi del kit nazionale, cioè i colori (blu `#003F85`, giallo
   `#FCEB0C`, azzurro `#009FE3`, evidenziatore `#013C7C`), il carattere

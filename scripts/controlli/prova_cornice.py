@@ -20,6 +20,7 @@ import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import controlla_anno_grafiche as anno_grafiche  # noqa: E402
 from controlla_sito import DAL_FIRMA, REPO, copertine_video, grafiche_senza_firma, ha_segno, segno_firma  # noqa: E402
 
 falliti = []
@@ -117,6 +118,14 @@ attesa("0xFF, 0xFE" in motore and "'Comment\\0'" in motore, "il motore non scriv
 # in ogni modello
 mancano = grafiche_senza_firma()
 attesa(not mancano, "grafiche, copertine o modelli senza firma e cornice: " + "; ".join(mancano[:10]))
+
+# L'anno della cornice (30/12/2026, Alessandro: «Accertati che l'anno 2026 cambi in 2027»): in ogni grafica in uscita è
+# quello della data di pubblicazione. Eccezioni storiche, con il motivo, in controlla_anno_grafiche.py.
+attesa(anno_grafiche.autotest() == 0, "la prova del controllo dell'anno non passa")
+in_uscita = anno_grafiche.da_controllare(dt.datetime.now(anno_grafiche.ROMA).date().isoformat())
+for riga in anno_grafiche.controlla(in_uscita):
+    attesa(False, "anno sbagliato: " + riga)
+print(f"Anno della cornice: {len(in_uscita)} file in uscita controllati, {len(anno_grafiche.ECCEZIONI)} eccezioni storiche.")
 
 if falliti:
     print("PROVA FALLITA:")
