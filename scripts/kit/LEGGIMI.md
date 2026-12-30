@@ -8,6 +8,7 @@ Alessandro: «Mi raccomando la sincronia delle schede didattiche dei giochi dei 
 
 - **Fusione a tre vie:** le correzioni fatte qui restano. `ALLINEATO.txt` tiene il commit della Protezione Civile dell'ultimo allineamento: non si cambia a mano.
 - **Un errore di contenuto si corregge prima nell'originale**, così arriva in tutti e due i siti. Qui si cambia solo ciò che è della Misericordia: recapiti, sedi, servizi, impaginazione.
+- **Tutto o niente (dal 30/12/2026):** se anche una sola scheda ha un conflitto, il giro non pubblica nemmeno le altre novità e `ALLINEATO.txt` non avanza: così sul sito non esce mai un lotto a metà (una scheda nuova accanto a una correlata vecchia). Le novità escono tutte insieme al primo giro dopo la fusione a mano.
 - **Se si apre la issue «Kit: aggiornamento dalla Protezione Civile non riuscito»:**
   1. in un clone completo di `sito-pc-genzano`, sul ramo `main`, `python3 scripts/kit/aggiorna_da_pc.py CLONE --marcatori` scrive le due versioni nei file in conflitto;
   2. si sceglie o si fonde il testo, togliendo i segni `<<<<<<<`, `=======` e `>>>>>>>`; se invece è un foglio di stampa che non passa, vedi «Correggere un foglio quasi vuoto»;
