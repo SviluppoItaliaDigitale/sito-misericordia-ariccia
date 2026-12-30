@@ -160,6 +160,7 @@ dati:
   cosa: "Il 116117 (cure mediche non urgenti, continuità assistenziale ex guardia medica) è gratuito, h24 e attivo in tutto il Lazio dal 24 agosto 2026; risponde il personale di ARES 118."
   valore: "116117, attivo in tutto il Lazio dal 24/08/2026"
   dove:
+  - "content/news/2027-08-15-ferragosto-nessuno-resti-solo.md"
   - "content/academy/volontari.md"
   - "content/dossier/chiamare-il-112.md"
   - "content/dossier/guida-ai-diritti.md"
@@ -1242,6 +1243,7 @@ dati:
   dove:
   - "content/dossier/primo-soccorso.md"
   - "content/news/2027-02-05-primo-soccorso-annegamento.md"
+  - "content/news/2027-07-25-prevenire-annegamento-lago-e-mare.md"
   - "scripts/video-rubrica/contenuti5.py"
   fonte: "https://www.ircouncil.it/linee-guida-rcp-2025/"
   tipo: "sanita"
