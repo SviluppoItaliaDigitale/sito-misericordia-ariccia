@@ -9,10 +9,12 @@ SKILL="${SKILL_VIDEO3D:-$(ls -d /root/.claude/skills/synced/*/video-3d 2>/dev/nu
 [ -d "$SKILL" ] || { echo "Errore: non trovo la skill video-3d (imposta SKILL_VIDEO3D)"; exit 1; }
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 python3 - "$QUI/rianimazione-3d.src.html" "$REPO" "$TMP/rianimazione-3d.src.html" <<'PY'
-import base64, sys, pathlib
+import base64, os, sys, pathlib
 src, repo, out = sys.argv[1], pathlib.Path(sys.argv[2]), sys.argv[3]
 s = pathlib.Path(src).read_text()
-s = s.replace('/*CORNICE*/', (repo / 'scripts/grafica-brand/firma-e-cornice.js').read_text())
+# anno della cornice: DATA_USCITA=AAAA-MM-GG (data di pubblicazione), altrimenti quello corrente a Roma (30/12/2026)
+sys.path.insert(0, str(repo / 'scripts')); from anno_grafica import anno
+s = s.replace('/*CORNICE*/', f"window.ANNO_GRAFICA={anno(os.environ.get('DATA_USCITA'))};\n" + (repo / 'scripts/grafica-brand/firma-e-cornice.js').read_text())
 stemma = repo / 'scripts/grafica-brand/modelli-nazionali/loghi/stemma-misericordie.png'
 s = s.replace('/*STEMMA*/', 'data:image/png;base64,' + base64.b64encode(stemma.read_bytes()).decode())
 pathlib.Path(out).write_text(s)

@@ -129,8 +129,9 @@ def fogli_pdf(pdf: bytes) -> tuple[list[float], list[str]]:
     import pypdfium2 as pdfium
     doc = pdfium.PdfDocument(pdf)
     esiti, cornice = [], []
+    # l'anno nei file è quello in cui la scheda è stata scritta; sul sito lo aggiorna scripts/aggiorna_anno_microtesto.py
     testo_cornice = compatto("MISERICORDIA DI ARICCIA · www.misericordia-ariccia.it · grafica della Confraternita di "
-                             "Misericordia di Ariccia ODV · © 2026 · ") * 4
+                             "Misericordia di Ariccia ODV · © ANNO · ") * 4
     for i in range(len(doc)):
         pag = doc[i]
         img = np.asarray(pag.render(scale=30 / 72, grayscale=True).to_pil().convert("L"))
@@ -144,9 +145,11 @@ def fogli_pdf(pdf: bytes) -> tuple[list[float], list[str]]:
                 "a sinistra": (a, z, z, h - z), "a destra": (w - z, z, w - a, h - z)}
         for lato, (x0, y0, x1, y1) in lati.items():
             dentro = compatto(tp.get_text_bounded(left=x0, bottom=y0, right=x1, top=y1))
+            anno = re.search(r"©(20\d\d)", dentro) or re.search(r"©(20\d\d)", dentro[::-1])
+            atteso = testo_cornice.replace("ANNO", anno.group(1) if anno else "")
             if CORNICE not in dentro:
                 cornice.append(f"foglio {i + 1}: manca la cornice di microtesto {lato}")
-            elif dentro not in testo_cornice and dentro[::-1] not in testo_cornice:
+            elif dentro not in atteso and dentro[::-1] not in atteso:
                 cornice.append(f"foglio {i + 1}: un testo della scheda tocca la cornice {lato}")
         tp.close()
     doc.close()

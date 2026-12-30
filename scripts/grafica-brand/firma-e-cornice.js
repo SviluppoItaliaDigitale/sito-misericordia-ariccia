@@ -23,6 +23,10 @@
   const FIRMA = 'Misericordia di Ariccia';
   const CARATTERE = 'Montserrat';
   const testoBase = (anno) => `MISERICORDIA DI ARICCIA · www.misericordia-ariccia.it · grafica della Confraternita di Misericordia di Ariccia ODV · © ${anno} · `;
+  // Anno del microtesto: quello della data di PUBBLICAZIONE, passato da chi disegna (o.anno, da scripts/anno_grafica.py;
+  // nelle pagine dei video window.ANNO_GRAFICA, che ci mette chi le costruisce); senza, l'anno corrente a Roma (non
+  // quello del fuso della macchina: i server di GitHub stanno in UTC). 30/12/2026.
+  const annoDi = (o) => +(o.anno || window.ANNO_GRAFICA || new Intl.DateTimeFormat('en', { timeZone: 'Europe/Rome', year: 'numeric' }).format(new Date()));
   const luminanza = (r, g, b) => 0.299 * r + 0.587 * g + 0.114 * b;
   // Toni verso cui si sposta la cornice: bianco sul fondo scuro, blu scuro del marchio sul fondo chiaro.
   const CHIARO = [255, 255, 255], SCURO = [11, 37, 80];
@@ -55,7 +59,7 @@
   const mascheraCornice = (W, H, o) => {
     const corpo = o.corpo || Math.max(7, Math.round(W * 9 / 1080));
     const s = corpo + 4;                      // spessore della striscia: i primi corpo+4 pixel di ogni bordo
-    const testo = o.testo || testoBase(o.anno || new Date().getFullYear());
+    const testo = o.testo || testoBase(annoDi(o));
     const m = document.createElement('canvas'); m.width = W; m.height = H;
     const c = m.getContext('2d');
     c.fillStyle = '#FFFFFF'; c.font = `600 ${corpo}px ${CARATTERE}`; c.textBaseline = 'middle';
@@ -116,10 +120,12 @@
   // Commento con MARCATORE: COM dopo l'intestazione JFIF nei JPEG, blocco tEXt «Comment» dopo IHDR nei PNG.
   const crcTabella = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
   const crc32 = (b) => { let c = 0xFFFFFFFF; for (const x of b) c = crcTabella[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
-  const conMarcatore = (datiURL) => {
+  // Dopo il segno c'è l'anno inciso («… - anno 2027»): lo leggono i controlli sulle PR, che non guardano i pixel
+  // (scripts/controlli/controlla_anno_grafiche.py, 30/12/2026).
+  const conMarcatore = (datiURL, anno) => {
     const [testa, b64] = datiURL.split(','), bin = atob(b64), b = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
-    const testo = new TextEncoder().encode(MARCATORE);
+    const testo = new TextEncoder().encode(anno ? `${MARCATORE} - anno ${anno}` : MARCATORE);
     let pos, seg;
     if (b[0] === 0xFF && b[1] === 0xD8) {
       pos = (b[2] === 0xFF && b[3] === 0xE0) ? 4 + ((b[4] << 8) | b[5]) : 2;
@@ -146,7 +152,7 @@
   // Solo il segno, senza toccare i pixel (il file non si ricomprime): per le grafiche che hanno già firma e cornice
   // disegnate da chi le ha fatte, come le copertine tratte dai video della rubrica. Prima si controlla con
   // verificaCornice che la cornice ci sia davvero (lo fa rendi.py --segno).
-  window.aggiungiSegno = (datiURL) => conMarcatore(datiURL);
+  window.aggiungiSegno = (datiURL, anno) => conMarcatore(datiURL, anno);
 
   // C'è la cornice di microtesto del motore? Si rifà la maschera con le stesse misure e, lato per lato, si misura
   // quanto i punti del testo si staccano dal fondo vicino, con la maschera al suo posto e spostata di 3 px lungo il
@@ -192,6 +198,81 @@
     return { larghezza: W, altezza: H, lati: esito };
   };
 
+  // Quale anno è inciso nella cornice? Per ogni lato e per ogni anno si ridisegna la riga, la si fa combaciare con quella
+  // dell'immagine (i caratteri cadono qualche decimo di pixel più in là da un computer all'altro) e si confronta solo
+  // l'ultima cifra dell'anno. Restituisce l'anno che somiglia di più, la somiglianza (da 0 a 1, media di tutte le volte
+  // che l'anno compare) e il vantaggio sul secondo. L'anno è null se la riga non si trova (cornice assente o con altre
+  // misure) o se il vantaggio è troppo piccolo. Dal 30/12/2026, per rendi.py --segno e
+  // per la lettura dei pixel di scripts/controlli/controlla_anno_grafiche.py: solo in locale, perché su altre macchine i
+  // caratteri possono avere larghezze un po' diverse.
+  window.annoCornice = async (sorgente, anni, o = {}) => {
+    await document.fonts.ready;
+    await document.fonts.load(`600 9px ${CARATTERE}`, testoBase(2026));
+    const im = new Image(); im.src = sorgente; await im.decode();
+    const W = im.naturalWidth, H = im.naturalHeight;
+    const tela = document.createElement('canvas'); tela.width = W; tela.height = H;
+    const c = tela.getContext('2d', { willReadFrequently: true }); c.drawImage(im, 0, 0);
+    const corpo = o.corpo || Math.max(7, Math.round(W * 9 / 1080)), s = corpo + 4, angoli = Math.max(s, o.angoli || 0);
+    const font = `600 ${corpo}px ${CARATTERE}`, m = document.createElement('canvas').getContext('2d'); m.font = font;
+    const misura = (t) => m.measureText(t).width;
+    // striscia di un lato letta nel verso del testo: valore di `leggi` nel punto (u lungo la riga, v di traverso)
+    const lati = {
+      alto: [W, 0, 0, (u, v) => [u, v]], basso: [W, 0, H - s, (u, v) => [u, v]],
+      sinistra: [H, 0, 0, (u, v) => [v, H - 1 - u]], destra: [H, W - s, 0, (u, v) => [s - 1 - v, u]],
+    };
+    const correla = (a, b) => {
+      const n = a.length, ma = a.reduce((x, y) => x + y, 0) / n, mb = b.reduce((x, y) => x + y, 0) / n;
+      let ab = 0, aa = 0, bb = 0;
+      for (let i = 0; i < n; i++) { const x = a[i] - ma, y = b[i] - mb; ab += x * y; aa += x * x; bb += y * y; }
+      return aa && bb ? ab / Math.sqrt(aa * bb) : 0;
+    };
+    const punti = anni.map(() => []), riga_trovata = [];
+    for (const [nome, [L, x0, y0, xy]] of Object.entries(lati)) {
+      const lungo = nome === 'alto' || nome === 'basso', w = lungo ? L : s, h = lungo ? s : L;
+      const px = c.getImageData(x0, y0, w, h).data;
+      const I = (u, v) => { const [x, y] = xy(u, v), i = (y * w + x) * 4; return luminanza(px[i], px[i + 1], px[i + 2]); };
+      // differenza dal fondo vicino, positiva verso il tono della cornice (chiara sullo scuro, scura sul chiaro)
+      const stacco = new Float32Array(L * s);
+      for (let u = 0; u < L; u++) {
+        const v0 = []; for (let k = Math.max(0, u - 6); k <= Math.min(L - 1, u + 6); k++) for (let v = 0; v < s; v++) v0.push(I(k, v));
+        v0.sort((a, b) => a - b); const fondo = v0[v0.length >> 1];
+        for (let v = 0; v < s; v++) stacco[u * s + v] = (I(u, v) - fondo) * (fondo < 140 ? 1 : -1);
+      }
+      const finestra = (f, u0, u1) => { const r = []; for (let u = Math.max(0, u0); u < Math.min(L, u1); u++) for (let v = 0; v < s; v++) r.push(f(u, v)); return r; };
+      anni.forEach((anno, q) => {
+        const lunghezza = L - 2 * angoli, testo = riga(misura, testoBase(anno), lunghezza), inizio = angoli + (lunghezza - misura(testo)) / 2;
+        const t = document.createElement('canvas'); t.width = w; t.height = h;
+        const k = t.getContext('2d', { willReadFrequently: true }); k.font = font; k.textBaseline = 'middle'; k.fillStyle = '#FFFFFF';
+        const maschere = [];
+        for (let d = -1.5; d <= 1.5; d += 0.25) {
+          k.clearRect(0, 0, w, h); k.save();
+          if (nome === 'sinistra') { k.translate(s / 2, H - inizio - d); k.rotate(-Math.PI / 2); k.fillText(testo, 0, 0); }
+          else if (nome === 'destra') { k.translate(s / 2, inizio + d); k.rotate(Math.PI / 2); k.fillText(testo, 0, 0); }
+          else k.fillText(testo, inizio + d, s / 2);
+          k.restore();
+          const a = k.getImageData(0, 0, w, h).data;
+          maschere.push((u, v) => { const [x, y] = xy(u, v); return a[(y * w + x) * 4 + 3]; });
+        }
+        for (let i = testo.indexOf(`© ${anno}`); i >= 0; i = testo.indexOf(`© ${anno}`, i + 1)) {
+          const da = inizio + misura(testo.slice(0, i + 5)), a = inizio + misura(testo.slice(0, i + 6));
+          // prima si allinea la riga sul tratto attorno all'anno, poi si guarda la sola cifra
+          const largo = [Math.round(da - 45), Math.round(a + 45)], pieno = finestra((u, v) => stacco[u * s + v], ...largo);
+          let meglio = [-1, null];
+          for (const f of maschere) { const r = correla(pieno, finestra(f, ...largo)); if (r > meglio[0]) meglio = [r, f]; }
+          riga_trovata.push(meglio[0]);
+          const stretto = [Math.floor(da - 1), Math.ceil(a + 2)];
+          if (meglio[1]) punti[q].push(correla(finestra((u, v) => stacco[u * s + v], ...stretto), finestra(meglio[1], ...stretto)));
+        }
+      });
+    }
+    const media = (x) => (x.length ? x.reduce((a, b) => a + b, 0) / x.length : 0);
+    const voti = punti.map(media), ordine = voti.map((v, i) => [v, anni[i]]).sort((a, b) => b[0] - a[0]);
+    const vantaggio = ordine.length > 1 ? ordine[0][0] - ordine[1][0] : ordine[0][0], trovata = media(riga_trovata);
+    const tondo = (x) => Math.round(x * 1000) / 1000;
+    return { anno: trovata >= 0.4 && vantaggio >= 0.03 ? ordine[0][1] : null, vantaggio: tondo(vantaggio), riga: tondo(trovata),
+      voti: Object.fromEntries(anni.map((a, i) => [a, tondo(voti[i])])), lati: punti.map((p) => p.map(tondo)) };
+  };
+
   // Cornice come strato a sé, per le pagine che si muovono (i video della rubrica, scripts/video-rubrica/appro.src.html):
   // sulla tela trasparente `tela` ogni punto del testo prende il tono che la cornice incisa avrebbe sulla tela fissa
   // `fondo`, con la stessa opacità. Messa sopra tutto, sul fondo dà esattamente la cornice incisa e resta visibile
@@ -226,7 +307,7 @@
     if (o.firma) esito.firma = await scriviFirma(ctx, W, H, o.firma);
     if (o.cornice !== false) esito.cornice = incidiCornice(ctx, W, H, o);
     const dati = tela.toDataURL(o.formato === 'png' ? 'image/png' : 'image/jpeg', o.qualita ?? 0.88);
-    esito.dati = o.marcatore === false ? dati : conMarcatore(dati);
+    esito.dati = o.marcatore === false ? dati : conMarcatore(dati, annoDi(o));
     return esito;
   };
 
@@ -244,7 +325,7 @@
     const W = o.larghezza || tavola.clientWidth, H = o.altezza || tavola.clientHeight, corpo = o.corpo, margine = o.margine;
     const lati = o.lati || ['alto', 'basso', 'sinistra', 'destra'];
     const intensita = o.intensita ?? 0.3, s = Math.round(corpo + 4);
-    const testo = o.testo || testoBase(o.anno || new Date().getFullYear());
+    const testo = o.testo || testoBase(annoDi(o));
     const misura = (() => { const c = document.createElement('canvas').getContext('2d'); c.font = `600 ${corpo}px ${CARATTERE}`; return (t) => c.measureText(t).width; })();
     // colore del fondo nel punto (x, y) della tavola: il primo elemento con uno sfondo pieno
     const fondo = (x, y) => {

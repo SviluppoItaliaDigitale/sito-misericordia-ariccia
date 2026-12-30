@@ -99,6 +99,12 @@ jobs:
       - name: Compila il sito
         run: hugo --minify
 
+      # Anno del microtesto di giochi e kit (30/12/2026, «Accertati che l'anno 2026 cambi in 2027»): le pagine statiche
+      # hanno l'anno scritto a mano; qui, sul sito costruito, diventa quello corrente a Roma. Un guasto non ferma la
+      # pubblicazione: lo rende rosso «Controlli del sito».
+      - name: Anno del microtesto nelle pagine vive
+        run: python3 scripts/aggiorna_anno_microtesto.py public || echo "::warning::Anno del microtesto non aggiornato ovunque, vedi sopra."
+
       - name: Pubblica via FTPS su Aruba
         uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5
         with:

@@ -9,6 +9,8 @@ import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, '.')
+sys.path.insert(0, '..')
+from episodio import anno_episodio
 from dati import F
 TEMPI = json.load(open('tempi.json')) if Path('tempi.json').exists() else {}
 FPS = 30
@@ -50,9 +52,9 @@ with sync_playwright() as pw:
     pg.add_script_tag(path='../../grafica-brand/firma-e-cornice.js')
     pg.evaluate('prepara(%s)' % json.dumps(piano))
     pg.evaluate("document.fonts.load('600 9px Montserrat')")
-    m = pg.evaluate("""() => { const t=document.createElement('canvas');t.width=1080;t.height=1920;
+    m = pg.evaluate("""(anno) => { const t=document.createElement('canvas');t.width=1080;t.height=1920;
       const f=document.createElement('canvas');f.width=1080;f.height=1920;const c=f.getContext('2d');c.fillStyle='#000';c.fillRect(0,0,1080,1920);
-      const r=corniceSovrapposta(t,f,{anno:2027});return {dati:t.toDataURL('image/png'), r}; }""")
+      const r=corniceSovrapposta(t,f,{anno});return {dati:t.toDataURL('image/png'), r}; }""", anno_episodio())
     import base64, io
     maschera = np.array(Image.open(io.BytesIO(base64.b64decode(m['dati'].split(',')[1]))))[:,:,3].astype(np.float32)/255.0
     passo = 6 if bozza else 1

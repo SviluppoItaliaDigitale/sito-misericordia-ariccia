@@ -47,10 +47,22 @@ MAX_W, MAX_H = 1600, 2000
 SENZA_WEBP = {"favicon.png", "favicon-32.png", "apple-touch-icon.png", "og-default.jpg"}
 report = []
 
-def salva_webp(im, dest, q=80):
+def segno_con_anno(f):
+    """Il segno con l'anno della cornice («… - anno 2027»), se c'è: passa nell'EXIF della .webp, dove lo legge
+    scripts/controlli/controlla_anno_grafiche.py (30/12/2026)."""
+    with open(f, "rb") as h:
+        m = re.search(re.escape(SEGNO) + rb" - anno \d{4}", h.read(65536)) if SEGNO else None
+    return m.group(0).decode() if m else None
+
+def salva_webp(im, dest, q=80, segno=None):
     if im.mode not in ("RGB", "RGBA"):
         im = im.convert("RGBA" if "A" in im.getbands() else "RGB")
-    im.save(dest, "WEBP", quality=q, method=6)
+    altro = {}
+    if segno:
+        exif = Image.Exif()
+        exif[0x010E] = segno          # ImageDescription
+        altro["exif"] = exif
+    im.save(dest, "WEBP", quality=q, method=6, **altro)
 
 def da_fare(src, derivato):
     """Vero se il derivato manca. Niente confronto di date: dopo un clone
@@ -93,7 +105,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, "**", "*.*"), recursive=True)):
     # copia WebP accanto all'originale: scritta in un file temporaneo e tenuta
     # solo se conviene; un .webp preesistente non viene mai cancellato
     tmpw = webp + ".tmp"
-    salva_webp(im, tmpw, q=80 if ext != "png" else 85)
+    salva_webp(im, tmpw, q=80 if ext != "png" else 85, segno=segno_con_anno(f))
     wsize = os.path.getsize(tmpw)
     if wsize < os.path.getsize(f):
         os.replace(tmpw, webp)

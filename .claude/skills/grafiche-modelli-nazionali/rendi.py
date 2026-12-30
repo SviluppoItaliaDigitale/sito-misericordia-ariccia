@@ -8,6 +8,7 @@ Uso:
   rendi.py DATI.json [--uscita FILE] [--bozza]           dai dati di un file (esempi in modelli-nazionali/esempi/)
   rendi.py --modello post-con-fascia.html --campo fascia=Volontariato --campo foto=foto.jpg ... --uscita FILE
   rendi.py DATI.json --lutto si|no                       la grafica ricorda una persona morta (sì) oppure no
+  rendi.py DATI.json --data-uscita 2027-01-03            data di pubblicazione: ne viene l'anno della cornice
   rendi.py --elenco                                      modelli, misure e campi
   rendi.py --esempi CARTELLA [--anteprima FILE.jpg]      disegna tutti gli esempi e, se chiesto, il foglio d'insieme
   rendi.py --cornice FILE.jpg|.png|.pdf ... [--firma basso-sinistra]  firma e cornice su grafiche già fatte (vedi sotto)
@@ -17,6 +18,10 @@ Uso:
 Il formato viene dall'estensione di --uscita: .jpg (qualità 88, per il sito e i social), .png, oppure .pdf per la
 carta intestata (A4) e il biglietto da visita (85×55 mm), con i testi vettoriali. Le foto si indicano con il percorso
 del file, relativo al file dei dati (o alla cartella corrente con --campo).
+
+Anno della cornice (30/12/2026, Alessandro: «Accertati che l'anno 2026 cambi in 2027»): è quello della data di
+PUBBLICAZIONE, ora di Roma, non del giorno in cui si disegna. La data viene, in quest'ordine, da --data-uscita, da "data"
+nei dati, dal nome del file di uscita e da quello dei dati (AAAA-MM-GG in testa); se non c'è, vale l'anno corrente a Roma.
 
 Firma e cornice (regola del 21/10/2026, richiesta di Alessandro: «metti in ogni slide, documento grafico eccetera
 sempre Misericordia di Ariccia! Altrimenti ci rubano la grafica!!»): ogni modello ha la firma «Misericordia di Ariccia»
@@ -61,6 +66,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 QUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(QUI.parents[2] / "scripts"))
+from anno_grafica import anno as anno_grafica  # noqa: E402
 MODELLI = QUI.parents[2] / "scripts" / "grafica-brand" / "modelli-nazionali"   # .claude/skills/<skill> → radice
 QUALITA_JPEG = 88
 TAG_AMMESSI = {"p", "br", "strong", "b", "em", "i", "u", "span"}
@@ -374,6 +381,17 @@ def firma_minima(info: dict) -> float:
     return 24 if info["w"] <= 1200 else 16
 
 
+def anno_uscita(data=None, *nomi) -> int:
+    """Anno della cornice: dalla data di pubblicazione, altrimenti dal primo nome di file che comincia con AAAA-MM-GG,
+    altrimenti l'anno corrente a Roma. Una data scritta male ferma la grafica."""
+    if not data:
+        data = next((m[0] for n in nomi if n and (m := re.match(r"\d{4}-\d{2}-\d{2}", Path(n).name))), None)
+    try:
+        return anno_grafica(data)
+    except ValueError:
+        raise SystemExit(f"Errore: data di pubblicazione non valida: «{data}» (serve AAAA-MM-GG)")
+
+
 def firma_e_cornice(browser, sorgente: bytes, tipo: str, formato: str, opzioni: dict | None = None) -> tuple[bytes, dict]:
     """Passa un'immagine dal motore scripts/grafica-brand/firma-e-cornice.js: restituisce i byte del JPEG (qualità 88)
     o del PNG con la cornice di microtesto, la firma se chiesta e il commento che i controlli del sito cercano."""
@@ -394,12 +412,14 @@ def ha_firma_e_cornice(dati: bytes) -> bool:
 
 
 def disegna(browser, info: dict, campi: dict, uscita: Path, bozza: bool = False, scala: float = 1.0,
-            lutto: bool | None = None, prova_js: str | None = None, cornice: bool = True) -> dict:
+            lutto: bool | None = None, prova_js: str | None = None, cornice: bool = True, anno: int | None = None) -> dict:
     """Disegna una grafica e la salva, con la cornice di microtesto. Restituisce problemi (bloccanti) e avvisi (bozza).
 
     lutto: True mette in bianco e nero le foto (e solo le foto), False conferma che non è un lutto,
     None (non detto) ferma la grafica se i testi ricordano una persona morta.
+    anno: quello della cornice (anno_uscita); senza, si ricava dal nome del file di uscita.
     prova_js e cornice=False servono solo a --autotest (cambiare la grafica prima dei controlli, confronto senza cornice)."""
+    anno = anno or anno_uscita(None, uscita)
     formato = uscita.suffix.lower()
     if formato not in (".jpg", ".jpeg", ".png", ".pdf"):
         raise SystemExit("Errore: --uscita deve finire in .jpg, .png o .pdf.")
@@ -433,7 +453,8 @@ def disegna(browser, info: dict, campi: dict, uscita: Path, bozza: bool = False,
             m, px_mm = info["microtesto"], info["w"] / info["stampa"][0]
             pagina.add_script_tag(path=str(MOTORE_JS))
             v = pagina.evaluate("(o) => window.corniceVettoriale(o)", {
-                "margine": round(m["margine_mm"] * px_mm, 2), "corpo": round(m["corpo_mm"] * px_mm, 2), "lati": m["lati"]})
+                "margine": round(m["margine_mm"] * px_mm, 2), "corpo": round(m["corpo_mm"] * px_mm, 2), "lati": m["lati"],
+                "anno": anno})
             microtesto = v["parole"]
             if v["tocchi"]:
                 problemi.append("la cornice di microtesto tocca: " + ", ".join(f"«{x}»" for x in v["tocchi"]))
@@ -455,7 +476,7 @@ def disegna(browser, info: dict, campi: dict, uscita: Path, bozza: bool = False,
         else:
             png = pagina.screenshot(type="png", clip={"x": 0, "y": 0, "width": info["w"], "height": info["h"]})
             dati, motore = firma_e_cornice(browser, png, "image/png", "png" if formato == ".png" else "jpeg",
-                                           {"cornice": cornice and not info["microtesto"], "marcatore": cornice})
+                                           {"cornice": cornice and not info["microtesto"], "marcatore": cornice, "anno": anno})
             uscita.write_bytes(dati)
             if motore.get("cornice"):
                 microtesto = motore["cornice"]["corpo"]
@@ -547,10 +568,10 @@ def esempi(cartella: Path, anteprima: Path | None) -> int:
     return 0 if tutto_bene else 1
 
 
-def cornice_su_file(file: list[Path], uscita: Path | None, firma: dict | None, forza: bool, browser=None) -> int:
+def cornice_su_file(file: list[Path], uscita: Path | None, firma: dict | None, forza: bool, browser=None, data=None) -> int:
     """--cornice: cornice di microtesto (e firma, se chiesta) su grafiche già fatte, al loro posto o in --uscita; i PDF
     in FILE-cornice.pdf (o --uscita), con cornice_pdf.py. Una grafica che ha già la cornice si lascia com'è: due
-    cornici una sopra l'altra non si leggono più."""
+    cornici una sopra l'altra non si leggono più. L'anno viene da `data`, o dal nome di ogni file (anno_uscita)."""
     if uscita and len(file) > 1:
         raise SystemExit("Errore: --uscita vale per un file solo; con più file ogni grafica si aggiorna al suo posto.")
     if browser is None:
@@ -558,14 +579,15 @@ def cornice_su_file(file: list[Path], uscita: Path | None, firma: dict | None, f
         with sync_playwright() as p:
             b = avvia_browser(p)
             try:
-                return cornice_su_file(file, uscita, firma, forza, b)
+                return cornice_su_file(file, uscita, firma, forza, b, data)
             finally:
                 b.close()
     errori = 0
     for f in file:
+        anno = anno_uscita(data, uscita, f)
         if f.suffix.lower() == ".pdf" and f.is_file():
             import cornice_pdf   # accanto a questo script
-            errori += cornice_pdf.cornice_su_pdf(f, uscita, firma, forza, browser)
+            errori += cornice_pdf.cornice_su_pdf(f, uscita, firma, forza, browser, anno)
             continue
         if f.suffix.lower() not in (".jpg", ".jpeg", ".png") or not f.is_file():
             print(f"PROBLEMI in {f}: serve un file JPEG, PNG o PDF esistente")
@@ -577,7 +599,7 @@ def cornice_su_file(file: list[Path], uscita: Path | None, firma: dict | None, f
             continue
         png = f.suffix.lower() == ".png"
         nuovi, esito = firma_e_cornice(browser, dati, "image/png" if png else "image/jpeg", "png" if png else "jpeg",
-                                       {"firma": firma} if firma else {})
+                                       dict({"firma": firma} if firma else {}, anno=anno))
         fi = esito.get("firma")
         if fi and fi["scarto"] > 6 and not forza:
             print(f"PROBLEMI in {f}: sotto la firma non c'è un fondo uniforme (scarto {fi['scarto']}), coprirebbe un disegno "
@@ -594,10 +616,10 @@ def cornice_su_file(file: list[Path], uscita: Path | None, firma: dict | None, f
 SEGNO_MINIMO, SEGNO_RAPPORTO = 8, 1.3   # stacco del testo della cornice dal fondo, e rispetto alla maschera spostata
 
 
-def segno_su_file(file: list[Path], browser=None) -> int:
+def segno_su_file(file: list[Path], browser=None, data=None) -> int:
     """--segno: solo il segno (commento con MARCATORE) su grafiche che hanno già firma e cornice disegnate da chi le ha
     fatte con lo stesso motore, per esempio le copertine dei video della rubrica (fotogramma a 1,8 s). Prima controlla
-    che la cornice ci sia su tutti e quattro i lati (verificaCornice del motore, con l'anno in corso o quello prima);
+    che la cornice ci sia su tutti e quattro i lati (verificaCornice del motore, con l'anno di uscita, `data` o nome del file, o quello prima);
     poi aggiunge il commento ai byte che ci sono, senza ricomprimere. La firma la controlla chi disegna la grafica (per
     i video, prova_impaginazione.py della rubrica)."""
     if browser is None:
@@ -605,10 +627,9 @@ def segno_su_file(file: list[Path], browser=None) -> int:
         with sync_playwright() as p:
             b = avvia_browser(p)
             try:
-                return segno_su_file(file, b)
+                return segno_su_file(file, b, data)
             finally:
                 b.close()
-    import datetime as dt
     errori = 0
     pagina = browser.new_page()
     try:
@@ -623,7 +644,7 @@ def segno_su_file(file: list[Path], browser=None) -> int:
                 print(f"già fatta: {f} (ha già il segno)")
                 continue
             url = f"data:{'image/png' if f.suffix.lower() == '.png' else 'image/jpeg'};base64," + base64.b64encode(dati).decode()
-            anno = dt.date.today().year
+            anno = anno_uscita(data, f)
             for a in (anno, anno - 1):
                 lati = pagina.evaluate("([s, o]) => window.verificaCornice(s, o)", [url, {"anno": a}])["lati"]
                 mancano = [k for k, v in lati.items() if v["giusto"] < SEGNO_MINIMO or v["rapporto"] < SEGNO_RAPPORTO]
@@ -634,7 +655,13 @@ def segno_su_file(file: list[Path], browser=None) -> int:
                       "firma e cornice ci sono, quindi qui non si mette (per aggiungerle: --cornice, con --firma se manca il nome)")
                 errori += 1
                 continue
-            nuovi = base64.b64decode(pagina.evaluate("(s) => window.aggiungiSegno(s)", url).split(",", 1)[1])
+            # nel segno va l'anno che c'è nei pixel: se è nettamente quello prima, si scrive quello (a 9 px 5, 6, 8 e 9
+            # si somigliano, quindi un vantaggio piccolo non basta a smentire la data di uscita)
+            letto = pagina.evaluate("([s, a]) => window.annoCornice(s, a)", [url, [anno, anno - 1]])
+            a = anno - 1 if letto["anno"] == anno - 1 and letto["vantaggio"] >= 0.1 else anno
+            if a != anno:
+                print(f"attenzione: {f} porta l'anno {a}, la data di uscita dice {anno}")
+            nuovi = base64.b64decode(pagina.evaluate("([s, a]) => window.aggiungiSegno(s, a)", [url, a]).split(",", 1)[1])
             f.write_bytes(nuovi)
             print(f"ok: {f} (cornice trovata su tutti i lati, anno {a}; segno aggiunto senza ricomprimere)")
     finally:
@@ -873,6 +900,8 @@ def main(argv=None) -> int:
     a.add_argument("--lutto", choices=("si", "sì", "no"), help="si: la grafica ricorda una persona morta, foto in bianco e nero; "
                    "no: non è un lutto (sostituisce \"lutto\" dei dati)")
     a.add_argument("--scala", type=float, default=1.0, help="moltiplica i pixel di JPEG e PNG (es. 3 per stampare la carta in PNG)")
+    a.add_argument("--data-uscita", metavar="AAAA-MM-GG", help="data di pubblicazione: ne viene l'anno della cornice "
+                   "(altrimenti \"data\" dei dati, poi il nome dei file, poi l'anno corrente a Roma)")
     a.add_argument("--elenco", action="store_true", help="elenca modelli, misure e campi")
     a.add_argument("--esempi", type=Path, metavar="CARTELLA", help="disegna tutti gli esempi in CARTELLA")
     a.add_argument("--anteprima", type=Path, metavar="FILE", help="con --esempi: foglio d'insieme in JPEG")
@@ -902,13 +931,13 @@ def main(argv=None) -> int:
     if x.esempi:
         return esempi(x.esempi, x.anteprima)
     if x.segno:
-        return segno_su_file(x.segno)
+        return segno_su_file(x.segno, data=x.data_uscita)
     if x.cornice:
         firma = None
         if x.firma:
             firma = {"posizione": x.firma, "carattere": x.firma_carattere, "colore": x.firma_colore}
             firma.update({k: v for k, v in (("margine", x.firma_margine), ("basso", x.firma_basso), ("corpo", x.firma_corpo)) if v is not None})
-        return cornice_su_file(x.cornice, x.uscita, firma, x.forza)
+        return cornice_su_file(x.cornice, x.uscita, firma, x.forza, data=x.data_uscita)
     if not x.dati and not x.modello:
         a.error("indica un file di dati o --modello (oppure --elenco, --esempi, --cornice, --segno, --autotest)")
     dati = leggi_dati(x.dati) if x.dati else {"campi": {}}
@@ -924,11 +953,12 @@ def main(argv=None) -> int:
                           x.dati.resolve().parent if x.dati else Path.cwd())
     campi.update(prepara_campi(info, da_riga, Path.cwd()))
     uscita = x.uscita or Path.cwd() / f"{(x.dati.stem if x.dati else info['file'].stem)}.jpg"
+    anno = anno_uscita(x.data_uscita or dati.get("data"), x.uscita, x.dati)
     lutto = (x.lutto != "no") if x.lutto else leggi_lutto(dati.get("lutto"))
     sync_playwright = importa_playwright()
     with sync_playwright() as p:
         b = avvia_browser(p)
-        r = disegna(b, info, campi, uscita, bozza=x.bozza or bool(dati.get("bozza")), scala=x.scala, lutto=lutto)
+        r = disegna(b, info, campi, uscita, bozza=x.bozza or bool(dati.get("bozza")), scala=x.scala, lutto=lutto, anno=anno)
         b.close()
     return 0 if stampa_esito(r) else 1
 

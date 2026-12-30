@@ -19,6 +19,9 @@ const chrome = process.env.CHROME || ['/opt/pw-browsers/chromium-1194/chrome-lin
   const s = JSON.parse(fs.readFileSync(scheda, 'utf8'));
   if (!s.pagine.some(v => v.lettura === 'Vangelo')) { console.error('manca il Vangelo: ogni carosello deve avere almeno un versetto del Vangelo'); process.exit(1); }
   if (s.opera && !opera) { console.error('la scheda ha un\'opera: passare anche OPERA.jpg'); process.exit(1); }
+  // anno della cornice: quello del giorno di uscita della scheda (30/12/2026), anche se si disegna l'anno prima
+  const anno = +(/^(\d{4})-\d{2}-\d{2}$/.exec(s.data || '') || [])[1];
+  if (!anno) { console.error(`la scheda non ha una data AAAA-MM-GG: «${s.data}»`); process.exit(1); }
   const conOpera = s.opera ? 1 : 0, n = s.pagine.length + conOpera;
   fs.mkdirSync(cartella, { recursive: true });
   const b = await chromium.launch({ executablePath: chrome, args: ['--allow-file-access-from-files'] });
@@ -48,7 +51,7 @@ const chrome = process.env.CHROME || ['/opt/pw-browsers/chromium-1194/chrome-lin
     await motore.goto('file://' + path.join(__dirname, '..', 'grafica-brand', 'firma-e-cornice.html'));
     const fatta = await motore.evaluate(([dati, o]) => window.firmaECornice(dati, o),
       // grafica.html ha i gigli negli angoli: la cornice lascia liberi gli 80 px di ogni angolo
-      ['data:image/png;base64,' + png.toString('base64'), { formato: 'jpeg', qualita: 0.88, angoli: grafica === 'grafica.html' ? 80 : 0 }]);
+      ['data:image/png;base64,' + png.toString('base64'), { formato: 'jpeg', qualita: 0.88, anno, angoli: grafica === 'grafica.html' ? 80 : 0 }]);
     await motore.close();
     const file = path.join(cartella, `${s.data}-${k + 1}.jpg`);
     fs.writeFileSync(file, Buffer.from(fatta.dati.split(',')[1], 'base64'));

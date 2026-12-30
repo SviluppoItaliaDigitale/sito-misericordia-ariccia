@@ -16,6 +16,8 @@ from pathlib import Path
 import yaml
 
 RADICE = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RADICE / 'scripts'))
+from anno_grafica import anno as anno_grafica
 CARTELLA = RADICE / 'scripts' / 'bibbia-passo-lento'
 NEWS = RADICE / 'content' / 'news'
 INIZIO = dt.date(2026, 12, 7)          # prima uscita della serie: prima di questa data non si cercano buchi
@@ -133,6 +135,17 @@ def liberi_e_ultimo(arg, fatti):
     return liberi, ultimo
 
 
+def anno_episodio(cartella='.'):
+    """Anno della cornice di un episodio (30/12/2026): quello della data della sua news; se la news non c'è ancora,
+    DATA_USCITA di dati.py, che scrive «nuovo»; altrimenti l'anno corrente a Roma. Lo chiama rendi.py."""
+    cartella = Path(cartella).resolve()
+    fatti, _ = episodi()
+    data = min((d for d, _ in fatti.get(re.sub(r'^\d\d-', '', cartella.name), [])), default=None)
+    if not data and (m := re.search(r"^DATA_USCITA = '([^']+)'", (cartella / 'dati.py').read_text(encoding='utf-8'), re.M)):
+        data = m[1]
+    return anno_grafica(data)
+
+
 def cmd_prossimo(a):
     arg = catalogo(); fatti, _ = episodi()
     liberi, ultimo = liberi_e_ultimo(arg, fatti)
@@ -166,13 +179,12 @@ def cmd_nuovo(a):
     for f in ('audio.py', 'allinea.py', 'pagina.html', '.gitignore'):
         shutil.copy(ultimo / f, nuova / f)
     r = (ultimo / 'rendi.py').read_text(encoding='utf-8').split('\n', 1)[1]
-    r = re.sub(r"anno:\d{4}", f'anno:{data.year}', r)
     (nuova / 'rendi.py').write_text(f'"""La Bibbia a passo lento: «{x["domanda"]}» ({x["rif"]}). Titolo, immagini e crediti in dati.py.\n' + r, encoding='utf-8')
     per = periodo(data + dt.timedelta(days=1))
     sotto = 'LA BIBBIA A PASSO LENTO' + ({'avvento': ' · AVVENTO', 'natale': ' · NATALE', 'quaresima': ' · QUARESIMA', 'pasqua': ' · PASQUA'}.get(per, ''))
     (nuova / 'dati.py').write_text(
         f'# {x["domanda"]} ({x["rif"]}): frasi del video e immagine di ogni frase. I tempi parola per parola li scrive allinea.py in tempi.json.\n'
-        f'TITOLO = {x["domanda"]!r}\nSOTTO = {sotto!r}\n'
+        f'DATA_USCITA = {str(data)!r}  # anno della cornice, finché la news non c\'è\nTITOLO = {x["domanda"]!r}\nSOTTO = {sotto!r}\n'
         'F = [\n # (frase dei sottotitoli, nome dell\'immagine in img/ senza .jpg, None), da 9 a 12 frasi, circa un minuto\n]\n'
         '# Una voce per immagine: «Immagine illustrativa» per le immagini generate; per le opere: autore, titolo, anno, collocazione, pubblico dominio\n'
         'CREDITI = {}\n# Movimento lento di ogni immagine: (punto fisso dello zoom, spostamento x, spostamento y); \'50% 0%\' se una testa è in alto\nMOTO = {}\n',

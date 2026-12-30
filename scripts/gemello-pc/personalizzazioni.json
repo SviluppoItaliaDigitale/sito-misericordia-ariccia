@@ -429,8 +429,8 @@
     "data-base=\"https://www.protezionecivilegenzano.it/\""
    ],
    [
-    "protezionecivilegenzano.it · 2026",
-    "misericordia-ariccia.it · 2026"
+    "re:protezionecivilegenzano\\.it · (?=20\\d\\d)",
+    "misericordia-ariccia.it · "
    ],
    [
     "e del sito del Gruppo comunale di Genzano di Roma.<br>",

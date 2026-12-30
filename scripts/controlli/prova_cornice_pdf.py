@@ -28,6 +28,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / ".claude/skills/grafiche-modelli-nazionali"))
 import cornice_pdf  # noqa: E402
 import rendi  # noqa: E402
+import anno_grafica  # noqa: E402  (scripts/, aggiunta al percorso da rendi)
 
 np, pypdf, pdfium = cornice_pdf.librerie()
 from pypdf.generic import (ArrayObject, ByteStringObject, DecodedStreamObject, DictionaryObject, FloatObject,  # noqa: E402
@@ -35,7 +36,7 @@ from pypdf.generic import (ArrayObject, ByteStringObject, DecodedStreamObject, D
 
 MM_PT = cornice_pdf.MM_PT
 BASE_CSS = (REPO / "scripts/grafica-brand/modelli-nazionali/base.css").as_uri()
-ANNO = datetime.date.today().year
+ANNO = anno_grafica.anno()
 PEZZI = {re.sub(r"\s+", "", p) for p in ("MISERICORDIA DI ARICCIA", "www.misericordia-ariccia.it",
                                          "grafica della Confraternita di Misericordia di Ariccia ODV", f"© {ANNO}")}
 TONO_SUL_BIANCO = (182, 190, 203)        # il tono della cornice sul bianco nei modelli: 255 + (blu scuro - 255) × 0,3

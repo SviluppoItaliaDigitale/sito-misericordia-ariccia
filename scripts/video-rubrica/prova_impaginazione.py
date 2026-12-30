@@ -21,7 +21,7 @@ for key in sys.argv[1:]:
     T = sum(0.3 + x + 0.45 for x in D) + 2.5
     muto = d / 'muto.mp3'
     subprocess.run([FF, '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-t', f'{T:.2f}', '-b:a', '32k', str(muto)], check=True)
-    (d / 'video.html').write_text(pagina(v, D, conta, 'data:audio/mpeg;base64,' + b64(muto)))
+    (d / 'video.html').write_text(pagina(v, D, conta, 'data:audio/mpeg;base64,' + b64(muto), key))
     env = {**os.environ, 'KEY': key, 'PATH': '/opt/node22/bin:' + os.environ.get('PATH', '/usr/bin:/bin')}
     (d / 'prova.png').unlink(missing_ok=True)  # mai guardare per sbaglio la prova di un giro precedente
     r = subprocess.run(['node', str(W / 'prova_impaginazione.js')], cwd=OUT, env=env, capture_output=True, text=True)

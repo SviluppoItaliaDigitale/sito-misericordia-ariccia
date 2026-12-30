@@ -16,7 +16,7 @@
     <link>{{ .Permalink }}</link>
     <description>{{ .Description }}</description>
     <language>{{ .Params.podcast_lingua | default "it" }}</language>
-    <copyright>© {{ now.Year }} {{ $autore }}</copyright>
+    <copyright>© {{ (time.In "Europe/Rome" now).Year }} {{ $autore }}</copyright>
     {{- with $episodi }}{{ with index . 0 }}
     <lastBuildDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
     {{- end }}{{ end }}
