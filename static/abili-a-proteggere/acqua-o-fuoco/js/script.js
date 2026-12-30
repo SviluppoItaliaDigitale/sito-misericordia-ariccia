@@ -16,7 +16,7 @@
       title: 'Uscire piegato in basso',
       desc: 'Camminare piegato in avanti, vicino al pavimento.',
       correct: 'fire',
-      feedback: 'In incendio il fumo sta in alto: ci si muove abbassati. In alluvione no: l’acqua è in basso, è un comportamento sbagliato.'
+      feedback: 'In incendio il fumo sta in alto: se la via è libera si esce stando bassi, ma dove il fumo riempie tutto non si entra. In alluvione no: l’acqua è in basso, è un comportamento sbagliato.'
     },
     {
       icon: '📞',

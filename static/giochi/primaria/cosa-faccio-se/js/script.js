@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     text: 'La scossa è finita. La maestra dice di prepararsi a uscire. Alcuni compagni vogliono prendere zaini e giubbotti. Cosa fai?',
                     choices: [
                         { text: 'Prendo il mio zaino, ci sono le mie cose importanti', correct: false, tip: 'Gli zaini rallentano la fila e possono far inciampare. La sicurezza viene prima delle cose!' },
-                        { text: 'Mi metto in fila senza prendere niente e seguo la maestra', correct: true, tip: 'Giusto! In evacuazione si esce leggeri e ordinati.' }
+                        { text: 'Mi metto in fila senza prendere niente e seguo la maestra', correct: true, tip: 'In evacuazione si esce leggeri e ordinati.' }
                     ]
                 },
                 {
@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 {
                     text: 'Siete al sicuro dentro il bar. Un amico vuole chiamare la mamma con il telefono, un altro vuole stare vicino alla vetrina per guardare i fulmini. Cosa consigli?',
                     choices: [
-                        { text: '"Chiamare la mamma va bene, ma restiamo lontani dalle finestre"', correct: true, tip: 'Giusto! Il telefono cellulare si può usare, ma le finestre possono essere pericolose.' },
+                        { text: '"Chiamare la mamma va bene, ma restiamo lontani dalle finestre"', correct: true, tip: 'Il telefono cellulare si può usare, ma le finestre possono essere pericolose.' },
                         { text: '"Andiamo alla vetrina, i fulmini sono bellissimi da guardare!"', correct: false, tip: 'Le finestre possono rompersi con la grandine o il vento. Meglio stare al centro del locale.' }
                     ]
                 },
@@ -91,32 +91,32 @@ document.addEventListener('DOMContentLoaded', () => {
                     text: 'Sei nella tua camera e senti un odore strano. Vai in corridoio e vedi del fumo uscire dalla porta della cucina. Cosa fai?',
                     choices: [
                         { text: 'Apro la porta della cucina per vedere cosa succede', correct: false, tip: 'Non aprire mai una porta se esce fumo! L\'aria potrebbe alimentare le fiamme.' },
-                        { text: 'Chiamo subito un adulto in casa e non apro la porta', correct: true, tip: 'Giusto! Avvisa subito un adulto senza aprire la porta da cui esce il fumo.' }
+                        { text: 'Chiamo subito un adulto in casa e non apro la porta', correct: true, tip: 'Avvisa subito un adulto senza aprire la porta da cui esce il fumo.' }
                     ]
                 },
                 {
-                    text: 'La mamma ti dice di uscire di casa insieme. Il corridoio verso l\'uscita è pieno di fumo. Come ti muovi?',
+                    text: 'La mamma vuole uscire di casa con te, ma il corridoio verso l\'uscita è pieno di fumo. Cosa fate?',
                     choices: [
-                        { text: 'Corro veloce attraverso il fumo per uscire prima possibile', correct: false, tip: 'Correndo respiri più fumo. Il fumo tossico è la causa principale dei problemi in un incendio!' },
-                        { text: 'Mi abbasso e cammino vicino al pavimento, coprendo naso e bocca', correct: true, tip: 'Perfetto! Il fumo sale verso l\'alto, vicino al pavimento l\'aria è più pulita.' }
+                        { text: 'Attraversiamo il fumo di corsa per uscire prima possibile', correct: false, tip: 'Il fumo è tossico e toglie la vista: è più pericoloso delle fiamme. Un passaggio pieno di fumo non si attraversa.' },
+                        { text: 'Torniamo in camera, chiudiamo la porta e mettiamo panni bagnati nelle fessure', correct: true, tip: 'La porta chiusa tiene fuori il fumo. Poi vi fate vedere dalla finestra, senza sporgervi.' }
                     ]
                 },
                 {
-                    text: 'Siete usciti dal palazzo. La mamma chiama i soccorsi. Quale numero compone?',
+                    text: 'Siete in camera, con la porta chiusa. La mamma chiama i soccorsi. Quale numero compone?',
                     choices: [
                         { text: '118', correct: false, tip: 'Nel Lazio il numero da chiamare per ogni emergenza è il 112: risponde la centrale unica, che manda i soccorsi giusti.' },
                         { text: '112', correct: true, tip: 'Esatto! Il 112 è l\'unico numero di emergenza nel Lazio. La centrale invia subito i Vigili del Fuoco.' }
                     ]
                 },
                 {
-                    text: 'Mentre aspettate i vigili del fuoco, ti viene in mente che hai lasciato il tablet in camera. Un vicino dice che può rientrare a prenderlo. Cosa dici?',
+                    text: 'I vigili del fuoco vi hanno portato fuori, al sicuro. Ti viene in mente che hai lasciato il tablet in camera. Un vicino dice che può rientrare a prenderlo. Cosa dici?',
                     choices: [
                         { text: '"Sì grazie, è nella mia camera a destra!"', correct: false, tip: 'Non si rientra mai in un edificio con un incendio in corso! Nessun oggetto vale il rischio.' },
-                        { text: '"No, è pericoloso! Aspettiamo i vigili del fuoco"', correct: true, tip: 'Bravissimo! Nessun oggetto vale la vita. Solo i vigili del fuoco possono rientrare in sicurezza.' }
+                        { text: '"No, è pericoloso! Ci pensano i vigili del fuoco"', correct: true, tip: 'Bravissimo! Nessun oggetto vale la vita. Solo i vigili del fuoco possono rientrare in sicurezza.' }
                     ]
                 }
             ],
-            endMsg: 'Hai gestito l\'incendio in modo perfetto! Ricorda: abbassati nel fumo, non rientrare mai, chiama il 112.'
+            endMsg: 'Hai gestito l\'incendio in modo perfetto! Ricorda: se la via è libera esci; se è piena di fumo chiudi la porta, chiama il 112 e fatti vedere dalla finestra.'
         },
         {
             id: 'alluvione', title: 'Pioggia fortissima', icon: 'bi-water',
@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     text: 'Guardate dalla finestra: l\'acqua in strada sta salendo. Il papà vuole scendere in garage a spostare l\'auto. Cosa gli dici?',
                     choices: [
                         { text: '"Vai, però sbrigati!"', correct: false, tip: 'Il garage è un piano interrato: l\'acqua lo riempie velocemente. È molto pericoloso scendere!' },
-                        { text: '"No papà, non scendere! L\'auto si può sostituire, tu no!"', correct: true, tip: 'Giusto! Mai scendere in cantina o garage durante un\'alluvione. L\'acqua può intrappolarti.' }
+                        { text: '"No papà, non scendere! L\'auto si può sostituire, tu no!"', correct: true, tip: 'Mai scendere in cantina o garage durante un\'alluvione. L\'acqua può intrappolarti.' }
                     ]
                 },
                 {
@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     text: 'Sei in gita scolastica al parco dei Castelli Romani. Senti puzza di bruciato e vedi una colonna di fumo bianco dietro gli alberi, a circa 200 metri. Cosa fai per primo?',
                     choices: [
                         { text: 'Mi avvicino a vedere che succede', correct: false, tip: 'Mai avvicinarsi al fumo in un bosco! Il fuoco può correre velocissimo e cambiare direzione col vento.' },
-                        { text: 'Avviso subito la maestra o un adulto', correct: true, tip: 'Giusto! La prima cosa è segnalare agli adulti, che valuteranno e chiameranno il 112.' }
+                        { text: 'Avviso subito la maestra o un adulto', correct: true, tip: 'La prima cosa è segnalare agli adulti, che valuteranno e chiameranno il 112.' }
                     ]
                 },
                 {
@@ -180,7 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     text: 'Siete al sicuro sulla strada asfaltata. Un compagno vuole filmare il fumo col telefono e postarlo sui social. Cosa gli dici?',
                     choices: [
                         { text: '"Dai fai una bella foto, la mettiamo sul gruppo"', correct: false, tip: 'Non è il momento di distrarsi. E diffondere immagini può creare panico prima che le autorità abbiano verificato.' },
-                        { text: '"Lascia stare il telefono, concentriamoci su metterci in sicurezza"', correct: true, tip: 'Giusto! Il telefono serve per chiamare il 112 o i genitori, non per fare video.' }
+                        { text: '"Lascia stare il telefono, concentriamoci su metterci in sicurezza"', correct: true, tip: 'Il telefono serve per chiamare il 112 o i genitori, non per fare video.' }
                     ]
                 }
             ],
@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     text: 'È sera e stai facendo i compiti. Improvvisamente si spengono le luci e il Wi-Fi. Tutto il quartiere è al buio. Cosa fai?',
                     choices: [
                         { text: 'Uso la torcia del telefono per cercare una candela e l’accendo', correct: false, tip: 'Le candele possono provocare incendi! Meglio usare solo torce elettriche o lampade a batteria.' },
-                        { text: 'Accendo la torcia del telefono e chiamo un genitore', correct: true, tip: 'Giusto! Le torce a batteria sono sicure. Durante un blackout le candele sono rischiose.' }
+                        { text: 'Accendo la torcia del telefono e chiamo un genitore', correct: true, tip: 'Le torce a batteria sono sicure. Durante un blackout le candele sono rischiose.' }
                     ]
                 },
                 {
@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     text: 'Il blackout dura da 3 ore. Fa freddo. Il papà pensa di accendere un fornelletto a gas in salotto per scaldare. Cosa gli dici?',
                     choices: [
                         { text: '"Sì buona idea, così ci scaldiamo"', correct: false, tip: 'I fornelletti a gas in casa producono monossido di carbonio, un gas velenoso e senza odore. Mai in ambiente chiuso.' },
-                        { text: '"No papà, è pericoloso! Mettiamoci coperte e stiamo tutti in una stanza"', correct: true, tip: 'Giusto! Il monossido di carbonio può essere mortale. Per scaldarsi si usano coperte o si va tutti in una stanza piccola.' }
+                        { text: '"No papà, è pericoloso! Mettiamoci coperte e stiamo tutti in una stanza"', correct: true, tip: 'Il monossido di carbonio può essere mortale. Per scaldarsi si usano coperte o si va tutti in una stanza piccola.' }
                     ]
                 },
                 {
@@ -234,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     text: 'Vai a scuola a piedi. Il marciapiede è ghiacciato. Come cammini?',
                     choices: [
                         { text: 'Cammino normale, con le mani in tasca per non avere freddo', correct: false, tip: 'Con le mani in tasca se scivoli non riesci a proteggerti. Tienile fuori!' },
-                        { text: 'A passi corti, con le mani libere, scarpe con suola ruvida', correct: true, tip: 'Giusto! Passi corti e mani libere ti fanno mantenere l’equilibrio e, se cadi, puoi proteggerti meglio.' }
+                        { text: 'A passi corti, con le mani libere, scarpe con suola ruvida', correct: true, tip: 'Passi corti e mani libere ti fanno mantenere l’equilibrio e, se cadi, puoi proteggerti meglio.' }
                     ]
                 },
                 {

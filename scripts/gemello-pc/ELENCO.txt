@@ -2,7 +2,7 @@
 e4e2ec169ede083d  abili-a-proteggere/acqua-o-fuoco/img/anteprima.jpg
 77f09a0322ec3e03  abili-a-proteggere/acqua-o-fuoco/img/scena.jpg
 dd5cc2935ef77894  abili-a-proteggere/acqua-o-fuoco/index.html
-b692e9341346795c  abili-a-proteggere/acqua-o-fuoco/js/script.js
+25a82fae9aeda1fb  abili-a-proteggere/acqua-o-fuoco/js/script.js
 4c1c143ac44c2540  abili-a-proteggere/acqua-sale/css/style.css
 e1d1a074e56ad5ef  abili-a-proteggere/acqua-sale/img/anteprima.jpg
 10b9cd9ba860fd61  abili-a-proteggere/acqua-sale/img/scena.jpg
@@ -145,7 +145,7 @@ d1ecb629ecd05410  abili-a-proteggere/trova-uscita/css/style.css
 1d73f0cdcfa967ae  abili-a-proteggere/trova-uscita/img/anteprima.jpg
 d9b40d2be7a54479  abili-a-proteggere/trova-uscita/img/scena.jpg
 00e8b0f209ec720d  abili-a-proteggere/trova-uscita/index.html
-1e2fd96519355504  abili-a-proteggere/trova-uscita/js/script.js
+ed5d121f5d86022f  abili-a-proteggere/trova-uscita/js/script.js
 2662571e98974556  abili-a-proteggere/trovare-il-nord/css/style.css
 258977da98470063  abili-a-proteggere/trovare-il-nord/img/anteprima.jpg
 023535d882336ee6  abili-a-proteggere/trovare-il-nord/img/scena.jpg
@@ -184,10 +184,10 @@ eeda2fb989f52a6b  assets/js/comune.js
 f2701fcddc5a260b  assets/js/scena3d.js
 bd8e0eeb070ac2e4  assets/js/suoni-gioco.js
 6c008c3804988032  assets/js/tts-bambini.js
-6077621ce0cf179a  citta-dell-emergenza/citta.js
+d2f51be7c4e59827  citta-dell-emergenza/citta.js
 44c74cdd27724dd7  citta-dell-emergenza/img/copertina.jpg
 3521a30657af14e4  citta-dell-emergenza/index-script1.js
-222c287a47c0bf0a  citta-dell-emergenza/index.html
+bd5e180a85b21674  citta-dell-emergenza/index.html
 00fe75409aea34d8  citta-dell-emergenza/voci/allerta.mp3
 625ab85f6611d7c9  citta-dell-emergenza/voci/alluvione.mp3
 892ebf21c29d73bc  citta-dell-emergenza/voci/animali.mp3
@@ -484,7 +484,7 @@ fa4ee49fe7519072  primaria/chiamata-112/index.html
 0bb3fbeef63c895b  primaria/cosa-faccio-se/css/style.css
 d5eba92000a4cf8b  primaria/cosa-faccio-se/img/copertina.jpg
 83a2ab00b78c5efe  primaria/cosa-faccio-se/index.html
-ccefc5385aab83d6  primaria/cosa-faccio-se/js/script.js
+32ba2e8aa7857d1b  primaria/cosa-faccio-se/js/script.js
 6488bf6cc3a2a837  primaria/cruciverba/css/style.css
 b2a7ede95c13642b  primaria/cruciverba/img/copertina.jpg
 d9853d5acb239cdf  primaria/cruciverba/index.html

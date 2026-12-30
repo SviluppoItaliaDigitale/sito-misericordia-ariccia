@@ -12,7 +12,7 @@
         { text: 'Apro la finestra grande del soggiorno', icon: '🪟', correct: false },
         { text: 'Mi nascondo in bagno', icon: '🚿', correct: false }
       ],
-      feedback: 'La porta di casa è la via di fuga principale. Esci abbassato per evitare il fumo e chiudi la porta dietro di te.'
+      feedback: 'La porta di casa è la via di fuga principale. Se la via è libera, esci e chiudi la porta dietro di te. Se le scale sono piene di fumo, resta in casa e fatti vedere dalla finestra.'
     },
     {
       icon: '🏫',
