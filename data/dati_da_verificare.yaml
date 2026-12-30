@@ -1802,7 +1802,7 @@ dati:
   delicato: true
   frequenza: "mensile"
   verificato: "2026-12-14"
-  note: "9/10/2026: dato interno, verificata solo la coerenza tra tutti i file del sito (conferma chiesta nella issue). Se cambia, va cambiato in hugo.toml e in tutte le pagine, i layout (link tel: e wa.me) e i dati strutturati di baseof.html."
+  note: "9/10/2026: dato interno, verificata solo la coerenza tra tutti i file del sito (conferma chiesta nella issue). Se cambia, va cambiato in hugo.toml e in tutte le pagine, i layout (link tel: e wa.me) e i dati strutturati di baseof.html. 30/12/2026, decisione di Alessandro («Misericordia, lascia quei recapiti che hai»): i recapiti del Centro di Ascolto e del Banco Alimentare restano come sono, anche nel gioco della città dell'emergenza (348) e nei servizi sociali; non riproporre l'allineamento al fisso."
 - id: "tel-fisso"
   cosa: "Telefono fisso della sede operativa; per amministrazione, corsi e formazione va accanto al 328 8105399; per il Centro di Ascolto si dà il fisso dell'ufficio (Alessandro, 13/12/2026)."
   valore: "06 933 3717"
