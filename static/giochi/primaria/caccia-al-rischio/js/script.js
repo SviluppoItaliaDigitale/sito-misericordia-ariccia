@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
       variations: [
         { image: 'img/scena-casa.svg', risks: [
           { id: 'presa_elettrica', name: 'Presa elettrica scoperta',
-            explain: 'Mai infilare dita o oggetti nelle prese. Se in casa entra acqua o va via la corrente, è un adulto a staccare l\'interruttore generale.',
+            explain: 'Mai infilare dita o oggetti nelle prese. Se in casa entra acqua o va via la corrente, è un adulto a staccare l\'interruttore generale, solo se è all\'asciutto.',
             top: 65.0, left: 16.88, size: 10 },
           { id: 'cassetti_aperti', name: 'Cassetti aperti',
             explain: 'Durante un terremoto i cassetti aperti possono cadere. Tienili sempre chiusi: meno cose volano in giro durante una scossa.',

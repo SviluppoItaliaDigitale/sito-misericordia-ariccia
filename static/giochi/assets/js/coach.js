@@ -328,6 +328,24 @@
         { titolo: 'Numeri utili', url: '/numeri-utili/' }
       ]
     },
+    'giro-dell-emergenza': {
+      fascia: 'primaria',
+      titolo: 'Consigli per Il giro dell\'emergenza',
+      regola: 'Tira il dado, rispondi alle carte e arriva per primo al punto sicuro, la casella 36.',
+      come: [
+        'La guida accanto al tabellone dice sempre che cosa fare: premi il suo pulsante.',
+        'Casella ! o ?: pesca, leggi la carta ad alta voce e scegli una risposta.',
+        'Se giocate in gruppo, parlatene prima di scegliere.',
+        'Leggi sempre la spiegazione: la stessa carta può tornare.',
+        'Con + e − ingrandisci il tabellone, con «Centra pedina» ritrovi il tuo mezzo.'
+      ],
+      teoria: [
+        { titolo: 'Cosa fare adesso', url: 'https://www.protezionecivilegenzano.it/cosa-fare-adesso/' },
+        { titolo: 'Rischi e prevenzione', url: 'https://www.protezionecivilegenzano.it/rischi-prevenzione/' },
+        { titolo: 'Piano familiare', url: 'https://www.protezionecivilegenzano.it/piano-familiare/' },
+        { titolo: 'Numeri utili', url: '/numeri-utili/' }
+      ]
+    },
     'semaforo-rischio': {
       fascia: 'primaria',
       titolo: 'Consigli per il Semaforo del Rischio',

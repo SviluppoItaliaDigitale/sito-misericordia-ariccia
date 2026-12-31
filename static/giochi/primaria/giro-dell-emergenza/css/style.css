@@ -1,0 +1,240 @@
+/* Il giro dell'emergenza. I colori dell'ente stanno solo qui sotto: cambiandoli cambia tutta la pagina.
+   Regole per le lavagne con Chrome 64: niente clamp, inset, aspect-ratio o gap nei contenitori flex. */
+.giro {
+  --giro-scuro: #003F85;
+  --giro-accento: #FCEB0C;
+  --giro-bottone: #FCEB0C;
+  --giro-imp: #b5471d;
+  --giro-pro: #1d7462;
+}
+.giro main [hidden] { display: none !important; }
+.giro main > .container.py-4 { font-size: 1.05rem; color: #1b2a38; }
+.giro h2 { font-size: 1.5rem; line-height: 1.2; font-weight: 700; color: var(--giro-scuro); margin: 0 0 .7rem; }
+.giro .btn { min-height: 48px; font-size: 1.05rem; }
+.giro main a.btn { display: inline-flex; align-items: center; }
+.giro main button:focus-visible, .giro main a:focus-visible, .giro main summary:focus-visible, .giro .gr-vista:focus-visible {
+  outline: 4px solid var(--giro-accento) !important; outline-offset: 2px; box-shadow: 0 0 0 2px var(--giro-scuro) !important;
+}
+
+/* Il sito fissa in rem i paragrafi e gli elenchi: qui seguono la misura del pannello, che cresce con lo schermo */
+#intro p, #intro li, #intro ul, #intro ol, #game p, #game li, #game ul, #end p, #end li, #end ol { font-size: 1em; line-height: 1.4; }
+#intro .vg-cop-titolo { font-size: 2.8rem; font-size: clamp(2.2rem, 5.4vw, 4.4rem); }
+#intro .vg-cop-sotto { font-size: 1.15rem; }
+/* La copertina è chiara: il velo blu sale di più, così il titolo si legge bene */
+html.amb-cop .giro .vg-copertina::after { background: linear-gradient(to top, rgba(0,26,51,.97) 0, rgba(0,26,51,.9) 32%, rgba(0,26,51,.55) 58%, rgba(0,26,51,0) 82%); }
+@media (max-width: 720px) { html.amb-cop .giro .vg-copertina::after { background: linear-gradient(to top, rgba(0,26,51,.97) 0, rgba(0,26,51,.86) 60%, rgba(0,26,51,.5) 100%); } }
+
+/* Prima di giocare */
+.gr-scelte { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-gap: 14px; margin-bottom: 2rem; }
+.gr-scelta { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: 150px; padding: 14px 10px; border: 3px solid var(--giro-scuro); border-radius: 14px; background: #fff; color: var(--giro-scuro); font: inherit; line-height: 1.25; cursor: pointer; }
+.gr-scelta:hover { background: #fff6e0; }
+.gr-scelta strong { font-size: 1.25em; }
+.gr-scelta small { font-size: .92em; color: #33475a; }
+.gr-mezzi { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; height: 84px; margin-bottom: 8px; }
+.gr-mezzi svg { width: 62px; height: 39px; margin: 1px 3px; }
+.gr-mezzi svg:only-child { width: 104px; height: 65px; }
+.gr-due { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-gap: 2.5rem; }
+.gr-regole { padding-left: 1.4em; }
+.gr-regole li { margin-bottom: .45rem; }
+.gr-stampe { list-style: none; padding: 0; }
+.gr-stampe li { margin-bottom: .7rem; }
+.gr-sicuro { padding: .8rem 1rem; border: 3px solid #b4333e; border-radius: 10px; font-weight: 600; }
+.gr-sicuro p { margin: 0; }
+.gr-fonti { margin-top: 1.5rem; }
+.gr-fonti summary { min-height: 44px; padding: 10px 0; font-weight: 700; color: var(--giro-scuro); cursor: pointer; }
+.gr-fonti li { margin-bottom: .5rem; overflow-wrap: break-word; }
+
+/* Partita: tabellone a sinistra, guida a destra */
+.gr-gioco { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 25em); grid-template-rows: auto 1fr; grid-column-gap: 26px; }
+.gr-tavolo { grid-column: 1; grid-row: 1 / 3; }
+.gr-guida, .gr-altri { grid-column: 2; }
+.gr-guida { grid-row: 1; } .gr-altri { grid-row: 2; }
+.gr-tavolo { width: 100%; max-width: 137vh; max-width: calc((100vh - 200px) * 1.4); min-width: 0; margin: 0 auto; }
+/* Mentre la guida si allunga con la carta il tabellone resta fermo e intero */
+.gr-tavolo { position: -webkit-sticky; position: sticky; top: 68px; align-self: start; }
+.gr-titolo { margin-bottom: .5rem !important; }
+.gr-vista { position: relative; overflow: auto; border-radius: 14px; background: #dcefd2; -webkit-overflow-scrolling: touch; }
+.gr-vista.ingrandito { cursor: grab; }
+.gr-vista.afferrato { cursor: grabbing; -webkit-user-select: none; user-select: none; }
+.gr-tabellone { display: block; width: 100%; height: auto; font-family: inherit; }
+.gr-pedina { transition: transform .26s ease-in-out; pointer-events: none; }
+.gr-alone { fill: none; }
+.gr-pedina.di-turno .gr-alone { fill: rgba(255, 255, 255, .4); stroke: #183951; stroke-width: 3; stroke-dasharray: 9 6; }
+.casella.attiva > circle:first-child { stroke-width: 8; }
+/* Tabellone rimpicciolito: numeri e simboli crescono, così restano leggibili anche sul telefono */
+.piccolo .casella .c-num { transform: translate(-22px, -24px) scale(1.4); }
+.piccolo .casella .c-sim { transform: translate(27px, -26px) scale(1.25); }
+.minimo .casella .c-num { transform: translate(-15px, -20px) scale(1.95); }
+.minimo .casella .c-sim { transform: translate(27px, 24px) scale(1.5); }
+.minimo .c-nome { display: none; }
+
+.gr-zoom { display: flex; flex-wrap: wrap; align-items: center; margin: 8px -4px 0; }
+.gr-tasto { min-width: 48px; min-height: 48px; margin: 4px; padding: 0 12px; border: 2px solid var(--giro-scuro); border-radius: 10px; background: #fff; color: var(--giro-scuro); font: inherit; font-weight: 700; font-size: 1.05em; line-height: 1; cursor: pointer; }
+.gr-tasto:hover { background: #fff6e0; }
+.gr-tasto[aria-disabled="true"] { border-color: #6d7b88; color: #5a6875; background: #eef1f4; cursor: default; }
+.gr-livello { min-width: 3.6em; text-align: center; font-weight: 700; }
+
+/* La guida: chi gioca in alto, poi che cosa fare e un solo pulsante. Il bordo prende il colore del momento. */
+.gr-guida { padding: 0 14px 16px; border: 4px solid var(--giro-scuro); border-radius: 16px; background: #fff; }
+.gr-turno { display: flex; align-items: center; margin: 0 -14px 12px; padding: 10px 14px; border-radius: 11px 11px 0 0; background: var(--giro-scuro); color: #fff; }
+.gr-turno .gr-mezzo { width: 4.4em; padding: 4px; border-radius: 8px; background: #fff; }
+.gr-chi { flex: 1 1 auto; min-width: 0; margin: 0; }
+#game .gr-chi { line-height: 1.25; }
+.gr-chi strong { display: block; font-size: 1.25em; color: #fff; }
+.gr-chi span { display: block; color: #fff; }
+.gr-dado { flex: none; width: 4.6em; height: 4.6em; margin-left: 12px; }
+.gr-dado.rotola { animation: gr-rotola .39s linear infinite; }
+@keyframes gr-rotola { 0% { transform: rotate(0) scale(1); } 25% { transform: rotate(16deg) scale(1.08) translateY(-6%); } 50% { transform: rotate(0) scale(1); } 75% { transform: rotate(-16deg) scale(1.08) translateY(-6%); } 100% { transform: rotate(0) scale(1); } }
+.gr-adesso { margin-bottom: 14px; }
+.giro .gr-adesso h2 { margin: 0 0 .25rem; font-size: 1.45em; line-height: 1.3; }
+#game .gr-adesso p { margin: 0; line-height: 1.4; }
+#game #poi { margin-top: .4rem; font-weight: 700; }
+.giro .gr-azione { display: block; width: 100%; min-height: 60px; padding: 8px 12px; border: 0; border-radius: 12px; background: var(--giro-bottone); color: #1b1200; font-size: 1.35em; font-weight: 800; line-height: 1.15; white-space: normal; box-shadow: 0 5px 0 #a89800; }
+.giro .gr-azione:hover { background: #fff34d; color: #1b1200; }
+.giro .gr-azione[aria-disabled="true"] { background: #c9d3dc; color: #33424f; box-shadow: none; cursor: default; }
+/* Mezzo secondo di attesa dopo ogni passo: il pulsante attenuato dice che non è ancora il suo momento */
+.giro-attesa .gr-azione, .giro-attesa .gr-carta .gr-risposta:not([aria-disabled="true"]), .giro-attesa #ancora, .giro-attesa #cambia { opacity: .5; cursor: progress; }
+.gr-guida.pesca.imprevisti, .gr-guida.carta.imprevisti { border-color: var(--giro-imp); }
+.gr-guida.pesca.probabilita, .gr-guida.carta.probabilita { border-color: var(--giro-pro); }
+.giro .pesca.imprevisti .gr-azione { background: var(--giro-imp); color: #fff; box-shadow: 0 5px 0 #6d2609; }
+.giro .pesca.probabilita .gr-azione { background: var(--giro-pro); color: #fff; box-shadow: 0 5px 0 #0c4337; }
+.gr-guida.moto { border-color: #6d7b88; }
+.gr-guida.bene { border-color: #1b7a34; } .gr-guida.male { border-color: #b02a37; }
+.bene .gr-adesso { padding: 10px 12px; border-radius: 10px; background: #e3f4e7; }
+.male .gr-adesso { padding: 10px 12px; border-radius: 10px; background: #fdeaec; }
+
+.gr-carta { margin-bottom: 14px; padding: 0 16px 16px; border: 3px solid var(--giro-imp); border-radius: 14px; background: #fff; }
+.gr-carta.probabilita { border-color: var(--giro-pro); }
+.gr-carta:focus { outline: 0; box-shadow: 0 0 0 4px var(--giro-accento) !important; border-color: var(--giro-imp) !important; }
+.gr-carta.probabilita:focus { border-color: var(--giro-pro) !important; }
+#game .gr-carta-testa { margin: 0 -16px 12px; padding: 7px 16px; border-radius: 9px 9px 0 0; background: var(--giro-imp); color: #fff; font-weight: 700; }
+#game .probabilita .gr-carta-testa { background: var(--giro-pro); }
+.giro .gr-carta h3 { margin: 0 0 .3rem; font-size: 1.3em; line-height: 1.2; font-weight: 700; color: #8c3413; }
+.giro .gr-carta.probabilita h3 { color: #17604f; }
+#game .gr-domanda { margin: 0 0 .7rem; font-size: 1.1em; line-height: 1.4; font-weight: 600; }
+.gr-risposta { display: flex; align-items: center; width: 100%; min-height: 54px; margin-bottom: 9px; padding: 8px 12px; border: 2px solid var(--giro-scuro); border-radius: 10px; background: #fff; color: #1b2a38; font: inherit; line-height: 1.3; text-align: left; cursor: pointer; }
+.gr-risposta:hover { background: #fff6e0; }
+.gr-risposta b { flex: none; width: 1.9em; height: 1.9em; margin-right: 11px; border-radius: 50%; background: var(--giro-scuro); color: #fff; line-height: 1.9em; text-align: center; }
+.gr-risposta[aria-disabled="true"] { cursor: default; }
+.gr-risposta.correct { border-color: #1b7a34; background: #e3f4e7; font-weight: 700; } .gr-risposta.correct b { background: #1b7a34; }
+.gr-risposta.wrong { border-color: #b02a37; background: #fdeaec; } .gr-risposta.wrong b { background: #b02a37; }
+.gr-risposta.spenta { border-color: #9aa7b3; color: #43525f; background: #f4f6f8; } .gr-risposta.spenta b { background: #5a6875; }
+.gr-altri { margin-top: 14px; }
+.gr-giocatori, .gr-legenda, .gr-classifica { list-style: none; margin: 0 0 12px; padding: 0; }
+.gr-giocatori li, .gr-classifica li { display: flex; align-items: center; padding: 6px 10px; border: 2px solid transparent; border-radius: 10px; line-height: 1.25; }
+.gr-giocatori li.di-turno { border-color: var(--giro-scuro); background: #fff6e0; }
+.gr-mezzo { flex: none; width: 3.6em; margin-right: 12px; } .gr-mezzo svg { display: block; width: 100%; height: 2.25em; }
+.gr-dati strong, .gr-dati span { display: block; }
+.gr-legenda { display: flex; flex-wrap: wrap; }
+.gr-legenda li { display: flex; align-items: center; margin: 0 16px 6px 0; }
+.gr-simbolo { width: 1.7em; height: 1.7em; margin-right: 7px; border-radius: 50%; background: #446f90; color: #fff; font-weight: 700; line-height: 1.7em; text-align: center; }
+.imprevisti .gr-simbolo { background: var(--giro-imp); } .probabilita .gr-simbolo { background: var(--giro-pro); }
+.gr-conferma { margin-top: 10px; padding: 12px 14px; border: 2px solid #b4333e; border-radius: 10px; }
+.gr-conferma p { margin: 0 0 .6rem; font-weight: 600; }
+.gr-conferma .btn, .gr-azioni .btn { margin: 0 8px 8px 0; }
+
+.gr-fine { max-width: 46em; margin: 0 auto; text-align: center; }
+.gr-fine-mezzo svg { width: 230px; max-width: 70%; height: 144px; }
+.giro .gr-fine h2 { font-size: 2.1em; }
+.gr-fine h2:focus { outline: 0; }
+.gr-classifica { display: inline-block; text-align: left; }
+
+/* Finestre larghe: il pannello lascia spazio al tabellone; sui grandi schermi tutto cresce, si legge dal fondo dell'aula */
+html.amb-gioco .giro main > .container.py-4 { max-width: 1180px; max-width: calc((100vh - 200px) * 1.4 + 480px); min-width: 0; }
+@media (min-width: 992px) { .gr-zoom, .gr-fonti, .gr-indietro { margin-left: 22px; } }
+@media (min-width: 992px) { html.amb-gioco .giro main > .container.py-4 { min-width: 960px; } }
+@media (min-width: 1800px) and (min-height: 900px) { .giro main > .container.py-4 { font-size: 1.3rem; } .giro .btn { font-size: 1.25rem; min-height: 56px; } .giro .gr-azione { font-size: 1.3em; } html.amb-gioco .giro main > .container.py-4 { max-width: calc((100vh - 220px) * 1.4 + 600px); } }
+@media (min-width: 2400px) and (min-height: 1200px) { .giro main > .container.py-4 { font-size: 1.7rem; } .giro .btn { font-size: 1.6rem; min-height: 68px; } .giro .gr-azione { font-size: 1.3em; } .giro h2 { font-size: 1.4em; } .gr-tasto, .gr-risposta { min-height: 68px; } html.amb-gioco .giro main > .container.py-4 { max-width: calc((100vh - 260px) * 1.4 + 800px); } }
+@media (min-width: 3400px) and (min-height: 1800px) { .giro main > .container.py-4 { font-size: 2.5rem; } .giro .btn { font-size: 2.3rem; min-height: 96px; } .giro .gr-azione { font-size: 1.25em; } .gr-tasto, .gr-risposta { min-height: 96px; min-width: 96px; } .gr-scelta { min-height: 260px; } .gr-mezzi { height: 170px; } .gr-mezzi svg { width: 125px; height: 78px; } .gr-mezzi svg:only-child { width: 210px; height: 131px; } html.amb-gioco .giro main > .container.py-4 { max-width: calc((100vh - 320px) * 1.4 + 1180px); } .gr-tavolo { max-width: calc((100vh - 330px) * 1.4); } }
+
+/* Una colonna: prima la guida, poi il tabellone */
+@media (max-width: 991.98px) {
+  .gr-scelte { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gr-due { grid-template-columns: minmax(0, 1fr); grid-gap: 1.5rem; }
+}
+@media (max-width: 991.98px) and (orientation: portrait), (max-width: 559.98px) {
+  .gr-gioco { display: block; }
+  .gr-tavolo { position: static; max-width: none; margin-top: 12px; }
+  .gr-titolo { display: none; }
+  .gr-guida { padding: 0 12px 12px; }
+  .gr-turno { margin: 0 -12px 10px; padding: 8px 12px; }
+  .gr-dado { width: 4em; height: 4em; }
+  .giro .gr-azione { min-height: 54px; }
+}
+@media (max-width: 559.98px) {
+  .giro main > .container.py-4 { font-size: 1rem; }
+  .gr-chi span { font-size: .95em; }
+  .gr-turno .gr-mezzo { width: 3.4em; margin-right: 9px; } .gr-dado { width: 3.3em; height: 3.3em; margin-left: 8px; }
+  .giro .gr-adesso h2 { font-size: 1.25em; } .gr-adesso { margin-bottom: 10px; } .giro .gr-azione { font-size: 1.2em; }
+  .gr-guida { padding: 0 10px 12px; } .gr-turno { margin: 0 -10px 9px; padding: 7px 10px; } .gr-carta { padding: 0 11px 5px; margin-bottom: 11px; } #game .gr-carta-testa { margin: 0 -11px 9px; padding: 5px 11px; }
+  .gr-scelta { min-height: 130px; padding: 12px 4px; } .gr-mezzi svg { width: 54px; height: 34px; }
+  .giro-in-corso .back-to-top { display: none !important; }
+  .giro-in-corso .sos-button { width: 62px; height: 62px; min-width: 0; padding: 0; } .giro-in-corso .sos-button .sos-label { font-size: 1.1rem; } .giro-in-corso .sos-button .sos-icon { font-size: .7rem; }
+}
+/* Telefono e tablet in verticale: a sinistra e a destra resta la strada dei due pulsanti fissi (accessibilità e 112),
+   così scorrendo non coprono mai zoom, «Ricomincia da capo» e pulsanti della fine */
+@media (max-width: 991.98px) and (orientation: portrait), (max-width: 559.98px) {
+  .gr-zoom { justify-content: center; margin: 8px 116px 0 66px; } .gr-altri > .btn, .gr-conferma .btn { margin-left: 66px; max-width: calc(100% - 182px); }
+  .gr-azioni { padding: 0 120px 0 72px; } html.amb-cop .giro .vg-cop-fascia .btn.vg-cop-btn { width: auto; max-width: calc(100% - 180px); margin-left: 62px; margin-right: 118px; }
+}
+@media (max-width: 559.98px) {
+  .gr-zoom { margin: 8px 74px 0 60px; } .gr-zoom .gr-tasto { margin: 3px 2px; padding: 0 4px; font-size: 1em; line-height: 1.1; } .gr-zoom .gr-largo { flex: 1 1 40%; } .gr-zoom .gr-livello { flex: 1 1 20%; min-width: 3em; }
+  .gr-azioni .btn { width: 100%; margin-right: 0; }
+  .gr-azioni { padding: 0 94px 0 60px; } #attestato input, #attestato button { display: block; width: calc(100% - 110px) !important; max-width: none !important; margin: 8px 72px 8px 38px !important; }
+}
+
+/* Telefono in orizzontale: in basso una striscia, a sinistra lo zoom e a destra i due pulsanti fissi. Sopra, tabellone e guida
+   alti uguali: la guida scorre al suo interno e tiene il pulsante sempre in fondo. Le due altezze le scrive script.js. */
+@media (min-width: 560px) and (max-height: 520px) and (orientation: landscape) {
+  /* Alla fine titolo e pulsanti stanno fra accessibilità e 112, già nella prima schermata. */
+  .gr-fine { padding: 0 104px; }
+  .gr-fine-mezzo svg { width: 96px; height: 58px; }
+  .giro .gr-fine h2 { margin: .2em 0; font-size: 1.45em; }
+  .gr-scelte { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-gap: 8px; padding: 0 116px 0 78px; } .gr-scelta { min-height: 130px; padding: 8px 4px; font-size: .9em; } .gr-mezzi { height: 62px; } .gr-mezzi svg { width: 38px; height: 24px; } .gr-mezzi svg:only-child { width: 72px; height: 45px; }
+  .gr-gioco { grid-template-columns: minmax(0, 1fr) minmax(220px, 42%); grid-column-gap: 12px; }
+  .gr-tavolo { top: 66px; max-width: calc((100vh - 142px) * 1.4); max-width: calc((var(--giro-alto, 100vh) - var(--giro-barra, 58px) - 84px) * 1.4); }
+  .gr-guida { height: calc(100vh - 142px); height: calc(var(--giro-alto, 100vh) - var(--giro-barra, 58px) - 84px); overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .gr-titolo { display: none; }
+  .gr-zoom { flex-wrap: nowrap; margin-top: 4px; } .gr-tasto { min-width: 44px; min-height: 44px; margin: 2px; padding: 0 7px; font-size: .92em; } .gr-livello { min-width: 2.9em; font-size: .9em; }
+  .gr-guida { padding: 0 9px; border-width: 3px; } .gr-turno { margin: 0 -9px 7px; padding: 5px 9px; border-radius: 0; } .gr-turno .gr-mezzo { width: 2.7em; margin-right: 8px; padding: 2px; } .gr-dado { width: 3em; height: 3em; margin-left: 6px; }
+  .gr-chi strong { font-size: 1em; } .gr-chi span { font-size: .85em; }
+  .giro .gr-adesso h2 { font-size: 1.1em; } #game .gr-adesso p { font-size: .95em; line-height: 1.3; } .gr-adesso { margin-bottom: 8px; }
+  .esito .gr-adesso { padding: 4px 8px; } #game .esito .gr-adesso p { font-size: .88em; line-height: 1.25; } #game .esito #poi { margin-top: .2rem; }
+  .giro .gr-azione { position: -webkit-sticky; position: sticky; bottom: 7px; min-height: 48px; margin-bottom: 7px; font-size: 1.1em; box-shadow: 0 3px 0 #a89800, 0 0 0 7px #fff; }
+  .giro .pesca .gr-azione { box-shadow: 0 0 0 7px #fff; }
+  .gr-carta { padding: 0 9px 3px; margin-bottom: 9px; } #game .gr-carta-testa { margin: 0 -9px 7px; padding: 4px 9px; } .giro .gr-carta h3 { font-size: 1.1em; }
+  /* Mentre si gioca la barra in basso lascia il posto al tabellone; il pulsante del 112 resta, più piccolo */
+  .giro-in-corso .bottom-nav, .giro-in-corso .back-to-top { display: none !important; }
+  .giro-in-corso .a11y-fab { left: auto !important; right: 78px !important; bottom: 14px !important; width: 48px; height: 48px; }
+  .giro-in-corso.has-bottomnav .sos-button, .giro-in-corso .sos-button { bottom: 8px; right: 8px; width: 62px; height: 62px; min-width: 0; padding: 0; } .giro-in-corso .sos-button .sos-label { font-size: 1.1rem; } .giro-in-corso .sos-button .sos-icon { font-size: .7rem; }
+  .gr-altri { margin-top: 84px; padding-bottom: 70px; } .gr-altri > .btn { max-width: calc(100% - 140px); } .gr-conferma .btn { display: block; width: calc(100% - 126px); padding: 6px; }
+  .gr-azioni, #attestato { padding: 0 116px 0 78px; }
+}
+
+/* Schermi bassi: dopo la risposta l'opzione né scelta né giusta lascia il posto all'esito e al pulsante */
+@media (max-height: 820px) { .esito .gr-risposta.spenta { display: none; } }
+/* Lavagna o portatile 1366×768: con la carta aperta la guida si stringe e resta tutta nella finestra */
+@media (min-width: 992px) and (max-height: 820px) {
+  .carta .gr-turno, .esito .gr-turno { padding: 6px 14px; margin-bottom: 9px; } .carta .gr-dado, .esito .gr-dado { width: 3.4em; height: 3.4em; } .carta .gr-turno .gr-mezzo, .esito .gr-turno .gr-mezzo { width: 3.6em; }
+  .gr-guida { padding-bottom: 12px; } .gr-carta { padding-bottom: 6px; margin-bottom: 9px; } #game .gr-carta-testa { padding: 4px 16px; margin-bottom: 8px; } .esito .gr-risposta { min-height: 48px; padding: 5px 12px; margin-bottom: 7px; }
+  .esito .gr-adesso { padding: 7px 12px; margin-bottom: 9px; } .giro .esito .gr-adesso h2 { font-size: 1.25em; margin-bottom: .1rem; } #game .esito .gr-adesso p { line-height: 1.32; } .giro .esito .gr-azione { min-height: 54px; }
+}
+
+/* Movimento ridotto e barra di accessibilità */
+@media (prefers-reduced-motion: reduce) { .gr-pedina { transition: none; } .gr-dado.rotola { animation: none; } }
+html.a11y-pause-anim .gr-pedina, html.a11y-pause-animations .gr-pedina { transition: none; }
+html.a11y-pause-anim .gr-dado.rotola, html.a11y-pause-animations .gr-dado.rotola { animation: none; }
+html.a11y-hide-images .giro .gr-mezzi, html.a11y-hide-images .giro .gr-fine-mezzo { display: none; }
+/* Contrasti della barra di accessibilità: fondo e testo cambiano insieme, su tutta la partita */
+html.a11y-contrast-high .giro { --cf: #fff; --ct: #000; }
+html.a11y-contrast-invert .giro { --cf: #000; --ct: #fff; }
+html.a11y-contrast-yellow-black .giro { --cf: #000; --ct: #ff0; }
+html.a11y-contrast-blue-cream .giro { --cf: #fdf6e3; --ct: #003a78; }
+html[class*="a11y-contrast-"] .giro main > .container.py-4, html[class*="a11y-contrast-"] .giro main .gr-guida, html[class*="a11y-contrast-"] .giro main .gr-turno, html[class*="a11y-contrast-"] .giro main .gr-adesso, html[class*="a11y-contrast-"] .giro main .gr-carta, html[class*="a11y-contrast-"] .giro main #game .gr-carta-testa, html[class*="a11y-contrast-"] .giro main .gr-giocatori li, html[class*="a11y-contrast-"] .giro main .gr-conferma, html[class*="a11y-contrast-"] .giro main .gr-sicuro, html[class*="a11y-contrast-"] .giro main .gr-simbolo, html[class*="a11y-contrast-"] .giro main .gr-scelta, html[class*="a11y-contrast-"] .giro main .gr-risposta, html[class*="a11y-contrast-"] .giro main .gr-risposta b, html[class*="a11y-contrast-"] .giro main .gr-tasto, html[class*="a11y-contrast-"] .giro main .gr-azione, html[class*="a11y-contrast-"] .giro main .btn, html[class*="a11y-contrast-"] .giro main .lim-pronto { background: var(--cf) !important; color: var(--ct) !important; border-color: var(--ct) !important; }
+html[class*="a11y-contrast-"] .giro main section h2, html[class*="a11y-contrast-"] .giro main section h3, html[class*="a11y-contrast-"] .giro main section p, html[class*="a11y-contrast-"] .giro main section li, html[class*="a11y-contrast-"] .giro main section strong, html[class*="a11y-contrast-"] .giro main section small, html[class*="a11y-contrast-"] .giro main section span, html[class*="a11y-contrast-"] .giro main section summary, html[class*="a11y-contrast-"] .giro main section a, html[class*="a11y-contrast-"] .giro main .lim-pronto p, html[class*="a11y-contrast-"] .giro main .lim-pronto a, html[class*="a11y-contrast-"] .giro main .lim-pronto strong { color: var(--ct) !important; }
+html[class*="a11y-contrast-"] .giro main .gr-carta-testa, html[class*="a11y-contrast-"] .giro main .gr-turno { border-bottom: 2px solid; }
+html[class*="a11y-contrast-"] .giro main .gr-simbolo, html[class*="a11y-contrast-"] .giro main .gr-risposta b { border: 2px solid; line-height: 1.5em; }
+@media (min-width: 560px) and (max-height: 520px) and (orientation: landscape) { html[class*="a11y-contrast-"] .giro main .gr-azione { box-shadow: 0 0 0 7px var(--cf) !important; } }
+html[class*="a11y-contrast-"] .giro main .vg-cop-fascia p { color: #fff !important; }
+@media (forced-colors: active) { .gr-turno, .gr-azione, .gr-carta-testa, .gr-simbolo, .gr-risposta b { border: 1px solid; } }
+@media print { .giro #game, .giro #end, .giro .vg-copertina, .giro .gr-scelte { display: none !important; } }

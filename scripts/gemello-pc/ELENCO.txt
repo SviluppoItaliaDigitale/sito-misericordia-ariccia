@@ -177,10 +177,10 @@ e2f978c657bab103  assets/css/giochi.css
 c9dfad2ee2d8796b  assets/js/attestato-inclusivo.js
 6f5fe8a01aab6bd6  assets/js/attestato.js
 573bcd81ec73d836  assets/js/audio-sintetico.js
-f27d4fea1b7fb87d  assets/js/coach.js
+8be546f3e4feddd7  assets/js/coach.js
 eeda2fb989f52a6b  assets/js/comune.js
 0f4d5ee610d91969  assets/js/oggetti3d.js
-13cb1e2b6c8ee64c  assets/js/progressione.js
+6c2ba6345a94085c  assets/js/progressione.js
 f2701fcddc5a260b  assets/js/scena3d.js
 bd8e0eeb070ac2e4  assets/js/suoni-gioco.js
 6c008c3804988032  assets/js/tts-bambini.js
@@ -225,7 +225,7 @@ fcb5c13664c8ed68  comune/app-shared/app-common.css
 e84b810cc757834a  comune/app-shared/site-chrome.js
 74b14aea2e419866  comune/css/a11y-toolbar.css
 e1cc9b112bc4a307  comune/css/custom.css
-e0317201e8628a22  comune/css/misericordia.css
+d00b0b3701083d48  comune/css/misericordia.css
 caafcccfb70fc724  comune/fonts/opendyslexic/OFL.txt
 a20d82c2a1a0a6ab  comune/fonts/opendyslexic/OpenDyslexic-Bold-Italic.woff2
 dd9fa9c7991113b0  comune/fonts/opendyslexic/OpenDyslexic-Bold.woff2
@@ -478,7 +478,7 @@ f3b37cc5beb0fdb0  primaria/caccia-al-rischio/img/scenarioclasse.svg
 4d14655e6f67bdc8  primaria/caccia-al-rischio/img/scenarioparco1.svg
 aa2fd15c95ddce9d  primaria/caccia-al-rischio/img/scenarioscuolabus.svg
 7805d3d91be2af95  primaria/caccia-al-rischio/index.html
-c52028f06381fc38  primaria/caccia-al-rischio/js/script.js
+91bc2a8984da5a59  primaria/caccia-al-rischio/js/script.js
 d672daabe7864374  primaria/chiamata-112/img/copertina.jpg
 8f6436d771656610  primaria/chiamata-112/index-script1.js
 fa4ee49fe7519072  primaria/chiamata-112/index.html
@@ -491,7 +491,14 @@ b2a7ede95c13642b  primaria/cruciverba/img/copertina.jpg
 d9853d5acb239cdf  primaria/cruciverba/index.html
 70c592645a638372  primaria/cruciverba/js/puzzles.js
 ca70da2bcb84c372  primaria/cruciverba/js/script.js
-4be9dd2fe9114fec  primaria/index.html
+618961c190a64d9e  primaria/giro-dell-emergenza/css/style.css
+a92aae16873a8cc3  primaria/giro-dell-emergenza/img/copertina.jpg
+a7c3d84b1c826dd9  primaria/giro-dell-emergenza/index.html
+2ff0a93b469c007c  primaria/giro-dell-emergenza/js/dati.js
+8e5f8ece2fdea471  primaria/giro-dell-emergenza/js/script.js
+e6e69fb90c0f7784  primaria/giro-dell-emergenza/stampa/giro-dell-emergenza-kit-a4.pdf
+da451a60ef3110d9  primaria/giro-dell-emergenza/stampa/giro-dell-emergenza-tabellone-a3.pdf
+a5e79bd6ace1910a  primaria/index.html
 dc71008e9cfc3d52  primaria/labirinto-evacuazione/img/copertina.jpg
 8155f4e613235997  primaria/labirinto-evacuazione/index-script1.js
 c5ae66ca62ad93c7  primaria/labirinto-evacuazione/index.html

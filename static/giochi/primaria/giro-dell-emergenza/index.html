@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Il giro dell'emergenza — Giochi · Misericordia di Ariccia</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/primaria/giro-dell-emergenza/">
+  <meta name="description" content="Gioco di percorso per 1-4 giocatori, dagli 8 anni: terremoto, alluvione, temporali, 112 e piano familiare in 24 carte. Sullo schermo o da stampare.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="css/style.css?v=20261231">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/primaria/giro-dell-emergenza/img/copertina.jpg)" class="mis-gioco vg giro" data-coach-game="giro-dell-emergenza">
+  <main id="main-content" tabindex="-1">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi della Sicurezza</a></li>
+            <li class="breadcrumb-item"><a href="../index.html">Scuola Primaria</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Il giro dell'emergenza</li>
+          </ol>
+        </nav>
+        <h1>Il giro dell'emergenza</h1>
+      </div>
+    </div>
+    <div class="container py-4">
+      <section id="intro" aria-label="Prima di giocare">
+        <div class="vg-copertina">
+          <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+          <div class="vg-cop-fascia">
+            <p class="vg-cop-titolo">Il giro dell'emergenza</p>
+            <p class="vg-cop-sotto">Tira il dado, pesca una carta, scegli che cosa fare. Vince chi arriva per primo al punto sicuro.</p>
+          </div>
+        </div>
+        <h2 id="quanti">Quanti siete?</h2>
+        <div class="gr-scelte" role="group" aria-labelledby="quanti">
+          <button type="button" class="gr-scelta" data-giocatori="1"><span class="gr-mezzi" aria-hidden="true"></span><strong>1 giocatore</strong><small>contro il numero di turni</small></button>
+          <button type="button" class="gr-scelta" data-giocatori="2"><span class="gr-mezzi" aria-hidden="true"></span><strong>2 giocatori</strong></button>
+          <button type="button" class="gr-scelta" data-giocatori="3"><span class="gr-mezzi" aria-hidden="true"></span><strong>3 giocatori</strong></button>
+          <button type="button" class="gr-scelta" data-giocatori="4"><span class="gr-mezzi" aria-hidden="true"></span><strong>4 giocatori</strong><small>o quattro squadre</small></button>
+        </div>
+        <div class="gr-due">
+          <div>
+            <h2>Come si gioca</h2>
+            <ol class="gr-regole" id="regole"></ol>
+            <p id="solitario"></p>
+          </div>
+          <div>
+            <h2>Si gioca anche su carta</h2>
+            <p>Il kit ha tabellone, regole, 24 carte, soluzioni e pedine. Il tabellone A3 è lo stesso disegno, più grande.</p>
+            <ul class="gr-stampe">
+              <li><a class="btn btn-primary" href="stampa/giro-dell-emergenza-kit-a4.pdf">Kit completo A4 (PDF, 0,7 MB)</a></li>
+              <li><a class="btn btn-outline-primary" href="stampa/giro-dell-emergenza-tabellone-a3.pdf">Tabellone A3 (PDF, 0,7 MB)</a></li>
+            </ul>
+            <div class="gr-sicuro" id="sicurezza"></div>
+          </div>
+        </div>
+        <details class="gr-fonti">
+          <summary>Le fonti delle carte</summary>
+          <ul id="fonti"></ul>
+        </details>
+        <p class="mt-3 gr-indietro"><a href="../index.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Torna ai giochi</a></p>
+      </section>
+
+      <section id="game" class="gr-gioco" aria-label="Partita" hidden>
+        <div id="guida" class="gr-guida" role="group" aria-label="Che cosa fare adesso">
+          <div class="gr-turno">
+            <span id="mezzo" class="gr-mezzo" aria-hidden="true"></span>
+            <p class="gr-chi"><strong id="turno"></strong><span id="dove"></span></p>
+            <svg id="dado" class="gr-dado" viewBox="0 0 100 100" role="presentation" aria-hidden="true"></svg>
+          </div>
+          <div id="adesso" class="gr-adesso">
+            <h2 id="cosa"></h2>
+            <p id="perche"></p>
+            <p id="poi"></p>
+          </div>
+          <div id="carta" class="gr-carta" role="group" tabindex="-1" aria-labelledby="carta-tipo carta-titolo carta-domanda cosa" hidden>
+            <p id="carta-tipo" class="gr-carta-testa"></p>
+            <h3 id="carta-titolo"></h3>
+            <p id="carta-domanda" class="gr-domanda"></p>
+            <div id="risposte" class="gr-risposte" role="group" aria-label="Risposte"></div>
+          </div>
+          <button type="button" id="azione" class="btn gr-azione">Tira il dado</button>
+        </div>
+        <div class="gr-tavolo">
+          <h2 class="gr-titolo">La strada fino al punto sicuro</h2>
+          <div id="vista" class="gr-vista" role="region" tabindex="0" aria-label="Tabellone. Con più e meno cambi lo zoom, con le frecce ti sposti."><!-- alternativa-al-trascinamento: scorrimento nativo col dito, frecce e «Centra pedina» --></div>
+          <div class="gr-zoom" role="group" aria-label="Zoom del tabellone">
+            <button type="button" id="meno" class="gr-tasto" aria-label="Riduci">−</button>
+            <span id="livello" class="gr-livello">100%</span>
+            <button type="button" id="piu" class="gr-tasto" aria-label="Ingrandisci">+</button>
+            <button type="button" id="intera" class="gr-tasto gr-largo">Vista intera</button>
+            <button type="button" id="centra" class="gr-tasto gr-largo">Centra pedina</button>
+          </div>
+        </div>
+        <div class="gr-altri">
+          <h2 class="visually-hidden">Giocatori</h2>
+          <ul id="giocatori" class="gr-giocatori"></ul>
+          <ul class="gr-legenda" id="legenda"></ul>
+          <button type="button" id="nuova" class="btn btn-outline-primary" aria-expanded="false" aria-controls="conferma">Ricomincia da capo</button>
+          <div id="conferma" class="gr-conferma" hidden>
+            <p>La partita in corso si perde. Vuoi ricominciare?</p>
+            <button type="button" id="nuova-si" class="btn btn-primary">Sì, ricomincia</button>
+            <button type="button" id="nuova-no" class="btn btn-outline-primary">No, continua</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="end" class="gr-fine" aria-label="Fine della partita" hidden>
+        <div id="fine-mezzo" class="gr-fine-mezzo" aria-hidden="true"></div>
+        <h2 id="fine-titolo" tabindex="-1"></h2>
+        <p id="fine-testo"></p>
+        <ol id="classifica" class="gr-classifica"></ol>
+        <p class="gr-azioni">
+          <button type="button" id="ancora" class="btn btn-primary">Nuova partita</button>
+          <button type="button" id="cambia" class="btn btn-outline-primary">Cambia giocatori</button>
+        </p>
+        <div id="attestato"></div>
+      </section>
+      <p id="annuncio" class="visually-hidden" role="status"></p>
+    </div>
+  </main>
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="/giochi/assets/js/audio-sintetico.js"></script>
+  <script src="/giochi/assets/js/progressione.js"></script>
+  <script src="/giochi/assets/js/attestato.js"></script>
+  <script src="/giochi/assets/js/comune.js"></script>
+  <script src="js/dati.js?v=20261231" defer></script>
+  <script src="js/script.js?v=20261231" defer></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>
