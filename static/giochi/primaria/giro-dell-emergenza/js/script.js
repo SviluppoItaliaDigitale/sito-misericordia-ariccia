@@ -336,17 +336,19 @@
     var m = p.carta.m, i = pesca(m), c = G[m][i], box = $('risposte');
     p.fase = 'carta';
     p.carta.c = c;
+    // A ogni pescata le risposte cambiano posto: ordine[0] è la risposta scritta accanto ad A, e così via.
+    p.carta.ordine = mescola(c.risposte.length);
     $('carta').className = 'gr-carta ' + m;
     $('carta').setAttribute('data-carta', m.charAt(0).toUpperCase() + (i + 1));
     $('carta-tipo').textContent = G.simboli[m][0] + ' ' + G.simboli[m][1];
     $('carta-titolo').textContent = c.titolo;
     $('carta-domanda').textContent = c.domanda;
     box.innerHTML = '';
-    c.risposte.forEach(function (r, k) {
+    p.carta.ordine.forEach(function (quale, k) {
       var b = crea('button', 'gr-risposta');
       b.type = 'button';
       b.appendChild(crea('b', '', 'ABC'.charAt(k)));
-      b.appendChild(crea('span', '', r));
+      b.appendChild(crea('span', '', c.risposte[quale]));
       b.addEventListener('click', function (e) { if (voluto(e)) rispondi(k); });
       box.appendChild(b);
     });
@@ -356,7 +358,7 @@
   }
   function rispondi(k) {
     if (p.fase !== 'carta') return;
-    var c = p.carta.c, m = G.mosse[p.carta.m], ok = k === c.giusta, x = p.g[p.t], b = $('risposte').children, i, arrivo, mossa, poi;
+    var c = p.carta.c, m = G.mosse[p.carta.m], giusta = p.carta.ordine.indexOf(c.giusta), ok = k === giusta, x = p.g[p.t], b = $('risposte').children, i, arrivo, mossa, poi;
     p.fase = 'esito';
     p.bene = ok;
     p.passi = ok ? m.giusta : m.sbagliata;
@@ -364,7 +366,7 @@
     if (ok) x.giuste++;
     for (i = 0; i < b.length; i++) {
       b[i].setAttribute('aria-disabled', 'true');
-      if (i === c.giusta) { b[i].classList.add('correct'); b[i].firstChild.textContent = '✓'; }
+      if (i === giusta) { b[i].classList.add('correct'); b[i].firstChild.textContent = '✓'; }
       else if (i === k) { b[i].classList.add('wrong'); b[i].firstChild.textContent = '✗'; }
       else b[i].classList.add('spenta');
     }
@@ -373,7 +375,7 @@
     if (arrivo === 36) poi = 'Raggiungi il punto sicuro, alla casella 36!';
     else poi = (p.passi ? 'Il mezzo va alla casella ' + arrivo + '. ' : 'Non perdi il prossimo turno. ') + dopo();
     if (window.AudioSintetico) { if (ok) window.AudioSintetico.dingPositivo(); else window.AudioSintetico.tonoNeutro(); }
-    guida(ok ? 'Giusto: ' + mossa + '!' : 'Non proprio: ' + mossa, (ok ? '' : 'La risposta giusta è ' + 'ABC'.charAt(c.giusta) + '. ') + c.spiegazione,
+    guida(ok ? 'Giusto: ' + mossa + '!' : 'Non proprio: ' + mossa, (ok ? '' : 'La risposta giusta è ' + 'ABC'.charAt(giusta) + '. ') + c.spiegazione,
       arrivo === 36 ? 'Concludi la partita' : p.g.length > 1 ? 'Passa il turno' : 'Continua', poi);
     fuoco($('azione'));
     inVista($('adesso'), $('azione'));
