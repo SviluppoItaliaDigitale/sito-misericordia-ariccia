@@ -24,6 +24,8 @@ server.listen(0, '127.0.0.1', async () => {
     const via = pg.locator('main button:visible:not([class*="coach"]):not([class*="tts"]), main a.btn:visible').filter({ hasText: /^\s*(▶\s*)?(inizia|gioca|comincia|via|avvia|entra)/i }).first();
     if (!/^(infanzia|primaria|ragazzi|..\/abili-a-proteggere)$/.test(p) && await via.count()) { await via.click({ timeout: 30000 }).catch((x) => e.add('non si avvia: ' + x.message.split('\n')[0])); await pg.waitForTimeout(900); }
     const oltre = await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (oltre > 1) e.add('pagina più larga dello schermo di ' + oltre + ' px');
+    /* le domande escono a caso: si prova sempre la parola più lunga del quiz, che sul telefono usciva dallo schermo (31/12/2026) */
+    const parola = await pg.evaluate(() => { const q = document.getElementById('question'); if (!q || !q.offsetWidth) return 0; const t = q.innerHTML; q.textContent = 'Codici colore (verde/giallo/arancione/rosso): chi li stabilisce?'; const o = document.documentElement.scrollWidth - innerWidth; q.innerHTML = t; return o; }); if (parola > 1) e.add('con una parola lunga la domanda esce dallo schermo di ' + parola + ' px');
     if (process.env.FOTO) await pg.screenshot({ path: path.join(process.env.FOTO, p.replace(/\W+/g, '_') + '-' + largo + '.png') });
     if (e.size) { guasti++; console.log(`::error::/giochi/${p}/ a ${largo} px: ${[...e].slice(0, 4).join(' | ')}`); } await c.close();
   };
