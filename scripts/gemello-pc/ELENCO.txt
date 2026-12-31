@@ -225,7 +225,7 @@ fcb5c13664c8ed68  comune/app-shared/app-common.css
 e84b810cc757834a  comune/app-shared/site-chrome.js
 74b14aea2e419866  comune/css/a11y-toolbar.css
 e1cc9b112bc4a307  comune/css/custom.css
-d00b0b3701083d48  comune/css/misericordia.css
+5a49b47f61877a80  comune/css/misericordia.css
 caafcccfb70fc724  comune/fonts/opendyslexic/OFL.txt
 a20d82c2a1a0a6ab  comune/fonts/opendyslexic/OpenDyslexic-Bold-Italic.woff2
 dd9fa9c7991113b0  comune/fonts/opendyslexic/OpenDyslexic-Bold.woff2
