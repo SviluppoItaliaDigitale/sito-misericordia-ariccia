@@ -31,14 +31,6 @@ body.mis-gioco { background: #00203f; min-height: 100vh; }
 .mis-gioco #gioco-barra .gioco-barra-titolo { display: flex; align-items: center; font-size: 1.15rem; font-weight: 800; }
 .mis-gioco #gioco-barra .gioco-barra-titolo i { width: 46px; height: 40px; flex: none; margin-right: .7rem; background: #fff url("/img/loghi/mise-triangolo-128.png") center / 36px auto no-repeat; border-radius: 8px; }
 .mis-gioco #gioco-barra .gioco-barra-titolo i::before { content: none; }
-/* Sul telefono i nomi lunghi andavano tagliati («Il giro de»): qui vanno su due righe, senza lo stemma,
-   che resta nella testata della pagina (31/12/2026). Sotto i 340 px il nome non entra: lo dice il titolo della pagina. */
-@media (max-width: 575.98px) {
-  .mis-gioco #gioco-barra .gioco-barra-titolo { white-space: normal; font-size: .9rem; line-height: 1.15; }
-  .mis-gioco #gioco-barra .gioco-barra-titolo i { display: none; }
-}
-@media (max-width: 380px) { .mis-gioco #gioco-barra .gioco-barra-titolo { font-size: .75rem; } }
-@media (max-width: 340px) { .mis-gioco #gioco-barra .gioco-barra-titolo { display: none; } }
 #gioco-comandi { align-items: center; }
 #gioco-comandi > .mis-consigli { margin: 0 0 0 .5rem; min-height: 44px; }
 .mis-gioco main > .container { position: relative; max-width: 1180px; margin-top: 28px; margin-bottom: 40px; padding: 26px 30px 34px !important; background: #fff; border-radius: 24px; box-shadow: 0 30px 70px rgba(0,10,30,.55); }
