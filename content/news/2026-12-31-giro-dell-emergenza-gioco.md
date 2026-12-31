@@ -7,6 +7,8 @@ slug: "giro-dell-emergenza-gioco"
 description: "Dado, 36 caselle e 24 carte per imparare che cosa fare in un'emergenza. Da 1 a 4 giocatori, in famiglia o in classe, sullo schermo o da stampare."
 immagine: "/img/news/2026-12-31-giro-dell-emergenza-grafica.jpg"
 social_alt: "Grafica della Misericordia di Ariccia: il tabellone illustrato di un gioco, con le caselle lungo una strada a spirale, un dado e quattro mezzi usati come pedine. Scritta: «Tira il dado: impara a proteggerti. 36 caselle, 24 carte, da 1 a 4 giocatori. Sullo schermo o da stampare. Gratis»."
+social_video: "/video/giro-dell-emergenza.mp4"
+social_video_copertina: 33
 social_testo: |-
   🎲 Il giro dell'emergenza: un gioco per imparare insieme
 
@@ -17,6 +19,8 @@ social_testo: |-
   Si può anche stampare: tabellone, carte, pedine e regole.
 
   Gratis, senza registrazione: misericordia-ariccia.it/giochi
+
+  Video di Alessandro Cuollo, voce sintetica.
 
   #MisericordiaDiAriccia #Ariccia #Prevenzione #EducazioneCivica
 italianoSemplice: |
@@ -40,6 +44,8 @@ italianoSemplice: |
 ![Grafica della Misericordia di Ariccia: il tabellone illustrato di un gioco, con le caselle lungo una strada a spirale, un dado e quattro mezzi usati come pedine. Scritta: «Tira il dado: impara a proteggerti».](/img/news/2026-12-31-giro-dell-emergenza-grafica.jpg)
 
 L'acqua entra in casa: scendi in cantina o sali ai piani alti? In **[Il giro dell'emergenza](/giochi/primaria/giro-dell-emergenza/)** tiri il dado, muovi un mezzo di soccorso lungo il percorso e peschi carte come questa. Scegli una risposta e scopri perché è giusta o sbagliata. Vince chi arriva per primo al punto sicuro.
+
+{{< video src="video/giro-dell-emergenza.mp4" poster="img/video/giro-dell-emergenza.jpg" verticale="si" titolo="Il giro dell'emergenza: il gioco in 35 secondi" descrizione="Una famiglia gioca a Il giro dell'emergenza: si tira il dado, si muove la pedina, si pescano le carte Imprevisti e Probabilità. Online o da stampare." durata="PT35S" data="2026-12-31" didascalia="Il gioco in 35 secondi, con voce narrante e sottotitoli." >}}
 
 ## Trentasei caselle, ventiquattro carte
 
