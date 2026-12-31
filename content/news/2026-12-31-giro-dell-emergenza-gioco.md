@@ -18,7 +18,8 @@ social_testo: |-
 
   Si può anche stampare: tabellone, carte, pedine e regole.
 
-  Gratis, senza registrazione: misericordia-ariccia.it/giochi
+  Gratis, senza registrazione. Gioca qui: https://www.misericordia-ariccia.it/giochi/primaria/giro-dell-emergenza/
+  Da Instagram: sul nostro sito apri Giochi e poi Scuola primaria.
 
   Video di Alessandro Cuollo, voce sintetica.
 
