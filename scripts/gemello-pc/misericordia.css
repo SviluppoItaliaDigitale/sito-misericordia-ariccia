@@ -93,6 +93,8 @@ body.mis-vetrina { background: #00203f; }
 .mis-vetrina .mis-piede { background: #002B5C; }
 @media (max-width: 767.98px) {
   .mis-gioco main > .container { margin-top: 0; border-radius: 0; padding: 0 14px 28px !important; }
+  /* sul telefono il titolo sale fino a due terzi della copertina: il velo lo segue, anche sulle copertine chiare */
+  .mis-gioco .vg-copertina::after { background: linear-gradient(to top, rgba(0,22,52,.96) 0, rgba(0,22,52,.88) 50%, rgba(0,22,52,.74) 72%, rgba(0,22,52,0) 94%); }
   .mis-gioco .vg-copertina { margin-bottom: 20px; min-height: calc(100vh - 122px); min-height: calc(100svh - 122px); }
   .mis-gioco .vg-copertina.vg-bassa { min-height: 190px; }
   .mis-gioco .vg-bassa .vg-cop-fascia { padding-bottom: 18px; }
@@ -101,6 +103,7 @@ body.mis-vetrina { background: #00203f; }
   .mis-gioco .vg-cop-fascia .btn.vg-cop-btn, .mis-gioco .vg-cop-fascia .vg-cop-btn { width: 100%; max-width: none; min-height: 64px; margin-top: 1rem; font-size: 1.2rem; }
   .mis-vetrina .app-page-hero { min-height: 58vh; padding-bottom: 34px; }
 }
+@media (max-height: 480px) { .mis-gioco .vg-copertina::after { background: linear-gradient(to top, rgba(0,22,52,.94) 0, rgba(0,22,52,.76) 100%); } }
 @media (prefers-reduced-motion: reduce) { .mis-gioco .vg-cop-img, .mis-gioco .vg-cop-fascia { animation: none; } .mis-vetrina .gioco-card, .mis-vetrina .mis-scheda-img img, .mis-primo { transition: none; } }
 html.a11y-pause-anim .vg-cop-img, html.a11y-pause-anim .vg-cop-fascia, html.a11y-pause-animations .vg-cop-img, html.a11y-pause-animations .vg-cop-fascia { animation: none; }
 html.a11y-hide-images .mis-gioco::before { background: #00203f; }
