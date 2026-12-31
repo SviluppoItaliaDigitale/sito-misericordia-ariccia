@@ -44,8 +44,6 @@ body.mis-gioco { background: #00203f; min-height: 100vh; }
 /* Copertina */
 .mis-gioco .vg-copertina { position: relative; width: 100vw; margin: 0 0 30px calc(50% - 50vw); border-radius: 0; background: #00203f; display: flex; align-items: flex-end; min-height: calc(100vh - 62px); min-height: calc(100svh - 62px); overflow: hidden; text-align: left; }
 .mis-gioco main > .container { overflow: visible; }
-/* il carattere è più largo dell'originale: un blocco senza spazi («verde/giallo/arancione/rosso») va a capo e non esce dallo schermo del telefono */
-.mis-gioco main { overflow-wrap: break-word; }
 .mis-gioco .vg-copertina.vg-bassa { min-height: 250px; }
 .mis-gioco .vg-cop-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: center 45%; animation: mis-entra 9s cubic-bezier(.2,.7,.2,1) both; }
 .mis-gioco .vg-copertina::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(to top, rgba(0,22,52,.96) 0, rgba(0,22,52,.86) 28%, rgba(0,22,52,.28) 58%, rgba(0,22,52,0) 78%); }
