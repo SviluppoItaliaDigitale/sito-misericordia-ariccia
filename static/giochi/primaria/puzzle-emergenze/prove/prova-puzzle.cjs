@@ -155,7 +155,8 @@ const ok = (c, m) => { fatti++; if (!c) { falliti++; console.log('NO  ' + m); } 
 
     async tastiera() {
       const p = await apri(); await p.focus('.pz-livello[data-livello="16"]'); await p.keyboard.press('Enter'); await p.focus('#scegli');
-      for (let i = 0; i < 40 && await p.evaluate(() => document.activeElement.id) !== 'inizia'; i++) await p.keyboard.press('Tab');
+      const passi = await p.evaluate(() => document.querySelectorAll('button, a[href], input, summary').length);
+      for (let i = 0; i < passi && await p.evaluate(() => document.activeElement.id) !== 'inizia'; i++) await p.keyboard.press('Tab');
       await p.keyboard.press('Enter'); await pronta(p);
       ok(await p.evaluate(() => document.activeElement.classList.contains('pz-pezzo')), 'tastiera: si parte dal primo pezzo');
       // Bordo del punto attivo: c'è da tastiera; con il mouse resta il bordo del pezzo scelto. Una regola «:focus» semplice serve ai browser vecchi delle LIM.

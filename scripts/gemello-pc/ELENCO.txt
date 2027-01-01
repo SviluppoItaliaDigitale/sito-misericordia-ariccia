@@ -601,7 +601,7 @@ f6d6739322787f97  primaria/puzzle-emergenze/ente/scene/trasporto.svg
 d662953b91cae9a9  primaria/puzzle-emergenze/img/copertina.jpg
 7a5f03bb329e78c8  primaria/puzzle-emergenze/index.html
 07d0f3e079afbe75  primaria/puzzle-emergenze/js/motore.js
-d0a973e27b67661a  primaria/puzzle-emergenze/prove/prova-puzzle.cjs
+4313a702dae8448f  primaria/puzzle-emergenze/prove/prova-puzzle.cjs
 90edf66c2ed5770e  primaria/puzzle-scenari/img/copertina.jpg
 6f0933470792893b  primaria/puzzle-scenari/index-script1.js
 7127f631d6f10782  primaria/puzzle-scenari/index.html
