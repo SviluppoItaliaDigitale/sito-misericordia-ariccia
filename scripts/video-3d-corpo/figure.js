@@ -36,7 +36,8 @@ window.FIGURE = (function () {
     /* o: { zona, titolo, voci: [[testo, istante]], inizio, fine, nota: [testo, istante], colore } */
     elenco(K, c, t, o) { const a = K.fin(t, o.inizio, o.fine, 0.45, 0.4); if (a <= 0.001) return; const V = K.VERT, col = o.colore || G, r = o.passo || (V ? 70 : 82), h = 88 + o.voci.length * r + (o.nota ? 62 : 0), Q = Object.assign(V ? { x: 110, y: 1190 - h, w: 830 } : { x: 1230, y: 480 - h / 2, w: 590 }, o.zona || {});
       c.save(); c.globalAlpha = a; K.pannello(c, Q.x, Q.y, Q.w, h, col); K.testo(c, o.titolo, Q.x + 34, Q.y + 56, K.entra(c, o.titolo, 34, 800, Q.w - 68), 800, col);
-      o.voci.forEach(([s, t0], i) => { const b = K.morb((t - t0 + 0.1) / 0.4); c.globalAlpha = a * b; const y = Q.y + 82 + i * r + 46 + (1 - b) * 14; c.fillStyle = col; c.beginPath(); c.arc(Q.x + 50, y - 12, 9, 0, 7); c.fill(); K.testo(c, s, Q.x + 80, y, K.entra(c, s, 37, 700, Q.w - 116), 700, B); });
+      const cv = Math.min(...o.voci.map(([s]) => K.entra(c, s, 37, 700, Q.w - 116)));   // stesso corpo per tutte le voci
+      o.voci.forEach(([s, t0], i) => { const b = K.morb((t - t0 + 0.1) / 0.4); c.globalAlpha = a * b; const y = Q.y + 82 + i * r + 46 + (1 - b) * 14; c.fillStyle = col; c.beginPath(); c.arc(Q.x + 50, y - 12, 9, 0, 7); c.fill(); K.testo(c, s, Q.x + 80, y, cv, 700, B); });
       if (o.nota) { c.globalAlpha = a * K.morb((t - o.nota[1]) / 0.4); K.testo(c, o.nota[0], Q.x + 34, Q.y + 122 + o.voci.length * r, K.entra(c, o.nota[0], 31, 700, Q.w - 68), 700, col); } c.restore(); }
   };
 })();

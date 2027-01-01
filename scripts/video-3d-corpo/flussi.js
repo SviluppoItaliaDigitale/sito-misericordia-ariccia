@@ -13,15 +13,15 @@ window.FLUSSI = (function () {
     const { THREE, A, v3, clamp, mix, hash, dentro } = K, PASSO = o.passo || 0.022, r0 = o.raggio || 0.0042;
     const VIE = A.percorsi.filter(p => p.tipo === 'arterie' || p.tipo === 'vene').map(p => ({ tipo: p.tipo, zona: ZONE[p.nome], lung: p.lung, n: Math.round(p.lung / PASSO), punti: p.punti.map(v3) }));
     const crea = (tipo, col, em) => { const n = VIE.filter(v => v.tipo === tipo).reduce((s, v) => s + v.n, 0), m = new THREE.MeshStandardMaterial({ color: col, emissive: em, emissiveIntensity: 0.55, transparent: true, depthWrite: false });
-      const im = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), m, n); im.frustumCulled = false; im.renderOrder = 7; dentro.add(im); return { im, m }; };
+      const im = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), m, n); im.frustumCulled = false; im.renderOrder = 7; dentro.add(im); return { im, m, f: K.sfuma(im) }; };
     const AR = crea('arterie', 0xff5a4a, 0xd02018), VE = crea('vene', 0x7fa4ff, 0x2450d0), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _v = new THREE.Vector3();
     /* f: spazio percorso in metri; pesi 0-1 per zona: quante particelle si vedono; coda: fino a dove arrivano (0-1 del percorso) */
     return { aggiorna(f, pesi, vis = 1, dim = 1) {
       for (const [tipo, G] of [['arterie', AR], ['vene', VE]]) { G.im.visible = vis > 0.01; G.m.opacity = 0.95 * vis; if (!G.im.visible) continue; let k = 0;
         VIE.forEach((v, b) => { if (v.tipo !== tipo) return; const w = pesi[v.zona] == null ? 1 : pesi[v.zona], m = v.punti.length - 1;
           for (let i = 0; i < v.n; i++) { const c = b * 131 + i, uu = (((i + 0.7 * hash(c * 1.7)) / v.n + f / v.lung) % 1 + 1) % 1, u = tipo === 'vene' ? 1 - uu : uu, x = u * m, j = Math.min(m - 1, Math.floor(x)), vivo = clamp((w - hash(c * 3.3)) / 0.06 + 0.5);
-            _v.copy(v.punti[j]).lerp(v.punti[j + 1], x - j); _s.setScalar(Math.max(1e-7, r0 * dim * vivo * clamp(uu / 0.05) * clamp((1 - uu) / 0.05) * (tipo === 'vene' ? 0.9 : mix(1, 0.72, u)))); _m.compose(_v, _q, _s); G.im.setMatrixAt(k++, _m); } });
-        G.im.instanceMatrix.needsUpdate = true; } } };
+            _v.copy(v.punti[j]).lerp(v.punti[j + 1], x - j); _s.setScalar(Math.max(1e-7, r0 * dim * (tipo === 'vene' ? 0.9 : mix(1, 0.72, u)))); _m.compose(_v, _q, _s); G.f(k, vivo * clamp(uu / 0.05) * clamp((1 - uu) / 0.05)); G.im.setMatrixAt(k++, _m); } });
+        G.f.fine(); G.im.instanceMatrix.needsUpdate = true; } } };
   }
   /* tratto di vaso lungo l'asse x, aperto verso chi guarda; unità: raggio interno normale = 1 */
   function vaso(K, gruppo, o = {}) {
@@ -35,22 +35,22 @@ window.FLUSSI = (function () {
     const arco = [-1, 1].map(s => { const me = new THREE.Mesh(new THREE.RingGeometry(1, 1 + sm, 48, 1, 0, Math.PI), mat.taglio); me.rotation.set(Math.PI / 2, 0, 0); me.rotation.order = 'YXZ'; me.rotation.y = Math.PI / 2; me.position.x = s * L; me.renderOrder = 3; g.add(me); return me; });
     { const p = arco.map(a => a.geometry.attributes.position); arco.forEach((a, k) => { a.rotation.set(0, 0, 0); for (let i = 0; i < p[k].count; i++) { const c = p[k].getX(i), s = p[k].getY(i); p[k].setXYZ(i, 0, c, -s); } a.geometry.computeVertexNormals(); }); }
     const disco = new THREE.SphereGeometry(1, 24, 14); { const p = disco.attributes.position; for (let i = 0; i < p.count; i++) { const r = Math.hypot(p.getX(i), p.getZ(i)); p.setY(i, p.getY(i) * (0.24 + 0.34 * r * r)); } disco.computeVertexNormals(); }
-    const R = new THREE.InstancedMesh(disco, mat.rossi, N), D = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 9), mat.goccia, NG); for (const x of [R, D]) { x.frustumCulled = false; x.renderOrder = 5; g.add(x); }
+    const R = new THREE.InstancedMesh(disco, mat.rossi, N), D = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 9), mat.goccia, NG); for (const x of [R, D]) { x.frustumCulled = false; x.renderOrder = 5; g.add(x); } const fR = K.sfuma(R), fD = K.sfuma(D);
     const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _v = new THREE.Vector3(), LC = L + 0.35;
     /* f: spazio percorso dal sangue; cal: calibro (1 = normale); pieno: quota di globuli; esce: quota di liquido che passa la parete */
     return { g, mat, L, aggiorna({ t, f, cal = 1, pieno = 1, esce = 0, vis = 1 }) {
       g.visible = vis > 0.01; if (!g.visible) return; for (const m of Object.values(mat)) { m.opacity = vis; m.depthWrite = vis > 0.6; }
       int.scale.set(1, cal, cal); est.scale.set(1, (cal + sm) / (1 + sm), (cal + sm) / (1 + sm)); bordi.forEach((b, i) => { b.position.y = (i ? -1 : 1) * (cal + sm / 2); }); arco.forEach(a => a.scale.set(1, (cal + sm / 2) / (1 + sm / 2), (cal + sm / 2) / (1 + sm / 2)));
       for (let i = 0; i < N; i++) { const x = ((h(i, 1) * 2 * LC + f * (0.85 + 0.3 * h(i, 2))) % (2 * LC) + 2 * LC) % (2 * LC) - LC, r = 0.72 * Math.sqrt(h(i, 3)) * cal, a = Math.PI * h(i, 4), q = clamp((pieno - h(i, 6)) / 0.08 + 0.5) * clamp((LC - Math.abs(x)) / 0.3);
-        _e.set(1.1 + t * 0.5 + i, i, 0.4 * Math.sin(t + i)); _q.setFromEuler(_e); _s.setScalar(Math.max(1e-6, 0.23 * q)); _v.set(x, r * Math.cos(a), -r * Math.sin(a) - 0.1); _m.compose(_v, _q, _s); R.setMatrixAt(i, _m); } R.instanceMatrix.needsUpdate = true;
-      for (let i = 0; i < NG; i++) { const ph = (t / (2.6 + h(i, 11)) + h(i, 12)) % 1, s = i % 2 ? -1 : 1, x = (h(i, 13) * 2 - 1) * (L - 0.25), y = s * (cal * 0.75 + ph * (0.35 + sm + 0.55)), q = clamp((esce - h(i, 14) * 0.9) / 0.1) * clamp(ph / 0.15) * clamp((1 - ph) / 0.3); _q.identity(); _s.setScalar(Math.max(1e-6, 0.085 * q)); _v.set(x + 0.1 * Math.sin(5 * ph + i), y, 0.08); _m.compose(_v, _q, _s); D.setMatrixAt(i, _m); } D.instanceMatrix.needsUpdate = true; } };
+        _e.set(1.1 + t * 0.5 + i, i, 0.4 * Math.sin(t + i)); _q.setFromEuler(_e); _s.setScalar(0.23); fR(i, q); _v.set(x, r * Math.cos(a), -r * Math.sin(a) - 0.1); _m.compose(_v, _q, _s); R.setMatrixAt(i, _m); } fR.fine(); R.instanceMatrix.needsUpdate = true;
+      for (let i = 0; i < NG; i++) { const ph = (t / (2.6 + h(i, 11)) + h(i, 12)) % 1, s = i % 2 ? -1 : 1, x = (h(i, 13) * 2 - 1) * (L - 0.25), y = s * (cal * 0.75 + ph * (0.35 + sm + 0.55)), q = clamp((esce - h(i, 14) * 0.9) / 0.1) * clamp(ph / 0.15) * clamp((1 - ph) / 0.3); _q.identity(); _s.setScalar(0.085); fD(i, q); _v.set(x + 0.1 * Math.sin(5 * ph + i), y, 0.08); _m.compose(_v, _q, _s); D.setMatrixAt(i, _m); } fD.fine(); D.instanceMatrix.needsUpdate = true; } };
   }
   /* tubo lungo una curva, con raggio che cambia nel tempo: T = FLUSSI.tubo(K, gruppo, curva, materiale, n, k); T.raggio(u => r) */
   function tubo(K, g, cur, m, n = 90, k = 16, ordine = 3) { const { THREE } = K, G = new THREE.TubeGeometry(cur, n, 1, k), p = G.attributes.position, C = [], N = new Float32Array(p.count * 3), c = new THREE.Vector3(); for (let a = 0; a <= n; a++) { cur.getPointAt(a / n, c); C.push(c.clone()); for (let b = 0; b <= k; b++) { const q = a * (k + 1) + b; N[3 * q] = p.getX(q) - c.x; N[3 * q + 1] = p.getY(q) - c.y; N[3 * q + 2] = p.getZ(q) - c.z; } }
     const me = new THREE.Mesh(G, m); me.frustumCulled = false; me.renderOrder = ordine; g.add(me); return { me, raggio(f) { for (let a = 0; a <= n; a++) { const r = typeof f === 'function' ? f(a / n) : f; for (let b = 0; b <= k; b++) { const q = a * (k + 1) + b; p.setXYZ(q, C[a].x + N[3 * q] * r, C[a].y + N[3 * q + 1] * r, C[a].z + N[3 * q + 2] * r); } } p.needsUpdate = true; } }; }
-  /* gruppo di oggetti uguali da posare uno per uno: I = FLUSSI.tanti(K, gruppo, geometria, materiale, n); I.metti(i, pos, scala, rot); I.fine() */
-  function tanti(K, g, geo, m, n, ordine = 5) { const { THREE } = K, im = new THREE.InstancedMesh(geo, m, n), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(); im.frustumCulled = false; im.renderOrder = ordine; g.add(im);
-    return { im, m, metti(i, p, s, r) { if (r) { _e.set(...r); _q.setFromEuler(_e); } else _q.identity(); _s.setScalar(Math.max(1e-6, s)); _m.compose(p, _q, _s); im.setMatrixAt(i, _m); }, fine() { im.instanceMatrix.needsUpdate = true; } }; }
+  /* gruppo di oggetti uguali da posare uno per uno: I = FLUSSI.tanti(K, gruppo, geometria, materiale, n); I.metti(i, pos, scala, rot, opacità); I.fine() */
+  function tanti(K, g, geo, m, n, ordine = 5) { const { THREE } = K, im = new THREE.InstancedMesh(geo, m, n), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(); im.frustumCulled = false; im.renderOrder = ordine; g.add(im); const f = K.sfuma(im);
+    return { im, m, metti(i, p, s, r, a = 1) { f(i, a); if (r) { _e.set(...r); _q.setFromEuler(_e); } else _q.identity(); _s.setScalar(Math.max(1e-6, s)); _m.compose(p, _q, _s); im.setMatrixAt(i, _m); }, fine() { f.fine(); im.instanceMatrix.needsUpdate = true; } }; }
   const globulo = K => { const d = new K.THREE.SphereGeometry(1, 24, 14), p = d.attributes.position; for (let i = 0; i < p.count; i++) { const r = Math.hypot(p.getX(i), p.getZ(i)); p.setY(i, p.getY(i) * (0.24 + 0.34 * r * r)); } d.computeVertexNormals(); return d; };
   /* corpo «di vetro» comune alle puntate: lon 0-1 presenza, int 0 = busto, 1 = figura intera, o.fase battito, o.forza, o.coste */
   function corpo(K, T, t, lon, int, o = {}) { const { opacita: q, PARTI } = K; T.aspetto(t, { tor: 0.45 * (1 - int), fuori: 1, lon, fase: o.fase == null ? null : o.fase, forza: o.forza == null ? 1 : o.forza }); T.aria(0, 0, 0.001); PARTI.pelle.visible = lon > 0.01;

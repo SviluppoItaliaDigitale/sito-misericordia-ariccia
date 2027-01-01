@@ -14,6 +14,8 @@
   #stage { position: absolute; left: 0; top: 0; overflow: hidden; background: #061633; }
   #stage canvas { position: absolute; left: 0; top: 0; display: block; }
   #imp-sub { text-wrap: balance; } /* righe pareggiate: mai una parola sola a capo */
+  /* sottotitoli delle etichette: minuscolo e più grandi (il modello li vuole piccoli e maiuscoli) */
+  [data-scatola] > div:nth-child(2) { text-transform: none !important; letter-spacing: 0 !important; font-size: 26px !important; font-weight: 600 !important; }
   #fondo { z-index: 0; } #livello-scena { z-index: 2; } #sopra { z-index: 20; } #cornice { z-index: 60; }
 </style>
 </head>

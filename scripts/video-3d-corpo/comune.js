@@ -81,6 +81,18 @@ window.CORPO = function (cfg) {
     mat.customProgramCacheKey = () => JSON.stringify([o.olo, o.vetro, o.lobo, o.vertice, !!o.acceso, o.tinta]);
     return mat;
   }
+  /* dissolvenza per particella: f = K.sfuma(mesh); f(i, a) con a 0-1; f.fine(). La misura resta costante, cambia solo
+     l'opacità (giro 1 della puntata 2). L'attributo dice quanto è SPENTA: chi non lo imposta resta pieno */
+  function sfuma(im) {
+    const n = im.instanceMatrix.count, at = new THREE.InstancedBufferAttribute(new Float32Array(n), 1); at.setUsage(THREE.DynamicDrawUsage);
+    im.geometry = im.geometry.clone(); im.geometry.setAttribute('aSpento', at);
+    const m = im.material; if (!m.userData.sfuma) { m.userData.sfuma = true; const prima = m.onBeforeCompile, chiave = m.customProgramCacheKey.bind(m);
+      m.onBeforeCompile = (sh, r) => { if (prima) prima.call(m, sh, r);
+        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aSpento; varying float vSpento;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvSpento = aSpento;');
+        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vSpento;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.a *= 1.0 - vSpento; if (diffuseColor.a < 0.02) discard;'); };
+      m.customProgramCacheKey = () => chiave() + '|sfuma'; }
+    const f = (i, a) => { at.array[i] = 1 - clamp(a); }; f.fine = () => { at.needsUpdate = true; }; return f;
+  }
   const PARTI = {};
   const std = (colore, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: colore, roughness: 0.55, metalness: 0, side: THREE.DoubleSide, transparent: true }, o));
   function parte(nome, mat, gruppo = dentro) { const g = A.gruppi[nome]; if (!g) { problemi.push({ tipo: 'anatomia', dettagli: 'manca il gruppo ' + nome }); return null; }
@@ -205,5 +217,5 @@ window.CORPO = function (cfg) {
       render(0); window.CORNICE_ESITO = window.corniceSovrapposta(telaCornice, fondo); window.__ready = true; });
   }
   return { THREE, A, P, FRASI, KIT, clamp, mix, morb, liscia, fin, v3, S, F, TP, TOTAL, VOCE, VERT, W, H, L, U, scena, dentro, camera, geometria, prepara, std, parte, PARTI,
-           opacita, riempi, telecamera, proietta, testo, entra, rett, pannello, azione, chiusura, simboli, avvia, miscele, problemi, hash: M3.hash, renderer: vicino, distanza: () => camDist };
+           opacita, riempi, telecamera, proietta, testo, entra, rett, pannello, azione, chiusura, simboli, avvia, miscele, sfuma, problemi, hash: M3.hash, renderer: vicino, distanza: () => camDist };
 };

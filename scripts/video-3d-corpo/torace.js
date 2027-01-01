@@ -51,12 +51,12 @@ window.TORACE = (function () {
     /* aria nei bronchi veri */
     const RAMI = A.bronchi.map(b => ({ lato: b.lato, nome: b.nome, lung: b.lung + 0.016, punti: [[0, 1.412, 0.106], [0, 1.410, 0.106], [0, 1.408, 0.106], [0, 1.405, 0.106]].concat(b.punti).map(v3), raggio: [0.005, 0.005, 0.005, 0.006].concat(b.raggio) })), PER = 26;
     const matAria = new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x49c8ff, emissiveIntensity: 0.9, transparent: true, depthWrite: false });
-    const im = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 9), matAria, RAMI.length * PER); im.frustumCulled = false; im.renderOrder = 7; dentro.add(im);
+    const im = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 9), matAria, RAMI.length * PER); im.frustumCulled = false; im.renderOrder = 7; dentro.add(im); const fA = K.sfuma(im);
     const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _v = new THREE.Vector3();
     function aria(R, vis, dim, corsa = 0.33) { im.visible = vis > 0.01; matAria.opacity = 0.9 * vis; if (!im.visible) return; let k = 0;
       for (let b = 0; b < RAMI.length; b++) { const r = RAMI[b], m = r.punti.length - 1; for (let i = 0; i < PER; i++) { const s = b * 97 + i, u = (((i + hash(s * 1.3)) / PER + R * corsa / r.lung) % 1 + 1) % 1, x = u * m, j = Math.min(m - 1, Math.floor(x)), f = x - j;
         _v.copy(r.punti[j]).lerp(r.punti[j + 1], f); const ra = mix(r.raggio[j], r.raggio[j + 1], f) * 0.62 * Math.sqrt(hash(s * 3.1)), an = hash(s * 5.7) * 6.283; _v.x += ra * Math.cos(an); _v.z += ra * Math.sin(an); respira(_v, R);
-        _s.setScalar(Math.max(1e-7, dim * (0.7 + 0.6 * hash(s * 7.9)) * (1 - 0.45 * u) * clamp(u / 0.04) * clamp((1 - u) / 0.05))); _m.compose(_v, _q, _s); im.setMatrixAt(k++, _m); } } im.instanceMatrix.needsUpdate = true; }
+        _s.setScalar(Math.max(1e-7, dim * (0.7 + 0.6 * hash(s * 7.9)) * (1 - 0.45 * u))); fA(k, clamp(u / 0.04) * clamp((1 - u) / 0.05)); _m.compose(_v, _q, _s); im.setMatrixAt(k++, _m); } } fA.fine(); im.instanceMatrix.needsUpdate = true; }
     return { resp, respira, acc, aspetto, aria, RAMI, LOBI, CUORE, VASI, respiriEffetti(fine) { const E = []; for (let i = 1; i < Q.length; i++) { const [a, r0] = Q[i - 1], [b, r1] = Q[i]; if (r1 !== r0 && b < fine) E.push({ file: r1 > r0 ? 'inspira' : 'espira', inizio: a, durata: b - a }); } return E; } };
   }
   return { cfg: { uniformi: { uResp }, glsl }, uResp, respiri, monta };

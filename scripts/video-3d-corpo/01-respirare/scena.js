@@ -56,7 +56,7 @@
   const matAria = new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x49c8ff, emissiveIntensity: 0.9, transparent: true, depthWrite: false });
   const aria = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 9), matAria, nAria); aria.frustumCulled = false; aria.renderOrder = 7; dentro.add(aria);
   const matGiallo = matAria.clone(); matGiallo.color.set(0xFCEB0C); matGiallo.emissive.set(0xb9a200);
-  const giallo = new THREE.InstancedMesh(aria.geometry, matGiallo, nAria); giallo.frustumCulled = false; giallo.renderOrder = 7.5; dentro.add(giallo); const _zero = new THREE.Matrix4().makeScale(1e-7, 1e-7, 1e-7);
+  const giallo = new THREE.InstancedMesh(aria.geometry, matGiallo, nAria); giallo.frustumCulled = false; giallo.renderOrder = 7.5; dentro.add(giallo); const fAria = K.sfuma(aria), fGiallo = K.sfuma(giallo); const _zero = new THREE.Matrix4().makeScale(1e-7, 1e-7, 1e-7);
   const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _v = new THREE.Vector3(), _e = new THREE.Euler(), _c = new THREE.Color();
   function aggiornaAria(R, vis, dim, co2) {          // co2 da 0 a 1: quanta parte della pallina è gialla
     giallo.visible = co2 > 0.01 && vis > 0.01; matGiallo.opacity = 0.95 * vis;
@@ -66,8 +66,8 @@
         const u = (((i + hash(s * 1.3)) / PER_RAMO + R * L0 / r.lung) % 1 + 1) % 1, x = u * m, j = Math.min(m - 1, Math.floor(x)), f = x - j;
         _v.copy(r.punti[j]).lerp(r.punti[j + 1], f); const ra = mix(r.raggio[j], r.raggio[j + 1], f) * 0.62 * Math.sqrt(hash(s * 3.1)), an = hash(s * 5.7) * 6.283;
         _v.x += ra * Math.cos(an); _v.z += ra * Math.sin(an); respira(_v, R);
-        _s.setScalar(Math.max(1e-7, dim * (0.7 + 0.6 * hash(s * 7.9)) * (1 - 0.45 * u) * clamp(u / 0.04) * clamp((1 - u) / 0.05))); _m.compose(_v, _q.identity(), _s); const g = i % 4 === 0 ? co2 : 0; aria.setMatrixAt(k, g ? _zero : _m); giallo.setMatrixAt(k++, g ? _m : _zero); } }
-    giallo.instanceMatrix.needsUpdate = true;
+        _s.setScalar(Math.max(1e-7, dim * (0.7 + 0.6 * hash(s * 7.9)) * (1 - 0.45 * u))); { const q = clamp(u / 0.04) * clamp((1 - u) / 0.05); fAria(k, q); fGiallo(k, q); } _m.compose(_v, _q.identity(), _s); const g = i % 4 === 0 ? co2 : 0; aria.setMatrixAt(k, g ? _zero : _m); giallo.setMatrixAt(k++, g ? _m : _zero); } }
+    fAria.fine(); fGiallo.fine(); giallo.instanceMatrix.needsUpdate = true;
     aria.instanceMatrix.needsUpdate = true;
   }
 
@@ -149,17 +149,17 @@
   for (const s of [-1, 1]) mettiS(nastro(u => { const [c, n] = capN(u); return [[c[0] + s * n[0] * rCI, c[1] + s * n[1] * rCI, 0], [c[0] + s * n[0] * rCE, c[1] + s * n[1] * rCE, 0]]; }, 140), matTag, 0.003, 4);
   // globuli rossi: dischi più sottili al centro, in fila dentro il capillare
   const disco = new THREE.SphereGeometry(1, 32, 20); { const p = disco.attributes.position; for (let i = 0; i < p.count; i++) { const r = Math.hypot(p.getX(i), p.getZ(i)); p.setY(i, p.getY(i) * (0.24 + 0.34 * r * r)); } disco.computeVertexNormals(); }
-  const N_GR = 22, matGR = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4, transparent: true }), gr = new THREE.InstancedMesh(disco, matGR, N_GR); gr.frustumCulled = false; gr.renderOrder = 5; sezione.add(gr);
+  const N_GR = 22, matGR = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4, transparent: true }), gr = new THREE.InstancedMesh(disco, matGR, N_GR); gr.frustumCulled = false; gr.renderOrder = 5; sezione.add(gr); const fGR = K.sfuma(gr);
   for (let i = 0; i < N_GR; i++) gr.setColorAt(i, BLU);
   const uS = s => (CODA + s) / LCAP, VEL = 0.372 / LCAP, uGR = (i, t) => ((i / N_GR + VEL * t) % 1);
   const poseGR = (i, t) => { const u = uGR(i, t), [c, n] = capN(u), w = 0.03 * Math.sin(t * 1.7 + i * 2.1); _v.set(c[0] + n[0] * w, c[1] + n[1] * w, -0.05);
-      _e.set(0.95 + 0.18 * Math.sin(t * 0.9 + i), 0, Math.atan2(n[1], n[0]) - Math.PI / 2 + 0.22 * Math.sin(t * 1.1 + i * 1.9)); _q.setFromEuler(_e); _s.setScalar(0.205 * clamp(u / 0.03) * clamp((1 - u) / 0.03) + 1e-5); return _m.compose(_v, _q, _s); };
-  function aggiornaGR(t) { for (let i = 0; i < N_GR; i++) { const u = uGR(i, t); gr.setMatrixAt(i, poseGR(i, t));
-      gr.setColorAt(i, _c.copy(BLU).lerp(ROS, ss(uS(ARCO / 2 - 1), uS(ARCO / 2 + 1), u))); } gr.instanceMatrix.needsUpdate = true; gr.instanceColor.needsUpdate = true; }
+      _e.set(0.95 + 0.18 * Math.sin(t * 0.9 + i), 0, Math.atan2(n[1], n[0]) - Math.PI / 2 + 0.22 * Math.sin(t * 1.1 + i * 1.9)); _q.setFromEuler(_e); _s.setScalar(0.205); return _m.compose(_v, _q, _s); };
+  function aggiornaGR(t) { for (let i = 0; i < N_GR; i++) { const u = uGR(i, t); gr.setMatrixAt(i, poseGR(i, t)); fGR(i, clamp(u / 0.03) * clamp((1 - u) / 0.03));
+      gr.setColorAt(i, _c.copy(BLU).lerp(ROS, ss(uS(ARCO / 2 - 1), uS(ARCO / 2 + 1), u))); } fGR.fine(); gr.instanceMatrix.needsUpdate = true; gr.instanceColor.needsUpdate = true; }
   // molecole: ossigeno (due sfere azzurre) dall'alveolo al globulo; anidride carbonica (tre sfere gialle) dal sangue all'alveolo
   function molecole(n, colori, raggi, posti) { const m = colori.map(c => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.35, roughness: 0.35, transparent: true }));
-    const im = colori.map((c, k) => { const x = new THREE.InstancedMesh(new THREE.SphereGeometry(raggi[k], 16, 12), m[k], n * posti[k].length); x.frustumCulled = false; x.renderOrder = 8; sezione.add(x); return x; });
-    return { m, metti(i, p, ang, sc, dir) { const D = dir || [Math.cos(ang), Math.sin(ang), 0]; im.forEach((x, k) => posti[k].forEach((d, j) => { _v.set(p[0] + d * D[0] * sc, p[1] + d * D[1] * sc, p[2] + d * D[2] * sc); _m.compose(_v, _q.identity(), _s.setScalar(Math.max(1e-6, sc))); x.setMatrixAt(i * posti[k].length + j, _m); })); }, fine() { im.forEach(x => { x.instanceMatrix.needsUpdate = true; }); } }; }
+    const im = colori.map((c, k) => { const x = new THREE.InstancedMesh(new THREE.SphereGeometry(raggi[k], 16, 12), m[k], n * posti[k].length); x.frustumCulled = false; x.renderOrder = 8; sezione.add(x); return x; }), ff = im.map(x => K.sfuma(x));
+    return { m, metti(i, p, ang, al, dir) { const D = dir || [Math.cos(ang), Math.sin(ang), 0]; im.forEach((x, k) => posti[k].forEach((d, j) => { _v.set(p[0] + d * D[0], p[1] + d * D[1], p[2] + d * D[2]); _m.compose(_v, _q.identity(), _s.setScalar(1)); ff[k](i * posti[k].length + j, al); x.setMatrixAt(i * posti[k].length + j, _m); })); }, fine() { ff.forEach(f => f.fine()); im.forEach(x => { x.instanceMatrix.needsUpdate = true; }); } }; }
   const N_O = 92, N_C = 76, O2 = molecole(N_O, [0x6fdcff], [0.046], [[-0.036, 0.036]]), CO2 = molecole(N_C, [0xFCEB0C, 0xb9a200], [0.040, 0.046], [[-0.062, 0.062], [0]]);
   const inArco = h => mix(uS(ARCO / 2 - 0.85), uS(ARCO / 2 + 0.85), h);                          // tratto del capillare a contatto con l'alveolo
   const T_OSS = TP(5, 'ossigeno', 0.1) - 0.3, T_CO2 = TP(6, 'anidride', 0.05) - 0.4;
@@ -233,7 +233,7 @@
     { id: 'co2', titolo: 'Anidride carbonica', sotto: 'dal sangue all’alveolo', gruppo: sezione, punto: t => v3(posC(M_C, t).p), fissa: [330, 690], fissaV: [300, 1190], inizio: T_CO2 + 0.6, fine: Math.min(T_CO2 + 0.6 + 3.9, M_ESCI - 0.55) },
     { id: 'rilassa', titolo: 'Il diaframma si rilassa', sotto: 'risale e l’aria esce', punto: conR([0.095, 1.15, 0.155]), verso: { dx: 410, dy: 90 }, versoV: { dx: 110, dy: 300 }, inizio: T_RIL, fine: F(7, 0.95) },
     { id: 'espirata', anello: 20, titolo: 'In giallo', sotto: 'l’anidride carbonica', punto: t => pallina(GIALLA[1], GIALLA[2], resp(t)).p, verso: { dx: -360, dy: -60 }, fissaV: [250, 430], inizio: T_RIL + 1.0, fine: F(7, 0.80) },
-    { id: 'muscoli', titolo: 'Muscoli', sotto: 'soprattutto il diaframma', punto: conR([-0.06, 1.13, 0.17]), verso: { dx: -470, dy: 150 }, versoV: { dx: -60, dy: 350 }, inizio: TP(8, 'muscoli', 0.35) - 0.15, fine: F(8, 0.99) },
+    { id: 'muscoli', titolo: 'Muscoli', sotto: 'soprattutto il diaframma', punto: conR(VERT ? [-0.07, 1.158, 0.17] : [-0.06, 1.13, 0.17]), verso: { dx: -470, dy: 150 }, versoV: { dx: -60, dy: 400 }, inizio: TP(8, 'muscoli', 0.35) - 0.15, fine: F(8, 0.99) },
     { id: 'polmoni', titolo: 'Polmoni', punto: conR([-0.08, 1.24, 0.12]), verso: { dx: -430, dy: -40 }, versoV: { dx: -250, dy: 30 }, inizio: TP(8, 'polmoni', 0.5) - 0.15, fine: F(8, 0.99) },
     { id: 'cuore', titolo: 'Cuore', punto: t => v3([cc[0] + 0.03, cc[1] - 0.013 * resp(t), cc[2] + 0.03]), verso: { dx: 430, dy: 50 }, versoV: { dx: 270, dy: 110 }, inizio: TP(8, 'cuore', 0.65) - 0.15, fine: F(8, 0.99) },
     { id: 'cervello', titolo: 'Cervello', sotto: 'regola il ritmo', punto: v3([0.0, 1.486, 0.062]), verso: { dx: 400, dy: 10 }, versoV: { dx: 290, dy: 30 }, inizio: TP(8, 'cervello', 0.8) - 0.15, fine: F(8, 0.99) }
