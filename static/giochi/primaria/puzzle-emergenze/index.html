@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puzzle delle emergenze — Giochi · Misericordia di Ariccia</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/primaria/puzzle-emergenze/">
+  <meta name="description" content="Puzzle a incastro da 4 a 64 pezzi: ambulanza, chiamata al 112, corso con il defibrillatore, giornata di caldo e altre quattro scene, con un consiglio utile.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
+  <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/giochi/comune/css/custom.css">
+  <link rel="stylesheet" href="/giochi/comune/app-shared/app-common.css">
+  <link rel="stylesheet" href="css/style.css?v=20270101">
+  <link rel="stylesheet" href="/giochi/assets/css/coach.css">
+  <link rel="stylesheet" href="/giochi/assets/css/veste.css">
+  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
+</head>
+<body style="--copertina:url(/giochi/primaria/puzzle-emergenze/img/copertina.jpg)" class="mis-gioco vg pz" data-coach-game="puzzle-emergenze">
+  <main id="main-content" tabindex="-1">
+    <div class="app-page-hero">
+      <div class="container">
+        <nav aria-label="Percorso">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/bambini-e-scuole/">Formazione</a></li>
+            <li class="breadcrumb-item"><a href="/giochi/">Giochi della Sicurezza</a></li>
+            <li class="breadcrumb-item"><a href="../index.html">Scuola Primaria</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Puzzle delle emergenze</li>
+          </ol>
+        </nav>
+        <h1>Puzzle delle emergenze</h1>
+      </div>
+    </div>
+    <div class="container py-4">
+      <section id="intro" aria-label="Prima di giocare">
+        <div class="vg-copertina">
+          <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
+          <div class="vg-cop-fascia">
+            <p class="vg-cop-titolo">Puzzle delle emergenze</p>
+            <p class="vg-cop-sotto">Scegli una scena, ricomponila pezzo per pezzo e scopri un consiglio utile. Da 4 a 64 pezzi, per tutte le età.</p>
+          </div>
+        </div>
+        <h2 id="scegli" tabindex="-1">Scegli l'immagine</h2>
+        <div class="pz-scene" id="scene" role="group" aria-labelledby="scegli"></div>
+        <h2 id="quanti">Quanti pezzi?</h2>
+        <div class="pz-livelli" id="livelli" role="group" aria-labelledby="quanti"></div>
+        <p class="pz-via-gioco">
+          <button type="button" id="inizia" class="btn btn-primary pz-inizia">Inizia il puzzle</button>
+          <button type="button" id="continua" class="btn btn-outline-primary" hidden>Torna alla partita di prima</button>
+        </p>
+        <div class="pz-due">
+          <div>
+            <h2>Come si gioca</h2>
+            <ol>
+              <li>Trascina un pezzo sul tavolo, oppure toccalo e poi tocca il suo posto.</li>
+              <li>Se il posto è giusto il pezzo si aggancia. Altrimenti torna nel vassoio: non perdi niente.</li>
+              <li>Se ti serve aiuto, guarda l'immagine o chiedi un suggerimento.</li>
+              <li>Alla fine trovi un consiglio utile e la fonte ufficiale.</li>
+            </ol>
+          </div>
+          <details class="pz-fonti">
+            <summary>Le fonti dei consigli</summary>
+            <ul id="fonti"></ul>
+          </details>
+        </div>
+        <noscript><p>Per giocare serve JavaScript attivo nel browser.</p></noscript>
+        <p class="mt-3"><a href="../index.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left" aria-hidden="true"></i>&nbsp;Torna ai giochi</a></p>
+      </section>
+
+      <section id="game" aria-labelledby="quale" hidden>
+        <h2 id="quale" class="visually-hidden"></h2>
+        <div id="strumenti" class="pz-strumenti" role="group" aria-label="Strumenti del puzzle">
+          <button type="button" id="guarda" class="pz-tasto" aria-pressed="false"><i class="bi bi-image" aria-hidden="true"></i><span>Immagine</span></button>
+          <button type="button" id="traccia" class="pz-tasto" aria-pressed="false"><i class="bi bi-layers-half" aria-hidden="true"></i><span>Traccia</span></button>
+          <button type="button" id="aiuto" class="pz-tasto"><i class="bi bi-lightbulb" aria-hidden="true"></i><span>Suggerimento</span></button>
+          <span class="pz-zoom" role="group" aria-label="Zoom del tavolo">
+            <button type="button" id="meno" class="pz-tasto pz-solo" aria-label="Riduci" disabled><i class="bi bi-zoom-out" aria-hidden="true"></i></button>
+            <span id="livello" class="pz-livello-zoom">100%</span>
+            <button type="button" id="piu" class="pz-tasto pz-solo" aria-label="Ingrandisci"><i class="bi bi-zoom-in" aria-hidden="true"></i></button>
+            <button type="button" id="intero" class="pz-tasto pz-solo" aria-label="Ripristina lo zoom" disabled><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
+          </span>
+          <button type="button" id="altro" class="pz-tasto pz-altro" aria-expanded="false" aria-controls="strumenti" aria-label="Altri comandi"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+          <button type="button" id="gioco-suoni-btn" class="pz-tasto pz-secondo" aria-pressed="false"><i class="bi bi-volume-mute-fill" aria-hidden="true"></i><span>Suoni</span></button>
+          <button type="button" id="tempo" class="pz-tasto pz-secondo" aria-pressed="false"><i class="bi bi-stopwatch" aria-hidden="true"></i><span>Tempo</span></button>
+          <button type="button" id="nuova" class="pz-tasto pz-secondo" aria-expanded="false" aria-controls="conferma"><i class="bi bi-arrow-repeat" aria-hidden="true"></i><span>Nuova partita</span></button>
+          <button type="button" id="cambia" class="pz-tasto pz-secondo"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i><span>Cambia</span></button>
+        </div>
+        <div id="conferma" class="pz-conferma" role="group" aria-label="Conferma" hidden>
+          <p>I pezzi già messi si mescolano di nuovo. Vuoi ricominciare?</p>
+          <button type="button" id="nuova-si" class="btn btn-primary">Sì, ricomincia</button>
+          <button type="button" id="nuova-no" class="btn btn-outline-primary">No, continua</button>
+        </div>
+        <div id="stato" class="pz-stato">
+          <p class="pz-conta"><span>Pezzi <strong id="conta"></strong></span><span id="tempo-testo" role="timer" hidden></span></p>
+          <div id="progresso" class="pz-barra" role="progressbar" aria-label="Pezzi a posto" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><span></span></div>
+          <p id="messaggio" class="pz-messaggio" role="status"></p>
+        </div>
+        <p id="carica" class="pz-carica" role="status" hidden></p>
+        <div id="campo" class="pz-campo">
+          <div id="cornice" class="pz-cornice">
+            <canvas id="cornice-disegno" class="pz-cornice-disegno" aria-hidden="true"></canvas>
+            <div id="tavolo" class="pz-tavolo" role="group" aria-label="Tavolo del puzzle">
+              <div id="piano" class="pz-piano">
+                <canvas id="disegno" aria-hidden="true"></canvas>
+                <div id="celle"></div>
+              </div>
+            </div>
+            <p id="firma" class="pz-firma"></p>
+          </div>
+          <div id="area-vassoio" class="pz-area">
+            <div id="vassoio" class="pz-vassoio" role="group" aria-label="Vassoio dei pezzi: con le frecce passi da un pezzo all'altro"></div>
+            <div id="pagine" class="pz-pagine" role="group" aria-label="Pagine del vassoio">
+              <button type="button" id="prima" class="pz-tasto pz-solo" aria-label="Pezzi precedenti"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+              <span id="quale-pagina"></span>
+              <button type="button" id="dopo" class="pz-tasto pz-solo" aria-label="Altri pezzi"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="end" class="pz-fine" aria-labelledby="fine-titolo" hidden>
+        <h2 id="fine-titolo" tabindex="-1"></h2>
+        <p id="fine-testo"></p>
+        <div id="quadro" class="pz-quadro">
+          <canvas id="quadro-disegno" role="img"></canvas>
+          <p id="quadro-firma" class="pz-firma"></p>
+        </div>
+        <div class="pz-consiglio">
+          <h3>Il consiglio</h3>
+          <p id="consiglio"></p>
+          <p class="pz-fonte">Fonte: <a id="fonte" href="/"></a></p>
+        </div>
+        <p class="pz-azioni">
+          <button type="button" id="altra" class="btn btn-primary">Un'altra immagine</button>
+          <button type="button" id="difficile" class="btn btn-outline-primary">Più pezzi</button>
+          <button type="button" id="ancora" class="btn btn-outline-primary">Nuova partita</button>
+          <button type="button" id="fine-cambia" class="btn btn-outline-primary">Scegli immagine e pezzi</button>
+        </p>
+      </section>
+      <canvas id="fantasma" class="pz-fantasma" aria-hidden="true"></canvas>
+    </div>
+  </main>
+  <script src="/giochi/comune/vendor/bootstrap-italia/js/bootstrap-italia.bundle.min.js"></script>
+  <script src="/giochi/comune/app-shared/site-chrome.js"></script>
+  <script src="ente/pacchetto.js?v=20270101" defer></script>
+  <script src="js/motore.js?v=20270101" defer></script>
+  <script src="/giochi/assets/js/coach.js" defer></script>
+  <script src="/giochi/comune/js/veste.js"></script>
+</body>
+</html>

@@ -328,6 +328,23 @@
         { titolo: 'Numeri utili', url: '/numeri-utili/' }
       ]
     },
+    'puzzle-emergenze': {
+      fascia: 'primaria',
+      titolo: 'Consigli per il Puzzle delle emergenze',
+      regola: 'Rimetti ogni pezzo al suo posto e ricomponi la scena.',
+      come: [
+        'Trascina il pezzo, oppure toccalo e poi tocca il suo posto.',
+        'Comincia dagli angoli e dai bordi: hanno un lato dritto.',
+        'Guarda la forma e i colori. Con «Immagine» vedi la scena intera.',
+        'Con «Suggerimento» si accende il posto giusto di un pezzo.',
+        'Con la tastiera: frecce per muoverti, Invio per scegliere e posare.'
+      ],
+      teoria: [
+        { titolo: 'Cosa fare adesso', url: 'https://www.protezionecivilegenzano.it/cosa-fare-adesso/' },
+        { titolo: 'Rischi e prevenzione', url: 'https://www.protezionecivilegenzano.it/rischi-prevenzione/' },
+        { titolo: 'Piano familiare', url: 'https://www.protezionecivilegenzano.it/piano-familiare/' }
+      ]
+    },
     'giro-dell-emergenza': {
       fascia: 'primaria',
       titolo: 'Consigli per Il giro dell\'emergenza',

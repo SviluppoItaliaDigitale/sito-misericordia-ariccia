@@ -1,0 +1,47 @@
+/* Pacchetto della Misericordia di Ariccia per il «Puzzle delle emergenze»: scene, consigli, fonti, colori e firma.
+   Il motore (js/motore.js) arriva dal gemello; questa cartella è nostra e il gemello non la tocca (scripts/gemello-pc/LEGGIMI.md, «Il puzzle»).
+   Ogni consiglio è stato letto sulla fonte il 01/01/2027. */
+window.PUZZLE_ENTE = {
+  id: 'misericordia-ariccia',
+  nome: 'Misericordia di Ariccia',
+  cartella: 'ente/',
+  versione: '20270101',
+  logo: '/img/loghi/mise-triangolo-128.png',
+  carattere: 'Montserrat, Arial, sans-serif',
+  micro: 'MISERICORDIA DI ARICCIA · www.misericordia-ariccia.it · © {anno} · ',
+  colori: { primo: '#003F85', scuro: '#002B5C', accento: '#FCEB0C', tenue: '#e8f2fa', cornice: '#003F85', filo: '#FCEB0C', micro: 'rgba(255,255,255,.75)', tavolo: '#dfe9f2', segno: 'rgba(0,63,133,.4)' },
+  scene: [
+    { id: 'ambulanza', titolo: 'L’ambulanza',
+      alt: 'L’ambulanza gialla della Misericordia è ferma nella piazza del paese, con la barella pronta. Una volontaria con lo zaino di soccorso saluta e un volontario legge una scheda.',
+      consiglio: 'Quando senti la sirena di un’ambulanza, lascia libera la strada. Chi guida deve farle spazio e, se serve, fermarsi.',
+      fonte: { nome: 'Codice della strada, articolo 177', url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art177' } },
+    { id: 'soccorso', titolo: 'Un aiuto al parco',
+      alt: 'Nel parco una ragazza è seduta su una panchina con una gamba appoggiata in alto. Un volontario in ginocchio la assiste e una volontaria porta una coperta. La bicicletta è ferma da una parte.',
+      consiglio: 'Prima di aiutare qualcuno, controlla che il posto sia sicuro anche per te. Poi chiedi aiuto.',
+      fonte: { nome: 'Italian Resuscitation Council, Linee guida 2025: primo soccorso', url: 'https://www.ircouncil.it/wp-content/uploads/2026/04/CAPITOLO_12-PRIMO-SOCCORSO_15.04.2026.pdf' } },
+    { id: 'chiamata', titolo: 'La chiamata al 112',
+      alt: 'Da una finestra di un palazzo esce fumo. Gli abitanti sono insieme dall’altra parte della strada, lontano dal pericolo. Una donna chiama il 112 e indica il cartello con il nome della via.',
+      consiglio: 'Quando chiami il 112, di’ come ti chiami, dove ti trovi e che cosa è successo. Se non sai la via, descrivi che cosa vedi intorno: una chiesa, una farmacia, un supermercato.',
+      fonte: { nome: 'Regione Lazio, Emergenza 112', url: 'https://comunicazione.regione.lazio.it/112/' } },
+    { id: 'corso', titolo: 'Il corso con il defibrillatore',
+      alt: 'In un’aula un volontario prova il massaggio cardiaco su un manichino: braccia tese e mani al centro del petto. Una ragazza è accanto al defibrillatore, con le placche già sul manichino. L’istruttrice spiega agli allievi.',
+      consiglio: 'Se una persona non risponde e non respira normalmente, chiama il 112 e segui le istruzioni. Si preme al centro del petto e si fa portare un defibrillatore (DAE): può usarlo chiunque.',
+      fonte: { nome: 'Italian Resuscitation Council, Linee guida 2025: supporto di base nell’adulto', url: 'https://www.ircouncil.it/wp-content/uploads/2026/02/CAPITOLO_4-BLS-ADULTO.pdf' } },
+    { id: 'trasporto', titolo: 'Il trasporto in barella',
+      alt: 'Davanti all’ingresso «Visite e terapie» tre volontari accompagnano una signora anziana su una barella con le cinture allacciate. L’ambulanza è ferma lì accanto.',
+      consiglio: 'Il 112 serve solo per le emergenze. Se lo chiami per gioco o per chiedere informazioni, chi ha bisogno di aiuto aspetta di più.',
+      fonte: { nome: 'Regione Lazio, Emergenza 112', url: 'https://comunicazione.regione.lazio.it/112/' } },
+    { id: 'spesa', titolo: 'La spesa e la compagnia',
+      alt: 'In una casa un volontario porta le borse della spesa a una signora anziana. Un signore in poltrona gioca a carte con una volontaria. C’è anche un gatto.',
+      consiglio: 'Quando fa molto caldo, offri aiuto a parenti, vicini e amici che vivono da soli.',
+      fonte: { nome: 'Dipartimento della Protezione Civile, Vademecum', url: 'https://www.protezionecivile.gov.it/static/40f6aa132a339e223934865d7a37341d/vademecum_pc_ita.pdf' } },
+    { id: 'caldo', titolo: 'Una giornata di caldo',
+      alt: 'In una piazza piena di sole un uomo anziano con il cappello di paglia beve acqua su una panchina all’ombra. Un volontario gli fa aria con un ventaglio e una volontaria porta una bottiglia d’acqua.',
+      consiglio: 'Nei giorni di grande caldo non uscire nelle ore più calde. Bevi acqua, mangia frutta e metti un cappello e vestiti leggeri e chiari.',
+      fonte: { nome: 'Dipartimento della Protezione Civile, Ondate di calore', url: 'https://rischi.protezionecivile.gov.it/it/meteo-idro/sei-preparato/' } },
+    { id: 'aula', titolo: 'Il kit di primo soccorso',
+      alt: 'In aula una volontaria mostra agli allievi che cosa c’è nella cassetta verde di primo soccorso: garze, cerotti, guanti, forbici, telo termico e ghiaccio istantaneo.',
+      consiglio: 'Tieni un kit di primo soccorso in casa e in automobile. Controllalo ogni tanto, così è sempre pronto.',
+      fonte: { nome: 'Italian Resuscitation Council, Linee guida 2025: primo soccorso', url: 'https://www.ircouncil.it/wp-content/uploads/2026/04/CAPITOLO_12-PRIMO-SOCCORSO_15.04.2026.pdf' } }
+  ]
+};

@@ -53,6 +53,9 @@ COLORI = [("#003366", "#003F85"), ("#001f42", "#002B5C"), ("#001a33", "#002B5C")
 SOLO_PC = {"ambiente.css", "ambiente.js", "scheda.jpg"}
 # Giochi a tutto schermo con la loro impaginazione: niente testata, copertina e veste comuni; colori e caratteri in personalizzazioni.json.
 AUTONOMI = ("citta-dell-emergenza",)
+# Giochi con un pacchetto per ente (dal 01/01/2027, «Puzzle delle emergenze»): il motore è comune, mentre scene, testi, logo e copertina sono nostri e
+# stanno in proprie/. I percorsi elencati qui non si leggono MAI dall'originale e quelli di proprie/ si copiano così come sono, senza nessuna sostituzione.
+PACCHETTI = CFG.get("pacchetti", {})
 TESTO = {".html", ".js", ".css", ".json", ".svg", ".md", ".txt"}
 
 
@@ -60,12 +63,40 @@ def escluso(rel: str) -> bool:
     return any(rel == e or rel.startswith(e + "/") for e in CFG["esclusi"])
 
 
+def nostro(rel: str) -> bool:
+    """Percorso di un pacchetto per ente: vale solo il file di proprie/, mai quello della Protezione Civile."""
+    return any(rel == f"{g}/{v}" or rel.startswith(f"{g}/{v}/") for g, voci in PACCHETTI.items() for v in voci)
+
+
+def pacchetti(esito):
+    """Aggiunge i pacchetti della Misericordia e controlla che siano interi e soltanto nostri."""
+    for g, voci in PACCHETTI.items():
+        if not (PC / "static/giochi" / g / "index.html").exists():
+            # L'originale non c'è ancora (o è fermo): il gioco già sul nostro sito resta com'è, non si toglie.
+            resta = [r for r in elenco() if r.startswith(g + "/")]
+            print(f"⏳ {g}: non è nell'originale, restano i {len(resta)} file che abbiamo")
+            esito.update({r: posto(r).read_bytes() for r in resta})
+            continue
+        base = QUI / "proprie" / g
+        miei = {f"{g}/{f.relative_to(base).as_posix()}": f.read_bytes() for f in sorted(base.rglob("*")) if f.is_file()}
+        estranei = [r for r in miei if not nostro(r)]
+        if estranei:
+            raise SystemExit(f"❌ {g}: in proprie/ c'è un file fuori dal pacchetto: {estranei[:3]}")
+        pacco = miei.get(f"{g}/ente/pacchetto.js", b"").decode()
+        scene = re.findall(r"\{ id: '([a-z-]+)'", pacco)
+        attesi = [f"{g}/{v}" for v in voci if "." in v] + [f"{g}/ente/{c}/{s}.{e}" for s in scene for c, e in (("scene", "svg"), ("mini", "jpg"))]
+        manca = [r for r in attesi if r not in miei]
+        if not scene or manca or "id: 'misericordia-ariccia'" not in pacco:
+            raise SystemExit(f"❌ {g}: pacchetto della Misericordia incompleto, niente si pubblica. Mancano: {manca[:5] or 'scene o intestazione'}")
+        esito.update(miei)
+
+
 def sorgenti():
     """(file originale, percorso sotto static/giochi)"""
     for cartella in ("assets", "infanzia", "primaria", "ragazzi", *AUTONOMI):
         for f in sorted((PC / "static/giochi" / cartella).rglob("*")):
             rel = f.relative_to(PC / "static/giochi").as_posix()
-            if f.is_file() and not escluso(rel) and "/prove/" not in rel and f.name not in SOLO_PC:
+            if f.is_file() and not escluso(rel) and not nostro(rel) and "/prove/" not in rel and f.name not in SOLO_PC:
                 yield f, rel
     for f in sorted((PC / "static/abili-a-proteggere").rglob("*")):
         if f.is_file():
@@ -221,6 +252,7 @@ def main():
         dati, extra = converti(f, rel)
         esito[rel] = dati
         esito.update(extra)
+    pacchetti(esito)
     esito["data/tabelle_caa.json"] = tabelle()
     residui = [f"{r}: {m.group(0)}" for r, d in esito.items() if Path(r).suffix in {'.html', '.js'} and not r.startswith('comune/vendor')
                for m in re.finditer(r'[^\n]{0,40}(?:[Gg]ruppo [Cc]omunale|FE\.?PI\.?VOL|E10435833|362600)[^\n]{0,40}', d.decode())]
@@ -236,7 +268,7 @@ def main():
     esito["comune/js/veste.js"] = (QUI / "veste.js").read_bytes()
     usati = set()
     for (rel, coppie) in CFG["file"].items():
-        if rel not in esito:
+        if rel not in esito and not any(rel.startswith(g + "/") for g in PACCHETTI):
             raise SystemExit(f"❌ personalizzazioni.json: il file {rel} non esiste più nell'originale")
         usati.add(rel)
     prima = set(elenco())

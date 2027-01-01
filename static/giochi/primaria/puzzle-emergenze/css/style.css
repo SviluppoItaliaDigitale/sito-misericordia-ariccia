@@ -1,0 +1,139 @@
+/* Puzzle delle emergenze: stile comune. I colori dell'ente arrivano da ente/pacchetto.js (--pz-1 … --pz-4).
+   Niente «gap» nei flex e niente «aspect-ratio»: i browser delle lavagne fino a Chrome 64 non li leggono. */
+.pz { --pz-1: #003F85; --pz-2: #002B5C; --pz-3: #FCEB0C; --pz-4: #e8f0f8; }
+.pz [hidden] { display: none !important; }
+.pz h2 { font-size: 1.5rem; margin: 1.4rem 0 .7rem; color: var(--pz-1); }
+.pz-gioca main > .container, .pz-finita main > .container { max-width: 2720px !important; width: 97vw; padding-top: 12px !important; margin-top: 10px !important; }
+
+/* scelta */
+.pz-scene { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-gap: 14px; }
+.pz-scena { position: relative; display: block; padding: 0 0 .5rem; border: 0; border-radius: 10px; background: #fff; color: var(--pz-2); text-align: left; box-shadow: 0 0 0 1px #b9c7d6, 0 3px 8px rgba(0, 20, 50, .14); cursor: pointer; overflow: hidden; }
+.pz-scena img { display: block; width: 100%; height: auto; }
+.pz-scena span { display: block; padding: .5rem .7rem 0; font-weight: 700; line-height: 1.25; }
+.pz-scena[aria-pressed="true"] { box-shadow: 0 0 0 5px var(--pz-1), 0 6px 14px rgba(0, 20, 50, .3); background: var(--pz-1); color: #fff; }
+.pz-scena[aria-pressed="true"]::after { content: "✓"; position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; background: var(--pz-3); color: #1b1200; font-size: 21px; font-weight: 800; line-height: 34px; text-align: center; }
+.pz-livelli { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-gap: 10px; }
+.pz-livello { min-height: 66px; padding: .5rem .3rem; border: 2px solid var(--pz-1); border-radius: 10px; background: #fff; color: var(--pz-1); cursor: pointer; }
+.pz-livello strong { display: block; font-size: 1.15rem; }
+.pz-livello small { display: block; font-size: .88rem; }
+.pz-livello[aria-pressed="true"] { background: var(--pz-1); color: #fff; box-shadow: inset 0 -5px 0 var(--pz-3); }
+.pz-via-gioco { margin: 1.3rem 0 .4rem; }
+.pz-via-gioco .btn, .pz-azioni .btn { min-height: 52px; margin: 0 .6rem .6rem 0; white-space: normal; }
+.pz-inizia { font-size: 1.25rem; font-weight: 800; padding: .8rem 2.2rem; }
+.pz-due { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-gap: 2rem; align-items: start; }
+.pz-fonti { margin-top: 1.5rem; }
+.pz-fonti summary { min-height: 44px; padding: .6rem 0; font-weight: 700; cursor: pointer; }
+.pz-fonti a { overflow-wrap: anywhere; display: inline-block; padding: .25rem 0; }
+
+/* strumenti */
+.pz-strumenti { display: flex; flex-wrap: wrap; align-items: center; margin: 0 -3px; }
+.pz-tasto { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; min-height: 46px; margin: 3px; padding: 0 .8rem; border: 1px solid #8ea2b8; border-radius: 8px; background: #fff; color: var(--pz-2); font-weight: 600; font-size: 1rem; line-height: 1.1; cursor: pointer; }
+.pz-tasto i { font-size: 1.25rem; }
+.pz-tasto span { margin-left: .45rem; }
+.pz-tasto:hover { background: var(--pz-4); }
+.pz-tasto[aria-pressed="true"] { background: var(--pz-1); border-color: var(--pz-1); color: #fff; }
+.pz-tasto:disabled { color: #5d6b7a; background: #eef1f4; border-color: #cfd8e1; cursor: default; }
+.pz-solo { padding: 0; }
+.pz-altro { display: none; }
+.pz-zoom { display: inline-flex; align-items: center; margin: 0 .3rem; }
+.pz-livello-zoom { min-width: 3.3em; text-align: center; font-weight: 700; color: var(--pz-2); }
+.pz-conferma { padding: .7rem 1rem .4rem; margin: .4rem 0; border-left: 6px solid var(--pz-3); background: var(--pz-4); }
+.pz-conferma p { margin: 0 0 .5rem; }
+.pz-conferma .btn { margin: 0 .5rem .4rem 0; }
+.pz-stato { display: grid; grid-template-columns: auto minmax(80px, 1fr) minmax(0, 2.4fr); grid-gap: 4px 14px; align-items: center; padding: 4px 0 8px; }
+.pz-stato p { margin: 0; }
+.pz-conta { font-size: 1rem; color: var(--pz-2); white-space: nowrap; }
+.pz-conta #tempo-testo { margin-left: .8rem; font-weight: 700; }
+.pz-barra { height: 14px; border-radius: 7px; background: #d5dee8; overflow: hidden; }
+.pz-barra span { display: block; width: 0; height: 100%; background: linear-gradient(var(--pz-3), var(--pz-3)) 100% 0 / 6px 100% no-repeat, var(--pz-1); transition: width .25s; }
+.pz-messaggio { min-height: 2.6em; display: flex; align-items: center; line-height: 1.3; font-weight: 600; color: var(--pz-2); }
+.pz-carica { padding: 2rem 1rem; font-size: 1.15rem; text-align: center; }
+
+/* tavolo e vassoio */
+.pz-campo { position: relative; }
+.pz-fianco .pz-campo { display: flex; justify-content: center; align-items: flex-start; }
+.pz-cornice { position: relative; flex: none; margin: 0 auto; box-sizing: border-box; box-shadow: 0 8px 22px rgba(0, 20, 50, .28); box-sizing: content-box; }
+.pz-cornice { box-sizing: border-box; }
+.pz-fianco .pz-cornice { margin: 0; }
+.pz-cornice-disegno { position: absolute; top: 0; left: 0; }
+.pz-tavolo { position: relative; overflow: auto; background: #dfe6ee; -webkit-overflow-scrolling: touch; }
+.pz-piano { position: relative; overflow: hidden; }
+.pz-piano canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+#celle { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
+.pz-cella { position: absolute; padding: 0; border: 0; border-radius: 4px; background: transparent; cursor: default; }
+.pz-aspetta .pz-cella { cursor: pointer; }
+.pz-aspetta .pz-cella:hover { background: rgba(255, 255, 255, .35); box-shadow: inset 0 0 0 3px var(--pz-1); }
+.pz .pz-cella:focus, .pz .pz-pezzo:focus { outline: none; }
+.pz .pz-cella:focus-visible { box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 7px #c20000; z-index: 2; }
+.pz-cella.pz-qui { z-index: 1; background: rgba(255, 214, 0, .5); box-shadow: inset 0 0 0 4px #1b1200, inset 0 0 0 8px #ffd600; animation: pz-qui 1.1s ease-in-out infinite; }
+.pz-cella.pz-si { animation: pz-si .5s ease-out; }
+.pz-cella.pz-no { animation: pz-no .45s ease-out; }
+@keyframes pz-qui { 50% { background: rgba(255, 214, 0, .12); } }
+@keyframes pz-si { from { background: rgba(255, 255, 255, .85); } to { background: transparent; } }
+@keyframes pz-no { from { background: rgba(70, 80, 95, .5); } to { background: transparent; } }
+.pz-firma { position: relative; display: flex; align-items: center; justify-content: center; margin: 0; color: #fff; font-weight: 700; line-height: 1.1; }
+.pz-firma img { height: 78%; width: auto; margin-right: .55em; }
+.pz-firma span { max-width: 78%; }
+.pz-area { position: relative; margin-top: 8px; display: flex; flex-direction: column; align-items: center; background: var(--pz-4); border-radius: 10px; }
+.pz-fianco .pz-area { margin: 0 0 0 14px; justify-content: space-between; }
+.pz-fianco .pz-pagine { align-self: flex-start; padding-left: 4px; }
+.pz-vassoio { display: grid; justify-content: center; align-content: start; padding: 6px; width: 100%; }
+.pz-pezzo { display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 10px; background: transparent; cursor: grab; touch-action: none; -ms-touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.pz-pezzo canvas { display: block; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0, 20, 50, .35)); }
+.pz-pezzo:hover { background: rgba(255, 255, 255, .8); }
+.pz-pezzo.pz-scelto { background: #fff; box-shadow: inset 0 0 0 4px var(--pz-1); }
+.pz .pz-pezzo:focus-visible { box-shadow: inset 0 0 0 4px #c20000; }
+.pz-pezzo.pz-via { opacity: .25; }
+.pz-pagine { display: flex; align-items: center; min-height: 52px; font-weight: 600; color: var(--pz-2); }
+.pz-pagine span { min-width: 7.6em; text-align: center; }
+.pz-fantasma { display: none; position: fixed; top: 0; left: 0; z-index: 2000; pointer-events: none; filter: drop-shadow(0 8px 8px rgba(0, 20, 50, .4)); }
+.pz-rientro { transition: transform .22s ease-in, opacity .22s; opacity: .5; }
+.pz-trascina, .pz-trascina * { cursor: grabbing !important; }
+
+/* fine */
+.pz-fine { text-align: center; }
+.pz-fine h2:focus { outline: none; }
+.pz-quadro { margin: .6rem auto 1.2rem; }
+.pz-quadro canvas { display: block; margin: 0 auto; box-shadow: 0 10px 28px rgba(0, 20, 50, .35); }
+.pz-quadro .pz-firma { margin-left: auto; margin-right: auto; }
+.pz-consiglio { max-width: 46rem; margin: 0 auto 1.2rem; padding: 1rem 1.3rem; text-align: left; background: var(--pz-4); border-left: 8px solid var(--pz-3); }
+.pz-consiglio h3 { margin: 0 0 .3rem; font-size: 1.2rem; color: var(--pz-1); }
+.pz-consiglio p { margin: 0; font-size: 1.15rem; line-height: 1.5; }
+.pz-consiglio .pz-fonte { margin-top: .5rem; font-size: 1rem; }
+.pz-consiglio .pz-fonte a { display: inline-block; padding: .3rem 0; overflow-wrap: anywhere; }
+.pz-azioni .btn { margin: 0 .3rem .6rem; }
+
+@media (max-width: 991.98px) { .pz-scene { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pz-tasto span { font-size: .92rem; } .pz-tasto { padding: 0 .6rem; } .pz-solo { padding: 0; } }
+@media (max-width: 1239.98px) { .pz-altro { display: inline-flex; } .pz-strumenti:not(.pz-tutti) .pz-secondo { display: none; } }
+@media (max-width: 767.98px) {
+  .pz-gioca main > .container, .pz-finita main > .container { width: auto; margin-top: 0 !important; padding: 6px 8px 20px !important; }
+  .pz-scene { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 10px; }
+  .pz-livelli { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-gap: 8px; }
+  .pz-livello { grid-column: span 2; } .pz-livello:nth-child(n+4) { grid-column: span 3; }
+  .pz-due { grid-template-columns: minmax(0, 1fr); grid-gap: 0; }
+  .pz-inizia { width: 100%; }
+  .pz-strumenti { justify-content: space-between; }
+  .pz-strumenti .pz-secondo { flex: 1 1 40%; }
+  .pz-strumenti .pz-secondo span { position: static !important; width: auto !important; height: auto !important; margin-left: .45rem !important; clip: auto !important; }
+  .pz-tasto { min-width: 44px; min-height: 44px; margin: 2px; padding: 0 .3rem; }
+  .pz-strumenti .pz-tasto span { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pz-zoom { margin: 0; } .pz-strumenti .pz-livello-zoom { display: none; }
+  .pz-stato { grid-template-columns: auto minmax(0, 1fr); grid-gap: 2px 10px; padding: 2px 0 4px; }
+  .pz-messaggio { grid-column: 1 / -1; font-size: .92rem; min-height: 1.4em; }
+}
+@media (max-width: 359.98px) { .pz-strumenti .pz-tasto { min-width: 40px; margin: 1px; } .pz-pagine { font-size: .85rem; } .pz-pagine span { min-width: 6.4em; } }
+/* Durante la partita il 112 e l'accessibilità stanno in basso, accanto alle pagine del vassoio, e non coprono i pezzi */
+.pz-gioca .a11y-fab { left: auto !important; right: 10px !important; bottom: 10px !important; width: 46px; height: 46px; }
+@media (max-width: 991.98px) {
+  .pz-gioca .bottom-nav { display: none; }
+  .pz-gioca .a11y-fab { right: auto !important; left: 8px !important; bottom: 6px !important; }
+  .pz-gioca .sos-button { right: 6px !important; bottom: 4px !important; left: auto; width: 52px; height: 52px; min-width: 0; padding: 0; box-shadow: none; animation: none; }
+  .pz-gioca .sos-button .sos-label { font-size: 1rem; } .pz-gioca .sos-button .sos-icon { font-size: .62rem; }
+  .pz-gioca .pz-fianco .pz-pagine { align-self: center; }
+}
+@media (max-height: 500px) and (min-width: 600px) { .pz-messaggio { min-height: 1.4em; } .pz-stato { padding: 0 0 4px; } .pz-gioca main > .container { padding-top: 4px !important; margin-top: 0 !important; } }
+/* Schermi larghi e LIM in classe: testi più grandi da lontano */
+@media (min-width: 2200px) { .pz-tasto { min-height: 64px; min-width: 64px; font-size: 1.35rem; } .pz-tasto i { font-size: 1.7rem; } .pz-stato, .pz-conta, .pz-pagine { font-size: 1.4rem; } .pz-barra { height: 20px; border-radius: 10px; } }
+@media (min-width: 3200px) { .pz-tasto { min-height: 76px; min-width: 76px; font-size: 1.6rem; } .pz-stato, .pz-conta, .pz-pagine { font-size: 1.7rem; } }
+@media (prefers-reduced-motion: reduce) { .pz-barra span, .pz-rientro { transition: none; } .pz-cella { animation: none !important; } }
+html.a11y-pause-animations .pz-cella { animation: none !important; }
