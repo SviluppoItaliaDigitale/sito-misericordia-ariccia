@@ -38,7 +38,7 @@ const ok = (c, m) => { fatti++; if (!c) { falliti++; console.log('NO  ' + m); } 
   const pronta = (p) => p.waitForSelector('#game[data-stato="gioca"]');
   async function inizia(p, scena, livello, ferma) {
     await p.evaluate(([s, l]) => { document.querySelectorAll('.pz-scena')[s].click(); document.querySelector('.pz-livello[data-livello="' + l + '"]').click(); document.getElementById('inizia').click(); }, [scena, livello]);
-    await pronta(p); if (ferma) await p.waitForTimeout(260); // il sito porta il gioco sotto la barra 120 ms dopo la scelta
+    await pronta(p); if (ferma) { await p.waitForTimeout(260); await quieta(p, '.pz-pezzo'); } // il sito porta il gioco sotto la barra 120 ms dopo la scelta
   }
   // Tutti i pezzi del vassoio, girando le pagine come farebbe una persona
   const tutti = (p) => p.evaluate(() => {
