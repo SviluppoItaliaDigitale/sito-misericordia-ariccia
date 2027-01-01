@@ -11,14 +11,14 @@
 
   /* ============================================================ le tre cause, ingrandite */
   const CU = v3(P.cuore), UB = 0.004, macro = new THREE.Group(); dentro.add(macro); macro.position.copy(CU); macro.scale.setScalar(UB);
-  const DX = VERT ? 0 : 4.1, DY = VERT ? 3.55 : 0, V1 = FLUSSI.vaso(K, macro, { seme: 1, lungo: VERT ? 2.3 : 1.7, globuli: 50 }), V2 = FLUSSI.vaso(K, macro, { seme: 2, lungo: VERT ? 2.3 : 1.7, globuli: 50 });
-  V1.g.position.set(-DX, DY, 0); V2.g.position.set(0, 0, 0);
-  const cuore = new THREE.Group(); macro.add(cuore); cuore.position.set(DX, -DY, 0); const KC = 2.7 / 0.115, MC = [];
+  const DX = VERT ? 0 : 4.1, DY = VERT ? 3.1 : 0, VX = VERT ? -2.3 : 0, V1 = FLUSSI.vaso(K, macro, { seme: 1, lungo: 1.7, globuli: 50 }), V2 = FLUSSI.vaso(K, macro, { seme: 2, lungo: 1.7, globuli: 50 });
+  V1.g.position.set(VX - DX, DY, 0); V2.g.position.set(VX, 0, 0);
+  const cuore = new THREE.Group(); macro.add(cuore); cuore.position.set(VX + DX, -DY, 0); const KC = 2.7 / 0.115, MC = [];
   T.CUORE.forEach(n => { const o = PARTI[n], m = std(o.material.color.getHex(), { emissive: o.material.color.clone(), emissiveIntensity: 0.12 }), me = new THREE.Mesh(o.geometry, m); me.position.copy(CU).multiplyScalar(-KC); me.scale.setScalar(KC); me.frustumCulled = false; me.renderOrder = 3; cuore.add(me); MC.push(m); });
   const fv = FLUSSI.fase([[0, 1.3]]), f1 = FLUSSI.fase([[0, 1.3], [T_C1, 1.3], [T_C1 + 1.5, 0.7]]), f2 = FLUSSI.fase([[0, 1.3], [T_C2, 1.3], [T_C2 + 1.5, 0.45]]);
 
   /* ============================================================ telecamera */
-  const M1 = F(3, 0.10), E1 = F(4, -0.05), cT = VERT ? [0, 0.80, 0.08] : [-0.30, 0.83, 0.08], cB = [CU.x, CU.y, CU.z], dB = VERT ? 0.066 : 0.0555;
+  const M1 = F(3, 0.10), E1 = F(4, -0.05), cT = VERT ? [0, 0.87, 0.08] : [-0.30, 0.83, 0.08], cB = [CU.x, CU.y, CU.z], dB = VERT ? 0.100 : 0.0555;
   const CAM = K.riempi([
     { t: 0, c: cT, az: -24, el: 4, d: 4.7, dv: 0.86 },
     { t: F(1, 0.34), c: [0.01, 1.20, 0.10], az: -8, el: 3, d: 1.25, dv: 1.1 },
@@ -40,9 +40,9 @@
     { id: 'cuore', titolo: 'Il cuore', sotto: 'spinge il sangue', punto: CU, verso: { dx: 370, dy: -40 }, versoV: { dx: 200, dy: 250 }, inizio: TP(1, 'spinge', 0.08) + 0.1, fine: F(1, 0.60) },
     { id: 'arti', titolo: 'I vasi', sotto: 'lo portano a ogni organo', punto: K.A.percorsi[5].punti[190], verso: { dx: 370, dy: 30 }, versoV: { dx: 170, dy: 120 }, inizio: F(1, 0.90), fine: T_CALO - 0.2 },
     { id: 'poco', titolo: 'Arriva meno sangue', sotto: 'quindi meno ossigeno ai tessuti', colore: '#FF9B8F', punto: K.A.percorsi[5].punti[190], verso: { dx: 370, dy: 30 }, versoV: { dx: 130, dy: 120 }, inizio: T_CALO + 0.5, fine: F(3, -0.03) },
-    mac(-DX, DY - (VERT ? 1.02 : 1.0), { id: 'c1', titolo: 'Meno sangue nei vasi', sotto: 'per esempio un’emorragia', colore: '#FF9B8F', verso: { dx: 0, dy: 165 }, versoV: { dx: 0, dy: 90 }, inizio: T_C1, fine: E1 }),
-    mac(0, VERT ? -1.45 : -1.42, { id: 'c2', titolo: 'Vasi troppo dilatati', sotto: 'grave reazione allergica', colore: '#FF9B8F', verso: { dx: 0, dy: 140 }, versoV: { dx: 0, dy: 80 }, inizio: T_C2, fine: E1 }),
-    mac(DX, -DY - 1.0, { id: 'c3', titolo: 'Il cuore pompa meno', sotto: 'problema cardiaco', colore: '#FF9B8F', verso: { dx: 0, dy: 165 }, versoV: { dx: 0, dy: 90 }, inizio: T_C3, fine: E1 }),
+    mac(VERT ? -0.75 : -DX, VERT ? DY : -1.0, { id: 'c1', titolo: 'Meno sangue nei vasi', sotto: 'per esempio un’emorragia', colore: '#FF9B8F', verso: { dx: 0, dy: 165 }, versoV: { dx: 330, dy: 0 }, inizio: T_C1, fine: E1 }),
+    mac(VERT ? -0.75 : 0, VERT ? 0 : -1.42, { id: 'c2', titolo: 'Vasi troppo dilatati', sotto: 'grave reazione allergica', colore: '#FF9B8F', verso: { dx: 0, dy: 140 }, versoV: { dx: 330, dy: 0 }, inizio: T_C2, fine: E1 }),
+    mac(VERT ? -1.1 : DX, VERT ? -DY : -1.0, { id: 'c3', titolo: 'Il cuore pompa meno', sotto: 'problema cardiaco', colore: '#FF9B8F', verso: { dx: 0, dy: 165 }, versoV: { dx: 330, dy: 0 }, inizio: T_C3, fine: E1 }),
     { id: 'batt', titolo: 'Battito più veloce', punto: CU, verso: { dx: 370, dy: -30 }, versoV: { dx: 220, dy: 40 }, inizio: T_ACC, fine: F(5, -0.06) },
     { id: 'pelle', titolo: 'Meno flusso', sotto: 'alla pelle e ai muscoli', colore: '#FF9B8F', punto: K.A.percorsi[5].punti[170], verso: { dx: 370, dy: 60 }, versoV: { dx: 190, dy: 130 }, inizio: T_RID, fine: F(5, -0.06) },
     { id: 'vitali', titolo: 'Cuore e cervello', sotto: 'serviti il più a lungo possibile', colore: '#7CFFB2', punto: [-0.03, 1.55, 0.1], verso: { dx: -480, dy: 40 }, versoV: { dx: -220, dy: 40 }, inizio: T_VIT, fine: F(5, -0.06) }];
@@ -54,14 +54,14 @@
     c.globalAlpha = a * morb((t - TP(5, 'permettono', 0.7)) / 0.4); testo(c, 'Da soli non bastano per una diagnosi', Z.x + 34, Z.y + 118 + SEGNI.length * Z.r, K.entra(c, 'Da soli non bastano per una diagnosi', 30, 600, Z.w - 68), 600, 'rgba(255,255,255,.92)'); c.restore(); }
 
   function aggiorna(t, s2) {
-    TORACE.uResp.value = T.resp(t); const d = K.telecamera(CAM, t), lon = ss(0.10, 0.5, d), int = ss(2.0, 3.6, d / (VERT ? 0.86 : 1)), fa = battito(t);
+    TORACE.uResp.value = T.resp(t); const d = K.telecamera(CAM, t), lon = ss(0.14, 0.5, d), int = ss(2.0, 3.6, d / (VERT ? 0.86 : 1)), fa = battito(t);
     const calo = ss(T_CALO, T_CALO + 1.5, t) * (1 - ss(F(3, 0.1), F(3, 0.3), t)), rid = ss(T_RID, T_RID + 2, t), peg = ss(T_PEG, T_PEG + 3, t);
     T.aspetto(t, { tor: 0.45 * (1 - int), fuori: 1, lon, fase: fa, forza: 1 - 0.35 * calo - 0.3 * peg }); T.aria(0, 0, 0.001);
     PARTI.pelle.visible = lon > 0.01; K.opacita('costole', 0.34 * lon); K.opacita('colonna', 0.4 * lon); for (const n of T.LOBI) K.opacita(n, 0.16 * lon); K.opacita('diaframma', 0.22 * lon); K.opacita('trachea', 0.35 * lon); K.opacita('laringe', 0.35 * lon);
     K.opacita('arterie', 0.42 * lon); K.opacita('vene', 0.34 * lon); K.opacita('arterie_polm', 0.3 * lon); K.opacita('vene_polm', 0.3 * lon);
     T.acc.cuo.value = 0.5 * fin(t, TP(1, 'spinge', 0.08), F(1, 0.6), 0.4, 0.5) + 0.5 * fin(t, T_ACC, F(5, -0.06), 0.4, 0.5); T.acc.cer.value = 0.6 * fin(t, T_VIT, F(5, -0.06), 0.4, 0.5) * (1 - peg);
     const per = k => clamp(k * (1 - 0.72 * peg)); CIR.aggiorna(corsa(t), { testa: per(mix(1, 0.45, calo) * mix(1, 0.92, rid)), braccia: per(mix(1, 0.25, calo) * mix(1, 0.28, rid)), gambe: per(mix(1, 0.25, calo) * mix(1, 0.28, rid)), pancia: per(mix(1, 0.35, calo) * mix(1, 0.45, rid)) }, lon, mix(0.7, 1.55, int));
-    const vis = 1 - ss(0.10, 0.28, d); macro.visible = vis > 0.01; if (macro.visible) { const a1 = ss(T_C1, T_C1 + 1.5, t), a2 = ss(T_C2, T_C2 + 1.5, t), a3 = ss(T_C3, T_C3 + 1.2, t);
+    const vis = 1 - ss(0.13, 0.30, d); macro.visible = vis > 0.01; if (macro.visible) { const a1 = ss(T_C1, T_C1 + 1.5, t), a2 = ss(T_C2, T_C2 + 1.5, t), a3 = ss(T_C3, T_C3 + 1.2, t);
       V1.aggiorna({ t, f: f1(t), pieno: mix(1, 0.30, a1), vis }); V2.aggiorna({ t, f: f2(t), cal: mix(1, 1.38, a2), pieno: 1, esce: a2, vis });
       MC.forEach(m => { m.opacity = vis; m.depthWrite = vis > 0.6; }); const ph = (t * 1.2) % 1; cuore.scale.setScalar(1 - mix(0.10, 0.025, a3) * Math.exp(-Math.pow((ph - 0.3) / 0.12, 2))); }
     segni(s2, t); const Z = VERT ? {} : { y: 270, h: 380 };
