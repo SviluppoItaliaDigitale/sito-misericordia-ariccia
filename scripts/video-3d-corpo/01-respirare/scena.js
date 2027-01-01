@@ -239,7 +239,7 @@
     { id: 'cervello', titolo: 'Cervello', sotto: 'regola il ritmo', punto: v3([0.0, 1.486, 0.062]), verso: { dx: 400, dy: 10 }, versoV: { dx: 290, dy: 30 }, inizio: TP(8, 'cervello', 0.8) - 0.15, fine: F(8, 0.99) }
   ];
   const T_FINE = F(10, 0.62);
-  const SCENE = [{ nome: 'Ogni respiro', inizio: 0 }, { nome: 'Il diaframma scende, l’aria entra', inizio: F(2, -0.03) }, { nome: 'Dalla trachea ai bronchi', inizio: T_X },
+  const SCENE = [{ nome: 'Ogni respiro', inizio: 0 }, { nome: 'Il diaframma scende, l’aria entra', inizio: F(2, -0.03) }, { nome: 'Il viaggio dell’aria', inizio: T_X },
     { nome: 'Gli alveoli', inizio: F(4, -0.04) }, { nome: 'L’ossigeno passa nel sangue', inizio: F(5) }, { nome: 'Il viaggio dell’anidride carbonica', inizio: F(6, -0.02) },
     { nome: 'L’espirazione', inizio: F(7, -0.15) }, { nome: 'Un lavoro di squadra', inizio: F(8, -0.03) }, { nome: 'Quando chiamare il 112', inizio: F(9, -0.02) }, { nome: 'Ogni respiro conta', inizio: F(10, -0.02) }];
 
