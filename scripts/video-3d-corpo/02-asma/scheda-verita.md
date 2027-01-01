@@ -28,3 +28,6 @@ Disegnati e coperti dalla nota «SCHEMA · NON IN SCALA»: il bronco ingrandito,
 
 Per la pagina: segni gravi (non riesce a parlare, labbra o dita blu, sonnolenza o confusione); l'inalatore è quello **della persona**, mai di un altro;
 gonfiore di labbra o lingua può essere anafilassi: 112 subito; seduta, un po' in avanti, non sdraiata. Il tempo d'azione del farmaco va scritto solo con una fonte.
+Il broncodilatatore allenta il muscolo ma non cura l'infiammazione: per quella c'è la cura concordata con il medico. ISSalute dice «rapidamente», senza minuti.
+
+Secondi nei due formati (giro 2): voci 1-3 da 10,5 a 23,5; 4-5 da 17,5 a 30,5; 6 da 40 a 45; 7 da 32,5 a 37; 8, 9 e 11 da 48 a 56,5; 10 da 57 a 67.
