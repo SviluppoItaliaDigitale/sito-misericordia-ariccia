@@ -153,7 +153,9 @@
     M = { w: w, h: w / LATO, cor: cor, firma: firma, tw: tw, th: fianco ? th : 0, posto: posto, alto: Math.floor(posto * ALTO), col: col, righe: righe, perPagina: col * righe, fianco: fianco };
   }
   function disponi() {
-    misure();
+    // Se cambiano i posti per pagina, resta in vista il pezzo scelto o, se non c'è, il primo della pagina aperta
+    var primo = S.scelto === null ? S.pagina * (M.perPagina || 1) : S.vassoio.indexOf(S.scelto);
+    misure(); S.pagina = Math.floor(primo / M.perPagina);
     var c = $('cornice'), v = $('tavolo');
     c.style.width = (M.w + 2 * M.cor) + 'px'; c.style.padding = M.cor + 'px ' + M.cor + 'px 0';
     v.style.width = M.w + 'px'; v.style.height = M.h + 'px';
@@ -289,7 +291,7 @@
     if (S.scelto === null) {
       var da = S.pagina * M.perPagina, qui = S.vassoio.slice(da, da + M.perPagina);
       scegli(qui[caso(qui.length)], false);
-    }
+    } else if (!bottone(S.scelto)) { S.pagina = Math.floor(S.vassoio.indexOf(S.scelto) / M.perPagina); vassoio(); }
     var id = S.scelto;
     togliSuggerimento(); cella(id).classList.add('pz-qui'); inVista(id); S.aiuti++;
     Array.prototype.forEach.call($('celle').children, function (b, k) { b.tabIndex = k === id ? 0 : -1; }); S.cella = id;
@@ -514,7 +516,7 @@
       attesaMisure = setTimeout(function () {
         if (!S) return;
         annulla();
-        if (!$('game').hidden) { var i = S.pagina * M.perPagina; misure(); S.pagina = Math.floor(i / M.perPagina); disponi(); } else if (!$('end').hidden) quadro();
+        if (!$('game').hidden) { disponi(); } else if (!$('end').hidden) quadro();
       }, 120);
     });
   }

@@ -1,7 +1,7 @@
 // Prove del «Puzzle delle emergenze», uguali sui due siti. Giocano davvero nel browser: partite intere a tutti i livelli su tutte le scene,
 // trascinamento con mouse, dito e penna, solo tocco, solo tastiera, cambi a metà trascinamento, archivio bloccato, larghezze da 320 a 3840 px, axe.
 // Uso: servire i file come online e lanciare  node prova-puzzle.cjs INDIRIZZO_DEL_GIOCO [gruppo,gruppo]
-//   gruppi: partite trascina cambi tastiera tocco ridotto archivio larghezze axe guasti     FOTO=cartella salva le schermate
+//   gruppi: partite trascina cambi tastiera tocco ridotto archivio larghezze gira axe guasti     FOTO=cartella salva le schermate
 //   PLAYWRIGHT e AXE: percorsi dei due moduli, se non sono installati accanto
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const fs = require('fs'), path = require('path');
@@ -226,6 +226,19 @@ const ok = (c, m) => { fatti++; if (!c) { falliti++; console.log('NO  ' + m); } 
         await inizia(p, 0, 36); await p.click('#aiuto'); await esame('partita'); await p.evaluate(() => { const a = document.getElementById('altro'); if (a.offsetWidth) a.click(); document.getElementById('tempo').click(); document.querySelector('.pz-scelto').click(); const q = document.querySelector('.pz-pezzo'); q.click(); document.querySelector('[data-cella="' + q.dataset.pezzo + '"]').click(); document.getElementById('nuova').click(); }); await esame('conferma e tutti i comandi');
         await p.evaluate(() => document.getElementById('cambia').click()); await inizia(p, 1, 4); await p.evaluate(() => { for (let i = 0; i < 4; i++) { const q = document.querySelector('.pz-pezzo'); if (q.getAttribute('aria-pressed') !== 'true') q.click(); document.querySelector('[data-cella="' + q.dataset.pezzo + '"]').click(); } }); await p.waitForTimeout(150); await esame('fine'); await chiudi(p, 'axe');
       }
+    },
+
+    // Schermo girato con un pezzo scelto: il pezzo resta in vista; il suggerimento lo ritrova anche da un'altra pagina del vassoio
+    async gira() {
+      const p = await apri({ w: 1180, h: 820 }); await inizia(p, 2, 64);
+      const scelto = () => p.evaluate(() => { const q = document.querySelector('.pz-scelto'); return q ? q.dataset.pezzo : null; });
+      for (const quale of ['lastElementChild', 'firstElementChild']) {
+        await p.setViewportSize({ width: 1180, height: 820 }); await p.waitForTimeout(400);
+        const id = await p.evaluate((k) => { const q = document.getElementById('vassoio')[k]; if (q.getAttribute('aria-pressed') !== 'true') q.click(); return q.dataset.pezzo; }, quale);
+        for (const [w, h] of [[820, 1180], [360, 740], [1920, 1080]]) { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(400); ok(await scelto() === id, 'schermo a ' + w + 'x' + h + ': il pezzo scelto resta in vista'); }
+        await p.evaluate(() => { const d = document.getElementById('dopo'); (d.disabled ? document.getElementById('prima') : d).click(); }); ok(await scelto() === null, 'altra pagina del vassoio'); await p.evaluate(() => document.getElementById('aiuto').click()); ok(await scelto() === id, 'il suggerimento riporta al pezzo scelto');
+      }
+      await chiudi(p, 'schermo girato');
     },
 
     // Scena che arriva tardi o non arriva

@@ -25,7 +25,7 @@ window.PUZZLE_ENTE = {
       fonte: { nome: 'Regione Lazio, Emergenza 112', url: 'https://comunicazione.regione.lazio.it/112/' } },
     { id: 'corso', titolo: 'Il corso con il defibrillatore',
       alt: 'In un’aula un volontario prova il massaggio cardiaco su un manichino: braccia tese e mani al centro del petto. Una ragazza è accanto al defibrillatore, con le placche già sul manichino. L’istruttrice spiega agli allievi.',
-      consiglio: 'Se una persona non risponde e non respira normalmente, chiama un adulto e il 112 e segui le istruzioni. Si preme al centro del petto e si fa portare un defibrillatore (DAE): può usarlo chiunque.',
+      consiglio: 'Se una persona non risponde e non respira normalmente, chiama un adulto e il 112 e segui le istruzioni. Si preme al centro del petto e si fa portare un defibrillatore (DAE): puoi usarlo anche tu.',
       fonte: { nome: 'Italian Resuscitation Council, Linee guida 2025: supporto di base nell’adulto', url: 'https://www.ircouncil.it/wp-content/uploads/2026/02/CAPITOLO_4-BLS-ADULTO.pdf' } },
     { id: 'trasporto', titolo: 'Il trasporto in barella',
       alt: 'Davanti all’ingresso «Visite e terapie» tre volontari accompagnano una signora anziana su una barella con le cinture allacciate. L’ambulanza è ferma lì accanto.',
