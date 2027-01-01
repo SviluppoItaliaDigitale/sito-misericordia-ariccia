@@ -36,10 +36,33 @@ for i, (s0, x) in enumerate(zip(inizi, v), 1):
 json.dump(sub, open('sottotitoli.json', 'w'), ensure_ascii=False, indent=0)
 json.dump({'voce': [{'file': 'voce/' + x['file'], 'inizio': s0} for s0, x in zip(inizi, v)]}, open('voce.parte.json', 'w'), indent=1)
 ora = lambda t: f'{int(t // 3600):02d}:{int(t // 60 % 60):02d}:{t % 60:06.3f}'
+CORTE = {'il', 'lo', 'la', 'i', 'gli', 'le', 'un', 'uno', 'una', 'di', 'a', 'da', 'in', 'con', 'su', 'per', 'e', 'o', 'che', 'non', 'è', 'del', 'della', 'dei', 'delle', 'al', 'alla', 'ai', 'nel', 'nella', 'più', 'se', 'ma'}
+
+
+def taglio(w, riga=None):
+    """Punto in cui dividere le parole: vicino a metà, meglio dopo la punteggiatura, mai dopo un articolo o una preposizione."""
+    def costo(k):
+        a, b = len(' '.join(w[:k])), len(' '.join(w[k:])); z = w[k - 1]
+        return abs(a - b) + (-14 if z[-1] in ',:;.?!' else 0) + (16 if z.lower() in CORTE else 0) + (1000 if riga and max(a, b) > riga else 0)
+    return min(range(1, len(w)), key=costo)
+
+
+def vtt(q):
+    """Cue di al massimo due righe pareggiate di 42 caratteri; una frase più lunga diventa due cue, con i tempi delle parole."""
+    w = [p['w'] for p in q['parole']]; tt = ' '.join(w)
+    if len(tt) <= 42: return [(q['inizio'], q['fine'], tt)]
+    k = taglio(w, 42)
+    if max(len(' '.join(w[:k])), len(' '.join(w[k:]))) <= 42: return [(q['inizio'], q['fine'], ' '.join(w[:k]) + '\n' + ' '.join(w[k:]))]
+    k = taglio(w); a, b = q['parole'][:k], q['parole'][k:]
+    return vtt({'parole': a, 'inizio': q['inizio'], 'fine': b[0]['t0']}) + vtt({'parole': b, 'inizio': b[0]['t0'], 'fine': q['fine']})
+
+
+cue = [c for q in sub for c in vtt(q)]
 with open('sottotitoli.vtt', 'w') as f:
     f.write('WEBVTT\n')
-    for n, q in enumerate(sub):
-        fine = min(q['fine'] + 0.35, sub[n + 1]['inizio'] - 0.04) if n + 1 < len(sub) else q['fine'] + 0.6
-        f.write(f"\n{ora(q['inizio'])} --> {ora(max(fine, q['fine'] if n + 1 == len(sub) else fine))}\n{q['testo']}\n")
+    for n, (a, b, testo) in enumerate(cue):
+        fine = min(b + 0.35, cue[n + 1][0] - 0.04) if n + 1 < len(cue) else b + 0.6
+        assert fine > a and len(testo.split('\n')) <= 2 and max(map(len, testo.split('\n'))) <= 42, testo
+        f.write(f"\n{ora(a)} --> {ora(fine)}\n{testo}\n")
 open('trascrizione.txt', 'w').write(cfg['titolo'] + '\n\n' + ' '.join(x['schermo'].replace("'", '’') for x in v) + '\n')
 for s0, x in zip(inizi, v): print(s0, round(s0 + x['durata'], 2), x['schermo'][:60])
