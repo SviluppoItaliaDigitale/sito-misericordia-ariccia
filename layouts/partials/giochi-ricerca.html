@@ -22,7 +22,11 @@
   {{- end -}}
   {{- $v := index $vetrina $p | default dict -}}
   {{- $nomi := slice }}{{ range $eta }}{{ $nomi = $nomi | append (index $nomiEta .) }}{{ end -}}
-  {{- $voce := dict "percorso" $p
+  {{- /* anni esatti: dichiarati, oppure «Dagli 8 anni» (8 e più), oppure le fasce del gioco */ -}}
+  {{- $anni := $d.anni | default slice -}}
+  {{- if not $anni }}{{ range findRESubmatch `^Da(?:i|gli) (\d+) anni` ($d.eta_testo | default "") 1 }}{{ $anni = slice (index . 1) 99 }}{{ end }}{{ end -}}
+  {{- if not $anni }}{{ range $eta }}{{ with findRESubmatch `^(\d+)-(\d+)$` . 1 }}{{ $f := index . 0 }}{{ $anni = cond (eq (len $anni) 0) (slice (index $f 1) (index $f 2)) (slice (index $anni 0) (index $f 2)) }}{{ end }}{{ end }}{{ end -}}
+  {{- $voce := dict "percorso" $p "anni" (delimit $anni "-")
         "titolo" ($v.titolo | default .titolo)
         "riga" ($d.riga | default .riga | default .descrizione)
         "immagine" (cond (isset $v "img") (print "giochi/" $v.img) .immagine)

@@ -1,5 +1,5 @@
 {{- /* Una scheda dell'elenco di /giochi/: copertina ridotta a 560 px (le originali pesano anche 250 KB), età, nome, una riga. */ -}}
-<li class="cg-voce" data-eta="{{ delimit .eta " " }}" data-tipo="{{ delimit .tipo " " }}" data-tema="{{ delimit .argomenti " " }}" data-parole="{{ .parole }}" data-testo="{{ .testo }}">
+<li class="cg-voce" data-eta="{{ delimit .eta " " }}" data-anni="{{ .anni }}" data-tipo="{{ delimit .tipo " " }}" data-tema="{{ delimit .argomenti " " }}" data-parole="{{ .parole }}" data-testo="{{ .testo }}">
   <a href="{{ .percorso | relURL }}">
     {{- with .immagine }}{{ $url := . | relURL }}{{ with resources.Get . }}{{ $url = (.Fill "560x315 webp q78").RelPermalink }}{{ end }}
     <img src="{{ $url }}" alt="" width="560" height="315" loading="lazy" decoding="async">

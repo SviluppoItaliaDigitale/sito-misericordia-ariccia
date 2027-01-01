@@ -6,12 +6,13 @@
 #    pagina e l'età ricavata dalla cartella; «Controlli del sito» ricorda di aggiungere qui la sua riga. Lo stesso se ne viene tolto uno;
 #  - un valore di età, tipo o argomento che non è nei tre elenchi: il build si ferma.
 # Campi di un gioco: eta (facoltativa: senza, vale la cartella), eta_testo (se l'età scritta nel gioco è più precisa),
-# tipo, argomenti, parole (sinonimi che chi cerca potrebbe scrivere), riga (solo per i giochi nostri).
+# anni (da, a: per chi scrive «11 anni»; senza, si ricava da «Dagli 8 anni» o dalle fasce), tipo, argomenti, parole (sinonimi che chi cerca potrebbe scrivere), riga (solo per i giochi nostri).
 
 eta:
-  - {id: "3-6", nome: "3-6 anni", parole: "piccoli infanzia asilo materna bambini"}
-  - {id: "6-11", nome: "6-11 anni", parole: "primaria elementari bambini"}
-  - {id: "11-19", nome: "11-19 anni", parole: "ragazzi medie superiori adolescenti"}
+  - {id: "3-6", nome: "3-6 anni", parole: "piccoli infanzia asilo nido materna bambini bimbi figli"}
+  - {id: "6-11", nome: "6-11 anni", parole: "primaria elementari bambini bimbi alunni figli"}
+  - {id: "11-19", nome: "11-19 anni", parole: "ragazzi medie media superiori superiore secondaria liceo adolescenti studenti"}
+  - {id: "adulti", nome: "Adulti", parole: "adulto grandi genitori nonni volontari famiglie"}
   - {id: "semplici", nome: "Attività semplici", parole: "abili a proteggere facili accessibili disabilità anziani senza tempo"}
 
 tipi:
@@ -25,7 +26,7 @@ tipi:
   - {id: "pratica", nome: "Esercizi guidati", parole: "allenamento esercitarsi"}
 
 argomenti:
-  - {id: "soccorso", nome: "Primo soccorso", parole: "ferita ferito cuore malore medicazione salute pronto"}
+  - {id: "soccorso", nome: "Primo soccorso", parole: "ferita ferito cuore malore medicazione salute primo pronto"}
   - {id: "112", nome: "Chiamare il 112", parole: "telefono telefonata numero unico emergenza chiamata operatore 118 115 113"}
   - {id: "mezzi", nome: "Ambulanza e mezzi di soccorso", parole: "sirena lampeggiante soccorritori barella veicoli"}
   - {id: "terremoto", nome: "Terremoto", parole: "scossa sisma sismico trema terra"}
@@ -41,13 +42,13 @@ argomenti:
 
 giochi:
   # I giochi della Misericordia
-  /giochi/servizio-misericordia/: {eta: ["11-19"], eta_testo: "Ragazzi e adulti", tipo: ["simulatore", "3d"], argomenti: ["mezzi", "aiutare"], parole: "guida guidare macchina auto trasporto strada mappa", riga: "Guida i nostri mezzi sulle strade dei Castelli Romani: prendi la persona e portala a destinazione."}
-  /giochi/emergenza-misericordia/: {eta: ["11-19"], eta_testo: "Ragazzi e adulti", tipo: ["simulatore", "3d"], argomenti: ["mezzi"], parole: "guida guidare macchina auto strada missione ospedale", riga: "Tre missioni di guida in fila, con la sirena solo quando serve."}
-  /giochi/salva-una-vita/: {eta: ["11-19"], eta_testo: "Ragazzi e adulti", tipo: ["simulatore"], argomenti: ["soccorso", "112"], parole: "defibrillatore dae massaggio cardiaco rianimazione rcp arresto infarto", riga: "Una persona crolla a terra: chiama il 112, comprimi il torace al ritmo giusto, usa il DAE."}
-  /giochi/chiamata-112/: {eta: ["11-19"], eta_testo: "Ragazzi e adulti", tipo: ["simulatore"], argomenti: ["112", "soccorso"], parole: "ictus infarto svenimento caduta", riga: "Rispondi all'operatore, di' dove sei e segui le istruzioni fino all'arrivo dei soccorsi."}
-  /giochi/in-ambulanza/: {eta: ["11-19"], eta_testo: "Dai 14 anni", tipo: ["simulatore"], argomenti: ["mezzi", "aiutare"], parole: "turno volontario trasporto pazienti", riga: "Un turno da volontario: controlla il mezzo, organizza i servizi e chiudi il turno."}
-  /giochi/opere-di-misericordia/: {eta: ["11-19"], eta_testo: "Ragazzi e famiglie", tipo: ["storia"], argomenti: ["aiutare"], parole: "carità fede vangelo corporali spirituali paese", riga: "Incontri persone in un paese dei Castelli Romani e scegli come aiutarle."}
-  /giochi/citta-dell-emergenza/: {eta: ["6-11", "11-19"], eta_testo: "Dagli 8 anni", tipo: ["3d", "quiz"], argomenti: ["terremoto", "meteo", "fuoco", "112", "soccorso", "mezzi", "uscita", "zaino", "casa", "aiutare", "protezione-civile"], parole: "mappa plastico squadre sfida frana defibrillatore lim", riga: "Una città in 3D da girare col dito: 31 luoghi da aprire, da soli o a squadre."}
+  /giochi/servizio-misericordia/: {eta: ["11-19", "adulti"], anni: [11, 99], eta_testo: "Ragazzi e adulti", tipo: ["simulatore", "3d"], argomenti: ["mezzi", "aiutare"], parole: "guida guidare macchina auto trasporto strada mappa", riga: "Guida i nostri mezzi sulle strade dei Castelli Romani: prendi la persona e portala a destinazione."}
+  /giochi/emergenza-misericordia/: {eta: ["11-19", "adulti"], anni: [11, 99], eta_testo: "Ragazzi e adulti", tipo: ["simulatore", "3d"], argomenti: ["mezzi"], parole: "guida guidare macchina auto strada missione ospedale", riga: "Tre missioni di guida in fila, con la sirena solo quando serve."}
+  /giochi/salva-una-vita/: {eta: ["11-19", "adulti"], anni: [11, 99], eta_testo: "Ragazzi e adulti", tipo: ["simulatore"], argomenti: ["soccorso", "112"], parole: "defibrillatore dae massaggio cardiaco rianimazione rcp arresto infarto", riga: "Una persona crolla a terra: chiama il 112, comprimi il torace al ritmo giusto, usa il DAE."}
+  /giochi/chiamata-112/: {eta: ["11-19", "adulti"], anni: [11, 99], eta_testo: "Ragazzi e adulti", tipo: ["simulatore"], argomenti: ["112", "soccorso"], parole: "ictus infarto svenimento caduta", riga: "Rispondi all'operatore, di' dove sei e segui le istruzioni fino all'arrivo dei soccorsi."}
+  /giochi/in-ambulanza/: {eta: ["11-19", "adulti"], eta_testo: "Dai 14 anni", tipo: ["simulatore"], argomenti: ["mezzi", "aiutare"], parole: "turno volontario trasporto pazienti", riga: "Un turno da volontario: controlla il mezzo, organizza i servizi e chiudi il turno."}
+  /giochi/opere-di-misericordia/: {eta: ["11-19", "adulti"], anni: [11, 99], eta_testo: "Ragazzi e famiglie", tipo: ["storia"], argomenti: ["aiutare"], parole: "carità fede vangelo corporali spirituali paese", riga: "Incontri persone in un paese dei Castelli Romani e scegli come aiutarle."}
+  /giochi/citta-dell-emergenza/: {eta: ["6-11", "11-19", "adulti"], eta_testo: "Dagli 8 anni", tipo: ["3d", "quiz"], argomenti: ["terremoto", "meteo", "fuoco", "112", "soccorso", "mezzi", "uscita", "zaino", "casa", "aiutare", "protezione-civile"], parole: "mappa plastico squadre sfida frana defibrillatore lim drone droni", riga: "Una città in 3D da girare col dito: 31 luoghi da aprire, da soli o a squadre."}
 
   # Piccoli Esploratori
   /giochi/infanzia/tartaruga-saggia/: {tipo: ["quiz"], argomenti: ["uscita", "aiutare", "112"], parole: "tina sì no comportamenti"}
@@ -62,7 +63,7 @@ giochi:
   /giochi/infanzia/mezzo-giusto/: {tipo: ["trova"], argomenti: ["mezzi", "112", "aiutare"], parole: "tina pompiere camion"}
 
   # Scuola primaria
-  /giochi/primaria/giro-dell-emergenza/: {eta_testo: "Dagli 8 anni", tipo: ["tavolo"], argomenti: ["terremoto", "meteo", "112", "zaino"], parole: "carte caselle tabellone amici"}
+  /giochi/primaria/giro-dell-emergenza/: {eta: ["6-11", "11-19", "adulti"], eta_testo: "Dagli 8 anni", tipo: ["tavolo"], argomenti: ["terremoto", "meteo", "112", "zaino"], parole: "carte caselle tabellone amici"}
   /giochi/primaria/puzzle-emergenze/: {tipo: ["puzzle"], argomenti: ["soccorso", "112", "mezzi", "meteo", "aiutare"], parole: "pezzi scene defibrillatore"}
   /giochi/primaria/quiz/: {tipo: ["quiz"], argomenti: ["terremoto", "meteo", "fuoco", "112", "zaino", "casa"]}
   /giochi/primaria/memory/: {tipo: ["puzzle"], argomenti: ["segnali"]}

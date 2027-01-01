@@ -46,6 +46,20 @@ const CSP=(fs.readFileSync(path.join(S,'.htaccess'),'utf8').match(/Content-Secur
    ['zaino','zaino-emergenza','vesti-tina','zaino-facile'],['kit','zaino-emergenza'],['cuore','salva-una-vita'],['defibrillatore','salva-una-vita','puzzle-emergenze'],['puzzle','puzzle-emergenze','puzzle-scenari'],['memory','primaria/memory','memory-facile','memoria-sicurezza'],['alluvione','cosa-faccio-se','acqua-sale'],['pioggia','cielo-oggi'],['paura','mie-emozioni'],['bambini piccoli','tartaruga-saggia'],['guidare','servizio-misericordia'],['cane','animale-e-io'],['fake news','vero-o-bufala'],['triage','triage-start'],['gioco da tavolo','1:/giochi/primaria/giro-dell-emergenza/'],['città','1:/giochi/citta-dell-emergenza/'],['citta','1:/giochi/citta-dell-emergenza/'],
    ['un gioco sul terremoto','rifugio-tina'],['5 anni','rifugio-tina'],['terremoto 8 anni','cosa-faccio-se'],['teremoto','rifugio-tina'],['ambulansa','in-ambulanza'],['puzle','puzzle-emergenze'],['opere','1:/giochi/opere-di-misericordia/']]){
    const v=await cerca(p,q); for(const a of attesi) ok('«'+q+'» trova '+a, a.startsWith('1:')?v[0]===a.slice(2):v.some(x=>x.includes(a)), v.length+', primo '+v[0]); }
+  // collaudo del 1/1/2027: parole di tutti i giorni che trovano poco o niente se mancano i sinonimi
+  const quanti=async q=>(await cerca(p,q)).length, conAnni=await quanti('12 anni'), tutti=GIOCHI.length+SEMPLICI.length;
+  for(const q of ['giochi educativi','giochi didattici','giochi online gratis']) ok('«'+q+'» propone tutti i giochi', await quanti(q)===tutti);
+  for(const q of ['bambini 12 anni','ragazzo di 12 anni']) ok('«'+q+'» come «12 anni»', conAnni>5&&await quanti(q)===conAnni, conAnni);
+  ok('«bimbi» come «bambini»', await quanti('bimbi')>10&&await quanti('bimbi')===await quanti('bambini')); ok('«scuola media» come «medie»', await quanti('scuola media')>5&&await quanti('scuola media')===await quanti('medie'));
+  ok('«droni» trova la città', (await cerca(p,'droni'))[0]==='/giochi/citta-dell-emergenza/'&&await quanti('droni')<6);
+  for(const q of ['pronto soccorso','primo soccorso']) { const v=await cerca(p,q); ok('«'+q+'»: primo soccorso', v.length>4&&v.some(x=>x.includes('salva-una-vita'))&&v.some(x=>x.includes('cassetta-soccorso')), v.length+' '+v.slice(0,4)); }
+  // età esatte: «Dagli 8 anni» e «Dai 14 anni» valgono anche per chi scrive l'età; gli adulti trovano i giochi adatti a loro
+  { const ha=(v,g)=>v.some(x=>x.includes('/'+g+'/')), a7=await cerca(p,'7 anni'), a11=await cerca(p,'11 anni'), a25=await cerca(p,'25 anni');
+   ok('«7 anni»: niente giochi dagli 8', a7.length>10&&!ha(a7,'giro-dell-emergenza')&&!ha(a7,'citta-dell-emergenza')&&a7.every(x=>x.includes('/primaria/')), a7.length);
+   ok('«11 anni»: niente In ambulanza, sì gli altri', a11.length>15&&!ha(a11,'in-ambulanza')&&ha(a11,'giro-dell-emergenza')&&ha(a11,'salva-una-vita'), a11.length);
+   ok('«25 anni»: i giochi per adulti', a25.length>5&&['in-ambulanza','salva-una-vita','servizio-misericordia','giochi/chiamata-112','citta-dell-emergenza'].every(g=>ha(a25,g))&&!a25.some(x=>x.includes('/infanzia/')), a25.length);
+   ok('«14 anni» e «8 anni» compresi', ha(await cerca(p,'14 anni'),'in-ambulanza')&&ha(await cerca(p,'8 anni'),'giro-dell-emergenza'));
+   await cerca(p,''); await p.locator('.cg-chi [data-eta="adulti"]').click(); ok('filtro Adulti come «25 anni»', JSON.stringify((await visti(p)).sort())===JSON.stringify(a25.sort())); await p.locator('.cg-chi [data-eta="adulti"]').click(); }
   ok('«5 anni» solo 3-6', (await cerca(p,'5 anni')).every(x=>x.startsWith('/giochi/infanzia/')));
   ok('annuncio con il numero giusto', await (async()=>{const v=await cerca(p,'zaino'),s=(await stato(p)).match(/\d+/g).map(Number);return s.reduce((a,c)=>a+c,0)===v.length})(), await stato(p)); ok('annuncio per i lettori di schermo', await p.locator('.cg-stato').getAttribute('aria-live')==='polite');
   ok('parole lontane: i più vicini', (await cerca(p,'terremoto dinosauro')).length>0&&/più vicini/.test(await stato(p)));

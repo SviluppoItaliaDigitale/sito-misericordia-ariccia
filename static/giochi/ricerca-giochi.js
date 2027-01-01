@@ -14,7 +14,10 @@
   /* «incendio» e «incendi», «scossa» e «scosse»: si tolgono le vocali finali, se resta almeno una radice di tre lettere */
   function radice(p) { var r = p.replace(/h?[aeiou]+$/, ''); return r.length > 2 ? r : p; }
   /* parole che non aiutano a scegliere un gioco */
-  var VUOTE = ' a ad ai al alla alle allo anche che chi ci come con cosa cose cerco da dai dal dei del della delle di e ed fare fa gli i il in io la le lo l ma mi mio nel nella o per piu quando se si sono su sul sulla un una uno voglio giochi gioco giocare giocattolo attivita anno anni misericordia ';
+  var VUOTE = ' a ad ai al alla alle allo anche che chi ci come con cosa cose cerco da dai dal dei del della delle di e ed fare fa gli i il in io la le lo l ma mi mio nel nella o per piu quando se si sono su sul sulla un una uno voglio giochi gioco giocare giocattolo attivita anno anni misericordia '
+    + 'educativo educativa educativi educative didattico didattica didattici didattiche imparare impara online gratis gratuito gratuiti bello belli divertente divertenti ';
+  /* con l’età scritta («bambini di 12 anni») queste parole toglierebbero i giochi giusti */
+  var PERSONE = ' bambino bambina bambini bambine bimbo bimba bimbi bimbe ragazzo ragazza ragazzi ragazze figlio figlia figli alunno alunni studenti piccoli ';
 
   /* parole di età, tipi e argomenti, scritte nei pulsanti e nei menu */
   var extra = {};
@@ -24,7 +27,7 @@
 
   var voci = $$('.cg-voce').map(function (li, i) {
     var d = li.dataset, lista = function (s) { return s ? s.split(' ') : []; };
-    var v = { li: li, i: i, semplice: li.parentNode === liste[1], eta: lista(d.eta), tipo: lista(d.tipo), tema: lista(d.tema) };
+    var v = { li: li, i: i, anni: (d.anni || '').split('-'), semplice: li.parentNode === liste[1], eta: lista(d.eta), tipo: lista(d.tipo), tema: lista(d.tema) };
     var unisci = function (k, ids) { return ids.reduce(function (a, id) { return a.concat(extra[k + id] || []); }, []); };
     /* campi in ordine d'importanza, con il loro peso */
     v.campi = [[12, parole(li.querySelector('.cg-nome').textContent)], [6, parole(d.parole)], [5, unisci('a', v.tema)], [4, unisci('t', v.tipo)],
@@ -53,12 +56,13 @@
   }
   /* «8 anni», «5 anni»: diventa l'età */
   function anni(s) { var m = norma(s).match(/\b(\d{1,2}) ann[io]\b/); return m ? +m[1] : 0; }
-  function perAnni(v, n) { return v.eta.some(function (e) { var x = e.split('-'); return x.length === 2 && n >= +x[0] && n <= +x[1]; }); }
+  function perAnni(v, n) { return v.anni.length === 2 && n >= +v.anni[0] && n <= +v.anni[1]; }
 
   function trova(testo) {
-    var n = anni(testo), base = norma(testo);
+    /* «scuola media» e «scuola primaria» dicono l’età, non un argomento */
+    var n = anni(testo), base = norma(testo).replace(/\bscuol[ae] (?=(?:medi|superior|elementar|matern|primari|secondari|dell infanzia))/g, '');
     if (n) base = base.replace(/\b\d{1,2} ann[io]\b/, ' ');
-    var chieste = base.split(' ').filter(function (p) { return p && VUOTE.indexOf(' ' + p + ' ') < 0; });
+    var chieste = base.split(' ').filter(function (p) { return p && VUOTE.indexOf(' ' + p + ' ') < 0 && (!n || PERSONE.indexOf(' ' + p + ' ') < 0); });
     /* ogni parola si cerca in tutti i giochi; se non c'è da nessuna parte si accetta un errore di battitura */
     var tab = chieste.map(function (p) {
       var x = voci.map(function (v) { return punti(v, p); });
