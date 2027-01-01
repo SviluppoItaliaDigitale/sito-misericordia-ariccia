@@ -238,7 +238,7 @@
     aPelle.value = clamp(mix(1, 0.42, torace) * fuori); PARTI.pelle.visible = aPelle.value > 0.01;
     opacita('costole', clamp(mix(0.72, 0.30, torace) * fuori * ss(0.3, 0.8, dn))); opacita('colonna', clamp(mix(0.85, 0.5, torace) * lon));
     for (const n of LOBI) opacita(n, clamp(mix(0.16, mix(0.9, 0.85, torace), fuori) * lon)); opacita('trachea', lon * (fuori < 1 ? mix(0.38, 1, fuori) : mix(0.9, 0.55, torace))); opacita('laringe', lon * 0.9);
-    { const m = PARTI.diaframma, a = lon * (t < M_GR + 1 ? 1 - ss(F(3, 0.42), F(3, 0.58), t) : ss(F(7, -0.02), F(7, 0.10), t)); m.material.opacity = a; m.visible = a > 0.01; } accDia.value = Math.max(fin(t, F(2, 0), T_X, 0.5, 0.5) * (0.35 + 0.65 * clamp(verso(t) * 14)), 0.5 * fin(t, F(7, 0.1), F(7, 0.95)), fin(t, TP(8, 'muscoli', 0.35), F(8, 1)));
+    { const m = PARTI.diaframma, a = lon * (t < M_GR + 1 ? 1 - ss(F(3, 0.44), F(3, 0.50), t) : ss(F(7, -0.02), F(7, 0.10), t)); m.material.opacity = a; m.visible = a > 0.01; } accDia.value = Math.max(fin(t, F(2, 0), T_X, 0.5, 0.5) * (0.35 + 0.65 * clamp(verso(t) * 14)), 0.5 * fin(t, F(7, 0.1), F(7, 0.95)), fin(t, TP(8, 'muscoli', 0.35), F(8, 1)));
     accPol.value = fin(t, TP(8, 'polmoni', 0.5), F(8, 1)) * 0.9; accCuo.value = fin(t, TP(8, 'cuore', 0.65), F(8, 1)); accCer.value = fin(t, TP(8, 'cervello', 0.8), F(8, 1));
     const vC = lon * mix(1, 0.34, torace * (1 - 0)) * mix(0.25, 1, fuori); for (const n of CUORE) opacita(n, clamp(vC));
     const ph = (t * 72 / 60) % 1, batt = 0.045 * Math.exp(-Math.pow((ph - 0.3) / 0.1, 2)); for (const n of CUORE) { const m = PARTI[n]; if (m) { m.scale.setScalar(1 - batt); m.position.copy(v3(cc)).multiplyScalar(batt); } }
@@ -250,7 +250,7 @@
     fDia.forEach((f, i) => { const p = respira(PD[i].clone(), R), giu = t < F(4); if (giu) f(p, GIU, 0.050, v2); else f(p.add(_v.set(0, -0.055, 0)), SU, 0.050, v7); });
     fLat.forEach((f, i) => f(respira(PL[i].clone(), R), i ? DX : SX, 0.035, vl));
     // dentro: grappolo, poi alveolo aperto
-    const esce = ss(M_ESCI - 0.30, M_ESCI + 0.25, t), vS = ss(M_SEZ + 0.35, M_SEZ + 1.0, t) * (1 - esce) * (t < F(7) ? 1 : 0), vG = (1 - ss(0.07, 0.20, dn)) * Math.max(1 - ss(M_SEZ + 0.4, M_SEZ + 1.05, t), esce);
+    const esce = ss(M_ESCI - 0.30, M_ESCI + 0.25, t), vS = ss(M_SEZ + 0.35, M_SEZ + 1.0, t) * (1 - esce) * (t < F(7) ? 1 : 0), vG = (1 - ss(0.13, 0.20, dn)) * Math.max(1 - ss(M_SEZ + 0.4, M_SEZ + 1.05, t), esce);
     grappolo.visible = vG > 0.01; if (grappolo.visible) { grappolo.scale.setScalar(UG * (0.94 + 0.08 * R)); matAlv.opacity = 0.95 * vG; [matBro, matCap, ...matVasi].forEach(m => { m.opacity = vG; }); }
     sezione.visible = vS > 0.01; if (sezione.visible) { SEZ.forEach(m => { m.opacity = vS; m.depthWrite = vS > 0.6; }); [matGR, ...O2.m, ...CO2.m].forEach(m => { m.opacity = vS; m.depthWrite = vS > 0.6; }); aggiornaGR(t); aggiornaMolecole(t, R); }
     K.azione(s2, t, { inizio: TP(9, 'chiama', 0.45) - 0.3, fine: F(10, 0.02), simbolo: 'tel', titolo: 'Chiama subito il 112', righe: ['e segui le indicazioni', 'dell’operatore'] });
