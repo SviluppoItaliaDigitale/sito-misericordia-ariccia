@@ -58,7 +58,7 @@
   const CAM = K.riempi([
     { t: 0, c: VERT ? [0, 0.90, 0.08] : [-0.20, 0.88, 0.08], az: -14, el: 4, d: 4.4, dv: 0.86 }, { t: Math.max(1.6, T_PIE - 1.6), az: 6, el: 4, d: 4.0, facilita: 'lineare' },
     { t: T_PIE + 0.5, c: cB(1.02, 0.14), az: az0, el: 5, d: VERT ? 1.55 : 1.45, dv: 1 }, { t: F(2, 0.02), az: az0 + 8, el: 5, d: VERT ? 1.50 : 1.30, facilita: 'lineare' },
-    { t: F(2, 0.24), c: cB(1.125, 0.115), az: az0 + 12, el: 4, d: VERT ? 1.30 : 0.84 }, { t: M3, az: az0 + 22, el: 4, d: VERT ? 1.26 : 0.80, facilita: 'lineare' },
+    { t: F(2, 0.24), c: cB(VERT ? 1.075 : 1.125, 0.115), az: az0 + 12, el: 4, d: VERT ? 1.30 : 0.84 }, { t: M3, az: az0 + 22, el: 4, d: VERT ? 1.26 : 0.80, facilita: 'lineare' },
     { t: M3 + 1.4, c: J, az: 0, el: 2, d: dJ }, { t: E3, az: 9, el: 3, d: dJ * 0.96, facilita: 'lineare' },
     { t: F(4, 0.10), c: cB(1.07, 0.13), az: az0 + 20, el: 5, d: VERT ? 1.50 : 1.20 }, { t: M5, az: az0 + 2, el: 5, d: VERT ? 1.46 : 1.14, facilita: 'lineare' },
     { t: M5 + 1.3, c: J, az: -8, el: 2, d: dJ }, { t: F(6, -0.10), az: 4, el: 3, d: dJ * 0.92, facilita: 'lineare' },
@@ -71,7 +71,7 @@
   const mac = (p, o) => Object.assign({ gruppo: macro, punto: typeof p === 'function' ? p : v3(p) }, o), medLeg = (s, danno) => () => { const l = LEG.find(x => x.s === s && x.i === (danno ? 7 : 6)), p = l.f[0].me.geometry.attributes.position, k = (danno ? NA - 1 : 11) * (NC + 1); return new THREE.Vector3((p.getX(k) + p.getX(k + 4)) / 2, (p.getY(k) + p.getY(k + 4)) / 2, p.getZ(k) + 0.06); };
   const SCHEDE = [
     { id: 'muscolo', titolo: 'Muscolo', sotto: 'si contrae: sviluppa una forza', punto: suMus('bicipite', 1.17, 1), verso: { dx: -420, dy: -60 }, versoV: { dx: -120, dy: -210 }, inizio: TP(2, 'contrae', 0.2) + 0.2, fine: M3 },
-    { id: 'tendine', titolo: 'Tendine', sotto: 'la trasmette all’osso', punto: suMus('bicipite', 1.022, 1), verso: { dx: 400, dy: 150 }, versoV: { dx: 120, dy: 230 }, inizio: TP(2, 'tendine', 0.6) - 0.2, fine: M3 },
+    { id: 'tendine', titolo: 'Tendine', sotto: 'la trasmette all’osso', punto: suMus('bicipite', 1.022, 1), verso: { dx: 400, dy: 150 }, versoV: { dx: 200, dy: -150 }, inizio: TP(2, 'tendine', 0.6) - 0.2, fine: M3 },
     mac([-0.2, 1.3, 0.06], { id: 'osso', titolo: 'Ossa', sotto: 'aperte a metà', verso: { dx: -430, dy: -60 }, versoV: { dx: -190, dy: -130 }, inizio: TP(3, 'ossa', 0.2), fine: E3 }),
     mac(medLeg(1), { id: 'legamenti', titolo: 'Legamenti', sotto: 'tengono stabili le ossa', verso: { dx: 400, dy: 60 }, versoV: { dx: 130, dy: 260 }, inizio: TP(3, 'legamenti', 0.55) - 0.2, fine: E3 }),
     { id: 'flette', titolo: 'Flessione', sotto: 'muscoli davanti', punto: suMus('bicipite', 1.18, 1), verso: { dx: -420, dy: -60 }, versoV: { dx: -120, dy: -200 }, inizio: T_FL - 0.9, fine: T_ES + 0.7 },
