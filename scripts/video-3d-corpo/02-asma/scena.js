@@ -17,22 +17,23 @@
   const mK = t => ss(T_CRISI, T_CRISI + 1.6, t) * (1 - 0.88 * ss(T_RIL, T_RIL + 2.4, t)), gK = t => ss(T_GONF, T_GONF + 1.6, t) * (1 - 0.10 * ss(T_RIL + 1, T_RIL + 3.5, t)), uK = t => ss(T_MUCO, T_MUCO + 1.6, t);
 
   /* ============================================================ telecamera */
-  const C = PM.toArray(), XM = 1.34, M1 = F(2, 0.62), E1 = F(5, -0.05), M2 = F(6, 0.02), E2 = F(7, -0.10), az = AZ;
+  const X0 = VERT ? 0 : -0.26, C = PM.toArray(), CB = VERT ? C : [C[0], C[1] + 0.0007, C[2]], CC = VERT ? C : [C[0], C[1] + 0.0001, C[2]], XM = 1.34, M1 = F(2, 0.62), E1 = F(5, -0.05), M2 = F(6, 0.02), E2 = F(7, -0.10), az = AZ;
   const CAM = K.riempi([
-    { t: 0, c: [0, 1.06, 0.06], az: -30, el: 5, d: 3.2, dv: 0.95 },
-    { t: F(1, 0.55), c: [0, 1.20, 0.09], az: -12, el: 3, d: 1.15, dv: 1.1 },
+    { t: 0, c: [X0, 1.06, 0.06], az: -30, el: 5, d: 3.2, dv: 0.95 },
+    { t: F(1, 0.55), c: [X0 * 0.7, 1.20, 0.09], az: -12, el: 3, d: 1.15, dv: 1.1 },
     { t: F(2, 0.12), az: -2, el: 3, d: 1.05, facilita: 'lineare' },
     { t: F(2, 0.42), c: [C[0] * 0.8, C[1] + 0.02, C[2]], az: -10, el: 3, d: 0.26 },
-    { t: M1 + 0.7, c: C, az, el: 2, d: 0.0215, dv: 1.18 },
-    { t: F(3, 0.93), az: az + 10, el: 5, d: 0.0195, facilita: 'lineare' },
-    { t: F(4, 0.22), az, el: 2, d: VERT ? 0.0300 : 0.0268 },
-    { t: E1, az: az - 8, el: 4, d: VERT ? 0.0295 : 0.0260, facilita: 'lineare' },
+    { t: M1 + 0.7, c: CB, az, el: 2, d: VERT ? 0.0215 : 0.0235, dv: 1.18 },
+    { t: F(3, 0.93), az: az + 10, el: 5, d: VERT ? 0.0195 : 0.0222, facilita: 'lineare' },
+    { t: F(4, 0.22), c: CC, az: -6, el: 2, d: VERT ? 0.0375 : 0.0315 },
+    { t: E1, az: 4, el: 4, d: VERT ? 0.0365 : 0.0305, facilita: 'lineare' },
     { t: F(5, 0.16), c: VERT ? [0, 1.10, 0.08] : [0.20, 1.20, 0.08], az: -14, el: 3, d: VERT ? 1.5 : 1.35 },
     { t: F(5, 0.90), az: 8, el: 3, d: VERT ? 1.45 : 1.3, facilita: 'lineare' },
-    { t: M2 + 0.9, c: C, az, el: 2, d: 0.0215 },
-    { t: E2, az: az + 12, el: 5, d: 0.0200, facilita: 'lineare' },
-    { t: F(7, 0.10), c: VERT ? [0, 1.20, 0.06] : [0.30, 1.32, 0.06], az: 16, el: 3, d: 2.25, dv: 1.0 },
-    { t: F(9, 0.95), az: -30, el: 3, d: 2.1, facilita: 'lineare' },
+    { t: M2 + 0.9, c: CB, az, el: 2, d: VERT ? 0.0215 : 0.0235 },
+    { t: E2, az: az + 12, el: 5, d: VERT ? 0.0200 : 0.0222, facilita: 'lineare' },
+    { t: F(7, 0.10), c: VERT ? [0, 1.27, 0.06] : [0.30, 1.32, 0.06], az: 26, el: 3, d: VERT ? 2.45 : 2.2, dv: 1.0 },
+    { t: F(8, -0.02), c: VERT ? [0, 1.28, 0.06] : [0.27, 1.33, 0.06], az: -26, el: 5, d: VERT ? 2.25 : 2.05, facilita: 'lineare' },
+    { t: F(9, 0.95), c: VERT ? [0, 1.27, 0.06] : [0.27, 1.33, 0.06], az: 28, el: 2, d: VERT ? 2.35 : 2.1 },
     { t: F(10, 0.35), c: [0, VERT ? 1.05 : 1.2, 0.05], az: 8, el: 4, d: 3.0 },
     { t: TOTAL, az: 48, el: 5, d: 3.3, facilita: 'lineare' }]);
 
@@ -56,10 +57,12 @@
   function segni(c, t) { const a = fin(t, TP(5, 'fischi', 0.35) - 0.5, F(6, -0.06), 0.45, 0.4); if (a <= 0.001) return; const Z = VERT ? { x: 110, y: 850, w: 830, r: 78 } : { x: 1230, y: 270, w: 590, r: 92 };
     c.save(); c.globalAlpha = a; pannello(c, Z.x, Z.y, Z.w, 84 + SEGNI.length * Z.r); testo(c, 'Durante la crisi', Z.x + 34, Z.y + 56, 34, 800, KIT.giallo);
     SEGNI.forEach(([s, p], i) => { const b = morb((t - TP(5, p, 0.4 + 0.1 * i) + 0.15) / 0.4); c.globalAlpha = a * b; const y = Z.y + 84 + i * Z.r + 46 + (1 - b) * 14; c.fillStyle = KIT.giallo; c.beginPath(); c.arc(Z.x + 50, y - 12, 9, 0, 7); c.fill(); testo(c, s, Z.x + 80, y, 38, 700, '#FFFFFF'); }); c.restore(); }
-  function seduta(c, x, y, k, a) { if (a <= 0.001) return; c.save(); c.globalAlpha = a; c.translate(x, y); c.scale(k, k); c.lineCap = c.lineJoin = 'round'; const L = (w, col, ...p) => { c.lineWidth = w; c.strokeStyle = col; c.beginPath(); p.forEach(([a, b], i) => (i ? c.lineTo(a, b) : c.moveTo(a, b))); c.stroke(); };
+  function seduta(c, x, y, k, a, t) { if (a <= 0.001) return; c.save(); c.globalAlpha = a; c.translate(x, y); c.scale(k, k); c.lineCap = c.lineJoin = 'round'; const L = (w, col, ...p) => { c.lineWidth = w; c.strokeStyle = col; c.beginPath(); p.forEach(([a, b], i) => (i ? c.lineTo(a, b) : c.moveTo(a, b))); c.stroke(); };
     L(9, '#009FE3', [-70, -66], [-70, 92]); L(9, '#009FE3', [-70, 22], [6, 22], [6, 92]); L(9, '#009FE3', [58, -8], [150, -8]); L(9, '#009FE3', [134, -8], [134, 92]);   // sedia e tavolo
     L(30, '#FFFFFF', [-44, 2], [-14, -76]); L(24, '#FFFFFF', [-44, 4], [36, 6], [38, 84], [58, 86]); L(17, '#FFFFFF', [-8, -70], [34, -22], [84, -20]); c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(12, -112, 25, 0, 7); c.fill();
-    L(20, KIT.giallo, [46, -104], [84, -98]); L(13, KIT.giallo, [96, -120], [94, -92], [108, -90]); c.restore(); }          // distanziatore e inalatore
+    L(20, KIT.giallo, [46, -104], [84, -98]); L(13, KIT.giallo, [96, -120], [94, -92], [108, -90]);
+    L(3, '#009FE3', [84, -98], [50, -103]); for (let i = 0; i < 4; i++) { const u = ((t || 0) * 0.55 + i / 4) % 1; c.globalAlpha = a * Math.sin(Math.PI * u); c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(mix(84, 48, u), mix(-98, -104, u) + (i % 2 ? 3 : -3), 3.4, 0, 7); c.fill(); } c.restore(); }   // spruzzo verso la bocca: si muove
+          // distanziatore e inalatore
 
   function aggiorna(t, s2) {
     const R = T.resp(t); TORACE.uResp.value = R; const d = K.telecamera(CAM, t), dn = d / (VERT ? 1.18 : 1);
@@ -71,7 +74,7 @@
     MAL.g.position.x = sx * due; SANO.g.position.x = -sx * due; MAL.aggiorna({ m: mK(t), gon: gK(t), mu: uK(t), R, vis: vM, t }); SANO.aggiorna({ m: 0, gon: 0, mu: 0, R, vis: due > 0.35 ? vM : 0, t }); SANO.g.scale.setScalar(Math.max(0.01, ss(0.35, 1, due)));
     segni(s2, t);
     const A7 = { zona: VERT ? {} : { y: 260, h: 400 }, inizio: F(7, 0.14), fine: F(8, -0.01), numero: '1', titolo: 'Il suo inalatore', righe: ['come gli è stato indicato,', 'con il distanziatore se c’è'] }; K.azione(s2, t, A7);
-    const vS = fin(t, F(7, 0.14), F(8, -0.01), 0.45, 0.35); seduta(s2, VERT ? 800 : 1660, VERT ? 1000 : 390, VERT ? 0.82 : 0.86, vS);
+    const vS = fin(t, F(7, 0.14), F(8, -0.01), 0.45, 0.35); seduta(s2, VERT ? 800 : 1700, VERT ? 1000 : 500, VERT ? 0.82 : 0.72, vS, t);
     K.azione(s2, t, { inizio: TP(8, 'chiama', 0.5) - 0.3, fine: F(10, 0.0), simbolo: 'tel', titolo: 'Chiama subito il 112', righe: ['se è grave o non migliora:', 'non aspettare'] });
     K.chiusura(s2, t, T_FINE, { frase: 'L’asma si può controllare\ncon le cure del medico' });
   }
