@@ -1,0 +1,28 @@
+# Scheda di verità: 1 «Respirare: il viaggio dell'ossigeno»
+
+Ciò che deve essere vero in scena, con la fonte. Tempi del video orizzontale e verticale (sono gli stessi).
+Verifica sulle fonti del 1/1/2027; nessun formatore o medico l'ha ancora approvata.
+
+Fonti: **[A]** NHLBI (NIH), «What Breathing Does for the Body», <https://www.nhlbi.nih.gov/health/lungs/breathing-benefits>;
+**[B]** NHLBI, «The Respiratory System», <https://www.nhlbi.nih.gov/health/lungs/respiratory-system>;
+**[C]** NHLBI, «How Your Body Controls Breathing», <https://www.nhlbi.nih.gov/health/lungs/body-controls-breathing>;
+**[D]** Linee guida RCP 2025 di Italian Resuscitation Council, cap. 12 «Primo soccorso» (15/4/2026), p. 9, tab. 3.
+
+| # | Che cosa deve essere vero in scena | Fonte | Secondi |
+|---|---|---|---|
+| 1 | Il diaframma è la cupola sotto i polmoni; **inspirando scende** e si appiattisce (frecce in giù), **espirando risale** (frecce in su). | [A], [C] | 8-13; 52-57 |
+| 2 | Inspirando le coste vanno in fuori e in alto e i polmoni si allargano, insieme alla discesa del diaframma. | [A] | 9-13 |
+| 3 | Polmone destro con tre lobi, sinistro con due e un po' più piccolo, con il cuore accanto. Destra e sinistra sono quelle del modello. | [B] | 8-17; 52-77 |
+| 4 | L'aria passa da laringe, trachea, due bronchi e rami sempre più piccoli; non entra nell'esofago né nel cuore. | [B] | 15-23 |
+| 5 | L'aria va verso l'interno **solo** mentre il diaframma scende e verso l'esterno **solo** mentre risale. | [A] | tutto |
+| 6 | Alveoli a grappolo in fondo ai bronchioli, con la rete di capillari **all'esterno** delle sacche. | [B] | 24-33 |
+| 7 | I globuli rossi restano **dentro** il capillare. | [B] | 33-49 |
+| 8 | Ossigeno (azzurro) **dall'alveolo al sangue**, poi sui globuli rossi. | [A] | 32-49 |
+| 9 | Anidride carbonica (giallo) **dal sangue all'alveolo**, poi verso l'uscita. | [A] | 41-49 |
+| 10 | Il sangue che arriva è povero di ossigeno (blu), quello che riparte ne è ricco (rosso): colori per convenzione. | [B] | 24-49 |
+| 11 | Muscoli, polmoni, cuore e cervello indicati al posto giusto. | [B], [C] | 58-64 |
+| 12 | Difficoltà respiratoria grave: «Chiama subito il 112» e seguire l'operatore; a schermo «112», a voce «uno, uno, due». | [D] | 64-74 |
+| 13 | Nota «SCHEMA · NON IN SCALA» in ogni fotogramma. | regola della collana | tutto |
+
+Disegnati e coperti dalla nota: superficie dei lobi (ricostruita da bronchi, coste e diaframma veri), aria, grappolo
+di alveoli, capillari, globuli, molecole, frecce, ampiezza dei movimenti.

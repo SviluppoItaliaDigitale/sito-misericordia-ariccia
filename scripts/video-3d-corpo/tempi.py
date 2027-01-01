@@ -5,7 +5,7 @@ Uso, dalla cartella di lavoro: python3 tempi.py CARTELLA_PUNTATA"""
 import glob, json, os, re, sys
 sys.path.insert(0, os.environ.get('VOCE_PY') or (glob.glob('/root/.claude/skills/synced/*/colonna-sonora/scripts') + ['/home/user/assistente-personale/.agents/skills/colonna-sonora/scripts'])[0])
 from voce import tempi_schermo  # noqa: E402
-MAX = 84
+MAX = 66
 v = json.load(open('voce/voce.json')); cfg = json.load(open(os.path.join(sys.argv[1], 'puntata.json')))
 assert len(v) == len(cfg['pause']), f"frasi {len(v)}, pause {len(cfg['pause'])}"
 inizi, s = [], cfg.get('inizio', 1.2)
