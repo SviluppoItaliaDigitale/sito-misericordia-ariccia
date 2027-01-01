@@ -4884,6 +4884,26 @@ html.a11y-hide-translate-button #lang-modal { display: none !important; }
   overflow-y: auto;
 }
 
+/* Campo sempre pronto: quello di Pagefind resta nascosto e riceve il testo */
+.pcg-ricerca-modulo { position: relative; display: flex; gap: 0.5rem; margin: 0 0 0.5rem; }
+.pcg-ricerca-modulo > .bi { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); line-height: 1; color: #003F85; pointer-events: none; }
+.pcg-ricerca-modulo input {
+  flex: 1 1 auto; min-width: 0; height: 52px; padding: 0 0.9rem 0 2.7rem;
+  font-size: 1.1rem; color: #1a1a1a; background: #ffffff;
+  border: 2px solid #003F85; border-radius: 8px; box-shadow: none; -webkit-appearance: none; appearance: none;
+}
+.pcg-ricerca-modulo input::-webkit-search-cancel-button { display: none; }
+.pcg-ricerca-modulo input::placeholder { color: #5b6770; opacity: 1; }
+.pcg-ricerca-modulo input:focus { outline: 3px solid #FCEB0C; outline-offset: 1px; }
+.pcg-ricerca-modulo button {
+  flex: 0 0 auto; min-width: 44px; min-height: 44px; padding: 0 0.8rem; font-weight: 600;
+  color: #003F85; background: #eef2f7; border: 0; border-radius: 8px;
+}
+.pcg-ricerca-modulo button:hover { color: #ffffff; background: #003F85; }
+#pcg-ricerca-ui .pagefind-ui__search-input,
+#pcg-ricerca-ui .pagefind-ui__search-clear { display: none !important; }
+#pcg-ricerca-ui .pagefind-ui__form::before { content: none; }
+
 .pcg-ricerca-footer {
   display: flex;
   flex-wrap: wrap;
@@ -8913,3 +8933,20 @@ html.a11y-contrast-yellow-black .s3d-chip[aria-pressed="true"], html.a11y-contra
   .disc-elenco a[href]::after, .disc-fonte a[href]::after, .disc-riepilogo a[href]::after { content: none !important; }
   .disc-voce { border-bottom: .5pt solid #666; }
 }
+
+/* ==========================================================================
+ * CERCA GIOCHI: campo «Che gioco cerchi?» in home e nel catalogo informativo
+ * Partial: partials/cerca-giochi.html. Porta a /giochi/?cerca=…
+ * ========================================================================== */
+.cerca-giochi { max-width: 34rem; margin: 0 auto 1.5rem; }
+.cerca-giochi label { display: block; margin: 0 0 0.35rem; font-weight: 700; color: #003F85; }
+.cerca-giochi-riga { display: flex; gap: 0.5rem; }
+.cerca-giochi input {
+  flex: 1 1 auto; min-width: 0; height: 52px; padding: 0 0.9rem; font-size: 1.1rem; color: #1a1a1a;
+  background: #ffffff; border: 2px solid #003F85; border-radius: 6px; box-shadow: none;
+}
+.cerca-giochi input::placeholder { color: #5b6770; opacity: 1; }
+.cerca-giochi input:focus { outline: 3px solid #FCEB0C; outline-offset: 1px; }
+.cerca-giochi .btn { flex: 0 0 auto; min-height: 52px; }
+.article-body .cerca-giochi, .content-body .cerca-giochi { margin-left: 0; }
+@media print { .cerca-giochi { display: none; } }

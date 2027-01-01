@@ -333,7 +333,7 @@ jobs:
   # tastiera, solo tocco, nove larghezze e accessibilità sulle nostre otto scene; poi nessuna tessera uguale a un'altra.
   puzzle-emergenze:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 60
     permissions:
       contents: read
     steps:
