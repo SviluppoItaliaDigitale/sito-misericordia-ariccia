@@ -19,7 +19,7 @@
   /* granuli: fermi nella cellula; alla liberazione una parte esce e raggiunge la parete del capillare */
   function granuli(t, vis) { for (let i = 0; i < NG; i++) { const y = 1 - 2 * hash(i * 3.1), a = hash(i * 5.7) * 6.283, r = 0.55 + 0.42 * hash(i * 7.9), c = Math.sqrt(1 - y * y), da = [cel.position.x + r * c * Math.cos(a), cel.position.y + r * y, r * c * Math.sin(a)], va = i % 5 < 3, t0 = T_LIB + (E1 - T_LIB - 0.6) * hash(i * 2.3), u = va ? clamp((t - t0) / 2.6) : 0, e = u * u * (3 - 2 * u);
       const ax = cel.position.x + (hash(i * 9.3) - 0.5) * 5.2, ay = V.g.position.y + 1.25 + 0.5 * hash(i * 4.7); _v.set(mix(da[0], ax, e), mix(da[1], ay, e) + 0.35 * Math.sin(Math.PI * u) * (hash(i) - 0.5), mix(da[2], 0.15, e)); _s.setScalar(mix(0.085, 0.060, e)); fGra(i, 1 - ss(0.85, 1, u)); _m.compose(_v, _q, _s); gra.setMatrixAt(i, _m); } fGra.fine(); gra.instanceMatrix.needsUpdate = true; }
-  const RAMO = T.RAMI.find(r => r.nome === 'FMA68220') || T.RAMI[0], PB = RAMO.punti[Math.round(RAMO.punti.length * 0.62)].clone(), mb = new THREE.Group(); dentro.add(mb); mb.position.copy(PB); mb.scale.setScalar(0.0036); mb.rotation.y = -16 * Math.PI / 180; const BR = BRONCO.crea(K, mb);
+  const RAMO = T.RAMI.find(r => r.nome === 'FMA68220') || T.RAMI[0], PB = RAMO.punti[Math.round(RAMO.punti.length * 0.62)].clone(), mb = new THREE.Group(); dentro.add(mb); mb.position.copy(PB); mb.scale.setScalar(0.0036); mb.rotation.y = -16 * Math.PI / 180; const BR = BRONCO.crea(K, mb); let vBr = 0; K.miscele.push({ mostra: a => { BR.g.visible = a; }, o: () => vBr });
 
   /* ============================================================ telecamera */
   const cT = VERT ? [0, 0.87, 0.08] : [-0.30, 0.83, 0.08], cM = PM.toArray(), cB = [PB.x, PB.y + (VERT ? 0 : 0.0008), PB.z], M1 = F(3, 0.02), E1 = F(4, -0.04), M2 = T_GON - 0.9, E2 = F(5, -0.05), dM = VERT ? 0.047 : 0.0455;
@@ -74,7 +74,7 @@
     T.acc.bro.value = 0.8 * fin(t, M2 - 1, M2 + 1, 0.5, 0.5); const w = k => mix(1, k, calo); CIR.aggiorna(corsa(t), { testa: w(0.5), braccia: w(0.3), gambe: w(0.3), pancia: w(0.4) }, lon, mix(0.7, 1.55, int));
     const v1 = (1 - ss(0.07, 0.22, d)) * (t < F(4, 0.3) && t < M2 ? 1 : 0), v2 = (1 - ss(0.07, 0.22, d)) * (v1 > 0 || t < M2 ? 0 : 1);
     macro.visible = v1 > 0.01; if (macro.visible) { const a = ss(T_DIL, T_DIL + 1.5, t); V.aggiorna({ t, f: fv(t), cal: mix(1, 1.38, a), esce: ss(T_ESC, T_ESC + 1.5, t), vis: v1 }); MCEL.mem.opacity = v1; MCEL.nuc.opacity = MCEL.gra.opacity = v1; granuli(t, v1); }
-    mb.visible = v2 > 0.01; if (mb.visible) BR.aggiorna({ m: 0.9 * ss(T_RES, T_RES + 1.5, t), gon: ss(T_GON, T_GON + 1.6, t), mu: 0, R, vis: v2, t });
+    vBr = v2; mb.visible = v2 > 0.01; if (mb.visible) BR.aggiorna({ m: 0.9 * ss(T_RES, T_RES + 1.5, t), gon: ss(T_GON, T_GON + 1.6, t), mu: 0, R, vis: 1, t });
     segni(s2, t); const Z = VERT ? {} : { y: 270, h: 380 }, Zf = VERT ? { y: 850, h: 360 } : { y: 250, h: 470 };
     K.azione(s2, t, { zona: Z, inizio: TP(6, 'chiama', 0.4) - 0.4, fine: F(7, -0.04), simbolo: 'tel', titolo: 'Chiama subito il 112', righe: ['al primo sospetto'] });
     K.azione(s2, t, { zona: Z, inizio: F(7, 0.02), fine: F(8, -0.05), numero: '!', titolo: 'Il suo autoiniettore', righe: ['se ha l’adrenalina prescritta,', 'aiuta la persona a usarla'] });

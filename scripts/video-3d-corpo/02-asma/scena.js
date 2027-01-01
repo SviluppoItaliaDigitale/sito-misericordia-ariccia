@@ -12,7 +12,9 @@
   /* ============================================================ il bronco a strati, lungo l'asse z, con il taglio a gradini */
   const RAMO = T.RAMI.find(r => r.nome === 'FMA68220') || T.RAMI[0], PM = RAMO.punti[Math.round(RAMO.punti.length * 0.62)].clone(), AZ = -16, UB = 0.0036;
   const macro = new THREE.Group(); dentro.add(macro); macro.position.copy(PM); macro.scale.setScalar(UB); macro.rotation.y = AZ * Math.PI / 180;
-  const MAL = BRONCO.crea(K, macro), SANO = BRONCO.crea(K, macro);
+  const MAL = BRONCO.crea(K, macro), SANO = BRONCO.crea(K, macro), OPA = { mal: 0, sano: 0 };
+  /* i due bronchi compaiono e spariscono come immagini intere: nessuno strato si vede attraverso l'altro */
+  K.miscele.push({ mostra: a => { MAL.g.visible = a; }, o: () => OPA.mal }, { mostra: a => { SANO.g.visible = a; }, o: () => OPA.sano });
   /* stato della crisi nel tempo: muscolo, gonfiore, muco */
   const mK = t => ss(T_CRISI, T_CRISI + 1.6, t) * (1 - 0.88 * ss(T_RIL, T_RIL + 2.4, t)), gK = t => ss(T_GONF, T_GONF + 1.6, t) * (1 - 0.10 * ss(T_RIL + 1, T_RIL + 3.5, t)), uK = t => ss(T_MUCO, T_MUCO + 1.6, t);
 
@@ -25,8 +27,8 @@
     { t: F(2, 0.42), c: [C[0] * 0.8, C[1] + 0.02, C[2]], az: -10, el: 3, d: 0.26 },
     { t: M1 + 0.7, c: CB, az, el: 2, d: VERT ? 0.0215 : 0.0235, dv: 1.18 },
     { t: F(3, 0.93), az: az + 10, el: 5, d: VERT ? 0.0195 : 0.0222, facilita: 'lineare' },
-    { t: F(4, 0.22), c: CC, az: -6, el: 2, d: VERT ? 0.0375 : 0.0315 },
-    { t: E1, az: 4, el: 4, d: VERT ? 0.0365 : 0.0305, facilita: 'lineare' },
+    { t: F(4, 0.22), c: CC, az: -6, el: 2, d: VERT ? 0.0470 : 0.0315 },
+    { t: E1, az: 4, el: 4, d: VERT ? 0.0460 : 0.0305, facilita: 'lineare' },
     { t: F(5, 0.16), c: VERT ? [0, 1.10, 0.08] : [0.20, 1.20, 0.08], az: -14, el: 3, d: VERT ? 1.5 : 1.35 },
     { t: F(5, 0.90), az: 8, el: 3, d: VERT ? 1.45 : 1.3, facilita: 'lineare' },
     { t: M2 + 0.9, c: CB, az, el: 2, d: VERT ? 0.0215 : 0.0235 },
@@ -55,12 +57,12 @@
   /* ---------- disegni: elenco dei segni e figura seduta, leggermente in avanti, con le braccia appoggiate */
   const SEGNI = [['fischi', 'fischi'], ['tosse', 'tosse'], ['fiato corto', 'fiato'], ['oppressione al petto', 'oppressione']];
   function segni(c, t) { const a = fin(t, TP(5, 'fischi', 0.35) - 0.5, F(6, -0.06), 0.45, 0.4); if (a <= 0.001) return; const Z = VERT ? { x: 110, y: 850, w: 830, r: 78 } : { x: 1230, y: 270, w: 590, r: 92 };
-    c.save(); c.globalAlpha = a; pannello(c, Z.x, Z.y, Z.w, 84 + SEGNI.length * Z.r); testo(c, 'Durante la crisi', Z.x + 34, Z.y + 56, 34, 800, KIT.giallo);
+    c.save(); c.globalAlpha = a; pannello(c, Z.x, Z.y, Z.w, 98 + SEGNI.length * Z.r); testo(c, 'Durante la crisi', Z.x + 34, Z.y + 56, 34, 800, KIT.giallo);
     SEGNI.forEach(([s, p], i) => { const b = morb((t - TP(5, p, 0.4 + 0.1 * i) + 0.15) / 0.4); c.globalAlpha = a * b; const y = Z.y + 84 + i * Z.r + 46 + (1 - b) * 14; c.fillStyle = KIT.giallo; c.beginPath(); c.arc(Z.x + 50, y - 12, 9, 0, 7); c.fill(); testo(c, s, Z.x + 80, y, 38, 700, '#FFFFFF'); }); c.restore(); }
   function seduta(c, x, y, k, a, t) { if (a <= 0.001) return; c.save(); c.globalAlpha = a; c.translate(x, y); c.scale(k, k); c.lineCap = c.lineJoin = 'round'; const L = (w, col, ...p) => { c.lineWidth = w; c.strokeStyle = col; c.beginPath(); p.forEach(([a, b], i) => (i ? c.lineTo(a, b) : c.moveTo(a, b))); c.stroke(); };
     L(9, '#009FE3', [-70, -66], [-70, 92]); L(9, '#009FE3', [-70, 22], [6, 22], [6, 92]); L(9, '#009FE3', [58, -8], [150, -8]); L(9, '#009FE3', [134, -8], [134, 92]);   // sedia e tavolo
     L(30, '#FFFFFF', [-44, 2], [-14, -76]); L(24, '#FFFFFF', [-44, 4], [36, 6], [38, 84], [58, 86]); L(17, '#FFFFFF', [-8, -70], [34, -22], [84, -20]); c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(12, -112, 25, 0, 7); c.fill();
-    L(20, KIT.giallo, [50, -99], [88, -95]);                                                     // distanziatore, con il boccaglio alla bocca
+    L(11, KIT.giallo, [37, -101], [50, -99]); L(20, KIT.giallo, [52, -99], [88, -95]);                                                     // distanziatore, con il boccaglio alla bocca
     L(13, KIT.giallo, [102, -94], [118, -93]); L(17, KIT.giallo, [122, -92], [124, -112]); L(13, '#009FE3', [125, -124], [126, -138]);   // inalatore: boccaglio verso il distanziatore, bomboletta in alto
     L(16, '#FFFFFF', [-12, -66], [52, -46], [112, -76]); L(11, '#FFFFFF', [112, -76], [134, -94]);          // l'altra mano lo regge
     L(3, '#009FE3', [88, -95], [52, -99]); for (let i = 0; i < 4; i++) { const u = ((t || 0) * 0.55 + i / 4) % 1; c.globalAlpha = a * Math.sin(Math.PI * u); c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(mix(88, 50, u), mix(-95, -99, u) + (i % 2 ? 3 : -3), 3.4, 0, 7); c.fill(); } c.restore(); }   // spruzzo verso la bocca: si muove
@@ -71,8 +73,8 @@
     T.aspetto(t, { tor, fuori: 1 - vicino, lon, bpm: 76 }); K.opacita('diaframma', lon * ss(0.40, 0.75, dn)); T.acc.bro.value = fin(t, F(1, 0.5), F(2, 0.4), 0.6, 0.5) * 0.8 + fin(t, F(5, 0.1), F(6, -0.05), 0.5, 0.4) * 0.6;
     T.aria(R, lon * (1 - 0.5 * ss(1.3, 2, dn)), clamp(d * 0.0042, 0.0006, 0.0034), t > F(5) && t < F(6) ? 0.16 : 0.33);
     const vM = 1 - ss(0.10, 0.22, dn), due = t < F(5, 0.5) ? ss(F(4, 0.02), F(4, 0.24), t) : 0;
-    macro.visible = vM > 0.01; const sx = VERT ? 1.12 : XM * 1.1;
-    MAL.g.position.x = sx * due; SANO.g.position.x = -sx; MAL.aggiorna({ m: mK(t), gon: gK(t), mu: uK(t), R, vis: vM, t }); SANO.aggiorna({ m: 0, gon: 0, mu: 0, R, vis: vM * ss(0.88, 1, due), t });
+    macro.visible = vM > 0.01; OPA.mal = vM; OPA.sano = vM * ss(0.88, 1, due); const sx = VERT ? 1.46 : XM * 1.1;
+    MAL.g.position.x = sx * due; SANO.g.position.x = -sx; MAL.aggiorna({ m: mK(t), gon: gK(t), mu: uK(t), R, vis: 1, t }); SANO.aggiorna({ m: 0, gon: 0, mu: 0, R, vis: 1, t });
     segni(s2, t);
     const A7 = { zona: VERT ? { y: 838, h: 370 } : { y: 260, h: 360 }, inizio: F(7, 0.14), fine: F(8, -0.01), numero: '✓', titolo: 'Il suo inalatore', righe: ['se ha l’asma, come prescritto,', 'con il distanziatore se c’è;', 'seduto, un po’ in avanti'] }; K.azione(s2, t, A7);
     const vS = fin(t, F(7, 0.14), F(8, -0.01), 0.45, 0.35); seduta(s2, VERT ? 775 : 1690, VERT ? 1006 : 390, VERT ? 1.1 : 0.8, vS, t);

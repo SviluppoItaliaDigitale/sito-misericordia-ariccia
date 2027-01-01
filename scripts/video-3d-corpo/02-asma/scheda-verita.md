@@ -20,8 +20,11 @@ Asthma?», <https://www.nhlbi.nih.gov/health/asthma>; **[F]** NHLBI, «Causes an
 | 8 | Persona **seduta, leggermente in avanti, braccia appoggiate**; mai sdraiata. | [D] |
 | 9 | Inalatore **della persona**, con distanziatore se c'è; nessun numero di spruzzi, nessuna marca. | [C] p. 12 |
 | 10 | 112 se è grave o non migliora, senza aspettare. | [A], [D] |
-| 11 | Distanziatore con il boccaglio alla bocca; inalatore nel distanziatore con la bomboletta **in alto**, retto dalla mano. | uso del dispositivo, dal giro 1 |
+| 11 | Distanziatore con il boccaglio alla bocca; inalatore nel distanziatore con la bomboletta **in alto**, retto dalla mano. | MedlinePlus, uso dell'inalatore con distanziatore, <https://medlineplus.gov/ency/patientinstructions/000042.htm> |
 
 Nella pagina della puntata va scritto che l'effetto del farmaco richiede qualche minuto e che senza inalatore si chiama il 112.
 
 Disegnati e coperti dalla nota «SCHEMA · NON IN SCALA»: il bronco ingrandito, il muco, l'aria, la figura seduta.
+
+Per la pagina: segni gravi (non riesce a parlare, labbra o dita blu, sonnolenza o confusione); l'inalatore è quello **della persona**, mai di un altro;
+gonfiore di labbra o lingua può essere anafilassi: 112 subito; seduta, un po' in avanti, non sdraiata. Il tempo d'azione del farmaco va scritto solo con una fonte.
