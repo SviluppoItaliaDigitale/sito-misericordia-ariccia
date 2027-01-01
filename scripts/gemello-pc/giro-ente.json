@@ -1,0 +1,17 @@
+{
+ "nome": "Misericordia di Ariccia",
+ "nome_breve": "Misericordia di Ariccia",
+ "sito": "www.misericordia-ariccia.it",
+ "microtesto": "MISERICORDIA DI ARICCIA · www.misericordia-ariccia.it · grafica della Confraternita di Misericordia di Ariccia ODV · © {anno} · ",
+ "licenza": "Materiale didattico gratuito, licenza CC BY-NC-SA 4.0",
+ "colore": "#003F85",
+ "accento": "#FCEB0C",
+ "logo": "scripts/grafica-brand/modelli-nazionali/loghi/stemma-misericordie.png",
+ "logo_alt": "Stemma delle Misericordie",
+ "carattere": "Montserrat",
+ "font": {
+  "400": "scripts/grafica-brand/modelli-nazionali/font/montserrat-latin.woff2",
+  "600": "scripts/grafica-brand/modelli-nazionali/font/montserrat-latin.woff2",
+  "700": "scripts/grafica-brand/modelli-nazionali/font/montserrat-latin.woff2"
+ }
+}

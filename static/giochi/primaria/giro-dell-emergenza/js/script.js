@@ -277,11 +277,27 @@
     p.ultime[m] = p.mazzi[m].pop();
     return p.ultime[m];
   }
-  /* Avanza di una casella per volta. Restituisce false se nel frattempo è cominciata un'altra partita. */
+  /* La strada di ogni mossa, dado o carta: le caselle toccate, in ordine. Si vince solo con il numero esatto: dalla 36 i passi
+     in più si fanno tornando indietro. Sotto la casella 1 non si va. */
+  function percorso(da, passi) {
+    var strada = [], n = da, verso = passi < 0 ? -1 : 1, k;
+    for (k = Math.abs(passi); k > 0; k--) {
+      if (n === 36) verso = -1;
+      if (n === 1 && verso < 0) break;
+      n += verso;
+      strada.push(n);
+    }
+    return strada;
+  }
+  function destinazione(da, passi) { return percorso(da, passi).pop() || da; }
+  function rimbalza(da, passi) { return da + passi > 36; }
+  /* Una casella per volta. Chi ha vinto si guarda solo alla fine: passare dalla 36 non basta.
+     Restituisce false se nel frattempo è cominciata un'altra partita. */
   async function muovi(passi, id) {
-    var x = p.g[p.t], arrivo = Math.max(1, Math.min(36, x.pos + passi)), verso = arrivo > x.pos ? 1 : -1;
-    while (x.pos !== arrivo) {
-      if (fermo()) x.pos = arrivo; else x.pos += verso;
+    var x = p.g[p.t], strada = percorso(x.pos, passi);
+    while (strada.length) {
+      if (fermo()) strada = strada.slice(-1);
+      x.pos = strada.shift();
       posa();
       if (zoom > 100) centra();
       if (!fermo()) await attesa(280);
@@ -298,7 +314,7 @@
     else if (p.fase === 'arrivo') finisci();
   }
   async function tira() {
-    var id = p.id, n = caso(6) + 1, k, giro = [2, 5, 1, 6, 3, 4, 2, 6, 1], x = p.g[p.t], t;
+    var id = p.id, n = caso(6) + 1, k, giro = [2, 5, 1, 6, 3, 4, 2, 6, 1], x = p.g[p.t], t, arrivo = destinazione(x.pos, n), indietro = rimbalza(x.pos, n);
     p.fase = 'moto';
     guida('Il dado rotola…', 'Aspetta il numero: non devi fare niente.');
     inVista($('guida'), $('vista'));
@@ -312,22 +328,26 @@
       $('dado').classList.remove('rotola');
     }
     faccia(n);
-    guida('È uscito ' + n + ': il mezzo si muove', 'Guardalo sul tabellone: va alla casella ' + Math.min(36, x.pos + n) + '.');
+    guida('È uscito ' + n + ': il mezzo si muove', dove(arrivo, indietro));
     if (!fermo()) await attesa(600);
     if (p.id !== id || !await muovi(n, id)) return;
     t = tipo(x.pos);
+    indietro = indietro ? 'È uscito ' + n + ': superi la 36 e torni indietro alla casella ' + x.pos : '';
     if (t === 'arrivo') {
       p.fase = 'arrivo';
       guida(p.g.length > 1 ? 'Giocatore ' + (p.t + 1) + ', sei al punto sicuro!' : 'Sei al punto sicuro!', 'È uscito ' + n + ' e la casella 36 è raggiunta.', 'Concludi la partita');
     } else if (t === 'normale') {
       p.fase = 'passa';
-      guida('Casella ' + x.pos + ': nessuna carta', 'È uscito ' + n + '. Con il simbolo ● non si pesca. ' + dopo(), p.g.length > 1 ? 'Passa il turno' : 'Continua');
+      guida('Casella ' + x.pos + ': nessuna carta', (indietro || 'È uscito ' + n) + '. Con il simbolo ● non si pesca. ' + dopo(), p.g.length > 1 ? 'Passa il turno' : 'Continua');
     } else {
       p.fase = 'pesca';
       p.carta = { m: t };
-      guida('Pesca una carta ' + G.simboli[t][1], 'È uscito ' + n + ': sei alla casella ' + x.pos + ', con il simbolo ' + G.simboli[t][0] + '.', 'Pesca ' + G.simboli[t][1]);
+      guida('Pesca una carta ' + G.simboli[t][1], (indietro || 'È uscito ' + n + ': sei alla casella ' + x.pos) + ', con il simbolo ' + G.simboli[t][0] + '.', 'Pesca ' + G.simboli[t][1]);
     }
     annuncia($('perche').textContent + ' ' + $('cosa').textContent + '.');
+  }
+  function dove(arrivo, indietro) {
+    return indietro ? 'Guardalo sul tabellone: tocca la 36 e torna indietro alla casella ' + arrivo + '.' : 'Guardalo sul tabellone: va alla casella ' + arrivo + '.';
   }
   function dopo() {
     return p.g.length > 1 ? 'Adesso tocca al giocatore ' + ((p.t + 1) % p.g.length + 1) + '.' : 'Continua: tocca ancora a te.';
@@ -370,10 +390,10 @@
       else if (i === k) { b[i].classList.add('wrong'); b[i].firstChild.textContent = '✗'; }
       else b[i].classList.add('spenta');
     }
-    arrivo = Math.max(1, Math.min(36, x.pos + p.passi));
+    arrivo = destinazione(x.pos, p.passi);
     mossa = p.passi > 0 ? 'avanzi di\u00a0' + p.passi : p.passi < 0 ? 'arretri di\u00a0' + (-p.passi) : 'resti su questa casella';
     if (arrivo === 36) poi = 'Raggiungi il punto sicuro, alla casella 36!';
-    else poi = (p.passi ? 'Il mezzo va alla casella ' + arrivo + '. ' : 'Non perdi il prossimo turno. ') + dopo();
+    else poi = (rimbalza(x.pos, p.passi) ? 'Il mezzo supera la 36 e torna indietro alla casella ' + arrivo + '. ' : p.passi ? 'Il mezzo va alla casella ' + arrivo + '. ' : 'Non perdi il prossimo turno. ') + dopo();
     if (window.AudioSintetico) { if (ok) window.AudioSintetico.dingPositivo(); else window.AudioSintetico.tonoNeutro(); }
     guida(ok ? 'Giusto: ' + mossa + '!' : 'Non proprio: ' + mossa, (ok ? '' : 'La risposta giusta è ' + 'ABC'.charAt(giusta) + '. ') + c.spiegazione,
       arrivo === 36 ? 'Concludi la partita' : p.g.length > 1 ? 'Passa il turno' : 'Continua', poi);
@@ -381,14 +401,15 @@
     inVista($('adesso'), $('azione'));
   }
   async function dopoCarta() {
-    var id = p.id, x = p.g[p.t], da = x.pos, arrivo = Math.max(1, Math.min(36, da + p.passi));
-    if (arrivo !== da) {
+    var id = p.id, x = p.g[p.t], da = x.pos, indietro = rimbalza(da, p.passi);
+    if (percorso(da, p.passi).length) {
       p.fase = 'moto';
-      guida('Il mezzo si muove', 'Guardalo sul tabellone: va alla casella ' + arrivo + '.');
+      guida('Il mezzo si muove', dove(destinazione(da, p.passi), indietro));
       inVista($('guida'), $('vista'));
       if (!await muovi(p.passi, id)) return;
     }
     if (x.pos === 36) finisci();
+    else if (indietro) passa((p.g.length > 1 ? 'Giocatore ' + (p.t + 1) + ' torna' : 'Torni') + ' indietro dalla 36 alla casella ' + x.pos + '. ');
     else passa((p.g.length > 1 ? 'Giocatore ' + (p.t + 1) + ' alla' : x.pos === da ? 'Resti alla' : 'Ora sei alla') + ' casella ' + x.pos + '. ');
   }
   function passa(prima) {
