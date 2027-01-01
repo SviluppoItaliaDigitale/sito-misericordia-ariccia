@@ -91,7 +91,7 @@ window.PUZZLE_ENTE = {
       fonte: { nome: 'Croce Rossa Italiana, Pillole di primo soccorso: traumi a ossa, articolazioni e muscoli', url: 'https://cri.it/cosa-facciamo/salute/primo-soccorso/pillole-di-primo-soccorso/traumi-ossa-articolazioni-muscoli/' } },
     { id: 'petto', gruppo: 'soccorso', titolo: 'Un dolore al petto',
       alt: 'In piazza, nel giorno del mercato, un uomo è seduto su una panchina con una mano sul petto. Una donna seduta accanto lo tranquillizza e un uomo in piedi chiama il 112.',
-      consiglio: 'Se qualcuno ha un forte dolore al petto, chiama subito un adulto e il 112. Fatelo mettere comodo, seduto o sdraiato, e restate con lui.',
+      consiglio: 'Se qualcuno sente all’improvviso un dolore o un peso al petto, anche se non è forte, chiama subito un adulto e il 112. Fatelo mettere comodo, seduto o sdraiato, e restate con lui.',
       fonte: { nome: 'Italian Resuscitation Council, Linee guida 2025: primo soccorso', url: 'https://www.ircouncil.it/wp-content/uploads/2026/04/CAPITOLO_12-PRIMO-SOCCORSO_15.04.2026.pdf' } },
     { id: 'ictus', gruppo: 'soccorso', titolo: 'Riconoscere l’ictus',
       alt: 'Un uomo è seduto su una sedia: un lato della bocca scende e un braccio non si alza. Una donna gli tiene una mano sulla spalla e un uomo chiama il 112. Un cartello mostra i tre segni: viso, braccia, parola.',

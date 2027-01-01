@@ -558,7 +558,7 @@ ff60470dec4cc114  primaria/puzzle-emergenze/ente/mini/spesa.jpg
 1bdee545f1b9a237  primaria/puzzle-emergenze/ente/mini/trasporto.jpg
 5f3bfc5eb264c757  primaria/puzzle-emergenze/ente/mini/ustione.jpg
 4d2ba21f16c2d39c  primaria/puzzle-emergenze/ente/mini/visita.jpg
-be7d9d17b25e6b63  primaria/puzzle-emergenze/ente/pacchetto.js
+622feb584e6efba8  primaria/puzzle-emergenze/ente/pacchetto.js
 35be52c18731d5d6  primaria/puzzle-emergenze/ente/scene/accoglienza.svg
 0309913d957c1848  primaria/puzzle-emergenze/ente/scene/allergia.svg
 6addcd3bcb39a25b  primaria/puzzle-emergenze/ente/scene/ambulanza.svg
