@@ -1,0 +1,25 @@
+{{- /* Elenco dei giochi, letto dalle loro pagine in static/giochi: un gioco nuovo compare da solo.
+       Ogni voce: percorso, titolo, descrizione, area (infanzia, primaria, ragazzi o vuota). Lo usa la ricerca del sito. */ -}}
+{{- $elenco := slice -}}
+{{- $cartelle := slice "" "infanzia/" "primaria/" "ragazzi/" -}}
+{{- range $area := $cartelle -}}
+  {{- range readDir (print "static/giochi/" $area) -}}
+    {{- if .IsDir -}}
+      {{- $percorso := print "giochi/" $area .Name "/" -}}
+      {{- $file := print "static/" $percorso "index.html" -}}
+      {{- if fileExists $file -}}
+        {{- $html := readFile $file -}}
+        {{- $titolo := index (findRESubmatch `(?is)<title>\s*(.*?)\s*</title>` $html 1) 0 -}}
+        {{- with $titolo }}{{ $titolo = index . 1 }}{{ else }}{{ errorf "Gioco senza titolo: %s" $file }}{{ end -}}
+        {{- $descrizione := "" -}}
+        {{- range first 1 (findRESubmatch `(?is)<meta[^>]*name="description"[^>]*content="([^"]*)"` $html 1) }}{{ $descrizione = index . 1 }}{{ end -}}
+        {{- $elenco = $elenco | append (dict
+              "percorso" (print "/" $percorso)
+              "titolo" ($titolo | htmlUnescape | replaceRE `\s+(—|·|\|)\s+.*$` "")
+              "descrizione" ($descrizione | htmlUnescape)
+              "area" (strings.TrimSuffix "/" $area)) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $elenco -}}
