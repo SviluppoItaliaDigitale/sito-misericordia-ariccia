@@ -63,7 +63,7 @@ SONNO = dict(CERVELLO, gruppi=dict(CERVELLO['gruppi'], **VISTA['gruppi'], palpeb
 DENTI = dict(RESP, gruppi=dict(RESP['gruppi'], cranio=(['FMA46565'], [], 0.25), denti_inf=([], [f'FJ{k}' for k in (*range(1254, 1261), *range(1268, 1275))], 0.9), denti_sup=([], [f'FJ{k}' for k in (*range(1261, 1268), *range(1275, 1282))], 0.9),
              gengiva_sup=([], ['FJ1252'], 0.9), gengiva_inf=([], ['FJ1253'], 0.9), mandibola=(['FMA52748'], [], 0.5)))
 PUNTATE = {
-    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI, '19': UDITO, '20': VISTA, '21': ADDOME, '22': RESP, '23': RESP, '24': RESP, '25': RIPARA, '26': MIDOLLO, '27': ADDOME, '28': RESP, '29': ORMONI, '30': CERVELLO, '31': SONNO, '32': CERVELLO, '33': CERVELLO, '34': DENTI,
+    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI, '19': UDITO, '20': VISTA, '21': ADDOME, '22': RESP, '23': RESP, '24': RESP, '25': RIPARA, '26': MIDOLLO, '27': ADDOME, '28': RESP, '29': ORMONI, '30': CERVELLO, '31': SONNO, '32': CERVELLO, '33': CERVELLO, '34': DENTI, '35': DIGERENTE,
     '01': {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)},
            'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs'], 'bronchi': True, 'lobi': True},
 }

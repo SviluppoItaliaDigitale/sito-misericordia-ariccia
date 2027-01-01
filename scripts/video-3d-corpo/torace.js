@@ -32,10 +32,10 @@ window.TORACE = (function () {
     const LOBI = ['lobo_dx_sup', 'lobo_dx_medio', 'lobo_dx_inf', 'lobo_sx_sup', 'lobo_sx_inf'], COL = [0xf0a0a2, 0xe98f94, 0xf4aeb0, 0xf0a0a2, 0xe98f94];
     LOBI.forEach((n, i) => { const m = parte(n, prepara(std(COL[i], { depthWrite: false, side: THREE.FrontSide }), { lobo: true, vertice: V, acceso: acc.pol, tinta: [0.30, 0.10, 0.10] })); m.renderOrder = 4; m.userData.mai = true; });
     parte('trachea', prepara(std(0xdfeaf2), { vertice: V, acceso: acc.bro, tinta: [0.10, 0.30, 0.42] })).renderOrder = 2; parte('laringe', prepara(std(0xcfe0ea), {})).renderOrder = 2; PARTI.trachea.userData.mai = PARTI.laringe.userData.mai = true;
-    parte('diaframma', prepara(std(0xc9564e, { roughness: 0.7 }), { vertice: V, acceso: acc.dia, tinta: [0.42, 0.20, 0.06] })).renderOrder = 1;
+    parte('diaframma', prepara(std(0xc24a52, { roughness: 0.7 }), { vertice: V, acceso: acc.dia, tinta: [0.34, 0.07, 0.10] })).renderOrder = 1;
     const CUORE = ['atrio_dx', 'atrio_sx', 'ventricolo_dx', 'ventricolo_sx', 'coronarie', 'vene_cuore'], CC = [0xb34a42, 0xb34a42, 0xb34a42, 0xb34a42, 0xe23b30, 0x4f7fe8];
     CUORE.forEach((n, i) => parte(n, prepara(std(CC[i]), { vertice: VC, acceso: acc.cuo, tinta: [0.4, 0.1, 0.06] })));
-    parte('cervello', prepara(std(0xf0b8bd), { acceso: acc.cer, tinta: [0.4, 0.26, 0.08] }));
+    parte('cervello', prepara(std(0xf0b8bd), { acceso: acc.cer, tinta: [0.34, 0.20, 0.23] }));
     parte('arterie', prepara(std(0xd32f2f), {})); parte('vene', prepara(std(0x4f7fe8), {})); parte('arterie_polm', prepara(std(0x4f7fe8), { vertice: V })); parte('vene_polm', prepara(std(0xd32f2f), { vertice: V }));
     const VASI = ['arterie', 'vene', 'arterie_polm', 'vene_polm'], cc = v3(P.cuore);
     /* opacità dell'insieme: tor 0 = figura intera, 1 = dettaglio del torace; fuori 0 = solo bronchi e profili; lon 0 = nascosto */

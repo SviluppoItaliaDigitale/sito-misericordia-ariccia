@@ -9,6 +9,8 @@ Fonti: **[A]** NHLBI (NIH), «What Breathing Does for the Body», <https://www.n
 **[D]** NHS, «Shortness of breath», <https://www.nhs.uk/symptoms/shortness-of-breath/>, letta il 1/1/2027: la difficoltà
 respiratoria grave è fra i casi da emergenza; stesso consiglio nella scheda «asma» del dossier del sito. (La tab. 3 di IRC 2025,
 cap. 12, p. 9, riguarda la persona incosciente: non va citata qui.)
+**[E]** Regione Lazio, Numero unico di emergenza 112, <https://comunicazione.regione.lazio.it/112/> (voce `nue-112-lazio` del registro
+dei dati): il 112 è gratuito, attivo 24 ore su 24, e fa partire anche l'ambulanza.
 
 | # | Che cosa deve essere vero in scena | Fonte | Secondi |
 |---|---|---|---|
@@ -20,12 +22,12 @@ cap. 12, p. 9, riguarda la persona incosciente: non va citata qui.)
 | 6 | Alveoli a grappolo in fondo ai bronchioli, con la rete di capillari **all'esterno** delle sacche. | [B] | 22-32,5; 48-49,5 |
 | 7 | I globuli rossi restano **dentro** il capillare. | [B] | 33-47,5 |
 | 8 | Ossigeno (azzurro) **dall'alveolo al sangue**, poi sui globuli rossi. | [A] | 33-47,5 |
-| 9 | Anidride carbonica (giallo) **dal sangue all'alveolo**, poi verso l'uscita. | [A] | nel sangue da 32,5 (verticale 36,5); passaggio 44-47,5; uscita 46,5-47,5 e 49,5-56,5 |
+| 9 | Anidride carbonica (giallo) **dal sangue all'alveolo**, poi verso l'uscita. | [A] | entra nel quadro con il sangue che arriva da 34; passaggio 44,5-47,5; uscita 46,5-47,5 e 49,5-56,5 |
 | 10 | Il sangue che arriva è povero di ossigeno (blu), quello che riparte ne è ricco (rosso): colori per convenzione. | [B] | 22-49,5 |
 | 11 | Muscoli, polmoni, cuore e cervello indicati al posto giusto. | [B], [C] | 58,5-63,5 |
-| 12 | Difficoltà respiratoria grave: «Chiama subito il 112» e seguire l'operatore; a schermo «112», a voce «uno, uno, due». | [D] | 64-73,5 |
+| 12 | Difficoltà respiratoria grave: «Chiama subito il 112» e seguire l'operatore; a schermo «112», a voce «uno, uno, due». | [D], [E] | 64-73,5 |
 | 13 | Nota «SCHEMA · NON IN SCALA» in ogni fotogramma. | regola della collana | tutto |
 
 Disegnati e coperti dalla nota: superficie dei lobi (ricostruita da bronchi, coste e diaframma veri), aria, grappolo
-di alveoli, capillari, globuli, molecole, frecce, ampiezza dei movimenti. Semplificazione: i primi globuli blu (33-41 s) arrivano senza anidride carbonica, che compare
-quando la voce ne parla.
+di alveoli, capillari, globuli, molecole, frecce, ampiezza dei movimenti. Semplificazione: i primi globuli blu (33-41 s circa) sono disegnati senza anidride carbonica, che nella
+realtà c'è sempre: entra nel quadro da 34 s con quelli che seguono, per far vedere un passaggio alla volta. Anche l'aria espirata contiene ancora ossigeno.
