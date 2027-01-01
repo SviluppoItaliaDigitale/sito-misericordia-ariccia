@@ -62,3 +62,8 @@ python3 $C/audio.py $C/01-respirare pagina.html                 # musica.wav, sf
 - **Richiamo che parte mentre la telecamera si muove**: il punto è fuori quadro. Si aspetta la fine dello spostamento.
 - `TP(riga, parola)` prende la **prima** volta che la parola compare nella frase («Quasi tutte… quasi due metri», puntata 24).
 - Frase capita male dal riconoscitore anche dopo più riprese: si cambia il testo, non si alza il numero di riprese (27, «microbo ai»).
+- **Ritocchi di pochi secondi** (puntata 2): valgono solo se dopo il render intero non è cambiato un modulo comune (`comune.js`,
+  `torace.js`, `bronco.js`…). Altrimenti i secondi non rifatti restano con l'aspetto vecchio e alla giunta il colore salta: si rifà tutto.
+- **Dissolvenze dei pezzi comuni**: `K.intero(g)`. Non si sfuma l'opacità dei singoli materiali: mentre un pezzo compare se ne vedono gli
+  strati interni e, con due pezzi vicini, l'ordine di profondità si inverte di scatto.
+- **Testi diversi fra orizzontale e verticale** (`VERT ? '…' : '…'`): si accorcia la forma, mai il senso («Muscoli e diaframma», puntata 1).
