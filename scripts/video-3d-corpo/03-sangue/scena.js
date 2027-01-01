@@ -39,7 +39,7 @@
   // posizioni del tappo: dentro l'apertura, poco oltre la parete, mai in mezzo al lume
   const POSTI = Array.from({ length: N_T }, (_, i) => { const a = h(i, 1), th = TH * 0.95 * Math.sqrt(h(i, 2)); return { fx: (a * 2 - 1) * 0.96, th, r: 0.90 + 0.42 * h(i, 3), o: 0.75 * Math.abs(a * 2 - 1) < 0.35 ? 0.35 + 0.65 * h(i, 4) : 0.5 * h(i, 4), d: 0.068 + 0.022 * h(i, 5) }; });
   const NODI = Array.from({ length: 62 }, (_, i) => [h(i, 11) * 2.16 - 1.08, TH * 0.96 * h(i, 12), 0.86 + 0.58 * h(i, 13)]), FIBRE = [];
-  { const visti = new Set(); NODI.forEach((a, i) => NODI.map((b, k) => [Math.hypot((a[0] - b[0]) * 0.62, a[1] - b[1], a[2] - b[2]), k]).sort((x, y) => x[0] - y[0]).slice(1, 5).forEach(([, k]) => { const c = Math.min(i, k) + '-' + Math.max(i, k); if (visti.has(c) || FIBRE.length >= N_F) return; visti.add(c); FIBRE.push({ a, b: NODI[k], o: clamp(0.15 + 0.5 * h(i, 19) + 0.2 * Math.abs(a[0])) }); })); }
+  { const visti = new Set(); NODI.forEach((a, i) => NODI.map((b, k) => [Math.hypot((a[0] - b[0]) * 0.62, a[1] - b[1], a[2] - b[2]), k]).sort((x, y) => x[0] - y[0]).slice(1, 5).forEach(([dd, k]) => { if (dd > 0.42) return; const c = Math.min(i, k) + '-' + Math.max(i, k); if (visti.has(c) || FIBRE.length >= N_F) return; visti.add(c); FIBRE.push({ a, b: NODI[k], o: clamp(0.15 + 0.5 * h(i, 19) + 0.2 * Math.abs(a[0])) }); })); }
   fibre.count = FIBRE.length;   // le istanze in più resterebbero a misura intera
   const punto = (fx, th, r, w) => [fx * Math.max(larg(w, th), 0.05), r * Math.cos(th), -r * Math.sin(th) - 0.02];
 
@@ -61,7 +61,7 @@
     const v = 0.95; for (let i = 0; i < N_R; i++) { const x = scorre(i, 1, t, v), r = 0.72 * Math.sqrt(h(i, 3)), a = Math.PI * h(i, 4); pos(rossi, i, x, r * Math.cos(a) * (1 - sch), -r * Math.sin(a) - 0.10, 0.20 * bordo(x), 1.1 + t * 0.5 + i, i, 0.4 * Math.sin(t + i)); }
     for (let i = 0; i < N_B; i++) { const x = scorre(i, 21, t, v * 0.8); pos(bianchi, i, x, 0.34 - 0.30 * i, -0.34, 0.27 * bordo(x), t * 0.3, i, t * 0.2); }
     for (let i = 0; i < N_P; i++) { const x = scorre(i, 31, t, v), r = 0.86 * Math.sqrt(h(i, 33)), a = Math.PI * h(i, 34); pos(piastr, i, x, r * Math.cos(a) * (1 - sch), -r * Math.sin(a) - 0.06, 0.066 * bordo(x)); }
-    for (let i = 0; i < N_U; i++) { const ph = (t / 3.4 + h(i, 41)) % 1, on = i / N_U < S.perd ? 1 : 0, xs = -1.8 + 1.1 * h(i, 42), xe = (h(i, 43) - 0.5) * 1.1 * w, u1 = ss(0, 0.45, ph), y = mix(0.1 + 0.4 * h(i, 44), 0.95, u1) + 1.45 * ss(0.40, 1, ph); pos(usciti, i, mix(xs, xe, u1), y, -0.16 - 0.28 * h(i, 45), 0.19 * on * clamp(ph / 0.1) * clamp((1 - ph) / 0.18), 1 + t + i, i, 0.5); }
+    for (let i = 0; i < N_U; i++) { const ph = (t / 3.4 + h(i, 41)) % 1, on = i / N_U < S.perd ? 1 : 0, xs = -1.8 + 1.1 * h(i, 42), xe = (h(i, 43) - 0.5) * 1.1 * w, u1 = ss(0, 0.45, ph), y = mix(0.1 + 0.4 * h(i, 44), 0.95, u1) + mix(1.45, 0.72, S.press) * ss(0.40, 1, ph); pos(usciti, i, mix(xs, xe, u1), y, -0.16 - 0.28 * h(i, 45), 0.19 * on * clamp(ph / 0.1) * clamp((1 - ph) / 0.18), 1 + t + i, i, 0.5); }
     POSTI.forEach((p, i) => { const k = ss(p.o * 0.75, p.o * 0.75 + 0.25, S.tap / (S.g ? 1 : 1)), [x, y, z] = punto(p.fx, p.th, p.r, w), da = [x - 2.2, 0.3 - 0.5 * h(i, 51), z * 0.6 - 0.1], u = 1 - Math.pow(1 - k, 2); pos(tappo, i, mix(da[0], x, u), mix(da[1], y, u), mix(da[2], z, u), p.d * clamp(k * 5) * mix(0.8, 1.15, k), i, i * 2, i * 3); });
     for (let i = 0; i < N_C; i++) { const k = ss(h(i, 61) * 0.6, h(i, 61) * 0.6 + 0.4, S.fib), [x, y, z] = punto((h(i, 62) * 2 - 1) * 0.8, TH * 0.8 * h(i, 63), 0.98 + 0.34 * h(i, 64), w); pos(presi, i, x, y, z, 0.17 * k, i, i * 1.3, i * 0.7); }
     FIBRE.forEach((f, i) => { const k = ss(f.o * 0.7, f.o * 0.7 + 0.3, S.fib), a = v3(punto(...f.a, w)), b = v3(punto(...f.b, w)); a.z += 0.16; b.z += 0.16; b.lerp(a, 1 - k); const d = b.clone().sub(a), l = Math.max(1e-5, d.length()); _q.setFromUnitVectors(SU, d.multiplyScalar(1 / l)); _v.copy(a).add(b).multiplyScalar(0.5); _m.compose(_v, _q, _s.set(0.015 * clamp(k * 6) + 1e-6, l, 0.015 * clamp(k * 6) + 1e-6)); fibre.setMatrixAt(i, _m); });
@@ -80,8 +80,8 @@
     { t: F(3, 0.6), c: [C[0], C[1] + 0.72 * UB, C[2]], az: AZ + 2, el: 9, d: dM * 0.66 },
     { t: E1, az: AZ - 10, el: 7, d: dM * 0.62, facilita: 'lineare' },
     { t: F(5, 0.02), c: [C[0] - 0.05, C[1] + 0.08, C[2]], az: 2, el: 4, d: 0.75 },
-    { t: M2 + 0.5, c: [C[0], C[1] + (VERT ? 1.15 : 1.75) * UB, C[2]], az: AZ + 6, el: 6, d: dM * 1.22 },
-    { t: E2, az: AZ - 8, el: 7, d: dM * 1.17, facilita: 'lineare' },
+    { t: M2 + 0.5, c: [C[0], C[1] + (VERT ? 1.70 : 1.75) * UB, C[2]], az: AZ + 6, el: 6, d: dM * (VERT ? 1.42 : 1.22) },
+    { t: E2, az: AZ - 8, el: 7, d: dM * (VERT ? 1.36 : 1.17), facilita: 'lineare' },
     { t: F(7, 0.10), c: VERT ? [0, 1.20, 0.06] : [0.30, 1.32, 0.06], az: 16, el: 3, d: 2.25, dv: 1.0 },
     { t: F(8, 0.95), az: -24, el: 3, d: 2.1, facilita: 'lineare' },
     { t: F(9, 0.22), c: VERT ? [0, 1.12, 0.05] : [0.30, 1.26, 0.05], az: -10, el: 4, d: 2.5 },
@@ -91,11 +91,11 @@
   const mac = (p, o) => Object.assign({ gruppo: macro, punto: typeof p === 'function' ? t => v3(p(t)) : v3(p) }, o), segui = (i, k, v, y, z) => t => { const x = scorre(i, k, t, v); return [x, y, z]; };
   const primo = (n, k, t0, x0) => { let b = [9, 0]; for (let i = 0; i < n; i++) { const d = Math.abs(scorre(i, k, t0, 0.95) - x0); if (d < b[0]) b = [d, i]; } return b[1]; };
   const SCHEDE = [
-    mac([-2.1, 1.06, 0.01], { id: 'vaso', titolo: 'Un vaso sanguigno', sotto: 'aperto a metà', verso: { dx: -260, dy: -150 }, versoV: { dx: -60, dy: -260 }, inizio: M1 + 0.2, fine: T_PIA - 0.3 }),
+    mac([VERT ? -1.0 : -2.1, 1.06, 0.01], { id: 'vaso', titolo: 'Un vaso sanguigno', sotto: 'aperto a metà', verso: { dx: -260, dy: -150 }, versoV: { dx: -60, dy: -260 }, inizio: M1 + 0.2, fine: T_PIA - 0.3 }),
     mac(t => [0.1, 1.05, 0], { id: 'piastrine', titolo: 'Piastrine', sotto: 'formano un primo tappo', verso: { dx: 520, dy: -60 }, versoV: { dx: 200, dy: -330 }, inizio: T_PIA + 0.9, fine: T_FIB - 0.2 }),
     mac(t => [0.2, 1.22, 0], { id: 'fibrina', titolo: 'Rete di fibrina', sotto: 'consolida il coagulo', verso: { dx: 540, dy: -40 }, versoV: { dx: 180, dy: -360 }, inizio: T_FIB + 0.9, fine: E1 - 0.1 }),
     mac([-0.7, 1.8, 0], { id: 'grande', titolo: 'Ferita più grande', sotto: 'il coagulo può non bastare', colore: '#FF9B8F', verso: { dx: -480, dy: -40 }, versoV: { dx: -60, dy: -270 }, inizio: M2 + 0.6, fine: T_PRESS - 0.1 }),
-    mac([1.3, 2.25, 0], { id: 'pressione', titolo: 'Pressione diretta', sotto: 'sulla ferita', verso: { dx: 360, dy: -70 }, versoV: { dx: 120, dy: -190 }, inizio: T_PRESS + 1.1, fine: E2 - 0.05 }) ];
+    mac([1.3, 2.25, 0], { id: 'pressione', titolo: 'Pressione diretta', sotto: 'sulla ferita', verso: { dx: 360, dy: -70 }, versoV: { dx: 60, dy: 190 }, inizio: T_PRESS + 1.1, fine: E2 - 0.05 }) ];
   const SCENE = [{ nome: 'Che cosa trasporta il sangue', inizio: 0 }, { nome: 'Le piastrine', inizio: F(2, -0.02) }, { nome: 'La fibrina', inizio: F(3, -0.03) }, { nome: 'La ferita si ripara', inizio: F(4, -0.02) }, { nome: 'Quando la perdita è importante', inizio: F(5, -0.03) }, { nome: 'La pressione sulla ferita', inizio: F(6, -0.02) }, { nome: 'Che cosa fare', inizio: F(7, -0.03) }, { nome: 'Il coagulo nel posto sbagliato', inizio: F(9, -0.02) }];
   function elenco(c, t, titolo, voci, t0, t1, col = KIT.giallo) { const a = fin(t, t0, t1, 0.45, 0.4); if (a <= 0.001) return; const Z = VERT ? { x: 110, y: 850, w: 830, r: 78 } : { x: 1230, y: 290, w: 590, r: 88 };
     c.save(); c.globalAlpha = a; pannello(c, Z.x, Z.y, Z.w, 84 + voci.length * Z.r, col); testo(c, titolo, Z.x + 34, Z.y + 56, 34, 800, col); voci.forEach(([s, tv], i) => { const b = morb((t - tv) / 0.4); c.globalAlpha = a * b; const y = Z.y + 84 + i * Z.r + 46 + (1 - b) * 14; c.fillStyle = col; c.beginPath(); c.arc(Z.x + 50, y - 12, 9, 0, 7); c.fill(); testo(c, s, Z.x + 80, y, 36, 700, '#FFFFFF'); }); c.restore(); }

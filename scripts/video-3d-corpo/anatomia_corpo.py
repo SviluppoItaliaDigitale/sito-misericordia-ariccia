@@ -21,8 +21,13 @@ RESP = {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)}, 'bronchi': True,
 # addome: organi in più per le puntate su digestione, zuccheri, acqua e reni
 ADDOME = dict(RESP, gruppi=dict(RESP['gruppi'], pancreas=(['FMA7198'], [], 0.6), stomaco=(['FMA7148'], [], 0.4), fegato=(['FMA7197'], [], 0.18),
               duodeno=(['FMA7206'], [], 0.5), reni=(['FMA7204', 'FMA7205'], [], 0.4), vescica=(['FMA15900'], [], 0.5)))
+# scheletro completo per le puntate su ossa e movimento
+SCHELETRO = dict(RESP, gruppi=dict(RESP['gruppi'], cranio=(['FMA46565'], [], 0.16), cinto=(['FMA13322', 'FMA13323', 'FMA13395', 'FMA13396'], [], 0.4),
+                 braccia=(['FMA23130', 'FMA23131', 'FMA23464', 'FMA23465', 'FMA23467', 'FMA23468'], [], 0.35), mani=(['FMA9713', 'FMA9714'], [], 0.3),
+                 bacino=(['FMA16580'], [], 0.3), femori=(['FMA24474', 'FMA24475'], [], 0.35), gambe=(['FMA24477', 'FMA24478', 'FMA24480', 'FMA24481', 'FMA24486', 'FMA24487'], [], 0.35),
+                 piedi=(['FMA11343', 'FMA11344'], [], 0.3)))
 PUNTATE = {
-    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME,
+    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME,
     '01': {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)},
            'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs'], 'bronchi': True, 'lobi': True},
 }
