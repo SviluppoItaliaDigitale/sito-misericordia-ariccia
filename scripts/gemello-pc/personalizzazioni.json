@@ -22,6 +22,12 @@
   "ragazzi/fuga-dal-terremoto": "usa le vere aree di attesa di Genzano",
   "ragazzi/mappa-rischio": "il gioco è il territorio di Genzano"
  },
+ "pacchetti": {
+  "primaria/puzzle-emergenze": [
+   "ente",
+   "img/copertina.jpg"
+  ]
+ },
  "ovunque": [
   [
    " — Giochi Protezione Civile",
@@ -569,6 +575,12 @@
    [
     "re:Titillium Web(\"?),Arial",
     "Montserrat\\1,Arial"
+   ]
+  ],
+  "primaria/puzzle-emergenze/index.html": [
+   [
+    "alluvione, terremoto, incendio, temporali, zaino di emergenza e altre tre scene, con un consiglio utile. Gratis.",
+    "ambulanza, chiamata al 112, corso con il defibrillatore, giornata di caldo e altre quattro scene, con un consiglio utile."
    ]
   ]
  }

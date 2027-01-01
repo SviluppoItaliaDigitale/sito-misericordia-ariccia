@@ -1,7 +1,7 @@
 # Vetrina di /giochi/ (layouts/_default/giochi.html). img: percorso sotto static/giochi/.
 eta:
   - {titolo: "Piccoli Esploratori", eta: "3-6 anni", url: "/giochi/infanzia/", img: "infanzia/rifugio-tina/img/copertina.jpg", testo: "La tartaruga Tina, i segnali, il 112, i suoni dell'emergenza. Meglio con un adulto accanto."}
-  - {titolo: "Scuola primaria", eta: "6-11 anni", url: "/giochi/primaria/", img: "primaria/labirinto-evacuazione/img/copertina.jpg", testo: "Il labirinto di evacuazione in 3D, lo zaino di emergenza, quiz, cruciverba e cartelli."}
+  - {titolo: "Scuola primaria", eta: "6-11 anni", url: "/giochi/primaria/", img: "primaria/labirinto-evacuazione/img/copertina.jpg", testo: "Il labirinto di evacuazione in 3D, lo zaino di emergenza, il puzzle con le nostre scene, quiz, cruciverba e cartelli."}
   - {titolo: "Ragazzi", eta: "11-19 anni", url: "/giochi/ragazzi/", img: "ragazzi/emergency-responder/img/copertina.jpg", testo: "Vero o bufala, radio, triage, scelte difficili e il simulatore del centro operativo."}
 citta:
   - {titolo: "La città dell'emergenza", url: "/giochi/citta-dell-emergenza/", img: "citta-dell-emergenza/img/copertina.jpg", testo: "Una città inventata, in 3D, da girare col dito: apri 31 luoghi, dal terremoto al defibrillatore, guarda che cosa succede e che cosa fare. Poi gioca da solo o sfida un'altra squadra, anche sulla LIM. Dagli 8 anni."}

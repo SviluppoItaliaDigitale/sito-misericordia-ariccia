@@ -304,6 +304,29 @@ jobs:
         if: steps.tocca.outputs.si == '1'
         run: python3 scripts/controlli/controlla_fogli_kit.py --da-git HEAD^1
 
+  # Puzzle delle emergenze (dal 01/01/2027): il motore arriva dalla Protezione Civile, le scene sono nostre. Partite intere a tutti i livelli,
+  # tastiera, solo tocco, nove larghezze e accessibilità sulle nostre otto scene; poi nessuna tessera uguale a un'altra.
+  puzzle-emergenze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Strumenti
+        run: |
+          mkdir -p /tmp/pw && (cd /tmp/pw && npm init -y >/dev/null && npm install --silent playwright@1.56.0 axe-core@4.14.1 && npx playwright install --with-deps chromium)
+          pip3 install --quiet --break-system-packages playwright==1.56.0 pillow numpy
+      - name: Il gioco nel browser
+        run: |
+          python3 -m http.server 8882 -d static >/dev/null 2>&1 &
+          G=http://127.0.0.1:8882/giochi/primaria/puzzle-emergenze/
+          for i in $(seq 20); do curl -sf -o /dev/null "$G" && break; sleep .5; done
+          PLAYWRIGHT=/tmp/pw/node_modules/playwright AXE=/tmp/pw/node_modules/axe-core node static/giochi/primaria/puzzle-emergenze/prove/prova-puzzle.cjs "$G"
+      - name: Tessere riconoscibili
+        run: python3 scripts/puzzle-emergenze/somiglianza.py static/giochi/primaria/puzzle-emergenze/ente
+
   # Mezzi dei simulatori in 3D nel browser (dal 17/12/2026): ogni pezzo al suo posto e ogni scritta della livrea dentro il mezzo,
   # non ridotta sotto il 70%. Ubuntu 24.04 perché Playwright 1.56 non installa Chromium su Ubuntu 26.04.
   mezzi-simulatori:
