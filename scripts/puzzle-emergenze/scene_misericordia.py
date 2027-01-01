@@ -1,12 +1,17 @@
 """Le otto scene della Misericordia di Ariccia per il «Puzzle delle emergenze» (disegni originali; divisa e ambulanza dalle foto della Confraternita).
 Il kit di disegno è quello di sito-pc-genzano (scripts/puzzle-emergenze/kit.py). Guida: scripts/gemello-pc/LEGGIMI.md, «Il puzzle».
-Colori: blu #003F85, giallo #FCEB0C, azzurro; niente arancione né viola, niente emblema della Croce Rossa. Lo stemma è il file ufficiale
+Colori: blu #003F85, giallo #FCEB0C, azzurro; niente viola, niente emblema della Croce Rossa; l'arancione solo dove c'è davvero, cioè sull'ambulanza
+(disegnata in ambulanza_misericordia.py sulle foto del nostro mezzo). Le scene nuove sono in scene_mis_nuove.py, le opere in scene_mis_opere.py; tutte insieme in tutte.py. Lo stemma è il file ufficiale
 static/img/loghi/mise-triangolo-128.png, incorporato com'è: non si ridisegna e non si modifica."""
 import base64
+import sys
 from pathlib import Path
 
 import kit
 from kit import *  # noqa: F403
+
+sys.path.append(str(Path(__file__).resolve().parent))
+import ambulanza_misericordia as mezzo  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 kit.FONT.update(percorso=REPO / 'static/kit/comune/montserrat-latin.woff2', peso=800)
@@ -31,7 +36,8 @@ def vol(x, y, s=1, t=None, extra=None, polo=False, **k):
 
 
 def amb(x, y, s=1, **k):
-    return ambulanza(x, y, s, scritta1='MISERICORDIA DI ARICCIA', logo=stemma(62), **k)
+    """La nostra ambulanza di fianco: stesse misure e stessi parametri di «ambulanza» del kit, livrea vera."""
+    return mezzo.fianco(x, y, s, stemma=stemma(92), **k)
 
 
 def paese(y):
@@ -132,7 +138,7 @@ def scena_corso():
         s += cer(x, 250, 58, col) + cer(x, 250, 50, chiaro(col, .88))
         if k < 3:
             s += P(f'M{x + 62} 250h12l-5 -7M{x + 74} 250l-5 7', 'none', s='#697581', w=5, cap='round', giunti='round')
-    s += scritta('112', 430, 264, 40, '#c9202a') + P('M0 24C-36 0 -33 -28 -14 -28C-4 -28 0 -20 0 -16C0 -20 4 -28 14 -28C33 -28 36 0 0 24Z', BLU, t='translate(570 244)') + mani_rcp(570, 236, '#f2c6a0', 1.5) + P('M0 24C-36 0 -33 -28 -14 -28C-4 -28 0 -20 0 -16C0 -20 4 -28 14 -28C33 -28 36 0 0 24Z', '#14864f', t='translate(710 252)') + P('M4 -18L-9 3H0L-4 18L9 -3H0Z', '#fff', t='translate(710 250)') + gr(ambulanza(0, 0, .15, acceso=False), 803, 272)
+    s += scritta('112', 430, 264, 40, '#c9202a') + P('M0 24C-36 0 -33 -28 -14 -28C-4 -28 0 -20 0 -16C0 -20 4 -28 14 -28C33 -28 36 0 0 24Z', BLU, t='translate(570 244)') + mani_rcp(570, 236, '#f2c6a0', 1.5) + P('M0 24C-36 0 -33 -28 -14 -28C-4 -28 0 -20 0 -16C0 -20 4 -28 14 -28C33 -28 36 0 0 24Z', '#14864f', t='translate(710 252)') + P('M4 -18L-9 3H0L-4 18L9 -3H0Z', '#fff', t='translate(710 250)') + gr(amb(0, 0, .15, acceso=False, scritte=False), 803, 272)
     s += P('M390 340h80M520 340h100M660 340h100M806 340h90', 'none', s='#9fb0c0', w=9, cap='round') + P('M400 362h60M534 362h72M674 362h72M820 362h60', 'none', s='#c3d0dc', w=7, cap='round')
     # mensola, poster, termosifone
     s += rett(560, 470, 420, 14, '#8fa9bd', 3) + ''.join(rett(590 + k * 17, 470 - a, 15, a, c, 2) for k, (a, c) in enumerate(((60, '#c9202a'), (52, '#1f7fc0'), (64, '#4e8f57'), (48, '#f0d24a'), (58, '#39566b')))) + gr(P('M-20 0C-24 -26 -14 -34 -12 -46H12C14 -34 24 -26 20 0Z', '#1f7fc0') + P('M0 -46V-74M0 -56l14 -14M0 -60l-14 -12', 'none', s='#4e8f57', w=4, cap='round') + cer(0, -78, 8, '#e04848') + cer(16, -72, 7, '#f5d742') + cer(-15, -74, 7, '#fff'), 740, 470) + gr(P('M-22 -58H22C22 -30 12 -24 4 -22V-10H16V0H-16V-10H-4V-22C-12 -24 -22 -30 -22 -58Z', '#f0d24a') + P('M-22 -50q-16 0 -12 14t16 10M22 -50q16 0 12 14t-16 10', 'none', s='#d9b72e', w=4), 850, 470) + rett(900, 420, 60, 50, '#fff', 3, s='#8fa9bd', sw=3) + P('M905 465L922 440L934 454L944 444L955 465Z', '#8fc45c') + cer(944, 433, 5, '#f5d742') + radiatore(20, 766, 150, 130) + quadro(40, 320, 190, 190, rett(50, 330, 170, 170, '#eaf5ff') + caps((92, 340), (128, 392), 34, 28, '#1f7fc0') + caps((178, 340), (142, 392), 34, 28, '#1f7fc0') + mani_rcp(135, 408, '#f2c6a0', 3))
