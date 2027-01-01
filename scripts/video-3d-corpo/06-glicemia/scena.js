@@ -8,8 +8,8 @@
   const T_FINE = F(9, 0.72), T_PASTO = TP(2, 'pasto', 0.2) - 0.2, T_INS = F(3, 0.42), T_GIU = TP(4, 'abbassarsi', 0.35) - 0.4;
   const T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15], [F(6), 1.15], [F(6) + 2, 1.5]]);
   const acc = { pan: { value: 0 }, sto: { value: 0 }, duo: { value: 0 } };
-  K.parte('fegato', K.prepara(std(0x9c4a3c, { depthWrite: false, side: THREE.FrontSide }), { lobo: true })).renderOrder = 5; PARTI.fegato.userData.mai = true; K.parte('stomaco', K.prepara(std(0xe29a8c, { depthWrite: false, side: THREE.FrontSide }), { lobo: true, acceso: acc.sto, tinta: [0.30, 0.16, 0.08] })).renderOrder = 4; PARTI.stomaco.userData.mai = true;
-  K.parte('duodeno', K.prepara(std(0xe7b08f), { acceso: acc.duo, tinta: [0.34, 0.24, 0.06] })).renderOrder = 3; K.parte('pancreas', K.prepara(std(0xf2c46a, { roughness: 0.65 }), { acceso: acc.pan, tinta: [0.40, 0.30, 0.05] })).renderOrder = 3; K.parte('reni', std(0x8f4038)).renderOrder = 2;
+  K.parte('fegato', K.prepara(std(0x9c4a3c, { depthWrite: false, side: THREE.FrontSide }), { lobo: true })).renderOrder = 5; PARTI.fegato.userData.mai = true; K.parte('stomaco', K.prepara(std(0xe29a8c, { depthWrite: false, side: THREE.FrontSide }), { lobo: true, acceso: acc.sto, tinta: [0.32, 0.12, 0.13] })).renderOrder = 4; PARTI.stomaco.userData.mai = true;
+  K.parte('duodeno', K.prepara(std(0xe6a79a), { acceso: acc.duo, tinta: [0.32, 0.14, 0.15] })).renderOrder = 3; K.parte('pancreas', K.prepara(std(0xf2c46a, { roughness: 0.65 }), { acceso: acc.pan, tinta: [0.40, 0.30, 0.05] })).renderOrder = 3; K.parte('reni', std(0x8f4038)).renderOrder = 2;
 
   /* ============================================================ vaso e cellule ingranditi */
   const PM = v3([0.02, 1.046, 0.13]), UB = 0.003, macro = new THREE.Group(); dentro.add(macro); macro.position.copy(PM); macro.scale.setScalar(UB);

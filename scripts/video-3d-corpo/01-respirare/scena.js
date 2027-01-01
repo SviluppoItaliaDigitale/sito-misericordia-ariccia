@@ -40,12 +40,12 @@
   const LOBI = ['lobo_dx_sup', 'lobo_dx_medio', 'lobo_dx_inf', 'lobo_sx_sup', 'lobo_sx_inf'];   // superficie ricostruita da polmoni.py
   LOBI.forEach((n, i) => { const m = parte(n, prepara(std([0xf0a0a2, 0xe98f94, 0xf4aeb0, 0xf0a0a2, 0xe98f94][i], { depthWrite: false, roughness: 0.55, side: THREE.FrontSide }), { lobo: true, vertice: V, acceso: accPol, tinta: [0.30, 0.10, 0.10] })); if (m) { m.renderOrder = 4; m.userData.mai = true; } });
   parte('trachea', prepara(std(0xdfeaf2), { vertice: V })).renderOrder = 2; parte('laringe', prepara(std(0xcfe0ea), {})).renderOrder = 2; PARTI.trachea.userData.mai = PARTI.laringe.userData.mai = true;   // l'aria si vede dentro
-  parte('diaframma', prepara(std(0xc9564e, { roughness: 0.7 }), { vertice: V, acceso: accDia, tinta: [0.42, 0.20, 0.06] })).renderOrder = 1;
+  parte('diaframma', prepara(std(0xc24a52, { roughness: 0.7 }), { vertice: V, acceso: accDia, tinta: [0.34, 0.07, 0.10] })).renderOrder = 1;
   { const m = PARTI.diaframma.material; m.transparent = false; m.depthWrite = true; } let vD = 0, vGr = 0, vSe = 0;
   for (const n of ['atrio_dx', 'atrio_sx', 'ventricolo_dx', 'ventricolo_sx']) parte(n, prepara(std(PAR), { vertice: VC, acceso: accCuo, tinta: [0.4, 0.1, 0.06] }));
   parte('coronarie', prepara(std(0xe23b30), { vertice: VC })); parte('vene_cuore', prepara(std(0x4f7fe8), { vertice: VC }));
   const CUORE = ['atrio_dx', 'atrio_sx', 'ventricolo_dx', 'ventricolo_sx', 'coronarie', 'vene_cuore'];
-  parte('cervello', prepara(std(0xf0b8bd), { acceso: accCer, tinta: [0.4, 0.26, 0.08] }));
+  parte('cervello', prepara(std(0xf0b8bd), { acceso: accCer, tinta: [0.34, 0.20, 0.23] }));
   parte('arterie', prepara(std(0xd32f2f), {})); parte('vene', prepara(std(0x4f7fe8), {}));
   parte('arterie_polm', prepara(std(0x4f7fe8), { vertice: V })); parte('vene_polm', prepara(std(0xd32f2f), { vertice: V }));
   const VASI = ['arterie', 'vene', 'arterie_polm', 'vene_polm'];
@@ -248,7 +248,7 @@
     { id: 'co2', titolo: 'Anidride carbonica', sotto: 'dal sangue all’alveolo', gruppo: sezione, punto: t => v3(posC(M_C, t).p), fissa: [330, 690], fissaV: [300, 1232], inizio: T_CO2 + 0.6, fine: Math.min(T_CO2 + 0.6 + 3.9, M_ESCI - 0.55) },
     { id: 'rilassa', titolo: 'Il diaframma si rilassa', sotto: 'risale e l’aria esce', punto: conR([0.095, 1.15, 0.155]), verso: { dx: 410, dy: 90 }, fissaV: [800, 1240], inizio: T_RIL, fine: F(7, 0.95) },
     { id: 'espirata', anello: 20, titolo: 'In giallo', sotto: 'l’anidride carbonica', punto: t => pallina(GIALLA[1], GIALLA[2], resp(t)).p, verso: { dx: -360, dy: -60 }, fissaV: [250, 430], inizio: T_RIL + 1.0, fine: F(7, 0.80) },
-    { id: 'muscoli', titolo: 'Muscoli', sotto: VERT ? 'e diaframma' : 'soprattutto il diaframma', punto: conR(VERT ? [-0.07, 1.158, 0.17] : [-0.06, 1.13, 0.17]), verso: { dx: -470, dy: 150 }, fissaV: [200, 1205], inizio: TP(8, 'muscoli', 0.35) - 0.15, fine: F(8, 0.99) },
+    { id: 'muscoli', titolo: 'Muscoli', sotto: 'soprattutto il diaframma', punto: conR(VERT ? [-0.07, 1.158, 0.17] : [-0.06, 1.13, 0.17]), verso: { dx: -470, dy: 150 }, fissaV: [290, 1222], inizio: TP(8, 'muscoli', 0.35) - 0.15, fine: F(8, 0.99) },
     { id: 'polmoni', titolo: 'Polmoni', punto: conR([-0.08, 1.24, 0.12]), verso: { dx: -430, dy: -40 }, versoV: { dx: -250, dy: 30 }, inizio: TP(8, 'polmoni', 0.5) - 0.15, fine: F(8, 0.99) },
     { id: 'cuore', titolo: 'Cuore', punto: t => v3([cc[0] + 0.03, cc[1] - 0.013 * resp(t), cc[2] + 0.03]), verso: { dx: 430, dy: 50 }, versoV: { dx: 270, dy: 110 }, inizio: TP(8, 'cuore', 0.65) - 0.15, fine: F(8, 0.99) },
     { id: 'cervello', titolo: 'Cervello', sotto: 'regola il ritmo', punto: v3([0.0, 1.486, 0.062]), verso: { dx: 400, dy: 10 }, versoV: { dx: 290, dy: 30 }, inizio: TP(8, 'cervello', 0.8) - 0.15, fine: F(8, 0.99) }

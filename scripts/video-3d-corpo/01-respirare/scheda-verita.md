@@ -14,7 +14,7 @@ dei dati): il 112 è gratuito, attivo 24 ore su 24, e fa partire anche l'ambulan
 
 | # | Che cosa deve essere vero in scena | Fonte | Secondi |
 |---|---|---|---|
-| 1 | Il diaframma è la cupola sotto i polmoni; **inspirando scende** e si appiattisce (frecce in giù), **espirando risale** (frecce in su). | [A], [C] | 8-12,5; 51-55,5 |
+| 1 | Il diaframma è la cupola sotto i polmoni; **inspirando scende** e si appiattisce (frecce in giù), **espirando risale** (frecce in su). | [A], [C] | 8-12,5; 51,5-55,5 |
 | 2 | Inspirando le coste vanno in fuori e in alto e i polmoni si allargano, insieme alla discesa del diaframma. | [A] | 9-12,5 |
 | 3 | Polmone destro con tre lobi, sinistro con due e un po' più piccolo, con il cuore accanto. Destra e sinistra sono quelle del modello. | [B] | 7-19; 50,5-77 |
 | 4 | L'aria passa da laringe, trachea, due bronchi e rami sempre più piccoli; non entra nell'esofago né nel cuore. | [B] | 15,5-22,5 |
@@ -22,7 +22,7 @@ dei dati): il 112 è gratuito, attivo 24 ore su 24, e fa partire anche l'ambulan
 | 6 | Alveoli a grappolo in fondo ai bronchioli, con la rete di capillari **all'esterno** delle sacche. | [B] | 22-32,5; 48-49,5 |
 | 7 | I globuli rossi restano **dentro** il capillare. | [B] | 33-47,5 |
 | 8 | Ossigeno (azzurro) **dall'alveolo al sangue**, poi sui globuli rossi. | [A] | 33-47,5 |
-| 9 | Anidride carbonica (giallo) **dal sangue all'alveolo**, poi verso l'uscita. | [A] | entra nel quadro con il sangue che arriva da 33 (da 36,5 in verticale, dove il quadro è più stretto); passaggio 44,5-47,5; uscita 46,5-47,5 e 49,5-56,5 |
+| 9 | Anidride carbonica (giallo) **dal sangue all'alveolo**, poi verso l'uscita. | [A] | entra nel quadro con il sangue che arriva da 33 (da 36,5 in verticale, dove il quadro è più stretto); passaggio 44,5-47,5; uscita 46-47,5 e 49,5-56 |
 | 10 | Il sangue che arriva è povero di ossigeno (blu), quello che riparte ne è ricco (rosso): colori per convenzione. | [B] | 22-49,5 |
 | 11 | Muscoli, polmoni, cuore e cervello indicati al posto giusto. | [B], [C] | 58,5-63,5 |
 | 12 | Difficoltà respiratoria grave: «Chiama subito il 112» e seguire l'operatore; a schermo «112», a voce «uno, uno, due». | [D], [E] | 64-73,5 |
@@ -34,4 +34,4 @@ di alveoli, capillari, globuli, molecole, frecce, ampiezza dei movimenti. Sempli
 - i globuli in arrivo sono disegnati senza ossigeno e quelli che ripartono senza anidride carbonica: nella realtà il sangue che arriva
   ne porta ancora, in quantità minore, e quello che riparte conserva parte dell'anidride carbonica;
 - il globulo passa dal blu al rosso man mano che riceve le sue molecole: i colori sono una convenzione, il sangue è sempre rosso;
-- l'aria che sta per essere espirata è disegnata tutta azzurra fino a 15,5 s; l'aria espirata contiene ancora ossigeno.
+- l'aria che sta per essere espirata è disegnata tutta azzurra fino a 15,5 s e da 58 a 77 s (il giallo si vede solo da 49,5 a 56 s); l'aria espirata contiene ancora ossigeno.

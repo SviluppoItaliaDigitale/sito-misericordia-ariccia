@@ -7,7 +7,7 @@
   const T_FINE = F(9, 0.55), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]);
   const acc = { mil: { value: 0 }, tim: { value: 0 }, int: { value: 0 } }, MOR = { depthWrite: false, side: THREE.FrontSide };
   const org = (n, col, o, mat = {}, ord = 4) => { K.parte(n, K.prepara(std(col, mat), o)).renderOrder = ord; if (mat.depthWrite === false) PARTI[n].userData.mai = true; };
-  org('milza', 0x9a4560, { acceso: acc.mil, tinta: [0.34, 0.10, 0.20] }, {}, 3); org('timo', 0xe6b79c, { acceso: acc.tim, tinta: [0.34, 0.20, 0.10] }, {}, 3); org('stomaco', 0xe29a8c, { lobo: true }, MOR, 5); for (const n of ['digiuno', 'ileo']) org(n, 0xe8a490, { acceso: acc.int, tinta: [0.34, 0.17, 0.08] }, {}, 3);
+  org('milza', 0x9a4560, { acceso: acc.mil, tinta: [0.34, 0.10, 0.20] }, {}, 3); org('timo', 0xe6b79c, { acceso: acc.tim, tinta: [0.32, 0.14, 0.15] }, {}, 3); org('stomaco', 0xe29a8c, { lobo: true }, MOR, 5); for (const n of ['digiuno', 'ileo']) org(n, 0xe89d95, { acceso: acc.int, tinta: [0.32, 0.13, 0.14] }, {}, 3);
 
   /* ============================================================ rete linfatica: dalla periferia ai due sbocchi alla base del collo */
   const via = n => A.percorsi.find(p => p.tipo === 'arterie' && p.nome === n).punti, rada = (P, passo) => P.filter((_, i) => i % passo === 0 || i === P.length - 1), CIST = [0.000, 1.030, 0.078], DOT = [[0.004, 1.10, 0.062], [0.002, 1.20, 0.058], [0.008, 1.31, 0.064], [0.022, 1.368, 0.082], [0.036, 1.374, 0.106]], SBSX = [0.036, 1.374, 0.106], SBDX = [-0.036, 1.374, 0.106];
