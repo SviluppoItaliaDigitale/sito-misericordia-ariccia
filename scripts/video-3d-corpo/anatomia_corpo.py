@@ -30,8 +30,11 @@ SCHELETRO = dict(RESP, gruppi=dict(RESP['gruppi'], cranio=(['FMA46565'], [], 0.1
                  braccia=(['FMA23130', 'FMA23131', 'FMA23464', 'FMA23465', 'FMA23467', 'FMA23468'], [], 0.35), mani=(['FMA9713', 'FMA9714'], [], 0.3),
                  bacino=(['FMA16580'], [], 0.3), femori=(['FMA24474', 'FMA24475'], [], 0.35), gambe=(['FMA24477', 'FMA24478', 'FMA24480', 'FMA24481', 'FMA24486', 'FMA24487'], [], 0.35),
                  piedi=(['FMA11343', 'FMA11344'], [], 0.3)))
+# difese e rete linfatica (16): milza (albero IS-A), timo, intestino; sistema nervoso (17): midollo spinale e ossa
+LINFA = dict(RESP, gruppi=dict(RESP['gruppi'], milza=([], ['FJ2561'], 0.6), timo=(['FMA9607'], [], 0.6), stomaco=(['FMA7148'], [], 1.0), digiuno=(['FMA7207'], [], 0.9), ileo=(['FMA7208'], [], 0.9)))
+NERVI = dict(SCHELETRO, gruppi=dict(SCHELETRO['gruppi'], midollo=(['FMA7647'], [], 0.8)))
 PUNTATE = {
-    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE,
+    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI,
     '01': {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)},
            'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs'], 'bronchi': True, 'lobi': True},
 }
