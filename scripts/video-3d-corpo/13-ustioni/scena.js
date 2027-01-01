@@ -36,9 +36,9 @@
     mac([VERT ? -1.4 : -2.4, 1.85, 0], { id: 'protegge', titolo: 'Ci protegge', verso: { dx: -250, dy: -150 }, versoV: { dx: -40, dy: -210 }, inizio: T_PRO, fine: F(4, 0.99) }),
     mac(t => v3([GX + (VERT ? 0 : 0.0), B.liv.sopra(GX, -0.1) - 1.0, 0.2]), { id: 'temp', titolo: 'Regola la temperatura', verso: { dx: -120, dy: 330 }, versoV: { dx: -60, dy: 380 }, inizio: T_TEM, fine: F(4, 0.99) }),
     mac(rami[0].getPointAt(0.97), { id: 'tatto', titolo: 'Ci fa sentire', sotto: 'ciò che ci tocca', verso: { dx: 360, dy: 190 }, versoV: { dx: 150, dy: 230 }, inizio: T_TOC + 0.5, fine: F(4, 0.99) }),
-    mac([UX + 0.9, 1.5, 0.2], { id: 'sup', titolo: 'Solo la parte superficiale', verso: { dx: 380, dy: -130 }, versoV: { dx: 80, dy: -220 }, inizio: T_SUP + 0.5, fine: T_PROF - 0.1 }),
+    mac([UX + 0.9, 1.5, 0.2], { id: 'sup', titolo: 'Solo la parte superficiale', verso: { dx: 380, dy: -130 }, versoV: { dx: 80, dy: -220 }, inizio: T_SUP - 0.5, fine: T_PROF + 0.35 }),
     mac([UX + 0.5, 0.2, 0.2], { id: 'prof', titolo: 'Strati più profondi', colore: '#FF9B8F', verso: { dx: 430, dy: 190 }, versoV: { dx: 90, dy: 400 }, inizio: T_PROF + 0.9, fine: FP }),
-    mac([NX - 0.3, -0.15, 0.25], { id: 'dolore', titolo: 'Può colpire anche i nervi', sotto: 'poco dolore non vuol dire ustione lieve', colore: '#FF9B8F', verso: { dx: -500, dy: 170 }, versoV: { dx: 0, dy: -460 }, inizio: TP(6, 'dolore', 0.35) - 0.2, fine: FP })];
+    mac([NX - 0.3, -0.15, 0.25], { id: 'dolore', titolo: 'Può colpire anche i nervi', sotto: 'poco dolore non vuol dire ustione lieve', colore: '#FF9B8F', verso: { dx: -500, dy: 170 }, versoV: { dx: 0, dy: -460 }, inizio: TP(6, 'dolore', 0.35) - 0.7, fine: FP })];
   const SCENE = [{ nome: 'Il confine con il mondo esterno', inizio: 0 }, { nome: 'Gli strati della pelle', inizio: F(2, -0.03) }, { nome: 'A che cosa serve la pelle', inizio: F(4, -0.03) }, { nome: 'Superficiale o profonda', inizio: F(5, -0.03) }, { nome: 'Il dolore può ingannare', inizio: F(6, -0.03) }, { nome: 'Che cosa fare subito', inizio: F(7, -0.03) }, { nome: 'Che cosa non fare', inizio: F(9, -0.03) }, { nome: 'Quando chiamare il 112', inizio: F(10, -0.03) }, { nome: 'Un organo vivo', inizio: F(11, -0.03) }];
 
   function aggiorna(t, s2) {

@@ -60,8 +60,8 @@
     prv(0, (yB + yT) / 2 + 0.4, { id: 'plasma', titolo: 'Plasma', sotto: 'circa il 55 per cento', verso: { dx: 340, dy: -120 }, versoV: { dx: 160, dy: -190 }, inizio: TP(2, 'plasma', 0.55) - 0.2, fine: M4 }),
     prv(0, yRos, { id: 'rossi', titolo: 'Globuli rossi', sotto: 'circa il 45 per cento', colore: '#FF9B8F', verso: { dx: 340, dy: 110 }, versoV: { dx: 160, dy: 160 }, inizio: TP(3, 'basso', 0.70), fine: M4 }),
     gr(buf, [0.1, -0.1, 1.2], { id: 'gbianchi', titolo: 'Globuli bianchi', verso: { dx: 330, dy: 210 }, versoV: { dx: 100, dy: 320 }, inizio: TP(4, 'bianchi', 0.6) - 0.2, fine: M5 }),
-    gr(buf, t => posP(7, t), { id: 'piastrine', titolo: 'Piastrine', colore: '#FCEB0C', verso: { dx: -330, dy: -210 }, versoV: { dx: -100, dy: -320 }, inizio: TP(4, 'piastrine', 0.78) - 0.2, fine: M5 }),
-    { id: 'ossa', titolo: 'Midollo osseo', sotto: 'dentro molte ossa', punto: [0.085, 0.905, 0.075], verso: { dx: 380, dy: 60 }, versoV: { dx: 100, dy: 230 }, inizio: TP(5, 'midollo', 0.18) + 0.8, fine: T_SP + 0.2 },
+    gr(buf, t => posP(7, t), { id: 'piastrine', titolo: 'Piastrine', colore: '#FCEB0C', verso: { dx: -330, dy: -210 }, versoV: { dx: -100, dy: -320 }, inizio: TP(4, 'piastrine', 0.78) - 0.5, fine: M5 }),
+    { id: 'ossa', titolo: 'Midollo osseo', sotto: 'dentro molte ossa', punto: [0.085, 0.905, 0.075], verso: { dx: 380, dy: 60 }, versoV: { dx: 100, dy: 230 }, inizio: TP(5, 'midollo', 0.18) - 0.9, fine: T_SP + 0.7 },
     gr(os, [1.3, 1.55, 0.05], { id: 'spugnoso', titolo: 'Osso spugnoso', verso: { dx: 420, dy: -130 }, versoV: { dx: 100, dy: -290 }, inizio: T_SP + 1.7, fine: M6 }),
     gr(os, [-0.75, -0.60, -0.1], { id: 'rosso', titolo: 'Midollo rosso', sotto: 'nelle cavità', colore: '#FF9B8F', verso: { dx: -460, dy: 130 }, versoV: { dx: -100, dy: 330 }, inizio: T_SP + 2.3, fine: M6 }),
     gr(fam, [SX[0], SX[1] + 0.7, 0.7], { id: 'madre', titolo: 'Cellula staminale', verso: { dx: 30, dy: -210 }, versoV: { dx: -230, dy: -40 }, inizio: TP(6, 'staminali', 0.1), fine: M7 }),
@@ -69,7 +69,7 @@
     gr(fam, [RAMI[1][0] + 0.8 * (VERT ? 0 : 1), RAMI[1][1] + (VERT ? -0.8 : 0), 0.3], { id: 'f2', titolo: 'Globuli bianchi', verso: { dx: 330, dy: 0 }, versoV: { dx: 0, dy: 270 }, inizio: TP(6, 'bianchi', 0.58), fine: M7 }),
     gr(fam, [RAMI[2][0] - (VERT ? 0 : 0.95), RAMI[2][1] - (VERT ? 1.1 : 0.25), 0.3], { id: 'f3', titolo: 'Piastrine', sotto: VERT ? '' : 'frammenti di una cellula grande', colore: '#FCEB0C', verso: { dx: -420, dy: 50 }, versoV: { dx: 0, dy: 150 }, inizio: TP(6, 'piastrine', 0.92) - 0.3, fine: M7 }),
     gr(big, [-1.2, 0.4, 1.4], { id: 'emo', titolo: 'Emoglobina', sotto: 'ricca di ferro', colore: '#FF9B8F', verso: { dx: -460, dy: -110 }, versoV: { dx: -100, dy: -350 }, inizio: TP(7, 'emoglobina', 0.18) - 0.2, fine: T_2M + 0.2 }),
-    gr(big, t => posO(3, t).clone(), { id: 'oss', titolo: 'Ossigeno', colore: '#9fe3f2', verso: { dx: 420, dy: 130 }, versoV: { dx: 100, dy: 350 }, inizio: TP(7, 'ossigeno', 0.5) - 0.3, fine: T_2M + 0.2 }),
+    gr(big, t => posO(3, t).clone(), { id: 'oss', titolo: 'Ossigeno', colore: '#9fe3f2', verso: { dx: 420, dy: 130 }, versoV: { dx: 100, dy: 350 }, inizio: TP(7, 'ossigeno', 0.5) - 1.0, fine: T_2M + 0.6 }),
     gr(vas, [0.3, -1.05, 0.1], { id: 'milioni', titolo: 'Circa 2 milioni al secondo', sotto: 'i globuli rossi prodotti dal midollo', verso: { dx: 260, dy: 190 }, versoV: { dx: 0, dy: 300 }, inizio: T_2M + 1.0, fine: M8 }),
     { id: 'reni', titolo: 'Reni', sotto: 'rilasciano eritropoietina', punto: [0.062, 1.020, 0.070], verso: { dx: 420, dy: -90 }, versoV: { dx: 120, dy: -330 }, inizio: TP(11, 'reni', 0.25) - 0.1, fine: M13 },
     { id: 'produce', titolo: 'Midollo osseo', sotto: 'produce globuli rossi', colore: '#FF9B8F', punto: [0.085, 0.905, 0.080], verso: { dx: 420, dy: 60 }, versoV: { dx: 90, dy: 190 }, inizio: TP(11, 'midollo', 0.78) - 0.3, fine: M13 },
@@ -105,7 +105,7 @@
     for (let i = 0; i < NS; i++) { const u = (i / NS + t * 0.10) % 1, ar = clamp((t - TP(11, 'ormone', 0.42) + 0.3) / 2.5 * 1.1 - u + 0.05, 0, 0.06) / 0.06; VIE[i % 2].getPointAt(u, _v); seg.metti(i, _v, 0.0052, [t + i, i, 0], lon * ren * ar * clamp(u / 0.04) * clamp((1 - u) / 0.04)); } seg.fine(); seg.im.visible = ren > 0.01;
     /* sacche */
     const vS = pross * fin(t, M15 + 0.4, M16 + 0.8, 0.7, 0.6); sac.visible = vS > 0.01; if (sac.visible) SAC.forEach((s, i) => { const u = ss(0, 1, (t - [TP(15, 'intero', 0.25), TP(15, 'plasma', 0.78), TP(15, 'piastrine', 0.92)][i] + 0.9) / 0.8) * (i ? 1 : 1); for (const m of s.M) { m.opacity = vS * (i ? u : 1); m.depthWrite = m.opacity > 0.6; } s.g.visible = s.M[0].opacity > 0.01; s.g.rotation.y = 0.12 * Math.sin(t * 0.7 + i); });
-    FIGURE.elenco(K, s2, t, { titolo: 'Il plasma', inizio: F(3, 0.02), fine: TP(3, 'basso', 0.70) - 0.1, zona: VERT ? { y: 930 } : { x: 1290, y: 420, w: 540 }, voci: [['acqua, sali e proteine', TP(3, 'acqua', 0.06)], ['porta nutrienti e ormoni', TP(3, 'nutrienti', 0.35)], ['porta via gli scarti', TP(3, 'scarto', 0.58)]] }); vita(s2, t);
+    FIGURE.elenco(K, s2, t, { titolo: 'Il plasma', inizio: F(3, 0.02), fine: TP(3, 'basso', 0.70) + 0.2, zona: VERT ? { y: 930 } : { x: 1290, y: 420, w: 540 }, voci: [['acqua, sali e proteine', TP(3, 'acqua', 0.06)], ['porta nutrienti e ormoni', TP(3, 'nutrienti', 0.35)], ['porta via gli scarti', TP(3, 'scarto', 0.58) - 0.35]] }); vita(s2, t);
     K.azione(s2, t, { inizio: F(14, 0.06), fine: M15, numero: '?', titolo: 'Stanchezza?', righe: VERT ? ['le cause sono molte: servono un esame', 'del sangue e il medico'] : ['le cause sono molte: servono', 'un esame del sangue e il medico'] });
     K.chiusura(s2, t, T_FINE, { frase: 'Un tessuto dentro le ossa\nrinnova il tuo sangue' });
   }

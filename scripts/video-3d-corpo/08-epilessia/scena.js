@@ -5,7 +5,7 @@
   'use strict';
   const K = window.CORPO(Object.assign({ titolo: 'Epilessia: i segnali elettrici del cervello', frasi: 10, coda: 5 }, window.TORACE.cfg));
   const { THREE, clamp, mix, morb, liscia: ss, fin, v3, P, F, TP, TOTAL, VERT, std, hash, dentro, KIT, PARTI } = K;
-  const T_FINE = F(10, 0.66), T_CRI = TP(2, 'crisi', 0.1), T_CAL = F(4, -0.1);
+  const T_FINE = F(10, 0.74), T_CRI = TP(2, 'crisi', 0.1), T_CAL = F(4, -0.1);
   const T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]);
 
   /* ============================================================ rete di neuroni, nella corteccia */
@@ -52,8 +52,8 @@
     const vis = 1 - ss(0.06, 0.20, d); macro.visible = vis > 0.01; if (macro.visible) { for (const m of [mN, mS]) { m.opacity = vis; m.depthWrite = vis > 0.6; } mN.color.copy(NORM).lerp(CRI, 0.75 * cr); mN.emissive.setHex(0x16306a).lerp(new THREE.Color(0x5a1c18), cr); mS.color.copy(SE).lerp(SC, 0.0 * cr); segnali(t, cr); }
     FIGURE.elenco(K, s2, t, { titolo: 'Può esserci', inizio: TP(3, 'alcune', 0.2), fine: F(4, -0.04), voci: [['movimenti involontari', TP(3, 'movimenti', 0.3)], ['perdita di coscienza', TP(3, 'perdita', 0.45)], ['sguardo fisso', TP(3, 'sguardo', 0.7)], ['sintomi più circoscritti', TP(3, 'sintomi', 0.85)]] });
     FIGURE.elenco(K, s2, t, { titolo: 'Una singola crisi', inizio: F(4, 0.03), fine: F(5, -0.04), voci: [['non è sempre epilessia', TP(4, 'necessariamente', 0.5)]], nota: ['lo stabilisce il medico', TP(4, 'epilessia', 0.8)] });
-    const Z = VERT ? { y: 830, h: 380 } : { y: 250, h: 480 }, fig = (f, i, e, x, y, k, xv, yv, kv, g) => FIGURE[f](s2, VERT ? xv : x, VERT ? yv : y, VERT ? kv : k, fin(t, i, e, 0.45, 0.35), g), a1 = TP(5, 'allontana', 0.2) - 0.3, a2 = TP(5, 'proteggi', 0.42) - 0.3, a3 = TP(5, 'osserva', 0.82) - 0.3;
-    K.azione(s2, t, { zona: Z, inizio: a1, fine: a2 - 0.1, numero: '1', titolo: 'Allontana gli oggetti', righe: ['quelli che possono ferirla'] });
+    const Z = VERT ? { y: 830, h: 380 } : { y: 250, h: 480 }, fig = (f, i, e, x, y, k, xv, yv, kv, g) => FIGURE[f](s2, VERT ? xv : x, VERT ? yv : y, VERT ? kv : k, fin(t, i, e, 0.45, 0.35), g), a1 = TP(5, 'allontana', 0.2) - 0.55, a2 = TP(5, 'proteggi', 0.42) - 0.05, a3 = TP(5, 'osserva', 0.82) - 0.3;
+    K.azione(s2, t, { zona: Z, inizio: a1, fine: a2 - 0.1, numero: '1', titolo: 'Allontana gli oggetti', righe: ['che possono ferirla'] });
     K.azione(s2, t, { zona: Z, inizio: a2, fine: a3 - 0.1, numero: '2', titolo: 'Proteggi la testa', righe: ['senza immobilizzare la persona'] }); fig('cuscino', a2, a3 - 0.1, 1560, 660, 0.95, 740, 1145, 0.95);
     K.azione(s2, t, { zona: Z, inizio: a3, fine: F(6, -0.04), numero: '3', titolo: 'Guarda l’ora', righe: ['e osserva quanto dura'] }); fig('orologio', a3, F(6, -0.04), 1690, 620, 0.85, 820, 1090, 0.95, clamp((t - a3) / (F(6) - a3)) * 0.4);
     K.azione(s2, t, { zona: Z, inizio: F(6, 0.03), fine: F(7, -0.04), numero: '!', titolo: 'Niente in bocca', righe: ['e non bloccare i movimenti'] }); fig('nienteBocca', F(6, 0.03), F(7, -0.04), 1670, 620, 0.82, 820, 1090, 0.85);
@@ -61,7 +61,7 @@
     K.azione(s2, t, { zona: Z, inizio: F(8, 0.03), fine: F(9, -0.05), numero: '4', titolo: 'Controlla il respiro', righe: ['e segui le indicazioni', 'dei soccorsi'] });
     const p9 = TP(9, 'inizia', 0.85) - 1.9; K.azione(s2, t, { zona: Z, inizio: F(9, 0.02), fine: p9 - 0.1, numero: '5', titolo: 'Mettila su un fianco', righe: ['se respira normalmente', 'e non ha avuto un trauma'] }); fig('fianco', F(9, 0.02), p9 - 0.1, 1640, 648, 0.74, 830, 1010, 0.58);
     K.azione(s2, t, { zona: Z, inizio: p9 + 0.1, fine: F(10, -0.04), numero: '!', titolo: 'Non respira bene?', righe: ['inizia la rianimazione'] }); fig('rianima', p9 + 0.1, F(10, -0.04), 1560, 660, 0.90, 820, 1145, 0.62);
-    FIGURE.elenco(K, s2, t, { titolo: 'Ha bisogno di', inizio: TP(10, 'sicurezza', 0.25) - 0.5, fine: T_FINE + 0.3, voci: [['sicurezza', TP(10, 'sicurezza', 0.25)], ['rispetto', TP(10, 'rispetto', 0.35)], ['assistenza', TP(10, 'assistenza', 0.45)]] });
+    FIGURE.elenco(K, s2, t, { titolo: 'Ha bisogno di', inizio: TP(10, 'sicurezza', 0.25) - 0.5, fine: T_FINE + 0.3, voci: [['sicurezza', TP(10, 'sicurezza', 0.25)], ['rispetto', TP(10, 'rispetto', 0.35)], ['assistenza', TP(10, 'assistenza', 0.45) - 0.35]] });
     K.chiusura(s2, t, T_FINE, { frase: 'Proteggi la testa,\nguarda l’ora, resta vicino' });
   }
   const EFF = []; for (const e of [[M1 + 0.6, 'tuffo'], [T_CRI + 0.8, 'passaggio'], [F(3, 0.04), 'tuffo'], [T_FINE + 0.4, 'passaggio']]) EFF.push({ file: e[1], evento: e[0] });

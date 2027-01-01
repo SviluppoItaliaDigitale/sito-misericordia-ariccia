@@ -74,8 +74,8 @@
     { id: 'tendine', titolo: 'Tendine', sotto: 'la trasmette all’osso', punto: suMus('bicipite', 1.022, 1), verso: { dx: 400, dy: 150 }, versoV: { dx: 120, dy: 230 }, inizio: TP(2, 'tendine', 0.6) - 0.2, fine: M3 },
     mac([-0.2, 1.3, 0.06], { id: 'osso', titolo: 'Ossa', sotto: 'aperte a metà', verso: { dx: -430, dy: -60 }, versoV: { dx: -190, dy: -130 }, inizio: TP(3, 'ossa', 0.2), fine: E3 }),
     mac(medLeg(1), { id: 'legamenti', titolo: 'Legamenti', sotto: 'tengono stabili le ossa', verso: { dx: 400, dy: 60 }, versoV: { dx: 130, dy: 260 }, inizio: TP(3, 'legamenti', 0.55) - 0.2, fine: E3 }),
-    { id: 'flette', titolo: 'Flessione', sotto: 'lavorano i muscoli davanti', punto: suMus('bicipite', 1.18, 1), verso: { dx: -420, dy: -60 }, versoV: { dx: -120, dy: -200 }, inizio: T_FL, fine: T_ES - 0.1 },
-    { id: 'estende', titolo: 'Estensione', sotto: 'lavora il muscolo dietro', punto: suMus('tricipite', 1.17, -1), verso: { dx: 400, dy: -60 }, versoV: { dx: 120, dy: -200 }, inizio: T_ES + 0.1, fine: M5 + 0.1 },
+    { id: 'flette', titolo: 'Flessione', sotto: 'muscoli davanti', punto: suMus('bicipite', 1.18, 1), verso: { dx: -420, dy: -60 }, versoV: { dx: -120, dy: -200 }, inizio: T_FL - 0.9, fine: T_ES + 0.7 },
+    { id: 'estende', titolo: 'Estensione', sotto: 'muscolo dietro', punto: suMus('tricipite', 1.17, -1), verso: { dx: 400, dy: -60 }, versoV: { dx: 120, dy: -200 }, inizio: T_ES + 0.75, fine: M5 + 0.1 },
     mac([0.62, -0.72, 0.06], { id: 'cartilagine', titolo: 'Cartilagine', sotto: 'scorre e sopporta i carichi', colore: '#9fe3f2', verso: { dx: 430, dy: -130 }, versoV: { dx: 130, dy: -250 }, inizio: TP(5, 'cartilagine', 0.05) + 0.3, fine: F(6, -0.30) }),
     mac(medLeg(1, true), { id: 'distorsione', titolo: 'Distorsione', sotto: 'danno a un legamento', colore: '#FF9B8F', verso: { dx: 150, dy: -230 }, versoV: { dx: -190, dy: 280 }, inizio: T_DIS, fine: E7 }),
     mac([XM + 0.3, 0.1, 0.75], { id: 'lesione', titolo: 'Lesione muscolare', sotto: 'danno a un muscolo', colore: '#FF9B8F', verso: { dx: 330, dy: 200 }, versoV: { dx: -60, dy: -330 }, inizio: T_LES, fine: E7 })];

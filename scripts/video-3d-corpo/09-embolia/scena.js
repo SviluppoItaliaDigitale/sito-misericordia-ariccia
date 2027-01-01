@@ -49,12 +49,12 @@
   const inMacro = (x, y, z) => v3([-y, x, z]);                    // dal tubo (asse x) al gruppo verticale
   const ARIA = (() => { const q = VIA.getPointAt(1); let b = [9, null]; T.RAMI.forEach(r => r.punti.forEach((p, i) => { const d = p.distanceTo(q); if (i > r.punti.length * 0.55 && i < r.punti.length - 8 && d > 0.030 && d < b[0]) b = [d, p]; })); return b[1]; })();
   const SCHEDE = [
-    { id: 'vene', titolo: 'Vene profonde', sotto: 'riportano il sangue al cuore', punto: GS.su[Math.round(GS.su.length * 0.55)], verso: { dx: 400, dy: -30 }, versoV: { dx: 130, dy: -250 }, inizio: 0.9, fine: M1 + 0.1 },
+    { id: 'vene', titolo: 'Vene profonde', sotto: 'riportano il sangue al cuore', punto: GS.su[Math.round(GS.su.length * 0.55)], verso: { dx: 400, dy: -30 }, versoV: { dx: 130, dy: -250 }, inizio: 0.4, fine: M1 + 0.1 },
     mac(t => inMacro(XV[1] + 0.55, -0.45, 0.02), { id: 'valvola', titolo: 'Valvola', sotto: 'si apre solo verso il cuore', verso: { dx: 420, dy: -30 }, versoV: { dx: 130, dy: 210 }, inizio: TP(2, 'valvole', 0.45), fine: T_COA - 0.1 }),
     mac([2.1, VERT ? -1.1 : -0.5, 0.9], { id: 'muscolo', titolo: 'Muscolo', sotto: 'quando si muove, spinge', verso: { dx: 330, dy: 130 }, versoV: { dx: -60, dy: 170 }, inizio: TP(2, 'muscoli', 0.25), fine: T_COA - 0.1 }),
     mac(t => inMacro(FER[0], FER[1] * 0.9, 0.35), { id: 'trombo', titolo: 'Coagulo', sotto: 'in una vena profonda', colore: '#FF9B8F', verso: { dx: -440, dy: 40 }, versoV: { dx: -180, dy: 190 }, inizio: T_COA + 1.2, fine: E1 - 0.1 }),
-    { id: 'viaggia', titolo: 'Il coagulo si sposta', sotto: 'con il sangue', colore: '#FF9B8F', punto: t => VIA.getPointAt(clamp(posto(t))), verso: { dx: 400, dy: -60 }, versoV: { dx: 160, dy: 190 }, inizio: E1 + 1.1, fine: T_CU - 0.1 },
-    { id: 'destro', titolo: 'Cuore destro', punto: v3(P.cav_ad), verso: { dx: -460, dy: 130 }, versoV: { dx: -190, dy: 280 }, inizio: T_CU, fine: F(5, -0.05) },
+    { id: 'viaggia', titolo: 'Il coagulo si sposta', sotto: 'con il sangue', colore: '#FF9B8F', punto: t => VIA.getPointAt(clamp(posto(t))), verso: { dx: 400, dy: -60 }, versoV: { dx: 160, dy: 190 }, inizio: E1 + 0.6, fine: T_CU + 1.6 },
+    { id: 'destro', titolo: 'Cuore destro', punto: v3(P.cav_ad), verso: { dx: -460, dy: 130 }, versoV: { dx: -190, dy: 280 }, inizio: T_CU + 1.4, fine: F(5, -0.05) },
     { id: 'aria', titolo: 'L’aria arriva', punto: t => T.respira(ARIA.clone(), T.resp(t)), verso: { dx: -420, dy: 190 }, versoV: { dx: -60, dy: 300 }, inizio: TP(5, 'aria', 0.25), fine: F(6, -0.05) },
     { id: 'blocco', titolo: 'Il sangue non passa', sotto: 'il coagulo chiude l’arteria', colore: '#FF9B8F', punto: () => VIA.getPointAt(1), verso: { dx: -420, dy: -120 }, versoV: { dx: -170, dy: -190 }, inizio: TP(5, 'sangue', 0.45) - 0.2, fine: F(6, -0.05) }];
   const SCENE = [{ nome: 'Il ritorno del sangue', inizio: 0 }, { nome: 'Muscoli e valvole', inizio: F(2, -0.03) }, { nome: 'La trombosi venosa profonda', inizio: F(3, -0.03) }, { nome: 'Il viaggio del coagulo', inizio: F(4, -0.03) }, { nome: 'L’embolia polmonare', inizio: F(5, -0.03) }, { nome: 'I segnali', inizio: F(6, -0.03) }, { nome: 'Niente fai da te', inizio: F(7, -0.03) }, { nome: 'Cure e prevenzione', inizio: F(8, -0.03) }];
@@ -67,11 +67,11 @@
       V.aggiorna({ t: t * 0.5, f: fv(t) * 0.8, cal, vis }); valvole(ss(0.02, 0.35, pompa(t)), cal); for (const m of [mVal, mMu]) { m.opacity = vis; m.depthWrite = vis > 0.6; }
       MUS.forEach(({ me, s }) => { me.position.set(s * (2.35 - 0.20 * pm), 0, -0.3); me.scale.set(0.92 + 0.16 * pm, 3.1 - 0.12 * pm, 0.95 + 0.12 * pm); });
       fermo.visible = co > 0.01; fermo.position.set(...FER); fermo.scale.setScalar(Math.max(0.01, co)); pezzo.visible = co > 0.5; pezzo.position.set(FER[0] + 0.72 + 3.4 * st * st, mix(0.28, -0.05, st), -0.1); pezzo.scale.setScalar(Math.max(0.01, ss(0.5, 1, co))); }
-    FIGURE.elenco(K, s2, t, { zona: VERT ? { y: 830 } : { y: 175 }, titolo: 'Fatti vedere dal medico', passo: 66, inizio: TP(6, 'dolore', 0.02) - 0.4, fine: VERT ? TP(6, 'improvvisa', 0.35) - 0.5 : F(7, -0.05), voci: [['gamba gonfia o dolorosa', TP(6, 'gamba', 0.1)]] });
+    FIGURE.elenco(K, s2, t, { zona: VERT ? { y: 830 } : { y: 175 }, titolo: 'Fatti vedere dal medico', passo: 66, inizio: TP(6, 'dolore', 0.02) - 0.4, fine: VERT ? TP(6, 'improvvisa', 0.35) - 0.3 : F(7, -0.05), voci: [['gamba gonfia o dolorosa', TP(6, 'gamba', 0.1)]] });
     FIGURE.elenco(K, s2, t, { zona: VERT ? { y: 810 } : { y: 385 }, titolo: 'Chiama subito il 112', colore: '#FF9B8F', passo: 70, inizio: TP(6, 'improvvisa', 0.35) - 0.4, fine: F(7, -0.05), voci: [['respiro difficile, all’improvviso', TP(6, 'improvvisa', 0.35)], ['dolore al petto', TP(6, 'toracico', 0.55) - 0.3], ['svenimento', TP(6, 'svenimento', 0.65)]] });
     const Z = VERT ? { y: 850, h: 360 } : { y: 270, h: 380 };
     K.azione(s2, t, { zona: Z, inizio: F(7, 0.03), fine: F(8, -0.04), numero: '!', titolo: 'Niente fai da te', righe: ['né diagnosi, né anticoagulanti', 'senza prescrizione'] });
-    FIGURE.elenco(K, s2, t, { titolo: 'Il medico decide', inizio: F(8, 0.03), fine: T_FINE + 0.3, voci: [['le cure', TP(8, 'cure', 0.05) + 0.2], ['la prevenzione', TP(8, 'prevenzione', 0.25)]] });
+    FIGURE.elenco(K, s2, t, { titolo: 'Il medico decide', inizio: F(8, 0.03), fine: T_FINE + 0.3, voci: [['le cure', TP(8, 'cure', 0.05) + 0.2], ['la prevenzione', TP(8, 'prevenzione', 0.25) - 0.2]] });
     K.chiusura(s2, t, T_FINE, { frase: 'Respiro difficile\nall’improvviso? 112' });
   }
   const EFF = T.respiriEffetti(0); for (const e of [[M1 + 0.6, 'tuffo'], [E1 + 0.4, 'tuffo'], [T_CU - 0.4, 'passaggio'], [F(6, 0.03), 'passaggio'], [T_FINE + 0.4, 'passaggio']]) EFF.push({ file: e[1], evento: e[0] });

@@ -8,6 +8,7 @@ from voce import tempi_schermo  # noqa: E402
 MAX = 66
 v = json.load(open('voce/voce.json')); cfg = json.load(open(os.path.join(sys.argv[1], 'puntata.json')))
 assert len(v) == len(cfg['pause']), f"frasi {len(v)}, pause {len(cfg['pause'])}"
+for x in v: assert 'uno uno' not in x['schermo'] and not re.search(r'\berre\b|\bacca\b', x['schermo']), 'a schermo la sigla va scritta normale (112, TRH…): ' + x['schermo']
 inizi, s = [], cfg.get('inizio', 1.2)
 for x, p in zip(v, cfg['pause']): inizi.append(round(s, 2)); s += x['durata'] + p
 

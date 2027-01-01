@@ -50,7 +50,7 @@
     mac([cel.position.x + 0.55, cel.position.y + 0.75, 0.6], { id: 'cellula', titolo: 'Cellula di difesa', sotto: 'libera mediatori', verso: { dx: 480, dy: 10 }, versoV: { dx: 260, dy: -60 }, inizio: M1 + 1.0, fine: E1 }),
     mac([cel.position.x + 0.9, cel.position.y - 1.25, 0.2], { id: 'istamina', titolo: 'Istamina', verso: { dx: 430, dy: 30 }, versoV: { dx: 260, dy: 20 }, inizio: TP(3, 'istamina', 0.3) + 0.3, fine: E1 }),
     mac(t => v3([VERT ? 0.6 : 1.9, V.g.position.y - mix(1, 1.38, ss(T_DIL, T_DIL + 1.5, t)) + 0.35, -0.1]), { id: 'vaso', titolo: 'Il vaso si dilata', sotto: 'e il liquido esce nei tessuti', colore: '#FF9B8F', verso: { dx: 330, dy: -160 }, versoV: { dx: 120, dy: -190 }, inizio: T_DIL + 0.5, fine: E1 }),
-    { id: 'press', titolo: 'La pressione può abbassarsi', colore: '#FF9B8F', punto: [0.02, 1.02, 0.15], verso: { dx: 400, dy: 20 }, versoV: { dx: 40, dy: 330 }, inizio: T_PRE + 0.3, fine: M2 - 0.1 },
+    { id: 'press', titolo: 'La pressione può abbassarsi', colore: '#FF9B8F', punto: [0.02, 1.02, 0.15], verso: { dx: 400, dy: 20 }, versoV: { dx: 40, dy: 330 }, inizio: T_PRE - 0.75, fine: M2 },
     Object.assign({ id: 'gonfia', titolo: 'La parete si gonfia', colore: '#FF9B8F', verso: { dx: 540, dy: -130 }, versoV: { dx: 150, dy: -470 }, inizio: Math.max(T_GON, M2 + 0.9), fine: E2 }, nel(s => pr((s.Rp + s.rL) / 2, 0.75, 0.56))),
     Object.assign({ id: 'stringe', titolo: 'Il bronco si restringe', colore: '#FF9B8F', verso: { dx: -520, dy: 260 }, versoV: { dx: -60, dy: 430 }, inizio: T_RES + 0.3, fine: E2 }, nel(s => pr(s.rL * 0.9, 3.9, 0.55))),
     { id: 'coscia', titolo: 'Lato esterno della coscia', punto: COSCIA, verso: { dx: -520, dy: 60 }, versoV: { dx: -190, dy: -230 }, inizio: TP(7, 'usarlo', 0.5), fine: F(9, -0.06) }];

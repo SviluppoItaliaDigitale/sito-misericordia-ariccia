@@ -4,7 +4,7 @@
   'use strict';
   const K = window.CORPO(Object.assign({ titolo: 'Le due difese del corpo', frasi: 18, coda: 5, firmaFondo: true }, window.TORACE.cfg));
   const { THREE, A, clamp, mix, liscia: ss, fin, v3, F, TP, TOTAL, VERT, std, hash, dentro, KIT, testo, pannello, PARTI } = K;
-  const T_FINE = F(18, 0.72), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]), ACC = { sto: { value: 0 } };
+  const T_FINE = F(18, 0.86), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]), ACC = { sto: { value: 0 } };
   K.parte('stomaco', K.prepara(std(0xe29a8c, { depthWrite: false, side: THREE.FrontSide }), { lobo: true, acceso: ACC.sto, tinta: [0.30, 0.14, 0.10] })).renderOrder = 5; PARTI.stomaco.userData.mai = true;
   const mac = (p, u) => { const g = new THREE.Group(); dentro.add(g); g.position.set(...p); g.scale.setScalar(u); return g; }, UB = 0.0030, PP = [0.0, 1.000, 0.300], _v = new THREE.Vector3(), _w = new THREE.Vector3(), ce = (x, y) => [PP[0] + UB * x, PP[1] + UB * y, PP[2]], D = DIFESE.crea(K);
   /* microbi attorno al corpo: batteri e virus, che cambiano posto piano */
@@ -48,7 +48,7 @@
     { id: 'pelle', titolo: 'Pelle', sotto: 'una barriera', punto: [-0.205, 1.255, 0.080], verso: { dx: -300, dy: 110 }, versoV: { dx: -60, dy: 300 }, inizio: TP(4, 'pelle', 0.20), fine: M5 },
     { id: 'muco', titolo: 'Muco', sotto: 'intrappola le particelle', colore: '#9fe3f2', punto: [0.006, 1.355, 0.120], verso: { dx: 420, dy: 40 }, versoV: { dx: 130, dy: 130 }, inizio: TP(4, 'muco', 0.35), fine: M5 },
     { id: 'lacrime', titolo: 'Lacrime', sotto: 'contengono enzimi', colore: '#9fe3f2', punto: [0.034, 1.580, 0.155], verso: { dx: 380, dy: -60 }, versoV: { dx: 130, dy: -80 }, inizio: TP(4, 'lacrime', 0.62), fine: M5 },
-    { id: 'stomaco', titolo: 'Stomaco', sotto: 'è acido', colore: '#FF9B8F', punto: [0.050, 1.090, 0.170], verso: { dx: 400, dy: 110 }, versoV: { dx: 130, dy: 230 }, inizio: TP(4, 'acidità', 0.80), fine: M5 },
+    { id: 'stomaco', titolo: 'Stomaco', sotto: 'è acido', colore: '#FF9B8F', punto: [0.050, 1.090, 0.170], verso: { dx: 400, dy: 110 }, versoV: { dx: 130, dy: 230 }, inizio: TP(4, 'acidità', 0.80) - 0.35, fine: M5 },
     { id: 'tosse', titolo: 'Tosse', sotto: 'espelle ciò che non deve entrare', punto: [0.0, 1.492, 0.175], verso: { dx: 200, dy: -230 }, versoV: { dx: 60, dy: -290 }, inizio: TP(5, 'tosse', 0.2), fine: M6 },
     gr(tes, () => MF.position.clone().add(_v.set(-0.5, 0.9, 0.8)), { id: 'macrofago', titolo: 'Macrofago', sotto: 'un fagocita dei tessuti', verso: { dx: -300, dy: -150 }, versoV: { dx: -100, dy: -290 }, inizio: TP(6, 'fagociti', 0.28), fine: M7 }),
     gr(tes, () => BT[1].b.position.clone(), { id: 'batterio', titolo: 'Batterio', colore: '#7CFFB2', verso: { dx: 260, dy: 130 }, versoV: { dx: 60, dy: 260 }, inizio: TP(6, 'microbo', 0.05) + 0.6, fine: M7 }),
@@ -57,7 +57,7 @@
     gr(pre, () => DE.position.clone().add(_v.set(VERT ? -0.7 : -0.4, VERT ? -0.2 : 0.75, 0.8)), { id: 'dendritica', titolo: 'Cellula dendritica', colore: '#9fe3f2', verso: { dx: -240, dy: -190 }, fissaV: [250, 740], inizio: TP(9, 'dendritiche', 0.25) - 0.2, fine: M11 }),
     gr(pre, () => fraM.position.clone().add(_v.set(0, 0.1, 0.2)), { id: 'frammento', titolo: 'Frammento del microbo', colore: '#9fe3f2', verso: { dx: 40, dy: -250 }, versoV: { dx: 190, dy: -60 }, inizio: TP(9, 'frammenti', 0.42), fine: M11 }),
     gr(pre, () => TL.position.clone().add(_v.set(0.5, -0.9, 0.7)), { id: 'linfT', titolo: 'Linfocita T', verso: { dx: 260, dy: 170 }, versoV: { dx: 60, dy: 210 }, inizio: TP(9, 'linfociti', 0.60), fine: M11 }),
-    gr(ric, () => agR.position.clone().add(_v.set(0, VERT ? -0.5 : -0.5, 0.3)), { id: 'antigene', titolo: 'Antigene', sotto: 'il bersaglio riconosciuto', colore: '#9fe3f2', verso: { dx: 330, dy: 60 }, versoV: { dx: 360, dy: 30 }, inizio: TP(11, 'antigene', 0.8) - 0.3, fine: M12 }),
+    gr(ric, () => agR.position.clone().add(_v.set(0, VERT ? -0.5 : -0.5, 0.3)), { id: 'antigene', titolo: 'Antigene', sotto: 'il bersaglio riconosciuto', colore: '#9fe3f2', verso: { dx: 330, dy: 60 }, versoV: { dx: 360, dy: 30 }, inizio: TP(11, 'antigene', 0.8) - 0.45, fine: M12 }),
     gr(pla, () => v3([XP - 0.3, YP + (VERT ? 0.35 : 1.0), 1.0]), { id: 'plasma', titolo: 'Plasmacellula', sotto: 'nasce da un linfocita B', colore: '#9fe3f2', verso: { dx: -120, dy: -180 }, versoV: { dx: -60, dy: -170 }, inizio: TP(12, 'plasmacellule', 0.25) + 0.2, fine: M13 }),
     gr(pla, t => v3([XB, YB + (VERT ? 1.15 : 1.25), 0.3]), { id: 'anticorpi', titolo: 'Anticorpi', sotto: 'si attaccano all’antigene', verso: { dx: 120, dy: -170 }, versoV: { dx: 190, dy: -130 }, inizio: TP(12, 'attaccano', 0.62), fine: M13 }),
     gr(cit, () => TC.position.clone().add(_v.set(-0.3, 1.0, 0.6)), { id: 'cito', titolo: 'T citotossico', sotto: 'distrugge la cellula infettata', verso: { dx: 60, dy: -190 }, versoV: { dx: 20, dy: -190 }, inizio: TP(13, 'citotossici', 0.15), fine: M14 }),
@@ -104,7 +104,7 @@
     const oM = pross * fin(t, M14 + 0.2, M16 + 0.7, 0.5, 0.5), vM = oM > 0.004 ? 1 : 0, sva = ss(T_MEM, T_MEM + 1.6, t) * (1 - ss(F(15, 0.55), F(15, 0.75), t)); mem.visible = vM > 0.01; OPA.mem = oM; if (mem.visible) { D.opacita(vM); LM.forEach((o, i) => { const k = o.resta ? 1 + 0.16 * sva : 1 - sva; o.visible = k > 0.02; o.scale.setScalar(0.80 * Math.max(0.001, k)); o.position.set(o.p[0], o.p[1] + 0.05 * Math.sin(t + i), 0); o.rotation.z = 0.1 * Math.sin(t * 0.6 + i); }); }
     risposte(s2, t); const ZL = VERT ? {} : { x: 1150, w: 670 };
     FIGURE.elenco(K, s2, t, { titolo: 'Quando sbaglia bersaglio', inizio: F(16, 0.10), fine: F(18, -0.05), zona: ZL, voci: [['allergia: sostanze innocue', TP(17, 'allergie', 0.10)], ['autoimmunità: i propri tessuti', TP(17, 'autoimmuni', 0.65)]] });
-    FIGURE.elenco(K, s2, t, { titolo: 'Serve equilibrio', inizio: F(18, 0.0), fine: T_FINE + 0.3, zona: ZL, voci: [['troppo debole: più infezioni', TP(18, 'debole', 0.15)], ['eccessiva: può fare danni', TP(18, 'eccessiva', 0.45)]] });
+    FIGURE.elenco(K, s2, t, { titolo: 'Serve equilibrio', inizio: F(18, 0.0), fine: T_FINE + 0.3, zona: ZL, voci: [['troppo debole: più infezioni', TP(18, 'debole', 0.15)], ['eccessiva: può fare danni', TP(18, 'eccessiva', 0.45) - 0.5]] });
     K.chiusura(s2, t, T_FINE, { frase: 'Due difese diverse,\nche collaborano' });
   }
   const EFF = []; for (const e of [[E2 + 0.5, 'passaggio'], [M5 + 0.4, 'passaggio'], [M6 + 0.6, 'tuffo'], [T_ING, 'passaggio'], [M7 + 0.3, 'passaggio'], [M9 + 0.3, 'passaggio'], [M11 + 0.3, 'passaggio'], [M12 + 0.3, 'passaggio'], [M13 + 0.3, 'passaggio'], [M14 + 0.3, 'passaggio'], [M16 + 0.6, 'tuffo'], [T_FINE + 0.4, 'passaggio']]) EFF.push({ file: e[1], evento: e[0] });

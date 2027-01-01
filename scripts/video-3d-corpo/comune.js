@@ -102,7 +102,7 @@ window.CORPO = function (cfg) {
   /* ---------- telecamera a fotogrammi chiave: c bersaglio, az/el gradi, d distanza, dv fattore nel verticale */
   function riempi(CAM) { let p = Object.assign({ fov: 30, dv: 1 }, CAM[0]); for (const k of CAM) { for (const x of ['c', 'az', 'el', 'd', 'fov', 'dv']) if (k[x] == null) k[x] = p[x]; p = k; }
     for (let i = 1; i < CAM.length; i++) if (CAM[i].t <= CAM[i - 1].t) problemi.push({ tipo: 'telecamera', dettagli: 'fotogrammi chiave fuori ordine: ' + i }); return CAM; }
-  const _b = new THREE.Vector3(); let camDist = 1;
+  const _b = new THREE.Vector3(); let camDist = 1, CIMA = null;
   function telecamera(CAM, t) {
     let i = 0; while (i < CAM.length - 2 && t >= CAM[i + 1].t) i++;
     const a = CAM[i], b = CAM[i + 1], u0 = clamp((t - a.t) / Math.max(1e-6, b.t - a.t)), u = b.facilita === 'lineare' ? u0 : morb(u0);
@@ -113,7 +113,10 @@ window.CORPO = function (cfg) {
     const d = d0 * (VERT ? mix(a.dv, b.dv, u) : 1), fov = mix(a.fov, b.fov, u) * (VERT ? 1.4 : 1);
     camera.position.set(_b.x + d * Math.sin(az) * Math.cos(el), _b.y + d * Math.sin(el), _b.z + d * Math.cos(az) * Math.cos(el));
     camera.up.set(0, 1, 0); camera.lookAt(_b); camera.near = d * 0.02; camera.far = d * 10 + (d < 0.06 ? 0.02 : 3); camera.fov = fov;
-    camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    camera.clearViewOffset(); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    // la testa non finisce dietro la fascia del titolo: l'immagine scende quanto serve, in modo continuo; nei primi piani non cambia niente
+    if (PARTI.pelle) { if (!CIMA) { const g = PARTI.pelle.geometry, q = g.attributes.position; CIMA = new THREE.Vector3(0, -9, 0); for (let i = 0; i < q.count; i++) if (q.getY(i) > CIMA.y) CIMA.fromBufferAttribute(q, i); }
+      const p = proietta(CIMA), largo = H * 0.11 / (2 * d * Math.tan(fov * Math.PI / 360)), lim = VERT ? 322 : 150; if (p) { const giu = (lim - p.y) * liscia(lim - 620, lim - 230, p.y) * (VERT ? 1 : 1 - liscia(1000, 1130, p.x - largo)) * liscia(1.0, 1.5, d); if (giu > 0.5 && p.y < lim) { camera.setViewOffset(W, H, 0, -giu, W, H); camera.updateMatrixWorld(); } } }
     luce.position.copy(camera.position).add(_v.set(0.6 * d, 1.2 * d, 0.4 * d)); luce.target.position.copy(_b);
     luce2.position.copy(_b).add(_v.set(-d, -0.3 * d, -0.5 * d)); luce2.target.position.copy(_b); camDist = d;
     return d;

@@ -60,7 +60,7 @@
   const mac = (p, o) => Object.assign({ gruppo: macro, punto: Array.isArray(p) ? v3(p) : p }, o);
   const SCHEDE = [
     { id: 'reni', titolo: 'Reni', sotto: 'dietro, ai lati della colonna', punto: [-0.055, 1.03, 0.062], verso: { dx: 420, dy: -110 }, versoV: { dx: 130, dy: -250 }, inizio: TP(1, 'reni', 0.85) - 0.3, fine: T_ART - 0.1 },
-    { id: 'arteria', titolo: 'Arteria renale', sotto: 'porta il sangue al rene', punto: [0.030, 1.044, 0.084], verso: { dx: -420, dy: -100 }, versoV: { dx: -60, dy: -270 }, inizio: T_ART + 0.2, fine: M1 - 0.1 },
+    { id: 'arteria', titolo: 'Arteria renale', punto: [0.030, 1.044, 0.084], verso: { dx: -420, dy: -100 }, versoV: { dx: -60, dy: -270 }, inizio: T_ART - 0.8, fine: M1 + 0.1 },
     mac([G0.x - 0.15, G0.y - 0.3, RG], { id: 'glomerulo', titolo: 'Glomerulo', sotto: 'filtra il liquido del sangue', verso: { dx: 30, dy: 270 }, versoV: { dx: -60, dy: 230 }, inizio: TP(3, 'glomerulo', 0.12), fine: E1 }),
     mac(TUB.getPointAt(VERT ? 0.24 : 0.50), { id: 'tubulo', titolo: 'Tubulo', sotto: 'acqua e sostanze utili tornano', verso: { dx: -330, dy: 90 }, versoV: { dx: -30, dy: 430 }, inizio: T_TUB, fine: VERT ? TP(4, 'scarti', 0.02) - 0.5 : E1 }),
     mac(SEGUE.getPointAt(0.62), { id: 'torna', titolo: 'Nel sangue', sotto: 'acqua e sostanze utili', colore: '#7CFFB2', verso: { dx: 380, dy: -80 }, versoV: { dx: 90, dy: 170 }, inizio: T_REC, fine: E1 }),

@@ -59,7 +59,7 @@
     { id: 'rete', titolo: 'Rete linfatica', sotto: 'raccoglie liquido dai tessuti', colore: '#7CFFB2', punto: [0.088, 0.700, 0.110], verso: { dx: 340, dy: -60 }, versoV: { dx: 130, dy: -230 }, inizio: T_LIN + 0.4, fine: M1 },
     mt([VERT ? 1.1 : 3.2, 1.72, 0.35], { id: 'sangue', titolo: 'Capillare sanguigno', colore: '#FF9B8F', verso: { dx: 200, dy: -130 }, versoV: { dx: 90, dy: -150 }, inizio: M1 + 1.4, fine: E1 }),
     mt([-0.45, 0.75, 0.35], { id: 'cieco', titolo: 'Capillare linfatico', sotto: 'comincia a fondo cieco', colore: '#7CFFB2', verso: { dx: -520, dy: -190 }, versoV: { dx: -130, dy: -330 }, inizio: T_RAC, fine: E1 }),
-    mt([VERT ? 1.6 : 4.0, VERT ? -1.42 : -1.58, 0.4], { id: 'linfa', titolo: 'Linfa', colore: '#7CFFB2', verso: { dx: 210, dy: 130 }, versoV: { dx: 60, dy: 230 }, inizio: T_LI2, fine: E1 }),
+    mt([VERT ? 1.6 : 4.0, VERT ? -1.42 : -1.58, 0.4], { id: 'linfa', titolo: 'Linfa', colore: '#7CFFB2', verso: { dx: 210, dy: 130 }, versoV: { dx: 60, dy: 230 }, inizio: T_LI2 - 0.9, fine: E1 + 1.1 }),
     { id: 'nodi', titolo: 'Linfonodi', sotto: 'collo, ascelle, inguine', colore: '#7CFFB2', punto: [0.130, 1.285, 0.104], verso: { dx: 330, dy: -70 }, versoV: { dx: 130, dy: -250 }, inizio: TP(2, 'linfonodi', 0.95) - 0.5, fine: M2 },
     ml([0, 0, 0], { punto: t => posI(SEG_I, t).clone(), id: 'immuni', titolo: 'Cellule immunitarie', verso: { dx: -330, dy: -210 }, versoV: { dx: -60, dy: -290 }, inizio: TP(3, 'immunitarie', 0.5) - 0.2, fine: E2 }),
     ml([0, 0, 0], { punto: t => posE(SEG_E, t).clone(), id: 'estranee', titolo: 'Sostanze da riconoscere', verso: { dx: -420, dy: 250 }, versoV: { dx: -60, dy: 330 }, inizio: TP(3, 'sostanze', 0.65) - 0.2, fine: E2 }),

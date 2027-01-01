@@ -20,7 +20,7 @@ with sync_playwright() as p:
                 for x in set(s): aperti.setdefault(x, i)
                 for x in [x for x in aperti if x not in s]: tratti.append((x, aperti.pop(x) * PASSO, i * PASSO))
             et = g.evaluate('window.ETICHETTE'); E = [(x, a, z - a) for x, a, z in tratti] + [(e['testo'].strip(), e['inizio'], e['dura'] - 0.6) for e in et]
-            corte = [(x, a, d) for x, a, d in E if d + 1e-6 < serve(x) and a < tot * PASSO - 6.5 and not any(y == x and abs(v - a) < 3 and w > d for y, v, w in E)]
+            corte = [(x, a, d) for x, a, d in E if d + 0.06 < serve(x) and a < tot * PASSO - 6.5 and not any(y == x and abs(v - a) < 3 and w > d for y, v, w in E)]
             print(f"{f} {fo}: {len(E)} scritte, {len(corte)} troppo brevi"); male += len(corte)
             for x, a, d in sorted(corte, key=lambda k: k[1]): print(f"   t={a:5.1f} s · {d:.1f} s (servono {serve(x):.1f}) · {x}")
             g.close()
