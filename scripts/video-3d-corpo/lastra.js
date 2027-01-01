@@ -1,0 +1,12 @@
+/* lastra.js — figure piane in sezione per le puntate 34 e seguenti: LASTRA.crea(K, gruppo, P0, P1, z, prof, materiale, ordine, dx, PT).
+   Due contorni con gli stessi punti: o.userData.forma(k) passa dall'uno all'altro. PT = contorno da cui prendere i triangoli, se P0 è troppo
+   sottile. LASTRA.liscio(punti, n) arrotonda un contorno, LASTRA.specchia(punti) lo raddoppia a sinistra. Alessandro Cuollo, 1/1/2027. */
+window.LASTRA = (function () {
+  'use strict';
+  const mix = (a, b, k) => a + (b - a) * k;
+  const liscio = (P, n = 180) => { const { THREE } = window.LASTRA; return new THREE.CatmullRomCurve3(P.map(p => new THREE.Vector3(p[0], p[1], 0)), true, 'catmullrom', 0.5).getPoints(n).slice(0, n).map(p => [p.x, p.y]); };
+  const specchia = P => [...P, ...P.slice(0, -1).reverse().filter(p => Math.abs(p[0]) > 1e-6).map(p => [-p[0], p[1]])];
+  function crea(K, g, P0, P1, z, prof, m, r, dx = 0, PT = P0) { const { THREE } = K, ogg = (q, G, mt, n) => { const o = new THREE.Mesh(G, mt); o.renderOrder = n; o.frustumCulled = false; q.add(o); return o; }, area = THREE.ShapeUtils.area(P0.map(p => new THREE.Vector2(...p))); if (area < 0) { P0 = P0.slice().reverse(); P1 = P1 && P1.slice().reverse(); PT = PT.slice().reverse(); } const N = P0.length, tri = THREE.ShapeUtils.triangulateShape(PT.map(p => new THREE.Vector2(...p)), []).flat(), pos = new Float32Array(N * 9), nor = new Float32Array(N * 9), idx = [...tri]; for (let i = 0; i < N; i++) { const j = (i + 1) % N; idx.push(N + i, 2 * N + i, N + j, N + j, 2 * N + i, 2 * N + j); } const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(pos, 3)); G.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); G.setIndex(idx); m.side = THREE.DoubleSide; const o = ogg(g, G, m, r); o.position.x = dx; let prima = null;
+    o.userData.forma = k => { if (k === prima) return; prima = k; const X = i => (P1 ? mix(P0[i][0], P1[i][0], k) : P0[i][0]), Y = i => (P1 ? mix(P0[i][1], P1[i][1], k) : P0[i][1]); for (let i = 0; i < N; i++) { const x = X(i), y = Y(i), a = (i + N - 1) % N, b = (i + 1) % N, tx = X(b) - X(a), ty = Y(b) - Y(a), l = Math.hypot(tx, ty) || 1; pos.set([x, y, z], i * 3); nor.set([0, 0, 1], i * 3); for (const s of [1, 2]) { pos.set([x, y, s === 1 ? z : z - prof], (s * N + i) * 3); nor.set([ty / l, -tx / l, 0], (s * N + i) * 3); } } G.attributes.position.needsUpdate = G.attributes.normal.needsUpdate = true; }; o.userData.forma(0); return o; }
+  return { crea, liscio, specchia };
+})();

@@ -62,8 +62,11 @@ SONNO = dict(CERVELLO, gruppi=dict(CERVELLO['gruppi'], **VISTA['gruppi'], palpeb
 # denti (34): i 28 denti e le gengive veri, divisi in arcata di sopra e di sotto; il dente aperto si disegna
 DENTI = dict(RESP, gruppi=dict(RESP['gruppi'], cranio=(['FMA46565'], [], 0.25), denti_inf=([], [f'FJ{k}' for k in (*range(1254, 1261), *range(1268, 1275))], 0.9), denti_sup=([], [f'FJ{k}' for k in (*range(1261, 1268), *range(1275, 1282))], 0.9),
              gengiva_sup=([], ['FJ1252'], 0.9), gengiva_inf=([], ['FJ1253'], 0.9), mandibola=(['FMA52748'], [], 0.5)))
+# riproduzione (36): organi interni maschili veri, con la linea centrale dei dotti; quelli femminili si disegnano
+RIPRO = dict(RESP, gruppi=dict(RESP['gruppi'], bacino=(['FMA16580'], [], 0.4), testicoli=([], ['FJ3138', 'FJ3142'], 1), epididimi=([], ['FJ3136', 'FJ3141'], 1), deferenti=([], ['FJ3135', 'FJ3140'], 0.8),
+             vescichette=([], ['FJ3137', 'FJ3143'], 1), prostata=([], ['FJ3139'], 1), uretra=([], ['FJ3148'], 1), vescica=(['FMA15900'], [], 1)), linee={'deferente_sx': 'FJ3135', 'uretra': 'FJ3148'})
 PUNTATE = {
-    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI, '19': UDITO, '20': VISTA, '21': ADDOME, '22': RESP, '23': RESP, '24': RESP, '25': RIPARA, '26': MIDOLLO, '27': ADDOME, '28': RESP, '29': ORMONI, '30': CERVELLO, '31': SONNO, '32': CERVELLO, '33': CERVELLO, '34': DENTI, '35': DIGERENTE,
+    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI, '19': UDITO, '20': VISTA, '21': ADDOME, '22': RESP, '23': RESP, '24': RESP, '25': RIPARA, '26': MIDOLLO, '27': ADDOME, '28': RESP, '29': ORMONI, '30': CERVELLO, '31': SONNO, '32': CERVELLO, '33': CERVELLO, '34': DENTI, '35': DIGERENTE, '36': RIPRO,
     '01': {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)},
            'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs'], 'bronchi': True, 'lobi': True},
 }
@@ -157,6 +160,14 @@ def percorsi_bronchi(d, el):
     return out
 
 
+def linea(v, f, passi=26):
+    """linea centrale di un dotto: distanza lungo la maglia dal punto più basso, poi media per fasce"""
+    u, inv = np.unique(v.round(6), axis=0, return_inverse=True); inv = inv.ravel(); e = np.vstack([inv[f[:, [0, 1]]], inv[f[:, [1, 2]]], inv[f[:, [2, 0]]]]); w = np.linalg.norm(u[e[:, 0]] - u[e[:, 1]], axis=1) + 1e-9
+    M = coo_matrix((w, (e[:, 0], e[:, 1])), shape=(len(u), len(u))).tocsr(); d = dijkstra(M, directed=False, indices=int(u[:, 1].argmin())); ok = np.isfinite(d); d1 = dijkstra(M, directed=False, indices=int(np.where(ok, d, -1).argmax())); ok &= np.isfinite(d1)
+    k = np.minimum(np.where(ok, d1 / d1[ok].max() * passi, 0).astype(int), passi - 1)
+    return [u[ok & (k == i)].mean(0).round(5).tolist() for i in range(passi) if (ok & (k == i)).any()][::-1]
+
+
 def main():
     ap = argparse.ArgumentParser()
     for x in ['cartella', 'base', 'puntata', 'uscita']: ap.add_argument('--' + x, required=True)
@@ -180,6 +191,7 @@ def main():
         v, f = unisci(pezzi); v, f = affina(v, f, *LISCIA[nome]) if nome in LISCIA else (v, f); v, f = fondi(v, f) if nome in cfg.get('fondi', []) else (v, f); A['gruppi'][nome] = impacchetta(v, f)
         A['punti'][nome] = v.mean(0).round(4).tolist()
         print(f'{nome:12s} parti {len(pezzi)} triangoli {len(f)}')
+    for nome, fj in cfg.get('linee', {}).items(): A.setdefault('linee', {})[nome] = linea(*leggi_obj(os.path.join(a.cartella, 'isa', fj + '.obj'))[:2])
     if cfg.get('lobi'):
         from polmoni import lobi
         for nome, (v, f) in lobi(d, el).items(): A['gruppi'][nome] = impacchetta(v, f)
