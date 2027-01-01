@@ -24,5 +24,6 @@ Verifica sulle fonti del 1/1/2027; nessun formatore o medico l'ha ancora approva
 
 ### Fonti aggiunte nella versione 2 (lette il 1° gennaio 2027)
 - https://www.cig.it/cms/wp-content/uploads/Sicuro_Gas.pdf (Comitato Italiano Gas, 2017), pp. 16, 19-20, 23-24: monossido di carbonio inodore; gas di rete e GPL odorizzati; pericolo di fiamme e interruttori.
+- https://www1.interno.gov.it/mininterno/export/sites/default/it/assets/files/6/20066814014.pdf (Ministero dell'Interno, 2004) e https://www.italgas.it/sicurezza/pronto-intervento/: odore di gas, aprire le finestre, niente fiamme né luci, uscire e chiamare da fuori (lette il 1/1/2027).
 - https://www.cdc.gov/carbon-monoxide/about/index.html (CDC, 26/10/2026) e https://medlineplus.gov/ency/article/002804.htm (NLM): gas inodore e incolore, rilevatore specifico in casa.
 - I documenti dei Vigili del Fuoco indicati nella revisione hanno risposto 503: da rileggere prima del render per il passaggio «esci e chiama da fuori».

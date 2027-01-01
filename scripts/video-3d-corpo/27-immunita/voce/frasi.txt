@@ -6,7 +6,7 @@ Anche la tosse aiuta a espellere ciò che non deve entrare.
 Se un microbo supera le barriere, trova i fagociti, cellule capaci di inglobarlo e digerirlo. Nei tessuti ci sono i macrofagi.
 Il tessuto danneggiato libera sostanze che richiamano altre cellule e fanno uscire liquido dai vasi.
 La zona si gonfia: è l'infiammazione, e fa parte della difesa.
-Intanto alcune cellule, soprattutto quelle dendritiche, portano frammenti del microbo fino ai linfociti T, e glieli mostrano. Lo fanno anche i macrofagi.
+Intanto alcune cellule, soprattutto quelle dendritiche, raccolgono frammenti del microbo. Poi li mostrano ai linfociti T. Anche i macrofagi possono mostrarli.
 Qui comincia la seconda difesa, l'immunità adattativa, che impara dagli incontri.
 Ogni linfocita riconosce un bersaglio preciso, chiamato antigene.
 I linfociti B possono trasformarsi in plasmacellule, che producono anticorpi: proteine che si attaccano all'antigene e lo rendono più facile da eliminare.
