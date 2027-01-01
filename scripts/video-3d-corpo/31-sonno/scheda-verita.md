@@ -24,3 +24,7 @@ Verifica sulle fonti del 1/1/2027; nessun formatore o medico l'ha ancora approva
 - https://www.nhlbi.nih.gov/health/sleep/sleep-wake-cycle (NHLBI): orologio centrale, nucleo soprachiasmatico, luce, melatonina, bisogno di sonno che cresce con la veglia.
 - https://www.nhlbi.nih.gov/health/sleep/how-much-sleep (NHLBI): 7-9 ore per gli adulti; 9-12 ore fra 6 e 12 anni; 8-10 ore fra 13 e 18 anni.
 - https://www.nigms.nih.gov/education/fact-sheets/Pages/circadian-rhythms (NIH, NIGMS): la luce è l'influenza maggiore sui ritmi circadiani; il nucleo soprachiasmatico regola la melatonina.
+
+### Fonti aggiunte nella versione 2 (lette il 1° gennaio 2027)
+- https://pubmed.ncbi.nlm.nih.gov/28394322/ (Nat Neurosci 2017, riassunto, https://doi.org/10.1038/nn.4545): si sogna anche nel sonno non-REM.
+- https://www.nhlbi.nih.gov/health/sleep/stages-of-sleep (NHLBI): si sogna di solito nel REM; i muscoli si rilassano e impediscono di agire i sogni.
