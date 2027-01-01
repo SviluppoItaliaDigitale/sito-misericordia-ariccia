@@ -38,8 +38,8 @@ window.FLUSSI = (function () {
     const R = new THREE.InstancedMesh(disco, mat.rossi, N), D = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 9), mat.goccia, NG); for (const x of [R, D]) { x.frustumCulled = false; x.renderOrder = 5; g.add(x); } const fR = K.sfuma(R), fD = K.sfuma(D);
     const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _v = new THREE.Vector3(), LC = L + 0.35;
     /* f: spazio percorso dal sangue; cal: calibro (1 = normale); pieno: quota di globuli; esce: quota di liquido che passa la parete */
-    return { g, mat, L, aggiorna({ t, f, cal = 1, pieno = 1, esce = 0, vis = 1 }) {
-      g.visible = vis > 0.01; if (!g.visible) return; for (const m of Object.values(mat)) { m.opacity = vis; m.depthWrite = vis > 0.6; }
+    const I = K.intero(g); return { g, mat, L, aggiorna({ t, f, cal = 1, pieno = 1, esce = 0, vis = 1 }) {
+      vis = I(vis); g.visible = vis > 0.01; if (!g.visible) return; for (const m of Object.values(mat)) { m.opacity = vis; m.depthWrite = vis > 0.6; }
       int.scale.set(1, cal, cal); est.scale.set(1, (cal + sm) / (1 + sm), (cal + sm) / (1 + sm)); bordi.forEach((b, i) => { b.position.y = (i ? -1 : 1) * (cal + sm / 2); }); arco.forEach(a => a.scale.set(1, (cal + sm / 2) / (1 + sm / 2), (cal + sm / 2) / (1 + sm / 2)));
       for (let i = 0; i < N; i++) { const x = ((h(i, 1) * 2 * LC + f * (0.85 + 0.3 * h(i, 2))) % (2 * LC) + 2 * LC) % (2 * LC) - LC, r = 0.72 * Math.sqrt(h(i, 3)) * cal, a = Math.PI * h(i, 4), q = clamp((pieno - h(i, 6)) / 0.08 + 0.5) * clamp((LC - Math.abs(x)) / 0.3);
         _e.set(1.1 + t * 0.5 + i, i, 0.4 * Math.sin(t + i)); _q.setFromEuler(_e); _s.setScalar(0.23); fR(i, q); _v.set(x, r * Math.cos(a), -r * Math.sin(a) - 0.1); _m.compose(_v, _q, _s); R.setMatrixAt(i, _m); } fR.fine(); R.instanceMatrix.needsUpdate = true;

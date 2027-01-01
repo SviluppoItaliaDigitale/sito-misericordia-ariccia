@@ -18,8 +18,8 @@ window.BRONCO = (function () {
     const nA = 46, im = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), mat.aria, nA); im.frustumCulled = false; im.renderOrder = 5; g.add(im); const fA = K.sfuma(im);
     const Z = { par: 0.55, mus: 0.0, est: -1.15, fondo: -2.9 }, stato = {};
     function posa(me, f) { const p = me.geometry.attributes.position, n = p.count / (SEG + 1); for (let i = 0; i < n; i++) { const [r, z] = f(i, n); for (let j = 0; j <= SEG; j++) { const a = j / SEG * 2 * Math.PI, q = r(a); p.setXYZ(i * (SEG + 1) + j, q * Math.cos(a), q * Math.sin(a), z); } } p.needsUpdate = true; me.geometry.computeVertexNormals(); }
-    return { g, stato, aggiorna({ m, gon, mu, R, vis, t }) {
-      g.visible = vis > 0.01; if (!g.visible) return; for (const x of Object.values(mat)) { x.opacity = vis; x.depthWrite = vis > 0.6; }
+    const I = K.intero(g); return { g, stato, aggiorna({ m, gon, mu, R, vis, t }) {
+      vis = I(vis); g.visible = vis > 0.01; if (!g.visible) return; for (const x of Object.values(mat)) { x.opacity = vis; x.depthWrite = vis > 0.6; }
       const Re = 1 - 0.05 * m, Rm = Re - 0.06, sm = 0.11 + 0.06 * m, Rp = Rm - sm, sp = 0.12 + 0.21 * gon, rL = Math.max(0.2, Rp - sp - 0.10 * m), c = q => () => q, lume = a => rL * (1 + 0.13 * (0.35 * m + 0.65 * gon) * Math.cos(7 * a) + 0.03 * m * Math.cos(3 * a + 1));
       posa(M.est, i => [c(Re), i ? Z.fondo : Z.est]); posa(M.musF, i => [c(i ? Rp : Re), Z.est]); posa(M.mus, i => [c(Rm - 0.045), i ? Z.est - 0.02 : Z.mus]); posa(M.parF, i => [c(i ? Rp : Rm - 0.045), Z.mus]);
       posa(M.par, i => [c(Rp), i ? Z.mus - 0.02 : Z.par]); posa(M.boc, i => [i ? lume : c(Rp), Z.par]); posa(M.lume, (i, n) => [lume, mix(Z.par, Z.fondo, i / (n - 1))]);

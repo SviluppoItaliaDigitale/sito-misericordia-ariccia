@@ -183,6 +183,9 @@ window.CORPO = function (cfg) {
   if (!VOCE && FRASI.length) problemi.push({ tipo: 'voce', dettagli: 'i sottotitoli non hanno ' + N + ' frasi' });
   /* dissolvenze vere: K.miscele.push({ mostra: acceso => …, o: () => opacità }). Nei fotogrammi di passaggio si disegna la scena
      intera con e senza ogni gruppo e si fondono le immagini: niente grana, niente pezzi che si tagliano a vicenda. */
+  /* K.intero(g): un pezzo condiviso (vaso, bronco, cellula…) compare e sparisce come immagine intera. const I = K.intero(g); poi, nel suo
+     aggiorna, vis = I(vis): restituisce 1 o 0 e la dissolvenza la fa miscele. Se in un fotogramma non viene aggiornato, non si vede. */
+  let quadro = 0; const intero = g => { const s = { v: 0, q: -1 }; miscele.push({ mostra: a => { g.visible = a; }, o: () => s.q === quadro ? s.v : 0 }); return vis => { s.v = clamp(vis); s.q = quadro; return vis > 0.01 ? 1 : 0; }; };
   const miscele = [], telaGL = document.getElementById('livello-scena'), misto = document.createElement('canvas'); let cm = null;
   function disegna3D() {
     const att = miscele.filter(m => { m.v = m.o(); m.mostra(m.v >= 0.996); return m.v > 0.004 && m.v < 0.996; });
@@ -199,7 +202,7 @@ window.CORPO = function (cfg) {
     fissaOrdine();
     const quale = t => { let k = 0; SCENE.forEach((s, i) => { if (t >= s.inizio) k = i; }); return k; };
     const render = tempo => {
-      const t = clamp(tempo, 0, TOTAL); U.uT.value = t; aperti.length = tasti.length = 0; s2.clearRect(0, 0, W, H);
+      const t = clamp(tempo, 0, TOTAL); U.uT.value = t; aperti.length = tasti.length = 0; s2.clearRect(0, 0, W, H); quadro++;
       aggiorna(t, s2); disegna3D();
       const k = quale(t); testata(s2, SCENE[k].nome);
       IMP.aggiorna(stato, t, { passoHUD: k, notaVisibile: true, hud: SCENE[k].nome });
@@ -219,5 +222,5 @@ window.CORPO = function (cfg) {
       render(0); window.CORNICE_ESITO = window.corniceSovrapposta(telaCornice, fondo); window.__ready = true; });
   }
   return { THREE, A, P, FRASI, KIT, clamp, mix, morb, liscia, fin, v3, S, F, TP, TOTAL, VOCE, VERT, W, H, L, U, scena, dentro, camera, geometria, prepara, std, parte, PARTI,
-           opacita, riempi, telecamera, proietta, testo, entra, rett, pannello, azione, chiusura, simboli, avvia, miscele, sfuma, problemi, hash: M3.hash, renderer: vicino, distanza: () => camDist };
+           opacita, riempi, telecamera, proietta, testo, entra, rett, pannello, azione, chiusura, simboli, avvia, miscele, intero, sfuma, problemi, hash: M3.hash, renderer: vicino, distanza: () => camDist };
 };

@@ -19,7 +19,7 @@ window.VILLI = (function () {
       const cu = grasso ? A.c : A.ab, u0 = grasso ? clamp(1 - (y + 1.32) / (A.h + 0.77)) : s < 0 ? 0.48 * (y + 0.72) / (A.h + 0.55) : 0.52 + 0.46 * (A.h - 0.17 - y) / (A.h + 0.85); let k = 1;
       if (u < 0.45 || !assorbe) { const q = Math.min(1, u / 0.45), e = q * q * (3 - 2 * q); _v.set(mix(su[0], fuori.x, e) + 0.05 * Math.sin(t * 2 + i), mix(su[1], fuori.y, e), mix(su[2], fuori.z, e)); k = clamp(q / 0.15); if (!assorbe) k *= clamp((1 - u) / 0.2); } else if (u < 0.58) { const q = (u - 0.45) / 0.13; cu.getPointAt(u0, _v); _v.z += 0.08; _v.lerp(fuori, 1 - q); } else { const q = (u - 0.58) / 0.42; cu.getPointAt(Math.min(1, u0 + (1 - u0) * q), _v); _v.z += 0.085; k = clamp((1 - u) / 0.06); }
       T.metti(i, _v, r, null, k); };
-    return { g, AN, aggiorna({ t, assorbe = 1, vis = 1 }) { g.visible = vis > 0.01; if (!g.visible) return; MAT.forEach(m => { m.opacity = vis; m.depthWrite = vis > 0.6; }); mE.opacity = 0.40 * vis;
+    const I = K.intero(g); return { g, AN, aggiorna({ t, assorbe = 1, vis = 1 }) { vis = I(vis); g.visible = vis > 0.01; if (!g.visible) return; MAT.forEach(m => { m.opacity = vis; m.depthWrite = vis > 0.6; }); mE.opacity = 0.40 * vis;
       for (let i = 0; i < NZ; i++) passo(zu, i, t, assorbe, false, NZ, 0.068); for (let i = 0; i < NG; i++) passo(gr, i, t, assorbe, true, NG, 0.075); zu.fine(); gr.fine(); } };
   }
   return { crea };

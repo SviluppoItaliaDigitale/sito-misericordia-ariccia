@@ -12,9 +12,7 @@
   /* ============================================================ il bronco a strati, lungo l'asse z, con il taglio a gradini */
   const RAMO = T.RAMI.find(r => r.nome === 'FMA68220') || T.RAMI[0], PM = RAMO.punti[Math.round(RAMO.punti.length * 0.62)].clone(), AZ = -16, UB = 0.0036;
   const macro = new THREE.Group(); dentro.add(macro); macro.position.copy(PM); macro.scale.setScalar(UB); macro.rotation.y = AZ * Math.PI / 180;
-  const MAL = BRONCO.crea(K, macro), SANO = BRONCO.crea(K, macro), OPA = { mal: 0, sano: 0 };
-  /* i due bronchi compaiono e spariscono come immagini intere: nessuno strato si vede attraverso l'altro */
-  K.miscele.push({ mostra: a => { MAL.g.visible = a; }, o: () => OPA.mal }, { mostra: a => { SANO.g.visible = a; }, o: () => OPA.sano });
+  const MAL = BRONCO.crea(K, macro), SANO = BRONCO.crea(K, macro);
   /* stato della crisi nel tempo: muscolo, gonfiore, muco */
   const mK = t => ss(T_CRISI, T_CRISI + 1.6, t) * (1 - 0.88 * ss(T_RIL, T_RIL + 2.4, t)), gK = t => ss(T_GONF, T_GONF + 1.6, t) * (1 - 0.10 * ss(T_RIL + 1, T_RIL + 3.5, t)), uK = t => ss(T_MUCO, T_MUCO + 1.6, t);
 
@@ -73,8 +71,8 @@
     T.aspetto(t, { tor, fuori: 1 - vicino, lon, bpm: 76 }); K.opacita('diaframma', lon * ss(0.40, 0.75, dn)); T.acc.bro.value = fin(t, F(1, 0.5), F(2, 0.4), 0.6, 0.5) * 0.8 + fin(t, F(5, 0.1), F(6, -0.05), 0.5, 0.4) * 0.6;
     T.aria(R, lon * (1 - 0.5 * ss(1.3, 2, dn)), clamp(d * 0.0042, 0.0006, 0.0034), t > F(5) && t < F(6) ? 0.16 : 0.33);
     const vM = 1 - ss(0.10, 0.22, dn), due = t < F(5, 0.5) ? ss(F(4, 0.02), F(4, 0.24), t) : 0;
-    macro.visible = vM > 0.01; OPA.mal = vM; OPA.sano = vM * ss(0.88, 1, due); const sx = VERT ? 1.46 : XM * 1.1;
-    MAL.g.position.x = sx * due; SANO.g.position.x = -sx; MAL.aggiorna({ m: mK(t), gon: gK(t), mu: uK(t), R, vis: 1, t }); SANO.aggiorna({ m: 0, gon: 0, mu: 0, R, vis: 1, t });
+    macro.visible = vM > 0.01; const sx = VERT ? 1.46 : XM * 1.1;
+    MAL.g.position.x = sx * due; SANO.g.position.x = -sx; MAL.aggiorna({ m: mK(t), gon: gK(t), mu: uK(t), R, vis: vM, t }); SANO.aggiorna({ m: 0, gon: 0, mu: 0, R, vis: vM * ss(0.88, 1, due), t });
     segni(s2, t);
     const A7 = { zona: VERT ? { y: 838, h: 370 } : { y: 260, h: 360 }, inizio: F(7, 0.14), fine: F(8, -0.01), numero: '✓', titolo: 'Il suo inalatore', righe: ['se ha l’asma, come prescritto,', 'con il distanziatore se c’è;', 'seduto, un po’ in avanti'] }; K.azione(s2, t, A7);
     const vS = fin(t, F(7, 0.14), F(8, -0.01), 0.45, 0.35); seduta(s2, VERT ? 775 : 1690, VERT ? 1006 : 390, VERT ? 1.1 : 0.8, vS, t);
