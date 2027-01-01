@@ -69,6 +69,7 @@ jobs:
       # certificato scaduto o cambiato si vede prima che il deploy fallisca.
       # Il nome del server è un secret: nel rapporto va solo l'esito.
       - name: Certificato FTPS
+        id: ftps
         if: github.event_name != 'pull_request'
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
@@ -93,11 +94,14 @@ jobs:
           echo "### 🔐 Pubblicazione FTPS" >> rapporto.md
           if [ "$CODICE" = "0" ]; then
             echo "- ✅ Certificato valido e corrispondente al nome del server (il deploy usa la verifica stretta)." >> rapporto.md
+            echo "esito=ok" >> "$GITHUB_OUTPUT"
           elif [ -z "$CODICE" ]; then
             echo "::warning::Certificato FTPS non verificato: il server non ha risposto in due tentativi da 30 secondi."
             echo "- ⚠️ Certificato **non verificato**: il server FTPS non ha risposto in due tentativi da 30 secondi (timeout o connessione chiusa). Non è la prova di un certificato non valido; il controllo si ripete dopo il prossimo deploy. Se torna più volte di fila, controllare il server FTPS di Aruba." >> rapporto.md
+            echo "esito=non_verificato" >> "$GITHUB_OUTPUT"
           else
             echo "- ❌ Il certificato del server **non** è valido per il nome usato dal deploy (codice ${CODICE}): il prossimo deploy con verifica stretta fallirà. Nel log di questo passaggio ci sono i nomi validi del certificato; se Aruba lo ha cambiato, aggiornare FTP_HOST (o, solo temporaneamente, \`security: loose\` in deploy.yml)." >> rapporto.md
+            echo "esito=non_valido" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Aggiorna la issue «Stato del sito»
@@ -220,10 +224,17 @@ jobs:
           python3 scripts/controlli/prova_media_sostituiti.py --autotest
           python3 scripts/controlli/prova_media_sostituiti.py --da-git HEAD^1
 
+      # Il rapporto si aggiorna comunque; poi un certificato non verificato o non valido rende rosso
+      # il run, così «Salute del sito» lo vede (regola guasti, punto 1).
       - name: Esito
-        if: steps.controlli.outputs.esito != 'ok'
+        if: steps.controlli.outputs.esito != 'ok' || (steps.ftps.outputs.esito != '' && steps.ftps.outputs.esito != 'ok')
+        env:
+          CONTROLLI: ${{ steps.controlli.outputs.esito }}
+          FTPS: ${{ steps.ftps.outputs.esito }}
         run: |
-          echo "::error::Controlli non superati: vedi il rapporto (issue «Stato del sito» o log del passaggio Controlli)."
+          if [ "$CONTROLLI" != "ok" ]; then echo "::error::Controlli non superati: vedi il rapporto (issue «Stato del sito» o log del passaggio Controlli)."; fi
+          if [ "$FTPS" = "non_verificato" ]; then echo "::error::Certificato FTPS non verificato: il server non ha risposto in due tentativi (vedi il passaggio Certificato FTPS)."; fi
+          if [ "$FTPS" = "non_valido" ]; then echo "::error::Certificato FTPS non valido per il nome usato dal deploy (vedi il passaggio Certificato FTPS)."; fi
           exit 1
 
   # Cornice di microtesto nei PDF (rendi.py --cornice FILE.pdf, dal 21/10/2026) e modelli della skill: sulle PR che
