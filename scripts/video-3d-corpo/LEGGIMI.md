@@ -12,6 +12,8 @@ Mandato di Alessandro del 1° gennaio 2027. Due formati dalla stessa pagina: 16:
 - `anatomia_corpo.py`: gruppi anatomici della puntata (parte dall'anatomia della rianimazione); `polmoni.py`: i cinque lobi.
 - `flussi.js`, `bronco.js`, `pelle.js`, `villi.js`, `torace.js`, `figure.js`: pezzi riusati da più puntate (vasi e globuli, bronco in
   sezione, pelle a strati, villi, respiro del torace, elenchi e piccole figure).
+- `cellula.js`, `ferita.js`, `difese.js`, `lastra.js`: cellula aperta a metà con DNA e RNA (23-26), ferita che si ripara (25), cellule
+  delle difese (27, 28), figure piane in sezione con due contorni da sfumare l'uno nell'altro (34 e seguenti).
 - `ordine.py`: prova, prima di ogni render, che un fotogramma non dipenda da quello da cui si parte.
 - `tempi.py`: sottotitoli, VTT e trascrizione; `audio.py`: musica ed effetti originali, composti in codice.
 - `pronuncia-aggiunte.tsv`: righe da portare in `strumenti/voce-riserva/pronuncia.tsv` di `assistente-personale`.
@@ -51,3 +53,12 @@ python3 $C/audio.py $C/01-respirare pagina.html                 # musica.wav, sf
 - **Parola sola a capo** nei sottotitoli del verticale: `text-wrap: balance` in `pagina.src.html`.
 - Prima di mettere una puntata in coda: controlli su un fotogramma al secondo nei **due** formati, non solo sui provini.
 - La figura «su un fianco» è quella della linea guida (IRC 2025, cap. 12, fig. 3), vista dall'alto: di profilo sembra una persona supina.
+- **Molecole una sopra l'altra** (puntata 1): `__controlli` confronta tutte le coppie a ogni fotogramma; l'anidride carbonica viaggia fra un
+  globulo e l'altro, l'ossigeno sui sei posti di ogni globulo. Il globulo è rosso solo quando ha ricevuto tutte le **sue** molecole:
+  contarle su un numero fisso lasciava viola quelli che ne hanno poche.
+- **Mai arancione**, nemmeno per trasparenza: il rosa sotto un vetro giallo diventa arancione (gene della 24, ora vetro azzurro chiaro);
+  il diaframma acceso va verso il rosso (`torace.js`). Dopo un cambio di colore si misura la tinta sul fotogramma (sotto i 12 gradi).
+- **Richiami nel verticale**: se `versoV` finisce sulla cosa indicata si usa `fissaV: [x, y]`; la scena va da y 300 a y 1290.
+- **Richiamo che parte mentre la telecamera si muove**: il punto è fuori quadro. Si aspetta la fine dello spostamento.
+- `TP(riga, parola)` prende la **prima** volta che la parola compare nella frase («Quasi tutte… quasi due metri», puntata 24).
+- Frase capita male dal riconoscitore anche dopo più riprese: si cambia il testo, non si alza il numero di riprese (27, «microbo ai»).
