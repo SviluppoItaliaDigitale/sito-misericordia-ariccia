@@ -1,4 +1,4 @@
-/* Puzzle delle emergenze: motore comune ai due siti (Protezione Civile di Genzano e Misericordia di Ariccia).
+/* Puzzle delle emergenze: motore comune ai siti che lo usano.
    Scene, testi, fonti, logo e colori NON stanno qui: li dà ente/pacchetto.js, che ogni ente tiene per sé.
    Regola LIM: sintassi fino a Chrome 64, tutto si fa col solo tocco. Nessun dato salvato, nessuna risorsa esterna. */
 (function () {
