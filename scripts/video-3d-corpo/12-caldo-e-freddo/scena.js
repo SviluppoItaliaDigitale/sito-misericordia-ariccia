@@ -12,7 +12,7 @@
   const calibro = t => mix(1, 1.65, ss(T_CAL, T_CAL + 2, t)) * (1 - 0.68 * ss(T_FRE, T_FRE + 2.2, t)), sud = t => ss(T_SUD, T_SUD + 2, t) * (1 - ss(F(3, -0.10), F(3, 0.05), t)), bri = t => ss(T_BRI, T_BRI + 0.6, t);
 
   /* ============================================================ telecamera */
-  const cT = VERT ? [0, 0.87, 0.08] : [-0.30, 0.83, 0.08], cM = [PM.x, PM.y + 0.15 * UB, PM.z], M1 = F(1, 0.72), E1 = F(4, 0.0), dM = VERT ? 0.0400 : 0.0395, cD = VERT ? [0, 1.14, 0.06] : [0.34, 1.20, 0.06];
+  const cT = VERT ? [0, 0.87, 0.08] : [-0.30, 0.83, 0.08], cM = [PM.x, PM.y + (VERT ? -0.40 : 0.10) * UB, PM.z], M1 = F(1, 0.72), E1 = F(4, 0.0), dM = VERT ? 0.0400 : 0.0395, cD = VERT ? [0, 1.14, 0.06] : [0.34, 1.20, 0.06];
   const CAM = K.riempi([
     { t: 0, c: cT, az: -26, el: 4, d: 4.6, dv: 0.86 },
     { t: M1, az: -4, el: 4, d: 4.2, facilita: 'lineare' },
@@ -31,7 +31,7 @@
     mac(AN.getPointAt(0.6), { id: 'dilata', titolo: 'I vasi si dilatano', sotto: 'più sangue alla pelle', colore: '#FF9B8F', verso: { dx: 330, dy: 170 }, versoV: { dx: 90, dy: 330 }, inizio: T_CAL + 0.8, fine: F(3, -0.06) }),
     mac(t => v3([GX, B.liv.sopra(GX, -0.1) + 0.12, 0]), { id: 'sudore', titolo: 'Il sudore evapora', sotto: 'e porta via calore', colore: '#6fdcff', verso: { dx: -400, dy: -70 }, versoV: { dx: -170, dy: -130 }, inizio: T_SUD + 1.0, fine: F(3, -0.06) }),
     mac(AN.getPointAt(0.6), { id: 'stringe', titolo: 'I vasi si restringono', sotto: 'meno calore disperso', colore: '#6fdcff', verso: { dx: 330, dy: 150 }, versoV: { dx: 150, dy: -330 }, inizio: T_FRE + 1.0, fine: E1 }),
-    mac([VERT ? -1.2 : -2.6, -2.2, 0.1], { id: 'brividi', titolo: 'I brividi', sotto: 'i muscoli producono calore', verso: { dx: -40, dy: -210 }, versoV: { dx: -30, dy: -210 }, inizio: T_BRI + 0.3, fine: E1 })];
+    mac([VERT ? -1.2 : -2.6, -1.85, 0.1], { id: 'brividi', titolo: 'I brividi', sotto: 'i muscoli producono calore', verso: { dx: -40, dy: -210 }, versoV: { dx: -30, dy: -210 }, inizio: T_BRI + 0.3, fine: E1 })];
   const SCENE = [{ nome: 'Una temperatura stabile', inizio: 0 }, { nome: 'Quando fa caldo', inizio: F(2, -0.05) }, { nome: 'Quando fa freddo', inizio: F(3, -0.03) }, { nome: 'Risposte che hanno un limite', inizio: F(4, -0.03) }, { nome: 'Il colpo di calore', inizio: F(5, -0.03) }, { nome: 'Caldo: che cosa fare', inizio: F(6, -0.03) }, { nome: 'Freddo: che cosa fare', inizio: F(8, -0.03) }, { nome: 'Chi non è vigile', inizio: F(10, -0.03) }, { nome: 'Meglio prevenire', inizio: F(11, -0.03) }];
 
   function aggiorna(t, s2) {

@@ -16,7 +16,7 @@
   const livello = t => ss(T_SUP, T_SUP + 1.4, t) + 1.0 * ss(T_PROF, T_PROF + 1.5, t) + 1.0 * ss(T_PROF + 1.8, T_PROF + 3.4, t), UX = VERT ? 0.1 : 0.15;
 
   /* ============================================================ telecamera */
-  const cT = VERT ? [0, 0.87, 0.08] : [-0.30, 0.83, 0.08], cM = [PM.x, PM.y + (VERT ? 0.05 : 0.30) * UB, PM.z], M1 = F(2, -0.06), E1 = F(7, -0.04), dM = VERT ? 0.0400 : 0.0420, cD = VERT ? [0, 1.20, 0.06] : [0.34, 1.24, 0.06];
+  const cT = VERT ? [0, 0.87, 0.08] : [-0.30, 0.83, 0.08], cM = [PM.x, PM.y + (VERT ? -0.45 : 0.30) * UB, PM.z], M1 = F(2, -0.06), E1 = F(7, -0.04), dM = VERT ? 0.0400 : 0.0420, cD = VERT ? [0, 1.20, 0.06] : [0.34, 1.24, 0.06];
   const CAM = K.riempi([
     { t: 0, c: cT, az: -26, el: 4, d: 4.6, dv: 0.86 }, { t: F(1, 0.75), az: -4, el: 4, d: 4.1, facilita: 'lineare' },
     { t: M1 + 1.2, c: cM, az: -6, el: 9, d: dM, dv: 1 }, { t: F(3, 0.98), az: 8, el: 11, d: dM * 0.95, facilita: 'lineare' },
@@ -32,7 +32,7 @@
     mac([AN.x, AN.y, 0.2], { id: 'vasi', titolo: 'Vasi', verso: { dx: 250, dy: -190 }, versoV: { dx: 110, dy: 330 }, inizio: TP(2, 'vasi', 0.75) - 0.2, fine: F(3, -0.02) }),
     mac(rami[0].getPointAt(0.45), { id: 'nervi', titolo: 'Nervi', verso: { dx: 60, dy: 260 }, versoV: { dx: 20, dy: 330 }, inizio: TP(2, 'nervi', 0.85) - 0.2, fine: F(3, -0.02) }),
     mac([GX, -0.38, 0.25], { id: 'ghiandole', titolo: 'Ghiandole', verso: { dx: -90, dy: 230 }, versoV: { dx: -130, dy: 260 }, inizio: TP(2, 'ghiandole', 0.95) - 0.2, fine: F(3, -0.02) }),
-    mac([VERT ? 0.2 : XR - 1.2, -1.25, 0.1], { id: 'sotto', titolo: 'Tessuto sottocutaneo', verso: { dx: 120, dy: 200 }, versoV: { dx: 20, dy: 300 }, inizio: TP(3, 'sottocutaneo', 0.7) - 0.3, fine: fS }),
+    mac([VERT ? 0.2 : XR - 1.2, -1.25, 0.1], { id: 'sotto', titolo: 'Tessuto sottocutaneo', verso: { dx: 120, dy: 200 }, versoV: { dx: 120, dy: 170 }, inizio: TP(3, 'sottocutaneo', 0.7) - 0.3, fine: fS }),
     mac([VERT ? -1.4 : -2.4, 1.85, 0], { id: 'protegge', titolo: 'Ci protegge', verso: { dx: -250, dy: -150 }, versoV: { dx: -40, dy: -210 }, inizio: T_PRO, fine: F(4, 0.99) }),
     mac(t => v3([GX + (VERT ? 0 : 0.0), B.liv.sopra(GX, -0.1) - 1.0, 0.2]), { id: 'temp', titolo: 'Regola la temperatura', verso: { dx: -120, dy: 330 }, versoV: { dx: -60, dy: 380 }, inizio: T_TEM, fine: F(4, 0.99) }),
     mac(rami[0].getPointAt(0.97), { id: 'tatto', titolo: 'Ci fa sentire', sotto: 'ciò che ci tocca', verso: { dx: 360, dy: 190 }, versoV: { dx: 150, dy: 230 }, inizio: T_TOC + 0.5, fine: F(4, 0.99) }),

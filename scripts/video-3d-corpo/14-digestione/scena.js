@@ -46,7 +46,7 @@
   const SCHEDE = [
     { id: 'bocca', titolo: 'Denti e saliva', sotto: 'preparano il cibo', punto: [0.012, 1.458, 0.165], verso: { dx: 330, dy: -110 }, versoV: { dx: 60, dy: -260 }, inizio: TP(2, 'denti', 0.45), fine: F(2, 0.99) },
     { id: 'esofago', titolo: 'Esofago', sotto: 'spinge il cibo in basso', punto: () => posB(Math.min(window.__ts, T_E1)), verso: { dx: 400, dy: -60 }, versoV: { dx: 180, dy: -160 }, inizio: TP(3, 'esofago', 0.1) - 0.3, fine: T_E1 + 0.8 },
-    { id: 'stomaco', titolo: 'Stomaco', sotto: 'mescola con i succhi digestivi', punto: [0.085, 1.100, 0.150], verso: { dx: 360, dy: 90 }, versoV: { dx: 120, dy: 300 }, inizio: T_E1 + 0.5, fine: F(3, 0.99) },
+    { id: 'stomaco', titolo: 'Stomaco', sotto: 'mescola con i succhi digestivi', punto: [0.085, 1.100, 0.150], verso: { dx: 360, dy: 90 }, versoV: { dx: 110, dy: -270 }, inizio: T_E1 + 1.0, fine: F(3, 0.99) },
     { id: 'tenue', titolo: 'Intestino tenue', punto: [0.060, 0.930, 0.178], verso: { dx: 420, dy: 40 }, versoV: { dx: -420, dy: 60 }, inizio: TP(4, 'tenue', 0.15) - 0.2, fine: F(4, 0.45) },
     { id: 'bile', titolo: 'Bile', sotto: 'dal fegato e dalla cistifellea', colore: '#7CFFB2', punto: [-0.050, 1.066, 0.172], verso: { dx: -330, dy: -150 }, versoV: { dx: -120, dy: -330 }, inizio: TP(4, 'bile', 0.7) - 0.2, fine: F(4, 0.99) },
     { id: 'pancreas', titolo: 'Pancreas', sotto: 'produce enzimi', punto: [0.040, 1.056, 0.132], verso: { dx: 430, dy: 60 }, versoV: { dx: 190, dy: -190 }, inizio: TP(4, 'enzimi', 0.5) - 0.2, fine: F(4, 0.99) },
