@@ -91,7 +91,7 @@
   const mac = (p, o) => Object.assign({ gruppo: macro, punto: typeof p === 'function' ? t => v3(p(t)) : v3(p) }, o), segui = (i, k, v, y, z) => t => { const x = scorre(i, k, t, v); return [x, y, z]; };
   const primo = (n, k, t0, x0) => { let b = [9, 0]; for (let i = 0; i < n; i++) { const d = Math.abs(scorre(i, k, t0, 0.95) - x0); if (d < b[0]) b = [d, i]; } return b[1]; };
   const SCHEDE = [
-    mac([VERT ? -1.0 : -2.1, 1.06, 0.01], { id: 'vaso', titolo: 'Un vaso sanguigno', sotto: 'aperto a metà', verso: { dx: -260, dy: -150 }, versoV: { dx: -60, dy: -260 }, inizio: M1 + 0.2, fine: T_PIA - 0.3 }),
+    mac([VERT ? -1.0 : -1.35, 1.06, 0.01], { id: 'vaso', titolo: 'Un vaso sanguigno', sotto: 'aperto a metà', verso: { dx: -380, dy: -90 }, versoV: { dx: -60, dy: -260 }, inizio: M1 + 0.2, fine: T_PIA - 0.3 }),
     mac(t => [0.1, 1.05, 0], { id: 'piastrine', titolo: 'Piastrine', sotto: 'formano un primo tappo', verso: { dx: 520, dy: -60 }, versoV: { dx: 200, dy: -330 }, inizio: T_PIA + 0.9, fine: T_FIB - 0.2 }),
     mac(t => [0.2, 1.22, 0], { id: 'fibrina', titolo: 'Rete di fibrina', sotto: 'consolida il coagulo', verso: { dx: 540, dy: -40 }, versoV: { dx: 180, dy: -360 }, inizio: T_FIB + 0.9, fine: E1 - 0.1 }),
     mac([-0.7, 1.8, 0], { id: 'grande', titolo: 'Ferita più grande', sotto: 'il coagulo può non bastare', colore: '#FF9B8F', verso: { dx: -480, dy: -40 }, versoV: { dx: -60, dy: -270 }, inizio: M2 + 0.6, fine: T_PRESS - 0.1 }),

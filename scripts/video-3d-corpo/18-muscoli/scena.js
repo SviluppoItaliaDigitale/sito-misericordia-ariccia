@@ -50,21 +50,21 @@
 
   /* ============================================================ tempi: angolo del gomito (gradi) e inclinazione dello schema */
   const T_PIE = Math.max(3.0, TP(1, 'strutture', 0.4)), M3 = F(3, -0.08), E3 = F(4, -0.07), M5 = F(5, -0.06), E7 = F(8, -0.06), T_FL = TP(4, 'flessione', 0.65) - 0.5, T_ES = TP(4, 'estensione', 0.85) - 0.3, T_SUP = TP(6, 'supera', 0.2), T_DAN = TP(6, 'danneggiarsi', 0.5) - 0.2, T_DIS = TP(7, 'distorsione', 0.15) - 0.2, T_LES = TP(7, 'lesione', 0.7) - 0.2;
-  const ANG = chiavi([[0, 0], [T_PIE, 0], [T_PIE + 2.0, 92], [F(2, 0.02), 30], [TP(2, 'contrae', 0.2), 30], [TP(2, 'contrae', 0.2) + 2.2, 100], [F(2, 0.72), 42], [F(2, 1), 84], [E3, 20], [F(4, 0.16), 20], [F(4, 0.34), 96], [F(4, 0.50), 24], [T_FL, 24], [Math.min(T_FL + 1.3, T_ES - 0.05), 104], [T_ES, 104], [T_ES + 1.5, 10], [E7, 62], [F(9, 1), 62], [F(10, 0.16), 24], [F(10, 0.42), 96], [T_FINE, 14], [T_FINE + 0.8, 0]]);
+  const ANG = chiavi([[0, 0], [T_PIE, 0], [T_PIE + 2.0, 92], [F(2, 0.02), 30], [TP(2, 'contrae', 0.2), 30], [TP(2, 'contrae', 0.2) + 2.2, 100], [F(2, 0.72), 42], [F(2, 1), 84], [E3, 20], [F(4, 0.16), 20], [F(4, 0.34), 96], [F(4, 0.50), 24], [T_FL, 24], [Math.min(T_FL + 1.3, T_ES - 0.05), 104], [T_ES, 104], [T_ES + 1.5, 10], [E7, 90], [F(9, 1), 90], [F(10, 0.16), 24], [F(10, 0.42), 96], [T_FINE, 14], [T_FINE + 0.8, 0]]);
   const gr = Math.PI / 180, oscilla = t => 13 * Math.sin((t - M3) * 1.35), TILT = t => t < T_SUP - 0.6 ? oscilla(t) * (1 - ss(F(6, -0.10), T_SUP - 0.6, t)) : 25 * ss(T_SUP, T_DAN + 0.3, t) - 13 * ss(T_DAN + 1.0, T_DAN + 2.2, t), DANNO = t => ss(T_DAN - 0.1, T_DAN + 0.7, t);
 
   /* ============================================================ telecamera: il braccio si guarda di lato, dal lato sinistro */
-  const cB = (y, z) => [0.215, y, z], az0 = 58, O = VERT ? 0 : 1, J = [H.x, H.y, H.z], mc = (x, y) => [H.x + UB * x, H.y + UB * y, H.z], dJ = VERT ? 0.0300 : 0.0290, dD = VERT ? 0.0405 : 0.0310;
+  const cB = (y, z) => [0.215, y, z + (VERT ? 0.075 : 0)], az0 = 58, O = VERT ? 0 : 1, J = [H.x, H.y, H.z], mc = (x, y) => [H.x + UB * x, H.y + UB * y, H.z], dJ = VERT ? 0.0300 : 0.0290, dD = VERT ? 0.0405 : 0.0310;
   const CAM = K.riempi([
     { t: 0, c: VERT ? [0, 0.90, 0.08] : [-0.20, 0.88, 0.08], az: -14, el: 4, d: 4.4, dv: 0.86 }, { t: Math.max(1.6, T_PIE - 1.6), az: 6, el: 4, d: 4.0, facilita: 'lineare' },
-    { t: T_PIE + 0.5, c: cB(1.02, 0.14), az: az0, el: 5, d: VERT ? 1.25 : 1.45, dv: 1 }, { t: F(2, 0.02), az: az0 + 8, el: 5, d: VERT ? 1.15 : 1.30, facilita: 'lineare' },
-    { t: F(2, 0.24), c: cB(1.125, 0.115), az: az0 + 12, el: 4, d: VERT ? 0.90 : 0.84 }, { t: M3, az: az0 + 22, el: 4, d: VERT ? 0.86 : 0.80, facilita: 'lineare' },
+    { t: T_PIE + 0.5, c: cB(1.02, 0.14), az: az0, el: 5, d: VERT ? 1.55 : 1.45, dv: 1 }, { t: F(2, 0.02), az: az0 + 8, el: 5, d: VERT ? 1.50 : 1.30, facilita: 'lineare' },
+    { t: F(2, 0.24), c: cB(1.125, 0.115), az: az0 + 12, el: 4, d: VERT ? 1.30 : 0.84 }, { t: M3, az: az0 + 22, el: 4, d: VERT ? 1.26 : 0.80, facilita: 'lineare' },
     { t: M3 + 1.4, c: J, az: 0, el: 2, d: dJ }, { t: E3, az: 9, el: 3, d: dJ * 0.96, facilita: 'lineare' },
-    { t: F(4, 0.10), c: cB(1.07, 0.13), az: az0 + 20, el: 5, d: VERT ? 1.10 : 1.20 }, { t: M5, az: az0 + 2, el: 5, d: VERT ? 1.05 : 1.14, facilita: 'lineare' },
+    { t: F(4, 0.10), c: cB(1.07, 0.13), az: az0 + 20, el: 5, d: VERT ? 1.50 : 1.20 }, { t: M5, az: az0 + 2, el: 5, d: VERT ? 1.46 : 1.14, facilita: 'lineare' },
     { t: M5 + 1.3, c: J, az: -8, el: 2, d: dJ }, { t: F(6, -0.10), az: 4, el: 3, d: dJ * 0.92, facilita: 'lineare' },
     { t: F(6, 0.22), c: mc(XM * 0.47, -0.2), az: 0, el: 2, d: dD }, { t: E7, az: 7, el: 3, d: dD * 0.96, facilita: 'lineare' },
-    { t: F(8, 0.22), c: VERT ? cB(1.00, 0.14) : [0.215 - 0.10, 1.05, -0.06], az: az0 + 14, el: 5, d: VERT ? 1.22 : 1.35 }, { t: F(9, 1), az: az0 + 2, el: 5, d: VERT ? 1.18 : 1.30, facilita: 'lineare' },
-    { t: F(10, 0.12), c: cB(1.07, 0.13), az: az0 + 12, el: 5, d: VERT ? 1.12 : 1.20 }, { t: T_FINE - 0.3, az: az0 - 6, el: 5, d: VERT ? 1.08 : 1.15, facilita: 'lineare' }, { t: T_FINE + 1.5, c: VERT ? [0, 0.90, 0.08] : [-0.20, 0.88, 0.08], az: 8, el: 4, d: 4.0, dv: 0.86 }, { t: TOTAL, az: -10, el: 5, d: 4.2, facilita: 'lineare' }]);
+    { t: F(8, 0.22), c: VERT ? cB(1.00, 0.14) : [0.215 - 0.10, 1.05, -0.06], az: az0 + 14, el: 5, d: VERT ? 1.60 : 1.35 }, { t: F(9, 1), az: az0 + 2, el: 5, d: VERT ? 1.56 : 1.30, facilita: 'lineare' },
+    { t: F(10, 0.12), c: cB(1.07, 0.13), az: az0 + 12, el: 5, d: VERT ? 1.50 : 1.20 }, { t: T_FINE - 0.3, az: az0 - 6, el: 5, d: VERT ? 1.46 : 1.15, facilita: 'lineare' }, { t: T_FINE + 1.5, c: VERT ? [0, 0.90, 0.08] : [-0.20, 0.88, 0.08], az: 8, el: 4, d: 4.0, dv: 0.86 }, { t: TOTAL, az: -10, el: 5, d: 4.2, facilita: 'lineare' }]);
 
   /* ============================================================ schede */
   const suMus = (n, y, dz = 0) => t => { const p = PARTI[n].geometry.attributes.position; let b = 9, k = 0; if (!suMus[n + y]) { for (let i = 0; i < p.count; i++) { const e = Math.abs(p.getY(i) - y) - p.getX(i) * 0.6 - dz * p.getZ(i); if (e < b) { b = e; k = i; } } suMus[n + y] = k + 1; } return new THREE.Vector3().fromBufferAttribute(p, suMus[n + y] - 1); };
@@ -76,7 +76,7 @@
     mac(medLeg(1), { id: 'legamenti', titolo: 'Legamenti', sotto: 'tengono stabili le ossa', verso: { dx: 400, dy: 60 }, versoV: { dx: 130, dy: 260 }, inizio: TP(3, 'legamenti', 0.55) - 0.2, fine: E3 }),
     { id: 'flette', titolo: 'Flessione', sotto: 'lavorano i muscoli davanti', punto: suMus('bicipite', 1.18, 1), verso: { dx: -420, dy: -60 }, versoV: { dx: -120, dy: -200 }, inizio: T_FL, fine: T_ES - 0.1 },
     { id: 'estende', titolo: 'Estensione', sotto: 'lavora il muscolo dietro', punto: suMus('tricipite', 1.17, -1), verso: { dx: 400, dy: -60 }, versoV: { dx: 120, dy: -200 }, inizio: T_ES + 0.1, fine: M5 + 0.1 },
-    mac([0.62, -0.72, 0.06], { id: 'cartilagine', titolo: 'Cartilagine', sotto: 'scorre e sopporta i carichi', colore: '#9fe3f2', verso: { dx: 430, dy: -130 }, versoV: { dx: 130, dy: -250 }, inizio: TP(5, 'cartilagine', 0.05) + 0.3, fine: F(6, -0.06) }),
+    mac([0.62, -0.72, 0.06], { id: 'cartilagine', titolo: 'Cartilagine', sotto: 'scorre e sopporta i carichi', colore: '#9fe3f2', verso: { dx: 430, dy: -130 }, versoV: { dx: 130, dy: -250 }, inizio: TP(5, 'cartilagine', 0.05) + 0.3, fine: F(6, -0.30) }),
     mac(medLeg(1, true), { id: 'distorsione', titolo: 'Distorsione', sotto: 'danno a un legamento', colore: '#FF9B8F', verso: { dx: 150, dy: -230 }, versoV: { dx: -190, dy: 280 }, inizio: T_DIS, fine: E7 }),
     mac([XM + 0.3, 0.1, 0.75], { id: 'lesione', titolo: 'Lesione muscolare', sotto: 'danno a un muscolo', colore: '#FF9B8F', verso: { dx: 330, dy: 200 }, versoV: { dx: -60, dy: -330 }, inizio: T_LES, fine: E7 })];
   const SCENE = [{ nome: 'Piegare il braccio', inizio: 0 }, { nome: 'Muscolo e tendine', inizio: F(2, -0.03) }, { nome: 'Dentro l’articolazione', inizio: F(3, -0.03) }, { nome: 'Flettere ed estendere', inizio: F(4, -0.03) }, { nome: 'La cartilagine', inizio: F(5, -0.03) }, { nome: 'Quando il movimento è troppo', inizio: F(6, -0.03) }, { nome: 'Due danni diversi', inizio: F(7, -0.03) }, { nome: 'Dopo un trauma', inizio: F(8, -0.03) }, { nome: 'Un lavoro di squadra', inizio: F(10, -0.03) }];
