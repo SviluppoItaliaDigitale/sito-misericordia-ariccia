@@ -180,7 +180,7 @@ c9dfad2ee2d8796b  assets/js/attestato-inclusivo.js
 cd7806f6d5bbd80b  assets/js/coach.js
 eeda2fb989f52a6b  assets/js/comune.js
 0f4d5ee610d91969  assets/js/oggetti3d.js
-fd4b7f29d163543e  assets/js/progressione.js
+6c2ba6345a94085c  assets/js/progressione.js
 f2701fcddc5a260b  assets/js/scena3d.js
 bd8e0eeb070ac2e4  assets/js/suoni-gioco.js
 6c008c3804988032  assets/js/tts-bambini.js
@@ -518,7 +518,7 @@ cf22d12da4bf4778  primaria/memory/js/script.js
 0736f17c9714b65a  primaria/posiziona-cartelli/img/copertina.jpg
 5c0a08c03d92c16b  primaria/posiziona-cartelli/index-script1.js
 1a46980b23a841fd  primaria/posiziona-cartelli/index.html
-e671d23a74e80eec  primaria/puzzle-emergenze/css/style.css
+b6c1d99f309fb9c1  primaria/puzzle-emergenze/css/style.css
 7a1915f298138924  primaria/puzzle-emergenze/ente/mini/ambulanza.jpg
 bb39a3341dba467a  primaria/puzzle-emergenze/ente/mini/aula.jpg
 3db9bf26d3198805  primaria/puzzle-emergenze/ente/mini/caldo.jpg
@@ -538,8 +538,8 @@ c621594b3f8906c5  primaria/puzzle-emergenze/ente/scene/soccorso.svg
 5ad5ffd7d5396f84  primaria/puzzle-emergenze/ente/scene/trasporto.svg
 1a8b0eac2f879d4a  primaria/puzzle-emergenze/img/copertina.jpg
 7bf04d406270a765  primaria/puzzle-emergenze/index.html
-1537238ad773df22  primaria/puzzle-emergenze/js/motore.js
-399e76c7b4eae469  primaria/puzzle-emergenze/prove/prova-puzzle.cjs
+e3fae65610e75101  primaria/puzzle-emergenze/js/motore.js
+b9500e1dedfa2822  primaria/puzzle-emergenze/prove/prova-puzzle.cjs
 90edf66c2ed5770e  primaria/puzzle-scenari/img/copertina.jpg
 6f0933470792893b  primaria/puzzle-scenari/index-script1.js
 7127f631d6f10782  primaria/puzzle-scenari/index.html

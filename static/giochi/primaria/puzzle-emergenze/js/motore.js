@@ -1,6 +1,6 @@
 /* Puzzle delle emergenze: motore comune ai siti che lo usano.
    Scene, testi, fonti, logo e colori NON stanno qui: li dà ente/pacchetto.js, che ogni ente tiene per sé.
-   Regola LIM: sintassi fino a Chrome 64, tutto si fa col solo tocco. Nessun dato salvato, nessuna risorsa esterna. */
+   Regola LIM: sintassi fino a Chrome 64, tutto si fa col solo tocco. Nessuna risorsa esterna; nel browser resta solo l'impronta dell'ultima mescolata. */
 (function () {
   'use strict';
   var ENTE = window.PUZZLE_ENTE;
@@ -21,13 +21,31 @@
     var h = document.documentElement;
     return (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || h.classList.contains('a11y-pause-anim') || h.classList.contains('a11y-pause-animations');
   }
-  function caso(n) { return Math.floor(Math.random() * n); }
+  // Numero a caso da 0 a n-1, senza seme e senza preferenze; se il browser non ha «crypto» si usa Math.random.
+  function caso(n) {
+    var c = window.crypto || window.msCrypto, v, tetto = Math.floor(4294967296 / n) * n;
+    try { if (c && c.getRandomValues) { v = new Uint32Array(1); do { c.getRandomValues(v); } while (v[0] >= tetto); return v[0] % n; } } catch (e) { /* si prosegue con Math.random */ }
+    return Math.floor(Math.random() * n);
+  }
   function mescola(a) { for (var i = a.length - 1; i > 0; i--) { var j = caso(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  // Ordine del vassoio: nessun pezzo resta al numero che avrebbe nell'immagine, quindi non è mai già in ordine.
-  function mescolaTutto(quanti) {
-    var a = [], i, fissi;
+  // Impronta dell'ultima mescolata di ogni immagine e livello: in memoria e, se il browser lo permette, fra un'apertura e l'altra.
+  // Con l'archivio negato la tiene la voce di cronologia della scheda, che resta dopo una ricarica della pagina.
+  // È un codice breve sull'ordine dei pezzi: niente sulla persona né sulla partita.
+  var ULTIME = {}, CHIAVE = 'puzzle-emergenze-' + ENTE.id;
+  function prendi(o) { if (o && typeof o === 'object') for (var k in o) if (typeof o[k] === 'string') ULTIME[k] = o[k]; }
+  try { prendi(window.history.state && window.history.state[CHIAVE]); } catch (e) { /* senza cronologia */ }
+  try { prendi(JSON.parse(window.localStorage.getItem(CHIAVE) || '{}')); } catch (e) { /* archivio negato o rovinato */ }
+  function impronta(a) { for (var h = 2166136261, i = 0; i < a.length; i++) h = Math.imul(h ^ (a[i] + 1), 16777619); return (h >>> 0).toString(36); }
+  // Ordine del vassoio: sempre nuovo, mai uguale a quello di prima per la stessa immagine e lo stesso livello.
+  // Nessun pezzo resta al numero che avrebbe nell'immagine, quindi non è mai già in ordine.
+  function mescolaTutto(quanti, scena) {
+    var a = [], i, fissi, k = scena + '-' + quanti, nuova;
     for (i = 0; i < quanti; i++) a.push(i);
-    do { mescola(a); fissi = false; for (i = 0; i < quanti; i++) if (a[i] === i) fissi = true; } while (fissi);
+    do { mescola(a); fissi = false; for (i = 0; i < quanti; i++) if (a[i] === i) fissi = true; nuova = impronta(a); } while (fissi || nuova === ULTIME[k]);
+    ULTIME[k] = nuova;
+    try { window.localStorage.setItem(CHIAVE, JSON.stringify(ULTIME)); } catch (e) {
+      try { var s = Object.assign({}, window.history.state); s[CHIAVE] = ULTIME; window.history.replaceState(s, ''); } catch (f) { /* resta la memoria */ }
+    }
     return a;
   }
   function anno() {
@@ -393,7 +411,7 @@
     $('quale').textContent = ENTE.scene[scena].titolo;
     carica(scena, function (im) {
       if (g !== generazione) return;
-      S = { scena: scena, livello: livello, n: n, img: im, bordi: bordi(n), vassoio: mescolaTutto(n * n), numeri: {}, posati: {}, scelto: null, pagina: 0, cella: 0, zoom: 1, passo: 0, tentativi: 0, aiuti: 0, secondi: 0, tempo: $('tempo').getAttribute('aria-pressed') === 'true', guarda: false, traccia: n <= 3, finita: false, fondo: null };
+      S = { scena: scena, livello: livello, n: n, img: im, bordi: bordi(n), vassoio: mescolaTutto(n * n, ENTE.scene[scena].id), numeri: {}, posati: {}, scelto: null, pagina: 0, cella: 0, zoom: 1, passo: 0, tentativi: 0, aiuti: 0, secondi: 0, tempo: $('tempo').getAttribute('aria-pressed') === 'true', guarda: false, traccia: n <= 3, finita: false, fondo: null };
       for (i = 0; i < n * n; i++) S.numeri[S.vassoio[i]] = i + 1;
       $('guarda').setAttribute('aria-pressed', 'false'); $('tavolo').classList.remove('pz-guarda', 'pz-aspetta'); $('traccia').setAttribute('aria-pressed', String(S.traccia));
       $('livello').textContent = '100%'; $('meno').disabled = $('intero').disabled = true; $('piu').disabled = false; $('tavolo').scrollLeft = $('tavolo').scrollTop = 0;

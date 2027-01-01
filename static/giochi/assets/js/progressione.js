@@ -37,7 +37,6 @@
     'labirinto-evacuazione':  { nome: 'Labirinto di Evacuazione',   fascia: 'primaria', icona: 'bi-signpost-2-fill' },
     'chiamata-112':           { nome: 'Chiamata al 112',            fascia: 'primaria', icona: 'bi-telephone-fill' },
     'posiziona-cartelli':     { nome: 'Posiziona i Cartelli',       fascia: 'primaria', icona: 'bi-sign-turn-right-fill' },
-    'puzzle-emergenze':       { nome: 'Puzzle delle emergenze',     fascia: 'primaria', icona: 'bi-puzzle-fill' },
     'giro-dell-emergenza':    { nome: 'Il giro dell’emergenza',     fascia: 'primaria', icona: 'bi-dice-5-fill' },
     // Ragazzi 11-19 (giochi)
     'simulatore-coc':         { nome: 'Simulatore COC',             fascia: 'ragazzi',  icona: 'bi-diagram-3-fill' },

@@ -64,7 +64,8 @@
 .pz-aspetta .pz-cella { cursor: pointer; }
 .pz-aspetta .pz-cella:hover { background: rgba(255, 255, 255, .35); box-shadow: inset 0 0 0 3px var(--pz-1); }
 .pz .pz-cella:focus, .pz .pz-pezzo:focus { outline: none; }
-.pz .pz-cella:focus-visible { box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 7px #c20000; z-index: 2; }
+/* Il bordo vale per ogni «focus» anche sui browser vecchi delle LIM; dove c'è :focus-visible sparisce al tocco e al clic */
+.pz .pz-cella:focus { box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 7px #c20000; z-index: 2; }
 .pz-cella.pz-qui { z-index: 1; background: rgba(255, 214, 0, .5); box-shadow: inset 0 0 0 4px #1b1200, inset 0 0 0 8px #ffd600; animation: pz-qui 1.1s ease-in-out infinite; }
 .pz-cella.pz-si { animation: pz-si .5s ease-out; }
 .pz-cella.pz-no { animation: pz-no .45s ease-out; }
@@ -82,7 +83,11 @@
 .pz-pezzo canvas { display: block; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0, 20, 50, .35)); }
 .pz-pezzo:hover { background: rgba(255, 255, 255, .8); }
 .pz-pezzo.pz-scelto { background: #fff; box-shadow: inset 0 0 0 4px var(--pz-1); }
-.pz .pz-pezzo:focus-visible { box-shadow: inset 0 0 0 4px #c20000; }
+.pz .pz-pezzo:focus { box-shadow: inset 0 0 0 4px #c20000; }
+.pz .pz-cella:focus:not(:focus-visible), .pz .pz-pezzo:focus:not(:focus-visible) { box-shadow: none; }
+.pz .pz-cella:focus:not(:focus-visible) { z-index: auto; }
+.pz .pz-pezzo.pz-scelto:focus:not(:focus-visible) { box-shadow: inset 0 0 0 4px var(--pz-1); }
+.pz .pz-cella.pz-qui:focus:not(:focus-visible) { box-shadow: inset 0 0 0 4px #1b1200, inset 0 0 0 8px #ffd600; }
 .pz-pezzo.pz-via { opacity: .25; }
 .pz-pagine { display: flex; align-items: center; min-height: 52px; font-weight: 600; color: var(--pz-2); }
 .pz-pagine span { min-width: 7.6em; text-align: center; }

@@ -1,7 +1,7 @@
 // Prove del «Puzzle delle emergenze», uguali sui due siti. Giocano davvero nel browser: partite intere a tutti i livelli su tutte le scene,
 // trascinamento con mouse, dito e penna, solo tocco, solo tastiera, cambi a metà trascinamento, archivio bloccato, larghezze da 320 a 3840 px, axe.
 // Uso: servire i file come online e lanciare  node prova-puzzle.cjs INDIRIZZO_DEL_GIOCO [gruppo,gruppo]
-//   gruppi: partite trascina cambi tastiera tocco ridotto archivio larghezze gira axe guasti     FOTO=cartella salva le schermate
+//   gruppi: partite trascina cambi tastiera tocco ridotto archivio larghezze gira mescola axe guasti     FOTO=cartella salva le schermate
 //   PLAYWRIGHT e AXE: percorsi dei due moduli, se non sono installati accanto
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const fs = require('fs'), path = require('path');
@@ -52,6 +52,9 @@ const ok = (c, m) => { fatti++; if (!c) { falliti++; console.log('NO  ' + m); } 
   const interi = (a, n) => a.length === n && new Set(a).size === n && a.every((x) => x >= 0 && x < n);
   const centro = (p, sel) => p.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, sel);
   const foto = async (p, nome) => { if (process.env.FOTO) await p.screenshot({ path: path.join(process.env.FOTO, nome + '.png') }); };
+
+  // Aspetta che la pagina sia ferma (scorrimento dolce finito), anche su una macchina lenta
+  const quieta = (p, sel) => p.evaluate((s) => new Promise((fatto) => { let prima = '', uguali = 0; const giro = () => { const r = document.querySelector(s).getBoundingClientRect(), ora = r.x + ' ' + r.y; uguali = ora === prima ? uguali + 1 : 0; prima = ora; if (uguali >= 15) fatto(); else requestAnimationFrame(giro); }; giro(); }), sel);
 
   const gruppi = {
     // Partite intere: 8 scene per 5 livelli. Ogni pezzo una volta nel posto sbagliato, poi in quello giusto.
@@ -134,7 +137,7 @@ const ok = (c, m) => { fatti++; if (!c) { falliti++; console.log('NO  ' + m); } 
     // Nuova partita, altra difficoltà, altra immagine mentre un pezzo è in mano
     async cambi() {
       const p = await apri({ moto: true }); await inizia(p, 0, 9, true);
-      const inMano = async () => { await p.waitForTimeout(260); const [x, y] = await centro(p, '.pz-pezzo'); await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x - 90, y + 20, { steps: 4 }); ok((await stato(p)).fantasma === 'block', 'il pezzo è in mano'); };
+      const inMano = async () => { await p.waitForTimeout(260); await quieta(p, '.pz-pezzo'); const [x, y] = await centro(p, '.pz-pezzo'); await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x - 90, y + 20, { steps: 4 }); ok((await stato(p)).fantasma === 'block', 'il pezzo è in mano'); };
       const dopo = async (chi, n) => { await p.mouse.up(); await p.waitForTimeout(300); const s = await stato(p), a = await tutti(p); ok(interi(a, n) && !s.posati.length && s.fantasma === 'none', chi + ': partita nuova intera, nessun pezzo sospeso ' + JSON.stringify([a.length, s.fantasma])); await p.evaluate(() => { const q = document.querySelector('.pz-pezzo'), k = q.dataset.pezzo; if (q.getAttribute('aria-pressed') !== 'true') q.click(); document.querySelector('[data-cella="' + k + '"]').click(); }); ok((await stato(p)).posati.length === 1, chi + ': si gioca subito'); };
       await inMano(); await p.evaluate(() => document.getElementById('nuova').click()); await pronta(p); await dopo('nuova partita', 9);
       await inMano(); await p.evaluate(() => { document.getElementById('nuova').click(); document.getElementById('nuova-si').click(); }); await pronta(p); await dopo('nuova partita confermata', 9);
@@ -152,6 +155,10 @@ const ok = (c, m) => { fatti++; if (!c) { falliti++; console.log('NO  ' + m); } 
       for (let i = 0; i < 40 && await p.evaluate(() => document.activeElement.id) !== 'inizia'; i++) await p.keyboard.press('Tab');
       await p.keyboard.press('Enter'); await pronta(p);
       ok(await p.evaluate(() => document.activeElement.classList.contains('pz-pezzo')), 'tastiera: si parte dal primo pezzo');
+      // Bordo del punto attivo: c'è da tastiera; con il mouse resta il bordo del pezzo scelto. Una regola «:focus» semplice serve ai browser vecchi delle LIM.
+      const bordo = () => p.evaluate(() => getComputedStyle(document.activeElement).boxShadow);
+      await p.keyboard.press('ArrowRight'); ok(/ [2-9]px(,| inset|$)/.test(await bordo()), 'da tastiera si vede il pezzo attivo: ' + await bordo());
+      ok(await p.evaluate(() => [...document.styleSheets].some((f) => { try { return ['.pz .pz-cella:focus', '.pz .pz-pezzo:focus'].every((s) => [...f.cssRules].some((r) => r.selectorText === s && /194, 0, 0|c20000/.test(r.style.boxShadow))); } catch (e) { return false; } })), 'bordo del punto attivo anche senza :focus-visible');
       const vai = async (da, a, lato) => { const r = (x) => Math.floor(x / lato), c = (x) => x % lato; for (let i = r(da); i !== r(a); i += i < r(a) ? 1 : -1) await p.keyboard.press(i < r(a) ? 'ArrowDown' : 'ArrowUp'); for (let i = c(da); i !== c(a); i += i < c(a) ? 1 : -1) await p.keyboard.press(i < c(a) ? 'ArrowRight' : 'ArrowLeft'); };
       const qui = () => p.evaluate(() => { const e = document.activeElement; return [e.dataset.pezzo, e.dataset.cella, e.id].map((x) => x === undefined ? null : x); });
       await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowLeft');
@@ -193,7 +200,7 @@ const ok = (c, m) => { fatti++; if (!c) { falliti++; console.log('NO  ' + m); } 
       await p.evaluate(() => { document.getElementById('tempo').click(); const q = document.querySelector('.pz-pezzo'); q.click(); document.querySelector('[data-cella="' + q.dataset.pezzo + '"]').click(); });
       await p.waitForSelector('#end:not([hidden])', { timeout: 4000 }).catch(() => 0); ok((await stato(p)).fine && /second/.test(await p.textContent('#fine-testo')), 'archivio bloccato: partita finita, tempo mostrato solo perché acceso');
       await chiudi(p, 'archivio bloccato');
-      const q = await apri(); const prima = await q.evaluate(() => Object.keys(localStorage).sort().join()); await inizia(q, 0, 4); ok(prima === await q.evaluate(() => Object.keys(localStorage).sort().join()), 'il gioco non salva niente nel browser'); await chiudi(q, 'archivio');
+      const q = await apri(); const prima = await q.evaluate(() => Object.keys(localStorage).sort().join()); await inizia(q, 0, 4); const nuove = await q.evaluate(() => Object.keys(localStorage)).then((k) => k.filter((x) => !prima.split(',').includes(x))); const scritto = await q.evaluate((k) => localStorage.getItem(k), nuove[0] || ''); ok(nuove.length === 1 && /^puzzle-emergenze-/.test(nuove[0]) && /^\{"[a-z0-9-]+-4":"[a-z0-9]+"\}$/.test(scritto), 'nel browser resta solo l’impronta dell’ultima mescolata: ' + nuove + ' ' + scritto); await chiudi(q, 'archivio');
     },
 
     async larghezze() {
@@ -226,6 +233,51 @@ const ok = (c, m) => { fatti++; if (!c) { falliti++; console.log('NO  ' + m); } 
         await inizia(p, 0, 36); await p.click('#aiuto'); await esame('partita'); await p.evaluate(() => { const a = document.getElementById('altro'); if (a.offsetWidth) a.click(); document.getElementById('tempo').click(); document.querySelector('.pz-scelto').click(); const q = document.querySelector('.pz-pezzo'); q.click(); document.querySelector('[data-cella="' + q.dataset.pezzo + '"]').click(); document.getElementById('nuova').click(); }); await esame('conferma e tutti i comandi');
         await p.evaluate(() => document.getElementById('cambia').click()); await inizia(p, 1, 4); await p.evaluate(() => { for (let i = 0; i < 4; i++) { const q = document.querySelector('.pz-pezzo'); if (q.getAttribute('aria-pressed') !== 'true') q.click(); document.querySelector('[data-cella="' + q.dataset.pezzo + '"]').click(); } }); await p.waitForTimeout(150); await esame('fine'); await chiudi(p, 'axe');
       }
+    },
+
+    // Mescolate sempre nuove: 20 avvii per livello su telefono e su schermo largo, uno su cinque con una ricarica vera della pagina;
+    // ogni ordine diverso dal precedente, mai risolto, pezzi unici, tutti raggiungibili e visibili; poi la partita si finisce.
+    async mescola() {
+      const inVista = (p) => p.evaluate(() => { const prima = document.getElementById('prima'), dopo = document.getElementById('dopo'), male = []; while (!prima.disabled) prima.click(); for (;;) { document.querySelectorAll('.pz-pezzo').forEach((q) => { q.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = q.getBoundingClientRect(), su = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); if (r.width < 44 || r.height < 44 || r.left < 0 || r.right > innerWidth || !q.contains(su)) male.push(q.dataset.pezzo); }); if (dopo.disabled) break; dopo.click(); } while (!prima.disabled) prima.click(); return male; });
+      // Un pezzo con il mezzo vero (mouse, dito o tasti), gli altri con lo stesso percorso di scelta e posa
+      const unoCon = async (p, mezzo) => {
+        const id = await p.evaluate(() => document.querySelector('.pz-pezzo').dataset.pezzo), pezzo = p.locator('[data-pezzo="' + id + '"]'), posto = p.locator('[data-cella="' + id + '"]');
+        for (const q of [pezzo, posto]) { if (mezzo === 'tasti') { await q.focus(); await p.keyboard.press('Enter'); } else if (mezzo === 'dito') await q.tap(); else await q.click(); await p.waitForTimeout(mezzo === 'tasti' ? 0 : 360); }
+        ok((await stato(p)).posati.join() === id, mezzo + ': il pezzo ' + id + ' va al suo posto');
+      };
+      const finisci = (p, n) => p.evaluate((k) => { for (let i = 1; i < k; i++) { const q = document.querySelector('.pz-pezzo'); if (q.getAttribute('aria-pressed') !== 'true') q.click(); document.querySelector('[data-cella="' + q.dataset.pezzo + '"]').click(); } }, n);
+      const avvii = async (o, chi, livelli, mezzi) => Promise.all(livelli.map(async (n, l) => {
+        const p = await apri(o), visti = []; let prima = '';
+        for (let i = 0; i < 20; i++) {
+          if (i % 5 === 0) { if (i) { await p.reload(); await p.waitForSelector('#scene button'); await p.waitForSelector('#gioco-barra'); } await inizia(p, l, n); }
+          else if (i % 2) { await p.evaluate(() => document.getElementById('nuova').click()); await pronta(p); }
+          else { await p.evaluate(() => document.getElementById('cambia').click()); await inizia(p, l, n); }
+          const a = await tutti(p), ora = a.join();
+          if (!interi(a, n)) ok(false, chi + ', ' + n + ' pezzi, avvio ' + i + ': pezzi mancanti o doppi'); if (a.every((x, k) => x === k)) ok(false, chi + ', ' + n + ' pezzi: già risolto'); if (ora === prima) ok(false, chi + ', ' + n + ' pezzi, avvio ' + i + ': stessa mescolata di prima'); prima = ora; visti.push(ora);
+        }
+        ok(visti.length === 20 && new Set(visti).size >= (n === 4 ? 4 : 19), chi + ', ' + n + ' pezzi: 20 avvii, ' + new Set(visti).size + ' ordini diversi');
+        const male = await inVista(p); ok(!male.length, chi + ', ' + n + ' pezzi: tutti visibili e toccabili, non lo sono ' + male);
+        await unoCon(p, mezzi[l % mezzi.length]); await finisci(p, n); await p.waitForSelector('#end:not([hidden])', { timeout: 5000 }).catch(() => 0); ok((await stato(p)).fine, chi + ', ' + n + ' pezzi: partita finita');
+        await chiudi(p, 'mescolate, ' + chi + ', ' + n);
+      }));
+      const LV = [4, 9, 16, 36, 64];
+      await avvii({ w: 1280, h: 800 }, 'schermo 1280', LV, ['mouse', 'tasti']); await avvii({ w: 375, h: 667, dito: true }, 'telefono 375', LV, ['dito']);
+      await avvii({ bloccato: true }, 'archivio negato', LV, ['tasti', 'mouse']);
+      // Archivio pieno o con dentro altro: si gioca lo stesso e la memoria evita la ripetizione
+      for (const guasto of ['pieno', 'rovinato']) {
+        const p = await apri({}); await p.addInitScript((g) => { if (g === 'pieno') Storage.prototype.setItem = () => { throw new DOMException('pieno', 'QuotaExceededError'); }; else for (const k of Object.keys(localStorage)) if (/^puzzle-emergenze/.test(k)) localStorage.setItem(k, '[rotto'); }, guasto);
+        await inizia(p, 0, 4); await p.reload(); await p.waitForSelector('#scene button'); await p.waitForSelector('#gioco-barra'); let prima = '', uguali = 0; for (let i = 0; i < 10; i++) { await inizia(p, 0, 4); const ora = (await tutti(p)).join(); if (ora === prima) uguali++; prima = ora; await p.evaluate(() => document.getElementById('cambia').click()); }
+        ok(!uguali, 'archivio ' + guasto + ': mescolate sempre diverse'); await chiudi(p, 'archivio ' + guasto);
+      }
+      // Senza «crypto» si ripiega su Math.random; ordini equilibrati: ogni pezzo arriva in ogni posizione
+      const s = await apri({}); await s.addInitScript(() => { Crypto.prototype.getRandomValues = () => { throw new Error('assente'); }; }); await s.reload(); await s.waitForSelector('#scene button'); await s.waitForSelector('#gioco-barra'); await inizia(s, 1, 9); ok(interi(await tutti(s), 9), 'senza crypto si gioca'); await chiudi(s, 'senza crypto');
+      // Durante la partita l'ordine non cambia mai: finestra, rotazione, opzioni, scheda nascosta, ritorno dalla scelta
+      const p = await apri({ w: 800, h: 1100 }); await inizia(p, 3, 36); await p.evaluate(() => { const q = document.querySelector('.pz-pezzo'); q.click(); document.querySelector('[data-cella="' + q.dataset.pezzo + '"]').click(); });
+      const fermo = (await tutti(p)).join(), come = async (chi) => ok((await tutti(p)).join() === fermo && (await stato(p)).posati.length === 1, chi + ': stesso ordine e pezzo ancora a posto');
+      for (const [w, h] of [[1100, 800], [375, 667], [1280, 800]]) { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(400); await come('finestra ' + w + 'x' + h); }
+      await p.evaluate(() => { for (const k of ['guarda', 'guarda', 'traccia', 'gioco-suoni-btn', 'tempo', 'piu', 'intero']) document.getElementById(k).click(); }); await come('opzioni');
+      const altra = await p.context().newPage(); await altra.bringToFront(); await p.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('blur')); window.dispatchEvent(new Event('focus')); }); await p.bringToFront(); await altra.close(); await come('ritorno sulla scheda');
+      await p.evaluate(() => { document.getElementById('cambia').click(); document.getElementById('continua').click(); }); await come('ritorno dalla scelta'); await chiudi(p, 'ordine fermo');
     },
 
     // Schermo girato con un pezzo scelto: il pezzo resta in vista; il suggerimento lo ritrova anche da un'altra pagina del vassoio

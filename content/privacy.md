@@ -25,7 +25,7 @@ Come ogni sito, il server che lo ospita (Aruba) riceve i dati tecnici necessari 
 
 ## Preferenze salvate sul tuo dispositivo
 
-Le scelte del pannello di accessibilità (dimensione del testo, contrasto, «Ferma animazioni»…) vengono salvate **solo nel tuo browser** (memoria locale), non sono cookie e non ci vengono inviate. Puoi cancellarle con «Reimposta tutto» o svuotando i dati del sito nel browser.
+Le scelte del pannello di accessibilità (dimensione del testo, contrasto, «Ferma animazioni»…) vengono salvate **solo nel tuo browser** (memoria locale), non sono cookie e non ci vengono inviate. Puoi cancellarle con «Reimposta tutto» o svuotando i dati del sito nel browser. Allo stesso modo il [Puzzle delle emergenze](/giochi/primaria/puzzle-emergenze/) ricorda un codice breve con l'ordine dell'ultima mescolata, per non ripeterla.
 
 ## Richieste che ci invii
 
