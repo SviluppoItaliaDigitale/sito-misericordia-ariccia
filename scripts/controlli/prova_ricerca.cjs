@@ -8,7 +8,7 @@ const ok=(n,v,d='')=>{ if(!v) ko++; console.log((v?'ok  ':'KO  ')+n+(d?'  ['+d+'
  const nuova=async(w,h,m)=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:m,isMobile:m}); const p=await c.newPage(); p.err=[]; p.on('pageerror',e=>p.err.push(e.message)); return p;};
  const cerca=async(p,t,q,atteso)=>{ await p.locator('#cerca-input').fill(''); await p.keyboard.type(q); await p.waitForTimeout(350); await p.waitForFunction(()=>document.querySelectorAll('.cerca-ris').length>0,null,{timeout:8000}).catch(()=>{}); const h=await p.locator('.cerca-ris').evaluateAll(a=>a.map(x=>x.getAttribute('href'))); ok(t+': «'+q+'» trova '+atteso, h.some(x=>x.includes(atteso)), h.length+' risultati'); };
  for(const [w,h] of [[375,667],[393,852]]) for (const pag of ['/','/giochi/']){ const p=await nuova(w,h,true); await p.goto(B+pag,{waitUntil:'load'}); const t=w+' '+pag;
-  await p.evaluate(()=>window.scrollTo(0,500)); await p.waitForTimeout(150); const y0=await p.evaluate(()=>scrollY);
+  await p.evaluate(()=>window.scrollTo({top:500,behavior:'instant'})); await p.waitForTimeout(150); const y0=await p.evaluate(()=>scrollY);
   await p.locator('.navbar-toggler').tap(); await p.waitForTimeout(500);
   await p.evaluate(()=>{document.querySelector('.cerca-btn--mobile').addEventListener('click',()=>{window.__s=document.activeElement.id})});
   await p.locator('.cerca-btn--mobile').tap(); ok(t+' fuoco già dentro il tocco', await p.evaluate(()=>window.__s)==='cerca-input');
@@ -20,7 +20,7 @@ const ok=(n,v,d='')=>{ if(!v) ko++; console.log((v?'ok  ':'KO  ')+n+(d?'  ['+d+'
   await cerca(p,t,'trasporto','/trasporto'); await cerca(p,t,'puzzle','puzzle');
   await p.locator('.cerca-chiudi').tap(); await p.waitForTimeout(200); ok(t+' chiusura: fuoco sul pulsante del menu', (await id(p)).includes('navbar-toggler'), await id(p));
   ok(t+' chiusura: la pagina non si è spostata', Math.abs(await p.evaluate(()=>scrollY)-y0)<3, y0+' → '+await p.evaluate(()=>scrollY));
-  await p.evaluate(()=>window.scrollBy(0,300)); await p.waitForTimeout(150); ok(t+' la pagina scorre ancora', await p.evaluate(()=>getComputedStyle(document.documentElement).overflowY!=='hidden'&&getComputedStyle(document.body).overflowY!=='hidden'));
+  await p.evaluate(()=>window.scrollBy({top:300,behavior:'instant'})); await p.waitForTimeout(150); ok(t+' la pagina scorre ancora', await p.evaluate(()=>getComputedStyle(document.documentElement).overflowY!=='hidden'&&getComputedStyle(document.body).overflowY!=='hidden'));
   await p.locator('.navbar-toggler').tap(); await p.waitForTimeout(500); ok(t+' il menu si riapre', await p.evaluate(()=>!!document.querySelector('.offcanvas.show'))); await p.keyboard.press('Escape'); await p.waitForTimeout(500); ok(t+' menu chiuso con Esc, fuoco sul suo pulsante', (await id(p)).includes('navbar-toggler'));
   ok(t+' nessun errore JavaScript', !p.err.length, p.err.join()); await p.context().close(); }
  // il pulsante giallo in testata, fuori dal menu
