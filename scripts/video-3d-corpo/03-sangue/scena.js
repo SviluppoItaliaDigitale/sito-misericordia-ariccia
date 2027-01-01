@@ -3,9 +3,9 @@
    Il coagulo chiude la lesione della parete e non il vaso. Nessuna scena cruenta. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Sangue: perché una ferita smette di sanguinare', frasi: 9, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ titolo: 'Sangue: perché una ferita smette di sanguinare', frasi: 10, coda: 5 }, window.TORACE.cfg));
   const { THREE, A, clamp, mix, morb, liscia: ss, fin, v3, F, TP, TOTAL, VERT, hash, std, dentro, KIT, testo, pannello } = K;
-  const T_FINE = F(9, 0.72), T_DANNO = TP(2, 'danneggia', 0.2) - 0.2, T_PIA = TP(2, 'piastrine', 0.5) - 0.3, T_TAPPO = TP(2, 'formano', 0.8), T_FIB = TP(3, 'rete', 0.5) - 0.3, T_CONS = TP(3, 'consolida', 0.75);
+  const T_FINE = F(10, 0.72), T_DANNO = TP(2, 'danneggia', 0.2) - 0.2, T_PIA = TP(2, 'piastrine', 0.5) - 0.3, T_TAPPO = TP(2, 'formano', 0.8), T_FIB = TP(3, 'rete', 0.5) - 0.3, T_CONS = TP(3, 'consolida', 0.75);
   const T_PRESS = TP(6, 'pressione', 0.05) + 0.2, T_CALA = TP(6, 'diminuire', 0.5) - 0.3;
   const T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }]));
 
@@ -83,8 +83,8 @@
     { t: M2 + 0.5, c: [C[0], C[1] + (VERT ? 1.70 : 1.75) * UB, C[2]], az: AZ + 6, el: 6, d: dM * (VERT ? 1.42 : 1.22) },
     { t: E2, az: AZ - 8, el: 7, d: dM * (VERT ? 1.36 : 1.17), facilita: 'lineare' },
     { t: F(7, 0.10), c: VERT ? [0, 1.20, 0.06] : [0.30, 1.32, 0.06], az: 16, el: 3, d: 2.25, dv: 1.0 },
-    { t: F(8, 0.95), az: -24, el: 3, d: 2.1, facilita: 'lineare' },
-    { t: F(9, 0.22), c: VERT ? [0, 1.12, 0.05] : [0.30, 1.26, 0.05], az: -10, el: 4, d: 2.5 },
+    { t: F(9, 0.95), az: -24, el: 3, d: 2.1, facilita: 'lineare' },
+    { t: F(10, 0.22), c: VERT ? [0, 1.12, 0.05] : [0.30, 1.26, 0.05], az: -10, el: 4, d: 2.5 },
     { t: TOTAL, az: 40, el: 5, d: 2.9, facilita: 'lineare' }]);
 
   /* ============================================================ schede ed elenchi */
@@ -96,7 +96,7 @@
     mac(t => [0.2, 1.22, 0], { id: 'fibrina', titolo: 'Rete di fibrina', sotto: 'consolida il coagulo', verso: { dx: 540, dy: -40 }, versoV: { dx: 180, dy: -360 }, inizio: T_FIB + 0.9, fine: E1 - 0.1 }),
     mac([-0.7, 1.8, 0], { id: 'grande', titolo: 'Ferita più grande', sotto: 'il coagulo può non bastare', colore: '#FF9B8F', verso: { dx: -480, dy: -40 }, versoV: { dx: -60, dy: -270 }, inizio: M2 + 0.6, fine: T_PRESS - 0.1 }),
     mac([1.3, 2.25, 0], { id: 'pressione', titolo: 'Pressione diretta', sotto: 'sulla ferita', verso: { dx: 360, dy: -70 }, versoV: { dx: 60, dy: 190 }, inizio: T_PRESS + 1.1, fine: E2 - 0.05 }) ];
-  const SCENE = [{ nome: 'Che cosa trasporta il sangue', inizio: 0 }, { nome: 'Le piastrine', inizio: F(2, -0.02) }, { nome: 'La fibrina', inizio: F(3, -0.03) }, { nome: 'La ferita si ripara', inizio: F(4, -0.02) }, { nome: 'Quando la perdita è importante', inizio: F(5, -0.03) }, { nome: 'La pressione sulla ferita', inizio: F(6, -0.02) }, { nome: 'Che cosa fare', inizio: F(7, -0.03) }, { nome: 'Il coagulo nel posto sbagliato', inizio: F(9, -0.02) }];
+  const SCENE = [{ nome: 'Che cosa trasporta il sangue', inizio: 0 }, { nome: 'Le piastrine', inizio: F(2, -0.02) }, { nome: 'La fibrina', inizio: F(3, -0.03) }, { nome: 'La ferita si ripara', inizio: F(4, -0.02) }, { nome: 'Quando la perdita è importante', inizio: F(5, -0.03) }, { nome: 'La pressione sulla ferita', inizio: F(6, -0.02) }, { nome: 'Che cosa fare', inizio: F(7, -0.03) }, { nome: 'Il coagulo nel posto sbagliato', inizio: F(10, -0.02) }];
   function elenco(c, t, titolo, voci, t0, t1, col = KIT.giallo) { const a = fin(t, t0, t1, 0.45, 0.4); if (a <= 0.001) return; const Z = VERT ? { x: 110, y: 850, w: 830, r: 78 } : { x: 1230, y: 290, w: 590, r: 88 };
     c.save(); c.globalAlpha = a; pannello(c, Z.x, Z.y, Z.w, 84 + voci.length * Z.r, col); testo(c, titolo, Z.x + 34, Z.y + 56, 34, 800, col); voci.forEach(([s, tv], i) => { const b = morb((t - tv) / 0.4); c.globalAlpha = a * b; const y = Z.y + 84 + i * Z.r + 46 + (1 - b) * 14; c.fillStyle = col; c.beginPath(); c.arc(Z.x + 50, y - 12, 9, 0, 7); c.fill(); testo(c, s, Z.x + 80, y, 36, 700, '#FFFFFF'); }); c.restore(); }
 
@@ -108,12 +108,13 @@
     const Z = VERT ? {} : { y: 270, h: 380 };
     K.azione(s2, t, { zona: Z, inizio: TP(7, 'chiama', 0.25) - 0.3, fine: TP(7, 'proteggiti', 0.4) - 0.1, simbolo: 'tel', titolo: 'Chiama il 112', righe: ['se l’emorragia è grave'] });
     K.azione(s2, t, { zona: Z, inizio: TP(7, 'proteggiti', 0.4), fine: TP(7, 'comprimi', 0.65) - 0.1, numero: '1', titolo: 'Proteggiti', righe: ['guanti, se li hai: evita', 'il contatto con il sangue'] });
-    K.azione(s2, t, { zona: Z, inizio: TP(7, 'comprimi', 0.65), fine: F(9, -0.04), numero: '2', titolo: 'Comprimi sulla ferita', righe: ['con una medicazione pulita,', 'senza sollevarla per guardare'] });
-    elenco(s2, t, 'Nel posto sbagliato', [['può chiudere un vaso', TP(9, 'pericoloso', 0.5) - 0.2], ['infarto, ictus, embolia', TP(9, 'pericoloso', 0.5) + 0.7]], TP(9, 'pericoloso', 0.5) - 0.7, T_FINE + 0.2, '#FF9B8F');
+    K.azione(s2, t, { zona: Z, inizio: TP(7, 'comprimi', 0.65), fine: F(8, -0.06), numero: '2', titolo: 'Comprimi sulla ferita', righe: ['con una medicazione pulita,', 'se ce l’hai'] });
+    K.azione(s2, t, { zona: Z, inizio: F(8, 0.02), fine: F(10, -0.04), numero: '3', titolo: 'Mantieni la pressione', righe: ['senza sollevare la medicazione', 'per guardare'] });
+    elenco(s2, t, 'Nel posto sbagliato', [['può chiudere un vaso', TP(10, 'pericoloso', 0.5) - 0.2], ['infarto, ictus, embolia', TP(10, 'pericoloso', 0.5) + 0.7]], TP(10, 'pericoloso', 0.5) - 0.7, T_FINE + 0.2, '#FF9B8F');
     K.chiusura(s2, t, T_FINE, { frase: 'Il sangue si difende,\ntu puoi aiutarlo' });
   }
   const EFF = T.respiriEffetti(0); for (const e of [[M1 - 0.5, 'tuffo'], [F(3, 0.35), 'passaggio'], [F(5, -0.02), 'tuffo'], [M2, 'tuffo'], [T_PRESS + 0.6, 'passaggio'], [F(7, 0.02), 'tuffo'], [T_FINE + 0.4, 'passaggio']]) EFF.push({ file: e[1], evento: e[0] });
   for (const s of SCHEDE) EFF.push({ file: 'scheda', evento: s.inizio + 0.12 }); for (const e of [TP(7, 'chiama', 0.25) - 0.2, TP(7, 'proteggiti', 0.4) + 0.1, TP(7, 'comprimi', 0.65) + 0.1]) EFF.push({ file: 'scheda', evento: e });
-  window.__audio = { effetti: EFF, finale: T_FINE + 0.5, totale: TOTAL, sezioni: [0, F(2), F(3), F(4), F(5), F(6), F(8), T_FINE] };
+  window.__audio = { effetti: EFF, finale: T_FINE + 0.5, totale: TOTAL, sezioni: [0, F(2), F(3), F(4), F(5), F(6), F(9), T_FINE] };
   K.avvia(SCENE, aggiorna, SCHEDE);
 })();

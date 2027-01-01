@@ -2,9 +2,9 @@
    ghiandole; l'ustione scende di strato in strato. Nessuna ferita realistica. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Ustioni: che cosa succede alla pelle', firmaFondo: true, frasi: 10, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ titolo: 'Ustioni: che cosa succede alla pelle', firmaFondo: true, frasi: 11, coda: 5 }, window.TORACE.cfg));
   const { THREE, clamp, mix, liscia: ss, fin, v3, F, TP, TOTAL, VERT, std, hash, dentro } = K;
-  const T_FINE = F(10, 0.55), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]), fl = FLUSSI.fase([[0, 0.28]]);
+  const T_FINE = F(11, 0.55), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]), fl = FLUSSI.fase([[0, 0.28]]);
   const PM = v3([0.262, 1.02, 0.115]), UB = 0.0028, macro = new THREE.Group(); dentro.add(macro); macro.position.copy(PM); macro.scale.setScalar(UB); const B = PELLE.crea(K, macro, { largo: VERT ? 5.6 : 9.6 });
   const T_PRO = TP(4, 'protegge', 0.15) - 0.3, T_TEM = TP(4, 'temperatura', 0.5) - 1.0, T_TOC = TP(4, 'percepire', 0.75) - 0.3, T_SUP = TP(5, 'superficiale', 0.45) - 0.9, T_PROF = TP(5, 'danneggiare', 0.65) - 0.2, FP = F(6, 0.98);
 
@@ -21,8 +21,8 @@
     { t: 0, c: cT, az: -26, el: 4, d: 4.6, dv: 0.86 }, { t: F(1, 0.75), az: -4, el: 4, d: 4.1, facilita: 'lineare' },
     { t: M1 + 1.2, c: cM, az: -6, el: 9, d: dM, dv: 1 }, { t: F(3, 0.98), az: 8, el: 11, d: dM * 0.95, facilita: 'lineare' },
     { t: F(4, 0.98), az: -8, el: 10, d: dM * 0.97, facilita: 'lineare' }, { t: F(5, 0.98), az: 8, el: 9, d: dM * 0.94, facilita: 'lineare' }, { t: E1, az: -5, el: 11, d: dM * 0.98, facilita: 'lineare' },
-    { t: E1 + 1.5, c: cD, az: 20, el: 3, d: VERT ? 2.6 : 2.5, dv: 1.0 }, { t: F(8, 0.10), az: -22, el: 4, d: 2.3, facilita: 'lineare' }, { t: F(9, 0.98), az: 24, el: 3, d: 2.5, facilita: 'lineare' },
-    { t: F(10, 0.5), c: cT, az: 0, el: 4, d: 4.0, dv: 0.86 }, { t: TOTAL, az: 30, el: 5, d: 4.3, facilita: 'lineare' }]);
+    { t: E1 + 1.5, c: cD, az: 20, el: 3, d: VERT ? 2.6 : 2.5, dv: 1.0 }, { t: F(9, 0.10), az: -22, el: 4, d: 2.3, facilita: 'lineare' }, { t: F(10, 0.98), az: 24, el: 3, d: 2.5, facilita: 'lineare' },
+    { t: F(11, 0.5), c: cT, az: 0, el: 4, d: 4.0, dv: 0.86 }, { t: TOTAL, az: 30, el: 5, d: 4.3, facilita: 'lineare' }]);
 
   /* ============================================================ schede */
   const mac = (p, o) => Object.assign({ gruppo: macro, punto: Array.isArray(p) ? v3(p) : p }, o), XL = VERT ? -1.7 : -3.3, XR = VERT ? 1.9 : 3.4, fS = F(4, -0.06), AN = B.ANSE[VERT ? 2 : 5][1].getPointAt(0.55), GX = B.GH[0];
@@ -39,7 +39,7 @@
     mac([UX + 0.9, 1.5, 0.2], { id: 'sup', titolo: 'Solo la parte superficiale', verso: { dx: 380, dy: -130 }, versoV: { dx: 80, dy: -220 }, inizio: T_SUP + 0.5, fine: T_PROF - 0.1 }),
     mac([UX + 0.5, 0.2, 0.2], { id: 'prof', titolo: 'Strati più profondi', colore: '#FF9B8F', verso: { dx: 430, dy: 190 }, versoV: { dx: 90, dy: 400 }, inizio: T_PROF + 0.9, fine: FP }),
     mac([NX - 0.3, -0.15, 0.25], { id: 'dolore', titolo: 'Può colpire anche i nervi', sotto: 'poco dolore non vuol dire ustione lieve', colore: '#FF9B8F', verso: { dx: -500, dy: 170 }, versoV: { dx: 0, dy: -460 }, inizio: TP(6, 'dolore', 0.35) - 0.2, fine: FP })];
-  const SCENE = [{ nome: 'Il confine con il mondo esterno', inizio: 0 }, { nome: 'Gli strati della pelle', inizio: F(2, -0.03) }, { nome: 'A che cosa serve la pelle', inizio: F(4, -0.03) }, { nome: 'Superficiale o profonda', inizio: F(5, -0.03) }, { nome: 'Il dolore può ingannare', inizio: F(6, -0.03) }, { nome: 'Che cosa fare subito', inizio: F(7, -0.03) }, { nome: 'Che cosa non fare', inizio: F(8, -0.03) }, { nome: 'Quando chiamare il 112', inizio: F(9, -0.03) }, { nome: 'Un organo vivo', inizio: F(10, -0.03) }];
+  const SCENE = [{ nome: 'Il confine con il mondo esterno', inizio: 0 }, { nome: 'Gli strati della pelle', inizio: F(2, -0.03) }, { nome: 'A che cosa serve la pelle', inizio: F(4, -0.03) }, { nome: 'Superficiale o profonda', inizio: F(5, -0.03) }, { nome: 'Il dolore può ingannare', inizio: F(6, -0.03) }, { nome: 'Che cosa fare subito', inizio: F(7, -0.03) }, { nome: 'Che cosa non fare', inizio: F(9, -0.03) }, { nome: 'Quando chiamare il 112', inizio: F(10, -0.03) }, { nome: 'Un organo vivo', inizio: F(11, -0.03) }];
 
   function aggiorna(t, s2) {
     TORACE.uResp.value = T.resp(t); const d = K.telecamera(CAM, t), lon = ss(0.06, 0.36, d), int = ss(2.0, 3.6, d / (VERT ? 0.86 : 1)); FLUSSI.corpo(K, T, t, lon, int, { fase: battito(t) }); CIR.aggiorna(corsa(t), {}, lon, mix(0.7, 1.5, int));
@@ -48,15 +48,17 @@
       const q = t - T_TOC, su = ss(0, 0.6, q) * (1 - ss(F(5, -0.08) - T_TOC, F(5, -0.03) - T_TOC, q)); dito.visible = q > -0.6 && t < F(5, -0.02); dito.scale.setScalar(0.34); dito.position.set(NX, mix(3.6, B.liv.sopra(NX, 0) + 0.27 + 0.05 * Math.sin(q * 5), su), -0.05);
       const sen = fin(t, T_TOC + 0.6, F(5, -0.05), 0.2, 0.3) + fin(t, T_SUP + 0.6, T_PROF + 1.8, 0.3, 0.6); for (let i = 0; i < 5; i++) { const u = (t * 0.75 + i / 5) % 1; rami[0].getPointAt(1 - u, _v); _v.z += 0.06; imp.metti(i, _v, 0.062 * clamp(sen) * clamp(u / 0.08) * clamp((1 - u) / 0.1)); } imp.fine();
       const pr = fin(t, T_PRO, F(5, -0.06), 0.5, 0.5); for (let i = 0; i < 9; i++) { const u = (t * 0.42 + hash(i * 3.3)) % 1, x = (hash(i * 7.1) - 0.5) * B.W * 0.55 - B.W * 0.16, b = u < 0.5 ? 1 - u * 2 : (u - 0.5) * 2; _v.set(x + (u - 0.5) * 0.9, B.liv.sopra(x, -0.3) + 0.14 + (VERT ? 0.75 : 1.0) * b * (2 - b) * 0.8, -0.3); germi.metti(i, _v, 0.10 * pr * clamp(u / 0.12) * clamp((1 - u) / 0.12)); } germi.fine(); }
-    const Z = VERT ? { y: 850, h: 360 } : { y: 250, h: 460 }, a1 = F(7, 0.03), a2 = TP(7, 'raffredda', 0.5) - 0.3, f7 = F(8, -0.05), v1 = fin(t, a1, a2 - 0.1, 0.45, 0.3), v2 = fin(t, a2, f7, 0.45, 0.35), t20 = TP(7, 'venti', 0.9) - 0.4;
+    const Z = VERT ? { y: 850, h: 360 } : { y: 250, h: 460 }, a1 = F(7, 0.03), a2 = TP(7, 'raffredda', 0.5) - 0.3, f7 = F(9, -0.05), v1 = fin(t, a1, a2 - 0.1, 0.45, 0.3), v2 = fin(t, a2, f7, 0.45, 0.35), t20 = TP(7, 'venti', 0.9) - 0.4;
     K.azione(s2, t, { zona: Z, inizio: a1, fine: a2 - 0.1, numero: '1', titolo: 'Via dal calore', righe: ['senza metterti in pericolo'] }); FIGURE.viaDalCalore(s2, VERT ? 800 : 1510, VERT ? 965 : 606, VERT ? 0.95 : 0.95, v1, t);
     K.azione(s2, t, { zona: Z, inizio: a2, fine: f7, numero: '2', titolo: 'Acqua corrente fresca', righe: ['subito, per almeno 20 minuti'] }); FIGURE.rubinetto(s2, VERT ? 560 : 1400, VERT ? 945 : 618, VERT ? 0.66 : 0.66, v2, t); FIGURE.orologio(s2, VERT ? 830 : 1660, VERT ? 950 : 616, VERT ? 0.72 : 0.68, v2, ss(a2 + 0.6, t20 + 1.4, t) * 20 / 60);
-    FIGURE.elenco(K, s2, t, { titolo: 'Che cosa non fare', colore: '#FF9B8F', inizio: F(8, 0.02), fine: F(9, -0.05), voci: [['niente ghiaccio', TP(8, 'ghiaccio', 0.2) - 0.3], ['non rompere le vesciche', TP(8, 'rompere', 0.45) - 0.1], ['non staccare i vestiti attaccati', TP(8, 'staccare', 0.7) - 0.1]] });
-    K.azione(s2, t, { zona: VERT ? {} : { y: 300, h: 320 }, inizio: F(9, 0.03), fine: F(10, -0.05), simbolo: 'tel', titolo: 'Chiama il 112', righe: ['per ustioni gravi o nel dubbio:', 'segui le indicazioni'] });
+    const c8 = TP(8, 'copri', 0.72) - 0.4; K.azione(s2, t, { zona: Z, inizio: F(8, 0.02), fine: c8 - 0.1, numero: '3', titolo: 'Solo la parte ustionata', righe: ['attento a non raffreddare tutto', 'il corpo, specie ai bambini piccoli'] });
+    K.azione(s2, t, { zona: Z, inizio: c8 + 0.1, fine: F(9, -0.05), numero: '4', titolo: 'Copri la zona', righe: ['garza sterile asciutta,', 'senza stringere'] });
+    FIGURE.elenco(K, s2, t, { titolo: 'Che cosa non fare', colore: '#FF9B8F', inizio: F(9, 0.02), fine: F(10, -0.05), voci: [['niente ghiaccio né creme', TP(9, 'ghiaccio', 0.2) - 0.3], ['non rompere le vesciche', TP(9, 'rompere', 0.45) - 0.1], ['non staccare i vestiti attaccati', TP(9, 'staccare', 0.7) - 0.1]] });
+    K.azione(s2, t, { zona: VERT ? {} : { y: 300, h: 320 }, inizio: F(10, 0.03), fine: F(11, -0.05), simbolo: 'tel', titolo: 'Chiama il 112', righe: ['per ustioni gravi o nel dubbio:', 'segui le indicazioni'] });
     K.chiusura(s2, t, T_FINE, { frase: 'Proteggere la pelle\nè proteggere tutto il corpo' });
   }
   const EFF = []; for (const e of [[M1 + 0.4, 'tuffo'], [T_SUP, 'passaggio'], [T_PROF, 'passaggio'], [E1 + 0.6, 'tuffo'], [T_FINE + 0.4, 'passaggio']]) EFF.push({ file: e[1], evento: e[0] });
-  for (const s of SCHEDE) EFF.push({ file: 'scheda', evento: s.inizio + 0.12 }); for (const e of [F(7, 0.03) + 0.1, TP(7, 'raffredda', 0.5) - 0.2, F(8, 0.02) + 0.1, F(9, 0.03) + 0.1]) EFF.push({ file: 'scheda', evento: e });
-  window.__audio = { effetti: EFF, finale: T_FINE + 0.5, totale: TOTAL, sezioni: [0, F(2), F(4), F(5), F(6), F(7), F(9), T_FINE] };
+  for (const s of SCHEDE) EFF.push({ file: 'scheda', evento: s.inizio + 0.12 }); for (const e of [F(7, 0.03) + 0.1, TP(7, 'raffredda', 0.5) - 0.2, F(9, 0.02) + 0.1, F(10, 0.03) + 0.1]) EFF.push({ file: 'scheda', evento: e });
+  window.__audio = { effetti: EFF, finale: T_FINE + 0.5, totale: TOTAL, sezioni: [0, F(2), F(4), F(5), F(6), F(7), F(10), T_FINE] };
   K.avvia(SCENE, aggiorna, SCHEDE);
 })();

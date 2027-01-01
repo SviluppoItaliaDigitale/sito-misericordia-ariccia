@@ -3,9 +3,9 @@
    Nessuna scena cruenta, nessuna soglia di pressione o battito. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Shock: quando agli organi arriva poco ossigeno', frasi: 8, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ titolo: 'Shock: quando agli organi arriva poco ossigeno', frasi: 9, coda: 5 }, window.TORACE.cfg));
   const { THREE, clamp, mix, morb, liscia: ss, fin, v3, P, F, TP, TOTAL, VERT, std, dentro, KIT, testo, pannello, PARTI } = K;
-  const T_FINE = F(8, 0.70), T_CALO = TP(2, 'riesce', 0.45) - 0.4, T_C1 = TP(3, 'perdita', 0.30) - 0.5, T_C2 = TP(3, 'reazione', 0.58) - 0.4, T_C3 = TP(3, 'problema', 0.82) - 0.4, T_ACC = TP(4, 'accelerare', 0.25) - 0.3, T_RID = TP(4, 'ridurre', 0.42) - 0.3, T_VIT = TP(4, 'mantenere', 0.70) - 0.3, T_PEG = TP(8, 'peggiorare', 0.15) - 0.3;
+  const T_FINE = F(9, 0.70), T_CALO = TP(2, 'riesce', 0.45) - 0.4, T_C1 = TP(3, 'perdita', 0.30) - 0.5, T_C2 = TP(3, 'reazione', 0.58) - 0.4, T_C3 = TP(3, 'problema', 0.82) - 0.4, T_ACC = TP(4, 'accelerare', 0.25) - 0.3, T_RID = TP(4, 'ridurre', 0.42) - 0.3, T_VIT = TP(4, 'mantenere', 0.70) - 0.3, T_PEG = TP(9, 'peggiorare', 0.15) - 0.3;
   const T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: F(4), periodo: 4.4 }, { da: F(4), a: TOTAL + 4, periodo: 3.0, alto: 0.8, ins: 0.42 }]));
   const CIR = FLUSSI.circolo(K), battito = FLUSSI.fase([[0, 1.15], [T_ACC, 1.15], [T_ACC + 2.5, 1.75]]), corsa = FLUSSI.fase([[0, 0.34], [T_CALO, 0.34], [T_CALO + 1.5, 0.16], [F(3), 0.16], [F(4, 0.02), 0.30], [T_PEG, 0.26], [T_PEG + 3, 0.12]]);
 
@@ -30,8 +30,8 @@
     { t: F(4, 0.14), c: cT, az: -16, el: 4, d: 4.4, dv: 0.86 },
     { t: F(5, -0.04), az: 12, el: 4, d: 4.2, facilita: 'lineare' },
     { t: F(5, 0.14), c: VERT ? [0, 1.14, 0.06] : [0.34, 1.27, 0.06], az: 16, el: 3, d: 2.5, dv: 1.0 },
-    { t: F(8, -0.03), az: -22, el: 3, d: 2.35, facilita: 'lineare' },
-    { t: F(8, 0.14), c: cT, az: -8, el: 4, d: 4.5, dv: 0.86 },
+    { t: F(9, -0.03), az: -22, el: 3, d: 2.35, facilita: 'lineare' },
+    { t: F(9, 0.14), c: cT, az: -8, el: 4, d: 4.5, dv: 0.86 },
     { t: TOTAL, az: 34, el: 5, d: 4.7, facilita: 'lineare' }]);
 
   /* ============================================================ schede */
@@ -46,7 +46,7 @@
     { id: 'batt', titolo: 'Battito più veloce', punto: CU, verso: { dx: 370, dy: -30 }, versoV: { dx: 220, dy: 40 }, inizio: T_ACC, fine: F(5, -0.06) },
     { id: 'pelle', titolo: 'Meno flusso', sotto: 'alla pelle e ai muscoli', colore: '#FF9B8F', punto: K.A.percorsi[5].punti[170], verso: { dx: 370, dy: 60 }, versoV: { dx: 190, dy: 130 }, inizio: T_RID, fine: F(5, -0.06) },
     { id: 'vitali', titolo: 'Cuore e cervello', sotto: 'serviti il più a lungo possibile', colore: '#7CFFB2', punto: [-0.03, 1.55, 0.1], verso: { dx: -480, dy: 40 }, versoV: { dx: -220, dy: 40 }, inizio: T_VIT, fine: F(5, -0.06) }];
-  const SCENE = [{ nome: 'Cuore, vasi e organi', inizio: 0 }, { nome: 'Che cos’è lo shock', inizio: F(2, -0.02) }, { nome: 'Perché può succedere', inizio: F(3, -0.02) }, { nome: 'La risposta del corpo', inizio: F(4, -0.03) }, { nome: 'I segnali d’allarme', inizio: F(5, -0.03) }, { nome: 'Che cosa fare', inizio: F(6, -0.03) }, { nome: 'Può peggiorare in fretta', inizio: F(8, -0.03) }];
+  const SCENE = [{ nome: 'Cuore, vasi e organi', inizio: 0 }, { nome: 'Che cos’è lo shock', inizio: F(2, -0.02) }, { nome: 'Perché può succedere', inizio: F(3, -0.02) }, { nome: 'La risposta del corpo', inizio: F(4, -0.03) }, { nome: 'I segnali d’allarme', inizio: F(5, -0.03) }, { nome: 'Che cosa fare', inizio: F(6, -0.03) }, { nome: 'Può peggiorare in fretta', inizio: F(9, -0.03) }];
   const SEGNI = [['pallore', 'pallore'], ['sudorazione', 'sudorazione'], ['debolezza', 'debolezza'], ['confusione', 'confusione'], ['respiro accelerato', 'respiro']];
   function segni(c, t) { const a = fin(t, TP(5, 'pallore', 0) - 0.5, F(6, -0.05), 0.45, 0.4); if (a <= 0.001) return; const Z = VERT ? { x: 110, y: 790, w: 830, r: 66 } : { x: 1230, y: 230, w: 590, r: 74 };
     c.save(); c.globalAlpha = a; pannello(c, Z.x, Z.y, Z.w, 150 + SEGNI.length * Z.r); testo(c, 'Possono essere segnali', Z.x + 34, Z.y + 56, 34, 800, KIT.giallo);
@@ -66,11 +66,13 @@
       MC.forEach(m => { m.opacity = vis; m.depthWrite = vis > 0.6; }); const ph = (t * 1.2) % 1; cuore.scale.setScalar(1 - mix(0.10, 0.025, a3) * Math.exp(-Math.pow((ph - 0.3) / 0.12, 2))); }
     segni(s2, t); const Z = VERT ? {} : { y: 270, h: 380 };
     K.azione(s2, t, { zona: Z, inizio: TP(6, 'chiama', 0) - 0.3, fine: F(7, -0.04), simbolo: 'tel', titolo: 'Chiama il 112', righe: ['non lasciare sola la persona', 'e segui l’operatore'] });
-    K.azione(s2, t, { zona: Z, inizio: F(7, 0.0), fine: F(8, -0.04), numero: '!', titolo: 'Premi sulla ferita', righe: ['se l’emorragia è importante:', 'pressione diretta, senza mollare'] });
+    const p7 = TP(7, 'respira', 0.45) - 0.4; K.azione(s2, t, { zona: Z, inizio: F(7, 0.02), fine: p7 - 0.1, numero: '1', titolo: 'Sdraiata, al caldo', righe: ['sulla schiena'] }); FIGURE.sdraiata(s2, VERT ? 720 : 1510, VERT ? 1140 : 595, 0.85, fin(t, F(7, 0.02), p7 - 0.1, 0.45, 0.35));
+    K.azione(s2, t, { zona: Z, inizio: p7 + 0.1, fine: F(8, -0.04), numero: '!', titolo: 'Respira male?', righe: ['o ha dolore al petto: lasciala', 'nella posizione in cui sta meglio'] });
+    K.azione(s2, t, { zona: Z, inizio: F(8, 0.0), fine: F(9, -0.04), numero: '!', titolo: 'Premi sulla ferita', righe: ['se l’emorragia è importante:', 'pressione diretta, senza mollare'] });
     K.chiusura(s2, t, T_FINE, { frase: 'Anche se parla ancora,\nnon aspettare' });
   }
-  const EFF = T.respiriEffetti(0); for (const e of [[F(1, 0.1), 'passaggio'], [F(2, 0.0), 'passaggio'], [M1, 'tuffo'], [F(4, 0.0), 'tuffo'], [F(5, 0.02), 'passaggio'], [F(8, 0.02), 'passaggio'], [T_FINE + 0.4, 'passaggio']]) EFF.push({ file: e[1], evento: e[0] });
-  for (const s of SCHEDE) EFF.push({ file: 'scheda', evento: s.inizio + 0.12 }); for (const e of [TP(6, 'chiama', 0) - 0.2, F(7, 0) + 0.1]) EFF.push({ file: 'scheda', evento: e });
-  window.__audio = { effetti: EFF, finale: T_FINE + 0.5, totale: TOTAL, sezioni: [0, F(2), F(3), F(4), F(5), F(6), F(8), T_FINE] };
+  const EFF = T.respiriEffetti(0); for (const e of [[F(1, 0.1), 'passaggio'], [F(2, 0.0), 'passaggio'], [M1, 'tuffo'], [F(4, 0.0), 'tuffo'], [F(5, 0.02), 'passaggio'], [F(9, 0.02), 'passaggio'], [T_FINE + 0.4, 'passaggio']]) EFF.push({ file: e[1], evento: e[0] });
+  for (const s of SCHEDE) EFF.push({ file: 'scheda', evento: s.inizio + 0.12 }); for (const e of [TP(6, 'chiama', 0) - 0.2, F(8, 0) + 0.1]) EFF.push({ file: 'scheda', evento: e });
+  window.__audio = { effetti: EFF, finale: T_FINE + 0.5, totale: TOTAL, sezioni: [0, F(2), F(3), F(4), F(5), F(6), F(9), T_FINE] };
   K.avvia(SCENE, aggiorna, SCHEDE);
 })();

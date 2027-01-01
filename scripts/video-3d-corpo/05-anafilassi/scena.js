@@ -3,9 +3,9 @@
    Nessuna marca né colore di autoiniettore, nessuna dose. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Anafilassi: quando la difesa si scatena', frasi: 10, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ titolo: 'Anafilassi: quando la difesa si scatena', frasi: 11, coda: 5 }, window.TORACE.cfg));
   const { THREE, clamp, mix, morb, liscia: ss, fin, v3, P, F, TP, TOTAL, VERT, std, hash, dentro, KIT, testo, pannello, PARTI } = K;
-  const T_FINE = F(10, 0.66), T_REA = TP(2, 'scatenare', 0.45) - 0.3, T_LIB = TP(3, 'liberano', 0.15) - 0.1, T_DIL = TP(3, 'dilatare', 0.45) - 0.2, T_ESC = TP(3, 'fuoriuscita', 0.65) - 0.2, T_PRE = TP(4, 'pressione', 0.05) - 0.1, T_GON = TP(4, 'gonfiarsi', 0.55) - 0.3, T_RES = TP(4, 'restringersi', 0.75) - 0.4, T_ADR = TP(10, 'contrastare', 0.1);
+  const T_FINE = F(11, 0.66), T_REA = TP(2, 'scatenare', 0.45) - 0.3, T_LIB = TP(3, 'liberano', 0.15) - 0.1, T_DIL = TP(3, 'dilatare', 0.45) - 0.2, T_ESC = TP(3, 'fuoriuscita', 0.65) - 0.2, T_PRE = TP(4, 'pressione', 0.05) - 0.1, T_GON = TP(4, 'gonfiarsi', 0.55) - 0.3, T_RES = TP(4, 'restringersi', 0.75) - 0.4, T_ADR = TP(11, 'contrastare', 0.1);
   const T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: F(4), periodo: 4.4 }, { da: F(4), a: T_ADR, periodo: 2.8, alto: 0.7, ins: 0.42 }, { da: T_ADR, a: TOTAL + 4, periodo: 3.8, alto: 0.9 }]));
   const CIR = FLUSSI.circolo(K), battito = FLUSSI.fase([[0, 1.15], [T_PRE, 1.15], [T_PRE + 2.5, 1.75], [T_ADR, 1.75], [T_ADR + 4, 1.4]]), corsa = FLUSSI.fase([[0, 0.34], [T_PRE, 0.34], [T_PRE + 1.5, 0.15], [T_ADR, 0.15], [T_ADR + 3, 0.30]]);
 
@@ -36,10 +36,10 @@
     { t: F(5, 0.14), c: VERT ? [0, 1.14, 0.06] : [0.34, 1.27, 0.06], az: 14, el: 3, d: 2.5, dv: 1.0 },
     { t: F(7, -0.04), az: -14, el: 3, d: 2.4, facilita: 'lineare' },
     { t: F(7, 0.14), c: VERT ? [0, 0.50, 0.06] : [0.34, 0.80, 0.06], az: 28, el: 3, d: 2.9, dv: 1.0 },
-    { t: F(8, -0.05), az: 20, el: 3, d: 2.8, facilita: 'lineare' },
-    { t: F(8, 0.20), c: VERT ? [0, 1.14, 0.06] : [0.34, 1.27, 0.06], az: 8, el: 3, d: 2.5 },
-    { t: F(10, -0.03), az: -16, el: 3, d: 2.4, facilita: 'lineare' },
-    { t: F(10, 0.16), c: cT, az: -6, el: 4, d: 4.5, dv: 0.86 },
+    { t: F(9, -0.05), az: 20, el: 3, d: 2.8, facilita: 'lineare' },
+    { t: F(9, 0.20), c: VERT ? [0, 1.14, 0.06] : [0.34, 1.27, 0.06], az: 8, el: 3, d: 2.5 },
+    { t: F(11, -0.03), az: -16, el: 3, d: 2.4, facilita: 'lineare' },
+    { t: F(11, 0.16), c: cT, az: -6, el: 4, d: 4.5, dv: 0.86 },
     { t: TOTAL, az: 34, el: 5, d: 4.7, facilita: 'lineare' }]);
 
   /* ============================================================ schede */
@@ -53,8 +53,8 @@
     { id: 'press', titolo: 'La pressione può abbassarsi', colore: '#FF9B8F', punto: [0.02, 1.02, 0.15], verso: { dx: 400, dy: 20 }, versoV: { dx: 40, dy: 330 }, inizio: T_PRE + 0.3, fine: M2 - 0.1 },
     Object.assign({ id: 'gonfia', titolo: 'La parete si gonfia', colore: '#FF9B8F', verso: { dx: 540, dy: -130 }, versoV: { dx: 150, dy: -470 }, inizio: Math.max(T_GON, M2 + 0.9), fine: E2 }, nel(s => pr((s.Rp + s.rL) / 2, 0.75, 0.56))),
     Object.assign({ id: 'stringe', titolo: 'Il bronco si restringe', colore: '#FF9B8F', verso: { dx: -520, dy: 260 }, versoV: { dx: -60, dy: 430 }, inizio: T_RES + 0.3, fine: E2 }, nel(s => pr(s.rL * 0.9, 3.9, 0.55))),
-    { id: 'coscia', titolo: 'Lato esterno della coscia', punto: COSCIA, verso: { dx: -520, dy: 60 }, versoV: { dx: -190, dy: -230 }, inizio: TP(7, 'usarlo', 0.5), fine: F(8, -0.06) }];
-  const SCENE = [{ nome: 'La difesa del corpo', inizio: 0 }, { nome: 'Una reazione gravissima', inizio: F(2, -0.02) }, { nome: 'Che cosa succede ai vasi', inizio: F(3, -0.03) }, { nome: 'Pressione e respiro', inizio: F(4, -0.03) }, { nome: 'Come si riconosce', inizio: F(5, -0.03) }, { nome: 'Che cosa fare', inizio: F(6, -0.03) }, { nome: 'La posizione giusta', inizio: F(8, -0.03) }, { nome: 'L’adrenalina', inizio: F(10, -0.03) }];
+    { id: 'coscia', titolo: 'Lato esterno della coscia', punto: COSCIA, verso: { dx: -520, dy: 60 }, versoV: { dx: -190, dy: -230 }, inizio: TP(7, 'usarlo', 0.5), fine: F(9, -0.06) }];
+  const SCENE = [{ nome: 'La difesa del corpo', inizio: 0 }, { nome: 'Una reazione gravissima', inizio: F(2, -0.02) }, { nome: 'Che cosa succede ai vasi', inizio: F(3, -0.03) }, { nome: 'Pressione e respiro', inizio: F(4, -0.03) }, { nome: 'Come si riconosce', inizio: F(5, -0.03) }, { nome: 'Che cosa fare', inizio: F(6, -0.03) }, { nome: 'La posizione giusta', inizio: F(9, -0.03) }, { nome: 'L’adrenalina', inizio: F(11, -0.03) }];
   const SEGNI = [['difficoltà a respirare', TP(5, 'difficoltà', 0.1)], ['perdita di forza', TP(5, 'forza', 0.35) - 0.2], ['svenimento', TP(5, 'svenire', 0.5) - 0.1]];
   function segni(c, t) { const a = fin(t, SEGNI[0][1] - 0.5, F(6, -0.05), 0.45, 0.4); if (a <= 0.001) return; const Z = VERT ? { x: 110, y: 850, w: 830, r: 72 } : { x: 1230, y: 270, w: 590, r: 84 };
     c.save(); c.globalAlpha = a; pannello(c, Z.x, Z.y, Z.w, 152 + SEGNI.length * Z.r); testo(c, 'Possibili segnali', Z.x + 34, Z.y + 56, 34, 800, KIT.giallo);
@@ -78,12 +78,13 @@
     segni(s2, t); const Z = VERT ? {} : { y: 270, h: 380 }, Zf = VERT ? { y: 850, h: 360 } : { y: 250, h: 470 };
     K.azione(s2, t, { zona: Z, inizio: TP(6, 'chiama', 0.4) - 0.4, fine: F(7, -0.04), simbolo: 'tel', titolo: 'Chiama subito il 112', righe: ['al primo sospetto'] });
     K.azione(s2, t, { zona: Z, inizio: F(7, 0.02), fine: F(8, -0.05), numero: '!', titolo: 'Il suo autoiniettore', righe: ['se ha l’adrenalina prescritta,', 'aiuta la persona a usarla'] });
+    K.azione(s2, t, { zona: Z, inizio: F(8, 0.02), fine: F(9, -0.05), numero: '5′', titolo: 'Ancora sintomi?', righe: ['dopo 5 minuti, la seconda dose', 'se le è stata prescritta'] });
     const dis = (i, f, se, ti, ri) => { K.azione(s2, t, { zona: Zf, inizio: i, fine: f, numero: '!', titolo: ti, righe: ri }); figura(s2, VERT ? 735 : 1610, VERT ? (se ? 1002 : 960) : se ? 658 : 655, VERT ? 0.82 : se ? 0.95 : 1.05, fin(t, i, f, 0.45, 0.35), se); };
-    dis(F(8, 0.0), F(9, -0.05), false, 'Sdraiata', ['non deve alzarsi né camminare']); dis(F(9, 0.0), F(10, -0.05), true, 'Se respira male', ['seduta, con le gambe distese']);
+    dis(F(9, 0.0), F(10, -0.05), false, 'Sdraiata', ['non deve alzarsi né camminare']); dis(F(10, 0.0), F(11, -0.05), true, 'Se respira male', ['seduta, con le gambe distese']);
     K.chiusura(s2, t, T_FINE, { frase: 'Sospetta anafilassi?\nAgisci subito' });
   }
-  const EFF = T.respiriEffetti(0); for (const e of [[F(2, -0.02), 'passaggio'], [M1 + 0.3, 'tuffo'], [F(4, 0.0), 'tuffo'], [M2 + 0.4, 'tuffo'], [F(5, 0.02), 'tuffo'], [F(7, 0.03), 'passaggio'], [F(8, 0.05), 'passaggio'], [F(10, 0.02), 'passaggio'], [T_FINE + 0.4, 'passaggio']]) EFF.push({ file: e[1], evento: e[0] });
-  for (const s of SCHEDE) EFF.push({ file: 'scheda', evento: s.inizio + 0.12 }); for (const e of [TP(6, 'chiama', 0.4) - 0.3, F(7, 0.02) + 0.1, F(8, 0) + 0.1, F(9, 0) + 0.1]) EFF.push({ file: 'scheda', evento: e });
-  window.__audio = { effetti: EFF, finale: T_FINE + 0.5, totale: TOTAL, sezioni: [0, F(2), F(3), F(4), F(5), F(6), F(8), T_FINE] };
+  const EFF = T.respiriEffetti(0); for (const e of [[F(2, -0.02), 'passaggio'], [M1 + 0.3, 'tuffo'], [F(4, 0.0), 'tuffo'], [M2 + 0.4, 'tuffo'], [F(5, 0.02), 'tuffo'], [F(7, 0.03), 'passaggio'], [F(9, 0.05), 'passaggio'], [F(11, 0.02), 'passaggio'], [T_FINE + 0.4, 'passaggio']]) EFF.push({ file: e[1], evento: e[0] });
+  for (const s of SCHEDE) EFF.push({ file: 'scheda', evento: s.inizio + 0.12 }); for (const e of [TP(6, 'chiama', 0.4) - 0.3, F(7, 0.02) + 0.1, F(9, 0) + 0.1, F(10, 0) + 0.1]) EFF.push({ file: 'scheda', evento: e });
+  window.__audio = { effetti: EFF, finale: T_FINE + 0.5, totale: TOTAL, sezioni: [0, F(2), F(3), F(4), F(5), F(6), F(9), T_FINE] };
   K.avvia(SCENE, aggiorna, SCHEDE);
 })();
