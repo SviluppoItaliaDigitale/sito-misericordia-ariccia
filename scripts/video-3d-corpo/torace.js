@@ -49,7 +49,7 @@ window.TORACE = (function () {
       opacita('cervello', lon * mix(1, 0.5, tor) * fuori); for (const n of VASI) opacita(n, clamp(lon * mix(0.55, 0, tor) * fuori));
     }
     /* aria nei bronchi veri */
-    const RAMI = A.bronchi.map(b => ({ lato: b.lato, nome: b.nome, lung: b.lung + 0.030, punti: [[0, 1.426, 0.107], [0, 1.422, 0.107], [0, 1.416, 0.107], [0, 1.407, 0.106]].concat(b.punti).map(v3), raggio: [0.005, 0.005, 0.005, 0.006].concat(b.raggio) })), PER = 26;
+    const RAMI = A.bronchi.map(b => ({ lato: b.lato, nome: b.nome, lung: b.lung + 0.016, punti: [[0, 1.412, 0.106], [0, 1.410, 0.106], [0, 1.408, 0.106], [0, 1.405, 0.106]].concat(b.punti).map(v3), raggio: [0.005, 0.005, 0.005, 0.006].concat(b.raggio) })), PER = 26;
     const matAria = new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x49c8ff, emissiveIntensity: 0.9, transparent: true, depthWrite: false });
     const im = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 9), matAria, RAMI.length * PER); im.frustumCulled = false; im.renderOrder = 7; dentro.add(im);
     const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _v = new THREE.Vector3();
