@@ -23,8 +23,8 @@
   }
   // Numero a caso da 0 a n-1, senza seme e senza preferenze; se il browser non ha «crypto» si usa Math.random.
   function caso(n) {
-    var c = window.crypto || window.msCrypto, v, tetto = Math.floor(4294967296 / n) * n;
-    try { if (c && c.getRandomValues) { v = new Uint32Array(1); do { c.getRandomValues(v); } while (v[0] >= tetto); return v[0] % n; } } catch (e) { /* si prosegue con Math.random */ }
+    var c = window.crypto || window.msCrypto, v, giri = 0, tetto = Math.floor(4294967296 / n) * n;
+    try { if (c && c.getRandomValues) { v = new Uint32Array(1); do { c.getRandomValues(v); } while (v[0] >= tetto && ++giri < 50); return v[0] % n; } } catch (e) { /* si prosegue con Math.random */ }
     return Math.floor(Math.random() * n);
   }
   function mescola(a) { for (var i = a.length - 1; i > 0; i--) { var j = caso(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -39,9 +39,11 @@
   // Ordine del vassoio: sempre nuovo, mai uguale a quello di prima per la stessa immagine e lo stesso livello.
   // Nessun pezzo resta al numero che avrebbe nell'immagine, quindi non è mai già in ordine.
   function mescolaTutto(quanti, scena) {
-    var a = [], i, fissi, k = scena + '-' + quanti, nuova;
+    var a = [], i, fissi, k = scena + '-' + quanti, nuova, giri = 0;
     for (i = 0; i < quanti; i++) a.push(i);
-    do { mescola(a); fissi = false; for (i = 0; i < quanti; i++) if (a[i] === i) fissi = true; nuova = impronta(a); } while (fissi || nuova === ULTIME[k]);
+    do { mescola(a); fissi = false; for (i = 0; i < quanti; i++) if (a[i] === i) fissi = true; nuova = impronta(a); } while ((fissi || nuova === ULTIME[k]) && ++giri < 300);
+    // Via di riserva, se la casualità del browser è guasta: i pezzi scalano di uno o più posti, quindi nessuno è al suo e l'ordine è un altro.
+    for (var passo = 1; (fissi || nuova === ULTIME[k]) && passo < quanti; passo++) { for (i = 0; i < quanti; i++) a[i] = (i + passo) % quanti; fissi = false; nuova = impronta(a); }
     ULTIME[k] = nuova;
     try { window.localStorage.setItem(CHIAVE, JSON.stringify(ULTIME)); } catch (e) {
       try { var s = Object.assign({}, window.history.state); s[CHIAVE] = ULTIME; window.history.replaceState(s, ''); } catch (f) { /* resta la memoria */ }

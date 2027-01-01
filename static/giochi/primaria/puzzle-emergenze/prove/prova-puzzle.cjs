@@ -209,7 +209,7 @@ const ok = (c, m) => { fatti++; if (!c) { falliti++; console.log('NO  ' + m); } 
         const p = await apri({ w, h, dito: !!t }), oltre = () => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         ok(await oltre() <= 1, w + ' px, scelta: scorrimento orizzontale'); await foto(p, 'scelta-' + w);
         for (const n of PEZZI) {
-          await inizia(p, n % 7, n); await p.waitForTimeout(160);
+          await inizia(p, n % 7, n); await p.waitForTimeout(160); await quieta(p, '.pz-pezzo'); // il sito sistema la pagina 120 ms dopo la scelta
           const r = await p.evaluate(() => {
             const R = (e) => e.getBoundingClientRect(), lato = (e) => Math.min(R(e).width, R(e).height), vis = (e) => e.offsetWidth > 0, q = [...document.querySelectorAll('.pz-pezzo')], t = R(document.getElementById('cornice')), g = (x, y) => document.elementFromPoint(x, y);
             return { pezzo: Math.min(...q.map(lato)), cella: Math.min(...[...document.querySelectorAll('.pz-cella')].map(lato)), comandi: Math.min(...[...document.querySelectorAll('.pz-tasto')].filter(vis).map(lato)), coperti: q.filter((e) => { const k = R(e), s = g(k.x + k.width / 2, k.y + k.height / 2); return !s || !e.contains(s); }).length,
@@ -253,7 +253,7 @@ const ok = (c, m) => { fatti++; if (!c) { falliti++; console.log('NO  ' + m); } 
           else if (i % 2) { await p.evaluate(() => document.getElementById('nuova').click()); await pronta(p); }
           else { await p.evaluate(() => document.getElementById('cambia').click()); await inizia(p, l, n); }
           const a = await tutti(p), ora = a.join();
-          if (!interi(a, n)) ok(false, chi + ', ' + n + ' pezzi, avvio ' + i + ': pezzi mancanti o doppi'); if (a.every((x, k) => x === k)) ok(false, chi + ', ' + n + ' pezzi: già risolto'); if (ora === prima) ok(false, chi + ', ' + n + ' pezzi, avvio ' + i + ': stessa mescolata di prima'); prima = ora; visti.push(ora);
+          if (!interi(a, n)) ok(false, chi + ', ' + n + ' pezzi, avvio ' + i + ': pezzi mancanti o doppi'); if (a.some((x, k) => x === k)) ok(false, chi + ', ' + n + ' pezzi: un pezzo parte già al suo posto'); if (ora === prima) ok(false, chi + ', ' + n + ' pezzi, avvio ' + i + ': stessa mescolata di prima'); prima = ora; visti.push(ora);
         }
         ok(visti.length === 20 && new Set(visti).size >= (n === 4 ? 4 : 19), chi + ', ' + n + ' pezzi: 20 avvii, ' + new Set(visti).size + ' ordini diversi');
         const male = await inVista(p); ok(!male.length, chi + ', ' + n + ' pezzi: tutti visibili e toccabili, non lo sono ' + male);
@@ -271,6 +271,12 @@ const ok = (c, m) => { fatti++; if (!c) { falliti++; console.log('NO  ' + m); } 
       }
       // Senza «crypto» si ripiega su Math.random; ordini equilibrati: ogni pezzo arriva in ogni posizione
       const s = await apri({}); await s.addInitScript(() => { Crypto.prototype.getRandomValues = () => { throw new Error('assente'); }; }); await s.reload(); await s.waitForSelector('#scene button'); await s.waitForSelector('#gioco-barra'); await inizia(s, 1, 9); ok(interi(await tutti(s), 9), 'senza crypto si gioca'); await chiudi(s, 'senza crypto');
+      // Casualità guasta (sempre lo stesso numero): nessun blocco, e la via di riserva dà comunque ordini validi e diversi dal precedente
+      for (const fisso of [0, 4294967295]) {
+        const g = await apri({}); await g.addInitScript((v) => { Crypto.prototype.getRandomValues = (a) => a.fill(v); Math.random = () => 0.5; }, fisso); await g.reload(); await g.waitForSelector('#scene button'); await g.waitForSelector('#gioco-barra');
+        for (const n of LV) { let prima = '', male = 0; for (let i = 0; i < 8; i++) { await inizia(g, 5, n); const a = await tutti(g); if (!interi(a, n) || a.join() === prima || a.some((x, k) => x === k)) male++; prima = a.join(); await g.evaluate(() => document.getElementById('cambia').click()); } ok(!male, 'casualità guasta (' + fisso + '), ' + n + ' pezzi: ordini validi e diversi'); }
+        await chiudi(g, 'casualità guasta');
+      }
       // Durante la partita l'ordine non cambia mai: finestra, rotazione, opzioni, scheda nascosta, ritorno dalla scelta
       const p = await apri({ w: 800, h: 1100 }); await inizia(p, 3, 36); await p.evaluate(() => { const q = document.querySelector('.pz-pezzo'); q.click(); document.querySelector('[data-cella="' + q.dataset.pezzo + '"]').click(); });
       const fermo = (await tutti(p)).join(), come = async (chi) => ok((await tutti(p)).join() === fermo && (await stato(p)).posati.length === 1, chi + ': stesso ordine e pezzo ancora a posto');
