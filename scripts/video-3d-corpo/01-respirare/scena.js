@@ -26,8 +26,8 @@
   const RESPIRI = [[0, 0]];
   const metti = (t, r) => { const u = RESPIRI[RESPIRI.length - 1]; if (t > u[0] + 0.05) RESPIRI.push([t, r]); };
   function cicli(a, b) { metti(a, 0); const n = Math.max(1, Math.round((b - a) / 4.4)), T = (b - a) / n; for (let i = 0; i < n; i++) { metti(a + i * T + 0.40 * T, 1); metti(a + (i + 1) * T - 0.06 * T, 0); } metti(b, 0); }
-  cicli(0, F(2, -0.03)); metti(T_CONTRAE, 0); metti(T_ENTRA, 1); metti(T_X, 1); metti(F(3, 0.02), 0);
-  metti(F(3, 0.12), 0); metti(F(3, 0.97), 1); metti(F(3, 0.97) + 3.2, 0); metti(F(5, -0.08), 0); metti(T_ELIM, 1); metti(F(7, -0.28), 0); metti(T_RIL - 0.1, 1); metti(T_RIL, 1); metti(F(7, 0.8), 0); cicli(F(8, 0.0), TOTAL + 4);
+  cicli(0, F(2, -0.03)); metti(T_CONTRAE, 0); metti(T_ENTRA, 1); metti(T_X, 1); metti(F(3, -0.03), 0);
+  metti(F(3, 0.0), 0); metti(F(3, 0.97), 1); metti(F(3, 0.97) + 3.2, 0); metti(F(5, -0.08), 0); metti(T_ELIM, 1); metti(F(7, -0.12), 0.55); metti(T_RIL, 0.55); metti(F(7, 0.8), 0); cicli(F(8, 0.0), TOTAL + 4);
   const resp = t => { let i = 0; while (i < RESPIRI.length - 2 && t >= RESPIRI[i + 1][0]) i++; const a = RESPIRI[i], b = RESPIRI[i + 1]; return mix(a[1], b[1], morb((t - a[0]) / (b[0] - a[0]))); };
   const verso = t => resp(t + 0.05) - resp(t - 0.05);           // > 0 inspira, < 0 espira
 
@@ -50,7 +50,7 @@
   const VASI = ['arterie', 'vene', 'arterie_polm', 'vene_polm'];
 
   /* ---------- aria nei bronchi: palline chiare lungo le linee centrali dell'albero vero */
-  const RAMI = A.bronchi.map(b => ({ lato: b.lato, nome: b.nome, lung: b.lung + 0.046, punti: [[0, 1.442, 0.107], [0, 1.430, 0.107], [0, 1.418, 0.107], [0, 1.407, 0.106]].concat(b.punti).map(v3), raggio: [0.005, 0.005, 0.005, 0.006].concat(b.raggio) }));
+  const RAMI = A.bronchi.map(b => ({ lato: b.lato, nome: b.nome, lung: b.lung + 0.030, punti: [[0, 1.426, 0.107], [0, 1.422, 0.107], [0, 1.416, 0.107], [0, 1.407, 0.106]].concat(b.punti).map(v3), raggio: [0.005, 0.005, 0.005, 0.006].concat(b.raggio) }));
   const PER_RAMO = 26, nAria = RAMI.length * PER_RAMO;
   const matAria = new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x49c8ff, emissiveIntensity: 0.9, transparent: true, depthWrite: false });
   const aria = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 9), matAria, nAria); aria.frustumCulled = false; aria.renderOrder = 7; dentro.add(aria);
@@ -89,15 +89,15 @@
   for (const c of SFERE) { const me = new THREE.Mesh(new THREE.SphereGeometry(rS, 40, 28), matAlv); me.position.copy(c); me.renderOrder = 3; grappolo.add(me); }
   const INDIETRO = (() => { const n = PT0.length - 1, d = PT0[n - 9].clone().sub(PT0[n]).normalize(); return d.applyAxisAngle(SU, -AZ * Math.PI / 180); })();   // direzione del ramo vero, vista dal grappolo
   const BRO = [v3([0, 0.7, 0]), v3([0.02, 1.25, 0]), v3([0.1, 1.85, -0.03]), ...[1.1, 2.6, 4.4].map(k => v3([0.1, 1.85, -0.03]).addScaledVector(INDIETRO, k))];
-  { const me = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(BRO), 80, 0.27, 28), matBro); me.renderOrder = 2; grappolo.add(me); }
+  { const me = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(BRO), 80, 0.27, 28), matBro), fo = new THREE.Mesh(new THREE.SphereGeometry(0.27, 28, 20), matBro); fo.position.copy(BRO[0]); me.renderOrder = fo.renderOrder = 2; grappolo.add(me, fo); }
   // rete dei capillari sulla superficie delle sacche: punti distribuiti, ognuno unito ai vicini; da blu (arriva) a rosso (riparte)
   const pelleSacche = d => { let best = 0; for (const c of SFERE) { const b = d.dot(c), D = b * b - c.lengthSq() + rS * rS; if (D > 0) best = Math.max(best, b + Math.sqrt(D)); } return best || 0.9; };
   const BLU = new THREE.Color(0x3f6fe0), ROS = new THREE.Color(0xd8342c);
   const colSangue = (u, c = _c) => c.copy(BLU).lerp(ROS, ss(0.34, 0.66, u));
   const tratti = [];
   { const n = 150, D = []; for (let i = 0; i < n; i++) { const y = 1 - 2 * (i + 0.5) / n, r = Math.sqrt(1 - y * y), a = i * 2.39996 + 0.35 * hash(i * 3.3); D.push(new THREE.Vector3(r * Math.cos(a), y + 0.05 * (hash(i) - 0.5), r * Math.sin(a)).normalize()); }
-    const fatto = new Set(); D.forEach((d, i) => { if (d.y > 0.9) return; const vic = D.map((e, j) => [d.distanceToSquared(e), j]).sort((a, b) => a[0] - b[0]).slice(1, 4);
-      for (const [, j] of vic) { if (D[j].y > 0.9) continue; const key = Math.min(i, j) + '-' + Math.max(i, j); if (fatto.has(key)) continue; fatto.add(key);
+    const tubo = e => { const p = e.clone().multiplyScalar(pelleSacche(e)); return p.y > 0.35 && Math.hypot(p.x - 0.02, p.z) < 0.47; }, fatto = new Set(); D.forEach((d, i) => { if (d.y > 0.9 || tubo(d)) return; const vic = D.map((e, j) => [d.distanceToSquared(e), j]).sort((a, b) => a[0] - b[0]).slice(1, 4);
+      for (const [, j] of vic) { if (D[j].y > 0.9 || [0.25, 0.5, 0.75, 1].some(k => tubo(d.clone().lerp(D[j], k).normalize()))) continue; const key = Math.min(i, j) + '-' + Math.max(i, j); if (fatto.has(key)) continue; fatto.add(key);
         let p0 = null; for (let k = 0; k <= 6; k++) { const e = d.clone().lerp(D[j], k / 6).normalize(), p = e.multiplyScalar(pelleSacche(e) + 0.015); if (p0) tratti.push([p0, p]); p0 = p; } } }); }
   const matCap = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45, transparent: true });
   const rete = new THREE.InstancedMesh(new THREE.CapsuleGeometry(1, 1, 4, 8), matCap, tratti.length); rete.frustumCulled = false; rete.renderOrder = 4; grappolo.add(rete);
@@ -112,6 +112,9 @@
   // punto da indicare per «Alveoli»: la superficie di una sacca, in basso a sinistra, il più lontano possibile dai capillari
   const PUNTO_ALV = (() => { let best = [-1, null]; for (let i = 0; i < 400; i++) { const e = new THREE.Vector3(-0.75 + 0.55 * hash(i), (VERT ? -0.45 : -0.75) + 0.6 * hash(i + 0.5), 0.75).normalize(), p = e.multiplyScalar(pelleSacche(e)); let m = 9;
     for (const [a, b] of tratti) m = Math.min(m, p.distanceTo(a), p.distanceTo(b)); if (m > best[0]) best = [m, p.toArray()]; } return best[1]; })();
+
+  // punto da indicare per «Capillari»: un tratto sottile della rete, davanti e a destra, lontano dai vasi grandi
+  const PUNTO_CAP = tratti.reduce((b, [a, c]) => { const m = a.clone().add(c).multiplyScalar(0.5), q = m.distanceTo(new THREE.Vector3(0.72, -0.30, 0.95)); return q < b[0] ? [q, m.toArray()] : b; }, [9, null])[1];
 
   /* ============================================================ un alveolo aperto: la metà dietro il piano z = 0, con il suo capillare */
   const US = UG * rS * 0.9, sezione = new THREE.Group(); dentro.add(sezione);
@@ -159,12 +162,12 @@
     return { p, ph, h, entra: verso(Math.max(0.1, tr + 0.3)) >= 0 }; };
   const posC = (i, t) => { const h0 = t / T_C + hash(i * 4.3), ph = h0 % 1, giro = Math.floor(h0), h = hash(i * 6.1 + giro * 2.7), uA = inArco(h * 0.8), u0 = uA - VEL * T_C * 0.26, [c] = capN(mix(u0, uA, clamp(ph / 0.28))), [k] = capN(uA), r = Math.hypot(...k);
     const b = ss(0.26, 0.42, ph), s = ss(0.40, 1, ph), x1 = (hash(i * 9.1 + giro) - 0.5) * 0.45, yF = t - ph * T_C + 0.72 * T_C > T_ELIM ? 1.85 : 0.35;
-    return { ph, h, p: [mix(mix(c[0], k[0] / r * 0.86, b), x1, s) + 0.04 * Math.sin(t * 1.9 + i) * b, mix(mix(c[1], k[1] / r * 0.86, b), yF, s), mix(0.06, -0.15 - 0.2 * hash(i), b)] }; };
+    return { ph, h, nasce: t - ph * T_C, p: [mix(mix(c[0], k[0] / r * 0.86, b), x1, s) + 0.04 * Math.sin(t * 1.9 + i) * b, mix(mix(c[1], k[1] / r * 0.86, b), yF, s), mix(0.06, -0.15 - 0.2 * hash(i), b)] }; };
   // la molecola (o il globulo) che all'istante t ha la fase più vicina a quella chiesta
   const scegli = (n, f) => { let b = [9, 0]; for (let i = 0; i < n; i++) { const d = Math.abs(f(i)); if (d < b[0]) b = [d, i]; } return b[1]; };
   function aggiornaMolecole(t, R) {
     for (let i = 0; i < N_O; i++) { const { p, ph, h, entra } = posO(i, t); O2.metti(i, p, h * 6 + t * 0.6, (entra ? 1 : 0) * clamp(ph / 0.02) * clamp((1 - ph) / 0.02) * ss(T_OSS, T_OSS + 1.2, t)); } O2.fine();
-    for (let i = 0; i < N_C; i++) { const { p, ph, h } = posC(i, t); CO2.metti(i, p, h * 6 - t * 0.5, clamp(ph / 0.06) * clamp((1 - ph) / 0.06) * ss(T_CO2, T_CO2 + 1.2, t)); }
+    for (let i = 0; i < N_C; i++) { const { p, ph, h, nasce } = posC(i, t); CO2.metti(i, p, h * 6 - t * 0.5, (nasce > T_CO2 - 0.35 ? 1 : 0) * clamp(ph / 0.06) * clamp((1 - ph) / 0.06) ); }
     CO2.fine();
   }
 
@@ -174,9 +177,9 @@
   const CAM = K.riempi([
     { t: 0, c: [0, 0.96, 0.05], az: -38, el: 6, d: 4.2, dv: 0.84 },
     { t: F(1, 0.55), c: [0, 1.12, 0.06], az: -16, el: 5, d: 2.9 },
-    { t: F(2, 0.04), c: [0, 1.17, 0.10], az: -6, el: 3, d: 1.12, dv: 1.12 },
+    { t: F(2, 0.04), c: [VERT ? 0 : -0.045, 1.17, 0.10], az: -6, el: 3, d: 1.12, dv: 1.12 },
     { t: F(2, 0.9), az: 14, el: 2, d: 1.02, facilita: 'lineare' },
-    { t: F(3, 0.10), c: [0, 1.375, 0.10], az: 20, el: 4, d: 0.55, dv: 1.0 },
+    { t: F(3, 0.10), c: [VERT ? 0 : -0.025, 1.375, 0.10], az: 20, el: 4, d: 0.55, dv: 1.0 },
     { t: F(3, 0.36), c: pt(0.42), az: 6, el: 4, d: 0.42 },
     { t: F(3, 0.62), c: pt(0.88), az: -12, el: 4, d: 0.20 },
     { t: M_GR + 0.6, c: [C[0], C[1] + 0.0004, C[2]], az: AZ - 10, el: 4, d: 0.0255, dv: 1.12 },
@@ -184,7 +187,7 @@
     { t: M_SEZ + 1.1, c: [CS[0], CS[1] - 0.42 * US, CS[2]], az: AZ, el: 0, d: 0.0126, dv: 1.16 },
     { t: F(6, 0.02), az: AZ + 7, el: 3, d: 0.0122, facilita: 'lineare' },
     { t: M_ESCI, az: AZ - 7, el: 2, d: 0.0124, facilita: 'lineare' },
-    { t: F(7, 0.10), c: [0, 1.17, 0.10], az: -18, el: 3, d: 1.08, dv: 1.12 },
+    { t: F(7, 0.10), c: [VERT ? 0 : -0.045, 1.17, 0.10], az: -18, el: 3, d: 1.08, dv: 1.12 },
     { t: F(7, 0.95), az: 4, el: 3, d: 1.10, facilita: 'lineare' },
     { t: F(8, 0.14), c: [0, VERT ? 1.31 : 1.37, 0.07], az: 12, el: 4, d: 1.84, dv: 0.94 },
     { t: F(8, 0.96), az: -8, el: 4, d: 1.80, facilita: 'lineare' },
@@ -196,25 +199,26 @@
   /* ============================================================ schede */
   const conR = a => t => respira(v3(a), resp(t)), locG = a => ({ punto: v3(a), gruppo: grappolo }), locS = a => ({ punto: v3(a), gruppo: sezione });
   const capP = u => { const [c] = capN(u); return [c[0], c[1], 0.05]; }, cc = P.cuore;
-  const I_G = TP(5, 'globuli', 0.8) - 0.2, M_O = scegli(N_O, i => { const q = posO(i, T_OSS + 0.6); return q.ph - 0.045 + (q.entra ? 0 : 5); }), M_C = scegli(N_C, i => posC(i, T_CO2 + 0.6).ph - 0.09), M_G = scegli(N_GR, j => uGR(j, I_G) - uS(ARCO / 2 + (VERT ? 0.55 : 0.75)));
+  const I_G = TP(5, 'globuli', 0.8) - 0.2, M_O = scegli(N_O, i => { const q = posO(i, T_OSS + 0.6); return q.ph - 0.10 + (q.entra ? 0 : 5); }), M_C = scegli(N_C, i => posC(i, T_CO2 + 0.6).ph - 0.09), M_G = scegli(N_GR, j => uGR(j, I_G) - uS(ARCO / 2 + (VERT ? 0.55 : 0.75)));
   const SCHEDE = [
     { id: 'diaframma', titolo: 'Diaframma', sotto: 'si contrae e scende', punto: conR([0.075, 1.15, 0.17]), verso: { dx: 430, dy: 90 }, versoV: { dx: 210, dy: 300 }, inizio: TP(2, 'diaframma', 0.05) - 0.1, fine: T_X },
     { id: 'trachea', titolo: 'Trachea', punto: () => v3(pt(0.16)), verso: { dx: 330, dy: -60 }, versoV: { dx: 230, dy: -170 }, inizio: TP(3, 'trachea', 0.25) - 0.15, fine: TP(3, 'percorre', 0.6) - 0.3 },
     { id: 'bronchi', titolo: 'Bronchi', punto: conR(pt(0.52)), verso: { dx: -360, dy: -130 }, versoV: { dx: -190, dy: 260 }, inizio: TP(3, 'bronchi', 0.45) - 0.15, fine: TP(3, 'percorre', 0.6) + 0.5 },
     Object.assign({ id: 'alveoli', titolo: 'Alveoli', sotto: 'piccole sacche d’aria', verso: { dx: -430, dy: 60 }, versoV: { dx: -60, dy: 330 }, inizio: M_GR + 0.5, fine: F(5, -0.06) }, locG(PUNTO_ALV)),
-    Object.assign({ id: 'capillari', titolo: 'Capillari', sotto: 'vasi sottilissimi', verso: { dx: 430, dy: 40 }, versoV: { dx: 190, dy: -430 }, inizio: TP(4, 'capillari', 0.6) - 0.15, fine: F(5, -0.06) }, locG([1.02, 0.42, 0.45])),
+    Object.assign({ id: 'capillari', titolo: 'Capillari', sotto: 'vasi sottilissimi', verso: { dx: 430, dy: 40 }, versoV: { dx: 190, dy: -430 }, inizio: TP(4, 'capillari', 0.6) - 0.15, fine: F(5, -0.06) }, locG(PUNTO_CAP)),
     { id: 'ossigeno', titolo: 'Ossigeno', sotto: 'dall’alveolo al sangue', colore: '#6fdcff', gruppo: sezione, punto: t => v3(posO(M_O, t).p), fissa: [330, 690], fissaV: [300, 1190], inizio: T_OSS + 0.6, fine: F(6, -0.02) },
     { id: 'globuli', titolo: 'Globuli rossi', sotto: 'trasportano l’ossigeno', gruppo: sezione, punto: t => v3(capP(uGR(M_G, t))), fissa: [1600, 690], fissaV: [770, 1190], inizio: I_G, fine: F(6, VERT ? -0.25 : -0.02) },
-    { id: 'co2', titolo: 'Anidride carbonica', sotto: 'dal sangue all’alveolo', gruppo: sezione, punto: t => v3(posC(M_C, t).p), fissa: [330, 690], fissaV: [300, 1190], inizio: T_CO2 + 0.6, fine: T_CO2 + 0.6 + 7.2 },
+    { id: 'co2', titolo: 'Anidride carbonica', sotto: 'dal sangue all’alveolo', gruppo: sezione, punto: t => v3(posC(M_C, t).p), fissa: [330, 690], fissaV: [300, 1190], inizio: T_CO2 + 0.6, fine: Math.min(T_CO2 + 0.6 + 7.2, M_ESCI - 0.55) },
     { id: 'rilassa', titolo: 'Il diaframma si rilassa', sotto: 'risale e l’aria esce', punto: conR([0.075, 1.15, 0.17]), verso: { dx: 430, dy: 90 }, versoV: { dx: 130, dy: 300 }, inizio: T_RIL, fine: F(7, 0.95) },
+    { id: 'espirata', titolo: 'In giallo', sotto: 'l’anidride carbonica', punto: conR(pt(VERT ? 0.62 : 0.14)), verso: { dx: -360, dy: 20 }, versoV: { dx: -60, dy: 330 }, inizio: T_RIL + 1.0, fine: F(7, 0.95) },
     { id: 'muscoli', titolo: 'Muscoli', sotto: 'soprattutto il diaframma', punto: conR([-0.06, 1.13, 0.17]), verso: { dx: -470, dy: 150 }, versoV: { dx: -60, dy: 350 }, inizio: TP(8, 'muscoli', 0.35) - 0.15, fine: F(8, 0.99) },
     { id: 'polmoni', titolo: 'Polmoni', punto: conR([-0.08, 1.24, 0.12]), verso: { dx: -430, dy: -40 }, versoV: { dx: -250, dy: 30 }, inizio: TP(8, 'polmoni', 0.5) - 0.15, fine: F(8, 0.99) },
     { id: 'cuore', titolo: 'Cuore', punto: t => v3([cc[0] + 0.03, cc[1] - 0.013 * resp(t), cc[2] + 0.03]), verso: { dx: 430, dy: 50 }, versoV: { dx: 270, dy: 110 }, inizio: TP(8, 'cuore', 0.65) - 0.15, fine: F(8, 0.99) },
     { id: 'cervello', titolo: 'Cervello', sotto: 'regola il ritmo', punto: v3([0.0, 1.486, 0.062]), verso: { dx: 400, dy: 10 }, versoV: { dx: 290, dy: 30 }, inizio: TP(8, 'cervello', 0.8) - 0.15, fine: F(8, 0.99) }
   ];
   const T_FINE = F(10, 0.62);
-  const SCENE = [{ nome: 'Ogni respiro', inizio: 0 }, { nome: 'Il diaframma scende, l’aria entra', inizio: F(2, -0.03) }, { nome: 'Dalla trachea ai bronchi', inizio: T_X },
-    { nome: 'Gli alveoli', inizio: F(4, -0.04) }, { nome: 'L’ossigeno passa nel sangue', inizio: F(5) }, { nome: 'L’anidride carbonica esce', inizio: F(6, -0.02) },
+  const SCENE = [{ nome: 'Ogni respiro', inizio: 0 }, { nome: 'Il diaframma scende, l’aria entra', inizio: F(2, -0.03) }, { nome: 'Ogni respiro', inizio: T_X }, { nome: 'Dalla trachea ai bronchi', inizio: F(3, -0.02) },
+    { nome: 'Gli alveoli', inizio: F(4, -0.04) }, { nome: 'L’ossigeno passa nel sangue', inizio: F(5) }, { nome: 'Il viaggio dell’anidride carbonica', inizio: F(6, -0.02) },
     { nome: 'L’espirazione', inizio: F(7, -0.15) }, { nome: 'Un lavoro di squadra', inizio: F(8, -0.03) }, { nome: 'Quando chiamare il 112', inizio: F(9, -0.02) }, { nome: 'Ogni respiro conta', inizio: F(10, -0.02) }];
 
   /* ============================================================ un fotogramma */
@@ -222,11 +226,11 @@
     const R = resp(t); uResp.value = R; const d = K.telecamera(CAM, t);
     const dn = d / (VERT ? 1.15 : 1), macro = 1 - ss(0.045, 0.17, dn);        // 1 quando si è fra gli alveoli
     const torace = ss(F(1, 0.75), F(2, 0.05), t) * (1 - ss(F(7, 0.95), F(8, 0.1), t)), lon = 1 - macro;
-    const fuori = 1 - ss(F(3, 0.1), F(3, 0.36), t) * (1 - ss(M_ESCI + 0.3, F(7, 0.05), t));
+    const fuori = 1 - ss(F(3, 0.1), F(3, 0.36), t) * (1 - ss(F(7, -0.01), F(7, 0.10), t));
     aPelle.value = clamp(mix(1, 0.42, torace) * fuori); PARTI.pelle.visible = aPelle.value > 0.01;
     opacita('costole', clamp(mix(0.72, 0.30, torace) * fuori * ss(0.3, 0.8, dn))); opacita('colonna', clamp(mix(0.85, 0.5, torace) * lon));
     for (const n of LOBI) opacita(n, clamp(mix(0.16, mix(0.9, 0.85, torace), fuori) * lon)); opacita('trachea', lon * (fuori < 1 ? mix(0.38, 1, fuori) : mix(0.9, 0.55, torace))); opacita('laringe', lon * 0.9);
-    opacita('diaframma', lon * mix(0.55, 1, Math.max(fuori, 0.3))); accDia.value = Math.max(fin(t, F(2, 0), T_X, 0.5, 0.5) * (0.35 + 0.65 * clamp(verso(t) * 14)), 0.5 * fin(t, F(7, 0.1), F(7, 0.95)), fin(t, TP(8, 'muscoli', 0.35), F(8, 1)));
+    opacita('diaframma', lon); accDia.value = Math.max(fin(t, F(2, 0), T_X, 0.5, 0.5) * (0.35 + 0.65 * clamp(verso(t) * 14)), 0.5 * fin(t, F(7, 0.1), F(7, 0.95)), fin(t, TP(8, 'muscoli', 0.35), F(8, 1)));
     accPol.value = fin(t, TP(8, 'polmoni', 0.5), F(8, 1)) * 0.9; accCuo.value = fin(t, TP(8, 'cuore', 0.65), F(8, 1)); accCer.value = fin(t, TP(8, 'cervello', 0.8), F(8, 1));
     const vC = lon * mix(1, 0.34, torace * (1 - 0)) * mix(0.25, 1, fuori); for (const n of CUORE) opacita(n, clamp(vC));
     const ph = (t * 72 / 60) % 1, batt = 0.045 * Math.exp(-Math.pow((ph - 0.3) / 0.1, 2)); for (const n of CUORE) { const m = PARTI[n]; if (m) { m.scale.setScalar(1 - batt); m.position.copy(v3(cc)).multiplyScalar(batt); } }
@@ -238,9 +242,9 @@
     fDia.forEach((f, i) => { const p = respira(PD[i].clone(), R), giu = t < F(4); if (giu) f(p, GIU, 0.050, v2); else f(p.add(_v.set(0, -0.055, 0)), SU, 0.050, v7); });
     fLat.forEach((f, i) => f(respira(PL[i].clone(), R), i ? DX : SX, 0.035, vl));
     // dentro: grappolo, poi alveolo aperto
-    const esce = t > M_ESCI ? ss(0.018, 0.034, dn) : 0, vS = ss(M_SEZ + 0.35, M_SEZ + 1.0, t) * (1 - esce) * (t < F(7) ? 1 : 0), vG = (1 - ss(0.07, 0.20, dn)) * Math.max(1 - ss(M_SEZ + 0.4, M_SEZ + 1.05, t), esce);
-    grappolo.visible = vG > 0.01; if (grappolo.visible) { grappolo.scale.setScalar(UG * (0.94 + 0.08 * R)); matAlv.opacity = 0.95 * vG; matBro.opacity = matCap.opacity = vG; matVasi.forEach(m => { m.opacity = vG; }); }
-    sezione.visible = vS > 0.01; if (sezione.visible) { SEZ.forEach(m => { m.opacity = vS; m.depthWrite = vS > 0.6; }); matGR.opacity = vS; O2.m.concat(CO2.m).forEach(m => { m.opacity = vS; }); aggiornaGR(t); aggiornaMolecole(t, R); }
+    const esce = ss(M_ESCI - 0.30, M_ESCI + 0.25, t), vS = ss(M_SEZ + 0.35, M_SEZ + 1.0, t) * (1 - esce) * (t < F(7) ? 1 : 0), vG = (1 - ss(0.07, 0.20, dn)) * Math.max(1 - ss(M_SEZ + 0.4, M_SEZ + 1.05, t), esce);
+    grappolo.visible = vG > 0.01; if (grappolo.visible) { grappolo.scale.setScalar(UG * (0.94 + 0.08 * R)); matAlv.opacity = 0.95 * vG; [matBro, matCap, ...matVasi].forEach(m => { m.opacity = vG; m.depthWrite = vG > 0.97; }); }
+    sezione.visible = vS > 0.01; if (sezione.visible) { SEZ.forEach(m => { m.opacity = vS; m.depthWrite = vS > 0.6; }); [matGR, ...O2.m, ...CO2.m].forEach(m => { m.opacity = vS; m.depthWrite = vS > 0.6; }); aggiornaGR(t); aggiornaMolecole(t, R); }
     K.azione(s2, t, { inizio: TP(9, 'chiama', 0.45) - 0.3, fine: F(10, 0.02), simbolo: 'tel', titolo: 'Chiama subito il 112', righe: ['e segui le indicazioni', 'dell’operatore'] });
     K.chiusura(s2, t, T_FINE, { frase: 'Ogni respiro conta' });
   }
@@ -253,5 +257,6 @@
   K.avvia(SCENE, aggiorna, SCHEDE, t => { const v = verso(t), E = [];
     if (inVista('diaframma', t) && v < -0.004) E.push({ tipo: 'respiro', dettagli: '«si contrae e scende» mentre il diaframma risale' });
     if (inVista('rilassa', t) && v > 0.004) E.push({ tipo: 'respiro', dettagli: '«risale» mentre il diaframma scende' });
-    if (SCENE[1].inizio < t && t < SCENE[2].inizio && t > T_CONTRAE && v < -0.004) E.push({ tipo: 'respiro', dettagli: 'titolo «scende» mentre il diaframma risale' }); return E; });
+    if (SCENE[1].inizio < t && t < SCENE[2].inizio && t > T_CONTRAE && v < -0.004) E.push({ tipo: 'respiro', dettagli: 'titolo «scende» mentre il diaframma risale' }); if (SCENE.find(s => s.nome === 'L’espirazione').inizio < t && t < F(8, -0.03) && v > 0.004) E.push({ tipo: 'respiro', dettagli: 'titolo «L’espirazione» mentre si inspira' });
+    if (giallo.visible && v > 0.004) E.push({ tipo: 'respiro', dettagli: 'anidride carbonica che va verso l’interno' }); return E; });
 })();

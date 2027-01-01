@@ -1,0 +1,49 @@
+/* flussi.js — sangue che scorre, condiviso dalle puntate su circolazione, pressione e coaguli (dalla 4 in poi).
+   FLUSSI.fase([[t, ritmo], …])  fase continua quando il ritmo cambia nel tempo (battito, velocità del flusso)
+   FLUSSI.circolo(K)             particelle lungo le arterie vere (dal cuore) e le vene vere (verso il cuore)
+   FLUSSI.vaso(K, gruppo, o)     tratto di vaso aperto a metà, con globuli, calibro variabile e liquido che esce
+   Tutto dipende solo da t. Alessandro Cuollo, 1/1/2027. */
+window.FLUSSI = (function () {
+  'use strict';
+  /* integrale di un ritmo lineare a tratti: la fase non salta quando il ritmo cambia */
+  function fase(P) { return t => { let s = 0; if (t <= P[0][0]) return P[0][1] * (t - P[0][0]);
+      for (let i = 0; i < P.length; i++) { const [a, x] = P[i], n = P[i + 1]; if (!n || t <= n[0]) { const y = n ? x + (n[1] - x) * (t - a) / (n[0] - a) : x; return s + (x + y) / 2 * (t - a); } s += (x + n[1]) / 2 * (n[0] - a); } return s; }; }
+  const ZONE = { testa_dx: 'testa', testa_sx: 'testa', braccio_dx: 'braccia', braccio_sx: 'braccia', gamba_dx: 'gambe', gamba_sx: 'gambe', pancia: 'pancia', bacino_dx: 'gambe', bacino_sx: 'gambe' };
+  function circolo(K, o = {}) {
+    const { THREE, A, v3, clamp, mix, hash, dentro } = K, PASSO = o.passo || 0.022, r0 = o.raggio || 0.0042;
+    const VIE = A.percorsi.filter(p => p.tipo === 'arterie' || p.tipo === 'vene').map(p => ({ tipo: p.tipo, zona: ZONE[p.nome], lung: p.lung, n: Math.round(p.lung / PASSO), punti: p.punti.map(v3) }));
+    const crea = (tipo, col, em) => { const n = VIE.filter(v => v.tipo === tipo).reduce((s, v) => s + v.n, 0), m = new THREE.MeshStandardMaterial({ color: col, emissive: em, emissiveIntensity: 0.55, transparent: true, depthWrite: false });
+      const im = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), m, n); im.frustumCulled = false; im.renderOrder = 7; dentro.add(im); return { im, m }; };
+    const AR = crea('arterie', 0xff5a4a, 0xd02018), VE = crea('vene', 0x7fa4ff, 0x2450d0), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _v = new THREE.Vector3();
+    /* f: spazio percorso in metri; pesi 0-1 per zona: quante particelle si vedono; coda: fino a dove arrivano (0-1 del percorso) */
+    return { aggiorna(f, pesi, vis = 1, dim = 1) {
+      for (const [tipo, G] of [['arterie', AR], ['vene', VE]]) { G.im.visible = vis > 0.01; G.m.opacity = 0.95 * vis; if (!G.im.visible) continue; let k = 0;
+        VIE.forEach((v, b) => { if (v.tipo !== tipo) return; const w = pesi[v.zona] == null ? 1 : pesi[v.zona], m = v.punti.length - 1;
+          for (let i = 0; i < v.n; i++) { const c = b * 131 + i, uu = (((i + 0.7 * hash(c * 1.7)) / v.n + f / v.lung) % 1 + 1) % 1, u = tipo === 'vene' ? 1 - uu : uu, x = u * m, j = Math.min(m - 1, Math.floor(x)), vivo = clamp((w - hash(c * 3.3)) / 0.06 + 0.5);
+            _v.copy(v.punti[j]).lerp(v.punti[j + 1], x - j); _s.setScalar(Math.max(1e-7, r0 * dim * vivo * clamp(uu / 0.05) * clamp((1 - uu) / 0.05) * (tipo === 'vene' ? 0.9 : mix(1, 0.72, u)))); _m.compose(_v, _q, _s); G.im.setMatrixAt(k++, _m); } });
+        G.im.instanceMatrix.needsUpdate = true; } } };
+  }
+  /* tratto di vaso lungo l'asse x, aperto verso chi guarda; unità: raggio interno normale = 1 */
+  function vaso(K, gruppo, o = {}) {
+    const { THREE, std, clamp, hash } = K, L = o.lungo || 1.9, N = o.globuli || 46, NG = o.gocce || 26, sm = 0.15, NT = 36, NX = 24, h = (i, k) => hash(i * 7.13 + k * 3.71 + (o.seme || 0) * 11.9);
+    const g = new THREE.Group(); gruppo.add(g); const col = o.colori || {};
+    const mat = { int: std(col.int || 0xa83a3c, { roughness: 0.5 }), est: std(col.est || 0xd98a80, { roughness: 0.7 }), taglio: std(col.taglio || 0xf3c1b2, { roughness: 0.8 }), rossi: std(0xd8342c, { roughness: 0.4 }), goccia: std(0xffe9a8, { roughness: 0.25 }) };
+    for (const [k, e] of [['int', 0.10], ['est', 0.12], ['taglio', 0.20]]) { mat[k].emissive = mat[k].color.clone(); mat[k].emissiveIntensity = e; }
+    const mezzo = (r, m) => { const G = new THREE.CylinderGeometry(r, r, 2 * L, NT, NX, true, 0, Math.PI), me = new THREE.Mesh(G, m); G.rotateZ(Math.PI / 2); me.frustumCulled = false; me.renderOrder = 2; g.add(me); return me; };
+    const int = mezzo(1, mat.int), est = mezzo(1 + sm, mat.est); for (const me of [int, est]) { const p = me.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i), z = p.getZ(i); p.setXYZ(i, p.getX(i), z, -Math.abs(y)); } me.geometry.computeVertexNormals(); }
+    const bordi = [1, -1].map(s => { const me = new THREE.Mesh(new THREE.BoxGeometry(2 * L, sm, 0.02), mat.taglio); me.position.y = s * (1 + sm / 2); me.renderOrder = 3; g.add(me); return me; });
+    const arco = [-1, 1].map(s => { const me = new THREE.Mesh(new THREE.RingGeometry(1, 1 + sm, 48, 1, 0, Math.PI), mat.taglio); me.rotation.set(Math.PI / 2, 0, 0); me.rotation.order = 'YXZ'; me.rotation.y = Math.PI / 2; me.position.x = s * L; me.renderOrder = 3; g.add(me); return me; });
+    { const p = arco.map(a => a.geometry.attributes.position); arco.forEach((a, k) => { a.rotation.set(0, 0, 0); for (let i = 0; i < p[k].count; i++) { const c = p[k].getX(i), s = p[k].getY(i); p[k].setXYZ(i, 0, c, -s); } a.geometry.computeVertexNormals(); }); }
+    const disco = new THREE.SphereGeometry(1, 24, 14); { const p = disco.attributes.position; for (let i = 0; i < p.count; i++) { const r = Math.hypot(p.getX(i), p.getZ(i)); p.setY(i, p.getY(i) * (0.24 + 0.34 * r * r)); } disco.computeVertexNormals(); }
+    const R = new THREE.InstancedMesh(disco, mat.rossi, N), D = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 9), mat.goccia, NG); for (const x of [R, D]) { x.frustumCulled = false; x.renderOrder = 5; g.add(x); }
+    const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _v = new THREE.Vector3(), LC = L + 0.35;
+    /* f: spazio percorso dal sangue; cal: calibro (1 = normale); pieno: quota di globuli; esce: quota di liquido che passa la parete */
+    return { g, mat, L, aggiorna({ t, f, cal = 1, pieno = 1, esce = 0, vis = 1 }) {
+      g.visible = vis > 0.01; if (!g.visible) return; for (const m of Object.values(mat)) { m.opacity = vis; m.depthWrite = vis > 0.6; }
+      int.scale.set(1, cal, cal); est.scale.set(1, (cal + sm) / (1 + sm), (cal + sm) / (1 + sm)); bordi.forEach((b, i) => { b.position.y = (i ? -1 : 1) * (cal + sm / 2); }); arco.forEach(a => a.scale.set(1, (cal + sm / 2) / (1 + sm / 2), (cal + sm / 2) / (1 + sm / 2)));
+      for (let i = 0; i < N; i++) { const x = ((h(i, 1) * 2 * LC + f * (0.85 + 0.3 * h(i, 2))) % (2 * LC) + 2 * LC) % (2 * LC) - LC, r = 0.72 * Math.sqrt(h(i, 3)) * cal, a = Math.PI * h(i, 4), q = clamp((pieno - h(i, 6)) / 0.08 + 0.5) * clamp((LC - Math.abs(x)) / 0.3);
+        _e.set(1.1 + t * 0.5 + i, i, 0.4 * Math.sin(t + i)); _q.setFromEuler(_e); _s.setScalar(Math.max(1e-6, 0.23 * q)); _v.set(x, r * Math.cos(a), -r * Math.sin(a) - 0.1); _m.compose(_v, _q, _s); R.setMatrixAt(i, _m); } R.instanceMatrix.needsUpdate = true;
+      for (let i = 0; i < NG; i++) { const ph = (t / (2.6 + h(i, 11)) + h(i, 12)) % 1, s = i % 2 ? -1 : 1, x = (h(i, 13) * 2 - 1) * (L - 0.25), y = s * (cal * 0.75 + ph * (0.35 + sm + 0.55)), q = clamp((esce - h(i, 14) * 0.9) / 0.1) * clamp(ph / 0.15) * clamp((1 - ph) / 0.3); _q.identity(); _s.setScalar(Math.max(1e-6, 0.085 * q)); _v.set(x + 0.1 * Math.sin(5 * ph + i), y, 0.08); _m.compose(_v, _q, _s); D.setMatrixAt(i, _m); } D.instanceMatrix.needsUpdate = true; } };
+  }
+  return { fase, circolo, vaso };
+})();

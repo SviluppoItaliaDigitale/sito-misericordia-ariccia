@@ -16,6 +16,7 @@
   function bronco() {
     const g = new THREE.Group(); macro.add(g); g.rotation.set(0.16, 0.62, 0, 'YXZ');
     const mat = { est: std(0xe9c9b8, { roughness: 0.7 }), mus: std(0xb3403a, { roughness: 0.55 }), par: std(0xf09a93, { roughness: 0.5 }), lume: std(0xc9605c, { roughness: 0.55 }), muco: std(0xe3dc8e, { roughness: 0.25 }), aria: new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x49c8ff, emissiveIntensity: 0.8, transparent: true }) };
+    for (const [k, e] of [['est', 0.14], ['par', 0.14], ['lume', 0.06], ['muco', 0.28]]) { mat[k].emissive = mat[k].color.clone(); mat[k].emissiveIntensity = e; }
     const nuova = n => { const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(new Float32Array((SEG + 1) * n * 3), 3)); const idx = []; for (let i = 0; i < n - 1; i++) for (let j = 0; j < SEG; j++) { const k = i * (SEG + 1) + j; idx.push(k, k + 1, k + SEG + 1, k + 1, k + SEG + 2, k + SEG + 1); } G.setIndex(idx); return G; };
     // superfici: [materiale, numero di anelli]; ogni anello è (raggio(θ), z)
     const sup = { est: [mat.est, 2], musF: [mat.est, 2], mus: [mat.mus, 2], parF: [mat.mus, 2], par: [mat.par, 2], boc: [mat.par, 2], lume: [mat.lume, 14] }, M = {};
@@ -90,9 +91,9 @@
     const lon = ss(0.05, 0.18, dn), tor = 1 - ss(0.9, 1.9, dn), vicino = 1 - ss(0.3, 0.8, dn);
     T.aspetto(t, { tor, fuori: 1 - vicino, lon, bpm: 76 }); T.acc.bro.value = fin(t, F(1, 0.5), F(2, 0.4), 0.6, 0.5) * 0.8 + fin(t, F(5, 0.1), F(6, -0.05), 0.5, 0.4) * 0.6;
     T.aria(R, lon * (1 - 0.5 * ss(1.3, 2, dn)), clamp(d * 0.0042, 0.0006, 0.0034), t > F(5) && t < F(6) ? 0.16 : 0.33);
-    const vM = 1 - ss(0.07, 0.20, dn), due = ss(F(4, 0.02), F(4, 0.24), t) * (1 - ss(E1, F(5, 0.1), t));
+    const vM = 1 - ss(0.10, 0.22, dn), due = t < F(5, 0.5) ? ss(F(4, 0.02), F(4, 0.24), t) : 0;
     macro.visible = vM > 0.01; const sx = VERT ? 1.12 : XM * 1.1;
-    MAL.g.position.x = sx * due; SANO.g.position.x = -sx * due; MAL.aggiorna({ m: mK(t), gon: gK(t), mu: uK(t), R, vis: vM, t }); SANO.aggiorna({ m: 0, gon: 0, mu: 0, R, vis: vM * ss(0.78, 1, due), t });
+    MAL.g.position.x = sx * due; SANO.g.position.x = -sx * due; MAL.aggiorna({ m: mK(t), gon: gK(t), mu: uK(t), R, vis: vM, t }); SANO.aggiorna({ m: 0, gon: 0, mu: 0, R, vis: due > 0.35 ? vM : 0, t }); SANO.g.scale.setScalar(Math.max(0.01, ss(0.35, 1, due)));
     segni(s2, t);
     const A7 = { zona: VERT ? {} : { y: 260, h: 400 }, inizio: F(7, 0.14), fine: F(8, -0.01), numero: '1', titolo: 'Il suo inalatore', righe: ['come gli è stato indicato,', 'con il distanziatore se c’è'] }; K.azione(s2, t, A7);
     const vS = fin(t, F(7, 0.14), F(8, -0.01), 0.45, 0.35); seduta(s2, VERT ? 800 : 1660, VERT ? 1000 : 390, VERT ? 0.82 : 0.86, vS);

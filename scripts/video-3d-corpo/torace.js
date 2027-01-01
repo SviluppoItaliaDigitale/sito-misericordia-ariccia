@@ -39,17 +39,17 @@ window.TORACE = (function () {
     parte('arterie', prepara(std(0xd32f2f), {})); parte('vene', prepara(std(0x4f7fe8), {})); parte('arterie_polm', prepara(std(0x4f7fe8), { vertice: V })); parte('vene_polm', prepara(std(0xd32f2f), { vertice: V }));
     const VASI = ['arterie', 'vene', 'arterie_polm', 'vene_polm'], cc = v3(P.cuore);
     /* opacità dell'insieme: tor 0 = figura intera, 1 = dettaglio del torace; fuori 0 = solo bronchi e profili; lon 0 = nascosto */
-    function aspetto(t, { tor = 0, fuori = 1, lon = 1, coste = 1, bpm = 72 }) {
+    function aspetto(t, { tor = 0, fuori = 1, lon = 1, coste = 1, bpm = 72, fase = null, forza = 1 }) {
       aPelle.value = clamp(mix(1, 0.42, tor) * fuori); PARTI.pelle.visible = aPelle.value > 0.01;
       opacita('costole', clamp(mix(0.72, 0.30, tor) * fuori * coste)); opacita('colonna', clamp(mix(0.85, 0.5, tor) * lon));
       for (const n of LOBI) opacita(n, clamp(mix(0.16, mix(0.9, 0.85, tor), fuori) * lon));
-      opacita('trachea', lon * (fuori < 1 ? mix(0.38, 1, fuori) : mix(0.9, 0.55, tor))); opacita('laringe', lon * 0.9); opacita('diaframma', lon * mix(0.55, 1, Math.max(fuori, 0.3)));
+      opacita('trachea', lon * (fuori < 1 ? mix(0.38, 1, fuori) : mix(0.9, 0.55, tor))); opacita('laringe', lon * 0.9); opacita('diaframma', lon);
       for (const n of CUORE) opacita(n, clamp(lon * mix(1, 0.34, tor) * mix(0.25, 1, fuori)));
-      const ph = (t * bpm / 60) % 1, batt = 0.045 * Math.exp(-Math.pow((ph - 0.3) / 0.1, 2)); for (const n of CUORE) { const m = PARTI[n]; m.scale.setScalar(1 - batt); m.position.copy(cc).multiplyScalar(batt); }
+      const ph = (fase == null ? t * bpm / 60 : fase) % 1, batt = 0.045 * forza * Math.exp(-Math.pow((ph - 0.3) / 0.1, 2)); for (const n of CUORE) { const m = PARTI[n]; m.scale.setScalar(1 - batt); m.position.copy(cc).multiplyScalar(batt); }
       opacita('cervello', lon * mix(1, 0.5, tor) * fuori); for (const n of VASI) opacita(n, clamp(lon * mix(0.55, 0, tor) * fuori));
     }
     /* aria nei bronchi veri */
-    const RAMI = A.bronchi.map(b => ({ lato: b.lato, nome: b.nome, lung: b.lung + 0.046, punti: [[0, 1.442, 0.107], [0, 1.430, 0.107], [0, 1.418, 0.107], [0, 1.407, 0.106]].concat(b.punti).map(v3), raggio: [0.005, 0.005, 0.005, 0.006].concat(b.raggio) })), PER = 26;
+    const RAMI = A.bronchi.map(b => ({ lato: b.lato, nome: b.nome, lung: b.lung + 0.030, punti: [[0, 1.426, 0.107], [0, 1.422, 0.107], [0, 1.416, 0.107], [0, 1.407, 0.106]].concat(b.punti).map(v3), raggio: [0.005, 0.005, 0.005, 0.006].concat(b.raggio) })), PER = 26;
     const matAria = new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x49c8ff, emissiveIntensity: 0.9, transparent: true, depthWrite: false });
     const im = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 9), matAria, RAMI.length * PER); im.frustumCulled = false; im.renderOrder = 7; dentro.add(im);
     const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _v = new THREE.Vector3();
