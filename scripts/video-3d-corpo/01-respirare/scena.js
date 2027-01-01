@@ -160,10 +160,10 @@
   function molecole(n, colori, raggi, posti) { const m = colori.map(c => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.35, roughness: 0.35, transparent: true }));
     const im = colori.map((c, k) => { const x = new THREE.InstancedMesh(new THREE.SphereGeometry(raggi[k], 16, 12), m[k], n * posti[k].length); x.frustumCulled = false; x.renderOrder = 8; sezione.add(x); return x; }), ff = im.map(x => K.sfuma(x));
     return { m, metti(i, p, ang, al, dir) { const D = dir || [Math.cos(ang), Math.sin(ang), 0]; im.forEach((x, k) => posti[k].forEach((d, j) => { _v.set(p[0] + d * D[0], p[1] + d * D[1], p[2] + d * D[2]); _m.compose(_v, _q.identity(), _s.setScalar(1)); ff[k](i * posti[k].length + j, al); x.setMatrixAt(i * posti[k].length + j, _m); })); }, fine() { ff.forEach(f => f.fine()); im.forEach(x => { x.instanceMatrix.needsUpdate = true; }); } }; }
-  const N_O = 92, N_C = 76, O2 = molecole(N_O, [0x6fdcff], [0.046], [[-0.036, 0.036]]), CO2 = molecole(N_C, [0xFCEB0C, 0xb9a200], [0.040, 0.046], [[-0.062, 0.062], [0]]);
+  const N_O = 92, N_C = 34, O2 = molecole(N_O, [0x6fdcff], [0.046], [[-0.036, 0.036]]), CO2 = molecole(N_C, [0xFCEB0C, 0xb9a200], [0.040, 0.046], [[-0.062, 0.062], [0]]);
   const inArco = h => mix(uS(ARCO / 2 - 0.85), uS(ARCO / 2 + 0.85), h);                          // tratto del capillare a contatto con l'alveolo
   const T_OSS = TP(5, 'ossigeno', 0.1) - 0.3, T_CO2 = TP(6, 'anidride', 0.05) - 0.4;
-  const T_O = 18, K0 = 6.4 / T_O, T_C = 18;
+  const T_O = 18, K0 = 6.4 / T_O, T_PASSA = 15.4, T_C = T_PASSA + 5.4, NATA = T_CO2 - 13.2;   // anidride carbonica: T_PASSA secondi nel sangue, poi attraversa la parete
   /* ogni molecola ha il suo posto sul globulo, appoggiata sulla faccia che si vede: niente sfere che affondano (giro 6).
      Calcolato una volta per tutto il video, in ordine di arrivo: il globulo più vicino, preferendo chi ne ha meno */
   const POSTI_GR = [[-0.44, -0.30], [0.44, 0.30], [0.44, -0.30], [-0.44, 0.30], [0, 0.76], [0, -0.76]], ALT = 0.55, SALITE = new Map();
@@ -171,25 +171,29 @@
     ev.sort((a, b) => a.tA - b.tA); const carico = new Map(), passo = 1 / N_GR;
     for (const e of ev) { let m = [9, 0, '']; for (let j = 0; j < N_GR; j++) { const x = ((uGR(j, e.tA) % 1) + 1) % 1, k = j + ':' + Math.round(j / N_GR + VEL * e.tA - x), c = carico.get(k) || 0, costo = Math.abs(x - e.u1) / passo + 0.45 * c; if (c < POSTI_GR.length && costo < m[0]) m = [costo, j, k]; }
       if (m[0] > 3) continue; const c = carico.get(m[2]) || 0; carico.set(m[2], c + 1); SALITE.set(e.i + ':' + e.g, { j: m[1], posto: POSTI_GR[c] }); } window.__carico = carico; }
+  const DAVANTI = 0.11;   // sul taglio la parete è piena: chi la attraversa passa davanti, mai dentro (giro 7)
   const _w = new THREE.Vector3(), _w2 = new THREE.Vector3();
   const posO = (i, t) => { const h0 = t / T_O + hash(i * 2.3), ph = h0 % 1, giro = Math.floor(h0), h = hash(i * 7.7 + giro * 3.1), u1 = inArco(h), [c] = capN(u1), x0 = (hash(i * 3.9 + giro) - 0.5) * 0.24, tr = t - ph * T_O, l = Math.hypot(...c);
     const a = ss(0, 0.52 * K0, ph), ax = ss(0.36, 1, a), b = ss(0.50 * K0, 0.66 * K0, ph), mx = c[0] / l * 0.93, my = c[1] / l * 0.93;
-    let p = [mix(x0, mx, ax) + 0.03 * Math.sin(t * 2 + i) * (1 - b), mix(1.75, my, a) + 0.05 * Math.cos(t * 1.7 + i) * (1 - b), -0.06 - 0.12 * hash(i * 1.1) * (1 - a)];   // nel condotto scende dritta, poi si allarga: mai contro la parete
+    let p = [mix(x0, mx, ax) + 0.03 * Math.sin(t * 2 + i) * (1 - b), mix(1.75, my, a) + 0.05 * Math.cos(t * 1.7 + i) * (1 - b), mix(-0.06 - 0.12 * hash(i * 1.1) * (1 - a), DAVANTI, ss(0.72, 0.97, a))];   // nel condotto scende dritta, poi si allarga: mai contro la parete
     const sal = SALITE.get(i + ':' + giro), ang = h * 6 + t * 0.6; let dir = [Math.cos(ang), Math.sin(ang), 0];
     if (b > 0 && sal) { const M = poseGR(sal.j, t), [sx, sz] = sal.posto; _w.set(sx, ALT, sz).applyMatrix4(M); _w2.set(sx + 1, ALT, sz).applyMatrix4(M).sub(_w).normalize();
-      p = [mix(p[0], _w.x, b), mix(p[1], _w.y, b), mix(p[2], _w.z, b) + 0.10 * Math.sin(Math.PI * b)]; dir = [mix(dir[0], _w2.x, b), mix(dir[1], _w2.y, b), _w2.z * b]; const l2 = Math.hypot(...dir) || 1; dir = dir.map(q => q / l2); }
-    return { p, ph, h, dir, entra: !!sal }; };
-  const posC = (i, t) => { const h0 = t / T_C + hash(i * 4.3), ph = h0 % 1, giro = Math.floor(h0), h = hash(i * 6.1 + giro * 2.7), uA = inArco(h * 0.8), u0 = Math.max(0.002, uA - VEL * T_C * 0.70), [c] = capN(mix(u0, uA, clamp(ph / 0.70))), [k] = capN(uA), r = Math.hypot(...k);
-    const b = ss(0.70, 0.7556, ph), s = ss(0.75, 0.944, ph), sx = ss(0, 0.60, s), x1 = (hash(i * 9.1 + giro) - 0.5) * 0.24, yF = t - ph * T_C + 0.861 * T_C > T_ELIM ? 1.85 : 0.35;
-    return { ph, h, nasce: t - ph * T_C, p: [mix(mix(c[0], k[0] / r * 0.86, b), x1, sx) + 0.03 * Math.sin(t * 1.9 + i) * b, mix(mix(c[1], k[1] / r * 0.86, b), yF, s), mix(0.16, -0.10 - 0.08 * hash(i), b)] }; };
+      p = [mix(p[0], _w.x, b), mix(p[1], _w.y, b), mix(p[2], _w.z, b) + 0.10 * Math.sin(Math.PI * b)]; dir = [mix(dir[0], _w2.x, b), mix(dir[1], _w2.y, b), _w2.z * b]; const l2 = Math.hypot(...dir) || 1; dir = dir.map(q => q / l2); const r = Math.hypot(p[0], p[1]); p[2] = mix(p[2], Math.max(p[2], 0.07), 1 - ss(1.17, 1.24, r)); }
+    const uG = sal ? uGR(sal.j, t) : 0, al = !sal ? 0 : b < 0.5 ? 1 : uG < uS(0) ? 0 : clamp((1 - uG) / 0.03);   // quando il globulo esce a destra la molecola esce con lui: non rientra a sinistra (giro 7)
+    return { p, ph, h, dir, entra: !!sal, al }; };
+  /* anidride carbonica: istante, punto di passaggio e corsia scelti una volta perché nel sangue nessuna tocchi la vicina (giro 7) */
+  const SEMI = []; { const LP = VEL * T_C * LCAP; for (let i = 0; i < N_C; i++) { let b = [-1]; for (let k = 0; k < 260; k++) { const f0 = hash(i * 31.7 + k * 1.37), h = hash(i * 17.3 + k * 2.91), c = (hash(i * 7.9 + k * 4.13) - 0.5) * 0.28, s = inArco(h * 0.8) * LCAP + f0 * LP; let m = 9; for (const q of SEMI) for (const g of [-1, 0, 1]) m = Math.min(m, Math.hypot(s - q.s + g * LP, (c - q.c) * 1.0)); if (m > b[0]) b = [m, { f0, h, c, s }]; } SEMI.push(b[1]); } }
+  const posC = (i, t) => { const { f0, h, c: cor } = SEMI[i], h0 = t / T_C + f0, ph = h0 % 1, giro = Math.floor(h0), q = ph * T_C - T_PASSA, uA = inArco(h * 0.8), u = uA + VEL * Math.min(0, q), [c, n] = capN(Math.max(0.002, u)), [k] = capN(uA), r = Math.hypot(...k);
+    const b = ss(0, 1, q), s = ss(0.9, 4.4, q), sx = ss(0, 0.60, s), x1 = (hash(i * 9.1 + giro) - 0.5) * 0.24, yF = t - q + 2.9 > T_ELIM ? 1.85 : 0.35;
+    return { ph, q, h, al: clamp((u - 0.002) / 0.02), nasce: t - ph * T_C, p: [mix(mix(c[0] + n[0] * cor, k[0] / r * 0.86, b), x1, sx) + 0.03 * Math.sin(t * 1.9 + i) * b, mix(mix(c[1] + n[1] * cor, k[1] / r * 0.86, b), yF, s), mix(0.16, -0.10 - 0.08 * hash(i), ss(0.03, 0.35, s))] }; };
   /* controllo: nessuna molecola visibile tocca la parete del condotto (giro 6); raggio della coppia o della terna compreso */
-  const contro = t => { const E = []; const prova = (q, ing, nome) => { const [x, y, z] = q.p; if (y > yC && y < yC + 1.3 && Math.hypot(x, Math.min(0, z)) + ing > condR((y - yC) / 1.3)) E.push({ tipo: 'molecole', dettagli: nome + ' nella parete del condotto a y ' + y.toFixed(2) }); };
-    for (let i = 0; i < N_O; i++) { const q = posO(i, t); if (q.entra) prova(q, 0.085, 'ossigeno'); } for (let i = 0; i < N_C; i++) { const q = posC(i, t); if (q.nasce > T_CO2 - 10.4) prova(q, 0.105, 'anidride carbonica'); } return E; };
+  const contro = t => { const E = []; const prova = (q, ing, nome, ir = ing) => { const [x, y, z] = q.p; if (y > yC && y < yC + 1.3 && Math.hypot(x, Math.min(0, z)) + ing > condR((y - yC) / 1.3)) E.push({ tipo: 'molecole', dettagli: nome + ' nella parete del condotto a y ' + y.toFixed(2) }); const r = Math.hypot(x, y); if (y < 0.9 && r > RI - ir && r < RE + 0.045 + ir && z < 0.062) E.push({ tipo: 'molecole', dettagli: nome + ' tagliata dalla parete dell’alveolo, raggio ' + r.toFixed(2) + ' z ' + z.toFixed(2) }); };
+    for (let i = 0; i < N_O; i++) { const q = posO(i, t); if (q.entra && q.al > 0) { prova(q, 0.085, 'ossigeno', 0.046 + 0.036 * Math.abs(q.dir[0] * q.p[0] + q.dir[1] * q.p[1]) / Math.hypot(q.p[0], q.p[1])); if (q.p[0] < -2.2 && q.ph > 0.2) E.push({ tipo: 'molecole', dettagli: 'ossigeno sul sangue che arriva' }); } } for (let i = 0; i < N_C; i++) { const q = posC(i, t); if (q.nasce > NATA && q.al > 0) prova(q, 0.105, 'anidride carbonica'); } return E; };
   // la molecola (o il globulo) che all'istante t ha la fase più vicina a quella chiesta
   const scegli = (n, f) => { let b = [9, 0]; for (let i = 0; i < n; i++) { const d = Math.abs(f(i)); if (d < b[0]) b = [d, i]; } return b[1]; };
   function aggiornaMolecole(t, R) {
-    for (let i = 0; i < N_O; i++) { const { p, ph, dir, entra } = posO(i, t); O2.metti(i, p, 0, (entra ? 1 : 0) * clamp(ph / 0.02) * clamp((1 - ph) / 0.02), dir); } O2.fine();
-    for (let i = 0; i < N_C; i++) { const { p, ph, h, nasce } = posC(i, t); CO2.metti(i, p, h * 6 - t * 0.5, (nasce > T_CO2 - 10.4 ? 1 : 0) * clamp(ph / 0.02) * clamp((1 - ph) / 0.03)); }
+    for (let i = 0; i < N_O; i++) { const { p, ph, dir, al } = posO(i, t); O2.metti(i, p, 0, al * clamp(ph / 0.02) * clamp((1 - ph) / 0.02), dir); } O2.fine();
+    for (let i = 0; i < N_C; i++) { const { p, ph, h, nasce, al } = posC(i, t); CO2.metti(i, p, h * 6 - t * 0.5, (nasce > NATA ? al : 0) * clamp((1 - ph) / 0.03)); }
     CO2.fine();
   }
 
@@ -221,14 +225,14 @@
   /* ============================================================ schede */
   const conR = a => t => respira(v3(a), resp(t)), locG = a => ({ punto: v3(a), gruppo: grappolo }), locS = a => ({ punto: v3(a), gruppo: sezione });
   const capP = u => { const [c] = capN(u); return [c[0], c[1], 0.05]; }, cc = P.cuore;
-  const I_G = TP(5, 'globuli', 0.8) - 0.2, M_O = scegli(N_O, i => { const q = posO(i, T_OSS + 0.6); return q.ph - 0.10 + (q.entra ? 0 : 5); }), M_C = (() => { let b = [-9, 0]; for (let i = 0; i < N_C; i++) { const q = posC(i, T_CO2 + 0.6); if (q.ph < 0.58 || q.ph > 0.69 || q.nasce < T_CO2 - 10.4) continue; let m = 9; for (let k = 0; k <= 16; k++) { const t = T_CO2 + 0.6 + k * 0.24, a = posC(i, t).p; for (let j = 0; j < N_O; j++) { const o = posO(j, t); if (o.entra) m = Math.min(m, Math.hypot(a[0] - o.p[0], a[1] - o.p[1])); } } if (m > b[0]) b = [m, i]; } return b[1]; })(), M_G = scegli(N_GR, j => uGR(j, I_G) - uS(ARCO / 2 + (VERT ? 0.55 : 0.75)));
+  const I_G = TP(5, 'globuli', 0.8) - 0.2, M_O = scegli(N_O, i => { const q = posO(i, T_OSS + 0.6); return q.ph - 0.10 + (q.entra ? 0 : 5); }), M_C = (() => { let b = [-9, 0]; for (let i = 0; i < N_C; i++) { const q = posC(i, T_CO2 + 0.6); if (q.q < -2.6 || q.q > -0.1 || q.nasce < NATA) continue; let m = 9; for (let k = 0; k <= 16; k++) { const t = T_CO2 + 0.6 + k * 0.24, a = posC(i, t).p; for (let j = 0; j < N_O; j++) { const o = posO(j, t); if (o.entra) m = Math.min(m, Math.hypot(a[0] - o.p[0], a[1] - o.p[1])); } } if (m > b[0]) b = [m, i]; } return b[1]; })(), M_G = scegli(N_GR, j => uGR(j, I_G) - uS(ARCO / 2 + (VERT ? 0.55 : 0.75)));
   const SCHEDE = [
     { id: 'diaframma', titolo: 'Diaframma', sotto: 'si contrae e scende', punto: conR([0.075, 1.15, 0.17]), verso: { dx: 430, dy: 90 }, versoV: { dx: 210, dy: 300 }, inizio: TP(2, 'diaframma', 0.05) - 0.1, fine: T_X },
     { id: 'trachea', titolo: 'Trachea', punto: () => v3(pt(0.16)), verso: { dx: 330, dy: -60 }, versoV: { dx: 230, dy: -170 }, inizio: TP(3, 'trachea', 0.25) - 0.15, fine: TP(3, 'percorre', 0.6) - 0.3 },
     { id: 'bronchi', titolo: 'Bronchi', punto: conR(pt(0.52)), verso: { dx: -360, dy: -130 }, versoV: { dx: -190, dy: 260 }, inizio: TP(3, 'bronchi', 0.45) - 0.15, fine: TP(3, 'percorre', 0.6) + 0.5 },
     Object.assign({ id: 'alveoli', titolo: 'Alveoli', sotto: 'piccole sacche d’aria', verso: { dx: -430, dy: 60 }, versoV: { dx: -60, dy: 330 }, inizio: M_GR + 0.5, fine: F(5, -0.06) }, locG(PUNTO_ALV)),
     Object.assign({ id: 'capillari', titolo: 'Capillari', sotto: 'vasi sottilissimi', verso: { dx: 430, dy: 40 }, versoV: { dx: 190, dy: -430 }, inizio: TP(4, 'capillari', 0.6) - 0.15, fine: F(5, -0.06) }, locG(PUNTO_CAP)),
-    { id: 'ossigeno', titolo: 'Ossigeno', sotto: 'dall’alveolo al sangue', colore: '#6fdcff', gruppo: sezione, punto: t => v3(posO(M_O, t).p), fissa: [330, 690], fissaV: [300, 1190], inizio: T_OSS + 0.6, fine: I_G + 1.5 },
+    { id: 'ossigeno', titolo: 'Ossigeno', sotto: 'dall’alveolo al sangue', colore: '#6fdcff', gruppo: sezione, punto: t => v3(posO(M_O, t).p), fissa: [330, 690], fissaV: [300, 1190], inizio: T_OSS + 0.6, fine: I_G + 0.1 },
     { id: 'globuli', titolo: 'Globuli rossi', sotto: 'trasportano l’ossigeno', gruppo: sezione, punto: t => v3(capP(uGR(M_G, t))), fissa: [1600, 690], fissaV: [770, 1190], inizio: I_G, fine: F(6, VERT ? -0.25 : -0.02) },
     { id: 'co2', titolo: 'Anidride carbonica', sotto: 'dal sangue all’alveolo', gruppo: sezione, punto: t => v3(posC(M_C, t).p), fissa: [330, 690], fissaV: [300, 1190], inizio: T_CO2 + 0.6, fine: Math.min(T_CO2 + 0.6 + 3.9, M_ESCI - 0.55) },
     { id: 'rilassa', titolo: 'Il diaframma si rilassa', sotto: 'risale e l’aria esce', punto: conR([0.095, 1.15, 0.155]), verso: { dx: 410, dy: 90 }, versoV: { dx: 110, dy: 300 }, inizio: T_RIL, fine: F(7, 0.95) },

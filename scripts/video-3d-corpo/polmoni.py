@@ -4,11 +4,21 @@ diaframma, fuori da cuore, colonna e mediastino) e dando ogni punto al lobo del 
 import os
 import numpy as np
 from scipy import ndimage as ndi
+from scipy.sparse import coo_matrix
 from scipy.spatial import ConvexHull, Delaunay, cKDTree
 from skimage import measure
 from anatomia import leggi_obj, semplifica
 
 LOBI = {'lobo_dx_sup': 'FMA7333', 'lobo_dx_medio': 'FMA7383', 'lobo_dx_inf': 'FMA7337', 'lobo_sx_sup': 'FMA7370', 'lobo_sx_inf': 'FMA7371'}
+
+
+def liscia(v, f, giri):
+    """Toglie i gradini della griglia conservando il volume (Taubin): di taglio, nelle scissure, si vedevano come macchioline."""
+    e = np.unique(np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), 1), axis=0)
+    A = coo_matrix((np.ones(2 * len(e)), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(len(v),) * 2).tocsr(); g = np.maximum(np.asarray(A.sum(1)), 1)
+    for _ in range(giri):
+        for l in (0.6, -0.53): v = v + l * (A @ v / g - v)
+    return v
 
 
 def lobi(d, el, passo=0.003):
@@ -33,7 +43,9 @@ def lobi(d, el, passo=0.003):
     dentro &= lontano(cuore, 0.007) & lontano(colonna, 0.006)
     # il cuore è pieno e il mediastino sta in mezzo: fuori la fascia centrale e l'interno del cuore
     hc = Delaunay(cuore[ConvexHull(cuore).vertices]).find_simplex(G).reshape(X.shape) >= 0
-    dentro &= ~hc & (np.abs(X) > 0.016 + 0.006 * (Z < 0.06)) & ((Z < 0.185) | (np.abs(X) > 0.022))
+    # davanti al cuore resterebbe un foglio spesso quasi zero, con le due facce che si intrecciano: lì il polmone si ferma (incisura cardiaca)
+    ombra = ndi.binary_dilation(hc.any(2), iterations=2)[:, :, None] & (np.cumsum(hc.any((0, 1)))[None, None, :] > 0.55 * hc.any((0, 1)).sum())
+    dentro &= ~hc & ~(ombra & (X > 0)) & (np.abs(X) > 0.016 + 0.006 * (Z < 0.06)) & ((Z < 0.185) | (np.abs(X) > 0.022))
     nomi = list(rami); tutti = np.concatenate([rami[n] for n in nomi]); qual = np.concatenate([np.full(len(rami[n]), k) for k, n in enumerate(nomi)])
     dist, idx = cKDTree(tutti).query(G, k=12); voti = np.stack([(np.exp(-dist / 0.006) * (qual[idx] == k)).sum(1) + 1e-9 for k in range(5)], -1)
     lato_dx = G[:, 0] < 0
@@ -44,7 +56,7 @@ def lobi(d, el, passo=0.003):
     for k, n in enumerate(nomi):
         m = ndi.binary_opening(ok & (lob == k), iterations=1); lab, q = ndi.label(m)
         if q > 1: m = lab == 1 + np.argmax(ndi.sum(m, lab, range(1, q + 1)))
-        m = ndi.binary_fill_holes(m); v, f, _, _ = measure.marching_cubes(ndi.gaussian_filter(m.astype(float), 1.1), 0.56)
-        v = lo + v * passo; v, f = semplifica(v, f[:, ::-1].astype(np.int64), 0.30)
+        m = ndi.binary_fill_holes(m); v, f, _, _ = measure.marching_cubes(ndi.gaussian_filter(m.astype(float), 1.1), 0.56); v = liscia(v, f, 24)
+        v = lo + v * passo; v, f = semplifica(v, f[:, ::-1].astype(np.int64), 0.45)
         out[n] = (v, f); print(f'   {n}: {m.sum() * passo ** 3 * 1e6:.0f} ml, triangoli {len(f)}, x {v[:, 0].min():.3f}…{v[:, 0].max():.3f}, y {v[:, 1].min():.3f}…{v[:, 1].max():.3f}')
     return out
