@@ -70,7 +70,7 @@ MATERNO = dict(RESP, gruppi=dict(RESP['gruppi'], bacino=(['FMA16580'], [], 0.4))
 # crescita (38): femore, ghiandole e testicolo isolati; nessun corpo in scena
 CRESCITA = dict(RESP, gruppi=dict(RESP['gruppi'], femore=(['FMA24475'], [], 0.6), ipofisi=(['FMA13889'], [], 1), ipotalamo=(['FMA62008'], [], 1), testicolo=([], ['FJ3138'], 1)))
 PUNTATE = {
-    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI, '19': UDITO, '20': VISTA, '21': ADDOME, '22': RESP, '23': RESP, '24': RESP, '25': RIPARA, '26': MIDOLLO, '27': ADDOME, '28': RESP, '29': ORMONI, '30': CERVELLO, '31': SONNO, '32': CERVELLO, '33': CERVELLO, '34': DENTI, '35': DIGERENTE, '36': RIPRO, '37': MATERNO, '38': CRESCITA,
+    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI, '19': UDITO, '20': VISTA, '21': ADDOME, '22': RESP, '23': RESP, '24': RESP, '25': RIPARA, '26': MIDOLLO, '27': ADDOME, '28': RESP, '29': ORMONI, '30': CERVELLO, '31': SONNO, '32': CERVELLO, '33': CERVELLO, '34': DENTI, '35': DIGERENTE, '36': RIPRO, '37': MATERNO, '38': CRESCITA, '39': ADDOME,
     '01': {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)},
            'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs'], 'bronchi': True, 'lobi': True},
 }
