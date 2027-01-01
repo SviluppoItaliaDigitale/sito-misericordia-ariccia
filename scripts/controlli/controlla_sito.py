@@ -546,6 +546,15 @@ def revisione_in_attesa(giorni=30):
     return elenco, urgenti
 
 
+def giochi_da_completare():
+    """Giochi e attività senza la loro riga in data/giochi_ricerca.yaml, e righe senza gioco (1/1/2027). Per i giochi nostri
+    ferma già il build layouts/partials/giochi-ricerca.html; qui restano quelli che il gemello aggiunge o toglie da solo."""
+    righe = set(re.findall(r"^  (/[a-z0-9/-]+/): \{", (REPO / "data/giochi_ricerca.yaml").read_text(encoding="utf-8"), re.M))
+    aree = ("giochi", "giochi/infanzia", "giochi/primaria", "giochi/ragazzi", "abili-a-proteggere")
+    pagine = {f"/{a}/{d.parent.name}/" for a in aree for d in (REPO / "static" / a).glob("*/index.html")} - {f"/{a}/" for a in aree}
+    return sorted(pagine - righe), sorted(righe - pagine)
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     pub = (args[0] if args else "public").rstrip("/")
@@ -626,6 +635,10 @@ def main():
     righe += ["", "### 🗓️ File delle news programmate: " + ("✅ immagini e video già nel sito" if not fm_ else f"❌ {len(fm_)} mancanti")]
     righe += [f"- {x}" for x in fm_[:30]]
     errori += bool(fm_)
+
+    gn, gt = giochi_da_completare()
+    righe += ["", "### 🎮 Ricerca dei giochi: " + ("✅ ogni gioco ha età, tipo e argomenti" if not gn + gt else f"⏳ {len(gn) + len(gt)} righe da sistemare in `data/giochi_ricerca.yaml` (non blocca: il sito è a posto)")]
+    righe += [f"- arrivato dalla Protezione Civile, si trova solo per nome e descrizione: `{x}`" for x in gn] + [f"- riga di un gioco che non c'è più: `{x}`" for x in gt]
 
     fv = fonte_video_sbagliata()
     righe += ["", "### 🎬 Fonte nella scheda finale dei video: " + ("✅ coerente con gli articoli" if not fv else f"❌ {len(fv)} da correggere")]

@@ -200,6 +200,23 @@
   </div>
 </section>
 
+<!-- ============ Giochi: porta alla ricerca di /giochi/ (1/1/2027) ============ -->
+{{- $giochi := partialCached "giochi-ricerca.html" . }}{{ $foto := resources.Get "giochi/citta-dell-emergenza/img/copertina.jpg" }}
+<section class="container my-4 my-md-5" aria-labelledby="home-giochi">
+  <div class="home-giochi">
+    <img src="{{ with $foto }}{{ (.Resize "900x webp q80").RelPermalink }}{{ else }}{{ "giochi/sfondi/parco.jpg" | relURL }}{{ end }}" alt="" width="900" height="506" loading="lazy" decoding="async">
+    <div class="home-giochi-testo">
+      <h2 id="home-giochi">Imparare a soccorrere, giocando</h2>
+      <p class="mb-0">{{ len $giochi.giochi }} giochi e {{ len $giochi.semplici }} attività semplici, gratuiti e senza registrarsi: terremoto, 112, ambulanza, zaino di emergenza. Per casa e per la classe.</p>
+      <ul>
+        {{ range site.Data.giochi_ricerca.eta }}<li><a href="{{ "/giochi/" | relURL }}?eta={{ .id }}#cerca-gioco">{{ .nome }}</a></li>
+        {{ end }}
+      </ul>
+      <a class="btn btn-giallo btn-lg" href="{{ "/giochi/" | relURL }}#cerca-gioco">Trova un gioco</a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ Cosa facciamo: titolo split + card con tilt ============ -->
 <section class="sezione-ciano py-5">
   <div class="container">

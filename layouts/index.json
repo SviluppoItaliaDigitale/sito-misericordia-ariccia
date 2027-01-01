@@ -7,6 +7,6 @@
 {{- /* i giochi sono pagine statiche: senza questo giro la ricerca non li trovava */ -}}
 {{- range partialCached "giochi-elenco.html" . -}}
 ,
-{{ dict "title" .titolo "url" (.percorso | relURL) "section" "giochi" "content" (print (index (dict "infanzia" "Gioco, 3-6 anni. " "primaria" "Gioco, scuola primaria. " "ragazzi" "Gioco per ragazzi. ") .area | default "Gioco. ") .descrizione) | jsonify }}
+{{ dict "title" .titolo "url" (.percorso | relURL) "section" "giochi" "content" (print (index (dict "infanzia" "Gioco, 3-6 anni. " "primaria" "Gioco, scuola primaria. " "ragazzi" "Gioco per ragazzi. " "abili" "Attività semplice. ") .area | default "Gioco. ") .descrizione) | jsonify }}
 {{- end }}
 ]

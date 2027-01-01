@@ -1,23 +1,37 @@
-{{- /* Elenco dei giochi, letto dalle loro pagine in static/giochi: un gioco nuovo compare da solo.
-       Ogni voce: percorso, titolo, descrizione, area (infanzia, primaria, ragazzi o vuota). Lo usa la ricerca del sito. */ -}}
+{{- /* Elenco dei giochi e delle attività di Abili a Proteggere, letto dalle loro pagine in static/: un gioco nuovo compare da solo.
+       Ogni voce: percorso, titolo, descrizione, area (infanzia, primaria, ragazzi, abili o vuota), riga (la frase della scheda
+       nella pagina d'indice, se c'è) e immagine (il file della copertina, se c'è).
+       Lo usano la ricerca del sito (index.json) e quella dei giochi (giochi-ricerca.html). */ -}}
 {{- $elenco := slice -}}
-{{- $cartelle := slice "" "infanzia/" "primaria/" "ragazzi/" -}}
-{{- range $area := $cartelle -}}
-  {{- range readDir (print "static/giochi/" $area) -}}
+{{- $cartelle := slice "giochi/" "giochi/infanzia/" "giochi/primaria/" "giochi/ragazzi/" "abili-a-proteggere/" -}}
+{{- range $cartella := $cartelle -}}
+  {{- $area := path.Base $cartella -}}
+  {{- if eq $area "giochi" }}{{ $area = "" }}{{ else if eq $area "abili-a-proteggere" }}{{ $area = "abili" }}{{ end -}}
+  {{- $indice := "" -}}
+  {{- with print "static/" $cartella "index.html" }}{{ if fileExists . }}{{ $indice = readFile . }}{{ end }}{{ end -}}
+  {{- range readDir (print "static/" $cartella) -}}
     {{- if .IsDir -}}
-      {{- $percorso := print "giochi/" $area .Name "/" -}}
+      {{- $percorso := print $cartella .Name "/" -}}
       {{- $file := print "static/" $percorso "index.html" -}}
-      {{- if fileExists $file -}}
+      {{- if and (fileExists $file) (not (in $cartelle $percorso)) -}}
         {{- $html := readFile $file -}}
         {{- $titolo := index (findRESubmatch `(?is)<title>\s*(.*?)\s*</title>` $html 1) 0 -}}
         {{- with $titolo }}{{ $titolo = index . 1 }}{{ else }}{{ errorf "Gioco senza titolo: %s" $file }}{{ end -}}
         {{- $descrizione := "" -}}
         {{- range first 1 (findRESubmatch `(?is)<meta[^>]*name="description"[^>]*content="([^"]*)"` $html 1) }}{{ $descrizione = index . 1 }}{{ end -}}
+        {{- $riga := "" -}}
+        {{- range first 1 (findRESubmatch (printf `(?is)href="%s/index\.html" class="(?:gioco-card|app-card)[^"]*".*?<p>(.*?)</p>` .Name) $indice 1) }}{{ $riga = index . 1 }}{{ end -}}
+        {{- $immagine := "" -}}
+        {{- range slice "img/copertina.jpg" "img/anteprima.jpg" -}}
+          {{- if and (not $immagine) (fileExists (print "static/" $percorso .)) }}{{ $immagine = print $percorso . }}{{ end -}}
+        {{- end -}}
         {{- $elenco = $elenco | append (dict
               "percorso" (print "/" $percorso)
-              "titolo" ($titolo | htmlUnescape | replaceRE `\s+(—|·|\|)\s+.*$` "")
+              "titolo" ($titolo | htmlUnescape | replaceRE `\s+— Abili a Proteggere.*$` "" | replaceRE (cond (eq $area "abili") `\s+·\s+.*$` `\s+(—|·|\|)\s+.*$`) "")
               "descrizione" ($descrizione | htmlUnescape)
-              "area" (strings.TrimSuffix "/" $area)) -}}
+              "riga" ($riga | plainify | htmlUnescape)
+              "immagine" $immagine
+              "area" $area) -}}
       {{- end -}}
     {{- end -}}
   {{- end -}}
