@@ -6,15 +6,18 @@ date: 2026-12-16
 layout: "giochi"
 menus:
   main:
-    parent: "chisiamo"
     name: "Giochi"
-    weight: 9
+    weight: 24
 italianoSemplice: |
   **In questa pagina ci sono giochi per tutte le età.**
 
   Ci sono giochi per i piccoli, per la scuola primaria e per i ragazzi.
 
   Si gioca sul telefono, sul computer o sulla lavagna della classe.
+
+  Cerchi un gioco? Scrivi una parola, per esempio: terremoto.
+
+  Puoi anche scegliere l'età di chi gioca.
 
   Ogni volta il gioco cambia.
 

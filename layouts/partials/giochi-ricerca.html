@@ -1,0 +1,41 @@
+{{- /* Dati della ricerca dei giochi («Che gioco cerchi?» in /giochi/, 1/1/2027): le pagine dei giochi (giochi-elenco.html)
+       più età, tipo, argomenti e parole di data/giochi_ricerca.yaml. Regole dei controlli: in testa a quel file.
+       Restituisce: giochi, semplici (le attività di Abili a Proteggere), totale. */ -}}
+{{- $dati := site.Data.giochi_ricerca -}}
+{{- $importati := readFile "scripts/gemello-pc/ELENCO.txt" -}}
+{{- $ammessi := dict -}}
+{{- range slice "eta" "tipi" "argomenti" }}{{ $nomi := slice }}{{ range index $dati . }}{{ $nomi = $nomi | append .id }}{{ end }}{{ $ammessi = merge $ammessi (dict . $nomi) }}{{ end -}}
+{{- $nomiEta := dict }}{{ range $dati.eta }}{{ $nomiEta = merge $nomiEta (dict .id .nome) }}{{ end -}}
+{{- $vetrina := dict }}{{ range site.Data.giochi }}{{ range . }}{{ $vetrina = merge $vetrina (dict .url .) }}{{ end }}{{ end -}}
+{{- $giochi := slice }}{{ $semplici := slice }}{{ $visti := slice -}}
+{{- range partialCached "giochi-elenco.html" . -}}
+  {{- $p := .percorso }}{{ $visti = $visti | append $p -}}
+  {{- $d := index $dati.giochi $p | default dict -}}
+  {{- if not $d -}}
+    {{- if in $importati (print "  " (strings.TrimPrefix "/giochi/" $p | strings.TrimPrefix "/") "index.html") -}}
+      {{- warnf "Gioco nuovo dalla Protezione Civile senza riga in data/giochi_ricerca.yaml: %s (esce lo stesso, con i dati della sua pagina)" $p -}}
+    {{- else }}{{ errorf "data/giochi_ricerca.yaml: manca la riga di %s (età, tipo, argomenti)" $p }}{{ end -}}
+  {{- end -}}
+  {{- $eta := $d.eta | default (index (dict "infanzia" (slice "3-6") "primaria" (slice "6-11") "ragazzi" (slice "11-19") "abili" (slice "semplici")) .area) | default slice -}}
+  {{- range $campo, $valori := dict "eta" $eta "tipi" ($d.tipo | default slice) "argomenti" ($d.argomenti | default slice) -}}
+    {{- range $valori }}{{ if not (in (index $ammessi $campo) .) }}{{ errorf "data/giochi_ricerca.yaml: «%s» di %s non è fra i valori di «%s»" . $p $campo }}{{ end }}{{ end -}}
+  {{- end -}}
+  {{- $v := index $vetrina $p | default dict -}}
+  {{- $nomi := slice }}{{ range $eta }}{{ $nomi = $nomi | append (index $nomiEta .) }}{{ end -}}
+  {{- $voce := dict "percorso" $p
+        "titolo" ($v.titolo | default .titolo)
+        "riga" ($d.riga | default .riga | default .descrizione)
+        "immagine" (cond (isset $v "img") (print "giochi/" $v.img) .immagine)
+        "eta" $eta "etaTesto" ($d.eta_testo | default (delimit $nomi ", "))
+        "tipo" ($d.tipo | default slice) "argomenti" ($d.argomenti | default slice)
+        "parole" ($d.parole | default "") "testo" .descrizione -}}
+  {{- if eq .area "abili" }}{{ $semplici = $semplici | append $voce }}{{ else }}{{ $giochi = $giochi | append $voce }}{{ end -}}
+{{- end -}}
+{{- range $p, $_ := $dati.giochi -}}
+  {{- if not (in $visti $p) -}}
+    {{- if findRE `^/(giochi/(infanzia|primaria|ragazzi|citta-dell-emergenza)|abili-a-proteggere)/` $p -}}
+      {{- warnf "data/giochi_ricerca.yaml: %s non c'è più fra i giochi della Protezione Civile, togli la sua riga" $p -}}
+    {{- else }}{{ errorf "data/giochi_ricerca.yaml: %s non esiste in static/" $p }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "giochi" $giochi "semplici" $semplici "totale" (add (len $giochi) (len $semplici))) -}}

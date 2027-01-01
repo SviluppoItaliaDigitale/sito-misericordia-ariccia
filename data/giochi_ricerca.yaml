@@ -1,0 +1,125 @@
+# Ricerca dei giochi in /giochi/ («Che gioco cerchi?», dal 1/1/2027): età, tipo, argomenti e parole di ogni gioco.
+# Titolo, riga di spiegazione e copertina NON stanno qui: li legge layouts/partials/giochi-elenco.html dalle pagine dei giochi.
+# Regola (la applica layouts/partials/giochi-ricerca.html a ogni build):
+#  - un gioco nostro (non importato) senza una riga qui sotto, o una riga di un gioco nostro che non esiste: il build si ferma;
+#  - un gioco che arriva da solo dalla Protezione Civile (è in scripts/gemello-pc/ELENCO.txt) esce subito, con i dati della sua
+#    pagina e l'età ricavata dalla cartella; «Controlli del sito» ricorda di aggiungere qui la sua riga. Lo stesso se ne viene tolto uno;
+#  - un valore di età, tipo o argomento che non è nei tre elenchi: il build si ferma.
+# Campi di un gioco: eta (facoltativa: senza, vale la cartella), eta_testo (se l'età scritta nel gioco è più precisa),
+# tipo, argomenti, parole (sinonimi che chi cerca potrebbe scrivere), riga (solo per i giochi nostri).
+
+eta:
+  - {id: "3-6", nome: "3-6 anni", parole: "piccoli infanzia asilo materna bambini"}
+  - {id: "6-11", nome: "6-11 anni", parole: "primaria elementari bambini"}
+  - {id: "11-19", nome: "11-19 anni", parole: "ragazzi medie superiori adolescenti"}
+  - {id: "semplici", nome: "Attività semplici", parole: "abili a proteggere facili accessibili disabilità anziani senza tempo"}
+
+tipi:
+  - {id: "puzzle", nome: "Puzzle e memoria", parole: "memory coppie abbinare incastro carte"}
+  - {id: "quiz", nome: "Quiz e parole", parole: "domande risposte enigmistica"}
+  - {id: "trova", nome: "Cerca e riconosci", parole: "trova tocca osserva indovina"}
+  - {id: "storia", nome: "Avventure e scelte", parole: "storie avventura decisioni"}
+  - {id: "simulatore", nome: "Simulatori", parole: "simulazione prova"}
+  - {id: "3d", nome: "Giochi in 3D", parole: "tridimensionale"}
+  - {id: "tavolo", nome: "Gioco da tavolo", parole: "dado percorso oca giocatori stampare famiglia"}
+  - {id: "pratica", nome: "Esercizi guidati", parole: "allenamento esercitarsi"}
+
+argomenti:
+  - {id: "soccorso", nome: "Primo soccorso", parole: "ferita ferito cuore malore medicazione salute pronto"}
+  - {id: "112", nome: "Chiamare il 112", parole: "telefono telefonata numero unico emergenza chiamata operatore 118 115 113"}
+  - {id: "mezzi", nome: "Ambulanza e mezzi di soccorso", parole: "sirena lampeggiante soccorritori barella veicoli"}
+  - {id: "terremoto", nome: "Terremoto", parole: "scossa sisma sismico trema terra"}
+  - {id: "meteo", nome: "Acqua, caldo e meteo", parole: "alluvione allagamento pioggia temporale fulmine tuono vento neve tempo cielo allerta"}
+  - {id: "fuoco", nome: "Fuoco e incendio", parole: "fiamme fumo pompieri vigili bruciare"}
+  - {id: "segnali", nome: "Segnali e cartelli", parole: "simboli pittogrammi segnaletica"}
+  - {id: "uscita", nome: "Evacuazione e posti sicuri", parole: "uscita fuga riparo scappare raccolta ascensore scuola"}
+  - {id: "zaino", nome: "Zaino e piano di famiglia", parole: "kit borsa torcia preparazione scorte prepararsi"}
+  - {id: "casa", nome: "Pericoli in casa", parole: "domestici cucina gas elettricità corrente rischi"}
+  - {id: "aiutare", nome: "Aiutare gli altri", parole: "solidarietà volontari volontariato vicini anziani gentilezza"}
+  - {id: "emozioni", nome: "Calma ed emozioni", parole: "paura ansia respiro tranquillità"}
+  - {id: "protezione-civile", nome: "Come lavora la Protezione Civile", parole: "coordinamento sala operativa centro radio storia notizie"}
+
+giochi:
+  # I giochi della Misericordia
+  /giochi/servizio-misericordia/: {eta: ["11-19"], eta_testo: "Ragazzi e adulti", tipo: ["simulatore", "3d"], argomenti: ["mezzi", "aiutare"], parole: "guida guidare macchina auto trasporto strada mappa", riga: "Guida i nostri mezzi sulle strade dei Castelli Romani: prendi la persona e portala a destinazione."}
+  /giochi/emergenza-misericordia/: {eta: ["11-19"], eta_testo: "Ragazzi e adulti", tipo: ["simulatore", "3d"], argomenti: ["mezzi"], parole: "guida guidare macchina auto strada missione ospedale", riga: "Tre missioni di guida in fila, con la sirena solo quando serve."}
+  /giochi/salva-una-vita/: {eta: ["11-19"], eta_testo: "Ragazzi e adulti", tipo: ["simulatore"], argomenti: ["soccorso", "112"], parole: "defibrillatore dae massaggio cardiaco rianimazione rcp arresto infarto", riga: "Una persona crolla a terra: chiama il 112, comprimi il torace al ritmo giusto, usa il DAE."}
+  /giochi/chiamata-112/: {eta: ["11-19"], eta_testo: "Ragazzi e adulti", tipo: ["simulatore"], argomenti: ["112", "soccorso"], parole: "ictus infarto svenimento caduta", riga: "Rispondi all'operatore, di' dove sei e segui le istruzioni fino all'arrivo dei soccorsi."}
+  /giochi/in-ambulanza/: {eta: ["11-19"], eta_testo: "Dai 14 anni", tipo: ["simulatore"], argomenti: ["mezzi", "aiutare"], parole: "turno volontario trasporto pazienti", riga: "Un turno da volontario: controlla il mezzo, organizza i servizi e chiudi il turno."}
+  /giochi/opere-di-misericordia/: {eta: ["11-19"], eta_testo: "Ragazzi e famiglie", tipo: ["storia"], argomenti: ["aiutare"], parole: "carità fede vangelo corporali spirituali paese", riga: "Incontri persone in un paese dei Castelli Romani e scegli come aiutarle."}
+  /giochi/citta-dell-emergenza/: {eta: ["6-11", "11-19"], eta_testo: "Dagli 8 anni", tipo: ["3d", "quiz"], argomenti: ["terremoto", "meteo", "fuoco", "112", "soccorso", "mezzi", "uscita", "zaino", "casa", "aiutare", "protezione-civile"], parole: "mappa plastico squadre sfida frana defibrillatore lim", riga: "Una città in 3D da girare col dito: 31 luoghi da aprire, da soli o a squadre."}
+
+  # Piccoli Esploratori
+  /giochi/infanzia/tartaruga-saggia/: {tipo: ["quiz"], argomenti: ["uscita", "aiutare", "112"], parole: "tina sì no comportamenti"}
+  /giochi/infanzia/numero-emergenza/: {tipo: ["pratica"], argomenti: ["112"], parole: "tina tastiera"}
+  /giochi/infanzia/suoni-emergenza/: {tipo: ["trova"], argomenti: ["mezzi", "meteo", "fuoco"], parole: "tina rumori ascoltare audio allarme"}
+  /giochi/infanzia/memory-facile/: {tipo: ["puzzle"], argomenti: ["zaino", "mezzi", "segnali"], parole: "tina"}
+  /giochi/infanzia/vesti-tina/: {tipo: ["trova"], argomenti: ["zaino"], parole: "tartaruga"}
+  /giochi/infanzia/rifugio-tina/: {tipo: ["storia", "3d"], argomenti: ["terremoto", "uscita"], parole: "tartaruga"}
+  /giochi/infanzia/cielo-oggi/: {tipo: ["trova"], argomenti: ["meteo"], parole: "tina bandiera sole"}
+  /giochi/infanzia/trova-cartello/: {tipo: ["trova"], argomenti: ["segnali"], parole: "tina"}
+  /giochi/infanzia/acchiappa-pericolo/: {tipo: ["trova"], argomenti: ["casa", "meteo", "fuoco"], parole: "tina"}
+  /giochi/infanzia/mezzo-giusto/: {tipo: ["trova"], argomenti: ["mezzi", "112", "aiutare"], parole: "tina pompiere camion"}
+
+  # Scuola primaria
+  /giochi/primaria/giro-dell-emergenza/: {eta_testo: "Dagli 8 anni", tipo: ["tavolo"], argomenti: ["terremoto", "meteo", "112", "zaino"], parole: "carte caselle tabellone amici"}
+  /giochi/primaria/puzzle-emergenze/: {tipo: ["puzzle"], argomenti: ["soccorso", "112", "mezzi", "meteo", "aiutare"], parole: "pezzi scene defibrillatore"}
+  /giochi/primaria/quiz/: {tipo: ["quiz"], argomenti: ["terremoto", "meteo", "fuoco", "112", "zaino", "casa"]}
+  /giochi/primaria/memory/: {tipo: ["puzzle"], argomenti: ["segnali"]}
+  /giochi/primaria/caccia-al-rischio/: {tipo: ["trova"], argomenti: ["casa", "terremoto"], parole: "nascosti scuola parco"}
+  /giochi/primaria/zaino-emergenza/: {tipo: ["trova", "3d"], argomenti: ["zaino"]}
+  /giochi/primaria/semaforo-rischio/: {tipo: ["trova"], argomenti: ["casa", "meteo", "fuoco", "112"], parole: "colori"}
+  /giochi/primaria/cosa-faccio-se/: {tipo: ["storia"], argomenti: ["terremoto", "meteo", "fuoco", "112", "casa"]}
+  /giochi/primaria/abbina-impara/: {tipo: ["puzzle"], argomenti: ["112", "fuoco", "meteo", "segnali"]}
+  /giochi/primaria/anagrammi/: {tipo: ["quiz"], argomenti: ["terremoto", "meteo", "fuoco", "aiutare"], parole: "lettere"}
+  /giochi/primaria/cruciverba/: {tipo: ["quiz"], argomenti: ["terremoto", "meteo", "fuoco", "112", "aiutare"], parole: "lettere definizioni"}
+  /giochi/primaria/puzzle-scenari/: {tipo: ["puzzle"], argomenti: ["terremoto", "meteo", "fuoco"], parole: "ordine passi"}
+  /giochi/primaria/labirinto-evacuazione/: {tipo: ["storia", "3d"], argomenti: ["uscita", "fuoco", "segnali"]}
+  /giochi/primaria/chiamata-112/: {tipo: ["simulatore"], argomenti: ["112"]}
+  /giochi/primaria/posiziona-cartelli/: {tipo: ["trova"], argomenti: ["segnali"]}
+
+  # Ragazzi
+  /giochi/ragazzi/simulatore-coc/: {tipo: ["simulatore"], argomenti: ["protezione-civile", "meteo"], parole: "comune"}
+  /giochi/ragazzi/emergency-responder/: {tipo: ["storia"], argomenti: ["terremoto", "aiutare"], parole: "notte"}
+  /giochi/ragazzi/radio-emergency/: {tipo: ["pratica"], argomenti: ["protezione-civile"], parole: "alfabeto nato messaggi"}
+  /giochi/ragazzi/codice-arancione/: {tipo: ["simulatore"], argomenti: ["protezione-civile", "aiutare"], parole: "tenda campo accoglienza strategia"}
+  /giochi/ragazzi/vero-o-bufala/: {tipo: ["quiz"], argomenti: ["protezione-civile"], parole: "fake news false social whatsapp"}
+  /giochi/ragazzi/triage-start/: {tipo: ["simulatore"], argomenti: ["soccorso"], parole: "codici colori"}
+  /giochi/ragazzi/cartelli-pericolo/: {tipo: ["quiz"], argomenti: ["segnali"], parole: "chimica etichette"}
+  /giochi/ragazzi/linea-tempo-eventi/: {tipo: ["puzzle"], argomenti: ["protezione-civile", "terremoto"], parole: "date ordine cronologia"}
+  /giochi/ragazzi/scelte-difficili/: {tipo: ["storia"], argomenti: ["terremoto", "meteo", "fuoco", "casa"], parole: "blackout"}
+  /giochi/ragazzi/brigata-anti-incendio/: {tipo: ["simulatore"], argomenti: ["fuoco", "protezione-civile"], parole: "bosco strategia natura"}
+
+  # Abili a Proteggere
+  /abili-a-proteggere/chiama-112/: {tipo: ["simulatore"], argomenti: ["112"]}
+  /abili-a-proteggere/chi-mi-aiuta/: {tipo: ["quiz"], argomenti: ["112", "mezzi"], parole: "pompieri"}
+  /abili-a-proteggere/scheda-emergenza/: {tipo: ["pratica"], argomenti: ["112", "zaino"], parole: "stampare indirizzo"}
+  /abili-a-proteggere/indirizzo-veloce/: {tipo: ["pratica"], argomenti: ["112"], parole: "via dove sono"}
+  /abili-a-proteggere/fischietto-sos/: {tipo: ["quiz"], argomenti: ["segnali", "zaino"], parole: "aiuto perso"}
+  /abili-a-proteggere/toc-toc-chi-e/: {tipo: ["quiz"], argomenti: ["casa", "112"], parole: "truffe raggiri porta divise"}
+  /abili-a-proteggere/miei-vicini/: {tipo: ["quiz"], argomenti: ["aiutare", "112"]}
+  /abili-a-proteggere/dove-mi-riparo/: {tipo: ["trova"], argomenti: ["terremoto", "meteo", "fuoco", "uscita"]}
+  /abili-a-proteggere/al-sicuro-a-casa/: {tipo: ["quiz"], argomenti: ["casa"]}
+  /abili-a-proteggere/posto-sicuro/: {tipo: ["trova"], argomenti: ["terremoto", "uscita"]}
+  /abili-a-proteggere/trova-uscita/: {tipo: ["trova"], argomenti: ["uscita", "segnali"]}
+  /abili-a-proteggere/punto-di-ritrovo/: {tipo: ["quiz"], argomenti: ["uscita", "zaino"], parole: "famiglia"}
+  /abili-a-proteggere/ascensore-no/: {tipo: ["quiz"], argomenti: ["uscita", "fuoco", "terremoto"]}
+  /abili-a-proteggere/casa-al-buio/: {tipo: ["quiz"], argomenti: ["casa"], parole: "blackout luce torcia"}
+  /abili-a-proteggere/zaino-facile/: {tipo: ["trova"], argomenti: ["zaino"]}
+  /abili-a-proteggere/cassetta-soccorso/: {tipo: ["trova"], argomenti: ["soccorso"], parole: "cerotti garze"}
+  /abili-a-proteggere/vestiti-giusti/: {tipo: ["trova"], argomenti: ["meteo"], parole: "abbigliamento"}
+  /abili-a-proteggere/cartelli-amici/: {tipo: ["trova"], argomenti: ["segnali"]}
+  /abili-a-proteggere/semaforo-facile/: {tipo: ["trova"], argomenti: ["meteo", "fuoco"], parole: "colori"}
+  /abili-a-proteggere/suoni-sicurezza/: {tipo: ["trova"], argomenti: ["fuoco", "meteo"], parole: "rumori ascoltare audio allarme"}
+  /abili-a-proteggere/acqua-o-fuoco/: {tipo: ["quiz"], argomenti: ["meteo", "fuoco"]}
+  /abili-a-proteggere/casa-che-trema/: {tipo: ["quiz"], argomenti: ["terremoto"]}
+  /abili-a-proteggere/acqua-sale/: {tipo: ["quiz"], argomenti: ["meteo"]}
+  /abili-a-proteggere/nuvole-cattive/: {tipo: ["quiz"], argomenti: ["meteo"]}
+  /abili-a-proteggere/caldo-o-freddo/: {tipo: ["quiz"], argomenti: ["meteo"], parole: "gelo estate inverno"}
+  /abili-a-proteggere/respiro-calmo/: {tipo: ["pratica"], argomenti: ["emozioni"], parole: "respirare"}
+  /abili-a-proteggere/stop-penso-agisco/: {tipo: ["pratica"], argomenti: ["emozioni"], parole: "ordine passi"}
+  /abili-a-proteggere/mie-emozioni/: {tipo: ["trova"], argomenti: ["emozioni"]}
+  /abili-a-proteggere/memoria-sicurezza/: {tipo: ["puzzle"], argomenti: ["zaino", "soccorso", "fuoco"], parole: "estintore cerotto"}
+  /abili-a-proteggere/giorno-notte/: {tipo: ["quiz"], argomenti: ["zaino", "casa"], parole: "buio luce"}
+  /abili-a-proteggere/trovare-il-nord/: {tipo: ["quiz"], argomenti: ["112"], parole: "bussola orientarsi sole montagna perso"}
+  /abili-a-proteggere/animale-e-io/: {tipo: ["quiz"], argomenti: ["zaino", "aiutare"], parole: "cane gatto animali domestici"}

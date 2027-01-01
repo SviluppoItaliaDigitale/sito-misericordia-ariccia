@@ -8,10 +8,51 @@
     <div class="container">
       <nav aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ "/" | relURL }}">Home</a></li><li class="breadcrumb-item active" aria-current="page">Giochi</li></ol></nav>
       <h1>Impara a soccorrere giocando</h1>
-      <p>Giochi gratuiti per bambini, ragazzi, famiglie e classi. Si giocano nel browser, anche sulla LIM e sul telefono, senza registrarsi.</p>
+      <p>Giochi gratuiti per famiglie e classi: telefono, computer e LIM, senza registrarsi.</p>
       <a class="vet-gioca" href="{{ "/giochi/servizio-misericordia/" | relURL }}">Sali a bordo e guida</a>
     </div>
   </header>
+  {{- /* Ricerca dei giochi (1/1/2027, Alessandro: «Deve essere molto intuitiva»): elenco unico di tutti i giochi e delle attività di
+         Abili a Proteggere. Lo script ricerca-giochi.js lo filtra; senza script l'elenco si vede tutto. */ -}}
+  {{ $d := site.Data.giochi_ricerca }}{{ $r := partialCached "giochi-ricerca.html" . }}
+  <section class="container cg" id="cerca-gioco" aria-labelledby="cg-titolo">
+    <form class="cg-pannello" role="search" aria-labelledby="cg-titolo" action="{{ "/giochi/" | relURL }}" method="get">
+      <h2 id="cg-titolo">Che gioco cerchi?</h2>
+      <label class="cg-etichetta" for="cg-campo">Scrivi una parola: il nome, l’argomento o l’età</label>
+      <div class="cg-riga-campo">
+        <input id="cg-campo" name="cerca" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="terremoto, puzzle, 8 anni…" aria-controls="cg-elenchi">
+        <button type="button" class="cg-svuota" aria-label="Cancella la parola" hidden>×</button>
+      </div>
+      <p class="cg-prova"><span>Prova con:</span> {{ range slice "ambulanza" "terremoto" "112" "defibrillatore" "zaino" "puzzle" }}<button type="button" data-prova="{{ . }}">{{ . }}</button> {{ end }}</p>
+      <div class="cg-filtri">
+        <fieldset class="cg-chi"><legend>Per chi?</legend>
+          {{ range $d.eta }}<button type="button" aria-pressed="false" data-eta="{{ .id }}" data-parole="{{ .nome }} {{ .parole }}">{{ .nome }}</button>
+          {{ end }}
+        </fieldset>
+        <div class="cg-scelta"><label for="cg-tipo">Tipo di gioco</label>
+          <select id="cg-tipo" name="tipo"><option value="">Tutti</option>{{ range $d.tipi }}<option value="{{ .id }}" data-parole="{{ .parole }}">{{ .nome }}</option>{{ end }}</select></div>
+        <div class="cg-scelta"><label for="cg-tema">Argomento</label>
+          <select id="cg-tema" name="tema"><option value="">Tutti</option>{{ range $d.argomenti }}<option value="{{ .id }}" data-parole="{{ .parole }}">{{ .nome }}</option>{{ end }}</select></div>
+      </div>
+      <div class="cg-azioni">
+        <button type="button" class="cg-tutti">Mostra tutti: {{ len $r.giochi }} giochi e {{ len $r.semplici }} attività semplici</button>
+        <button type="button" class="cg-vedi" hidden>Vedi i risultati</button>
+        <button type="button" class="cg-azzera" hidden>Azzera filtri</button>
+      </div>
+    </form>
+    <p class="cg-stato" role="status" aria-live="polite" tabindex="-1"></p>
+    <div class="cg-niente" hidden>
+      <p>Prova con una parola più semplice, come «fuoco» o «112», oppure togli un filtro.</p>
+      <button type="button" class="cg-azzera">Ricomincia da capo</button> <button type="button" data-cerca-apri>Cerca in tutto il sito</button>
+    </div>
+    <div class="cg-elenchi" id="cg-elenchi">
+      <h3>Giochi <span class="cg-conto">{{ len $r.giochi }}</span></h3>
+      <ul class="cg-lista">{{ range $r.giochi }}{{ partial "giochi-voce.html" . }}{{ end }}</ul>
+      <h3>Attività semplici <span class="cg-conto">{{ len $r.semplici }}</span></h3>
+      <p class="cg-nota">Pulsanti grandi, testi chiari, nessun limite di tempo: sono le attività di <a href="{{ "/abili-a-proteggere/" | relURL }}">Abili a Proteggere</a>.</p>
+      <ul class="cg-lista cg-semplici">{{ range $r.semplici }}{{ partial "giochi-voce.html" . }}{{ end }}</ul>
+    </div>
+  </section>
   <section class="container" aria-labelledby="vet-eta">
     <h2 id="vet-eta">Quanti anni ha chi gioca?</h2>
     <div class="vet-porte">
@@ -35,5 +76,6 @@
     </div>
   </section>
 </div>
+<script src="{{ "giochi/ricerca-giochi.js" | relURL }}" defer></script>
 <div class="pagina-corpo"><div class="container py-5"><article class="contenuto">{{ .Content }}</article></div></div>
 {{ end }}

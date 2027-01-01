@@ -167,10 +167,12 @@ enableGitInfo = true
     name = "Servizio Civile"
     pageRef = "/servizio-civile"
     weight = 30
+  # «Giochi» è nella barra (content/giochi.md) e «Progetti» ha preso il suo posto qui (1/1/2027): una voce in più a 1200 px non ci sta.
   [[menus.main]]
     name = "Progetti"
     pageRef = "/progetti"
-    weight = 40
+    parent = "chisiamo"
+    weight = 9
   [[menus.main]]
     name = "News"
     pageRef = "/news"
@@ -239,6 +241,11 @@ enableGitInfo = true
     pageRef = "/en/impatto"
     parent = "whoweare"
     weight = 9
+  [[menus.en]]
+    name = "Games (IT)"
+    pageRef = "/giochi"
+    parent = "whoweare"
+    weight = 10
   [[menus.en]]
     name = "Patient transport"
     pageRef = "/en/trasporto-infermi"
@@ -350,3 +357,8 @@ enableGitInfo = true
   [[module.mounts]]
     source = "static/img/video"
     target = "assets/img/video"
+  # Copertine dei giochi: l'elenco di /giochi/ usa una copia da 560 px (layouts/partials/giochi-voce.html).
+  [[module.mounts]]
+    source = "static/giochi"
+    target = "assets/giochi"
+    includeFiles = ["**.jpg"]
