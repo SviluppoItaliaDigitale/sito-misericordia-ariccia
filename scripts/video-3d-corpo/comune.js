@@ -115,7 +115,8 @@ window.CORPO = function (cfg) {
   function testo(c, t, x, y, corpo, peso, colore, alline = 'left') { c.font = `${peso} ${corpo}px Montserrat`; c.fillStyle = colore; c.textAlign = alline; c.fillText(t, x, y); }
   function entra(c, t, corpo, peso, largo, minimo = 24) { c.font = `${peso} ${corpo}px Montserrat`; while (corpo > minimo && c.measureText(t).width > largo) { corpo--; c.font = `${peso} ${corpo}px Montserrat`; } return corpo; }
   function rett(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
-  function pannello(c, x, y, w, h, bordo = KIT.giallo) { rett(c, x, y, w, h, 20); c.fillStyle = 'rgba(0,40,92,.92)'; c.fill(); c.strokeStyle = bordo; c.lineWidth = 3; c.stroke(); }
+  const aperti = [];   // pannelli del fotogramma: due accesi uno sull'altro sono un problema (1/1/2027, puntata 13)
+  function pannello(c, x, y, w, h, bordo = KIT.giallo) { aperti.push([x, y, w, h, c.globalAlpha]); rett(c, x, y, w, h, 20); c.fillStyle = 'rgba(0,40,92,.92)'; c.fill(); c.strokeStyle = bordo; c.lineWidth = 3; c.stroke(); }
   const LAY = VERT
     ? { fascia: { y: 150, h: 102, w: 1010, sx: 52, dx: 200, stemma: 112 }, firma: { x: 56, y: 266, corpo: 30 }, nota: { y: 268 }, azione: { x: 96, y: 880, w: 864, h: 328 } }
     : { fascia: { y: 40, h: 84, w: 940, sx: 46, dx: 170, stemma: 92 }, firma: { x: 48, y: 134, corpo: 28 }, nota: { y: 64 }, azione: { x: 1190, y: 300, w: 640, h: 320 } };
@@ -185,7 +186,7 @@ window.CORPO = function (cfg) {
     fissaOrdine();
     const quale = t => { let k = 0; SCENE.forEach((s, i) => { if (t >= s.inizio) k = i; }); return k; };
     const render = tempo => {
-      const t = clamp(tempo, 0, TOTAL); U.uT.value = t; s2.clearRect(0, 0, W, H);
+      const t = clamp(tempo, 0, TOTAL); U.uT.value = t; aperti.length = 0; s2.clearRect(0, 0, W, H);
       aggiorna(t, s2); disegna3D();
       const k = quale(t); testata(s2, SCENE[k].nome);
       IMP.aggiorna(stato, t, { passoHUD: k, notaVisibile: true, hud: SCENE[k].nome });
@@ -198,7 +199,8 @@ window.CORPO = function (cfg) {
       window.__t = t;
     };
     window.renderFrame = render;
-    window.__controlli = () => IMP.controlli(stato).concat(problemi, controlla ? controlla(window.__t) : []);
+    const sovrapposti = () => { const e = aperti.filter(p => p[4] > 0.12), o = []; e.forEach((a, i) => e.slice(i + 1).forEach(b => { if (a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3]) o.push({ tipo: 'pannelli', dettagli: 'due schede accese una sull’altra' }); })); return o; };
+    window.__controlli = () => IMP.controlli(stato).concat(problemi, sovrapposti(), controlla ? controlla(window.__t) : []);
     Promise.all([IMP.caricaFont(), new Promise(r => { if (stemma.complete) r(); else stemma.onload = r; })]).then(() => {
       render(0); window.CORNICE_ESITO = window.corniceSovrapposta(telaCornice, fondo); window.__ready = true; });
   }

@@ -2,7 +2,7 @@
    il sangue entra dalla vena porta e dall'arteria, esce verso la vena cava; la bile scende nel duodeno. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Il fegato: un laboratorio silenzioso', frasi: 10, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ titolo: 'Il fegato: un laboratorio silenzioso', frasi: 10, coda: 5, firmaFondo: true }, window.TORACE.cfg));
   const { THREE, clamp, mix, liscia: ss, fin, v3, F, TP, TOTAL, VERT, std, hash, dentro, PARTI } = K;
   const T_FINE = F(10, 0.60), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]);
   const acc = { feg: { value: 0 }, cis: { value: 0 }, por: { value: 0 }, ten: { value: 0 } }, MOR = { depthWrite: false, side: THREE.FrontSide };
@@ -28,7 +28,7 @@
     { t: 0, c: cT, az: -26, el: 4, d: 4.4, dv: 0.86 }, { t: F(1, 0.25), az: -10, el: 4, d: 3.4, facilita: 'lineare' }, { t: F(1, 0.98), c: cA(-0.01, 1.11), az: -8, el: 5, d: VERT ? 0.78 : 0.68 },
     { t: F(2, 0.25), c: cA(0, 1.045), az: -2, el: 4, d: VERT ? 0.72 : 0.60 }, { t: F(2, 0.98), az: 10, el: 4, d: VERT ? 0.70 : 0.58, facilita: 'lineare' },
     { t: F(3, 0.15), c: cA(-0.01, 1.125), az: 4, el: 6, d: VERT ? 0.60 : 0.50 }, { t: F(3, 0.98), az: -14, el: 7, d: VERT ? 0.58 : 0.49, facilita: 'lineare' },
-    { t: F(4, 0.20), c: cA(-0.02, 1.085), az: -16, el: 3, d: VERT ? 0.56 : 0.47 }, { t: F(4, 0.98), az: 6, el: 6, d: VERT ? 0.60 : 0.50, facilita: 'lineare' }, { t: F(5, 0.98), c: cA(-0.01, 1.110), az: -10, el: 6, d: VERT ? 0.62 : 0.52, facilita: 'lineare' },
+    { t: F(4, 0.20), c: cA(-0.02, 1.085), az: -16, el: 3, d: VERT ? 0.56 : 0.47 }, { t: F(4, 0.98), c: cA(-0.015, 1.105), az: 6, el: 6, d: VERT ? 0.60 : 0.50, facilita: 'lineare' }, { t: F(5, 0.98), c: cA(-0.01, 1.110), az: -10, el: 6, d: VERT ? 0.62 : 0.52, facilita: 'lineare' },
     { t: F(6, 0.20), c: cA(-0.03, 1.075), az: -26, el: 0, d: VERT ? 0.44 : 0.37 }, { t: F(7, 0.98), az: -6, el: 2, d: VERT ? 0.52 : 0.44, facilita: 'lineare' },
     { t: F(8, 0.15), c: cD, az: 16, el: 3, d: dD }, { t: F(9, 0.98), az: -22, el: 3, d: dD * 0.95, facilita: 'lineare' }, { t: F(10, 0.55), c: cT, az: -10, el: 4, d: 4.0, dv: 0.9 }, { t: TOTAL, az: 20, el: 5, d: 4.3, facilita: 'lineare' }]);
 
@@ -41,7 +41,7 @@
     { id: 'immagazzina', titolo: 'Immagazzina', punto: [-0.060, 1.110, 0.180], verso: { dx: -300, dy: 70 }, versoV: { dx: -60, dy: 330 }, inizio: T_IMM, fine: F(3, 0.99) },
     { id: 'restituisce', titolo: 'Restituisce', sotto: 'verso il sangue', colore: '#9fb4ff', punto: [-0.016, 1.190, 0.095], verso: { dx: 330, dy: -60 }, versoV: { dx: 120, dy: -140 }, inizio: T_RES, fine: F(3, 0.99) },
     { id: 'bile', titolo: 'Bile', sotto: 'aiuta a digerire i grassi', colore: '#7CFFB2', punto: [-0.027, 1.060, 0.118], verso: { dx: -400, dy: 90 }, versoV: { dx: -90, dy: 330 }, inizio: TP(4, 'bile', 0.1) - 0.2, fine: F(4, 0.99) },
-    { id: 'proteine', titolo: 'Proteine del sangue', sotto: 'anche per la coagulazione', punto: [-0.016, 1.188, 0.095], verso: { dx: 380, dy: -40 }, versoV: { dx: 110, dy: -160 }, inizio: T_PRO + 0.5, fine: F(4, 0.99) },
+    { id: 'proteine', titolo: 'Proteine del sangue', sotto: 'anche per la coagulazione', punto: [-0.018, 1.158, 0.095], verso: { dx: 380, dy: -40 }, versoV: { dx: 210, dy: 215 }, inizio: T_PRO + 0.5, fine: F(4, 0.99) },
     { id: 'sostanze', titolo: 'Sostanze da eliminare', sotto: 'le trasforma', colore: '#6fdcff', punto: [-0.020, 1.115, 0.185], verso: { dx: 390, dy: -120 }, versoV: { dx: 130, dy: -330 }, inizio: TP(5, 'sostanze', 0.45) - 0.3, fine: F(5, 0.99) },
     { id: 'cisti', titolo: 'Cistifellea', sotto: 'conserva e concentra la bile', colore: '#7CFFB2', punto: [-0.052, 1.058, 0.178], verso: { dx: -350, dy: 110 }, versoV: { dx: -90, dy: 290 }, inizio: TP(6, 'cistifellea', 0.05), fine: F(7, 0.99) },
     { id: 'feg2', titolo: 'Fegato', sotto: 'produce la bile', punto: [0.010, 1.130, 0.190], verso: { dx: 380, dy: -90 }, versoV: { dx: 120, dy: -290 }, inizio: TP(7, 'fegato', 0.05), fine: F(7, 0.99) },

@@ -21,7 +21,7 @@
     { t: E1, az: -7, el: 9, d: dM * 0.96, facilita: 'lineare' },
     { t: E1 + 1.5, c: cT, az: -10, el: 4, d: 4.4, dv: 0.86 },
     { t: F(5, 0.10), c: cD, az: 14, el: 3, d: 2.6, dv: 1.0 },
-    { t: F(11, 0.5), az: -22, el: 3, d: 2.4, facilita: 'lineare' },
+    { t: F(11, 0.5), az: -22, el: 3, d: VERT ? 2.4 : 2.62, facilita: 'lineare' },
     { t: TOTAL, az: 14, el: 5, d: 2.9 }]);
 
   /* ============================================================ schede */
@@ -41,8 +41,8 @@
     FIGURE.elenco(K, s2, t, { titolo: 'Colpo di calore: può comparire', colore: '#FF9B8F', inizio: TP(5, 'confusione', 0.55) - 0.6, fine: F(6, -0.04), voci: [['confusione', TP(5, 'confusione', 0.55)], ['agitazione', TP(5, 'agitazione', 0.65)], ['convulsioni', TP(5, 'convulsioni', 0.75)], ['perdita di coscienza', TP(5, 'perdita', 0.85)]] });
     const Z = VERT ? { y: 850, h: 360 } : { y: 260, h: 440 }, a2 = TP(6, 'raffreddare', 0.4) - 0.5;
     K.azione(s2, t, { zona: Z, inizio: F(6, 0.02), fine: a2 - 0.1, simbolo: 'tel', titolo: 'Chiama il 112', righe: ['e segui l’operatore'] });
-    K.azione(s2, t, { zona: Z, inizio: a2, fine: F(7, -0.05), numero: '1', titolo: 'Raffredda subito', righe: ['con quello che hai', 'e senza rischi'] });
-    FIGURE.elenco(K, s2, t, { titolo: 'Come raffreddarla', passo: VERT ? 62 : 72, inizio: F(7, 0.01), fine: F(8, -0.05), voci: [['all’ombra', TP(7, 'ombra', 0.1) - 0.2], ['via i vestiti in eccesso', TP(7, 'togli', 0.3) - 0.1], ['acqua fresca sulla pelle', TP(7, 'bagnala', 0.6) - 0.1], ['aria, per esempio sventolando', TP(7, 'falle', 0.85) - 0.1]] });
+    K.azione(s2, t, { zona: Z, inizio: a2, fine: F(7, -0.05), numero: '!', titolo: 'Raffredda subito', righe: ['con quello che hai', 'e senza rischi'] });
+    FIGURE.elenco(K, s2, t, { titolo: 'Come raffreddarla', passo: VERT ? 62 : 72, inizio: F(7, 0.01), fine: F(8, -0.05), voci: [['all’ombra', TP(7, 'ombra', 0.1) - 0.2], ['via i vestiti in eccesso', TP(7, 'togli', 0.3) - 0.1], ['acqua fresca sulla pelle', TP(7, 'bagnala', 0.6) - 0.1], ['aria, sventolando', TP(7, 'falle', 0.85) - 0.1]] });
     FIGURE.elenco(K, s2, t, { titolo: 'Se il freddo è intenso', passo: VERT ? 62 : 72, inizio: TP(8, 'proteggi', 0.3) - 0.6, fine: F(9, -0.05), voci: [['via da vento e umidità', TP(8, 'proteggi', 0.3)], ['isola dal suolo', TP(8, 'isola', 0.45)], ['coperte e vestiti asciutti', TP(8, 'copri', 0.55)]] });
     K.azione(s2, t, { zona: Z, inizio: F(9, 0.02), fine: F(10, -0.05), simbolo: 'tel', titolo: 'Ipotermia? Chiama il 112', righe: ['e muovi la persona', 'con delicatezza'] });
     K.azione(s2, t, { zona: Z, inizio: F(10, 0.03), fine: F(11, -0.04), numero: '!', titolo: 'Niente cibo o bevande', righe: VERT ? ['a chi non è vigile'] : ['a chi non è vigile'] }); FIGURE.nienteBere(s2, VERT ? 830 : 1670, VERT ? 1115 : 595, VERT ? 0.80 : 0.80, fin(t, F(10, 0.03), F(11, -0.04), 0.45, 0.35));
