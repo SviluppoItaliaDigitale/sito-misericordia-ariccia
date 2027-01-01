@@ -55,8 +55,8 @@
   function aggiorna(t, s2) {
     TORACE.uResp.value = T.resp(t); const d = K.telecamera(CAM, t), lon = ss(0.14, 0.5, d), int = ss(2.0, 3.6, d / (VERT ? 0.86 : 1)), fa = battito(t);
     const calo = ss(T_CALO, T_CALO + 1.5, t) * (1 - ss(F(3, 0.1), F(3, 0.3), t)), rid = ss(T_RID, T_RID + 2, t), peg = ss(T_PEG, T_PEG + 3, t);
-    T.aspetto(t, { tor: 0.45 * (1 - int), fuori: 1, lon, fase: fa, forza: 1 - 0.35 * calo - 0.3 * peg }); T.aria(0, 0, 0.001);
-    PARTI.pelle.visible = lon > 0.01; K.opacita('costole', 0.34 * lon); K.opacita('colonna', 0.4 * lon); for (const n of T.LOBI) K.opacita(n, 0.16 * lon); K.opacita('diaframma', 0.22 * lon); K.opacita('trachea', 0.35 * lon); K.opacita('laringe', 0.35 * lon);
+    T.aspetto(t, { tor: 0.45 * (1 - int), fuori: 1, lon, pelle: lon, fase: fa, forza: 1 - 0.35 * calo - 0.3 * peg }); T.aria(0, 0, 0.001);
+     K.opacita('costole', 0.34 * lon); K.opacita('colonna', 0.4 * lon); for (const n of T.LOBI) K.opacita(n, 0.16 * lon); K.opacita('diaframma', 0.22 * lon); K.opacita('trachea', 0.35 * lon); K.opacita('laringe', 0.35 * lon);
     K.opacita('arterie', 0.42 * lon); K.opacita('vene', 0.34 * lon); K.opacita('arterie_polm', 0.3 * lon); K.opacita('vene_polm', 0.3 * lon);
     T.acc.cuo.value = 0.5 * fin(t, TP(1, 'spinge', 0.08), F(1, 0.6), 0.4, 0.5) + 0.5 * fin(t, T_ACC, F(5, -0.06), 0.4, 0.5); T.acc.cer.value = 0.6 * fin(t, T_VIT, F(5, -0.06), 0.4, 0.5) * (1 - peg);
     const per = k => clamp(k * (1 - 0.72 * peg)); CIR.aggiorna(corsa(t), { testa: per(mix(1, 0.45, calo) * mix(1, 0.92, rid)), braccia: per(mix(1, 0.25, calo) * mix(1, 0.28, rid)), gambe: per(mix(1, 0.25, calo) * mix(1, 0.28, rid)), pancia: per(mix(1, 0.35, calo) * mix(1, 0.45, rid)) }, lon, mix(0.7, 1.55, int));

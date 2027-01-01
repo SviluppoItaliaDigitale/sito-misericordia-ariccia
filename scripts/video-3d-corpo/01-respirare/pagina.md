@@ -40,7 +40,7 @@ Poi segui le indicazioni dell'operatore.
 
 ## Che cosa è semplificato nel video
 
-Il video è uno schema, non in scala. Il sangue è sempre rosso: il blu indica quello povero di ossigeno, per convenzione. Il sangue che arriva ai polmoni porta ancora un po' di ossigeno, e quello che riparte conserva una parte dell'anidride carbonica; anche l'aria che espiriamo contiene ossigeno. Lo scambio continua per tutto il respiro, e qui il respiro è molto rallentato.
+Il video è uno schema, non in scala. Il sangue è sempre rosso: più scuro quando ha poco ossigeno, più vivo quando ne ha molto. Il blu di alcuni vasi è solo una convenzione dei disegni. Il sangue che arriva ai polmoni porta ancora un po' di ossigeno, e quello che riparte conserva una parte dell'anidride carbonica; anche l'aria che espiriamo contiene ossigeno. Lo scambio continua per tutto il respiro, e qui il respiro è molto rallentato.
 
 Il video non sostituisce un corso né il parere del medico. Per i corsi della Misericordia di Ariccia c'è la pagina della [formazione](/servizi/formazione/), oppure chiama il **328 8105399** o il **06 933 3717**.
 

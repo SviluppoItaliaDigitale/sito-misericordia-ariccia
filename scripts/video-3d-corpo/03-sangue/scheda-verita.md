@@ -7,7 +7,8 @@ RCP 2025 di Italian Resuscitation Council, cap. 12 (15/4/2026), pp. 15 e 35; **[
 <https://www.issalute.it/index.php/la-salute-dalla-a-alla-z-menu/e/emorragia>; **[D]** MedlinePlus (NIH), «Bleeding»,
 <https://medlineplus.gov/ency/article/000045.htm>; **[E]** dossier del sito, scheda «emorragia»; **[F]** MedlinePlus, «Bone Marrow
 Diseases», <https://medlineplus.gov/bonemarrowdiseases.html>; **[G]** MedlinePlus, «Platelet count»,
-<https://medlineplus.gov/ency/article/003647.htm>.
+<https://medlineplus.gov/ency/article/003647.htm>; **[H]** MedlinePlus,
+«Blood clots», <https://medlineplus.gov/ency/article/001124.htm> (vaso chiuso, infarto, ictus, embolia polmonare).
 
 | # | Che cosa deve essere vero in scena | Fonte |
 |---|---|---|
@@ -16,12 +17,16 @@ Diseases», <https://medlineplus.gov/bonemarrowdiseases.html>; **[G]** MedlinePl
 | 3 | Ordine: parete lesa, piastrine che si accumulano, primo tappo, rete di fibrina, coagulo consolidato. | [A] |
 | 4 | La fibrina è una **rete** di filamenti che trattiene le cellule. | [A] |
 | 5 | Il coagulo chiude la **lesione della parete**: il lume resta libero e il sangue continua a scorrere. | [A] |
-| 6 | Il sangue esce solo dalla lesione e diminuisce mentre il tappo si forma. | [A] |
+| 6 | Il sangue esce solo dalla lesione, diminuisce mentre il tappo si forma e **si ferma** quando il tappo è formato. | [A] |
 | 7 | Nella ferita più grande il coagulo è incompleto e il sangue continua a uscire. | [C], [D] |
 | 8 | La pressione è **diretta, sulla ferita**, con una medicazione; la perdita diminuisce, non si azzera di colpo. | [B] pp. 15 e 35 |
-| 9 | Azioni: 112, protezione dal sangue, compressione diretta; la medicazione non si solleva per guardare. | [B] p. 15, [C], [D], [E] |
-| 10 | «Nel posto sbagliato»: un coagulo **può** chiudere un vaso (infarto, ictus, embolia). | ISSalute, «Trombosi venosa profonda» |
+| 9 | Azioni: 112, protezione dal sangue, compressione diretta; la medicazione non si solleva per guardare. | [B] p. 15 (pressione), [C] (112), [D] (protezione, non sollevare), [E] |
+| 10 | «Nel posto sbagliato»: un coagulo **può** chiudere un vaso (infarto, ictus, embolia). | [H] |
 | 11 | Nessuna scena cruenta, nessuna persona ferita, nessun oggetto estratto dalla ferita. | regola della collana |
-| 12 | La medicazione resta premuta: scheda «Mantieni la pressione, senza sollevare la medicazione per guardare». | [B] p. 15, [D] |
+| 12 | La medicazione resta premuta: scheda «Mantieni la pressione, senza sollevare la medicazione per guardare». | [D] |
 
 Disegnati e coperti dalla nota «SCHEMA · NON IN SCALA»: il vaso ingrandito, le cellule, la ferita, la garza.
+
+Per la pagina: senza medicazione un panno pulito o la mano; garza inzuppata: aggiungerne un'altra sopra, senza toglierla; oggetto conficcato: non estrarlo,
+premere intorno; emorragia grave di un arto che la pressione non ferma: laccio emostatico (IRC pp. 15 e 35); chi prende anticoagulanti può sanguinare molto;
+non tutti gli ictus dipendono da un coagulo.

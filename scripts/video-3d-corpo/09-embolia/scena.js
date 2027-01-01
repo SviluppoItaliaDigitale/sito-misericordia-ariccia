@@ -20,7 +20,7 @@
 
   /* ============================================================ vena ingrandita in verticale, con valvole e muscoli */
   const PM = GS.su[Math.round(GS.su.length * 0.30)].clone(), UB = 0.0026, macro = new THREE.Group(); dentro.add(macro); macro.position.copy(PM); macro.scale.setScalar(UB);
-  const tubo = new THREE.Group(); macro.add(tubo); tubo.rotation.z = Math.PI / 2; const V = FLUSSI.vaso(K, tubo, { seme: 9, lungo: VERT ? 4.3 : 3.4, globuli: VERT ? 106 : 84, gocce: 1, colori: { int: 0x4b5fa8, est: 0x8ea4e0, taglio: 0xc3cff2 } }); V.mat.rossi.color.setHex(0x3f6fe0);
+  const tubo = new THREE.Group(); macro.add(tubo); tubo.rotation.z = Math.PI / 2; const V = FLUSSI.vaso(K, tubo, { seme: 9, lungo: VERT ? 4.3 : 3.4, globuli: VERT ? 106 : 84, gocce: 1, colori: { rossi: K.SANGUE.cupo, int: 0x4b5fa8, est: 0x8ea4e0, taglio: 0xc3cff2 } }); V.mat.rossi.color.setHex(0x3f6fe0);
   // spinta del muscolo: il sangue sale nella prima parte di ogni ciclo e le valvole si chiudono nella seconda
   const CIC = 2.8, pompa = t => { const p = (t / CIC) % 1; return p < 0.5 ? Math.sin(Math.PI * p / 0.5) ** 2 : 0; }, fv = t => { const n = Math.floor(t / CIC), p = (t / CIC) % 1, q = clamp(p / 0.5); return 1.5 * (n + q - Math.sin(2 * Math.PI * q) / (2 * Math.PI)); };
   const mVal = std(0xdfe6ff, { roughness: 0.5, emissive: 0x2a3566 }), XV = [-1.55, 1.05], NU = 12, NW = 14, LEM = [];

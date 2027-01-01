@@ -124,7 +124,7 @@ window.CORPO = function (cfg) {
 
   /* ---------- disegni 2D */
   const s2 = document.getElementById('sopra').getContext('2d'), stemma = new Image(); stemma.src = '/*STEMMA*/';
-  function testo(c, t, x, y, corpo, peso, colore, alline = 'left') { c.font = `${peso} ${corpo}px Montserrat`; c.fillStyle = colore; c.textAlign = alline; c.fillText(t, x, y); }
+  function testo(c, t, x, y, corpo, peso, colore, alline = 'left') { c.font = `${peso} ${corpo}px Montserrat`; c.fillStyle = colore; c.textAlign = alline; c.fillText(t, x, y); if (window.__scritte) window.__scritte.push([String(t), c.globalAlpha]); }
   function entra(c, t, corpo, peso, largo, minimo = 24) { c.font = `${peso} ${corpo}px Montserrat`; while (corpo > minimo && c.measureText(t).width > largo) { corpo--; c.font = `${peso} ${corpo}px Montserrat`; } return corpo; }
   function rett(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
   const tasti = [], tondo = s2.roundRect.bind(s2); s2.roundRect = (x, y, w, h, r) => { if (w > 200 && y > 320) tasti.push([x, y, w, h, s2.globalAlpha]); tondo(x, y, w, h, r); };   // targhe scritte sopra la scena: un’etichetta non deve coprirle (1/1/2027, puntata 21)
@@ -203,7 +203,7 @@ window.CORPO = function (cfg) {
     const quale = t => { let k = 0; SCENE.forEach((s, i) => { if (t >= s.inizio) k = i; }); return k; };
     const render = tempo => {
       const t = clamp(tempo, 0, TOTAL); U.uT.value = t; aperti.length = tasti.length = 0; s2.clearRect(0, 0, W, H); quadro++;
-      aggiorna(t, s2); disegna3D();
+      aggiorna(t, s2); if (!window.__senza3D) disegna3D();
       const k = quale(t); testata(s2, SCENE[k].nome);
       IMP.aggiorna(stato, t, { passoHUD: k, notaVisibile: true, hud: SCENE[k].nome });
       IMP.sottotitoli(stato, t, FRASI, { modo: 'parole' });
@@ -214,13 +214,20 @@ window.CORPO = function (cfg) {
           e.pallino.setAttribute('r', r); e.pallino.setAttribute('fill', 'none'); e.pallino.setAttribute('stroke', '#ffffff'); e.pallino.setAttribute('stroke-width', 4); for (const x of [e.ombra, e.riga]) { x.setAttribute('x1', (p.x + (f.x - p.x) / l * r).toFixed(1)); x.setAttribute('y1', (p.y + (f.y - p.y) / l * r).toFixed(1)); } } } }
       window.__t = t;
     };
-    window.renderFrame = render;
+    window.renderFrame = render; window.ETICHETTE = schede.map(s => ({ id: s.id, testo: s.titolo + ' ' + (s.sotto || ''), dura: s.fine - s.inizio, inizio: s.inizio }));
     const sovrapposti = () => { const e = aperti.filter(p => p[4] > 0.12), o = []; e.forEach((a, i) => e.slice(i + 1).forEach(b => { if (a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3]) o.push({ tipo: 'pannelli', dettagli: 'due schede accese una sull’altra' }); }));
       for (const s of schede) { const g = (stato.schede[s.id] || {}).geo; if (!g || !(window.__t > s.inizio + 0.3 && window.__t < s.fine - 0.2)) continue; for (const b of [...e, ...tasti.filter(p => p[4] > 0.5)]) if (g.x < b[0] + b[2] && b[0] < g.x + g.w && g.y < b[1] + b[3] && b[1] < g.y + g.h) o.push({ tipo: 'pannelli', dettagli: 'l’etichetta ' + s.id + ' copre una targa' }); } return o; };
-    window.__controlli = () => IMP.controlli(stato).concat(problemi, sovrapposti(), controlla ? controlla(window.__t) : []);
+    /* i globuli rossi sono sempre rossi: vivo con l'ossigeno, cupo senza, mai blu (1/1/2027). Vale per ogni geometria con userData.globulo */
+    const _gl = new THREE.Color(), _gi = new THREE.Color(), _gh = {}, nonRossi = () => { const o = []; scena.traverseVisible(m => { if (!m.isMesh || !m.geometry.userData.globulo || (m.material.transparent && m.material.opacity < 0.02)) return; const ic = m.instanceColor; for (let i = 0, n = ic ? m.count : 1; i < n; i++) { _gl.copy(m.material.color); if (ic) _gl.multiply(_gi.fromArray(ic.array, 3 * i)); _gl.getHSL(_gh, THREE.SRGBColorSpace); const g = _gh.h * 360; if ((g > 14 && g < 344) || _gh.s < 0.45) { o.push({ tipo: 'globuli', dettagli: 'un globulo rosso ha una tinta fuori dal rosso (#' + _gl.getHexString() + ')' }); break; } } }); return o; };
+    /* due globuli che si attraversano: distanza dei centri minore della somma delle mezze larghezze lungo la congiungente (ellissoidi) */
+    const _um = new THREE.Matrix4(), urtano = () => { const o = []; scena.traverseVisible(m => { if (!m.isInstancedMesh || !m.geometry.userData.globulo || m.material.opacity < 0.3) return; const sp = m.geometry.attributes.aSpento, L = []; for (let i = 0; i < m.count; i++) { if (sp && sp.array[i] > 0.4) continue; m.getMatrixAt(i, _um); const e = _um.elements; if (Math.hypot(e[0], e[1], e[2]) > 1e-4) L.push(e.slice()); }
+      let peggio = 1; const mezza = (e, x, y, z) => Math.hypot(e[0] * x + e[1] * y + e[2] * z, 0.5 * (e[4] * x + e[5] * y + e[6] * z), e[8] * x + e[9] * y + e[10] * z);
+      for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i], b = L[j], x = b[12] - a[12], y = b[13] - a[13], z = b[14] - a[14], d = Math.hypot(x, y, z) || 1e-9, s = mezza(a, x / d, y / d, z / d) + mezza(b, x / d, y / d, z / d); peggio = Math.min(peggio, d / s); } if (peggio < 0.72) o.push({ tipo: 'urti', dettagli: 'due globuli rossi si attraversano (' + peggio.toFixed(2) + ')' }); }); return o; };
+    window.__controlli = () => IMP.controlli(stato).concat(problemi, sovrapposti(), nonRossi(), urtano(), controlla ? controlla(window.__t) : []);
     Promise.all([IMP.caricaFont(), new Promise(r => { if (stemma.complete) r(); else stemma.onload = r; })]).then(() => {
       render(0); window.CORNICE_ESITO = window.corniceSovrapposta(telaCornice, fondo); window.__ready = true; });
   }
-  return { THREE, A, P, FRASI, KIT, clamp, mix, morb, liscia, fin, v3, S, F, TP, TOTAL, VOCE, VERT, W, H, L, U, scena, dentro, camera, geometria, prepara, std, parte, PARTI,
+  const SANGUE = { vivo: 0xd8342c, cupo: 0x86101f };   // globuli rossi con e senza ossigeno
+  return { SANGUE, THREE, A, P, FRASI, KIT, clamp, mix, morb, liscia, fin, v3, S, F, TP, TOTAL, VOCE, VERT, W, H, L, U, scena, dentro, camera, geometria, prepara, std, parte, PARTI,
            opacita, riempi, telecamera, proietta, testo, entra, rett, pannello, azione, chiusura, simboli, avvia, miscele, intero, sfuma, problemi, hash: M3.hash, renderer: vicino, distanza: () => camDist };
 };

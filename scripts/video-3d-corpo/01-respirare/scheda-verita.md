@@ -11,6 +11,8 @@ respiratoria grave è fra i casi da emergenza; consiglio coerente nella scheda �
 cap. 12, p. 9, riguarda la persona incosciente: non va citata qui.)
 **[E]** Regione Lazio, Numero unico di emergenza 112, <https://comunicazione.regione.lazio.it/112/> (voce `nue-112-lazio` del registro
 dei dati): il 112 è gratuito, attivo 24 ore su 24, e fa partire anche l'ambulanza.
+**[F]** OpenStax, «Anatomy and Physiology 2e», 18.3 «Erythrocytes», letto il 1/1/2027,
+<https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes>: «bright red» con l'ossigeno, «darker red» senza.
 
 | # | Che cosa deve essere vero in scena | Fonte | Secondi |
 |---|---|---|---|
@@ -23,19 +25,19 @@ dei dati): il 112 è gratuito, attivo 24 ore su 24, e fa partire anche l'ambulan
 | 7 | I globuli rossi restano **dentro** il capillare. | [B] | 33-47,5 |
 | 8 | Ossigeno (azzurro) **dall'alveolo al sangue**, poi sui globuli rossi. | [A] | 33-46,5 |
 | 9 | Anidride carbonica (giallo) **dal sangue all'alveolo**, poi verso l'uscita. | [A] | entra nel quadro con il sangue che arriva da 33 (da 38 in verticale, dove il quadro è più stretto); passaggio 44,5-47,5; uscita 46-47,5 e 49,5-56 |
-| 10 | Il sangue che arriva è povero di ossigeno (blu), quello che riparte ne è ricco (rosso): colori per convenzione. | [B] | 22-49,5 |
+| 10 | I **globuli rossi sono sempre rossi**: cupo quando arrivano poveri di ossigeno, vivo quando ripartono; mai blu. Il blu resta solo ai vasi, per convenzione. | [F] | 32-49,5 |
 | 11 | Muscoli, polmoni, cuore e cervello indicati al posto giusto. | [B], [C] | 58,5-63,5 |
 | 12 | Difficoltà respiratoria grave: «Chiama subito il 112» e seguire l'operatore; a schermo «112», a voce «uno, uno, due». | [D], [E] | 64-73,5 |
 | 13 | Nota «SCHEMA · NON IN SCALA» in ogni fotogramma. | regola della collana | tutto |
 
 Disegnati e coperti dalla nota: superficie dei lobi (ricostruita da bronchi, coste e diaframma veri), aria, grappolo
 di alveoli, capillari, globuli, molecole, frecce, ampiezza dei movimenti. Semplificazioni volute, da scrivere anche nella pagina:
-- i primi globuli blu sono disegnati senza anidride carbonica, che nella realtà c'è sempre, per far vedere un passaggio alla volta;
+- i primi globuli in arrivo sono disegnati senza anidride carbonica, che nella realtà c'è sempre, per far vedere un passaggio alla volta;
 - i globuli in arrivo sono disegnati senza ossigeno e quelli che ripartono senza anidride carbonica: nella realtà il sangue che arriva
   ne porta ancora, in quantità minore, e quello che riparte conserva parte dell'anidride carbonica;
-- il globulo passa dal blu al rosso man mano che riceve le sue molecole: i colori sono una convenzione, il sangue è sempre rosso;
+- il globulo passa dal rosso cupo al rosso vivo man mano che riceve le sue molecole;
 - l'aria che sta per essere espirata è disegnata tutta azzurra fino a 15,5 s e da 58 a 77 s (il giallo si vede solo da 49,5 a 56 s); l'aria espirata contiene ancora ossigeno;
-- lo scambio dei gas nella realtà continua anche mentre si espira; qui l'ossigeno smette di passare a 46,5 s e qualche globulo resta viola;
+- lo scambio dei gas nella realtà continua anche mentre si espira; qui l'ossigeno smette di passare a 46,5 s e qualche globulo resta rosso cupo;
 - il respiro è rallentato: nella scena dell'alveolo una sola inspirazione dura circa 13 secondi.
 
 Per la pagina, che cosa vuol dire «grave» ([D]): respira a fatica, non riesce a parlare, labbra o pelle bluastre, grigie o molto pallide,

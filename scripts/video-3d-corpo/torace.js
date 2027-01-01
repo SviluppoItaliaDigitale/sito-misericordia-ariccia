@@ -39,8 +39,8 @@ window.TORACE = (function () {
     parte('arterie', prepara(std(0xd32f2f), {})); parte('vene', prepara(std(0x4f7fe8), {})); parte('arterie_polm', prepara(std(0x4f7fe8), { vertice: V })); parte('vene_polm', prepara(std(0xd32f2f), { vertice: V }));
     const VASI = ['arterie', 'vene', 'arterie_polm', 'vene_polm'], cc = v3(P.cuore);
     /* opacità dell'insieme: tor 0 = figura intera, 1 = dettaglio del torace; fuori 0 = solo bronchi e profili; lon 0 = nascosto */
-    function aspetto(t, { tor = 0, fuori = 1, lon = 1, coste = 1, bpm = 72, fase = null, forza = 1 }) {
-      aPelle.value = clamp(mix(1, 0.42, tor) * fuori); PARTI.pelle.visible = aPelle.value > 0.01;
+    function aspetto(t, { tor = 0, fuori = 1, lon = 1, coste = 1, bpm = 72, fase = null, forza = 1, pelle = 1 }) {
+      aPelle.value = clamp(mix(1, 0.42, tor) * fuori * pelle); PARTI.pelle.visible = aPelle.value > 0.01;
       opacita('costole', clamp(mix(0.72, 0.30, tor) * fuori * coste)); opacita('colonna', clamp(mix(0.85, 0.5, tor) * lon));
       for (const n of LOBI) opacita(n, clamp(mix(0.16, mix(0.9, 0.85, tor), fuori) * lon));
       opacita('trachea', lon * (fuori < 1 ? mix(0.38, 1, fuori) : mix(0.9, 0.55, tor))); opacita('laringe', lon * 0.9); opacita('diaframma', lon);

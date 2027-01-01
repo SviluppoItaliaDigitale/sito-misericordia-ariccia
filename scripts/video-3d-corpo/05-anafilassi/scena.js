@@ -69,7 +69,7 @@
   function aggiorna(t, s2) {
     const R = T.resp(t); TORACE.uResp.value = R; const d = K.telecamera(CAM, t), lon = ss(0.06, 0.42, d), int = ss(2.0, 3.6, d / (VERT ? 0.86 : 1));
     const calo = ss(T_PRE, T_PRE + 1.5, t) * (1 - 0.8 * ss(T_ADR, T_ADR + 3, t));
-    T.aspetto(t, { tor: 0.45 * (1 - int), fuori: 1, lon, fase: battito(t), forza: 1 }); T.aria(0, 0, 0.001); PARTI.pelle.visible = lon > 0.01;
+    T.aspetto(t, { tor: 0.45 * (1 - int), fuori: 1, lon, pelle: lon, fase: battito(t), forza: 1 }); T.aria(0, 0, 0.001); 
     K.opacita('costole', 0.34 * lon); K.opacita('colonna', 0.4 * lon); for (const n of T.LOBI) K.opacita(n, 0.20 * lon); K.opacita('diaframma', 0.22 * lon); K.opacita('trachea', 0.6 * lon); K.opacita('laringe', 0.6 * lon); K.opacita('arterie', 0.42 * lon); K.opacita('vene', 0.34 * lon); K.opacita('arterie_polm', 0.3 * lon); K.opacita('vene_polm', 0.3 * lon);
     T.acc.bro.value = 0.8 * fin(t, M2 - 1, M2 + 1, 0.5, 0.5); const w = k => mix(1, k, calo); CIR.aggiorna(corsa(t), { testa: w(0.5), braccia: w(0.3), gambe: w(0.3), pancia: w(0.4) }, lon, mix(0.7, 1.55, int));
     const v1 = (1 - ss(0.07, 0.22, d)) * (t < F(4, 0.3) && t < M2 ? 1 : 0), v2 = (1 - ss(0.07, 0.22, d)) * (v1 > 0 || t < M2 ? 0 : 1);

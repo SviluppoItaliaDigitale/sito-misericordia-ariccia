@@ -129,7 +129,7 @@
   const US = UG * rS * 0.9, sezione = new THREE.Group(); dentro.add(sezione);
   grappolo.updateMatrixWorld(true); { const p = DAV.clone(); grappolo.localToWorld(p); sezione.position.copy(p); } sezione.scale.setScalar(US); sezione.rotation.y = AZ * Math.PI / 180;
   const RI = 1.0, RE = 1.055, GAP = 0.34;                          // parete sottile; in alto l'apertura verso il condotto (mezzo angolo)
-  const matPar = std(0xf0a39c, { roughness: 0.5 }), matTag = std(0xffd0c6, { roughness: 0.8 }), matCapP = std(0xd98a86, { roughness: 0.5 }), matInt = std(0x6d2a33, { roughness: 0.8 }), matDie = std(0x8d4450, { roughness: 0.9 });
+  const matPar = std(0xf0a39c, { roughness: 0.5 }), matTag = std(0xffd0c6, { roughness: 0.8 }), matCapP = std(0xd98a86, { roughness: 0.5 }), matInt = std(0xc78d92, { roughness: 0.8 }), matDie = std(0x8d4450, { roughness: 0.9 });
   const SEZ = [matPar, matTag, matCapP, matInt, matDie], mettiS = (g, m, z = 0, o = 3) => { const me = new THREE.Mesh(g, m); me.position.z = z; me.renderOrder = o; sezione.add(me); return me; };
   mettiS(new THREE.SphereGeometry(RI, 72, 48, Math.PI, Math.PI, GAP, Math.PI - GAP), matPar); mettiS(new THREE.SphereGeometry(RE, 72, 48, Math.PI, Math.PI, GAP, Math.PI - GAP), matDie);
   mettiS(new THREE.RingGeometry(RI, RE, 96, 1, Math.PI / 2 + GAP, 2 * Math.PI - 2 * GAP), matTag, 0.012);
@@ -148,14 +148,15 @@
   mettiS(mezzoTubo(capN, () => rCI, 140), matInt, 0, 3); mettiS(mezzoTubo(capN, () => rCE, 140), matCapP, 0, 2);
   for (const s of [-1, 1]) mettiS(nastro(u => { const [c, n] = capN(u); return [[c[0] + s * n[0] * rCI, c[1] + s * n[1] * rCI, 0], [c[0] + s * n[0] * rCE, c[1] + s * n[1] * rCE, 0]]; }, 140), matTag, 0.003, 4);
   // globuli rossi: dischi più sottili al centro, in fila dentro il capillare
-  const disco = new THREE.SphereGeometry(1, 32, 20); { const p = disco.attributes.position; for (let i = 0; i < p.count; i++) { const r = Math.hypot(p.getX(i), p.getZ(i)); p.setY(i, p.getY(i) * (0.24 + 0.34 * r * r)); } disco.computeVertexNormals(); }
+  const disco = new THREE.SphereGeometry(1, 32, 20); { const p = disco.attributes.position; for (let i = 0; i < p.count; i++) { const r = Math.hypot(p.getX(i), p.getZ(i)); p.setY(i, p.getY(i) * (0.24 + 0.34 * r * r)); } disco.computeVertexNormals(); disco.userData.globulo = true; }
   const N_GR = 22, matGR = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4, transparent: true }), gr = new THREE.InstancedMesh(disco, matGR, N_GR); gr.frustumCulled = false; gr.renderOrder = 5; sezione.add(gr); const fGR = K.sfuma(gr);
-  for (let i = 0; i < N_GR; i++) gr.setColorAt(i, BLU);
+  const CUPO = new THREE.Color(K.SANGUE.cupo), VIVO = new THREE.Color(K.SANGUE.vivo);   // mai blu: il blu resta solo ai vasi, per convenzione
+  for (let i = 0; i < N_GR; i++) gr.setColorAt(i, CUPO);
   const uS = s => (CODA + s) / LCAP, VEL = 0.372 / LCAP, uGR = (i, t) => ((i / N_GR + VEL * t) % 1);
   const poseGR = (i, t) => { const u = uGR(i, t), [c, n] = capN(u), w = 0.03 * Math.sin(t * 1.7 + i * 2.1); _v.set(c[0] + n[0] * w, c[1] + n[1] * w, -0.05);
       _e.set(0.95 + 0.18 * Math.sin(t * 0.9 + i), 0, Math.atan2(n[1], n[0]) - Math.PI / 2 + 0.22 * Math.sin(t * 1.1 + i * 1.9)); _q.setFromEuler(_e); _s.setScalar(0.205); return _m.compose(_v, _q, _s); };
   function aggiornaGR(t) { for (let i = 0; i < N_GR; i++) { const u = uGR(i, t); gr.setMatrixAt(i, poseGR(i, t)); fGR(i, clamp(u / 0.03) * clamp((1 - u) / 0.03));
-      const A = ARRIVI.get(i + ':' + Math.round(i / N_GR + VEL * t - u)); gr.setColorAt(i, _c.copy(BLU).lerp(ROS, A ? A.reduce((s, x) => s + ss(x - 0.25, x + 0.45, t), 0) / Math.max(2, A.length) : 0)); } fGR.fine(); gr.instanceMatrix.needsUpdate = true; gr.instanceColor.needsUpdate = true; }
+      const A = ARRIVI.get(i + ':' + Math.round(i / N_GR + VEL * t - u)); gr.setColorAt(i, _c.copy(CUPO).lerp(VIVO, A ? A.reduce((s, x) => s + ss(x - 0.25, x + 0.45, t), 0) / Math.max(2, A.length) : 0)); } fGR.fine(); gr.instanceMatrix.needsUpdate = true; gr.instanceColor.needsUpdate = true; }
   // molecole: ossigeno (due sfere azzurre) dall'alveolo al globulo; anidride carbonica (tre sfere gialle) dal sangue all'alveolo
   function molecole(n, colori, raggi, posti) { const m = colori.map(c => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.35, roughness: 0.35, transparent: true }));
     const im = colori.map((c, k) => { const x = new THREE.InstancedMesh(new THREE.SphereGeometry(raggi[k], 16, 12), m[k], n * posti[k].length); x.frustumCulled = false; x.renderOrder = 8; sezione.add(x); return x; }), ff = im.map(x => K.sfuma(x));

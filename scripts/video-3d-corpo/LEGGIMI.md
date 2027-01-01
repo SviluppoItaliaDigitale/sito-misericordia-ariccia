@@ -67,3 +67,9 @@ python3 $C/audio.py $C/01-respirare pagina.html                 # musica.wav, sf
 - **Dissolvenze dei pezzi comuni**: `K.intero(g)`. Non si sfuma l'opacità dei singoli materiali: mentre un pezzo compare se ne vedono gli
   strati interni e, con due pezzi vicini, l'ordine di profondità si inverte di scatto.
 - **Testi diversi fra orizzontale e verticale** (`VERT ? '…' : '…'`): si accorcia la forma, mai il senso («Muscoli e diaframma», puntata 1).
+- **Globuli rossi sempre rossi** (`K.SANGUE.vivo` con l'ossigeno, `K.SANGUE.cupo` senza), mai blu: il blu resta ai vasi, per convenzione. Il controllo
+  `globuli` ferma il render; ogni geometria di globulo ha `userData.globulo = true`.
+- **Le cellule non si attraversano**: posti staccati con `FLUSSI.impacca`, una sola velocità per tutte; controllo `urti`.
+- **Il corpo sfuma insieme al resto** quando si entra in un vaso: `T.aspetto({ …, pelle: lon })`. Sul video finito, `scatti.py` cerca gli oggetti che
+  compaiono o spariscono in un fotogramma.
+- **Ogni scritta resta il tempo di leggerla**: `lettura.py p.html` prima del render (1 s più 0,035 s a carattere).
