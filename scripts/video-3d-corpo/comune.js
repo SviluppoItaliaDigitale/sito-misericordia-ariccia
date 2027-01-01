@@ -135,7 +135,7 @@ window.CORPO = function (cfg) {
     : { fascia: { y: 40, h: 84, w: 940, sx: 46, dx: 170, stemma: 92 }, firma: { x: 48, y: 134, corpo: 28 }, nota: { y: 64 }, azione: { x: 1190, y: 300, w: 640, h: 320 } };
   function testata(c, nomeScena) {
     const Fa = LAY.fascia, libero = Fa.w - Fa.sx - Fa.dx; c.save();
-    if (VERT) { const g = c.createLinearGradient(0, 0, 0, Fa.y + 4); g.addColorStop(0, 'rgba(6,22,51,1)'); g.addColorStop(0.8, 'rgba(6,22,51,.96)'); g.addColorStop(1, 'rgba(6,22,51,0)'); c.fillStyle = g; c.fillRect(0, 0, W, Fa.y + 4); }
+    if (VERT) { const yF = Fa.y - Math.round(Fa.h * 0.11), x = Fa.w + 18, g = c.createLinearGradient(0, yF, 0, yF + 70); g.addColorStop(0, 'rgba(6,22,51,1)'); g.addColorStop(1, 'rgba(6,22,51,0)'); c.fillStyle = 'rgb(6,22,51)'; c.fillRect(0, 0, W, yF + 1); c.fillStyle = g; c.fillRect(x, yF + 1, W - x, 70); }   // piena fino al filo giallo: sopra la testata non spunta la scena
     c.fillStyle = KIT.giallo; c.fillRect(0, Fa.y - Math.round(Fa.h * 0.11), Fa.w + 18, Math.round(Fa.h * 0.9));
     c.fillStyle = KIT.blu; c.fillRect(0, Fa.y, Fa.w, Fa.h);
     const corpo = Math.min(entra(c, cfg.titolo, VERT ? 40 : 34, 600, libero), entra(c, nomeScena, VERT ? 40 : 34, 700, libero * 1.1));

@@ -79,7 +79,7 @@
   /* ---------- frecce gialle del movimento */
   function freccia(col = 0xFCEB0C) { const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: col, transparent: true, depthTest: false });
     const a = new THREE.Mesh(new THREE.CylinderGeometry(0.0042, 0.0042, 1, 16), m), p = new THREE.Mesh(new THREE.ConeGeometry(0.0115, 0.022, 24), m); g.add(a, p); a.renderOrder = p.renderOrder = 11; dentro.add(g);
-    return (da, dir, lung, vis) => { g.visible = vis > 0.01 && lung > 0.004; if (!g.visible) return; m.opacity = vis; g.position.copy(da); g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); a.scale.y = lung; a.position.y = lung / 2; p.position.y = lung + 0.011; }; }
+    return (da, dir, lung, vis) => { g.visible = vis > 0.04 && lung > 0.004; if (!g.visible) return; g.scale.setScalar(vis); g.position.copy(da); g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); a.scale.y = lung; a.position.y = lung / 2; p.position.y = lung + 0.011; }; }
   const GIU = new THREE.Vector3(0, -1, 0), SU = new THREE.Vector3(0, 1, 0), DX = new THREE.Vector3(1, 0, 0), SX = new THREE.Vector3(-1, 0, 0);
   const fDia = [freccia(), freccia()], fLat = [freccia(), freccia()];
   const PD = [new THREE.Vector3(-0.055, 1.165, 0.17), new THREE.Vector3(0.06, 1.155, 0.17)], PL = [new THREE.Vector3(-0.145, 1.15, 0.13), new THREE.Vector3(0.145, 1.15, 0.13)];
@@ -181,7 +181,7 @@
   /* anidride carbonica: viaggia negli spazi fra un globulo e l'altro, due per spazio su corsie diverse, messa per il lungo; così
      non sta mai sopra l'ossigeno dei globuli (giro 8). Ogni spazio ha il suo punto di passaggio, sparso lungo l'arco */
   const GS = N_C / 2, PER = GS / (N_GR * VEL);
-  const posC = (i, t) => { const g0 = i >> 1, lato = i % 2, tau = (uS(ARCO / 2 - 0.3) - (g0 + 0.5) / N_GR) / VEL, n = Math.floor((t - tau + T_PASSA + 0.4) / PER), g = g0 - GS * n, h = ((2 * g + lato) * 0.618034 % 1 + 1) % 1, uA = inArco(h * 0.8), tq = (uA - (g + 0.5) / N_GR) / VEL, q = t - tq, u = uA + VEL * Math.min(0, q), cor = (lato ? 1 : -1) * 0.118, [c, no] = capN(Math.max(0.002, u)), [k] = capN(uA), r = Math.hypot(...k);
+  const posC = (i, t) => { const g0 = i >> 1, lato = i % 2, tau = (uS(ARCO / 2 - 0.3) - (g0 + 0.5) / N_GR) / VEL, n = Math.floor((t - tau + T_PASSA + 0.4) / PER), g = g0 - GS * n, h = ((2 * g + lato) * 0.618034 % 1 + 1) % 1, uA = inArco(h * 0.8), tq = (uA - (g + 0.5) / N_GR) / VEL, q = t - tq, u = uA + VEL * Math.min(0, q), cor = (lato ? 1 : -1) * 0.118, [c, no] = capN(Math.max(0.002, q > 0 ? uA + VEL * Math.min(q, 1.15) : u)), k = c, r = Math.hypot(...k);   // salendo verso la parete continua a viaggiare con i globuli: resta nel suo spazio
     const b = ss(0, 1, q), s = ss(0.9, 4.4, q), sx = ss(0, 0.60, s), x1 = (hash(g * 9.1 + lato * 5.3) - 0.5) * 0.24, yF = t - q + 2.9 > T_ELIM ? 1.85 : 0.35;
     return { ph: clamp((q + T_PASSA) / T_C), q, h, ang: Math.atan2(no[1], no[0]) + (lato ? 0.5 : -0.5) * Math.max(0, q) * b, al: clamp((u - 0.002) / 0.02), nasce: tq - T_PASSA, p: [mix(mix(c[0] + no[0] * cor, k[0] / r * 0.86, b), x1, sx) + 0.03 * Math.sin(t * 1.9 + i) * b, mix(mix(c[1] + no[1] * cor, k[1] / r * 0.86, b), yF, s), mix(0.16, -0.10 - 0.08 * hash(i), ss(0.03, 0.35, s))] }; };
   const corpiO = q => [-0.036, 0.036].map(d => [q.p[0] + d * q.dir[0], q.p[1] + d * q.dir[1], 0.046]), corpiC = q => [-0.062, 0, 0.062].map(d => [q.p[0] + d * Math.cos(q.ang), q.p[1] + d * Math.sin(q.ang), d ? 0.040 : 0.046]), spazio = (A, B) => { let m = 9; for (const a of A) for (const b of B) m = Math.min(m, Math.hypot(a[0] - b[0], a[1] - b[1]) - a[2] - b[2]); return m; };
@@ -199,7 +199,8 @@
   const contro = t => { const E = []; const prova = (q, ing, nome, ir = ing) => { const [x, y, z] = q.p; if (y > yC && y < yC + 1.3 && Math.hypot(x, Math.min(0, z)) + ing > condR((y - yC) / 1.3)) E.push({ tipo: 'molecole', dettagli: nome + ' nella parete del condotto a y ' + y.toFixed(2) }); const r = Math.hypot(x, y); if (y < 0.9 && r > RI - ir && r < RE + 0.045 + ir && z < 0.062) E.push({ tipo: 'molecole', dettagli: nome + ' tagliata dalla parete dell’alveolo, raggio ' + r.toFixed(2) + ' z ' + z.toFixed(2) }); };
     for (let i = 0; i < N_O; i++) { const q = posO(i, t); if (q.entra && q.al > 0) { prova(q, 0.085, 'ossigeno', 0.046 + 0.036 * Math.abs(q.dir[0] * q.p[0] + q.dir[1] * q.p[1]) / Math.hypot(q.p[0], q.p[1])); if (q.p[0] < -2.2 && q.ph > 0.2) E.push({ tipo: 'molecole', dettagli: 'ossigeno sul sangue che arriva' }); } } for (let i = 0; i < N_C; i++) { const q = posC(i, t); if (q.nasce > NATA && q.al > 0) prova(q, 0.105, 'anidride carbonica'); }
     /* due molecole disegnate una sull'altra, dalla parete al globulo (giro 8) */
-    const V = []; for (let i = 0; i < N_O; i++) { const q = posO(i, t); if (q.entra && q.al > 0.5 && q.ph > 0.40 * K0) V.push(['ossigeno', corpiO(q)]); } for (let i = 0; i < N_C; i++) { const q = posC(i, t); if (q.nasce > NATA && q.al > 0.5 && q.q < 1.2) V.push(['anidride carbonica', corpiC(q)]); } for (let a = 0; a < V.length; a++) for (let b = a + 1; b < V.length; b++) { const m = spazio(V[a][1], V[b][1]); if (m < -0.012) E.push({ tipo: 'molecole', dettagli: V[a][0] + ' sopra ' + V[b][0] + ' di ' + (-m).toFixed(3) + ' a ' + V[a][1][0].slice(0, 2).map(x => x.toFixed(2)) }); } return E; };
+    const V = []; for (let i = 0; i < N_O; i++) { const q = posO(i, t); if (q.entra && q.al > 0.5 && q.ph > 0.40 * K0) V.push(['ossigeno', corpiO(q)]); } for (let i = 0; i < N_C; i++) { const q = posC(i, t); if (q.nasce > NATA && q.al > 0.5 && q.q < 1.2) V.push(['anidride carbonica', corpiC(q)]); } for (let a = 0; a < V.length; a++) for (let b = a + 1; b < V.length; b++) { const m = spazio(V[a][1], V[b][1]); if (m < -0.012) E.push({ tipo: 'molecole', dettagli: V[a][0] + ' sopra ' + V[b][0] + ' di ' + (-m).toFixed(3) + ' a ' + V[a][1][0].slice(0, 2).map(x => x.toFixed(2)) }); } /* anidride carbonica sopra un globulo mentre risale (giro 9): distanza dai globuli vicini lungo il capillare */
+    for (let i = 0; i < N_C; i++) { const q = posC(i, t); if (!(q.nasce > NATA && q.al > 0.5 && q.q < 1.3)) continue; for (let j = 0; j < N_GR; j++) { const [c, n] = capN(uGR(j, t)), dx = q.p[0] - c[0], dy = q.p[1] - c[1], a = dx * n[1] - dy * n[0], b = dx * n[0] + dy * n[1]; if ((a / 0.17) ** 2 + (b / 0.15) ** 2 < 0.75) E.push({ tipo: 'molecole', dettagli: 'anidride carbonica sopra un globulo a ' + q.q.toFixed(2) + ' s dalla risalita' }); } } return E; };
   // la molecola (o il globulo) che all'istante t ha la fase più vicina a quella chiesta
   const scegli = (n, f) => { let b = [9, 0]; for (let i = 0; i < n; i++) { const d = Math.abs(f(i)); if (d < b[0]) b = [d, i]; } return b[1]; };
   function aggiornaMolecole(t, R) {
@@ -219,8 +220,8 @@
     { t: F(3, 0.10), c: [VERT ? 0 : -0.025, 1.375, 0.10], az: 20, el: 4, d: 0.55, dv: 1.0 },
     { t: F(3, 0.36), c: pt(0.42), az: 6, el: 4, d: 0.42 },
     { t: F(3, 0.62), c: pt(0.88), az: -12, el: 4, d: 0.20 },
-    { t: M_GR + 0.6, c: [C[0], C[1] + 0.0004, C[2]], az: AZ - 10, el: 4, d: 0.0255, dv: 1.12 },
-    { t: F(4, 0.9), az: AZ + 16, el: 8, d: 0.0240, facilita: 'lineare' },
+    { t: M_GR + 0.6, c: [C[0], C[1] - (VERT ? 0.0008 : -0.0004), C[2]], az: AZ - 10, el: 4, d: VERT ? 0.0305 : 0.0255, dv: 1.12 },
+    { t: F(4, 0.9), az: AZ + 16, el: 8, d: VERT ? 0.0290 : 0.0240, facilita: 'lineare' },
     { t: M_SEZ + 1.1, c: [CS[0], CS[1] - (VERT ? 0.60 : 0.42) * US, CS[2]], az: AZ, el: 0, d: 0.0126, dv: 1.16 },
     { t: F(6, 0.02), az: AZ + 7, el: 3, d: 0.0122, facilita: 'lineare' },
     { t: M_ESCI, az: AZ - 7, el: 2, d: 0.0124, facilita: 'lineare' },
@@ -238,7 +239,7 @@
   const capP = u => { const [c] = capN(u); return [c[0], c[1], 0.05]; }, cc = P.cuore;
   const I_G = TP(5, 'globuli', 0.8) - 0.2, M_O = scegli(N_O, i => { const q = posO(i, T_OSS + 0.6); return q.ph - 0.10 + (q.entra ? 0 : 5); }), M_C = (() => { let b = [-9, 0]; for (let i = 0; i < N_C; i++) { const q = posC(i, T_CO2 + 0.6); if (q.q < -2.6 || q.q > -0.9 || q.nasce < NATA) continue; let m = 9; for (let k = 0; k <= 16; k++) { const t = T_CO2 + 0.6 + k * 0.24, a = posC(i, t).p; for (let j = 0; j < N_O; j++) { const o = posO(j, t); if (o.entra) m = Math.min(m, Math.hypot(a[0] - o.p[0], a[1] - o.p[1])); } } m = Math.min(m, 0.15) - 0.2 * posC(i, T_CO2 + 4.4).p[0]; if (m > b[0]) b = [m, i]; } return b[1]; })(), M_G = scegli(N_GR, j => uGR(j, I_G) - uS(ARCO / 2 + (VERT ? 0.55 : 0.75)));
   const SCHEDE = [
-    { id: 'diaframma', titolo: 'Diaframma', sotto: 'si contrae e scende', punto: conR([0.075, 1.15, 0.17]), verso: { dx: 430, dy: 90 }, versoV: { dx: 210, dy: 300 }, inizio: TP(2, 'diaframma', 0.05) - 0.1, fine: T_X },
+    { id: 'diaframma', titolo: 'Diaframma', sotto: 'si contrae e scende', punto: conR([0.075, 1.15, 0.17]), verso: { dx: 430, dy: 90 }, fissaV: [800, 1240], inizio: T_CONTRAE - 0.1, fine: T_X },
     { id: 'trachea', titolo: 'Trachea', punto: () => v3(pt(0.16)), verso: { dx: 330, dy: -60 }, versoV: { dx: 230, dy: -170 }, inizio: TP(3, 'trachea', 0.25) - 0.15, fine: TP(3, 'percorre', 0.6) - 0.3 },
     { id: 'bronchi', titolo: 'Bronchi', punto: conR(pt(0.52)), verso: { dx: -360, dy: -130 }, fissaV: [180, 380], inizio: TP(3, 'bronchi', 0.45) - 0.15, fine: TP(3, 'percorre', 0.6) + 0.5 },
     Object.assign({ id: 'alveoli', titolo: 'Alveoli', sotto: 'piccole sacche d’aria', verso: { dx: -430, dy: 60 }, fissaV: [235, 1235], inizio: M_GR + 0.5, fine: F(5, -0.06) }, locG(PUNTO_ALV)),
@@ -287,7 +288,7 @@
     const esce = ss(M_ESCI - 0.30, M_ESCI + 0.25, t), vS = ss(M_SEZ + 0.35, M_SEZ + 1.0, t) * (1 - esce) * (t < F(7) ? 1 : 0), vG = (1 - ss(0.13, 0.20, dn)) * Math.max(1 - ss(M_SEZ + 0.4, M_SEZ + 1.05, t), esce);
     vGr = vG; if (vG > 0.004) { grappolo.scale.setScalar(UG * (0.94 + 0.08 * R)); matAlv.opacity = 0.95; }
     vSe = vS; if (vS > 0.004) { aggiornaGR(t); aggiornaMolecole(t, R); }
-    K.azione(s2, t, { inizio: TP(9, 'chiama', 0.45) - 0.3, fine: F(10, 0.02), simbolo: 'tel', titolo: 'Chiama subito il 112', righe: ['e segui le indicazioni', 'dell’operatore'] });
+    K.azione(s2, t, { inizio: TP(9, 'chiama', 0.45) - 0.3, fine: F(10, 0.02), simbolo: 'tel', titolo: 'Chiama subito il 112', righe: ['e segui le indicazioni dell’operatore'] });
     K.chiusura(s2, t, T_FINE, { frase: 'Ogni respiro conta' });
   }
   // effetti sonori a tempo con le immagini, letti da audio.py: respiro (inspira/espira), passaggi, comparsa delle schede
