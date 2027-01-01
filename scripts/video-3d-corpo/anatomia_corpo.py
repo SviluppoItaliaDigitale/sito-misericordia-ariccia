@@ -16,6 +16,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from anatomia import scarica, leggi_obj, semplifica, unisci, impacchetta   # noqa: E402
 
 # nome del gruppo -> (concetti FMA dell'albero PART-OF, file FJ dell'albero IS-A, frazione di triangoli)
+# ossa del polso: nell'atlante non fanno parte del concetto «mano», senza di loro resta un vuoto fra avambraccio e dita
+POLSO_DX = ['FMA23725'] + [f'FMA{k}' for k in (24435, 24437, 24439, 24441, 24443, 24446, 24448)]
+POLSO_SX = [f'FMA{k}' for k in (24436, 24438, 24440, 24442, 24444, 24445, 24447, 24449)]
 RESP = {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)}, 'bronchi': True, 'lobi': True,
         'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs']}
 # addome: organi in più per le puntate su digestione, zuccheri, acqua e reni
@@ -27,15 +30,15 @@ DIGERENTE = dict(RESP, gruppi=dict(RESP['gruppi'], cranio=(['FMA46565'], [], 0.1
                  ileo=(['FMA7208'], [], 0.9), crasso=(['FMA7201'], [], 0.35), porta=(['FMA50735'], [], 0.35), biliari=(['FMA14668', 'FMA14669', 'FMA14670', 'FMA14539'], [], 0.6)))
 # scheletro completo per le puntate su ossa e movimento
 SCHELETRO = dict(RESP, gruppi=dict(RESP['gruppi'], cranio=(['FMA46565'], [], 0.16), cinto=(['FMA13322', 'FMA13323', 'FMA13395', 'FMA13396'], [], 0.4),
-                 braccia=(['FMA23130', 'FMA23131', 'FMA23464', 'FMA23465', 'FMA23467', 'FMA23468'], [], 0.35), mani=(['FMA9713', 'FMA9714'], [], 0.3),
+                 braccia=(['FMA23130', 'FMA23131', 'FMA23464', 'FMA23465', 'FMA23467', 'FMA23468'], [], 0.35), mani=(['FMA9713', 'FMA9714'] + POLSO_DX + POLSO_SX, [], 0.3),
                  bacino=(['FMA16580'], [], 0.3), femori=(['FMA24474', 'FMA24475'], [], 0.35), gambe=(['FMA24477', 'FMA24478', 'FMA24480', 'FMA24481', 'FMA24486', 'FMA24487'], [], 0.35),
                  piedi=(['FMA11343', 'FMA11344'], [], 0.3)))
 # difese e rete linfatica (16): milza (albero IS-A), timo, intestino; sistema nervoso (17): midollo spinale e ossa
 LINFA = dict(RESP, gruppi=dict(RESP['gruppi'], milza=([], ['FJ2561'], 0.6), timo=(['FMA9607'], [], 0.6), stomaco=(['FMA7148'], [], 1.0), digiuno=(['FMA7207'], [], 0.9), ileo=(['FMA7208'], [], 0.9)))
 NERVI = dict(RESP, gruppi=dict(RESP['gruppi'], rachide=(['FMA13478'], [], 0.14), bacino=(['FMA16580'], [], 0.35), femori=(['FMA24474', 'FMA24475'], [], 0.5),
-             braccia=(['FMA23130', 'FMA23131', 'FMA23464', 'FMA23465', 'FMA23467', 'FMA23468'], [], 0.35), mani=(['FMA9713', 'FMA9714'], [], 0.3), bicipiti=([], ['FJ1478', 'FJ1512', 'FJ1478M', 'FJ1512M'], 0.5)))
+             braccia=(['FMA23130', 'FMA23131', 'FMA23464', 'FMA23465', 'FMA23467', 'FMA23468'], [], 0.35), mani=(['FMA9713', 'FMA9714'] + POLSO_DX + POLSO_SX, [], 0.3), bicipiti=([], ['FJ1478', 'FJ1512', 'FJ1478M', 'FJ1512M'], 0.5)))
 # braccio sinistro che si piega (18): ossa separate e muscoli veri
-MUSCOLI = dict(RESP, gruppi=dict(RESP['gruppi'], cinto=(['FMA13396', 'FMA13323'], [], 0.5), omero=(['FMA23131'], [], 0.8), ulna=(['FMA23468'], [], 0.9), radio=(['FMA23465'], [], 0.9), mano=(['FMA9714'], [], 0.5),
+MUSCOLI = dict(RESP, gruppi=dict(RESP['gruppi'], cinto=(['FMA13396', 'FMA13323'], [], 0.5), omero=(['FMA23131'], [], 0.8), ulna=(['FMA23468'], [], 0.9), radio=(['FMA23465'], [], 0.9), mano=(['FMA9714'] + POLSO_SX, [], 0.5),
                bicipite=([], ['FJ1478M', 'FJ1512M'], 0.8), tricipite=([], ['FJ1477M', 'FJ1479M', 'FJ1480M'], 0.7), brachiale=([], ['FJ1486M'], 0.7)))
 PUNTATE = {
     '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI,
@@ -46,6 +49,9 @@ PUNTATE = {
 SEGMENTI = ['FMA68211', 'FMA68212', 'FMA68213', 'FMA68214', 'FMA68215', 'FMA68216', 'FMA68218', 'FMA68220', 'FMA68221',
             'FMA68321', 'FMA68222', 'FMA68223', 'FMA68225', 'FMA68226', 'FMA68227', 'FMA68228', 'FMA68230', 'FMA68231',
             'FMA68232', 'FMA68233']
+
+
+LISCIA = {'vescica': (2, 14), 'omero': (1, 3), 'ulna': (1, 3), 'radio': (1, 3)}   # suddivisioni e giri di lisciatura
 
 
 def affina(v, f, volte=2, giri=14):
@@ -137,7 +143,7 @@ def main():
             file.append(p)
         pezzi = [semplifica(*leggi_obj(p)[:2], fraz) for p in file if os.path.exists(p)]
         if not pezzi: sys.exit('gruppo vuoto: ' + nome)
-        v, f = unisci(pezzi); v, f = affina(v, f) if nome == 'vescica' else (v, f); A['gruppi'][nome] = impacchetta(v, f)
+        v, f = unisci(pezzi); v, f = affina(v, f, *LISCIA[nome]) if nome in LISCIA else (v, f); A['gruppi'][nome] = impacchetta(v, f)
         A['punti'][nome] = v.mean(0).round(4).tolist()
         print(f'{nome:12s} parti {len(pezzi)} triangoli {len(f)}')
     if cfg.get('lobi'):
