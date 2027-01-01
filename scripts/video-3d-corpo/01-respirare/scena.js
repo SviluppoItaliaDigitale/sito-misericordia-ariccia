@@ -26,7 +26,7 @@
   const RESPIRI = [[0, 0]];
   const metti = (t, r) => { const u = RESPIRI[RESPIRI.length - 1]; if (t > u[0] + 0.05) RESPIRI.push([t, r]); };
   function cicli(a, b) { metti(a, 0); const n = Math.max(1, Math.round((b - a) / 4.4)), T = (b - a) / n; for (let i = 0; i < n; i++) { metti(a + i * T + 0.40 * T, 1); metti(a + (i + 1) * T - 0.06 * T, 0); } metti(b, 0); }
-  cicli(0, T_CONTRAE); metti(T_ENTRA, 1); metti(T_X, 1); metti(F(3, 0.02), 0);
+  cicli(0, F(2, -0.03)); metti(T_CONTRAE, 0); metti(T_ENTRA, 1); metti(T_X, 1); metti(F(3, 0.02), 0);
   metti(F(3, 0.12), 0); metti(F(3, 0.97), 1); metti(F(3, 0.97) + 3.2, 0); metti(F(5, -0.08), 0); metti(T_ELIM, 1); metti(F(7, -0.28), 0); metti(T_RIL - 0.1, 1); metti(T_RIL, 1); metti(F(7, 0.8), 0); cicli(F(8, 0.0), TOTAL + 4);
   const resp = t => { let i = 0; while (i < RESPIRI.length - 2 && t >= RESPIRI[i + 1][0]) i++; const a = RESPIRI[i], b = RESPIRI[i + 1]; return mix(a[1], b[1], morb((t - a[0]) / (b[0] - a[0]))); };
   const verso = t => resp(t + 0.05) - resp(t - 0.05);           // > 0 inspira, < 0 espira

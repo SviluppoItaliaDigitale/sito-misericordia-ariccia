@@ -19,7 +19,7 @@ from anatomia import scarica, leggi_obj, semplifica, unisci, impacchetta   # noq
 RESP = {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)}, 'bronchi': True, 'lobi': True,
         'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs']}
 PUNTATE = {
-    '02': RESP,
+    '02': RESP, '03': RESP,
     '01': {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)},
            'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs'], 'bronchi': True, 'lobi': True},
 }

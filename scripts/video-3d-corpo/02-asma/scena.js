@@ -92,7 +92,7 @@
     T.aria(R, lon * (1 - 0.5 * ss(1.3, 2, dn)), clamp(d * 0.0042, 0.0006, 0.0034), t > F(5) && t < F(6) ? 0.16 : 0.33);
     const vM = 1 - ss(0.07, 0.20, dn), due = ss(F(4, 0.02), F(4, 0.24), t) * (1 - ss(E1, F(5, 0.1), t));
     macro.visible = vM > 0.01; const sx = VERT ? 1.12 : XM * 1.1;
-    MAL.g.position.x = sx * due; SANO.g.position.x = -sx * due; MAL.aggiorna({ m: mK(t), gon: gK(t), mu: uK(t), R, vis: vM, t }); SANO.aggiorna({ m: 0, gon: 0, mu: 0, R, vis: vM * ss(0.35, 1, due), t });
+    MAL.g.position.x = sx * due; SANO.g.position.x = -sx * due; MAL.aggiorna({ m: mK(t), gon: gK(t), mu: uK(t), R, vis: vM, t }); SANO.aggiorna({ m: 0, gon: 0, mu: 0, R, vis: vM * ss(0.78, 1, due), t });
     segni(s2, t);
     const A7 = { zona: VERT ? {} : { y: 260, h: 400 }, inizio: F(7, 0.14), fine: F(8, -0.01), numero: '1', titolo: 'Il suo inalatore', righe: ['come gli è stato indicato,', 'con il distanziatore se c’è'] }; K.azione(s2, t, A7);
     const vS = fin(t, F(7, 0.14), F(8, -0.01), 0.45, 0.35); seduta(s2, VERT ? 800 : 1660, VERT ? 1000 : 390, VERT ? 0.82 : 0.86, vS);
