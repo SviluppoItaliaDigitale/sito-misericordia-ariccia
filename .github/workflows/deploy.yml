@@ -105,6 +105,11 @@ jobs:
       - name: Anno del microtesto nelle pagine vive
         run: python3 scripts/aggiorna_anno_microtesto.py public || echo "::warning::Anno del microtesto non aggiornato ovunque, vedi sopra."
 
+      # Ricerca del sito (1/1/2027): legge le pagine costruite e ne salva il testo intero in ricerca.json. Un guasto non
+      # ferma la pubblicazione (la liturgia del giorno deve uscire): lo blocca prima «Controlli del sito» sulle PR.
+      - name: Indice della ricerca
+        run: python3 scripts/indice_ricerca.py public || echo "::error::Indice della ricerca non creato, vedi sopra."
+
       - name: Pubblica via FTPS su Aruba
         uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5
         with:

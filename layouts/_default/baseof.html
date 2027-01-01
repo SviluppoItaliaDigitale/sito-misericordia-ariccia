@@ -303,7 +303,7 @@
   {{- /* JS del sito: Bootstrap + i nostri script in un solo file (defer, ordine
        conservato). ricerca.js legge l'indirizzo dell'indice da data-indice. */ -}}
   {{ $b := partial "bundle.html" . }}
-  <script src="{{ $b.js.RelPermalink }}" data-indice="{{ "index.json" | relURL }}" data-sw="{{ "sw.js" | relURL }}" defer></script>
+  <script src="{{ $b.js.RelPermalink }}" data-indice="{{ "ricerca.json" | relURL }}" data-sw="{{ "sw.js" | relURL }}" defer></script>
 
   <!-- Motore animazioni: GSAP + ScrollTrigger + SplitText + particelle (auto-ospitati), un solo file -->
   <script src="{{ $b.anim.RelPermalink }}" defer></script>
