@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/*TITOLO*/</title>
+<!-- pagina.src.html — impianto comune della collana «Il corpo umano in 3D» della Misericordia di Ariccia, lo stesso dei
+     video 3D per i corsi (scripts/video-3d-rcp, -infarto, -ictus). Il codice comune sta in comune.js, la puntata in
+     NN-nome/scena.js; si costruisce con costruisci.sh. Anatomia: atlante BodyParts3D (© The Database Center for Life
+     Science, CC BY 4.0): l'attribuzione va nella pagina e nella descrizione del video, non nei fotogrammi. -->
+<!--FONT-->
+<style>
+  html, body { margin: 0; background: #061633; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; overflow: hidden; background: #061633; }
+  #stage canvas { position: absolute; left: 0; top: 0; display: block; }
+  #fondo { z-index: 0; } #livello-scena { z-index: 2; } #sopra { z-index: 20; } #cornice { z-index: 60; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="fondo" width="1920" height="1080"></canvas>
+  <canvas id="livello-scena"></canvas>
+  <canvas id="sopra" width="1920" height="1080"></canvas>
+  <canvas id="cornice" width="1920" height="1080"></canvas>
+</div>
+<script type="application/json" id="dato-anatomia">/*DATO:anatomia*/</script>
+<script type="application/json" id="dato-sottotitoli">/*DATO:sottotitoli*/</script>
+<!--LIBRERIE-->
+<!--THREE-->
+<!--MOTORE3D-->
+<script>/*CORNICE*/</script>
+<script>/*COMUNE*/</script>
+<script>/*PUNTATA*/</script>
+</body>
+</html>

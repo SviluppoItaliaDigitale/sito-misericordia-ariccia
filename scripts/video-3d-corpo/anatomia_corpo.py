@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""anatomia_corpo.py — modelli anatomici della collana «Il corpo umano in 3D», dall'atlante BodyParts3D.
+Parte dall'anatomia della rianimazione (scripts/video-3d-rcp/anatomia.py: corpo, cuore, vasi, polmoni, gabbia toracica,
+cervello, percorsi del sangue) e aggiunge ciò che serve alla puntata: i gruppi di PUNTATE e le linee centrali
+dell'albero dei bronchi, dalla trachea ai rami più lontani, per far scorrere l'aria.
+Dati: «BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International».
+Uso: python3 anatomia_corpo.py --cartella BP3D --base anatomia-rcp.json --puntata 01 --uscita anatomia.json
+"""
+import argparse, collections, json, os, sys, zipfile
+import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components, dijkstra
+from scipy.spatial import cKDTree
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'video-3d-rcp'))
+from anatomia import scarica, leggi_obj, semplifica, unisci, impacchetta   # noqa: E402
+
+# nome del gruppo -> (concetti FMA dell'albero PART-OF, file FJ dell'albero IS-A, frazione di triangoli)
+PUNTATE = {
+    '01': {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)},
+           'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs'], 'bronchi': True, 'lobi': True},
+}
+# alberi bronchiali segmentali (PART-OF): per ognuno si segue il ramo più lungo
+SEGMENTI = ['FMA68211', 'FMA68212', 'FMA68213', 'FMA68214', 'FMA68215', 'FMA68216', 'FMA68218', 'FMA68220', 'FMA68221',
+            'FMA68321', 'FMA68222', 'FMA68223', 'FMA68225', 'FMA68226', 'FMA68227', 'FMA68228', 'FMA68230', 'FMA68231',
+            'FMA68232', 'FMA68233']
+
+
+def grafo(v, f, salto):
+    e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]], cKDTree(v).query_pairs(salto, output_type='ndarray')])
+    w = np.linalg.norm(v[e[:, 0]] - v[e[:, 1]], axis=1) + 1e-6
+    G = coo_matrix((w, (e[:, 0], e[:, 1])), shape=(len(v),) * 2).tocsr()
+    G = G.maximum(G.T)
+    n, lab = connected_components(G, directed=False)
+    grande = np.bincount(lab).argmax(); dentro = {grande}; extra = []
+    while len(dentro) < n:                       # pezzi staccati: si agganciano al punto più vicino già raggiunto
+        si = np.isin(lab, list(dentro)); ii = np.where(~si)[0]; jj = np.where(si)[0]
+        d, k = cKDTree(v[jj]).query(v[ii]); m = int(np.argmin(d))
+        extra.append((ii[m], jj[k[m]], d[m] + 1e-6)); dentro.add(lab[ii[m]])
+    if extra:
+        x = np.array(extra); a, b = x[:, 0].astype(int), x[:, 1].astype(int)
+        G = G + coo_matrix((np.r_[x[:, 2], x[:, 2]], (np.r_[a, b], np.r_[b, a])), shape=G.shape).tocsr()
+        print(f'   bronchi: {len(extra)} agganci, il più lungo {x[:, 2].max() * 1000:.1f} mm')
+    return G
+
+
+def percorsi_bronchi(d, el):
+    pezzi, seg = [], []
+    di = {x: s for s in SEGMENTI for x in el[s]}
+    for fj in sorted(el['FMA7393']):
+        p = os.path.join(d, fj + '.obj')
+        if os.path.exists(p):
+            v, f, _ = leggi_obj(p); pezzi.append((v, f)); seg += [di.get(fj, '')] * len(v)
+    v, f = unisci(pezzi); seg = np.array(seg)
+    cima = np.where(v[:, 1] > v[:, 1].max() - 0.004)[0]
+    dist, pred, _ = dijkstra(grafo(v, f, 0.0015), indices=cima, min_only=True, return_predecessors=True)
+    albero = cKDTree(v); out = []
+    for s in SEGMENTI:
+        idx = np.where(seg == s)[0]
+        if not len(idx): print('   ramo senza parti:', s); continue
+        k = idx[np.argmax(dist[idx])]; cam = []
+        while k >= 0: cam.append(k); k = pred[k]
+        cam = cam[::-1]; C = []
+        for i in cam:
+            r = 0.016 if dist[i] < 0.11 else 0.010 if dist[i] < 0.16 else 0.005
+            vic = [j for j in albero.query_ball_point(v[i], r) if abs(dist[j] - dist[i]) < 0.003]
+            C.append(v[vic].mean(0))
+        C = np.array(C)
+        L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]
+        tieni = np.r_[True, np.diff(L) > 1e-7]; C, L = C[tieni], L[tieni]
+        u = np.linspace(0, L[-1], max(40, int(L[-1] / 0.002)))
+        R = np.stack([np.interp(u, L, C[:, j]) for j in range(3)], 1)
+        for _ in range(12): R[1:-1] = 0.25 * R[:-2] + 0.5 * R[1:-1] + 0.25 * R[2:]
+        # distanza dalla parete lungo il percorso: dà il raggio e prova che la linea sta dentro il tubo
+        rag = albero.query(R)[0]
+        out.append({'nome': s, 'lato': 'dx' if R[-1, 0] < 0 else 'sx', 'lung': round(float(np.linalg.norm(np.diff(R, axis=0), axis=1).sum()), 4),
+                    'punti': R.round(5).tolist(), 'raggio': rag.round(5).tolist()})
+        print(f"   {s} {out[-1]['lato']}: {out[-1]['lung'] * 1000:.0f} mm, raggio in cima {rag[5] * 1000:.1f} mm, in fondo {rag[-3] * 1000:.1f} mm")
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    for x in ['cartella', 'base', 'puntata', 'uscita']: ap.add_argument('--' + x, required=True)
+    a = ap.parse_args(); cfg = PUNTATE[a.puntata]
+    d = scarica(a.cartella); el = collections.defaultdict(set)
+    for l in open(os.path.join(a.cartella, 'partof_element_parts.txt')).read().splitlines()[1:]:
+        c, _, fj = l.split('\t'); el[c].add(fj)
+    A = json.load(open(a.base))
+    for g in cfg.get('togli', []): A['gruppi'].pop(g, None)
+    for nome, (conc, isa, fraz) in cfg['gruppi'].items():
+        file = [os.path.join(d, x + '.obj') for c in conc for x in sorted(el[c])]
+        for x in isa:
+            p = os.path.join(a.cartella, 'isa', x + '.obj')
+            if not os.path.exists(p):
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                with zipfile.ZipFile(os.path.join(a.cartella, 'isa.zip')) as z:
+                    open(p, 'wb').write(z.read(f'isa_BP3D_4.0_obj_99/{x}.obj'))
+            file.append(p)
+        pezzi = [semplifica(*leggi_obj(p)[:2], fraz) for p in file if os.path.exists(p)]
+        if not pezzi: sys.exit('gruppo vuoto: ' + nome)
+        v, f = unisci(pezzi); A['gruppi'][nome] = impacchetta(v, f)
+        A['punti'][nome] = v.mean(0).round(4).tolist()
+        print(f'{nome:12s} parti {len(pezzi)} triangoli {len(f)}')
+    if cfg.get('lobi'):
+        from polmoni import lobi
+        for nome, (v, f) in lobi(d, el).items(): A['gruppi'][nome] = impacchetta(v, f)
+    for nome, g in A['gruppi'].items():
+        A['punti']['lim_' + nome] = [g['lo'], [round(x + y, 4) for x, y in zip(g['lo'], g['sc'])]]
+    if cfg.get('bronchi'): A['bronchi'] = percorsi_bronchi(d, el)
+    json.dump(A, open(a.uscita, 'w')); print('scritto', a.uscita, os.path.getsize(a.uscita) // 1024, 'KB')
+
+
+if __name__ == '__main__':
+    main()
