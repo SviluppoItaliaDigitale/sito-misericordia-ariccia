@@ -34,8 +34,11 @@ SCHELETRO = dict(RESP, gruppi=dict(RESP['gruppi'], cranio=(['FMA46565'], [], 0.1
 LINFA = dict(RESP, gruppi=dict(RESP['gruppi'], milza=([], ['FJ2561'], 0.6), timo=(['FMA9607'], [], 0.6), stomaco=(['FMA7148'], [], 1.0), digiuno=(['FMA7207'], [], 0.9), ileo=(['FMA7208'], [], 0.9)))
 NERVI = dict(RESP, gruppi=dict(RESP['gruppi'], rachide=(['FMA13478'], [], 0.14), bacino=(['FMA16580'], [], 0.35), femori=(['FMA24474', 'FMA24475'], [], 0.5),
              braccia=(['FMA23130', 'FMA23131', 'FMA23464', 'FMA23465', 'FMA23467', 'FMA23468'], [], 0.35), mani=(['FMA9713', 'FMA9714'], [], 0.3), bicipiti=([], ['FJ1478', 'FJ1512', 'FJ1478M', 'FJ1512M'], 0.5)))
+# braccio sinistro che si piega (18): ossa separate e muscoli veri
+MUSCOLI = dict(RESP, gruppi=dict(RESP['gruppi'], cinto=(['FMA13396', 'FMA13323'], [], 0.5), omero=(['FMA23131'], [], 0.8), ulna=(['FMA23468'], [], 0.9), radio=(['FMA23465'], [], 0.9), mano=(['FMA9714'], [], 0.5),
+               bicipite=([], ['FJ1478M', 'FJ1512M'], 0.8), tricipite=([], ['FJ1477M', 'FJ1479M', 'FJ1480M'], 0.7), brachiale=([], ['FJ1486M'], 0.7)))
 PUNTATE = {
-    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI,
+    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI,
     '01': {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)},
            'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs'], 'bronchi': True, 'lobi': True},
 }

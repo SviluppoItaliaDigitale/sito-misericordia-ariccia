@@ -10,6 +10,9 @@ Mandato di Alessandro del 1° gennaio 2027. Due formati dalla stessa pagina: 16:
 - `pagina.src.html`, `comune.js`: impianto comune (tempi legati alle frasi, anatomia, telecamera, testata, schede, cartello finale).
 - `NN-nome/scena.js`, `puntata.json`, `voce/frasi.txt`, `scheda-verita.md`: una cartella per puntata.
 - `anatomia_corpo.py`: gruppi anatomici della puntata (parte dall'anatomia della rianimazione); `polmoni.py`: i cinque lobi.
+- `flussi.js`, `bronco.js`, `pelle.js`, `villi.js`, `torace.js`, `figure.js`: pezzi riusati da più puntate (vasi e globuli, bronco in
+  sezione, pelle a strati, villi, respiro del torace, elenchi e piccole figure).
+- `ordine.py`: prova, prima di ogni render, che un fotogramma non dipenda da quello da cui si parte.
 - `tempi.py`: sottotitoli, VTT e trascrizione; `audio.py`: musica ed effetti originali, composti in codice.
 - `pronuncia-aggiunte.tsv`: righe da portare in `strumenti/voce-riserva/pronuncia.tsv` di `assistente-personale`.
 
@@ -37,3 +40,8 @@ python3 $C/audio.py $C/01-respirare pagina.html                 # musica.wav, sf
 - Con «toràce» Damien legge «torasce»; la grafia giusta per lui è «torace» (1/1/2027).
 - Nei tuffi verso il piccolo le parti compaiono e spariscono in base alla **distanza** della telecamera, non al tempo:
   altrimenti restano fotogrammi vuoti.
+- **Scatti di colore ai confini fra i blocchi** (1/1/2027, puntate 1 e 3): three.js ordina gli oggetti trasparenti usando il centro
+  calcolato al primo fotogramma che li disegna, e ogni blocco di render parte da un fotogramma diverso. `fissaOrdine()` in `comune.js`
+  lo fissa all'inizio; `ordine.py p.html` deve dire «stabile» prima del render.
+- **Dissolvenze**: mai `alphaHash` (lascia una grana a puntini). Un gruppo intero che compare o sparisce va in `K.miscele`.
+- Un richiamo su una particella si sceglie guardando tutta la durata della scheda, non il solo istante in cui compare.

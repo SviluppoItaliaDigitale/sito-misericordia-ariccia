@@ -165,11 +165,26 @@ window.CORPO = function (cfg) {
   /* ---------- ciclo di disegno */
   const problemi = []; const telaCornice = document.getElementById('cornice');
   if (!VOCE && FRASI.length) problemi.push({ tipo: 'voce', dettagli: 'i sottotitoli non hanno ' + N + ' frasi' });
+  /* dissolvenze vere: K.miscele.push({ mostra: acceso => …, o: () => opacità }). Nei fotogrammi di passaggio si disegna la scena
+     intera con e senza ogni gruppo e si fondono le immagini: niente grana, niente pezzi che si tagliano a vicenda. */
+  const miscele = [], telaGL = document.getElementById('livello-scena'), misto = document.createElement('canvas'); let cm = null;
+  function disegna3D() {
+    const att = miscele.filter(m => { m.v = m.o(); m.mostra(m.v >= 0.996); return m.v > 0.004 && m.v < 0.996; });
+    if (!att.length) { misto.style.display = 'none'; telaGL.style.visibility = 'visible'; vicino.disegna(scena, camera); return; }
+    if (!cm) { misto.width = telaGL.width; misto.height = telaGL.height; misto.style.cssText = 'position:absolute;left:0;top:0;z-index:2;width:' + W + 'px;height:' + H + 'px'; telaGL.after(misto); cm = misto.getContext('2d'); }
+    cm.globalCompositeOperation = 'copy'; cm.globalAlpha = 1; cm.clearRect(0, 0, misto.width, misto.height); cm.globalCompositeOperation = 'lighter';
+    for (let k = 0; k < 1 << att.length; k++) { let w = 1; att.forEach((m, i) => { const on = !!(k >> i & 1); m.mostra(on); w *= on ? m.v : 1 - m.v; }); if (w < 0.002) continue; vicino.disegna(scena, camera); cm.globalAlpha = w; cm.drawImage(telaGL, 0, 0); }
+    misto.style.display = 'block'; telaGL.style.visibility = 'hidden';
+  }
+  /* ordine di disegno fisso: three.js misura il centro degli oggetti al primo fotogramma in cui li disegna, quindi con il render a
+     blocchi l'ordine poteva cambiare fra un blocco e l'altro e un colore saltare di scatto; qui il centro si fissa prima. */
+  function fissaOrdine() { scena.traverse(o => { if (!o.isMesh) return; if (o.isInstancedMesh) { if (!o.boundingSphere) o.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e3); o.frustumCulled = false; } else if (o.geometry && !o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); }); }
   function avvia(SCENE, aggiorna, schede = [], controlla = null) {
+    fissaOrdine();
     const quale = t => { let k = 0; SCENE.forEach((s, i) => { if (t >= s.inizio) k = i; }); return k; };
     const render = tempo => {
       const t = clamp(tempo, 0, TOTAL); U.uT.value = t; s2.clearRect(0, 0, W, H);
-      aggiorna(t, s2); vicino.disegna(scena, camera);
+      aggiorna(t, s2); disegna3D();
       const k = quale(t); testata(s2, SCENE[k].nome);
       IMP.aggiorna(stato, t, { passoHUD: k, notaVisibile: true, hud: SCENE[k].nome });
       IMP.sottotitoli(stato, t, FRASI, { modo: 'parole' });
@@ -184,5 +199,5 @@ window.CORPO = function (cfg) {
       render(0); window.CORNICE_ESITO = window.corniceSovrapposta(telaCornice, fondo); window.__ready = true; });
   }
   return { THREE, A, P, FRASI, KIT, clamp, mix, morb, liscia, fin, v3, S, F, TP, TOTAL, VOCE, VERT, W, H, L, U, scena, dentro, camera, geometria, prepara, std, parte, PARTI,
-           opacita, riempi, telecamera, proietta, testo, entra, rett, pannello, azione, chiusura, simboli, avvia, problemi, hash: M3.hash, renderer: vicino, distanza: () => camDist };
+           opacita, riempi, telecamera, proietta, testo, entra, rett, pannello, azione, chiusura, simboli, avvia, miscele, problemi, hash: M3.hash, renderer: vicino, distanza: () => camDist };
 };

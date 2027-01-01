@@ -3,7 +3,7 @@
    Il coagulo va gamba → vena cava inferiore → cuore destro → arteria polmonare. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Trombosi ed embolia: il viaggio di un coagulo', frasi: 8, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ titolo: 'Trombosi ed embolia polmonare', frasi: 8, coda: 5 }, window.TORACE.cfg));
   const { THREE, A, clamp, mix, morb, liscia: ss, fin, v3, P, F, TP, TOTAL, VERT, std, hash, dentro, KIT, PARTI } = K;
   const T_FINE = F(8, 0.62), T_COA = TP(3, 'coagulo', 0.12) - 0.3, T_STA = TP(4, 'staccarsi', 0.2) - 0.3, T_CU = TP(4, 'cuore', 0.5), T_POL = TP(4, 'arterie', 0.75);
   const Q = TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }]), T = TORACE.monta(K, Q), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.30]]), battito = FLUSSI.fase([[0, 1.15]]);
@@ -20,7 +20,7 @@
 
   /* ============================================================ vena ingrandita in verticale, con valvole e muscoli */
   const PM = GS.su[Math.round(GS.su.length * 0.30)].clone(), UB = 0.0026, macro = new THREE.Group(); dentro.add(macro); macro.position.copy(PM); macro.scale.setScalar(UB);
-  const tubo = new THREE.Group(); macro.add(tubo); tubo.rotation.z = Math.PI / 2; const V = FLUSSI.vaso(K, tubo, { seme: 9, lungo: 3.4, globuli: 84, gocce: 1, colori: { int: 0x4b5fa8, est: 0x8ea4e0, taglio: 0xc3cff2 } }); V.mat.rossi.color.setHex(0x3f6fe0);
+  const tubo = new THREE.Group(); macro.add(tubo); tubo.rotation.z = Math.PI / 2; const V = FLUSSI.vaso(K, tubo, { seme: 9, lungo: VERT ? 4.3 : 3.4, globuli: VERT ? 106 : 84, gocce: 1, colori: { int: 0x4b5fa8, est: 0x8ea4e0, taglio: 0xc3cff2 } }); V.mat.rossi.color.setHex(0x3f6fe0);
   // spinta del muscolo: il sangue sale nella prima parte di ogni ciclo e le valvole si chiudono nella seconda
   const CIC = 2.8, pompa = t => { const p = (t / CIC) % 1; return p < 0.5 ? Math.sin(Math.PI * p / 0.5) ** 2 : 0; }, fv = t => { const n = Math.floor(t / CIC), p = (t / CIC) % 1, q = clamp(p / 0.5); return 1.5 * (n + q - Math.sin(2 * Math.PI * q) / (2 * Math.PI)); };
   const mVal = std(0xdfe6ff, { roughness: 0.5, emissive: 0x2a3566 }), XV = [-1.55, 1.05], NU = 12, NW = 14, LEM = [];
@@ -30,7 +30,7 @@
   const fermo = new THREE.Mesh(grumo(1, 0.62, 5), mCo); fermo.renderOrder = 6; tubo.add(fermo); const pezzo = new THREE.Mesh(grumo(1, 0.30, 8), mCo); pezzo.renderOrder = 6; tubo.add(pezzo);
 
   /* ============================================================ telecamera */
-  const cG = VERT ? [0.02, 0.42, 0.08] : [-0.12, 0.42, 0.08], cM = PM.toArray(), M1 = F(1, 0.40), E1 = T_STA + 0.5, dM = VERT ? 0.0385 : 0.0300, cS = [VERT ? 0 : -0.05, 1.20, 0.10];
+  const cG = VERT ? [0.02, 0.42, 0.08] : [-0.12, 0.42, 0.08], cM = [PM.x - (VERT ? 0.0005 : 0), PM.y, PM.z], M1 = F(1, 0.40), E1 = T_STA + 0.5, dM = VERT ? 0.0455 : 0.0300, cS = [VERT ? 0 : -0.05, 1.20, 0.10];
   const CAM = K.riempi([
     { t: 0, c: cG, az: -22, el: 5, d: 2.1, dv: 1.0 },
     { t: M1, az: -6, el: 4, d: 1.9, facilita: 'lineare' },
@@ -55,8 +55,8 @@
     mac(t => inMacro(FER[0], FER[1] * 0.9, 0.35), { id: 'trombo', titolo: 'Coagulo', sotto: 'in una vena profonda', colore: '#FF9B8F', verso: { dx: -440, dy: 40 }, versoV: { dx: -180, dy: 190 }, inizio: T_COA + 1.2, fine: E1 - 0.1 }),
     { id: 'viaggia', titolo: 'Il coagulo si sposta', sotto: 'con il sangue', colore: '#FF9B8F', punto: t => VIA.getPointAt(clamp(posto(t))), verso: { dx: 400, dy: -60 }, versoV: { dx: 160, dy: 190 }, inizio: E1 + 1.1, fine: T_CU - 0.1 },
     { id: 'destro', titolo: 'Cuore destro', punto: v3(P.cav_ad), verso: { dx: -460, dy: 130 }, versoV: { dx: -190, dy: 280 }, inizio: T_CU, fine: F(5, -0.05) },
-    { id: 'aria', titolo: 'L’aria arriva', punto: t => T.respira(ARIA.clone(), T.resp(t)), verso: { dx: -420, dy: -120 }, versoV: { dx: -170, dy: -190 }, inizio: TP(5, 'aria', 0.25), fine: F(6, -0.05) },
-    { id: 'blocco', titolo: 'Il sangue non passa', sotto: 'il coagulo chiude l’arteria', colore: '#FF9B8F', punto: () => VIA.getPointAt(1), verso: { dx: -420, dy: 190 }, versoV: { dx: -60, dy: 330 }, inizio: TP(5, 'sangue', 0.45) - 0.2, fine: F(6, -0.05) }];
+    { id: 'aria', titolo: 'L’aria arriva', punto: t => T.respira(ARIA.clone(), T.resp(t)), verso: { dx: -420, dy: 190 }, versoV: { dx: -60, dy: 300 }, inizio: TP(5, 'aria', 0.25), fine: F(6, -0.05) },
+    { id: 'blocco', titolo: 'Il sangue non passa', sotto: 'il coagulo chiude l’arteria', colore: '#FF9B8F', punto: () => VIA.getPointAt(1), verso: { dx: -420, dy: -120 }, versoV: { dx: -170, dy: -190 }, inizio: TP(5, 'sangue', 0.45) - 0.2, fine: F(6, -0.05) }];
   const SCENE = [{ nome: 'Il ritorno del sangue', inizio: 0 }, { nome: 'Muscoli e valvole', inizio: F(2, -0.03) }, { nome: 'La trombosi venosa profonda', inizio: F(3, -0.03) }, { nome: 'Il viaggio del coagulo', inizio: F(4, -0.03) }, { nome: 'L’embolia polmonare', inizio: F(5, -0.03) }, { nome: 'I segnali', inizio: F(6, -0.03) }, { nome: 'Niente fai da te', inizio: F(7, -0.03) }, { nome: 'Cure e prevenzione', inizio: F(8, -0.03) }];
 
   function aggiorna(t, s2) {

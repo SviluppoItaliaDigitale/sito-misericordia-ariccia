@@ -46,7 +46,7 @@
     Object.assign({ id: 'muco', titolo: 'Muco', sotto: 'può aumentare', verso: { dx: 560, dy: 190 }, versoV: { dx: 190, dy: 420 }, inizio: T_MUCO, fine: F(3, 0.97) }, nel(MAL, s => pr(s.rL * 0.86, -0.9, 0.44))),
     Object.assign({ id: 'sano', titolo: 'Bronco normale', sotto: 'l’aria passa bene', colore: '#7CFFB2', verso: { dx: 0, dy: 330 }, versoV: { dx: 0, dy: 400 }, inizio: TP(4, 'normale', 0.5) - 0.3, fine: E1 }, nel(SANO, s => pr(s.Rp - 0.04, -1.2, 0.56))),
     Object.assign({ id: 'stretto', titolo: 'Durante la crisi', sotto: 'l’aria passa a fatica', colore: '#FF9B8F', verso: { dx: 0, dy: 330 }, versoV: { dx: 0, dy: 400 }, inizio: TP(4, 'ristretto', 0.75) - 0.3, fine: E1 }, nel(MAL, s => pr(s.Rp - 0.04, -1.2, 0.56))),
-    Object.assign({ id: 'rilassa', titolo: 'Il muscolo si rilassa', sotto: 'con il broncodilatatore prescritto', colore: '#7CFFB2', verso: { dx: -500, dy: -140 }, versoV: { dx: 0, dy: -400 }, inizio: T_RIL, fine: E2 }, nel(MAL, s => pr(s.Rm, 2.2, -0.5))),
+    Object.assign({ id: 'rilassa', titolo: 'Il muscolo si rilassa', sotto: 'con il broncodilatatore prescritto', colore: '#7CFFB2', verso: { dx: -500, dy: -140 }, versoV: { dx: 0, dy: -400 }, inizio: T_RIL, fine: E2 - (VERT ? 0.9 : 0) }, nel(MAL, s => pr(s.Rm, 2.2, -0.5))),
     Object.assign({ id: 'lume', titolo: 'L’aria torna a passare', verso: { dx: 520, dy: 210 }, versoV: { dx: 120, dy: 420 }, inizio: T_RIL + 2.0, fine: E2 }, nel(MAL, s => pr(s.rL * 0.5, -0.8, 0.55)))
   ];
   const SCENE = [{ nome: 'L’aria nei bronchi', inizio: 0 }, { nome: 'Bronchi molto sensibili', inizio: F(2, -0.02) }, { nome: 'Che cosa succede in una crisi', inizio: F(3, -0.02) }, { nome: 'Il confronto', inizio: F(4, -0.02) },
