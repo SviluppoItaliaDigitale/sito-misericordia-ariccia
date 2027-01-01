@@ -100,20 +100,20 @@ def piegato(c='#9db4c6', pelle='#e9c3a2', cap='#a98a70', capo=True):
     return b + P('M-60 30q34 -16 72 4M-48 -6q34 -18 74 0', 'none', s=scuro(c, .2), w=3, cap='round') + (profilo(84, -48, 40, 1.5, pelle, cap) if capo else '')
 
 
-def testa_china(x, y, sc=1, pelle=PELLI[0], cap='bruno'):
-    """Testa piegata in avanti, vista di fronte: si vede di più la sommità, gli occhi sono bassi, la bocca è libera. La mano sale da sotto il mento: pollice e indice stringono i due lati della parte molle del naso, le altre tre dita sono piegate."""
-    h, om = CAPELLI[cap], scuro(pelle, .2)
-    d = ''.join(ell(q * 24, 9, 5, 7, om) + ell(q * 23.4, 9, 3.4, 5, pelle) for q in (-1, 1))
-    d += P('M-23.5 -2C-24 -28 24 -28 23.5 -2C24 17 15 32 0 33C-15 32 -24 17 -23.5 -2Z', om) + P('M-23 -3C-23.5 -28 21.5 -28 21 -3C21.5 16 13 30.6 -1 31C-15 30.6 -23.5 16 -23 -3Z', pelle) + ell(-14, 15, 4.6, 3.2, '#e0605a', o=.28)
-    d += P('M-25.5 7C-31 -42 31 -42 25.5 7C24 -2 21 -6 16 -8C6 -4 -8 -4 -14 -9C-19 -6 -24 -1 -25.5 7Z', h) + P('M-18 -22C-9 -33 9 -33 17 -23C8 -28 -8 -28 -18 -22Z', chiaro(h, .22), o=.8)
-    d += ''.join(ell(q * 9.5, 5, 3, 3.4, '#2b2430') + cer(q * 9.5 + .8, 4.2, 1, '#fff') + P(f'M{q * 9.5 - 4} 2.6Q{q * 9.5} .6 {q * 9.5 + 4} 2.6', 'none', s=om, w=1.8, cap='round') + P(f'M{q * 9.5 - 5} -1.5Q{q * 9.5} -4 {q * 9.5 + 5} -1.5', 'none', s=scuro(h, .1), w=2, cap='round') for q in (-1, 1))
-    n_ = scuro(pelle, .12)
-    d += P('M-2 8Q-5 13 -6.6 17Q-7 21.6 -2 21.8H2Q7 21.6 6.6 17Q5 13 2 8Z', n_) + P('M-3 10Q-5.4 14 -6.6 17Q-7 21.6 -2 21.8H2Q7 21.6 6.6 17Q5.4 14 3 10', 'none', s=scuro(pelle, .38), w=1.4, cap='round') + ell(0, 17.4, 4.4, 3.4, chiaro(pelle, .2)) + P('M-4.6 28Q0 26.6 4.6 28', 'none', s=misto(pelle, '#a02c2c', .55), w=2, cap='round')
-    # mano da sotto: palmo, tre dita piegate, poi pollice e indice ai due lati del naso
-    d += rett(-14, 38, 28, 27, scuro(pelle, .34), 9) + rett(-13.2, 38.8, 26.4, 25.4, pelle, 8.4)
-    d += dito([(-11, 46), (-14.6, 37), (-13.6, 29), (-7.4, 19)], 6.4, pelle) + dito([(11, 44), (14.4, 36), (13.4, 28), (7.4, 18.6)], 6, pelle)
-    d += ''.join(dito([(a_, 44.5), (a_ - .6, 54 - k_)], 5.6, pelle) for k_, a_ in enumerate((7.6, 1, -5.6)))
-    return gr(d, x, y, sc)
+def stringe_naso(x, y, sc=1, rot=22, pelle=PELLI[0], cap='bruno'):
+    """Testa di profilo inclinata in avanti. Pollice dal lato di chi guarda e indice dall'altra parte stringono la punta molle del naso; le altre tre dita sono piegate. Polso in (46, 41) nel sistema della testa."""
+    h, om = CAPELLI[cap], scuro(pelle, .34)
+    # dietro al viso: l'indice, che spunta oltre la punta del naso
+    d = dito([(46, 25), (47, 15.5), (43.4, 9), (35.6, 5.6)], 4.6, pelle)
+    d += P('M-6 -26C14 -29 23 -19 22.4 -8Q25.4 -2.4 33.4 3.4Q36.6 7.4 32.6 10Q28.6 11.8 23.8 11L25 14.6L21.8 16.8L24 20Q24 28 12 28L0 25C-18 22 -27 8 -26 -6C-25 -19 -17 -25 -6 -26Z', pelle, s=scuro(pelle, .28), w=1.6, giunti='round')
+    d += P('M21 -14C13 -36 -24 -38 -29 -10C-31 5 -26 17 -18 19.6Q-11.6 19 -10 9L-9 -5Q4 -7 9 -15Q15 -18 21 -14Z', h)
+    d += ell(-5, 3, 5, 7, pelle, s=scuro(pelle, .28), sw=1.5) + P('M-6 0q4 2 1 6', 'none', s=scuro(pelle, .3), w=1.3, cap='round') + ell(8, 11, 4.6, 3.2, '#e0605a', o=.26)
+    d += ell(14, .6, 2.5, 3.3, '#2b2430') + cer(15, 1.4, .8, '#fff') + P('M10.6 -1.6Q14 -4 17.4 -1.6', 'none', s=scuro(pelle, .42), w=1.5, cap='round') + P('M9 -7.6Q13 -11.6 18.6 -11', 'none', s=scuro(h, .1), w=2.2, cap='round') + P('M23.4 16.6Q19.6 16.2 17.2 17.8', 'none', s=misto(pelle, '#a02c2c', .6), w=1.8, cap='round')
+    # mano che arriva da sotto: palmo, tre dita piegate, pollice davanti
+    d += P('M37 24Q40 20.6 45.6 21.4Q52.6 23 53 30L51.6 41Q50 45 45 44.4L40 42.6Q35.6 39.6 36 33Z', pelle, s=om, w=1.5, giunti='round')
+    d += ''.join(dito([(46.4, q), (38 + k * .8, q - .4)], 4.5, pelle) for k, q in ((2, 39.4), (1, 34.8), (0, 30.2)))
+    d += dito([(44.6, 26.2), (36.4, 20.6), (28.6, 10.4)], 4.8, pelle)
+    return gr(d, x, y, sc, rot)
 
 
 def rubinetto(x, y, s=1, acqua=120):
@@ -194,11 +194,11 @@ def scena_naso():
     # banchi in fondo con due compagni
     for x, c, t in ((430, '#c8444c', {'cap': 'nero', 'sg': .5, 'pelle': PELLI[4]}), (1330, '#d9607a', {'taglio': 'coda', 'cap': 'biondo', 'sg': -.5})):
         s += persona(x, 930, .98, t={**t, 'umore': 'attento', **BIMBO}, abito={'maglia': c, 'pelle': t.get('pelle', PELLI[0])}) + tavolo(x - 110, 960, 220, 96, '#d9b27a', 12) + gr(rett(-30, -10, 60, 10, '#fff', 2) + rett(-30, -14, 28, 6, ROSSO) + linea([(44, -6), (74, -10)], '#f0d24a', 6), x - 20, 864)
-    # il bambino seduto, testa un po' in avanti, stringe il naso; la maestra lo aiuta
-    k = 2.02
-    s += sedia(770, 1162, 2.52, AZZ)
-    s += siede(796, 1164, k, {'cap': 'bruno', 'sc': .01}, {'maglia': '#f0c92f', 'pant': '#3a5f86', 'scarpe': '#f4f6f8'}, collo=(6, -150), bd=((54, -84), (16, -92), 'nessuna', -110, 1), bs=((-44, -106), (-34, -74), 'piatta', 70, -1), davanti=testa_china(10, -172, 1.34))
-    s += persona(1130, 1130, 1.5, t={'taglio': 'lungo', 'cap': 'castano', 'occhiali': True, 'sg': -.6}, abito={'maglia': '#3f84b0', 'gonna': '#39566b', 'guanti': None}, bs=((-60, -184), (-98, -152), 'piatta', 160, 1), bd=((46, -186), (34, -148), 'presa', 120, 1), tra=gr(rett(-18, -14, 36, 24, '#fff', 4, s='#c3ccd6', sw=1.6) + P('M-10 -4h20', 'none', s='#c3ccd6', w=2), 30, -140))
+    # il bambino seduto di profilo, testa in avanti, stringe il naso; la maestra gli porge un fazzoletto
+    s += sedia(742, 1150, 2.1, AZZ)
+    # busto in avanti, gomito verso la coscia, polso sotto il livello del naso
+    s += persona(790, 1150, 1.52, anca=(-22, -84), collo=(0, -168), ombrina=True, t={'sc': .01}, abito={'maglia': '#f0c92f', 'pant': '#3a5f86', 'scarpe': '#f4f6f8'}, gs=((26, -82), (34, -14), 0, 1), gd=((36, -76), (48, -12), 0, 1), bs=((-36, -110), (4, -84), 'piatta', 8, -1), bd=((66, -98), (46, -134.5), 'nessuna', -110, 1), mezzo=P('M-9 -170L-3 -192L24 -184L13 -164Q2 -160 -9 -170Z', scuro(PELLI[0], .16)), davanti=stringe_naso(15, -195, 1.1))
+    s += persona(1130, 1146, 1.62, t={'taglio': 'lungo', 'cap': 'castano', 'occhiali': True, 'sg': -.6}, abito={'maglia': '#3f84b0', 'gonna': '#39566b', 'guanti': None}, bs=((-60, -178), (-84, -136), 'presa', 160, 1), bd=((46, -186), (52, -142), 'piatta', 86, -1), tra=gr(P('M-20 -14Q-10 -20 -2 -15Q8 -21 18 -16Q21 0 17 15Q6 20 -3 15Q-13 20 -20 14Q-16 0 -20 -14Z', '#fff', s='#b9c6d2', w=1.5, giunti='round') + P('M-8 -14Q-4 0 -9 14M7 -15Q4 0 8 14', 'none', s='#dbe2e9', w=1.6), -110, -122, 1.05, -8))
     s += tavolo(1210, 1150, 260, 130, '#c98f5c', 18) + gr(rett(-44, -34, 88, 36, '#8fc4e8', 5) + P('M-22 -34q22 -34 44 0Z', '#fff') + P('M-30 -14h60', 'none', s='#fff', w=5), 1275, 1020) + gr(cassetta(0, 0, .8), 1400, 1020)
     s += persona(540, 1100, 1.16, t={'taglio': 'ricci', 'cap': 'nero', 'pelle': PELLI[3], 'sg': .5, 'umore': 'attento', **BIMBO}, abito={'maglia': '#4e9a58', 'pelle': PELLI[3]}, bd=((48, -196), (62, -164), 'aperta', 10, -1))
     s += gr(rett(-50, -92, 100, 94, ROSSO, 18) + rett(-38, -54, 76, 42, '#a3161f', 8) + P('M-18 -92q18 -26 36 0', 'none', s='#7c1018', w=8) + rett(-50, -62, 100, 8, '#f0d24a'), 270, 1150, 1.2) + gr(rett(-50, -92, 100, 94, '#1f7fc0', 18) + rett(-38, -54, 76, 42, '#175f92', 8) + P('M-18 -92q18 -26 36 0', 'none', s='#0f4f80', w=8), 120, 1120, 1.1) + gr(rett(-34, -7, 68, 14, '#4e8f57', 3), 430, 1170, 1, 12) + gr(linea([(-40, 0), (34, 0)], '#f0d24a', 9) + P('M34 -5l14 5l-14 5Z', '#e9c49a'), 1500, 1120, 1.2, -18)

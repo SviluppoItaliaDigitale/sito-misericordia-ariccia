@@ -78,7 +78,7 @@ window.PUZZLE_ENTE = {
       consiglio: 'Se ti fai un graffio, dillo a un adulto. L’adulto si lava le mani, lava la ferita con acqua corrente e la copre con un cerotto pulito.',
       fonte: { nome: 'Ospedale Pediatrico Bambino Gesù, Medicazione delle ferite superficiali', url: 'https://www.ospedalebambinogesu.it/medicazione-delle-ferite-superficiali-181395/' } },
     { id: 'naso', gruppo: 'soccorso', titolo: 'Il sangue dal naso',
-      alt: 'In classe un bambino è seduto con la testa un po’ in avanti e stringe da sotto la parte morbida del naso con il pollice e l’indice. La maestra è accanto a lui e un compagno lo guarda.',
+      alt: 'In classe un bambino, visto di profilo, è seduto con la testa un po’ in avanti e stringe la parte morbida del naso con il pollice e l’indice. La maestra gli porge un fazzoletto e un compagno lo guarda.',
       consiglio: 'Se ti esce sangue dal naso, siediti e piega la testa un po’ in avanti. Un adulto ti aiuta a stringere la parte morbida del naso per 10-15 minuti di fila.',
       fonte: { nome: 'NHS, Nosebleed', url: 'https://www.nhs.uk/conditions/nosebleed/' } },
     { id: 'ustione', gruppo: 'soccorso', titolo: 'Una scottatura',
