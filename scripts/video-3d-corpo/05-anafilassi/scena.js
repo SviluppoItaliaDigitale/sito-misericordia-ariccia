@@ -17,25 +17,25 @@
     const a = new THREE.Mesh(g, MCEL.mem), b = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 24), MCEL.nuc); b.position.set(-0.15, 0.12, -0.1); a.renderOrder = 6; b.renderOrder = 3; cel.add(a, b); }
   const NG = 120, gra = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), MCEL.gra, NG); gra.frustumCulled = false; gra.renderOrder = 4; macro.add(gra); const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _v = new THREE.Vector3();
   /* granuli: fermi nella cellula; alla liberazione una parte esce e raggiunge la parete del capillare */
-  function granuli(t, vis) { for (let i = 0; i < NG; i++) { const y = 1 - 2 * hash(i * 3.1), a = hash(i * 5.7) * 6.283, r = 0.55 + 0.42 * hash(i * 7.9), c = Math.sqrt(1 - y * y), da = [cel.position.x + r * c * Math.cos(a), cel.position.y + r * y, r * c * Math.sin(a)], va = i % 5 < 3, t0 = T_LIB + 5.0 * hash(i * 2.3), u = va ? clamp((t - t0) / 2.6) : 0, e = u * u * (3 - 2 * u);
+  function granuli(t, vis) { for (let i = 0; i < NG; i++) { const y = 1 - 2 * hash(i * 3.1), a = hash(i * 5.7) * 6.283, r = 0.55 + 0.42 * hash(i * 7.9), c = Math.sqrt(1 - y * y), da = [cel.position.x + r * c * Math.cos(a), cel.position.y + r * y, r * c * Math.sin(a)], va = i % 5 < 3, t0 = T_LIB + (E1 - T_LIB - 0.6) * hash(i * 2.3), u = va ? clamp((t - t0) / 2.6) : 0, e = u * u * (3 - 2 * u);
       const ax = cel.position.x + (hash(i * 9.3) - 0.5) * 5.2, ay = V.g.position.y + 1.25 + 0.5 * hash(i * 4.7); _v.set(mix(da[0], ax, e), mix(da[1], ay, e) + 0.35 * Math.sin(Math.PI * u) * (hash(i) - 0.5), mix(da[2], 0.15, e)); _s.setScalar(Math.max(1e-6, mix(0.085, 0.060, e) * (1 - ss(0.94, 1, u)))); _m.compose(_v, _q, _s); gra.setMatrixAt(i, _m); } gra.instanceMatrix.needsUpdate = true; }
   const RAMO = T.RAMI.find(r => r.nome === 'FMA68220') || T.RAMI[0], PB = RAMO.punti[Math.round(RAMO.punti.length * 0.62)].clone(), mb = new THREE.Group(); dentro.add(mb); mb.position.copy(PB); mb.scale.setScalar(0.0036); mb.rotation.y = -16 * Math.PI / 180; const BR = BRONCO.crea(K, mb);
 
   /* ============================================================ telecamera */
-  const cT = VERT ? [0, 0.87, 0.08] : [-0.30, 0.83, 0.08], cM = PM.toArray(), cB = PB.toArray(), M1 = F(3, 0.02), E1 = F(4, -0.04), M2 = T_GON - 0.9, E2 = F(5, -0.05), dM = VERT ? 0.047 : 0.0455;
+  const cT = VERT ? [0, 0.87, 0.08] : [-0.30, 0.83, 0.08], cM = PM.toArray(), cB = [PB.x, PB.y + (VERT ? 0 : 0.0008), PB.z], M1 = F(3, 0.02), E1 = F(4, -0.04), M2 = T_GON - 0.9, E2 = F(5, -0.05), dM = VERT ? 0.047 : 0.0455;
   const CAM = K.riempi([
     { t: 0, c: [0, VERT ? 1.02 : 1.14, 0.06], az: -26, el: 5, d: 3.0, dv: 0.95 },
     { t: F(2, 0.05), c: cT, az: -6, el: 4, d: 4.5, dv: 0.86 },
     { t: F(3, -0.05), az: 14, el: 4, d: 4.3, facilita: 'lineare' },
     { t: M1 + 1.2, c: cM, az: 0, el: 3, d: dM, dv: 1 },
-    { t: E1, az: 8, el: 5, d: dM * 0.95, facilita: 'lineare' },
+    { t: E1, az: 8, el: 5, d: dM * 1.12, facilita: 'lineare' },
     { t: F(4, 0.12), c: cT, az: -10, el: 4, d: 4.4, dv: 0.86 },
     { t: M2, az: -2, el: 4, d: 4.3, facilita: 'lineare' },
-    { t: M2 + 1.2, c: cB, az: -16, el: 2, d: 0.0215, dv: 1.18 },
-    { t: E2, az: -8, el: 4, d: 0.0205, facilita: 'lineare' },
+    { t: M2 + 1.2, c: cB, az: -16, el: 2, d: VERT ? 0.0215 : 0.0238, dv: 1.18 },
+    { t: E2, az: -8, el: 4, d: VERT ? 0.0205 : 0.0230, facilita: 'lineare' },
     { t: F(5, 0.14), c: VERT ? [0, 1.14, 0.06] : [0.34, 1.27, 0.06], az: 14, el: 3, d: 2.5, dv: 1.0 },
     { t: F(7, -0.04), az: -14, el: 3, d: 2.4, facilita: 'lineare' },
-    { t: F(7, 0.14), c: VERT ? [0, 0.47, 0.06] : [0.34, 0.80, 0.06], az: 28, el: 3, d: 2.9, dv: 1.0 },
+    { t: F(7, 0.14), c: VERT ? [0, 0.50, 0.06] : [0.34, 0.80, 0.06], az: 28, el: 3, d: 2.9, dv: 1.0 },
     { t: F(8, -0.05), az: 20, el: 3, d: 2.8, facilita: 'lineare' },
     { t: F(8, 0.20), c: VERT ? [0, 1.14, 0.06] : [0.34, 1.27, 0.06], az: 8, el: 3, d: 2.5 },
     { t: F(10, -0.03), az: -16, el: 3, d: 2.4, facilita: 'lineare' },
@@ -78,7 +78,7 @@
     segni(s2, t); const Z = VERT ? {} : { y: 270, h: 380 }, Zf = VERT ? { y: 850, h: 360 } : { y: 250, h: 470 };
     K.azione(s2, t, { zona: Z, inizio: TP(6, 'chiama', 0.4) - 0.4, fine: F(7, -0.04), simbolo: 'tel', titolo: 'Chiama subito il 112', righe: ['al primo sospetto'] });
     K.azione(s2, t, { zona: Z, inizio: F(7, 0.02), fine: F(8, -0.05), numero: '!', titolo: 'Il suo autoiniettore', righe: ['se ha l’adrenalina prescritta,', 'aiuta la persona a usarla'] });
-    const dis = (i, f, se, ti, ri) => { K.azione(s2, t, { zona: Zf, inizio: i, fine: f, numero: '!', titolo: ti, righe: ri }); figura(s2, VERT ? 660 : 1610, VERT ? 960 : 660, VERT ? 1.0 : 1.05, fin(t, i, f, 0.45, 0.35), se); };
+    const dis = (i, f, se, ti, ri) => { K.azione(s2, t, { zona: Zf, inizio: i, fine: f, numero: '!', titolo: ti, righe: ri }); figura(s2, VERT ? 735 : 1610, VERT ? (se ? 1002 : 960) : se ? 658 : 655, VERT ? 0.82 : se ? 0.95 : 1.05, fin(t, i, f, 0.45, 0.35), se); };
     dis(F(8, 0.0), F(9, -0.05), false, 'Sdraiata', ['non deve alzarsi né camminare']); dis(F(9, 0.0), F(10, -0.05), true, 'Se respira male', ['seduta, con le gambe distese']);
     K.chiusura(s2, t, T_FINE, { frase: 'Sospetta anafilassi?\nAgisci subito' });
   }
