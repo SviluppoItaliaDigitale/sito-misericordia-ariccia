@@ -7,7 +7,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var LIVELLI = [{ n: 2, nome: 'Facilissimo' }, { n: 3, nome: 'Facile' }, { n: 4, nome: 'Medio' }, { n: 6, nome: 'Difficile' }, { n: 8, nome: 'Esperto' }];
   var ZOOM = [1, 1.35, 1.8, 2.4, 3.2], MARGINE = 0.3, LATO = 4 / 3, ALTO = 0.84;   // LATO e ALTO: proporzioni dell'immagine e delle caselle del vassoio
-  var scelta = { scena: 0, livello: 1 };
+  var scelta = { scena: 0, livello: 1 }, tema = '';   // tema: gruppo di scene mostrato, '' = tutte
   var S = null;            // partita in corso
   var generazione = 0;     // cresce a ogni partita: ciò che arriva in ritardo dalla precedente si ignora
   var M = {};              // misure della pagina
@@ -455,6 +455,7 @@
     $('fine-testo').textContent = 'Hai messo a posto ' + tot + ' pezzi' + (S.aiuti ? ' con ' + plurale(S.aiuti, 'suggerimento', 'suggerimenti') : ' senza suggerimenti') + (S.tempo ? ' in ' + (S.secondi >= 60 ? plurale(Math.floor(S.secondi / 60), 'minuto', 'minuti') + ' e ' : '') + plurale(S.secondi % 60, 'secondo', 'secondi') : '') + '.';
     $('consiglio').textContent = s.consiglio;
     a = $('fonte'); a.textContent = s.fonte.nome; a.href = s.fonte.url;
+    $('anche').hidden = !s.fonte2; if (s.fonte2) { a = $('fonte2'); a.textContent = s.fonte2.nome; a.href = s.fonte2.url; }
     $('difficile').hidden = S.livello >= LIVELLI.length - 1;
     if (S.livello < LIVELLI.length - 1) $('difficile').textContent = 'Stessa immagine, ' + LIVELLI[S.livello + 1].n * LIVELLI[S.livello + 1].n + ' pezzi';
     quadro(); fuoco($('fine-titolo')); inCima($('end'));
@@ -470,19 +471,47 @@
   // ---- avvio
   function segna(gruppo, k) { Array.prototype.forEach.call(gruppo.children, function (b, i) { b.setAttribute('aria-pressed', String(i === k)); }); }
   function firma(e) { var i = crea('img'); i.src = ENTE.logo; i.alt = ''; e.appendChild(i); e.appendChild(crea('span', '', ENTE.nome)); }
+  // ---- temi, facoltativi: pulsanti che mostrano solo le scene di un gruppo. Con meno di due gruppi pieni la pagina resta com'è senza.
+  function prossima(i) { var k = i, n = ENTE.scene.length; do { k = (k + 1) % n; } while (tema && ENTE.scene[k].gruppo !== tema && k !== i); return k; }
+  function scegliScena(i) { scelta.scena = i; segna($('scene'), i); diTema(); }
+  function diTema() {
+    var b = $('temi').querySelector('[aria-pressed="true"]'), q;
+    if (!b) return;
+    q = Number(b.querySelector('span').textContent);
+    $('temi-stato').textContent = b.firstChild.textContent.trim() + ': ' + q + (q === 1 ? ' immagine' : ' immagini') + '. Scelta: ' + ENTE.scene[scelta.scena].titolo + '.';
+  }
+  function filtra(id) {
+    var primo = -1;
+    tema = id;
+    Array.prototype.forEach.call($('scene').children, function (b, i) { var si = !id || ENTE.scene[i].gruppo === id; b.hidden = !si; if (si && primo < 0) primo = i; });
+    Array.prototype.forEach.call($('temi').children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tema') === id)); });
+    scegliScena($('scene').children[scelta.scena].hidden ? primo : scelta.scena);
+  }
+  function temi() {
+    var g = $('temi'), quante = {}, pieni;
+    ENTE.scene.forEach(function (s) { if (s.gruppo) quante[s.gruppo] = (quante[s.gruppo] || 0) + 1; });
+    pieni = (ENTE.gruppi || []).filter(function (x) { return quante[x.id]; });
+    if (pieni.length < 2) return;
+    [{ id: '', titolo: 'Tutte' }].concat(pieni).forEach(function (x) {
+      var b = crea('button', 'pz-tema', x.titolo + ' '); b.type = 'button'; b.setAttribute('data-tema', x.id); b.setAttribute('aria-pressed', String(!x.id));
+      b.appendChild(crea('span', '', String(x.id ? quante[x.id] : ENTE.scene.length))); b.appendChild(crea('span', 'visually-hidden', ' immagini'));
+      b.addEventListener('click', function () { filtra(x.id); }); g.appendChild(b);
+    });
+    g.hidden = false; $('temi-stato').hidden = false; diTema();
+  }
   function prepara() {
     var gi = $('scene'), gl = $('livelli'), fo = $('fonti'), viste = {};
     ENTE.scene.forEach(function (s, i) {
       var b = crea('button', 'pz-scena'), im = crea('img');
-      b.type = 'button'; b.setAttribute('data-scena', s.id); im.src = ENTE.cartella + 'mini/' + s.id + '.jpg?v=' + ENTE.versione; im.alt = ''; im.width = 480; im.height = 360;
-      b.appendChild(im); b.appendChild(crea('span', '', s.titolo)); b.addEventListener('click', function () { scelta.scena = i; segna(gi, i); }); gi.appendChild(b);
-      if (!viste[s.fonte.url]) { viste[s.fonte.url] = 1; var li = crea('li'), a = crea('a', '', s.fonte.nome); a.href = s.fonte.url; li.appendChild(a); fo.appendChild(li); }
+      b.type = 'button'; b.setAttribute('data-scena', s.id); im.setAttribute('loading', 'lazy'); im.src = ENTE.cartella + 'mini/' + s.id + '.jpg?v=' + ENTE.versione; im.alt = ''; im.width = 480; im.height = 360;
+      b.appendChild(im); b.appendChild(crea('span', '', s.titolo)); b.addEventListener('click', function () { scegliScena(i); }); gi.appendChild(b);
+      [s.fonte, s.fonte2].forEach(function (f) { if (f && !viste[f.url]) { viste[f.url] = 1; var li = crea('li'), a = crea('a', '', f.nome); a.href = f.url; li.appendChild(a); fo.appendChild(li); } });
     });
     LIVELLI.forEach(function (l, i) {
       var b = crea('button', 'pz-livello'); b.type = 'button'; b.setAttribute('data-livello', l.n * l.n);
       b.appendChild(crea('strong', '', l.n * l.n + ' pezzi')); b.appendChild(crea('small', '', l.nome)); b.addEventListener('click', function () { scelta.livello = i; segna(gl, i); }); gl.appendChild(b);
     });
-    segna(gi, 0); segna(gl, 1); firma($('firma')); firma($('quadro-firma'));
+    temi(); segna(gi, 0); segna(gl, 1); firma($('firma')); firma($('quadro-firma'));
     var r = document.documentElement.style; r.setProperty('--pz-1', ENTE.colori.primo); r.setProperty('--pz-2', ENTE.colori.scuro); r.setProperty('--pz-3', ENTE.colori.accento); r.setProperty('--pz-4', ENTE.colori.tenue);
 
     $('inizia').addEventListener('click', function () { partita(scelta.scena, scelta.livello); });
@@ -495,7 +524,7 @@
     $('nuova-si').addEventListener('click', function () { partita(scelta.scena, scelta.livello); });
     $('nuova-no').addEventListener('click', function () { $('conferma').hidden = true; $('nuova').setAttribute('aria-expanded', 'false'); $('nuova').focus(); });
     $('ancora').addEventListener('click', function () { partita(S.scena, S.livello); });
-    $('altra').addEventListener('click', function () { partita((S.scena + 1) % ENTE.scene.length, S.livello); });
+    $('altra').addEventListener('click', function () { partita(prossima(S.scena), S.livello); });
     $('difficile').addEventListener('click', function () { partita(S.scena, S.livello + 1); });
     $('guarda').addEventListener('click', function () { if (S) { annulla(); guarda(!S.guarda); } });
     $('traccia').addEventListener('click', function () { if (S) traccia(!S.traccia); });
@@ -554,7 +583,7 @@
   }
   function scelte() {
     annulla(); clearTimeout(attesaFine);
-    $('continua').hidden = !S || S.finita; segna($('scene'), scelta.scena); segna($('livelli'), scelta.livello);
+    $('continua').hidden = !S || S.finita; scegliScena(scelta.scena); segna($('livelli'), scelta.livello);
     mostra('intro'); inCima($('scegli')); fuoco($('scegli'));
   }
   prepara();

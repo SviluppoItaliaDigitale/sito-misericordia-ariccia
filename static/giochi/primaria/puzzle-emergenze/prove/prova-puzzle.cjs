@@ -1,7 +1,8 @@
 // Prove del «Puzzle delle emergenze», uguali sui due siti. Giocano davvero nel browser: partite intere a tutti i livelli su tutte le scene,
 // trascinamento con mouse, dito e penna, solo tocco, solo tastiera, cambi a metà trascinamento, archivio bloccato, larghezze da 320 a 3840 px, axe.
 // Uso: servire i file come online e lanciare  node prova-puzzle.cjs INDIRIZZO_DEL_GIOCO [gruppo,gruppo]
-//   gruppi: partite trascina cambi tastiera tocco ridotto archivio larghezze gira mescola ricariche axe guasti     FOTO=cartella salva le schermate
+//   gruppi: partite trascina cambi tastiera tocco ridotto archivio larghezze gira mescola ricariche axe guasti temi     FOTO=cartella salva le schermate
+//   SCENE=1-6 gioca le «partite» solo sulle scene dalla prima alla sesta: con tante scene si divide la prova in più comandi
 //   PLAYWRIGHT e AXE: percorsi dei due moduli, se non sono installati accanto
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const fs = require('fs'), path = require('path');
@@ -57,13 +58,14 @@ const ok = (c, m) => { fatti++; if (!c) { falliti++; console.log('NO  ' + m); } 
   const quieta = (p, sel) => p.evaluate((s) => new Promise((fatto) => { let prima = '', uguali = 0; const giro = () => { const r = document.querySelector(s).getBoundingClientRect(), ora = r.x + ' ' + r.y; uguali = ora === prima ? uguali + 1 : 0; prima = ora; if (uguali >= 15) fatto(); else requestAnimationFrame(giro); }; giro(); }), sel);
 
   const gruppi = {
-    // Partite intere: 8 scene per 5 livelli. Ogni pezzo una volta nel posto sbagliato, poi in quello giusto.
+    // Partite intere: tutte le scene del pacchetto per 5 livelli. Ogni pezzo una volta nel posto sbagliato, poi in quello giusto.
     async partite() {
       const pr = await apri(), scene = await pr.evaluate(() => window.PUZZLE_ENTE.scene.map((s) => s.id));
-      const testi = await pr.evaluate(() => { const E = window.PUZZLE_ENTE; return E.scene.every((s) => s.titolo && s.alt.length > 40 && s.consiglio.length > 40 && /^https:\/\//.test(s.fonte.url) && s.fonte.nome) && E.nome && E.micro.indexOf('{anno}') > 0; });
-      ok(testi && scene.length === 8 && new Set(scene).size === 8, 'otto scene con titolo, descrizione, consiglio e fonte: ' + scene.length);
+      const testi = await pr.evaluate(() => { const E = window.PUZZLE_ENTE; return E.scene.every((s) => s.titolo && s.alt.length > 40 && s.consiglio.length > 40 && /^https:\/\//.test(s.fonte.url) && s.fonte.nome && (!s.fonte2 || (s.fonte2.nome && /^https:\/\//.test(s.fonte2.url)))) && E.nome && E.micro.indexOf('{anno}') > 0; });
+      ok(testi && scene.length > 4 && new Set(scene).size === scene.length, scene.length + ' scene diverse con titolo, descrizione, consiglio e fonte');
+      const [da, al] = (process.env.SCENE || '1-' + scene.length).split('-').map(Number);
       await chiudi(pr, 'scene');
-      const coda = []; scene.forEach((s, i) => PEZZI.forEach((n) => coda.push([i, s, n])));
+      const coda = []; scene.forEach((s, i) => { if (i + 1 >= da && i < al) PEZZI.forEach((n) => coda.push([i, s, n])); }); ok(coda.length > 0, 'scene da giocare: ' + (process.env.SCENE || 'tutte'));
       await Promise.all([0, 1, 2].map(async () => {
         const p = await apri();
         while (coda.length) {
@@ -93,6 +95,7 @@ const ok = (c, m) => { fatti++; if (!c) { falliti++; console.log('NO  ' + m); } 
           await p.waitForSelector('#end:not([hidden])', { timeout: 5000 }).catch(() => 0);
           const f = await p.evaluate(() => { const c = document.getElementById('quadro-disegno'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, t = new Set(); for (let k = 0; k < d.length; k += 4004) t.add(d[k] >> 4 << 8 | d[k + 1] >> 4 << 4 | d[k + 2] >> 4); return { vis: !document.getElementById('end').hidden, t: document.getElementById('fine-titolo').textContent, c: document.getElementById('consiglio').textContent, u: document.getElementById('fonte').href, colori: t.size, alt: c.getAttribute('aria-label') }; });
           ok(f.vis && f.t.length > 12 && f.c.length > 40 && /^https:/.test(f.u) && f.colori > 25 && f.alt.length > 40, chi + ': schermata finale con immagine, consiglio e fonte ' + JSON.stringify([f.vis, f.colori]));
+          const legami = await p.evaluate((k) => { const q = window.PUZZLE_ENTE.scene[k], v = [...document.querySelectorAll('.pz-fonte a')].filter((a) => a.offsetWidth).map((a) => a.href); return v.join() === [q.fonte, q.fonte2].filter(Boolean).map((f) => new URL(f.url).href).join(); }, i); ok(legami, chi + ': si vedono tutte e sole le sue fonti');
           await p.evaluate(() => document.getElementById('fine-cambia').click());
         }
         await chiudi(p, 'partite');
@@ -313,6 +316,39 @@ const ok = (c, m) => { fatti++; if (!c) { falliti++; console.log('NO  ' + m); } 
         await p.evaluate(() => { const d = document.getElementById('dopo'); (d.disabled ? document.getElementById('prima') : d).click(); }); ok(await scelto() === null, 'altra pagina del vassoio'); await p.evaluate(() => document.getElementById('aiuto').click()); ok(await scelto() === id, 'il suggerimento riporta al pezzo scelto');
       }
       await chiudi(p, 'schermo girato');
+    },
+
+    // Filtro per tema: facoltativo, con mouse, dito e tastiera; senza gruppi la pagina resta l'elenco semplice
+    async temi() {
+      const vede = (p) => p.evaluate(() => { const E = window.PUZZLE_ENTE, v = [...document.querySelectorAll('.pz-scena')], m = v.map((b, i) => b.offsetWidth ? i : -1).filter((i) => i >= 0), t = document.querySelector('.pz-tema[aria-pressed="true"]'), s = v.findIndex((b) => b.getAttribute('aria-pressed') === 'true'); return { tema: t && t.dataset.tema, accesi: document.querySelectorAll('.pz-tema[aria-pressed="true"]').length, n: m.length, giuste: !t || m.every((i) => !t.dataset.tema || E.scene[i].gruppo === t.dataset.tema), scelte: document.querySelectorAll('.pz-scena[aria-pressed="true"]').length, inVista: m.includes(s), titolo: E.scene[s].titolo, stato: document.getElementById('temi-stato').textContent, nascosto: document.getElementById('temi').hidden }; });
+      let p = await apri(); const E = await p.evaluate(() => ({ gruppi: window.PUZZLE_ENTE.gruppi || null, scene: window.PUZZLE_ENTE.scene.map((s) => s.gruppo || '') }));
+      if (E.gruppi) {
+        ok(new Set(E.gruppi.map((g) => g.id)).size === E.gruppi.length && E.gruppi.every((g) => g.titolo && E.scene.includes(g.id)) && E.scene.every((g) => E.gruppi.some((x) => x.id === g)), 'temi: ogni scena ha un tema e ogni tema ha almeno una scena');
+        let v = await vede(p); ok(v.tema === '' && v.n === E.scene.length && !v.nascosto, 'temi: si parte con tutte le scene');
+        for (const g of E.gruppi) {
+          await p.click('.pz-tema[data-tema="' + g.id + '"]'); v = await vede(p);
+          ok(v.tema === g.id && v.accesi === 1 && v.giuste && v.n === E.scene.filter((x) => x === g.id).length, 'tema ' + g.id + ': solo le sue scene ' + JSON.stringify(v)); ok(v.scelte === 1 && v.inVista, 'tema ' + g.id + ': la scena scelta è fra quelle in vista');
+          ok(v.stato.indexOf(g.titolo + ': ' + v.n + ' immagin') === 0 && v.stato.includes(v.titolo) && await p.getAttribute('#temi-stato', 'role') === 'status', 'tema ' + g.id + ': stato annunciato «' + v.stato + '»');
+        }
+        await p.evaluate(() => { const v = [...document.querySelectorAll('.pz-scena')].filter((b) => b.offsetWidth); v[v.length - 1].click(); }); v = await vede(p); ok(v.stato.endsWith('Scelta: ' + v.titolo + '.') && v.inVista, 'temi: lo stato segue la scena toccata «' + v.stato + '»');
+        // «Un'altra immagine» resta nel tema e fa tutto il giro
+        const u = E.gruppi[E.gruppi.length - 1].id, miei = E.scene.map((x, i) => x === u ? i : -1).filter((i) => i >= 0), giro = [];
+        await p.evaluate(() => { document.querySelector('.pz-livello[data-livello="4"]').click(); document.getElementById('inizia').click(); }); await pronta(p);
+        for (let i = 0; i <= miei.length; i++) {
+          giro.push(await p.evaluate(() => window.PUZZLE_ENTE.scene.findIndex((s) => s.titolo === document.getElementById('quale').textContent)));
+          await p.evaluate(() => { for (let k = 0; k < 4; k++) { const q = document.querySelector('.pz-pezzo'); if (q.getAttribute('aria-pressed') !== 'true') q.click(); document.querySelector('[data-cella="' + q.dataset.pezzo + '"]').click(); } }); await p.waitForSelector('#end:not([hidden])'); if (i < miei.length) { await p.click('#altra'); await pronta(p); }
+        }
+        ok(giro.every((x) => miei.includes(x)) && new Set(giro).size === miei.length && giro[0] === giro[miei.length], 'temi: «Un’altra immagine» gira solo nel tema ' + giro); await p.click('#fine-cambia'); v = await vede(p); ok(v.tema === u && v.inVista, 'temi: al ritorno il tema resta'); await chiudi(p, 'temi, mouse');
+        // tastiera: si arriva con Tab, Invio e Spazio scelgono, il punto attivo si vede e non si perde
+        p = await apri(); await p.focus('#scegli'); await p.keyboard.press('Tab'); const fuoco = () => p.evaluate(() => { const e = document.activeElement, s = getComputedStyle(e), q = s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2; return [e.dataset.tema, q || /[2-9]px/.test(s.boxShadow)]; });
+        ok((await fuoco())[0] === '' && (await fuoco())[1], 'temi: Tab porta al primo pulsante, con il bordo visibile'); await p.keyboard.press('Tab'); await p.keyboard.press('Enter'); ok((await vede(p)).tema === E.gruppi[0].id && (await fuoco())[0] === E.gruppi[0].id, 'temi: Invio sceglie e il punto attivo resta'); await p.keyboard.press('Tab'); await p.keyboard.press('Space'); ok((await vede(p)).tema === E.gruppi[1].id, 'temi: Spazio sceglie');
+        for (let i = 2; i < E.gruppi.length + 1; i++) await p.keyboard.press('Tab'); ok(await p.evaluate(() => document.activeElement.classList.contains('pz-scena') && document.activeElement.offsetWidth > 0), 'temi: dopo i pulsanti si passa alla prima scena in vista'); await chiudi(p, 'temi, tastiera');
+        for (const [w, h] of [[320, 568], [393, 727], [1024, 768], [3840, 2160]]) { p = await apri({ w, h, dito: true }); const m = await p.evaluate(() => Math.min(...[...document.querySelectorAll('.pz-tema')].map((x) => { const r = x.getBoundingClientRect(); return r.right > innerWidth || r.left < 0 ? 0 : Math.min(r.width, r.height); }))); ok(m >= 44, 'temi a ' + w + ' px: pulsanti da ' + m + ' px'); await p.tap('.pz-tema >> nth=2'); v = await vede(p); ok(v.tema === E.gruppi[1].id && v.giuste && v.n < E.scene.length, 'temi a ' + w + ' px: il tocco sceglie'); await foto(p, 'temi-' + w); await p.tap('.pz-tema >> nth=0'); ok((await vede(p)).n === E.scene.length, 'temi a ' + w + ' px: «Tutte» le rimette'); await chiudi(p, 'temi a ' + w); }
+      } else ok((await vede(p)).nascosto, 'pacchetto senza temi: nessun pulsante');
+      // lo stesso pacchetto senza gruppi
+      p = await apri({ devia: (u, r) => { if (!/ente\/pacchetto\.js$/.test(u.pathname)) return false; r.fetch().then(async (x) => r.fulfill({ response: x, body: await x.text() + '\ndelete window.PUZZLE_ENTE.gruppi; window.PUZZLE_ENTE.scene.forEach(function (s) { delete s.gruppo; });' })); return true; } });
+      const v = await vede(p); ok(v.nascosto && v.tema === null && v.n === E.scene.length && await p.evaluate(() => document.getElementById('temi-stato').offsetWidth === 0), 'senza gruppi: elenco semplice, nessun pulsante né stato');
+      await inizia(p, E.scene.length - 1, 4); await p.evaluate(() => { for (let k = 0; k < 4; k++) { const q = document.querySelector('.pz-pezzo'); if (q.getAttribute('aria-pressed') !== 'true') q.click(); document.querySelector('[data-cella="' + q.dataset.pezzo + '"]').click(); } }); await p.waitForSelector('#end:not([hidden])'); await p.click('#altra'); await pronta(p); ok(await p.evaluate(() => document.getElementById('quale').textContent === window.PUZZLE_ENTE.scene[0].titolo), 'senza gruppi: dopo l’ultima scena torna la prima'); await chiudi(p, 'senza gruppi');
     },
 
     // Scena che arriva tardi o non arriva

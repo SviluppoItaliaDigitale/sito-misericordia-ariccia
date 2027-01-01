@@ -6,6 +6,12 @@
 .pz-gioca main > .container, .pz-finita main > .container { max-width: 2720px !important; width: 97vw; padding-top: 12px !important; margin-top: 10px !important; }
 
 /* scelta */
+.pz-temi { display: flex; flex-wrap: wrap; margin: 0 -4px; }
+.pz-tema { min-height: 48px; margin: 4px; padding: .4rem 1rem; border: 2px solid var(--pz-1); border-radius: 8px; background: #fff; color: var(--pz-1); font-weight: 700; line-height: 1.2; cursor: pointer; }
+.pz-tema:hover { background: var(--pz-4); }
+.pz-tema span { font-weight: 400; }
+.pz-tema[aria-pressed="true"] { background: var(--pz-1); color: #fff; box-shadow: inset 0 -5px 0 var(--pz-3); }
+.pz-temi-stato { min-height: 1.5em; margin: .4rem 0 .7rem; color: var(--pz-2); }
 .pz-scene { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-gap: 14px; }
 .pz-scena { position: relative; display: block; padding: 0 0 .5rem; border: 0; border-radius: 10px; background: #fff; color: var(--pz-2); text-align: left; box-shadow: 0 0 0 1px #b9c7d6, 0 3px 8px rgba(0, 20, 50, .14); cursor: pointer; overflow: hidden; }
 .pz-scena img { display: block; width: 100%; height: auto; }
@@ -138,7 +144,7 @@
 }
 @media (max-height: 500px) and (min-width: 600px) { .pz-messaggio { min-height: 1.4em; } .pz-stato { padding: 0 0 4px; } .pz-gioca main > .container { padding-top: 4px !important; margin-top: 0 !important; } }
 /* Schermi larghi e LIM in classe: testi più grandi da lontano */
-@media (min-width: 2200px) { .pz-tasto { min-height: 64px; min-width: 64px; font-size: 1.35rem; } .pz-tasto i { font-size: 1.7rem; } .pz-stato, .pz-conta, .pz-pagine { font-size: 1.4rem; } .pz-barra { height: 20px; border-radius: 10px; } }
+@media (min-width: 2200px) { .pz-tema { min-height: 64px; font-size: 1.35rem; } .pz-temi-stato { font-size: 1.3rem; } .pz-tasto { min-height: 64px; min-width: 64px; font-size: 1.35rem; } .pz-tasto i { font-size: 1.7rem; } .pz-stato, .pz-conta, .pz-pagine { font-size: 1.4rem; } .pz-barra { height: 20px; border-radius: 10px; } }
 @media (min-width: 3200px) { .pz-tasto { min-height: 76px; min-width: 76px; font-size: 1.6rem; } .pz-stato, .pz-conta, .pz-pagine { font-size: 1.7rem; } }
 @media (prefers-reduced-motion: reduce) { .pz-barra span, .pz-rientro { transition: none; } .pz-cella { animation: none !important; } }
 html.a11y-pause-animations .pz-cella { animation: none !important; }
