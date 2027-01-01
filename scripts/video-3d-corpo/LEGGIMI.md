@@ -45,3 +45,9 @@ python3 $C/audio.py $C/01-respirare pagina.html                 # musica.wav, sf
   lo fissa all'inizio; `ordine.py p.html` deve dire «stabile» prima del render.
 - **Dissolvenze**: mai `alphaHash` (lascia una grana a puntini). Un gruppo intero che compare o sparisce va in `K.miscele`.
 - Un richiamo su una particella si sceglie guardando tutta la durata della scheda, non il solo istante in cui compare.
+- **Due schede accese una sull'altra** (puntata 13): inserendo una frase, la scheda precedente restava aperta. Ora `__controlli` lo segnala.
+- **Molecole contro una parete o dentro un globulo** (puntata 1): ogni molecola ha il suo posto fisso sulla faccia visibile del globulo e
+  il percorso nel condotto è controllato a ogni fotogramma.
+- **Parola sola a capo** nei sottotitoli del verticale: `text-wrap: balance` in `pagina.src.html`.
+- Prima di mettere una puntata in coda: controlli su un fotogramma al secondo nei **due** formati, non solo sui provini.
+- La figura «su un fianco» è quella della linea guida (IRC 2025, cap. 12, fig. 3), vista dall'alto: di profilo sembra una persona supina.
