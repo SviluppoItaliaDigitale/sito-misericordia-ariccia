@@ -46,7 +46,7 @@
   /* ============================================================ schede */
   const SCHEDE = [
     { id: 'cervello', titolo: 'Cervello', sotto: 'due emisferi', punto: [0.045, 1.595, 0.095], verso: { dx: -420, dy: -40 }, versoV: { dx: -130, dy: -140 }, inizio: TP(2, 'cervello', 0.20), fine: F(3, -0.03) },
-    { id: 'cervelletto', titolo: 'Cervelletto', colore: '#a9d6f2', punto: [0.040, 1.511, 0.030], verso: { dx: 330, dy: 110 }, versoV: { dx: 120, dy: 250 }, inizio: TP(2, 'cervelletto', 0.90) - 0.3, fine: F(4, -0.04) },
+    { id: 'cervelletto', titolo: 'Cervelletto', colore: '#a9d6f2', punto: [0.040, 1.511, 0.030], verso: { dx: 330, dy: 110 }, versoV: { dx: 160, dy: 120 }, inizio: TP(2, 'cervelletto', 0.90) - 0.3, fine: F(4, -0.04) },
     { id: 'tronco', titolo: 'Tronco encefalico', colore: '#f6dc55', punto: [0.012, 1.500, 0.082], verso: { dx: -400, dy: 130 }, versoV: { dx: -130, dy: 290 }, inizio: TP(3, 'tronco', 0.25), fine: F(4, -0.04) },
     { id: 'midollo', titolo: 'Midollo spinale', punto: [0.004, 1.440, 0.049], verso: { dx: 320, dy: 20 }, versoV: { dx: 150, dy: 60 }, inizio: TP(3, 'midollo', 0.75), fine: F(4, -0.04) },
     { id: 'corteccia', titolo: 'Corteccia', sotto: 'piena di pieghe', punto: [0.046, 1.600, 0.075], verso: { dx: -330, dy: 130 }, versoV: { dx: -130, dy: 260 }, inizio: TP(4, 'corteccia', 0.12), fine: T_FO - 0.1 },
