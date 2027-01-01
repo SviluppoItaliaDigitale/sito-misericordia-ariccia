@@ -1,0 +1,170 @@
+[
+  {
+    "id": "opera-affamati",
+    "titolo": "Dar da mangiare agli affamati",
+    "alt": "Alla mensa due volontari con il grembiule servono minestra calda e pane. Un uomo prende la sua scodella, una bambina porta un vassoio e quattro persone di età diverse mangiano insieme a una lunga tavola.",
+    "consiglio": "Prendi nel piatto solo quello che mangi, così non si butta il cibo. Con i tuoi genitori scegli un pacco di pasta da donare a una raccolta alimentare.",
+    "fonte": {
+      "nome": "Compendio del Catechismo della Chiesa Cattolica, le opere di misericordia",
+      "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_it.html"
+    },
+    "gruppo": "opere",
+    "tipo": "corporale"
+  },
+  {
+    "id": "opera-assetati",
+    "titolo": "Dar da bere agli assetati",
+    "alt": "In un giorno di sole, sotto un tendone a righe, due volontari offrono acqua fresca vicino alla fontana. Un uomo anziano, un papà con il suo bambino e una ragazza si fermano a bere. C’è una ciotola anche per il cane.",
+    "consiglio": "Quando fa caldo, porta un bicchiere d’acqua ai nonni o a un amico. Chiudi sempre bene il rubinetto: l’acqua serve a tutti.",
+    "fonte": {
+      "nome": "Compendio del Catechismo della Chiesa Cattolica, le opere di misericordia",
+      "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_it.html"
+    },
+    "gruppo": "opere",
+    "tipo": "corporale"
+  },
+  {
+    "id": "opera-ignudi",
+    "titolo": "Vestire gli ignudi",
+    "alt": "È una sera di neve. Al banco dei cappotti e delle coperte due volontari preparano berretti e vestiti caldi. Una volontaria accompagna un uomo con un cappotto nuovo e una bambina ha una sciarpa rossa.",
+    "consiglio": "I vestiti che non ti stanno più possono tenere caldo un altro bambino. Sceglili con un adulto, puliti e in ordine, e donateli insieme.",
+    "fonte": {
+      "nome": "Compendio del Catechismo della Chiesa Cattolica, le opere di misericordia",
+      "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_it.html"
+    },
+    "gruppo": "opere",
+    "tipo": "corporale"
+  },
+  {
+    "id": "opera-pellegrini",
+    "titolo": "Alloggiare i pellegrini",
+    "alt": "Al tramonto due persone in cammino, con lo zaino e il bastone, arrivano a una casa con la porta aperta. Una donna le accoglie, un bambino porta gli asciugamani e una nonna offre acqua fresca.",
+    "consiglio": "Quando i tuoi genitori invitano un ospite, aiutali a preparargli un posto. Se a scuola arriva un compagno nuovo, siediti vicino a lui e fagli conoscere gli altri.",
+    "fonte": {
+      "nome": "Compendio del Catechismo della Chiesa Cattolica, le opere di misericordia",
+      "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_it.html"
+    },
+    "gruppo": "opere",
+    "tipo": "corporale"
+  },
+  {
+    "id": "opera-infermi",
+    "titolo": "Visitare gli infermi",
+    "alt": "Un nonno è seduto nel letto di una stanza luminosa e allarga le braccia per salutare. Un bambino gli mostra un disegno, la mamma ha portato la spesa e un volontario ha un mazzo di fiori. Dalla porta saluta un’infermiera.",
+    "consiglio": "Se una persona cara è malata, chiedi a un adulto se puoi andare a trovarla. Puoi anche farle una telefonata o un disegno.",
+    "fonte": {
+      "nome": "Compendio del Catechismo della Chiesa Cattolica, le opere di misericordia",
+      "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_it.html"
+    },
+    "gruppo": "opere",
+    "tipo": "corporale"
+  },
+  {
+    "id": "opera-carcerati",
+    "titolo": "Visitare i carcerati",
+    "alt": "In una sala colloqui con un grande murale colorato, una famiglia disegna insieme attorno a un tavolo. Più in là due persone parlano sedute, una volontaria gioca con un bambino sul tappeto e un volontario tiene una cartellina.",
+    "consiglio": "Se un tuo compagno ha una persona cara in carcere, non prenderlo in giro e invitalo a giocare. A chi è lontano puoi mandare una lettera o un disegno, con l’aiuto di un adulto.",
+    "fonte": {
+      "nome": "Compendio del Catechismo della Chiesa Cattolica, le opere di misericordia",
+      "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_it.html"
+    },
+    "gruppo": "opere",
+    "tipo": "corporale"
+  },
+  {
+    "id": "opera-morti",
+    "titolo": "Seppellire i morti",
+    "alt": "In un giorno d’autunno, nel giardino del cimitero, una nonna, una mamma e un bambino portano fiori davanti a una pietra con un ramo d’ulivo. Un volontario ha un secchio d’acqua per i fiori. In fondo al viale c’è una chiesetta.",
+    "consiglio": "Porta un fiore a una persona cara che è morta e racconta un bel ricordo di lei. Se sei triste, parlane con un adulto: anche lui può sentire la sua mancanza.",
+    "fonte": {
+      "nome": "Compendio del Catechismo della Chiesa Cattolica, le opere di misericordia",
+      "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_it.html"
+    },
+    "gruppo": "opere",
+    "tipo": "corporale"
+  },
+  {
+    "id": "opera-dubbiosi",
+    "titolo": "Consigliare i dubbiosi",
+    "alt": "Davanti alla scuola ci sono due banchi, uno di musica e uno di sport. Un ragazzo con lo zaino pensa a una chitarra e a un pallone e non sa scegliere. Una nonna seduta sulla panchina parla con lui e un’amica lo saluta.",
+    "consiglio": "Quando un amico non sa che cosa scegliere, ascoltalo fino in fondo. Poi digli che cosa ne pensi e lascia decidere a lui.",
+    "fonte": {
+      "nome": "Compendio del Catechismo della Chiesa Cattolica, le opere di misericordia",
+      "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_it.html"
+    },
+    "gruppo": "opere",
+    "tipo": "spirituale"
+  },
+  {
+    "id": "opera-ignoranti",
+    "titolo": "Insegnare agli ignoranti",
+    "alt": "In un’aula una ragazza scrive alla lavagna il saluto «ciao» in più lingue accanto a un uomo con un libro. Al tavolo una bambina aiuta una nonna a usare il telefono e un volontario segue i compiti di un bambino.",
+    "consiglio": "Se sai fare una cosa, spiegala con pazienza a chi non la sa ancora. Nessuno sa tutto: anche tu puoi chiedere aiuto senza vergognarti.",
+    "fonte": {
+      "nome": "Compendio del Catechismo della Chiesa Cattolica, le opere di misericordia",
+      "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_it.html"
+    },
+    "gruppo": "opere",
+    "tipo": "spirituale"
+  },
+  {
+    "id": "opera-peccatori",
+    "titolo": "Ammonire i peccatori",
+    "alt": "In un cortile un pallone ha rotto un vaso di fiori. Un amico con la scopa mette una mano sulla spalla del ragazzo dispiaciuto. La vicina porta un vaso nuovo e un altro ragazzo la terra per ripiantare i fiori.",
+    "consiglio": "Se un amico sbaglia, diglielo con calma quando siete soli, senza farlo vergognare. Poi aiutalo a chiedere scusa e a rimediare.",
+    "fonte": {
+      "nome": "Compendio del Catechismo della Chiesa Cattolica, le opere di misericordia",
+      "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_it.html"
+    },
+    "gruppo": "opere",
+    "tipo": "spirituale"
+  },
+  {
+    "id": "opera-afflitti",
+    "titolo": "Consolare gli afflitti",
+    "alt": "Piove, ma nel cielo c’è l’arcobaleno. Sotto la pensilina dell’autobus una ragazza è triste e un amico le tiene una mano sulla spalla. Un bambino le porta un orsetto e una volontaria arriva con l’ombrello e una bevanda calda.",
+    "consiglio": "Quando un amico è triste, siediti vicino a lui e ascoltalo. Se la tristezza non passa, ditelo insieme a un adulto.",
+    "fonte": {
+      "nome": "Compendio del Catechismo della Chiesa Cattolica, le opere di misericordia",
+      "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_it.html"
+    },
+    "gruppo": "opere",
+    "tipo": "spirituale"
+  },
+  {
+    "id": "opera-offese",
+    "titolo": "Perdonare le offese",
+    "alt": "Sul campo di calcio due giocatori di squadre diverse si danno la mano a centrocampo. Le compagne esultano, l’allenatore sorride e sul tabellone c’è scritto «Amici 2-2».",
+    "consiglio": "Dopo un litigio prova a dire «scusa» e, quando te la senti, a fare pace. Se qualcuno ti ha fatto male, raccontalo a un adulto: perdonare non vuol dire tacere.",
+    "fonte": {
+      "nome": "Compendio del Catechismo della Chiesa Cattolica, le opere di misericordia",
+      "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_it.html"
+    },
+    "gruppo": "opere",
+    "tipo": "spirituale"
+  },
+  {
+    "id": "opera-moleste",
+    "titolo": "Sopportare pazientemente le persone moleste",
+    "alt": "In salotto un bambino suona forte il tamburo mentre la sorella legge sul divano. Lei gli parla con calma e con un sorriso. In cucina il papà prepara la merenda per tutti e due.",
+    "consiglio": "Se qualcuno ti dà fastidio senza volerlo, fai un bel respiro e chiedigli con gentilezza di smettere. Le prepotenze invece non si sopportano: chiedi subito aiuto a un adulto.",
+    "fonte": {
+      "nome": "Compendio del Catechismo della Chiesa Cattolica, le opere di misericordia",
+      "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_it.html"
+    },
+    "gruppo": "opere",
+    "tipo": "spirituale"
+  },
+  {
+    "id": "opera-pregare",
+    "titolo": "Pregare Dio per i vivi e per i morti",
+    "alt": "In una chiesa con le vetrate colorate, un papà, una bambina e una volontaria pregano in silenzio. Altre quattro persone pregano nei banchi. Ci sono candele accese e la porta è aperta sul paese.",
+    "consiglio": "Chi crede può dire una preghiera per le persone a cui vuole bene e per quelle che non ci sono più. Puoi pensare anche a chi oggi è solo, e poi andare a salutarlo.",
+    "fonte": {
+      "nome": "Compendio del Catechismo della Chiesa Cattolica, le opere di misericordia",
+      "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_it.html"
+    },
+    "gruppo": "opere",
+    "tipo": "spirituale"
+  }
+]
