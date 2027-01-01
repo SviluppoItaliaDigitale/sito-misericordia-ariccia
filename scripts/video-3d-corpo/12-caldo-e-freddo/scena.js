@@ -35,9 +35,9 @@
   const SCENE = [{ nome: 'Una temperatura stabile', inizio: 0 }, { nome: 'Quando fa caldo', inizio: F(2, -0.05) }, { nome: 'Quando fa freddo', inizio: F(3, -0.03) }, { nome: 'Risposte che hanno un limite', inizio: F(4, -0.03) }, { nome: 'Il colpo di calore', inizio: F(5, -0.03) }, { nome: 'Caldo: che cosa fare', inizio: F(6, -0.03) }, { nome: 'Freddo: che cosa fare', inizio: F(7, -0.03) }, { nome: 'Chi non è vigile', inizio: F(8, -0.03) }, { nome: 'Meglio prevenire', inizio: F(9, -0.03) }];
 
   function aggiorna(t, s2) {
-    TORACE.uResp.value = T.resp(t); const d = K.telecamera(CAM, t), lon = ss(0.08, 0.40, d), int = ss(2.0, 3.6, d / (VERT ? 0.86 : 1)); FLUSSI.corpo(K, T, t, lon, int, { fase: battito(t) }); T.acc.cer.value = 0.5 * fin(t, TP(1, 'temperatura', 0.25), M1, 0.5, 0.5);
+    TORACE.uResp.value = T.resp(t); const d = K.telecamera(CAM, t), lon = ss(0.06, 0.36, d), int = ss(2.0, 3.6, d / (VERT ? 0.86 : 1)); FLUSSI.corpo(K, T, t, lon, int, { fase: battito(t) }); T.acc.cer.value = 0.5 * fin(t, TP(1, 'temperatura', 0.25), M1, 0.5, 0.5);
     const fr = ss(F(7), F(7) + 2, t); CIR.aggiorna(corsa(t), { braccia: mix(1, 0.35, fr), gambe: mix(1, 0.35, fr) }, lon, mix(0.7, 1.5, int));
-    const vis = 1 - ss(0.07, 0.22, d); macro.visible = vis > 0.01; if (macro.visible) B.aggiorna({ t, f: fl(t), cal: calibro(t), sudore: sud(t), brivido: bri(t), vis });
+    const vis = 1 - ss(0.055, 0.15, d); macro.visible = vis > 0.01; if (macro.visible) B.aggiorna({ t, f: fl(t), cal: calibro(t), sudore: sud(t), brivido: bri(t), vis });
     FIGURE.elenco(K, s2, t, { titolo: 'Colpo di calore: può comparire', colore: '#FF9B8F', inizio: TP(5, 'confusione', 0.55) - 0.6, fine: F(6, -0.04), voci: [['confusione', TP(5, 'confusione', 0.55)], ['agitazione', TP(5, 'agitazione', 0.65)], ['convulsioni', TP(5, 'convulsioni', 0.75)], ['perdita di coscienza', TP(5, 'perdita', 0.85)]] });
     const Z = VERT ? { y: 850, h: 360 } : { y: 260, h: 440 }, a2 = TP(6, 'raffreddare', 0.4) - 0.5;
     K.azione(s2, t, { zona: Z, inizio: F(6, 0.02), fine: a2 - 0.1, simbolo: 'tel', titolo: 'Chiama il 112', righe: ['e segui l’operatore'] });

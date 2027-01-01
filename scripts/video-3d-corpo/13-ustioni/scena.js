@@ -42,8 +42,8 @@
   const SCENE = [{ nome: 'Il confine con il mondo esterno', inizio: 0 }, { nome: 'Gli strati della pelle', inizio: F(2, -0.03) }, { nome: 'A che cosa serve la pelle', inizio: F(4, -0.03) }, { nome: 'Superficiale o profonda', inizio: F(5, -0.03) }, { nome: 'Il dolore può ingannare', inizio: F(6, -0.03) }, { nome: 'Che cosa fare subito', inizio: F(7, -0.03) }, { nome: 'Che cosa non fare', inizio: F(8, -0.03) }, { nome: 'Quando chiamare il 112', inizio: F(9, -0.03) }, { nome: 'Un organo vivo', inizio: F(10, -0.03) }];
 
   function aggiorna(t, s2) {
-    TORACE.uResp.value = T.resp(t); const d = K.telecamera(CAM, t), lon = ss(0.08, 0.40, d), int = ss(2.0, 3.6, d / (VERT ? 0.86 : 1)); FLUSSI.corpo(K, T, t, lon, int, { fase: battito(t) }); CIR.aggiorna(corsa(t), {}, lon, mix(0.7, 1.5, int));
-    const vis = 1 - ss(0.07, 0.22, d); macro.visible = vis > 0.01;
+    TORACE.uResp.value = T.resp(t); const d = K.telecamera(CAM, t), lon = ss(0.06, 0.36, d), int = ss(2.0, 3.6, d / (VERT ? 0.86 : 1)); FLUSSI.corpo(K, T, t, lon, int, { fase: battito(t) }); CIR.aggiorna(corsa(t), {}, lon, mix(0.7, 1.5, int));
+    const vis = 1 - ss(0.055, 0.15, d); macro.visible = vis > 0.01;
     if (macro.visible) { const ca = fin(t, T_TEM, F(5, -0.05), 0.8, 0.8); B.aggiorna({ t, f: fl(t), cal: 1 + 0.45 * ca, sudore: ca, vis }); mN.opacity = vis; B.ustione({ x: UX, liv: livello(t), vis: 1, vescica: ss(T_PROF + 0.6, T_PROF + 1.8, t) * (1 - ss(T_PROF + 2.0, T_PROF + 3.2, t)) });
       const q = t - T_TOC, su = ss(0, 0.6, q) * (1 - ss(F(5, -0.08) - T_TOC, F(5, -0.03) - T_TOC, q)); dito.visible = q > -0.6 && t < F(5, -0.02); dito.scale.setScalar(0.34); dito.position.set(NX, mix(3.6, B.liv.sopra(NX, 0) + 0.27 + 0.05 * Math.sin(q * 5), su), -0.05);
       const sen = fin(t, T_TOC + 0.6, F(5, -0.05), 0.2, 0.3) + fin(t, T_SUP + 0.6, T_PROF + 1.8, 0.3, 0.6); for (let i = 0; i < 5; i++) { const u = (t * 0.75 + i / 5) % 1; rami[0].getPointAt(1 - u, _v); _v.z += 0.06; imp.metti(i, _v, 0.062 * clamp(sen) * clamp(u / 0.08) * clamp((1 - u) / 0.1)); } imp.fine();
