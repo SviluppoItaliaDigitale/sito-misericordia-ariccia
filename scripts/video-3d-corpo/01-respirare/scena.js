@@ -155,7 +155,7 @@
   const poseGR = (i, t) => { const u = uGR(i, t), [c, n] = capN(u), w = 0.03 * Math.sin(t * 1.7 + i * 2.1); _v.set(c[0] + n[0] * w, c[1] + n[1] * w, -0.05);
       _e.set(0.95 + 0.18 * Math.sin(t * 0.9 + i), 0, Math.atan2(n[1], n[0]) - Math.PI / 2 + 0.22 * Math.sin(t * 1.1 + i * 1.9)); _q.setFromEuler(_e); _s.setScalar(0.205); return _m.compose(_v, _q, _s); };
   function aggiornaGR(t) { for (let i = 0; i < N_GR; i++) { const u = uGR(i, t); gr.setMatrixAt(i, poseGR(i, t)); fGR(i, clamp(u / 0.03) * clamp((1 - u) / 0.03));
-      const A = ARRIVI.get(i + ':' + Math.round(i / N_GR + VEL * t - u)); gr.setColorAt(i, _c.copy(BLU).lerp(ROS, A ? A.reduce((s, x) => s + ss(x - 0.25, x + 0.45, t), 0) / Math.max(3, A.length) : 0)); } fGR.fine(); gr.instanceMatrix.needsUpdate = true; gr.instanceColor.needsUpdate = true; }
+      const A = ARRIVI.get(i + ':' + Math.round(i / N_GR + VEL * t - u)); gr.setColorAt(i, _c.copy(BLU).lerp(ROS, A ? A.reduce((s, x) => s + ss(x - 0.25, x + 0.45, t), 0) / Math.max(2, A.length) : 0)); } fGR.fine(); gr.instanceMatrix.needsUpdate = true; gr.instanceColor.needsUpdate = true; }
   // molecole: ossigeno (due sfere azzurre) dall'alveolo al globulo; anidride carbonica (tre sfere gialle) dal sangue all'alveolo
   function molecole(n, colori, raggi, posti) { const m = colori.map(c => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.35, roughness: 0.35, transparent: true }));
     const im = colori.map((c, k) => { const x = new THREE.InstancedMesh(new THREE.SphereGeometry(raggi[k], 16, 12), m[k], n * posti[k].length); x.frustumCulled = false; x.renderOrder = 8; sezione.add(x); return x; }), ff = im.map(x => K.sfuma(x));
