@@ -177,7 +177,7 @@ e2f978c657bab103  assets/css/giochi.css
 c9dfad2ee2d8796b  assets/js/attestato-inclusivo.js
 6f5fe8a01aab6bd6  assets/js/attestato.js
 573bcd81ec73d836  assets/js/audio-sintetico.js
-8be546f3e4feddd7  assets/js/coach.js
+4a8e2b8dab6e31ef  assets/js/coach.js
 eeda2fb989f52a6b  assets/js/comune.js
 0f4d5ee610d91969  assets/js/oggetti3d.js
 6c2ba6345a94085c  assets/js/progressione.js
@@ -493,11 +493,11 @@ d9853d5acb239cdf  primaria/cruciverba/index.html
 ca70da2bcb84c372  primaria/cruciverba/js/script.js
 618961c190a64d9e  primaria/giro-dell-emergenza/css/style.css
 a92aae16873a8cc3  primaria/giro-dell-emergenza/img/copertina.jpg
-2b91081229b64161  primaria/giro-dell-emergenza/index.html
-2ff0a93b469c007c  primaria/giro-dell-emergenza/js/dati.js
-84472f7af2de67d4  primaria/giro-dell-emergenza/js/script.js
-463acbc618e7625f  primaria/giro-dell-emergenza/stampa/giro-dell-emergenza-kit-a4.pdf
-da451a60ef3110d9  primaria/giro-dell-emergenza/stampa/giro-dell-emergenza-tabellone-a3.pdf
+8c05aec02ed525dd  primaria/giro-dell-emergenza/index.html
+0fde6d224b0559f6  primaria/giro-dell-emergenza/js/dati.js
+f19db9bcffdd9c46  primaria/giro-dell-emergenza/js/script.js
+9653cd4fc89e84c3  primaria/giro-dell-emergenza/stampa/giro-dell-emergenza-kit-a4.pdf
+607fb4ef11eb43d5  primaria/giro-dell-emergenza/stampa/giro-dell-emergenza-tabellone-a3.pdf
 a5e79bd6ace1910a  primaria/index.html
 dc71008e9cfc3d52  primaria/labirinto-evacuazione/img/copertina.jpg
 8155f4e613235997  primaria/labirinto-evacuazione/index-script1.js
