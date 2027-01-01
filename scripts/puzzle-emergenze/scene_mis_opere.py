@@ -69,6 +69,15 @@ def chi(x, y, s=1.2, sm=None, dm=None, posa='su', t=None, ab=None, div=None, ogg
     return persona(x, y, s, anca=anca, collo=collo, gs=k.pop('gs', gs), gd=k.pop('gd', gd), bs=arto(sm, -1), bd=arto(dm, 1), t=t, abito=ab, tra=scena(oggetto), davanti=scena(avanti), **k)
 
 
+def carrozzina(x, y, s, figura):
+    """Carrozzina vista di fronte, a terra in (x, y): due ruote grandi, due piccole, poggiapiedi. «figura» (coordinate della scena) ha i piedi in y - 13·s."""
+    grandi = ''.join(ell(q, -54, 9, 54, '#39414d') + ell(q, -54, 4.5, 45, '#aab5c0') + ell(q + (8 if q > 0 else -8), -54, 4, 44, 'none', s='#c8ced6', w=3) + rett(q - 9, -58, 18, 8, '#697581', 3) for q in (-56, 56))
+    dietro = ombra(0, 2, 84, 11, .4) + linea([(-40, -84), (-40, -178)], '#39414d', 6) + linea([(40, -84), (40, -178)], '#39414d', 6) + rett(-49, -186, 16, 12, '#22262e', 4) + rett(33, -186, 16, 12, '#22262e', 4) + rett(-38, -166, 76, 92, BLU, 8) + grandi + rett(-46, -92, 92, 14, '#234a70', 5)
+    piccole = ''.join(linea([(q, -80), (q, -24)], '#697581', 5) + rett(q - 6, -24, 12, 24, '#22262e', 5) + rett(q - 2, -18, 4, 12, '#c8ced6', 2) for q in (-45, 45))
+    davanti = ''.join(rett(q - 17, -14, 34, 7, '#39414d', 3) for q in (-25, 25)) + linea([(-52, -118), (-52, -96)], '#39414d', 5) + linea([(52, -118), (52, -96)], '#39414d', 5)
+    return gr(dietro + piccole, x, y, s) + figura + gr(davanti, x, y, s)
+
+
 # ---- fondali
 def paese(y):
     """Colline, cipressi e un filo di case lontane."""
@@ -222,7 +231,7 @@ def scena_affamati():
     s += scodella(150, 988, 1.1, '#3a78b0') + scodella(330, 990, 1, '#e0ad3e') + scodella(512, 988, 1.1, '#4e8f57') + scodella(716, 988, 1.1, '#c8445c') + pagnotta(424, 992, .86, 4) + bicchiere(238, 990, 1.1) + bicchiere(606, 990, 1.1) + bicchiere(798, 984, 1) + mela(48, 986, .9, '#8fae3a')
     # in primo piano: bimba con il vassoio, zaino, cassetta di arance
     s += chi(1130, 1160, 1.16, (1092, 990, 'presa', 20), (1168, 990, 'presa', 160), t={'taglio': 'coda', 'cap': 'biondo', 'sg': -.5, 'sc': 1.14}, ab={'maglia': '#3a78b0', 'gonna': '#c8445c'}, oggetto=rett(1066, 980, 128, 14, '#8a5f3c', 5) + scodella(1104, 980, .8, '#ffffff') + bicchiere(1160, 980, 1))
-    s += gr(rett(-90, -64, 180, 64, '#c9a06a', 4) + P('M-90 -42H90M-90 -20H90', 'none', s='#8a5f3c', w=4), 1420, 1150) + ''.join(cer(1352 + k * 34, 1080 - (k % 2) * 10, 20, c) + cer(1346 + k * 34, 1074 - (k % 2) * 10, 5, '#fff', o=.5) for k, c in enumerate(('#f0a52f', '#e9962a', '#f0a52f', '#8fae3a', '#f0a52f'))) + zaino(950, 1166, 1, '#3f7a5c') + sedia(1540, 1010, 1.3, '#d9a82e', True) + P('M590 1120l60 -8M560 1168h90M1240 1040h70', 'none', s='#cdb48a', w=5, cap='round', o=.6)
+    s += gr(gr(rett(-90, -64, 180, 64, '#c9a06a', 4) + P('M-90 -42H90M-90 -20H90', 'none', s='#8a5f3c', w=4), 1420, 1150) + ''.join(cer(1352 + k * 34, 1080 - (k % 2) * 10, 20, c) + cer(1346 + k * 34, 1074 - (k % 2) * 10, 5, '#fff', o=.5) for k, c in enumerate(('#f0a52f', '#e9962a', '#f0a52f', '#8fae3a', '#f0a52f'))), 544, 142, .68) + zaino(950, 1166, 1, '#3f7a5c') + carrozzina(1390, 1166, 1.3, chi(1390, 1149, 1.3, (1338, 1028, 'presa', 20), (1442, 1028, 'presa', 160), 'seduto', {'taglio': 'lungo', 'cap': 'rosso', 'sg': -.5}, {'grem': '#ffffff'}, 'polo', rett(1308, 1018, 164, 14, '#8a5f3c', 5) + pagnotta(1350, 1016, .8, 4) + pagnotta(1430, 1016, .8, 5) + pagnotta(1390, 994, .8, 6), ombrina=False)) + P('M590 1120l60 -8M560 1168h90M1240 1040h70', 'none', s='#cdb48a', w=5, cap='round', o=.6)
     return documento(s)
 
 
@@ -498,11 +507,11 @@ def scena_peccatori():
     s += ''.join(gr(P('M-30 0L-38 -54H38L30 0Z', v) + rett(-42, -62, 84, 14, chiaro(v, .15), 4) + chioma(0, -92, 38, '#5c9a48', 8) + ''.join(cer(a, b, 9, c) + cer(a, b, 3, '#fff3b0') for a, b in ((-24, -96), (2, -118), (24, -92), (0, -82))), x, y, k) for x, y, k, v, c in ((1420, 790, 1, '#b9654a', '#e04848'), (1530, 800, 1.1, '#3a78b0', '#f5d742'), (50, 790, 1, '#b9654a', '#ffffff'), (180, 780, .9, '#d9a82e', '#e0607a'), (460, 760, .8, '#b9654a', '#8fa8e0')))
     # il vaso rotto, il pallone e chi aiuta a rimediare
     s += ombra(840, 1120, 150, 16, .35) + P('M770 1110Q800 1070 850 1076T930 1112Z', '#6a4a30') + P('M850 1080q20 -40 60 -44M860 1084q30 -16 62 -10', 'none', s='#4f8b42', w=6, cap='round') + ''.join(cer(x, y, 13, '#e04848') + cer(x, y, 4, '#fff3b0') for x, y in ((914, 1034), (928, 1072), (890, 1056))) + P('M740 1118L760 1062L798 1070L790 1118Z', '#b9654a') + P('M930 1122L944 1084L980 1106L972 1124Z', '#c9785c') + P('M810 1136L840 1118L858 1140Z', '#a8553c') + P('M700 1136L716 1112L738 1138Z', '#c9785c') + pallone(1030, 1120, 32)
-    s += chi(620, 1120, 1.12, (560, 964, 'piatta', 110), (722, 956, 'aperta', -6), t={'cap': 'castano', 'sg': .5, 'umore': 'preoccupato', 'sc': 1.14}, ab={'maglia': '#3a78b0', 'manica': 'corta', 'pant': '#5a4a3c'})
-    s += chi(470, 1130, 1.14, (424, 950, 'presa', 100), (582, 896, 'piatta', -6), t={'taglio': 'ricci', 'cap': 'nero', 'pelle': PELLI[3], 'sg': .5, 'sc': 1.14}, ab={'maglia': '#f0c92f', 'manica': 'corta', 'pant': '#3a5f86'}, oggetto=gr(linea([(0, -120), (0, 90)], '#c98f58', 9) + P('M-26 84H26L38 150H-38Z', '#d9b650') + P('M-20 92l-8 54M0 92v56M20 92l8 54', 'none', s='#a8852e', w=3) + rett(-28, 80, 56, 12, ROSSO, 3), 420, 984))
-    s += chi(1180, 1070, 1.36, (1096, 908, 'presa', 170), (1232, 892, 'piatta', 88), t={'taglio': 'caschetto', 'cap': 'grigio', 'occhiali': True, 'anziano': True, 'sg': -.5}, ab={'maglia': '#7a5ba8', 'gonna': '#39566b', 'grem': '#f6efe0'}, oggetto=gr(P('M-30 0L-38 -54H38L30 0Z', '#3a9fb0') + rett(-42, -62, 84, 14, '#7fc4d0', 4), 1084, 938, .9))
+    s += chi(664, 1120, 1.12, (612, 964, 'piatta', 100), (756, 950, 'aperta', 10), t={'cap': 'castano', 'sg': -.5, 'umore': 'preoccupato', 'sc': 1.14}, ab={'maglia': '#3a78b0', 'manica': 'corta', 'pant': '#5a4a3c'})
+    s += fumetto(572, 734, 112, 64, ''.join(cer(k, 0, 8, BLU) for k in (-28, 0, 28)), (-44, 32)) + chi(470, 1130, 1.14, (424, 950, 'presa', 100), (556, 900, 'aperta', -30), t={'taglio': 'ricci', 'cap': 'nero', 'pelle': PELLI[3], 'sg': .5, 'sc': 1.14}, ab={'maglia': '#f0c92f', 'manica': 'corta', 'pant': '#3a5f86'}, oggetto=gr(linea([(0, -120), (0, 90)], '#c98f58', 9) + P('M-26 84H26L38 150H-38Z', '#d9b650') + P('M-20 92l-8 54M0 92v56M20 92l8 54', 'none', s='#a8852e', w=3) + rett(-28, 80, 56, 12, ROSSO, 3), 420, 984))
+    s += chi(1180, 1070, 1.36, (1096, 908, 'presa', 170), (1232, 892, 'piatta', 88), t={'taglio': 'caschetto', 'cap': 'grigio', 'occhiali': True, 'anziano': True, 'sg': -.5}, ab={'maglia': '#7a5ba8', 'gonna': '#39566b', 'grem': '#f6efe0'}, oggetto=gr(ell(0, -74, 44, 9, '#6a4a30') + P('M-28 0L-40 -58H40L28 0Z', '#b9654a') + P('M14 0L22 -58H40L28 0Z', '#9c5039') + rett(-48, -76, 96, 22, '#c9785c', 4) + rett(24, -76, 24, 22, '#b0603f', 4), 1078, 976, 1.15))
     s += chi(1370, 1130, 1.3, (1322, 930, 'presa', 100), (1418, 950, 'piatta', 88), t={'cap': 'bruno', 'sg': -.5}, ab={'maglia': '#4e8f57', 'pant': '#4a4a55'}, oggetto=gr(P('M-34 0H34V-50Q0 -64 -34 -50Z', '#c9a06a') + scritta('TERRA', 0, -8, 18, '#5a3d22', largo=54), 1316, 1016, 1.35))
-    s += gatto(250, 1090, 1.3, '#e0a05a') + gr(ell(0, 0, 66, 18, '#8793a0') + ell(0, -4, 58, 13, '#8fd0ee'), 130, 1150) + gr(P('M-44 0V-40Q-44 -56 -28 -56H24V0Z', '#4e8f57') + P('M24 -44L66 -70L70 -60L24 -18Z', '#3f7a48') + cer(70, -66, 10, '#3f7a48') + P('M-28 -56q16 -30 44 0', 'none', s='#3f7a48', w=7), 1500, 1120, 1.05) + piccione(720, 830, 1, '#8d98a8') + piccione(330, 900, 1, '#b9c3cf', True) + farfalla(640, 480, '#f5d742', 1.3)
+    s += gatto(250, 1090, 1.3, '#e0a05a') + gr(ell(0, 0, 66, 18, '#8793a0') + ell(0, -4, 58, 13, '#8fd0ee'), 130, 1150) + gr(P('M-44 0V-40Q-44 -56 -28 -56H24V0Z', '#4e8f57') + P('M24 -44L66 -70L70 -60L24 -18Z', '#3f7a48') + cer(70, -66, 10, '#3f7a48') + P('M-28 -56q16 -30 44 0', 'none', s='#3f7a48', w=7), 1500, 1120, 1.05) + piccione(770, 840, 1, '#8d98a8') + piccione(330, 900, 1, '#b9c3cf', True) + farfalla(640, 480, '#f5d742', 1.3)
     return documento(s)
 
 
