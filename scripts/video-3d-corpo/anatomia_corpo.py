@@ -44,8 +44,10 @@ MUSCOLI = dict(RESP, gruppi=dict(RESP['gruppi'], cinto=(['FMA13396', 'FMA13323']
 UDITO = dict(RESP, gruppi=dict(RESP['gruppi'], orecchie=([], ['FJ2811'], 1)))
 # occhi veri (20): sclera, cornea e iride dei due lati; la sezione si disegna
 VISTA = dict(RESP, gruppi=dict(RESP['gruppi'], sclere=(['FMA58271', 'FMA58272'], [], 0.06), iridi=(['FMA58236', 'FMA58237'], [], 0.3), cornee=(['FMA58239', 'FMA58240'], [], 0.2)))
+# staminali e riparazione (25): scheletro con il fegato
+RIPARA = dict(SCHELETRO, gruppi=dict(SCHELETRO['gruppi'], fegato=(['FMA7197'], [], 0.5)), fondi=['fegato'])
 PUNTATE = {
-    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI, '19': UDITO, '20': VISTA, '21': ADDOME, '22': RESP, '23': RESP, '24': RESP,
+    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI, '19': UDITO, '20': VISTA, '21': ADDOME, '22': RESP, '23': RESP, '24': RESP, '25': RIPARA,
     '01': {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)},
            'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs'], 'bronchi': True, 'lobi': True},
 }
@@ -72,6 +74,18 @@ def affina(v, f, volte=2, giri=14):
         for _ in range(giri):
             for l in (0.6, -0.55): v = v + l * (A @ v / g - v)
     return v, f
+
+
+def fondi(v, f, passo=0.0016, chiudi=3):
+    """Organo che l'atlante ha in segmenti staccati (il fegato): lo riempie in una griglia, chiude le fessure e ne ricava un'unica superficie liscia."""
+    from scipy import ndimage as nd
+    from skimage.measure import marching_cubes
+    lo = v.min(0) - 8 * passo; n = np.ceil((v.max(0) - lo) / passo).astype(int) + 8; G = np.zeros(n, bool); a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]
+    k = int(max(np.linalg.norm(b - a, axis=1).max(), np.linalg.norm(c - a, axis=1).max()) / passo * 1.6) + 2
+    for i in range(k + 1):
+        for j in range(k + 1 - i): q = np.round((a + (b - a) * i / k + (c - a) * j / k - lo) / passo).astype(int); G[q[:, 0], q[:, 1], q[:, 2]] = True
+    G = nd.binary_dilation(G, iterations=chiudi); G = nd.binary_fill_holes(G); G = nd.binary_erosion(G, iterations=chiudi)
+    V, T, *_ = marching_cubes(nd.gaussian_filter(G.astype(np.float32), 1.6), 0.5); return semplifica(V * passo + lo, T[:, ::-1], 0.25)
 
 
 def grafo(v, f, salto):
@@ -147,7 +161,7 @@ def main():
             file.append(p)
         pezzi = [semplifica(*leggi_obj(p)[:2], fraz) for p in file if os.path.exists(p)]
         if not pezzi: sys.exit('gruppo vuoto: ' + nome)
-        v, f = unisci(pezzi); v, f = affina(v, f, *LISCIA[nome]) if nome in LISCIA else (v, f); A['gruppi'][nome] = impacchetta(v, f)
+        v, f = unisci(pezzi); v, f = affina(v, f, *LISCIA[nome]) if nome in LISCIA else (v, f); v, f = fondi(v, f) if nome in cfg.get('fondi', []) else (v, f); A['gruppi'][nome] = impacchetta(v, f)
         A['punti'][nome] = v.mean(0).round(4).tolist()
         print(f'{nome:12s} parti {len(pezzi)} triangoli {len(f)}')
     if cfg.get('lobi'):
