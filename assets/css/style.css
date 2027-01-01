@@ -89,9 +89,13 @@ a:hover { color: var(--mise-navy); }
 .navbar-mise .nav-link.active { border-bottom-color: var(--mise-giallo); font-weight: 600; }
 /* Il menu esteso compare da 1200 px (navbar-expand-xl): sotto, con undici
    voci più lingua, ricerca e Sostienici, non ci starebbe e si usa il pannello
-   laterale. Tra 1200 e 1499 px il menu è compatto: fregio nascosto, lingua e
-   Cerca con la sola icona (le etichette restano per lo screen reader). */
-@media (min-width: 1200px) and (max-width: 1499.98px) {
+   laterale. Tra 1200 e 1799 px il menu è compatto: fregio nascosto, lingua e
+   Cerca con la sola icona (le etichette restano per lo screen reader). Da
+   1500 px la testata è più larga del testo: fino al 1/1/2027 fra 1500 e
+   1940 px le voci andavano a capo e la pagina scorreva di lato. */
+@media (min-width: 1400px) { .navbar-mise .nav-link, .navbar-mise .btn { white-space: nowrap; } }
+@media (min-width: 1500px) { .navbar-mise > .container { max-width: 1760px; } }
+@media (min-width: 1200px) and (max-width: 1799.98px) {
   .navbar-mise .navbar-brand { font-size: 1rem; gap: .4rem; }
   .navbar-mise .brand-mark { height: 2.3rem; }
   .navbar-mise .nav-link { font-size: .86rem; padding-inline: .38rem; }
@@ -1663,3 +1667,13 @@ body.frasario-aperto { overflow: hidden; }
 .auguri-testo blockquote p { margin: 0 0 .9rem; }
 .auguri-testo blockquote p:last-child { color: #FCEB0C; font-weight: 600; }
 .auguri-testo figcaption { margin-top: 1.1rem; }
+
+/* Home: invito ai giochi (1/1/2027) */
+.home-giochi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); overflow: hidden; background: #003F85; border-radius: 18px; }
+.home-giochi img { display: block; width: 100%; height: 100%; min-height: 240px; object-fit: cover; }
+.home-giochi-testo { padding: 2rem 2.2rem; color: #fff; }
+.home-giochi h2 { color: #fff; }
+.home-giochi ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 1.3rem; padding: 0; list-style: none; }
+.home-giochi li a { display: inline-flex; align-items: center; min-height: 44px; padding: .2rem 1rem; font-family: "Jost", sans-serif; font-weight: 600; color: #fff; text-decoration: none; border: 2px solid #fff; border-radius: 10px; }
+.home-giochi li a:hover, .home-giochi li a:focus-visible { color: #003F85; background: #fff; }
+@media (max-width: 767.98px) { .home-giochi { grid-template-columns: minmax(0, 1fr); } .home-giochi img { height: 190px; min-height: 0; } .home-giochi-testo { padding: 1.4rem 1.2rem 1.6rem; } }
