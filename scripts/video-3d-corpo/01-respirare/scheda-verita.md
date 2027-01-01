@@ -20,11 +20,12 @@ cap. 12, p. 9, riguarda la persona incosciente: non va citata qui.)
 | 6 | Alveoli a grappolo in fondo ai bronchioli, con la rete di capillari **all'esterno** delle sacche. | [B] | 22-32,5; 48-49,5 |
 | 7 | I globuli rossi restano **dentro** il capillare. | [B] | 33-47,5 |
 | 8 | Ossigeno (azzurro) **dall'alveolo al sangue**, poi sui globuli rossi. | [A] | 33-47,5 |
-| 9 | Anidride carbonica (giallo) **dal sangue all'alveolo**, poi verso l'uscita. | [A] | 41,5-47,5; 49,5-56,5 |
+| 9 | Anidride carbonica (giallo) **dal sangue all'alveolo**, poi verso l'uscita. | [A] | nel sangue da 32,5 (verticale 36,5); passaggio 44-47,5; uscita 46,5-47,5 e 49,5-56,5 |
 | 10 | Il sangue che arriva è povero di ossigeno (blu), quello che riparte ne è ricco (rosso): colori per convenzione. | [B] | 22-49,5 |
 | 11 | Muscoli, polmoni, cuore e cervello indicati al posto giusto. | [B], [C] | 58,5-63,5 |
 | 12 | Difficoltà respiratoria grave: «Chiama subito il 112» e seguire l'operatore; a schermo «112», a voce «uno, uno, due». | [D] | 64-73,5 |
 | 13 | Nota «SCHEMA · NON IN SCALA» in ogni fotogramma. | regola della collana | tutto |
 
 Disegnati e coperti dalla nota: superficie dei lobi (ricostruita da bronchi, coste e diaframma veri), aria, grappolo
-di alveoli, capillari, globuli, molecole, frecce, ampiezza dei movimenti.
+di alveoli, capillari, globuli, molecole, frecce, ampiezza dei movimenti. Semplificazione: i primi globuli blu (33-41 s) arrivano senza anidride carbonica, che compare
+quando la voce ne parla.

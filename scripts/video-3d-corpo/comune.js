@@ -192,7 +192,9 @@ window.CORPO = function (cfg) {
       IMP.sottotitoli(stato, t, FRASI, { modo: 'parole' });
       for (const s of schede) { const attiva = t > s.inizio - 0.5 && t < s.fine + 0.5, p = attiva ? proietta(typeof s.punto === 'function' ? s.punto(t) : s.punto, s.gruppo) : null;
         const fissa = VERT ? s.fissaV : s.fissa, vs = fissa && p ? { dx: fissa[0] - p.x, dy: fissa[1] - p.y } : VERT && s.versoV ? s.versoV : s.verso;
-        IMP.scheda(stato, t, { id: s.id, titolo: s.titolo, sotto: s.sotto, colore: s.colore, punto: p, verso: vs, inizio: s.inizio, fine: s.fine, visibile: !!p }); }
+        IMP.scheda(stato, t, { id: s.id, titolo: s.titolo, sotto: s.sotto, colore: s.colore, punto: p, verso: vs, inizio: s.inizio, fine: s.fine, visibile: !!p });
+        if (s.anello && p) { const e = stato.schede[s.id]; if (e && e.geo && e.geo.fine) { const f = e.geo.fine, l = Math.hypot(f.x - p.x, f.y - p.y) || 1, r = s.anello;   // anello vuoto: quello che si indica resta visibile
+          e.pallino.setAttribute('r', r); e.pallino.setAttribute('fill', 'none'); e.pallino.setAttribute('stroke', '#ffffff'); e.pallino.setAttribute('stroke-width', 4); for (const x of [e.ombra, e.riga]) { x.setAttribute('x1', (p.x + (f.x - p.x) / l * r).toFixed(1)); x.setAttribute('y1', (p.y + (f.y - p.y) / l * r).toFixed(1)); } } } }
       window.__t = t;
     };
     window.renderFrame = render;

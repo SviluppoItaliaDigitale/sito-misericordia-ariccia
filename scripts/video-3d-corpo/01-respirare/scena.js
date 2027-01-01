@@ -58,7 +58,7 @@
   const matGiallo = matAria.clone(); matGiallo.color.set(0xFCEB0C); matGiallo.emissive.set(0xb9a200);
   const giallo = new THREE.InstancedMesh(aria.geometry, matGiallo, nAria); giallo.frustumCulled = false; giallo.renderOrder = 7.5; dentro.add(giallo); const _zero = new THREE.Matrix4().makeScale(1e-7, 1e-7, 1e-7);
   const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _v = new THREE.Vector3(), _e = new THREE.Euler(), _c = new THREE.Color();
-  function aggiornaAria(R, vis, dim, co2, az) {          // co2 da 0 a 1: quanta parte della pallina è gialla
+  function aggiornaAria(R, vis, dim, co2) {          // co2 da 0 a 1: quanta parte della pallina è gialla
     giallo.visible = co2 > 0.01 && vis > 0.01; matGiallo.opacity = 0.95 * vis;
     aria.visible = vis > 0.01; matAria.opacity = 0.9 * vis; if (!aria.visible) return; let k = 0;
     for (let b = 0; b < RAMI.length; b++) { const r = RAMI[b], m = r.punti.length - 1;
@@ -66,7 +66,7 @@
         const u = (((i + hash(s * 1.3)) / PER_RAMO + R * L0 / r.lung) % 1 + 1) % 1, x = u * m, j = Math.min(m - 1, Math.floor(x)), f = x - j;
         _v.copy(r.punti[j]).lerp(r.punti[j + 1], f); const ra = mix(r.raggio[j], r.raggio[j + 1], f) * 0.62 * Math.sqrt(hash(s * 3.1)), an = hash(s * 5.7) * 6.283;
         _v.x += ra * Math.cos(an); _v.z += ra * Math.sin(an); respira(_v, R);
-        _s.setScalar(Math.max(1e-7, dim * (0.7 + 0.6 * hash(s * 7.9)) * (1 - 0.45 * u) * clamp(u / 0.04) * clamp((1 - u) / 0.05))); _m.compose(_v, _q.identity(), _s); const g = i % 4 === 0 ? co2 : 0, sc = _s.x; if (i % 4 === 0 && (g > 0 || az < 1)) { _m.compose(_v, _q, _s.setScalar(Math.max(1e-7, g > 0 ? 0 : sc * az))); aria.setMatrixAt(k, _m); _m.compose(_v, _q, _s.setScalar(Math.max(1e-7, sc * g))); giallo.setMatrixAt(k++, _m); } else { aria.setMatrixAt(k, g ? _zero : _m); giallo.setMatrixAt(k++, g ? _m : _zero); } } }
+        _s.setScalar(Math.max(1e-7, dim * (0.7 + 0.6 * hash(s * 7.9)) * (1 - 0.45 * u) * clamp(u / 0.04) * clamp((1 - u) / 0.05))); _m.compose(_v, _q.identity(), _s); const g = i % 4 === 0 ? co2 : 0; aria.setMatrixAt(k, g ? _zero : _m); giallo.setMatrixAt(k++, g ? _m : _zero); } }
     giallo.instanceMatrix.needsUpdate = true;
     aria.instanceMatrix.needsUpdate = true;
   }
@@ -168,14 +168,14 @@
     let p = [mix(x0, mx, a) + 0.05 * Math.sin(t * 2 + i) * (1 - b), mix(1.75, my, a) + 0.05 * Math.cos(t * 1.7 + i) * (1 - b), -0.06 - 0.25 * hash(i * 1.1) * (1 - a)];
     if (b > 0) { const tA = tr + 0.60 * K0 * T_O; let uB = 9; for (let j = 0; j < N_GR; j++) { const x = uGR(j, tA); if (Math.abs(x - u1) < Math.abs(uB - u1)) uB = x; }   // sale sul globulo più vicino e viaggia con lui
       const [d] = capN(clamp(uB + VEL * (t - tA), 0.02, 0.985)); p = [mix(p[0], d[0] + 0.11 * (hash(i * 5.1 + giro) - 0.5), b), mix(p[1], d[1] + 0.11 * (hash(i * 8.3 + giro) - 0.5), b), mix(p[2], 0.10, b)]; }
-    return { p, ph, h, entra: verso(Math.max(0.1, tr + 0.3)) >= 0 }; };
+    return { p, ph, h, entra: verso(Math.max(0.1, tr + 0.3)) >= 0 && verso(Math.max(0.1, tr + 1.3)) >= 0 }; };
   const posC = (i, t) => { const h0 = t / T_C + hash(i * 4.3), ph = h0 % 1, giro = Math.floor(h0), h = hash(i * 6.1 + giro * 2.7), uA = inArco(h * 0.8), u0 = Math.max(0.002, uA - VEL * T_C * 0.70), [c] = capN(mix(u0, uA, clamp(ph / 0.70))), [k] = capN(uA), r = Math.hypot(...k);
     const b = ss(0.70, 0.7556, ph), s = ss(0.75, 0.944, ph), x1 = (hash(i * 9.1 + giro) - 0.5) * 0.45, yF = t - ph * T_C + 0.861 * T_C > T_ELIM ? 1.85 : 0.35;
     return { ph, h, nasce: t - ph * T_C, p: [mix(mix(c[0], k[0] / r * 0.86, b), x1, s) + 0.04 * Math.sin(t * 1.9 + i) * b, mix(mix(c[1], k[1] / r * 0.86, b), yF, s), mix(0.16, -0.15 - 0.2 * hash(i), b)] }; };
   // la molecola (o il globulo) che all'istante t ha la fase più vicina a quella chiesta
   const scegli = (n, f) => { let b = [9, 0]; for (let i = 0; i < n; i++) { const d = Math.abs(f(i)); if (d < b[0]) b = [d, i]; } return b[1]; };
   function aggiornaMolecole(t, R) {
-    for (let i = 0; i < N_O; i++) { const { p, ph, h, entra } = posO(i, t); O2.metti(i, p, h * 6 + t * 0.6, (entra ? 1 : 0) * clamp(ph / 0.02) * clamp((1 - ph) / 0.02) * ss(T_OSS, T_OSS + 1.2, t)); } O2.fine();
+    for (let i = 0; i < N_O; i++) { const { p, ph, h, entra } = posO(i, t); O2.metti(i, p, h * 6 + t * 0.6, (entra ? 1 : 0) * clamp(ph / 0.02) * clamp((1 - ph) / 0.02)); } O2.fine();
     for (let i = 0; i < N_C; i++) { const { p, ph, h, nasce } = posC(i, t); CO2.metti(i, p, h * 6 - t * 0.5, (nasce > T_CO2 - 10.4 ? 1 : 0) * clamp(ph / 0.02) * clamp((1 - ph) / 0.03)); }
     CO2.fine();
   }
@@ -219,7 +219,7 @@
     { id: 'globuli', titolo: 'Globuli rossi', sotto: 'trasportano l’ossigeno', gruppo: sezione, punto: t => v3(capP(uGR(M_G, t))), fissa: [1600, 690], fissaV: [770, 1190], inizio: I_G, fine: F(6, VERT ? -0.25 : -0.02) },
     { id: 'co2', titolo: 'Anidride carbonica', sotto: 'dal sangue all’alveolo', gruppo: sezione, punto: t => v3(posC(M_C, t).p), fissa: [330, 690], fissaV: [300, 1190], inizio: T_CO2 + 0.6, fine: Math.min(T_CO2 + 0.6 + 3.9, M_ESCI - 0.55) },
     { id: 'rilassa', titolo: 'Il diaframma si rilassa', sotto: 'risale e l’aria esce', punto: conR([0.075, 1.15, 0.17]), verso: { dx: 430, dy: 90 }, versoV: { dx: 130, dy: 300 }, inizio: T_RIL, fine: F(7, 0.95) },
-    { id: 'espirata', titolo: 'In giallo', sotto: 'l’anidride carbonica', punto: t => pallina(GIALLA[1], GIALLA[2], resp(t)).p, verso: { dx: -360, dy: -60 }, fissaV: [250, 430], inizio: T_RIL + 1.0, fine: F(7, 0.80) },
+    { id: 'espirata', anello: 20, titolo: 'In giallo', sotto: 'l’anidride carbonica', punto: t => pallina(GIALLA[1], GIALLA[2], resp(t)).p, verso: { dx: -360, dy: -60 }, fissaV: [250, 430], inizio: T_RIL + 1.0, fine: F(7, 0.80) },
     { id: 'muscoli', titolo: 'Muscoli', sotto: 'soprattutto il diaframma', punto: conR([-0.06, 1.13, 0.17]), verso: { dx: -470, dy: 150 }, versoV: { dx: -60, dy: 350 }, inizio: TP(8, 'muscoli', 0.35) - 0.15, fine: F(8, 0.99) },
     { id: 'polmoni', titolo: 'Polmoni', punto: conR([-0.08, 1.24, 0.12]), verso: { dx: -430, dy: -40 }, versoV: { dx: -250, dy: 30 }, inizio: TP(8, 'polmoni', 0.5) - 0.15, fine: F(8, 0.99) },
     { id: 'cuore', titolo: 'Cuore', punto: t => v3([cc[0] + 0.03, cc[1] - 0.013 * resp(t), cc[2] + 0.03]), verso: { dx: 430, dy: 50 }, versoV: { dx: 270, dy: 110 }, inizio: TP(8, 'cuore', 0.65) - 0.15, fine: F(8, 0.99) },
@@ -249,7 +249,8 @@
     const ph = (t * 72 / 60) % 1, batt = 0.045 * Math.exp(-Math.pow((ph - 0.3) / 0.1, 2)); for (const n of CUORE) { const m = PARTI[n]; if (m) { m.scale.setScalar(1 - batt); m.position.copy(v3(cc)).multiplyScalar(batt); } }
     opacita('cervello', lon * mix(1, 0.5, torace) * fuori); for (const n of VASI) opacita(n, clamp(lon * mix(0.55, 0.0, torace) * fuori));
     const vAria = lon * ss(F(1, 0.85), F(2, 0.15), t) * (1 - 0.6 * ss(F(7, 0.95), F(8, 0.2), t)) * (1 - ss(F(10, 0.3), F(10, 0.8), t));
-    aggiornaAria(R, vAria, clamp(d * 0.0042, 0.0006, 0.0034), t > M_ESCI ? 1 - ss(F(7, 0.80), F(8, -0.03), t) : 0, t < M_ESCI ? 1 : ss(F(8, 0.02), F(8, 0.30), t));
+    const T_VIA = F(7, 0.80), vSf = 1 - ss(T_VIA, T_VIA + 0.6, t) * (1 - ss(F(8, 0.04), F(8, 0.20), t));   // a fine espirazione l'aria svanisce tutta insieme, poi torna quella nuova
+    aggiornaAria(R, vAria * vSf, clamp(d * 0.0042, 0.0006, 0.0034), t > M_ESCI && t < T_VIA + 0.65 ? 1 : 0);
     // frecce: in giù e in fuori mentre si inspira, in su mentre si espira
     const v2 = fin(t, T_CONTRAE + 0.3, T_ENTRA + 0.5, 0.4, 0.5), v7 = fin(t, T_RIL + 0.2, F(7, 0.8), 0.4, 0.5), vl = fin(t, TP(2, 'torace', 0.45), T_ENTRA + 0.5, 0.4, 0.5);
     fDia.forEach((f, i) => { const p = respira(PD[i].clone(), R), giu = t < F(4); if (giu) f(p, GIU, 0.050, v2); else f(p.add(_v.set(0, -0.055, 0)), SU, 0.050, v7); });
