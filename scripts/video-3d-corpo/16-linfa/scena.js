@@ -2,7 +2,7 @@
    timo veri; capillari linfatici a fondo cieco e linfonodo ingranditi. La linfa va sempre verso il sangue. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'La linfa: la rete che non si vede', frasi: 9, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ titolo: 'La linfa: la rete che non si vede', frasi: 9, coda: 5, firmaFondo: true }, window.TORACE.cfg));
   const { THREE, A, clamp, mix, liscia: ss, fin, v3, F, TP, TOTAL, VERT, std, hash, dentro, PARTI } = K;
   const T_FINE = F(9, 0.55), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]);
   const acc = { mil: { value: 0 }, tim: { value: 0 }, int: { value: 0 } }, MOR = { depthWrite: false, side: THREE.FrontSide };
@@ -49,6 +49,11 @@
     { t: E7 + 1.4, c: cD, az: 16, el: 3, d: 2.5, dv: 1.0 }, { t: F(9, 0.0), az: -22, el: 3, d: 2.4, facilita: 'lineare' }, { t: F(9, 0.55), c: cT, az: -6, el: 4, d: 4.1, dv: 0.86 }, { t: TOTAL, az: 26, el: 5, d: 4.4, facilita: 'lineare' }]);
 
   /* ============================================================ schede */
+  /* i richiami seguono una cellula e una sostanza vere, non un punto fisso */
+  const _pe = new THREE.Vector3(), fE = (i, t) => (hash(i * 6.3) + t * 0.07) % 1, posE = (i, t) => { const u = fE(i, t), c = ENT[i % 4]; if (u < 0.6) c.getPointAt(Math.min(0.97, u / 0.6), _pe); else { c.getPointAt(0.97, _pe); _pe.x += 0.25 * Math.sin(t * 1.5 + i); _pe.y += 0.25 * Math.cos(t * 1.2 + i); } _pe.z += 0.22; return _pe; };
+  const posI = (i, t) => { const th = hash(i * 3.3) * 6.28 + 0.25 * Math.sin(t * 0.5 + i), r = Math.sqrt(hash(i * 7.1)); return _pe.set(-0.15 + 0.95 * r * Math.cos(th), 1.45 * r * Math.sin(th), 0.25 + 0.25 * hash(i * 9.7)); };
+  const T_EST = TP(3, 'sostanze', 0.65) - 0.2, migliore = (n, f) => { let b = [1e9, 0]; for (let i = 0; i < n; i++) { const d = f(i); if (d < b[0]) b = [d, i]; } return b[1]; };
+  const SEG_E = migliore(NE, i => { const u = fE(i, T_EST), y = posE(i, T_EST + 1).y; return u + 0.07 * (E2 - T_EST) > 0.9 ? 9 : Math.abs(u - 0.56) + (y > 0.3 ? 2 : 0); }), SEG_I = migliore(20, i => { const q = posI(i, T_EST); return Math.hypot(q.x + 0.35, q.y - 0.75); });
   const mt = (p, o) => Object.assign({ gruppo: tes, punto: v3(p) }, o), ml = (p, o) => Object.assign({ gruppo: lnd, punto: v3(p) }, o);
   const SCHEDE = [
     { id: 'rete', titolo: 'Rete linfatica', sotto: 'raccoglie liquido dai tessuti', colore: '#7CFFB2', punto: [0.088, 0.700, 0.110], verso: { dx: 340, dy: -60 }, versoV: { dx: 130, dy: -230 }, inizio: T_LIN + 0.4, fine: M1 },
@@ -56,8 +61,8 @@
     mt([-0.45, 0.75, 0.35], { id: 'cieco', titolo: 'Capillare linfatico', sotto: 'comincia a fondo cieco', colore: '#7CFFB2', verso: { dx: -520, dy: -190 }, versoV: { dx: -130, dy: -330 }, inizio: T_RAC, fine: E1 }),
     mt([VERT ? 1.6 : 4.0, VERT ? -1.42 : -1.58, 0.4], { id: 'linfa', titolo: 'Linfa', colore: '#7CFFB2', verso: { dx: 210, dy: 130 }, versoV: { dx: 60, dy: 230 }, inizio: T_LI2, fine: E1 }),
     { id: 'nodi', titolo: 'Linfonodi', sotto: 'collo, ascelle, inguine', colore: '#7CFFB2', punto: [0.130, 1.285, 0.104], verso: { dx: 330, dy: -70 }, versoV: { dx: 130, dy: -250 }, inizio: TP(2, 'linfonodi', 0.95) - 0.5, fine: M2 },
-    ml([-0.45, 0.85, 0.45], { id: 'immuni', titolo: 'Cellule immunitarie', verso: { dx: -330, dy: -210 }, versoV: { dx: -60, dy: -290 }, inizio: TP(3, 'immunitarie', 0.5) - 0.2, fine: E2 }),
-    ml([-0.38, -0.22, 0.45], { id: 'estranee', titolo: 'Sostanze da riconoscere', verso: { dx: -420, dy: 250 }, versoV: { dx: -60, dy: 330 }, inizio: TP(3, 'sostanze', 0.65) - 0.2, fine: E2 }),
+    ml([0, 0, 0], { punto: t => posI(SEG_I, t).clone(), id: 'immuni', titolo: 'Cellule immunitarie', verso: { dx: -330, dy: -210 }, versoV: { dx: -60, dy: -290 }, inizio: TP(3, 'immunitarie', 0.5) - 0.2, fine: E2 }),
+    ml([0, 0, 0], { punto: t => posE(SEG_E, t).clone(), id: 'estranee', titolo: 'Sostanze da riconoscere', verso: { dx: -420, dy: 250 }, versoV: { dx: -60, dy: 330 }, inizio: TP(3, 'sostanze', 0.65) - 0.2, fine: E2 }),
     { id: 'sbocco', titolo: 'La linfa torna nel sangue', sotto: 'alla base del collo', colore: '#9fb4ff', punto: SBSX, verso: { dx: 360, dy: -130 }, versoV: { dx: 120, dy: -230 }, inizio: TP(4, 'ritorna', 0.5) - 0.2, fine: F(4, 0.99) + 0.6 },
     { id: 'grassi', titolo: 'Alcuni grassi', sotto: 'dall’intestino alla linfa', colore: '#7CFFB2', punto: [0.006, 1.008, 0.104], verso: { dx: 420, dy: -90 }, versoV: { dx: 130, dy: -330 }, inizio: TP(5, 'grassi', 0.75) - 0.3, fine: F(5, 0.99) + 0.6 },
     { id: 'milza', titolo: 'Milza', punto: [0.098, 1.090, 0.120], verso: { dx: 330, dy: 60 }, versoV: { dx: 120, dy: 230 }, inizio: TP(6, 'milza', 0.02), fine: M7 },
@@ -81,7 +86,7 @@
     const vl = (1 - ss(0.07, 0.20, d)) * (t > F(3, -0.3) ? 1 : 0); lnd.visible = vl > 0.01; if (lnd.visible) { const gr = ss(TP(7, 'ingrossarsi', 0.7) - 0.6, TP(7, 'ingrossarsi', 0.7) + 1.6, t), sc = 1 + 0.30 * gr; dentroN.scale.setScalar(sc); mF.opacity = 0.34 * vl; mLc.opacity = 0.46 * vl; for (const m of [mFo, mIm, mAc, mEs]) { m.opacity = vl; m.depthWrite = vl > 0.6; }
       for (let i = 0; i < NL; i++) { const c = ENT[i % 4], u = (hash(i * 2.7) + t * 0.11) % 1; if (u < 0.5) c.getPointAt(u * 2, _v); else ESC.getPointAt((u - 0.5) * 2, _v); _v.y += 0.14 * (hash(i * 3.9) - 0.5); _v.z += 0.12; gl.metti(i, _v, 0.075 * clamp(u / 0.05) * clamp((1 - u) / 0.05)); } gl.fine();
       for (let i = 0; i < NM; i++) { const th = hash(i * 3.3) * 6.28 + 0.25 * Math.sin(t * 0.5 + i), r = Math.sqrt(hash(i * 7.1)), n = i < 20 || gr > 0.02 ? 1 : 0; _v.set(-0.15 + 0.95 * r * Math.cos(th), 1.45 * r * Math.sin(th), 0.25 + 0.25 * hash(i * 9.7)); imm.metti(i, _v, (i < 20 ? 0.11 : 0.11 * gr) * n); } imm.fine();
-      for (let i = 0; i < NE; i++) { const u = (hash(i * 6.3) + t * 0.07) % 1, c = ENT[i % 4]; if (u < 0.6) c.getPointAt(Math.min(0.97, u / 0.6), _v); else { c.getPointAt(0.97, _v); _v.x += 0.25 * Math.sin(t * 1.5 + i); _v.y += 0.25 * Math.cos(t * 1.2 + i); } _v.z += 0.22; est.metti(i, _v, 0.12 * clamp(u / 0.06) * clamp((1 - u) / 0.15), [t + i, i, t * 0.7]); } est.fine(); }
+      for (let i = 0; i < NE; i++) { const u = fE(i, t); _v.copy(posE(i, t)); est.metti(i, _v, 0.12 * clamp(u / 0.06) * clamp((1 - u) / 0.15), [t + i, i, t * 0.7]); } est.fine(); }
     FIGURE.elenco(K, s2, t, { titolo: 'Linfonodi: parlane con il medico se', inizio: TP(8, 'persistono', 0.55) - 1.0, fine: F(9, -0.02), voci: [['restano ingrossati', TP(8, 'persistono', 0.55)], ['crescono', TP(8, 'crescono', 0.68)], ['ti preoccupano', TP(8, 'preoccupano', 0.8)]] });
     K.chiusura(s2, t, T_FINE, { frase: 'La linfa fa il suo lavoro:\nnessun rimedio miracoloso' });
   }
