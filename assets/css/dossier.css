@@ -10,6 +10,8 @@
   --dsr-navy: var(--mise-navy);
   color: var(--mise-inchiostro);
 }
+/* sul telefono la testata ha anche la riga «Cerca nel sito» (1/1/2027) */
+@media (max-width: 575.98px) { .dossier { --dsr-nav-h: 8.2rem; } }
 
 /* La barra di avanzamento lettura (.barra-lettura) è già globale del sito. */
 

@@ -327,6 +327,29 @@ jobs:
       - name: Tessere riconoscibili
         run: python3 scripts/puzzle-emergenze/somiglianza.py static/giochi/primaria/puzzle-emergenze/ente
 
+  # Ricerca del sito (dal 01/01/2027): sul telefono il campo deve prendere il fuoco dentro il tocco anche partendo dal menu,
+  # altrimenti la tastiera non si apre; «trasporto» e «puzzle» devono dare i risultati giusti.
+  ricerca:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Installa Hugo
+        uses: peaceiris/actions-hugo@2752ce1d29631191ea3f27c23495fa06139a5b78 # v3
+        with:
+          hugo-version: "0.154.5"
+          extended: true
+      - name: Ricerca nel browser
+        run: |
+          hugo --quiet --minify -d /tmp/sito
+          mkdir -p /tmp/pw && (cd /tmp/pw && npm init -y >/dev/null && npm install --silent playwright@1.56.0 && npx playwright install --with-deps chromium)
+          python3 -m http.server 8882 -d /tmp/sito >/dev/null 2>&1 &
+          for i in $(seq 20); do curl -sf -o /dev/null http://127.0.0.1:8882/ && break; sleep .5; done
+          PLAYWRIGHT=/tmp/pw/node_modules/playwright node scripts/controlli/prova_ricerca.cjs http://127.0.0.1:8882
+
   # Mezzi dei simulatori in 3D nel browser (dal 17/12/2026): ogni pezzo al suo posto e ogni scritta della livrea dentro il mezzo,
   # non ridotta sotto il 70%. Ubuntu 24.04 perché Playwright 1.56 non installa Chromium su Ubuntu 26.04.
   mezzi-simulatori:

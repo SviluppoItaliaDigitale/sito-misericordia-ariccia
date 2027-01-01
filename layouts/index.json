@@ -4,4 +4,9 @@
 {{- if $i }},{{ end }}
 {{ dict "title" ($p.Title | htmlUnescape) "url" $p.RelPermalink "section" (or $p.Section "") "content" (substr ($p.Plain | htmlUnescape | chomp | replaceRE "\\s+" " ") 0 1600) | jsonify }}
 {{- end -}}
+{{- /* i giochi sono pagine statiche: senza questo giro la ricerca non li trovava */ -}}
+{{- range partialCached "giochi-elenco.html" . -}}
+,
+{{ dict "title" .titolo "url" (.percorso | relURL) "section" "giochi" "content" (print (index (dict "infanzia" "Gioco, 3-6 anni. " "primaria" "Gioco, scuola primaria. " "ragazzi" "Gioco per ragazzi. ") .area | default "Gioco. ") .descrizione) | jsonify }}
+{{- end }}
 ]

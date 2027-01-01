@@ -158,6 +158,21 @@ html.a11y-guida #a11y-guida { display: block; }
 .cerca-btn:hover, .cerca-btn:focus-visible { background: rgba(255, 255, 255, .16); outline: none; }
 .cerca-btn svg { width: 17px; height: 17px; }
 
+/* variante sempre in vista sotto i 1200 px: riga gialla a tutta larghezza sul telefono, pulsante accanto al menu dal tablet in su */
+.cerca-btn--vista {
+  order: 3; flex: 0 0 100%; justify-content: center; gap: 10px; min-height: 48px; margin: 8px 0 4px;
+  border: 0; border-radius: 10px; background: #FCEB0C; color: #003F85; font-size: 1.15rem; font-weight: 700;
+}
+.cerca-btn--vista:hover { background: #fff34d; color: #003F85; }
+.cerca-btn--vista:focus-visible { background: #fff; color: #003F85; outline: 3px solid #003F85; outline-offset: -6px; }
+.cerca-btn--vista svg { width: 26px; height: 26px; }
+@media (min-width: 576px) { .navbar-mise .navbar-toggler { order: 1; } .cerca-btn--vista { order: 0; flex: 0 0 auto; margin: 0 12px 0 auto; padding-inline: 1.2rem; } }
+@media (min-width: 1200px) { .cerca-btn--vista { display: none; } }
+/* la testata è più alta: i salti alle ancore ne tengono conto */
+@media (max-width: 575.98px) { :target { scroll-margin-top: 10rem; } }
+/* telefoni stretti: nome e menu restano sulla stessa riga */
+@media (max-width: 359.98px) { .navbar-mise .navbar-brand { font-size: .95rem; gap: .35rem; margin-right: 0; } .navbar-mise .brand-mark { height: 2.4rem; width: auto; } }
+
 /* variante dentro il menu mobile: il pannello è scuro (navy), quindi il
    testo deve essere bianco — con il colore navy risultava invisibile */
 .cerca-btn--mobile { width: 100%; justify-content: center; border-color: var(--mise-ciano); color: #fff; margin-top: .25rem; }
@@ -168,16 +183,18 @@ html.a11y-guida #a11y-guida { display: block; }
   backdrop-filter: blur(3px); display: none; padding: 8vh 16px 16px;
 }
 .cerca-overlay.aperto { display: block; }
+html.cerca-aperta, html.cerca-aperta body { overflow: hidden !important; }
 .cerca-box {
   max-width: 680px; margin: 0 auto; background: #fff; border-radius: 16px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, .4); overflow: hidden;
 }
+.cerca-testata:focus-within { box-shadow: inset 0 0 0 3px var(--mise-blu, #003F85); border-radius: 16px 16px 0 0; }
 .cerca-testata { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid #eceff3; }
 .cerca-testata svg { width: 22px; height: 22px; color: var(--mise-ciano-testo); flex: none; }
 #cerca-input {
-  flex: 1; border: none; outline: none; font-size: 1.15rem; color: var(--mise-navy); background: transparent;
+  flex: 1; min-width: 0; border: none; outline: none; font-size: 1.15rem; color: var(--mise-navy); background: transparent;
 }
-.cerca-chiudi { border: none; background: #f1f4f7; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 1.1rem; color: var(--mise-navy); }
+.cerca-chiudi { flex: none; min-width: 44px; min-height: 44px; border: none; background: #f1f4f7; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 1.1rem; color: var(--mise-navy); }
 .cerca-chiudi:hover { background: #e6eaef; }
 
 .cerca-risultati { max-height: 60vh; overflow-y: auto; padding: 6px; }
@@ -186,7 +203,7 @@ html.a11y-guida #a11y-guida { display: block; }
   display: block; padding: 12px 14px; border-radius: 10px; text-decoration: none; color: var(--mise-navy);
 }
 .cerca-ris:hover, .cerca-ris.attivo { background: var(--mise-ciano-velo); }
-.cerca-ris .sez { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--mise-ciano-testo); font-weight: 700; }
+.cerca-ris .sez { margin-right: 8px; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--mise-ciano-testo); font-weight: 700; }
 .cerca-ris .tit { font-weight: 700; margin: 2px 0; }
 .cerca-ris .estratto { font-size: .85rem; color: #55606f; margin: 0; }
 .cerca-ris mark { background: var(--mise-giallo); color: inherit; padding: 0 1px; border-radius: 2px; }

@@ -33,7 +33,7 @@
       '<div class="cerca-testata">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">' +
           '<circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>' +
-        '<input id="cerca-input" type="search" autocomplete="off" placeholder="' + T.segnaposto + '" ' +
+        '<input id="cerca-input" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="' + T.segnaposto + '" ' +
           'aria-label="' + T.titolo + '" aria-controls="cerca-risultati">' +
         '<button type="button" class="cerca-chiudi" aria-label="' + T.chiudi + '">×</button>' +
       '</div>' +
@@ -41,7 +41,7 @@
       '<p class="cerca-suggerimento">' + T.suggerimento + '</p>' +
     '</div>';
 
-  var input, risultati, chiudiBtn;
+  var input, risultati, chiudiBtn, tornaA;
 
   function normalizza(s) {
     return (s == null ? "" : String(s)).toLowerCase()
@@ -139,16 +139,41 @@
   }
 
   function apri() {
+    if (overlay.classList.contains("aperto")) { input.focus(); return; }
+    tornaA = document.activeElement;
+    chiudiMenu();
     overlay.classList.add("aperto");
-    document.body.style.overflow = "hidden";
+    document.documentElement.classList.add("cerca-aperta");
+    /* Il fuoco va dato subito, dentro il tocco: dopo un'attesa i telefoni
+       non aprono la tastiera. */
+    input.focus();
     caricaIndice().then(function () { if (input.value.trim()) cerca(input.value); });
-    setTimeout(function () { input.focus(); }, 30);
     if (!input.value.trim()) mostraVuoto(T.vuoto);
   }
   function chiudi() {
+    if (!overlay.classList.contains("aperto")) return;
     overlay.classList.remove("aperto");
-    document.body.style.overflow = "";
+    document.documentElement.classList.remove("cerca-aperta");
+    /* Il fuoco torna al pulsante di partenza, o a quello del menu se il menu si è chiuso. */
+    var meta = tornaA && tornaA.isConnected && tornaA.getClientRects().length && !tornaA.closest(".offcanvas")
+      ? tornaA : document.querySelector(".navbar-toggler");
+    if (meta && meta.getClientRects().length) meta.focus({ preventScroll: true });
+    else input.blur();
   }
+
+  /* Il menu mobile di Bootstrap trattiene il fuoco finché è aperto: il campo di
+     ricerca lo perdeva e sul telefono la tastiera non si apriva (1/1/2027).
+     hide() libera subito il fuoco; a menu chiuso Bootstrap lo riporterebbe sul
+     pulsante del menu, quindi quell'evento si ferma se la ricerca è aperta. */
+  function chiudiMenu() {
+    document.querySelectorAll(".offcanvas.show, .offcanvas.showing").forEach(function (m) {
+      var menu = window.bootstrap && window.bootstrap.Offcanvas.getInstance(m);
+      if (menu) menu.hide();
+    });
+  }
+  document.addEventListener("hidden.bs.offcanvas", function (e) {
+    if (overlay.classList.contains("aperto")) e.stopImmediatePropagation();
+  }, true);
 
   function inizializza() {
     document.body.appendChild(overlay);
@@ -178,7 +203,15 @@
     chiudiBtn.addEventListener("click", chiudi);
     overlay.addEventListener("click", function (e) { if (e.target === overlay) chiudi(); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && overlay.classList.contains("aperto")) chiudi();
+      var aperta = overlay.classList.contains("aperto");
+      if (e.key === "Escape" && aperta) { chiudi(); return; }
+      /* con la ricerca aperta Tab gira solo dentro la finestra */
+      if (e.key === "Tab" && aperta) {
+        var tappe = overlay.querySelectorAll("input, button, a[href]"), ultima = tappe[tappe.length - 1];
+        if (!overlay.contains(document.activeElement)) { e.preventDefault(); input.focus(); }
+        else if (e.shiftKey && document.activeElement === tappe[0]) { e.preventDefault(); ultima.focus(); }
+        else if (!e.shiftKey && document.activeElement === ultima) { e.preventDefault(); tappe[0].focus(); }
+      }
       /* scorciatoia: "/" apre la ricerca */
       if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
         e.preventDefault(); apri();
