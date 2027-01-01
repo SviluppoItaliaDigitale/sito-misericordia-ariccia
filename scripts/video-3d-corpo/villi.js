@@ -18,7 +18,7 @@ window.VILLI = (function () {
     const passo = (T, i, t, assorbe, grasso, n, r) => { const A = AN[i % N], h = (k) => hash(i * 3.7 + k * 11.3 + (grasso ? 50 : 0)), u = ((t * 0.16 + h(1)) % 1 + 1) % 1, s = h(2) < 0.5 ? -1 : 1, y = mix(0.45, A.h - 0.5, h(3)), zz = 0.25 + 0.20 * h(4), fuori = _w.set(A.x + s * 0.60, y, zz), su = [A.x + (h(5) - 0.5) * PASSO * 1.3, A.h + 0.5 + 0.9 * h(6), 0.3 + 0.5 * h(7)];
       const cu = grasso ? A.c : A.ab, u0 = grasso ? clamp(1 - (y + 1.32) / (A.h + 0.77)) : s < 0 ? 0.48 * (y + 0.72) / (A.h + 0.55) : 0.52 + 0.46 * (A.h - 0.17 - y) / (A.h + 0.85); let k = 1;
       if (u < 0.45 || !assorbe) { const q = Math.min(1, u / 0.45), e = q * q * (3 - 2 * q); _v.set(mix(su[0], fuori.x, e) + 0.05 * Math.sin(t * 2 + i), mix(su[1], fuori.y, e), mix(su[2], fuori.z, e)); k = clamp(q / 0.15); if (!assorbe) k *= clamp((1 - u) / 0.2); } else if (u < 0.58) { const q = (u - 0.45) / 0.13; cu.getPointAt(u0, _v); _v.z += 0.08; _v.lerp(fuori, 1 - q); } else { const q = (u - 0.58) / 0.42; cu.getPointAt(Math.min(1, u0 + (1 - u0) * q), _v); _v.z += 0.085; k = clamp((1 - u) / 0.06); }
-      T.metti(i, _v, r * k); };
+      T.metti(i, _v, r, null, k); };
     return { g, AN, aggiorna({ t, assorbe = 1, vis = 1 }) { g.visible = vis > 0.01; if (!g.visible) return; MAT.forEach(m => { m.opacity = vis; m.depthWrite = vis > 0.6; }); mE.opacity = 0.40 * vis;
       for (let i = 0; i < NZ; i++) passo(zu, i, t, assorbe, false, NZ, 0.068); for (let i = 0; i < NG; i++) passo(gr, i, t, assorbe, true, NG, 0.075); zu.fine(); gr.fine(); } };
   }

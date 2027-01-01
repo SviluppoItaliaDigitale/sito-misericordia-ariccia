@@ -30,7 +30,7 @@
       _w.copy(G0).add(_v.set(Math.cos(a) * 0.45 * RG, Math.sin(a) * 0.5 * RG, 0.4 * RG)); if (ph < 0.10) { _v.set(G0.x + Math.cos(a) * 0.90 * SC, G0.y + Math.sin(a) * 0.90 * SC, 0.25 * SC); _w.lerp(_v, e1); if (ph > 0.05) _w.lerp(TUB.getPointAt(0), ss(0.05, 0.10, ph)); sc = clamp(ph / 0.02); }
       else { const uA = corsaT, x = torna ? ss(uT, uT + 0.10, uA) : 0; TUB.getPointAt(clamp(torna ? Math.min(uA, uT + 0.05) : uA), _w); const r = 0.10 * SC; _w.x += r * Math.cos(a) * ss(0.10, 0.14, ph); _w.y += r * Math.sin(a) * ss(0.10, 0.14, ph);
         if (x > 0) { const s0 = vicino(uT), s1 = clamp(s0 + Math.max(0, uA - uT - 0.05) * 1.2); SEGUE.getPointAt(s1, _v); _w.lerp(_v, x); sc = clamp((0.98 - s1) / 0.04) * clamp((1 - ph) / 0.05); } else sc = clamp((1 - uA) / 0.03) * clamp((1 - ph) / 0.02); }
-      if (nasce < T_FIL) sc = 0; const gr = { a: acq, u: uti, s: sca }; for (const k of 'aus') gr[k].metti(i, _w, k === q ? sc * (k === 's' ? 0.098 : 0.088) * SC : 0); }
+      if (nasce < T_FIL) sc = 0; const gr = { a: acq, u: uti, s: sca }; for (const k of 'aus') gr[k].metti(i, _w, (k === 's' ? 0.098 : 0.088) * SC, null, k === q ? sc : 0); }
     acq.fine(); uti.fine(); sca.fine(); }
   const MAT = [mSa, mGl, mTu, mCa, mR, mA, mU, mS];
 
