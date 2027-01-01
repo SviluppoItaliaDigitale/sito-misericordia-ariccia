@@ -3,7 +3,7 @@
    il midollo e il cervello; giallo: segnali motori, verso i muscoli. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Midollo spinale e nervi', frasi: 8, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ titolo: 'Midollo spinale e nervi', frasi: 8, coda: 5, firmaFondo: true }, window.TORACE.cfg));
   const { THREE, A, clamp, mix, liscia: ss, fin, v3, F, TP, TOTAL, VERT, std, hash, dentro, PARTI } = K;
   const T_FINE = F(8, 0.55), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), battito = FLUSSI.fase([[0, 1.15]]);
   const acc = { bic: { value: 0 }, oss: { value: 0 }, rac: { value: 0 } }, MOR = { depthWrite: false, side: THREE.FrontSide };
@@ -47,10 +47,10 @@
   const CAM = K.riempi([
     { t: 0, c: cT, az: -24, el: 4, d: 4.6, dv: 0.86 }, { t: F(1, 1) + 0.6, az: 16, el: 4, d: 4.0, facilita: 'lineare' },
     { t: F(2, 0.30), c: lat(0, 1.16, -0.16), az: 152, el: 5, d: VERT ? 1.55 : 1.40 }, { t: F(2, 0.62), az: 162, el: 5, d: VERT ? 1.50 : 1.34, facilita: 'lineare' }, { t: M3, c: lat(0, 1.02, -0.20), az: 186, el: 5, d: VERT ? 2.5 : 2.3 },
-    { t: M3 + 1.5, c: [PN[0] + (VERT ? -0.0046 : 0.0006), PN[1], PN[2]], az: 180 + 172, el: 4, d: VERT ? 0.0330 : 0.0410, dv: 1 }, { t: E3, c: [PN[0] + (VERT ? 0.0036 : 0.0006), PN[1], PN[2]], az: 180 + 186, el: 6, d: VERT ? 0.0330 : 0.0395, facilita: 'lineare' },
+    { t: M3 + 1.5, c: [PN[0] + (VERT ? -0.0012 : 0.0006), PN[1], PN[2]], az: 180 + 172, el: 4, d: VERT ? 0.0490 : 0.0410, dv: 1 }, { t: E3, c: [PN[0] + (VERT ? 0.0012 : 0.0006), PN[1], PN[2]], az: 180 + 186, el: 6, d: VERT ? 0.0475 : 0.0395, facilita: 'lineare' },
     { t: F(4, 0.08), c: lat(0.04, 1.14, 0.30), az: 374, el: 4, d: VERT ? 2.55 : 2.90 }, { t: F(4, 1) + 0.8, az: 340, el: 5, d: VERT ? 2.45 : 2.75, facilita: 'lineare' },
     { t: F(5, 1) + 0.8, az: 378, el: 5, d: VERT ? 2.45 : 2.75, facilita: 'lineare' },
-    { t: F(6, 0.22), c: lat(0, 0.98, 0.07), az: 334, el: 5, d: VERT ? 1.45 : 1.30 }, { t: F(6, 1) + 0.6, az: 302, el: 6, d: VERT ? 1.40 : 1.26, facilita: 'lineare' },
+    { t: F(6, 0.22), c: lat(0, 0.98, 0.07), az: 334, el: 5, d: VERT ? 1.45 : 1.30 }, { t: F(6, 1) + 0.6, az: 322, el: 6, d: VERT ? 1.40 : 1.26, facilita: 'lineare' },
     { t: F(7, 0.10), c: cD, az: 374, el: 3, d: 2.5, dv: 1.0 }, { t: F(8, -0.05), az: 336, el: 3, d: 2.4, facilita: 'lineare' }, { t: F(8, 0.5), c: cT, az: 360, el: 4, d: 4.0, dv: 0.86 }, { t: TOTAL, az: 392, el: 5, d: 4.3, facilita: 'lineare' }]);
 
   /* ============================================================ schede */
@@ -61,11 +61,11 @@
     { id: 'midollo', titolo: 'Midollo spinale', sotto: 'dentro la colonna vertebrale', punto: [0, 1.20, 0.030], verso: { dx: 430, dy: -60 }, versoV: { dx: 130, dy: -330 }, inizio: TP(2, 'colonna', 0.25) - 0.2, fine: M3 },
     { id: 'rami', titolo: 'Nervi', sotto: 'si diramano a ogni livello', punto: [-0.058, 1.13, 0.030], verso: { dx: 360, dy: 130 }, versoV: { dx: 110, dy: 330 }, inizio: TP(2, 'nervi', 0.55) - 0.2, fine: M3 },
     mn([2.15, -0.1, 0.5], { id: 'cellula', titolo: 'Cellula nervosa', verso: { dx: -40, dy: -270 }, versoV: { dx: -60, dy: -270 }, inizio: TP(3, 'nervose', 0.2), fine: E3 }),
-    mn([4.6, -0.45, 0.25], { id: 'segnale', titolo: 'Segnale', sotto: 'passa da una cellula all’altra', colore: '#6fdcff', verso: { dx: 60, dy: 240 }, versoV: { dx: -120, dy: 290 }, inizio: TP(3, 'segnali', 0.85) - 0.3, fine: E3 }),
+    mn(VERT ? [0.95, -0.12, 0.25] : [4.6, -0.45, 0.25], { id: 'segnale', titolo: 'Segnale', sotto: 'passa da una cellula all’altra', colore: '#6fdcff', verso: { dx: 60, dy: 240 }, versoV: { dx: -120, dy: 290 }, inizio: TP(3, 'segnali', 0.85) - 0.3, fine: E3 }),
     { id: 'sensitivi', titolo: 'Segnali sensitivi', sotto: 'dalla pelle verso il midollo', colore: '#6fdcff', punto: BR[1].getPointAt(0.70).toArray(), verso: { dx: 330, dy: 40 }, versoV: { dx: 90, dy: 260 }, inizio: TP(4, 'sensoriali', 0.25) - 0.2, fine: F(4, 1) + 0.8 },
     { id: 'motori', titolo: 'Segnali motori', sotto: 'verso i muscoli', punto: [pB[0] - 0.02, pB[1] + 0.02, pB[2] + 0.03], verso: { dx: 360, dy: -150 }, versoV: { dx: 130, dy: -210 }, inizio: T_MOT + 0.5, fine: F(4, 1) + 0.8 },
-    { id: 'riflesso', titolo: 'Riflesso', sotto: 'risponde già il midollo', punto: [0.004, 1.392, 0.072], verso: { dx: -420, dy: -40 }, versoV: { dx: -130, dy: -130 }, inizio: TP(5, 'midollo', 0.45) - 0.3, fine: F(5, 1) + 0.8 },
-    { id: 'dopo', titolo: 'Al cervello arriva dopo', colore: '#6fdcff', punto: [0.030, 1.605, 0.10], verso: { dx: 390, dy: 10 }, versoV: { dx: 130, dy: 190 }, inizio: TP(5, 'consapevoli', 0.8) - 0.3, fine: F(5, 1) + 0.8 },
+    { id: 'riflesso', titolo: 'Riflesso', sotto: 'risponde già il midollo', punto: [0.004, 1.392, 0.072], verso: { dx: -420, dy: -40 }, versoV: { dx: -190, dy: 190 }, inizio: TP(5, 'midollo', 0.45) - 0.3, fine: F(5, 1) + 0.8 },
+    { id: 'dopo', titolo: 'Al cervello arriva dopo', colore: '#6fdcff', punto: [0.030, 1.605, 0.10], verso: { dx: 390, dy: 10 }, versoV: { dx: 250, dy: 150 }, inizio: TP(5, 'consapevoli', 0.8) - 0.3, fine: F(5, 1) + 0.8 },
     { id: 'spinale', titolo: 'Midollo spinale', sotto: 'trasmette segnali', punto: [0, 1.115, 0.047], verso: { dx: 400, dy: -120 }, versoV: { dx: 120, dy: -290 }, inizio: TP(6, 'spinale', 0.05), fine: F(6, 1) + 0.6 },
     { id: 'osseo', titolo: 'Midollo osseo', sotto: 'produce cellule del sangue', colore: '#FF9B8F', punto: [0.085, 0.915, 0.075], verso: { dx: 360, dy: 60 }, versoV: { dx: 120, dy: 260 }, inizio: TP(6, 'osseo', 0.3) - 0.2, fine: F(6, 1) + 0.6 }];
   const SCENE = [{ nome: 'Cervello e corpo in contatto', inizio: 0 }, { nome: 'Dentro la colonna', inizio: F(2, -0.03) }, { nome: 'Le cellule nervose', inizio: F(3, -0.03) }, { nome: 'Dalla pelle al muscolo', inizio: F(4, -0.03) }, { nome: 'I riflessi', inizio: F(5, -0.03) }, { nome: 'Due midolli diversi', inizio: F(6, -0.03) }, { nome: 'Dopo un trauma importante', inizio: F(7, -0.03) }, { nome: 'Una via da proteggere', inizio: F(8, -0.03) }];
