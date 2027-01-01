@@ -1,7 +1,7 @@
 // Prove del «Puzzle delle emergenze», uguali sui due siti. Giocano davvero nel browser: partite intere a tutti i livelli su tutte le scene,
 // trascinamento con mouse, dito e penna, solo tocco, solo tastiera, cambi a metà trascinamento, archivio bloccato, larghezze da 320 a 3840 px, axe.
 // Uso: servire i file come online e lanciare  node prova-puzzle.cjs INDIRIZZO_DEL_GIOCO [gruppo,gruppo]
-//   gruppi: partite trascina cambi tastiera tocco ridotto archivio larghezze gira mescola axe guasti     FOTO=cartella salva le schermate
+//   gruppi: partite trascina cambi tastiera tocco ridotto archivio larghezze gira mescola ricariche axe guasti     FOTO=cartella salva le schermate
 //   PLAYWRIGHT e AXE: percorsi dei due moduli, se non sono installati accanto
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const fs = require('fs'), path = require('path');
@@ -200,7 +200,7 @@ const ok = (c, m) => { fatti++; if (!c) { falliti++; console.log('NO  ' + m); } 
       await p.evaluate(() => { document.getElementById('tempo').click(); const q = document.querySelector('.pz-pezzo'); q.click(); document.querySelector('[data-cella="' + q.dataset.pezzo + '"]').click(); });
       await p.waitForSelector('#end:not([hidden])', { timeout: 4000 }).catch(() => 0); ok((await stato(p)).fine && /second/.test(await p.textContent('#fine-testo')), 'archivio bloccato: partita finita, tempo mostrato solo perché acceso');
       await chiudi(p, 'archivio bloccato');
-      const q = await apri(); const prima = await q.evaluate(() => Object.keys(localStorage).sort().join()); await inizia(q, 0, 4); const nuove = await q.evaluate(() => Object.keys(localStorage)).then((k) => k.filter((x) => !prima.split(',').includes(x))); const scritto = await q.evaluate((k) => localStorage.getItem(k), nuove[0] || ''); ok(nuove.length === 1 && /^puzzle-emergenze-/.test(nuove[0]) && /^\{"[a-z0-9-]+-4":"[a-z0-9]+"\}$/.test(scritto), 'nel browser resta solo l’impronta dell’ultima mescolata: ' + nuove + ' ' + scritto); await chiudi(q, 'archivio');
+      const q = await apri(); const prima = await q.evaluate(() => Object.keys(localStorage).sort().join()); await inizia(q, 0, 4); const nuove = await q.evaluate(() => Object.keys(localStorage)).then((k) => k.filter((x) => !prima.split(',').includes(x))); const scritto = await q.evaluate((k) => localStorage.getItem(k), nuove[0] || ''); ok(nuove.length === 1 && /^puzzle-emergenze-/.test(nuove[0]) && /^\{"[a-z0-9-]+-4":"[a-z0-9]+","ora":\d+\}$/.test(scritto), 'nel browser resta solo l’impronta dell’ultima mescolata: ' + nuove + ' ' + scritto); await chiudi(q, 'archivio');
     },
 
     async larghezze() {
@@ -272,8 +272,8 @@ const ok = (c, m) => { fatti++; if (!c) { falliti++; console.log('NO  ' + m); } 
       // Senza «crypto» si ripiega su Math.random; ordini equilibrati: ogni pezzo arriva in ogni posizione
       const s = await apri({}); await s.addInitScript(() => { Crypto.prototype.getRandomValues = () => { throw new Error('assente'); }; }); await s.reload(); await s.waitForSelector('#scene button'); await s.waitForSelector('#gioco-barra'); await inizia(s, 1, 9); ok(interi(await tutti(s), 9), 'senza crypto si gioca'); await chiudi(s, 'senza crypto');
       // Casualità guasta (sempre lo stesso numero): nessun blocco, e la via di riserva dà comunque ordini validi e diversi dal precedente
-      for (const fisso of [0, 4294967295]) {
-        const g = await apri({}); await g.addInitScript((v) => { Crypto.prototype.getRandomValues = (a) => a.fill(v); Math.random = () => 0.5; }, fisso); await g.reload(); await g.waitForSelector('#scene button'); await g.waitForSelector('#gioco-barra');
+      for (const fisso of [0, 4294967295, 'assente 0', 'assente 0.5', 'assente 0.999999']) {
+        const g = await apri({}); await g.addInitScript((v) => { const solo = /^assente/.test(v); Crypto.prototype.getRandomValues = (a) => { if (solo) throw new Error('assente'); return a.fill(v); }; Math.random = () => solo ? Number(v.split(' ')[1]) : 0.5; }, fisso); await g.reload(); await g.waitForSelector('#scene button'); await g.waitForSelector('#gioco-barra');
         for (const n of LV) { let prima = '', male = 0; for (let i = 0; i < 8; i++) { await inizia(g, 5, n); const a = await tutti(g); if (!interi(a, n) || a.join() === prima || a.some((x, k) => x === k)) male++; prima = a.join(); await g.evaluate(() => document.getElementById('cambia').click()); } ok(!male, 'casualità guasta (' + fisso + '), ' + n + ' pezzi: ordini validi e diversi'); }
         await chiudi(g, 'casualità guasta');
       }
@@ -284,6 +284,22 @@ const ok = (c, m) => { fatti++; if (!c) { falliti++; console.log('NO  ' + m); } 
       await p.evaluate(() => { for (const k of ['guarda', 'guarda', 'traccia', 'gioco-suoni-btn', 'tempo', 'piu', 'intero']) document.getElementById(k).click(); }); await come('opzioni');
       const altra = await p.context().newPage(); await altra.bringToFront(); await p.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('blur')); window.dispatchEvent(new Event('focus')); }); await p.bringToFront(); await altra.close(); await come('ritorno sulla scheda');
       await p.evaluate(() => { document.getElementById('cambia').click(); document.getElementById('continua').click(); }); await come('ritorno dalla scelta'); await chiudi(p, 'ordine fermo');
+    },
+
+    // L'archivio si riempie o torna scrivibile fra una ricarica e l'altra: vince sempre la copia più recente, mai una vecchia. 200 giri a 4 pezzi per caso.
+    async ricariche() {
+      const cambio = async (chi, primo, secondo) => {
+        const uguali = (await Promise.all([0, 1, 2, 3, 4].map(async () => {
+          const p = await apri({ devia: (u, r) => { if (/\/(mini|img)\/|\.woff2?$/.test(u.pathname)) { r.abort(); return true; } return false; } }); await p.addInitScript(() => { const vero = Storage.prototype.setItem; window.__pieno = false; Storage.prototype.setItem = function (k, v) { if (window.__pieno && /^puzzle-emergenze/.test(k)) throw new DOMException('pieno', 'QuotaExceededError'); return vero.call(this, k, v); }; }); let male = 0;
+          const nuova = async (pieno) => { await p.evaluate((x) => { window.__pieno = x; document.getElementById('cambia').click(); }, pieno); await inizia(p, 0, 4); return (await tutti(p)).join(); };
+          const ricarica = async () => { await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForSelector('#scene button'); await p.waitForSelector('#gioco-barra'); };
+          await ricarica();
+          for (let i = 0; i < 40; i++) { await nuova(primo); const prima = await nuova(secondo); await ricarica(); if (await nuova(secondo) === prima) male++; }
+          await chiudi(p, chi); return male;
+        }))).reduce((a, x) => a + x, 0);
+        ok(!uguali, chi + ', 200 ricariche a 4 pezzi: ripetizioni ' + uguali);
+      };
+      await cambio('archivio che si riempie', false, true); await cambio('archivio che torna scrivibile', true, false);
     },
 
     // Schermo girato con un pezzo scelto: il pezzo resta in vista; il suggerimento lo ritrova anche da un'altra pagina del vassoio

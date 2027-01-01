@@ -32,9 +32,23 @@
   // Con l'archivio negato la tiene la voce di cronologia della scheda, che resta dopo una ricarica della pagina.
   // È un codice breve sull'ordine dei pezzi: niente sulla persona né sulla partita.
   var ULTIME = {}, CHIAVE = 'puzzle-emergenze-' + ENTE.id;
-  function prendi(o) { if (o && typeof o === 'object') for (var k in o) if (typeof o[k] === 'string') ULTIME[k] = o[k]; }
-  try { prendi(window.history.state && window.history.state[CHIAVE]); } catch (e) { /* senza cronologia */ }
-  try { prendi(JSON.parse(window.localStorage.getItem(CHIAVE) || '{}')); } catch (e) { /* archivio negato o rovinato */ }
+  // Le due copie portano l'ora: si legge prima la più vecchia, così vince sempre la più recente.
+  function prendi(o) { if (o) for (var k in o) if (typeof o[k] === 'string') ULTIME[k] = o[k]; }
+  (function () {
+    var a = null, c = null;
+    try { a = JSON.parse(window.localStorage.getItem(CHIAVE)); } catch (e) { /* archivio negato o rovinato */ }
+    try { c = window.history.state && window.history.state[CHIAVE]; } catch (e) { /* senza cronologia */ }
+    if (a && c && a.ora > c.ora) { prendi(c); prendi(a); } else { prendi(a); prendi(c); }
+  })();
+  function conserva() {
+    var s, tutto = Object.assign({}, ULTIME, { ora: Date.now() }), fatto = false;
+    try { window.localStorage.setItem(CHIAVE, JSON.stringify(tutto)); fatto = true; } catch (e) { /* archivio negato o pieno: si usa la cronologia */ }
+    try {
+      s = window.history.state; if (fatto && !(s && s[CHIAVE])) return;
+      s = Object.assign({}, s); if (fatto) delete s[CHIAVE]; else s[CHIAVE] = tutto;
+      window.history.replaceState(s, '');
+    } catch (e) { /* resta la memoria */ }
+  }
   function impronta(a) { for (var h = 2166136261, i = 0; i < a.length; i++) h = Math.imul(h ^ (a[i] + 1), 16777619); return (h >>> 0).toString(36); }
   // Ordine del vassoio: sempre nuovo, mai uguale a quello di prima per la stessa immagine e lo stesso livello.
   // Nessun pezzo resta al numero che avrebbe nell'immagine, quindi non è mai già in ordine.
@@ -45,9 +59,7 @@
     // Via di riserva, se la casualità del browser è guasta: i pezzi scalano di uno o più posti, quindi nessuno è al suo e l'ordine è un altro.
     for (var passo = 1; (fissi || nuova === ULTIME[k]) && passo < quanti; passo++) { for (i = 0; i < quanti; i++) a[i] = (i + passo) % quanti; fissi = false; nuova = impronta(a); }
     ULTIME[k] = nuova;
-    try { window.localStorage.setItem(CHIAVE, JSON.stringify(ULTIME)); } catch (e) {
-      try { var s = Object.assign({}, window.history.state); s[CHIAVE] = ULTIME; window.history.replaceState(s, ''); } catch (f) { /* resta la memoria */ }
-    }
+    conserva();
     return a;
   }
   function anno() {
