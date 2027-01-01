@@ -45,5 +45,8 @@ window.FLUSSI = (function () {
         _e.set(1.1 + t * 0.5 + i, i, 0.4 * Math.sin(t + i)); _q.setFromEuler(_e); _s.setScalar(Math.max(1e-6, 0.23 * q)); _v.set(x, r * Math.cos(a), -r * Math.sin(a) - 0.1); _m.compose(_v, _q, _s); R.setMatrixAt(i, _m); } R.instanceMatrix.needsUpdate = true;
       for (let i = 0; i < NG; i++) { const ph = (t / (2.6 + h(i, 11)) + h(i, 12)) % 1, s = i % 2 ? -1 : 1, x = (h(i, 13) * 2 - 1) * (L - 0.25), y = s * (cal * 0.75 + ph * (0.35 + sm + 0.55)), q = clamp((esce - h(i, 14) * 0.9) / 0.1) * clamp(ph / 0.15) * clamp((1 - ph) / 0.3); _q.identity(); _s.setScalar(Math.max(1e-6, 0.085 * q)); _v.set(x + 0.1 * Math.sin(5 * ph + i), y, 0.08); _m.compose(_v, _q, _s); D.setMatrixAt(i, _m); } D.instanceMatrix.needsUpdate = true; } };
   }
-  return { fase, circolo, vaso };
+  /* corpo «di vetro» comune alle puntate: lon 0-1 presenza, int 0 = busto, 1 = figura intera, o.fase battito, o.forza, o.coste */
+  function corpo(K, T, t, lon, int, o = {}) { const { opacita: q, PARTI } = K; T.aspetto(t, { tor: 0.45 * (1 - int), fuori: 1, lon, fase: o.fase == null ? null : o.fase, forza: o.forza == null ? 1 : o.forza }); T.aria(0, 0, 0.001); PARTI.pelle.visible = lon > 0.01;
+    q('costole', (o.coste == null ? 0.34 : o.coste) * lon); q('colonna', 0.4 * lon); for (const n of T.LOBI) q(n, (o.polmoni == null ? 0.16 : o.polmoni) * lon); q('diaframma', 0.2 * lon); q('trachea', 0.35 * lon); q('laringe', 0.35 * lon); q('arterie', 0.42 * lon); q('vene', 0.34 * lon); q('arterie_polm', 0.3 * lon); q('vene_polm', 0.3 * lon); q('cervello', (o.cervello == null ? 1 : o.cervello) * lon); }
+  return { fase, circolo, vaso, corpo };
 })();
