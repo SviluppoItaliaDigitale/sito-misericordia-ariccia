@@ -29,8 +29,8 @@
   /* ============================================================ schede */
   const SCHEDE = [
     { id: 'cervello', titolo: 'Cervello', sotto: 'ha bisogno di sangue e ossigeno', punto: [0.02, 1.57, 0.10], verso: { dx: 420, dy: 30 }, versoV: { dx: 130, dy: 300 }, inizio: TP(1, 'cervello', 0.05), fine: F(2, -0.02) },
-    { id: 'poco', titolo: 'Meno sangue al cervello', sotto: 'per poco tempo', colore: '#FF9B8F', punto: [0.02, 1.55, 0.10], verso: { dx: 400, dy: 60 }, versoV: { dx: 100, dy: 210 }, inizio: T_RID + 0.4, fine: F(3, -0.03) },
-    { id: 'batte', titolo: 'Il cuore continua a battere', punto: v3(P.cuore), verso: { dx: 400, dy: 40 }, versoV: { dx: 60, dy: 300 }, inizio: T_RID + 1.8, fine: F(3, -0.03) },
+    { id: 'poco', titolo: 'Meno sangue al cervello', sotto: 'per poco tempo', colore: '#FF9B8F', punto: [0.02, 1.55, 0.10], verso: { dx: 400, dy: 60 }, versoV: { dx: 210, dy: 130 }, inizio: T_RID + 0.4, fine: F(3, -0.03) },
+    { id: 'batte', titolo: 'Il cuore continua a battere', punto: v3(P.cuore), verso: { dx: 400, dy: 40 }, versoV: { dx: -130, dy: 260 }, inizio: T_RID + 1.8, fine: F(3, -0.03) },
     { id: 'torna', titolo: 'Il sangue torna al cervello', colore: '#7CFFB2', punto: [0.0, 1.54, 0.16], verso: { dx: -260, dy: -230 }, versoV: { dx: -250, dy: -260 }, inizio: T_REC + 0.3, fine: TP(5, 'episodi', 0.6) - 0.2 }];
   const SCENE = [{ nome: 'Il cervello ha bisogno di sangue', inizio: 0 }, { nome: 'Che cos’è uno svenimento', inizio: F(2, -0.02) }, { nome: 'Quando può accadere', inizio: F(3, -0.02) }, { nome: 'I segnali che lo precedono', inizio: F(4, -0.02) }, { nome: 'Da sdraiati', inizio: T_SDR }, { nome: 'Non risponde, non respira bene', inizio: F(6, -0.03) }, { nome: 'Non risponde, ma respira', inizio: F(7, -0.03) }, { nome: 'Si riprende, ma…', inizio: F(8, -0.03) }, { nome: 'Che cosa non fare', inizio: F(9, -0.03) }];
 
@@ -42,9 +42,9 @@
     T.acc.cer.value = 0.55 * (1 - rid) * (fin(t, 0.6, F(2, 0.1), 0.6, 0.6) + fin(t, T_REC, VO - 0.5, 0.8, 0.4)); PARTI.cervello.material.color.setHex(0xf0b8bd).lerp(new THREE.Color(0x8a93b8), 0.75 * rid);
     CIR.aggiorna(corsa(t), { testa: mix(1, 0.16, rid), braccia: mix(1, 0.75, rid), gambe: 1, pancia: mix(1, 0.85, rid) }, velo, mix(capo > 0.5 ? 0.5 : 0.7, 1.55, int));
     FIGURE.elenco(K, s2, t, { titolo: 'Per esempio', inizio: TP(3, 'esempio', 0.1), fine: F(4, -0.04), voci: [['dopo molto tempo in piedi', TP(3, 'permanenza', 0.35)], ['per una reazione vagale', TP(3, 'reazione', 0.75)]], nota: ['cioè un riflesso del corpo', TP(3, 'vagale', 0.85) + 0.2] });
-    FIGURE.elenco(K, s2, t, { titolo: 'Prima si può avvertire', inizio: F(4, 0.03), fine: T_SDR - 0.35, voci: [['pallore', TP(4, 'pallida', 0.35)], ['nausea', TP(4, 'nausea', 0.5)], ['sudorazione', TP(4, 'sudare', 0.6)], ['vista offuscata', TP(4, 'vedere', 0.75)]] });
-    if (VERT) FIGURE.elenco(K, s2, t, { zona: { y: 950 }, titolo: 'Non tutti gli episodi', colore: '#FF9B8F', inizio: TP(5, 'episodi', 0.6) - 0.2, fine: VO - 0.4, voci: [['sono svenimenti semplici', TP(5, 'svenimenti', 0.8) - 0.3]] });
-    else FIGURE.elenco(K, s2, t, { zona: { x: 665, y: 180 }, titolo: 'Non tutti gli episodi', colore: '#FF9B8F', inizio: TP(5, 'episodi', 0.6) - 0.2, fine: VO - 0.4, voci: [['sono svenimenti semplici', TP(5, 'svenimenti', 0.8) - 0.3]] });
+    FIGURE.elenco(K, s2, t, { titolo: 'Segnali tipici', inizio: F(4, 0.03), fine: T_SDR - 0.35, voci: [['pallore', TP(4, 'pallida', 0.35)], ['nausea', TP(4, 'nausea', 0.5)], ['sudorazione', TP(4, 'sudare', 0.6)], ['vista offuscata', TP(4, 'vedere', 0.75)]] });
+    if (VERT) FIGURE.elenco(K, s2, t, { zona: { y: 950 }, titolo: 'Attenzione', colore: '#FF9B8F', inizio: TP(5, 'episodi', 0.6) - 0.2, fine: VO - 0.4, voci: [['non sempre è uno svenimento', TP(5, 'episodi', 0.6) + 0.2]] });
+    else FIGURE.elenco(K, s2, t, { zona: { x: 665, y: 180 }, titolo: 'Attenzione', colore: '#FF9B8F', inizio: TP(5, 'episodi', 0.6) - 0.2, fine: VO - 0.4, voci: [['non sempre è uno svenimento', TP(5, 'episodi', 0.6) + 0.2]] });
     const Z = VERT ? { y: 850, h: 360 } : { y: 250, h: 480 }, fig = (f, i, e, x, y, k, xv, yv, kv) => FIGURE[f](s2, VERT ? xv : x, VERT ? yv : y, VERT ? kv : k, fin(t, i, e, 0.45, 0.35));
     K.azione(s2, t, { zona: VERT ? { y: 820, h: 400 } : Z, inizio: F(6, 0.06), fine: F(7, -0.04), simbolo: 'tel', titolo: '112 e rianimazione', righe: ['guidati dall’operatore'] }); fig('rianima', F(6, 0.06), F(7, -0.04), 1560, 640, 0.95, 730, 1125, 0.95);
     K.azione(s2, t, { zona: Z, inizio: F(7, 0.02), fine: F(8, -0.04), simbolo: 'tel', titolo: 'Chiama il 112', righe: ['e segui le indicazioni:', 'controlla che continui a respirare'] });
