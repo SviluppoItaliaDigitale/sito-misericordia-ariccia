@@ -24,13 +24,13 @@
   function molecole(t, vis) {
     const f = fv(t), L = LV + 0.3, lv = livello(t), iv = insul(t), vaCell = (u, i, k) => { const c = XC[Math.floor(hash(i * 3.3 + k) * XC.length)], x0 = c + (hash(i * 5.9 + k) - 0.5) * 1.2; return [x0, clamp((u * 2 * L - L - (x0 - 1.5)) / 3.0)]; };
     for (let i = 0; i < NZ; i++) { const u = ((hash(i * 2.1) + f * 0.55 / (2 * L)) % 1 + 1) % 1, x = u * 2 * L - L, r = 0.70 * Math.sqrt(hash(i * 4.7)), a = Math.PI * hash(i * 6.1), esce = clamp((iv * 0.62 - hash(i * 8.7)) / 0.08 + 0.5), [x0, e0] = vaCell(u, i, 1), e = ss(0, 1, e0) * esce, q = clamp((lv - hash(i * 9.9)) / 0.06 + 0.5) * clamp(u / 0.05) * clamp((1 - u) / 0.05);
-      _v.set(mix(x, x0, e), mix(YV + r * Math.cos(a), YC + 0.5 * (hash(i * 7.3) - 0.3), e), mix(-r * Math.sin(a) + 0.05, 0.25, e)); _e.set(1.2 + 0.4 * Math.sin(t + i), t * 0.5 + i, 0.3 * Math.sin(t * 0.8 + i)); _q.setFromEuler(_e); _s.setScalar(0.125); zuc.f(i, q * (1 - ss(0.80, 1, e0) * esce)); _m.compose(_v, _q, _s); zuc.im.setMatrixAt(i, _m); } zuc.f.fine(); zuc.im.instanceMatrix.needsUpdate = true;
+      _v.set(mix(x, x0, e), mix(YV + r * Math.cos(a), YC + 0.5 * (hash(i * 7.3) - 0.3), e), mix(0.28 + 0.10 * Math.sin(a), 0.25, e)); _e.set(1.2 + 0.4 * Math.sin(t + i), t * 0.5 + i, 0.3 * Math.sin(t * 0.8 + i)); _q.setFromEuler(_e); _s.setScalar(0.125); zuc.f(i, q * (1 - ss(0.80, 1, e0) * esce)); _m.compose(_v, _q, _s); zuc.im.setMatrixAt(i, _m); } zuc.f.fine(); zuc.im.instanceMatrix.needsUpdate = true;
     for (let i = 0; i < NI; i++) { const u = ((hash(i * 12.1) + f * 0.55 / (2 * L)) % 1 + 1) % 1, x = u * 2 * L - L, [x0, e0] = vaCell(u, i, 7), e = ss(0, 1, e0) * (i % 3 ? 1 : 0), q = clamp((iv - 0.32 - 0.66 * hash(i * 3.9)) / 0.06) * clamp(u / 0.05) * clamp((1 - u) / 0.05);
-      _v.set(mix(x, x0, e), mix(YV + 0.6 * (hash(i * 5.1) - 0.5), YC + 0.98, e), mix(0.0, 0.2, e)); _q.identity(); _s.setScalar(0.10); ins.f(i, q); _m.compose(_v, _q, _s); ins.im.setMatrixAt(i, _m); } ins.f.fine(); ins.im.instanceMatrix.needsUpdate = true;
+      _v.set(mix(x, x0, e), mix(YV + 0.6 * (hash(i * 5.1) - 0.5), YC + 0.98, e), mix(0.34, 0.2, e)); _q.identity(); _s.setScalar(0.10); ins.f(i, q); _m.compose(_v, _q, _s); ins.im.setMatrixAt(i, _m); } ins.f.fine(); ins.im.instanceMatrix.needsUpdate = true;
     [zuc.m, ins.m].forEach(m => { m.opacity = vis; m.depthWrite = vis > 0.6; }); }
 
   /* ============================================================ telecamera */
-  const cT = VERT ? [0, 0.87, 0.08] : [-0.30, 0.83, 0.08], cM = [PM.x + (VERT ? 0 : 0.0022), PM.y + (VERT ? 0.0008 : 0.0024), PM.z], cA = [VERT ? 0 : -0.02, 1.085, 0.12], M1 = F(1, 0.22), E1 = F(2, -0.05), M2 = T_INS - 0.9, E2 = F(5, -0.05), dM = VERT ? 0.049 : 0.0475;
+  const cT = VERT ? [0, 0.87, 0.08] : [-0.30, 0.83, 0.08], cM = [PM.x + (VERT ? 0 : 0.0022), PM.y + (VERT ? -0.0016 : 0.0024), PM.z], cA = [VERT ? 0 : -0.02, 1.085, 0.12], M1 = F(1, 0.22), E1 = F(2, -0.05), M2 = T_INS - 0.9, E2 = F(5, -0.05), dM = VERT ? 0.049 : 0.0475;
   const CAM = K.riempi([
     { t: 0, c: cT, az: -24, el: 4, d: 4.6, dv: 0.86 },
     { t: M1, c: [0, 1.06, 0.1], az: -12, el: 4, d: 1.6, dv: 0.95 },
@@ -51,7 +51,7 @@
   const mac = (p, o) => Object.assign({ gruppo: macro, punto: v3(p) }, o), XD = XC[XC.length - 1];
   const SCHEDE = [
     mac([VERT ? -0.8 : -1.6, YV - 0.2, 0.1], { id: 'zucchero', titolo: 'Glucosio', sotto: 'nel sangue', verso: { dx: -330, dy: 210 }, versoV: { dx: -60, dy: 170 }, inizio: M1 + 1.2, fine: E1 }),
-    mac([XD + 0.5, YC + 0.2, 0.9], { id: 'cellula', titolo: 'Cellula', sotto: 'lo usa come energia', verso: { dx: 210, dy: -190 }, versoV: { dx: -40, dy: 190 }, inizio: Math.max(M1 + 1.5, TP(1, 'cellule', 0.9) - 0.3), fine: E1 }),
+    mac([XD + 0.5, YC + 0.2, 0.9], { id: 'cellula', titolo: 'Cellula', sotto: 'lo usa come energia', verso: { dx: 210, dy: -190 }, versoV: { dx: 20, dy: 210 }, inizio: Math.max(M1 + 1.5, TP(1, 'cellule', 0.9) - 0.3), fine: E1 }),
     { id: 'stomaco', titolo: 'Stomaco e intestino', sotto: 'digeriscono il pasto', punto: [0.06, 1.10, 0.18], verso: { dx: 430, dy: -90 }, versoV: { dx: 130, dy: -250 }, inizio: T_PASTO + 0.2, fine: F(3, -0.05) },
     { id: 'pancreas', titolo: 'Pancreas', sotto: 'produce l’insulina', punto: [0.035, 1.055, 0.14], verso: { dx: 430, dy: 60 }, versoV: { dx: 150, dy: 270 }, inizio: TP(3, 'insulina', 0.02) + 0.3, fine: M2 + 0.1 },
     mac([0.4, (YV + YC) / 2 + 0.05, 0.2], { id: 'insulina', titolo: 'Insulina', sotto: 'aiuta il glucosio a entrare', colore: '#6fdcff', verso: { dx: 430, dy: 10 }, versoV: { dx: 150, dy: -170 }, inizio: M2 + 1.5, fine: F(4, -0.04) }),
