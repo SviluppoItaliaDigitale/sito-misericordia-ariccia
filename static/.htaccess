@@ -37,9 +37,15 @@
   <FilesMatch "\.(mp4|webm)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
-  # Documenti PDF e indice di ricerca / feed: un giorno.
+  # Documenti PDF e feed: un giorno.
   <FilesMatch "\.(pdf|json|xml)$">
     Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+  # Indici della ricerca: il browser chiede ogni volta se sono cambiati. Con «un giorno» un telefono
+  # cercava nel sito del giorno prima e non trovava i giochi appena aggiunti (1/1/2027).
+  <FilesMatch "^(ricerca|index)\.json$">
+    Header set Cache-Control "no-cache, must-revalidate"
+    Header set Expires "0"
   </FilesMatch>
 
   # Intestazioni di sicurezza: il browser non deve "indovinare" i tipi di
@@ -105,6 +111,10 @@
   ExpiresByType image/svg+xml "access plus 1 month"
   ExpiresByType application/pdf "access plus 1 day"
   ExpiresByType application/json "access plus 1 day"
+  # Indici della ricerca: vedi sopra, niente scadenza.
+  <FilesMatch "^(ricerca|index)\.json$">
+    ExpiresActive Off
+  </FilesMatch>
 </IfModule>
 
 # ---------------------------------------------------------------------------

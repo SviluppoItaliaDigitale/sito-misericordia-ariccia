@@ -17,6 +17,7 @@ const VERSIONE = "{{ $pagine | append $file | jsonify | md5 | truncate 12 "" }}"
 const ESSENZIALI = "essenziali-" + VERSIONE;
 const PAGINE = "pagine-" + VERSIONE;
 const FILE = "file-" + VERSIONE;
+const INDICE = "indice-ricerca"; // una sola copia, resta anche quando cambia VERSIONE
 const PRECARICA = {{ $pagine | append $file | jsonify | safeJS }};
 const MASSIMO = { [PAGINE]: 40, [FILE]: 150 };
 
@@ -26,7 +27,7 @@ self.addEventListener("install", (e) => {
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()
-    .then((k) => Promise.all(k.filter((n) => ![ESSENZIALI, PAGINE, FILE].includes(n)).map((n) => caches.delete(n))))
+    .then((k) => Promise.all(k.filter((n) => ![ESSENZIALI, PAGINE, FILE, INDICE].includes(n)).map((n) => caches.delete(n))))
     .then(() => self.clients.claim()));
 });
 
@@ -36,6 +37,11 @@ async function salva(nome, richiesta, risposta) {
   await cache.put(richiesta, risposta);
   const chiavi = await cache.keys();
   for (let i = 0; i < chiavi.length - MASSIMO[nome]; i++) await cache.delete(chiavi[i]);
+}
+
+async function salvaIndice(risposta) {
+  const c = await caches.open(INDICE), copia = await c.match("/ricerca.json"), h = (x) => x.headers.get("ETag") || x.headers.get("Last-Modified");
+  if (!copia || !h(risposta) || h(copia) !== h(risposta)) await c.put("/ricerca.json", risposta); // solo se è cambiato
 }
 
 self.addEventListener("fetch", (e) => {
@@ -54,12 +60,16 @@ self.addEventListener("fetch", (e) => {
       || Response.redirect(new URL("/offline/", location.origin).href, 302)));
     return;
   }
-  /* Indice della ricerca: prima la rete, senza rete l'ultima copia, così la ricerca funziona anche offline. */
-  if (u.pathname === "/index.json") {
-    e.respondWith(fetch(r).then((risposta) => {
-      if (risposta.ok) e.waitUntil(caches.open(FILE).then((c) => c.put(u.pathname, risposta.clone())));
+  /* Indice della ricerca: sempre dal sito, controllando se è cambiato (mai la copia del browser). Solo senza rete
+     vale l'ultima copia salvata, con un'intestazione che fa scrivere alla pagina «Sei senza rete». */
+  if (u.pathname === "/ricerca.json") {
+    e.respondWith(fetch(new Request(r.url, { cache: "no-cache", credentials: "same-origin" })).then((risposta) => {
+      if (risposta.ok) e.waitUntil(salvaIndice(risposta.clone()));
       return risposta;
-    }).catch(() => caches.match(u.pathname)));
+    }).catch(async () => {
+      const copia = await (await caches.open(INDICE)).match("/ricerca.json");
+      return copia ? new Response(copia.body, { headers: { "Content-Type": "application/json", "X-Senza-Rete": "1", "Last-Modified": copia.headers.get("ETag") || copia.headers.get("Last-Modified") || "" } }) : Response.error();
+    }));
     return;
   }
   if (/\.(css|js|woff2|png|jpe?g|webp|svg|ico|webmanifest)$/i.test(u.pathname)) {
