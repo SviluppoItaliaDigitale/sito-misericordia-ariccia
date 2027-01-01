@@ -16,7 +16,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from anatomia import scarica, leggi_obj, semplifica, unisci, impacchetta   # noqa: E402
 
 # nome del gruppo -> (concetti FMA dell'albero PART-OF, file FJ dell'albero IS-A, frazione di triangoli)
+RESP = {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)}, 'bronchi': True, 'lobi': True,
+        'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs']}
 PUNTATE = {
+    '02': RESP,
     '01': {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)},
            'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs'], 'bronchi': True, 'lobi': True},
 }
@@ -105,6 +108,8 @@ def main():
     if cfg.get('lobi'):
         from polmoni import lobi
         for nome, (v, f) in lobi(d, el).items(): A['gruppi'][nome] = impacchetta(v, f)
+    from corpo_neutro import pelle_neutra
+    A['gruppi']['pelle'] = pelle_neutra(*leggi_obj(os.path.join(d, next(iter(el['FMA7163'])) + '.obj'))[:2])
     for nome, g in A['gruppi'].items():
         A['punti']['lim_' + nome] = [g['lo'], [round(x + y, 4) for x, y in zip(g['lo'], g['sc'])]]
     if cfg.get('bronchi'): A['bronchi'] = percorsi_bronchi(d, el)

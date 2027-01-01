@@ -43,9 +43,9 @@ window.CORPO = function (cfg) {
   const fondo = document.getElementById('fondo'), fctx = fondo.getContext('2d');
   { const g = fctx.createRadialGradient(W * 0.5, VERT ? 820 : 470, 60, W * 0.5, VERT ? 820 : 470, VERT ? 1500 : 1250);
     g.addColorStop(0, '#0B3D7E'); g.addColorStop(0.5, '#082B5E'); g.addColorStop(1, KIT.notte); fctx.fillStyle = g; fctx.fillRect(0, 0, W, H); }
-  const vicino = M3.creaRenderer(document.getElementById('livello-scena'), W, H, { scala: cfg.scala || 0.8 });
+  const vicino = M3.creaRenderer(document.getElementById('livello-scena'), W, H, { scala: +q.get('scala') || cfg.scala || 1.5 });
   const scena = new THREE.Scene(), camera = M3.creaCamera(W, H, { fov: VERT ? 42 : 30, zona: L.zona });
-  scena.add(new THREE.HemisphereLight(0xdfe8ff, 0x1a2a4a, 1.25));
+  scena.add(new THREE.HemisphereLight(0xdfe8ff, 0x46587e, 1.3));
   const luce = new THREE.DirectionalLight(0xffffff, 1.5), luce2 = new THREE.DirectionalLight(0x9fc4ff, 0.55);
   scena.add(luce, luce.target, luce2, luce2.target);
   const dentro = new THREE.Group(); scena.add(dentro);
@@ -100,7 +100,7 @@ window.CORPO = function (cfg) {
     const az = mix(a.az, b.az, u) * Math.PI / 180, el = mix(a.el, b.el, u) * Math.PI / 180;
     const d = d0 * (VERT ? mix(a.dv, b.dv, u) : 1), fov = mix(a.fov, b.fov, u) * (VERT ? 1.4 : 1);
     camera.position.set(_b.x + d * Math.sin(az) * Math.cos(el), _b.y + d * Math.sin(el), _b.z + d * Math.cos(az) * Math.cos(el));
-    camera.up.set(0, 1, 0); camera.lookAt(_b); camera.near = d * 0.02; camera.far = d * 10 + 3; camera.fov = fov;
+    camera.up.set(0, 1, 0); camera.lookAt(_b); camera.near = d * 0.02; camera.far = d * 10 + (d < 0.06 ? 0.02 : 3); camera.fov = fov;
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     luce.position.copy(camera.position).add(_v.set(0.6 * d, 1.2 * d, 0.4 * d)); luce.target.position.copy(_b);
     luce2.position.copy(_b).add(_v.set(-d, -0.3 * d, -0.5 * d)); luce2.target.position.copy(_b); camDist = d;
@@ -117,7 +117,7 @@ window.CORPO = function (cfg) {
   function rett(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
   function pannello(c, x, y, w, h, bordo = KIT.giallo) { rett(c, x, y, w, h, 20); c.fillStyle = 'rgba(0,40,92,.92)'; c.fill(); c.strokeStyle = bordo; c.lineWidth = 3; c.stroke(); }
   const LAY = VERT
-    ? { fascia: { y: 150, h: 102, w: 1010, sx: 52, dx: 200, stemma: 112 }, firma: { x: 56, y: 266, corpo: 30 }, nota: { y: 268 }, azione: { x: 96, y: 880, w: 864, h: 300 } }
+    ? { fascia: { y: 150, h: 102, w: 1010, sx: 52, dx: 200, stemma: 112 }, firma: { x: 56, y: 266, corpo: 30 }, nota: { y: 268 }, azione: { x: 96, y: 880, w: 864, h: 328 } }
     : { fascia: { y: 40, h: 84, w: 940, sx: 46, dx: 170, stemma: 92 }, firma: { x: 48, y: 134, corpo: 28 }, nota: { y: 64 }, azione: { x: 1190, y: 300, w: 640, h: 320 } };
   function testata(c, nomeScena) {
     const Fa = LAY.fascia, libero = Fa.w - Fa.sx - Fa.dx; c.save();
@@ -174,7 +174,8 @@ window.CORPO = function (cfg) {
       IMP.aggiorna(stato, t, { passoHUD: k, notaVisibile: true, hud: SCENE[k].nome });
       IMP.sottotitoli(stato, t, FRASI, { modo: 'parole' });
       for (const s of schede) { const attiva = t > s.inizio - 0.5 && t < s.fine + 0.5, p = attiva ? proietta(typeof s.punto === 'function' ? s.punto(t) : s.punto, s.gruppo) : null;
-        IMP.scheda(stato, t, { id: s.id, titolo: s.titolo, sotto: s.sotto, colore: s.colore, punto: p, verso: VERT && s.versoV ? s.versoV : s.verso, inizio: s.inizio, fine: s.fine, visibile: !!p }); }
+        const fissa = VERT ? s.fissaV : s.fissa, vs = fissa && p ? { dx: fissa[0] - p.x, dy: fissa[1] - p.y } : VERT && s.versoV ? s.versoV : s.verso;
+        IMP.scheda(stato, t, { id: s.id, titolo: s.titolo, sotto: s.sotto, colore: s.colore, punto: p, verso: vs, inizio: s.inizio, fine: s.fine, visibile: !!p }); }
       window.__t = t;
     };
     window.renderFrame = render;

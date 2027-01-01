@@ -6,7 +6,9 @@ Verifica sulle fonti del 1/1/2027; nessun formatore o medico l'ha ancora approva
 Fonti: **[A]** NHLBI (NIH), «What Breathing Does for the Body», <https://www.nhlbi.nih.gov/health/lungs/breathing-benefits>;
 **[B]** NHLBI, «The Respiratory System», <https://www.nhlbi.nih.gov/health/lungs/respiratory-system>;
 **[C]** NHLBI, «How Your Body Controls Breathing», <https://www.nhlbi.nih.gov/health/lungs/body-controls-breathing>;
-**[D]** Linee guida RCP 2025 di Italian Resuscitation Council, cap. 12 «Primo soccorso» (15/4/2026), p. 9, tab. 3.
+**[D]** NHS, «Shortness of breath», <https://www.nhs.uk/symptoms/shortness-of-breath/>, letta il 1/1/2027: la difficoltà
+respiratoria grave è fra i casi da emergenza; stesso consiglio nella scheda «asma» del dossier del sito. (La tab. 3 di IRC 2025,
+cap. 12, p. 9, riguarda la persona incosciente: non va citata qui.)
 
 | # | Che cosa deve essere vero in scena | Fonte | Secondi |
 |---|---|---|---|
@@ -14,7 +16,7 @@ Fonti: **[A]** NHLBI (NIH), «What Breathing Does for the Body», <https://www.n
 | 2 | Inspirando le coste vanno in fuori e in alto e i polmoni si allargano, insieme alla discesa del diaframma. | [A] | 9-13 |
 | 3 | Polmone destro con tre lobi, sinistro con due e un po' più piccolo, con il cuore accanto. Destra e sinistra sono quelle del modello. | [B] | 8-17; 52-77 |
 | 4 | L'aria passa da laringe, trachea, due bronchi e rami sempre più piccoli; non entra nell'esofago né nel cuore. | [B] | 15-23 |
-| 5 | L'aria va verso l'interno **solo** mentre il diaframma scende e verso l'esterno **solo** mentre risale. | [A] | tutto |
+| 5 | L'aria va verso l'interno **solo** mentre il diaframma scende e verso l'esterno **solo** mentre risale; nell'alveolo aperto, espirando non entra ossigeno nuovo e l'anidride carbonica esce. | [A] | tutto |
 | 6 | Alveoli a grappolo in fondo ai bronchioli, con la rete di capillari **all'esterno** delle sacche. | [B] | 24-33 |
 | 7 | I globuli rossi restano **dentro** il capillare. | [B] | 33-49 |
 | 8 | Ossigeno (azzurro) **dall'alveolo al sangue**, poi sui globuli rossi. | [A] | 32-49 |

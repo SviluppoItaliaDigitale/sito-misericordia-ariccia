@@ -16,7 +16,7 @@ titolo = re.search(r"titolo: '((?:[^'\\]|\\.)*)'", scena).group(1).replace("\\'"
 stemma = repo / 'scripts/grafica-brand/modelli-nazionali/loghi/stemma-misericordie.png'
 comune = (qui / 'comune.js').read_text().replace('/*STEMMA*/', 'data:image/png;base64,' + base64.b64encode(stemma.read_bytes()).decode())
 s = (qui / 'pagina.src.html').read_text()
-for k, v in {'TITOLO': titolo, 'COMUNE': comune, 'PUNTATA': scena,
+for k, v in {'TITOLO': titolo, 'COMUNE': comune, 'TORACE': (qui / 'torace.js').read_text(), 'PUNTATA': scena,
              'CORNICE': f"window.ANNO_GRAFICA={anno(os.environ.get('DATA_USCITA', '2027-01-15'))};\n" + (repo / 'scripts/grafica-brand/firma-e-cornice.js').read_text()}.items():
     s = s.replace(f'/*{k}*/', v)
 pathlib.Path(out).write_text(s)
