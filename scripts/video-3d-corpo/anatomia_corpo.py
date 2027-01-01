@@ -50,8 +50,13 @@ RIPARA = dict(SCHELETRO, gruppi=dict(SCHELETRO['gruppi'], fegato=(['FMA7197'], [
 MIDOLLO = dict(SCHELETRO, gruppi=dict(SCHELETRO['gruppi'], reni=(['FMA7204', 'FMA7205'], [], 0.4)))
 # ghiandole (29): ipofisi, ipotalamo, surreni veri; sella e tiroide si disegnano
 ORMONI = dict(ADDOME, gruppi=dict(ADDOME['gruppi'], ipofisi=(['FMA13889'], [], 1), ipotalamo=(['FMA62008'], [], 1), surreni=(['FMA15629', 'FMA15630'], [], 1)))
+# encefalo diviso (30 e seguenti): lobi, parte profonda, cervelletto, tronco e midollo separati; il corpo calloso si disegna
+_L = {'frontale': (72969, 72970), 'parietale': (72973, 72974), 'temporale': (72971, 72972), 'occipitale': (72975, 72976)}
+LOBI_CERV = {f'{n}_{l}': ([f'FMA{k}'], [], 0.45) for n, c in _L.items() for l, k in zip(('dx', 'sx'), c)}
+CERVELLO = dict(RESP, gruppi=dict(RESP['gruppi'], **LOBI_CERV, prof_dx=(['FMA72977'], ['FJ1740', 'FJ1806', 'FJ1807'], 0.35), prof_sx=(['FMA72978'], ['FJ1739', 'FJ1758', 'FJ1759'], 0.35),
+                cervelletto=(['FMA67944'], [], 0.5), tronco=(['FMA79876'], [], 0.6), midollo=(['FMA7647'], [], 0.6)))
 PUNTATE = {
-    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI, '19': UDITO, '20': VISTA, '21': ADDOME, '22': RESP, '23': RESP, '24': RESP, '25': RIPARA, '26': MIDOLLO, '27': ADDOME, '28': RESP, '29': ORMONI,
+    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI, '19': UDITO, '20': VISTA, '21': ADDOME, '22': RESP, '23': RESP, '24': RESP, '25': RIPARA, '26': MIDOLLO, '27': ADDOME, '28': RESP, '29': ORMONI, '30': CERVELLO, '31': CERVELLO,
     '01': {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)},
            'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs'], 'bronchi': True, 'lobi': True},
 }
