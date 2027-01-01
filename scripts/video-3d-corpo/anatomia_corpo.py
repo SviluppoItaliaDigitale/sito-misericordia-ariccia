@@ -45,7 +45,7 @@ UDITO = dict(RESP, gruppi=dict(RESP['gruppi'], orecchie=([], ['FJ2811'], 1)))
 # occhi veri (20): sclera, cornea e iride dei due lati; la sezione si disegna
 VISTA = dict(RESP, gruppi=dict(RESP['gruppi'], sclere=(['FMA58271', 'FMA58272'], [], 0.06), iridi=(['FMA58236', 'FMA58237'], [], 0.3), cornee=(['FMA58239', 'FMA58240'], [], 0.2)))
 PUNTATE = {
-    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI, '19': UDITO, '20': VISTA,
+    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI, '19': UDITO, '20': VISTA, '21': ADDOME,
     '01': {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)},
            'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs'], 'bronchi': True, 'lobi': True},
 }
