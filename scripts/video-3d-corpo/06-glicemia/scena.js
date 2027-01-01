@@ -3,7 +3,7 @@
    alle cellule. Nessun numero di glicemia, nessuna marca. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Pancreas e glicemia: quando lo zucchero scende troppo', frasi: 9, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ titolo: 'Pancreas e glicemia', frasi: 9, coda: 5 }, window.TORACE.cfg));
   const { THREE, clamp, mix, morb, liscia: ss, fin, v3, P, F, TP, TOTAL, VERT, std, hash, dentro, KIT, testo, pannello, PARTI } = K;
   const T_FINE = F(9, 0.72), T_PASTO = TP(2, 'pasto', 0.2) - 0.2, T_INS = F(3, 0.42), T_GIU = TP(4, 'abbassarsi', 0.35) - 0.4;
   const T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15], [F(6), 1.15], [F(6) + 2, 1.5]]);
@@ -30,7 +30,7 @@
     [zuc.m, ins.m].forEach(m => { m.opacity = vis; m.depthWrite = vis > 0.6; }); }
 
   /* ============================================================ telecamera */
-  const cT = VERT ? [0, 0.87, 0.08] : [-0.30, 0.83, 0.08], cM = [PM.x + (VERT ? 0 : 0.0022), PM.y - (VERT ? 0.0016 : 0), PM.z], cA = [VERT ? 0 : -0.02, 1.085, 0.12], M1 = F(1, 0.22), E1 = F(2, -0.05), M2 = T_INS - 0.9, E2 = F(5, -0.05), dM = VERT ? 0.047 : 0.0465;
+  const cT = VERT ? [0, 0.87, 0.08] : [-0.30, 0.83, 0.08], cM = [PM.x + (VERT ? 0 : 0.0022), PM.y + (VERT ? 0.0008 : 0.0024), PM.z], cA = [VERT ? 0 : -0.02, 1.085, 0.12], M1 = F(1, 0.22), E1 = F(2, -0.05), M2 = T_INS - 0.9, E2 = F(5, -0.05), dM = VERT ? 0.049 : 0.0475;
   const CAM = K.riempi([
     { t: 0, c: cT, az: -24, el: 4, d: 4.6, dv: 0.86 },
     { t: M1, c: [0, 1.06, 0.1], az: -12, el: 4, d: 1.6, dv: 0.95 },
@@ -51,15 +51,15 @@
   const mac = (p, o) => Object.assign({ gruppo: macro, punto: v3(p) }, o), XD = XC[XC.length - 1];
   const SCHEDE = [
     mac([VERT ? -0.8 : -1.6, YV - 0.2, 0.1], { id: 'zucchero', titolo: 'Glucosio', sotto: 'nel sangue', verso: { dx: -330, dy: 210 }, versoV: { dx: -60, dy: 170 }, inizio: M1 + 1.2, fine: E1 }),
-    mac([XD + 0.5, YC + 0.2, 0.9], { id: 'cellula', titolo: 'Cellula', sotto: 'lo usa come energia', verso: { dx: 210, dy: -190 }, versoV: { dx: -40, dy: 150 }, inizio: TP(1, 'energia', 0.5), fine: E1 }),
+    mac([XD + 0.5, YC + 0.2, 0.9], { id: 'cellula', titolo: 'Cellula', sotto: 'lo usa come energia', verso: { dx: 210, dy: -190 }, versoV: { dx: -40, dy: 150 }, inizio: Math.max(M1 + 1.5, TP(1, 'cellule', 0.9) - 0.3), fine: E1 }),
     { id: 'stomaco', titolo: 'Stomaco e intestino', sotto: 'digeriscono il pasto', punto: [0.06, 1.10, 0.18], verso: { dx: 430, dy: -90 }, versoV: { dx: 130, dy: -250 }, inizio: T_PASTO + 0.2, fine: F(3, -0.05) },
     { id: 'pancreas', titolo: 'Pancreas', sotto: 'produce l’insulina', punto: [0.035, 1.055, 0.14], verso: { dx: 430, dy: 60 }, versoV: { dx: 150, dy: 270 }, inizio: TP(3, 'insulina', 0.02) + 0.3, fine: M2 + 0.1 },
-    mac([0.4, (YV + YC) / 2 + 0.05, 0.2], { id: 'insulina', titolo: 'Insulina', sotto: 'aiuta il glucosio a entrare', colore: '#6fdcff', verso: { dx: 430, dy: 10 }, versoV: { dx: 170, dy: 10 }, inizio: M2 + 1.5, fine: F(4, -0.04) }),
+    mac([0.4, (YV + YC) / 2 + 0.05, 0.2], { id: 'insulina', titolo: 'Insulina', sotto: 'aiuta il glucosio a entrare', colore: '#6fdcff', verso: { dx: 430, dy: 10 }, versoV: { dx: 150, dy: -170 }, inizio: M2 + 1.5, fine: F(4, -0.04) }),
     { id: 'cervello', titolo: 'Cervello', sotto: 'molto sensibile alla carenza', punto: [0.02, 1.57, 0.10], verso: { dx: 420, dy: 40 }, versoV: { dx: 170, dy: 290 }, inizio: TP(5, 'cervello', 0.05) + 0.2, fine: F(6, -0.05) }];
   const SCENE = [{ nome: 'Il glucosio, fonte di energia', inizio: 0 }, { nome: 'Dopo un pasto', inizio: F(2, -0.03) }, { nome: 'Il lavoro dell’insulina', inizio: F(3, -0.03) }, { nome: 'Quando scende troppo', inizio: F(4, -0.03) }, { nome: 'Il cervello ne risente', inizio: F(5, -0.03) }, { nome: 'Come si riconosce', inizio: F(6, -0.03) }, { nome: 'Se è vigile e deglutisce', inizio: F(7, -0.03) }, { nome: 'Se non è vigile', inizio: F(8, -0.03) }, { nome: 'Mai insulina', inizio: F(9, -0.03) }];
   /* indicatore senza numeri: quanto glucosio c'è nel sangue */
   function indicatore(c, t) { const a = fin(t, M2 + 1.3, E2 + 0.1, 0.5, 0.4); if (a <= 0.001) return; const lv = livello(t), basso = lv < 0.25, col = basso ? '#FF9B8F' : KIT.giallo; c.save(); c.globalAlpha = a;
-    if (VERT) { const x = 110, y = 1080, w = 830; pannello(c, x, y, w, 104, col); testo(c, 'Glucosio nel sangue', x + 28, y + 42, 32, 700, '#FFFFFF'); if (basso) testo(c, 'troppo basso', x + w - 28, y + 42, 32, 800, col, 'right');
+    if (VERT) { const x = 110, y = 1206, w = 830; pannello(c, x, y, w, 104, col); testo(c, 'Glucosio nel sangue', x + 28, y + 42, 32, 700, '#FFFFFF'); if (basso) testo(c, 'troppo basso', x + w - 28, y + 42, 32, 800, col, 'right');
       c.fillStyle = 'rgba(255,255,255,.18)'; K.rett(c, x + 28, y + 62, w - 56, 22, 11); c.fill(); c.fillStyle = col; K.rett(c, x + 28, y + 62, Math.max(24, (w - 56) * lv), 22, 11); c.fill(); }
     else { const x = 1630, y = 200, w = 222, h = 560; pannello(c, x, y, w, h, col); testo(c, 'Glucosio', x + w / 2, y + 46, 31, 700, '#FFFFFF', 'center'); testo(c, 'nel sangue', x + w / 2, y + 84, 31, 700, '#FFFFFF', 'center'); const H = 380, y0 = y + 112; c.fillStyle = 'rgba(255,255,255,.18)'; K.rett(c, x + w / 2 - 24, y0, 48, H, 24); c.fill(); const q = Math.max(48, H * lv); c.fillStyle = col; K.rett(c, x + w / 2 - 24, y0 + H - q, 48, q, 24); c.fill(); if (basso) testo(c, 'troppo basso', x + w / 2, y + h - 24, 29, 800, col, 'center'); } c.restore(); }
 
