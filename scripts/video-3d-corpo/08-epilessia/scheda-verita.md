@@ -16,5 +16,7 @@ lì, pp. 29 e 37-38; **[B]** Linee guida RCP 2025 di Italian Resuscitation Counc
 | 8 | 112: prima crisi, oltre cinque minuti, crisi ripetute, mancata ripresa, ferita o difficoltà a respirare. | [A], [B], [C] |
 | 9 | Alla fine si controlla il respiro. | [A] pp. 37-38 |
 | 10 | Persona rispettata: nessuna scena della crisi, nessun capannello. | [A] p. 38 |
+| 11 | Posizione laterale solo se respira normalmente, non è ancora vigile e non ha avuto un trauma; figura come nella linea guida. | Linee guida RCP 2025 di IRC, cap. 12, pp. 8-10, fig. 3 |
+| 12 | Se non respira normalmente: rianimazione. | Linee guida RCP 2025 di IRC, cap. 12, p. 9 |
 
 Disegnati e coperti dalla nota «SCHEMA · NON IN SCALA»: la rete di neuroni, i segnali, le figure.

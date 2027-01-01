@@ -21,5 +21,6 @@ Diseases», <https://medlineplus.gov/bonemarrowdiseases.html>.
 | 9 | Azioni: 112, protezione dal sangue, compressione diretta; la medicazione non si solleva per guardare. | [B] p. 15, [C], [D], [E] |
 | 10 | «Nel posto sbagliato»: un coagulo **può** chiudere un vaso (infarto, ictus, embolia). | ISSalute, «Trombosi venosa profonda» |
 | 11 | Nessuna scena cruenta, nessuna persona ferita, nessun oggetto estratto dalla ferita. | regola della collana |
+| 12 | La medicazione resta premuta: scheda «Mantieni la pressione, senza sollevare la medicazione per guardare». | [B] p. 15, [D] |
 
 Disegnati e coperti dalla nota «SCHEMA · NON IN SCALA»: il vaso ingrandito, le cellule, la ferita, la garza.

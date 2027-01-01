@@ -15,5 +15,7 @@ lette per la verifica della voce (documento «Verifica clinica 1-22», voce 04);
 | 6 | Cinque segnali, con la scritta che **da soli non bastano per una diagnosi**. | [B] |
 | 7 | Azioni: 112, non lasciare sola la persona; pressione **diretta sulla ferita** se l'emorragia è importante. | [A] p. 15, [C] |
 | 8 | Nessun valore di pressione o battito come soglia; nessuna persona ferita, niente da bere o da mangiare. | [A], [B] |
+| 9 | Persona **sdraiata sulla schiena**, al caldo; gambe non sollevate nella figura. | Linee guida RCP 2025 di IRC, cap. 12, p. 24 (posizione supina) e p. 19 (coperte) |
+| 10 | Se respira male o ha dolore al petto resta nella posizione in cui sta meglio: la scheda non mostra una figura sdraiata. | cautela da confermare dal revisore; stessa indicazione del dossier del sito |
 
 Disegnati e coperti dalla nota «SCHEMA · NON IN SCALA»: le particelle del sangue, i vasi ingranditi, il liquido che esce.

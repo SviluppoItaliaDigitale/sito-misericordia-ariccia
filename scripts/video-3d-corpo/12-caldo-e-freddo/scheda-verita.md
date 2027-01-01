@@ -14,5 +14,7 @@ Resuscitation Council, cap. 12 (15/4/2026), p. 19; **[B]** registro dei dati del
 | 6 | Freddo intenso: via da vento e umidità, isolare dal suolo, coperte e vestiti asciutti, 112 se si sospetta ipotermia. | [A], verifica 12 |
 | 7 | Niente cibo o bevande a chi non è vigile. | verifica 12 |
 | 8 | Nessun numero di temperatura, nessuna termocamera, niente alcol o massaggi. | verifica 12 |
+| 9 | Le quattro azioni del raffreddamento compaiono quando la voce le dice: ombra, via i vestiti in eccesso, acqua fresca sulla pelle, aria. | [B], Linee guida RCP 2025 di IRC, cap. 12, pp. 19-20 |
+| 10 | Chi è in ipotermia si muove con delicatezza. | verifica 12 |
 
 Disegnati e coperti dalla nota «SCHEMA · NON IN SCALA»: blocco di pelle, vasi, ghiandole, sudore, brividi.

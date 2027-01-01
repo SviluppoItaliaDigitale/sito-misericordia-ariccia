@@ -14,5 +14,7 @@ soccorso», pp. 7, 14 e 15.
 | 6 | Mai ghiaccio, mai rompere le vesciche, mai staccare i vestiti attaccati. | [D] p. 14, verifica 13 |
 | 7 | 112 per ustioni gravi o nel dubbio. | verifica 13 [E] |
 | 8 | Nessuna ferita realistica, nessuna mano o persona riconoscibile. | vincoli |
+| 9 | Si raffredda **solo la parte ustionata**: nelle ustioni estese e nei bambini piccoli c'è il rischio di ipotermia. | [D] p. 15 |
+| 10 | Dopo il raffreddamento, garza o medicazione **sterile asciutta**, senza stringere; niente creme. | [D] pp. 7 e 15, verifica 13 |
 
 Disegnati e coperti dalla nota «SCHEMA · NON IN SCALA»: blocco di pelle, vasi, nervi, ghiandole, chiazza dell'ustione, corpuscoli.

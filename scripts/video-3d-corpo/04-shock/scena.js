@@ -38,7 +38,6 @@
   const mac = (x, y, o) => Object.assign({ gruppo: macro, punto: v3([x, y, 0]) }, o), su = VERT ? { dx: 0, dy: -10 } : null;
   const SCHEDE = [
     { id: 'cuore', titolo: 'Il cuore', sotto: 'spinge il sangue', punto: CU, verso: { dx: 370, dy: -40 }, versoV: { dx: 200, dy: 250 }, inizio: TP(1, 'spinge', 0.08) + 0.1, fine: F(1, 0.60) },
-    { id: 'arti', titolo: 'I vasi', sotto: 'lo portano a ogni organo', punto: K.A.percorsi[5].punti[190], verso: { dx: 370, dy: 30 }, versoV: { dx: 170, dy: 120 }, inizio: F(1, 0.90), fine: T_CALO - 0.2 },
     { id: 'poco', titolo: 'Arriva meno sangue', sotto: 'quindi meno ossigeno ai tessuti', colore: '#FF9B8F', punto: K.A.percorsi[5].punti[190], verso: { dx: 370, dy: 30 }, versoV: { dx: 130, dy: 120 }, inizio: T_CALO + 0.5, fine: F(3, -0.03) },
     mac(VERT ? -0.75 : -DX, VERT ? DY : -1.0, { id: 'c1', titolo: 'Meno sangue nei vasi', sotto: 'per esempio un’emorragia', colore: '#FF9B8F', verso: { dx: 0, dy: 165 }, versoV: { dx: 330, dy: 0 }, inizio: T_C1, fine: E1 }),
     mac(VERT ? -0.75 : 0, VERT ? 0 : -1.42, { id: 'c2', titolo: 'Vasi troppo dilatati', sotto: 'grave reazione allergica', colore: '#FF9B8F', verso: { dx: 0, dy: 140 }, versoV: { dx: 330, dy: 0 }, inizio: T_C2, fine: E1 }),

@@ -13,5 +13,6 @@ Le fonti, con indirizzi e date, sono nel documento «Verifica clinica 1-22», vo
 | 6 | Confusione, svenimento, debolezza marcata: attenzione urgente | voce | |
 | 7 | Il bicchiere compare solo barrato, accanto a «chi non è pienamente vigile» | [F], p. 13 | |
 | 8 | Nessuna quantità di acqua o di sale, nessuna ricetta, nessuna scala di colori dell'urina | scelta editoriale | |
+| 9 | Con confusione, svenimento o debolezza marcata la voce dice di chiamare il 112. | cautela chiesta nella revisione del 1/1/2027; da confermare dal revisore | |
 
 Semplificazioni dichiarate: le barre «Entra» ed «Esce» non hanno numeri; palline e cellule non sono in scala.

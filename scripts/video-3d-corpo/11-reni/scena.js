@@ -3,7 +3,7 @@
    L'urina non torna mai indietro. Nessuna quantità d'acqua a schermo. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Reni: i filtri intelligenti del nostro corpo', frasi: 8, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ titolo: 'Reni: i filtri intelligenti del nostro corpo', frasi: 8, coda: 5, firmaFondo: true }, window.TORACE.cfg));
   const { THREE, A, clamp, mix, morb, liscia: ss, fin, v3, P, F, TP, TOTAL, VERT, std, hash, dentro, KIT, PARTI } = K;
   const T_FINE = F(8, 0.60), T_ART = TP(2, 'arterie', 0.15) - 0.2, T_NEF = TP(2, 'innumerevoli', 0.5) - 0.3, T_FIL = TP(3, 'filtra', 0.2) - 0.3, T_TUB = TP(3, 'tubulo', 0.5) - 0.3, T_REC = TP(3, 'recuperate', 0.85) - 1.2, T_URI = TP(4, 'ureteri', 0.55) - 0.2, T_VES = TP(4, 'vescica', 0.85) - 0.4;
   const T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]), acR = { value: 0 }, acU = { value: 0 };
@@ -40,7 +40,7 @@
   const mG = std(0xFCEB0C, { emissive: 0xa08e00, depthTest: false }), gut = FLUSSI.tanti(K, dentro, sfe, mG, 36, 8);
 
   /* ============================================================ telecamera: i reni stanno dietro, quindi si parte da dietro */
-  const cR = [VERT ? 0 : 0.10, 1.03, 0.085], cM = [RSX.x, RSX.y + 0.45 * UB, RSX.z], M1 = T_NEF, E1 = F(4, 0.10), dM = VERT ? 0.0400 : 0.0395, cU = [VERT ? 0 : -0.10, 0.93, 0.09];
+  const cR = [VERT ? 0 : 0.10, 1.03, 0.085], cM = [RSX.x, RSX.y + 0.45 * UB, RSX.z], M1 = T_NEF, E1 = TP(4, 'urina', 0.35) - 0.1, dM = VERT ? 0.0400 : 0.0395, cU = [VERT ? 0 : -0.10, 0.93, 0.09];
   const CAM = K.riempi([
     { t: 0, c: [VERT ? 0 : 0.16, 1.08, 0.08], az: 150, el: 5, d: 1.9, dv: 1.0 },
     { t: F(1, 0.85), c: cR, az: 186, el: 4, d: 0.95, dv: 1.05 },
@@ -62,9 +62,9 @@
     { id: 'reni', titolo: 'Reni', sotto: 'dietro, ai lati della colonna', punto: [-0.055, 1.03, 0.062], verso: { dx: 420, dy: -110 }, versoV: { dx: 130, dy: -250 }, inizio: TP(1, 'reni', 0.85) - 0.3, fine: T_ART - 0.1 },
     { id: 'arteria', titolo: 'Arteria renale', sotto: 'porta il sangue al rene', punto: [0.030, 1.044, 0.084], verso: { dx: -420, dy: -100 }, versoV: { dx: -60, dy: -270 }, inizio: T_ART + 0.2, fine: M1 - 0.1 },
     mac([G0.x - 0.15, G0.y - 0.3, RG], { id: 'glomerulo', titolo: 'Glomerulo', sotto: 'filtra il liquido del sangue', verso: { dx: 30, dy: 270 }, versoV: { dx: -60, dy: 230 }, inizio: TP(3, 'glomerulo', 0.12), fine: E1 }),
-    mac(TUB.getPointAt(VERT ? 0.24 : 0.50), { id: 'tubulo', titolo: 'Tubulo', sotto: 'acqua e sostanze utili tornano', verso: { dx: -330, dy: 90 }, versoV: { dx: -30, dy: 430 }, inizio: T_TUB, fine: E1 }),
+    mac(TUB.getPointAt(VERT ? 0.24 : 0.50), { id: 'tubulo', titolo: 'Tubulo', sotto: 'acqua e sostanze utili tornano', verso: { dx: -330, dy: 90 }, versoV: { dx: -30, dy: 430 }, inizio: T_TUB, fine: VERT ? TP(4, 'scarti', 0.02) - 0.5 : E1 }),
     mac(SEGUE.getPointAt(0.62), { id: 'torna', titolo: 'Nel sangue', sotto: 'acqua e sostanze utili', colore: '#7CFFB2', verso: { dx: 380, dy: -80 }, versoV: { dx: 90, dy: 170 }, inizio: T_REC, fine: E1 }),
-    mac(TUB.getPointAt(0.95), { id: 'urina', titolo: 'Urina', sotto: 'scarti e acqua in eccesso', verso: { dx: 290, dy: 10 }, versoV: { dx: 90, dy: 130 }, inizio: TP(4, 'scarti', 0.02), fine: E1 }),
+    mac(TUB.getPointAt(VERT ? 0.90 : 0.88), { id: 'urina', titolo: 'Urina', verso: { dx: -210, dy: 20 }, versoV: { dx: -190, dy: 10 }, inizio: TP(4, 'scarti', 0.02), fine: E1 }),
     { id: 'ureteri', titolo: 'Ureteri', punto: [0.030, 0.93, 0.10], verso: { dx: 400, dy: -60 }, versoV: { dx: 190, dy: -130 }, inizio: Math.max(T_URI, E1 + 1.0), fine: F(5, -0.04) },
     { id: 'vescica', titolo: 'Vescica', sotto: 'raccoglie l’urina', punto: [0.012, 0.815, 0.125], verso: { dx: 400, dy: 10 }, versoV: { dx: 190, dy: 130 }, inizio: Math.max(T_VES, E1 + 1.6), fine: F(5, -0.04) }];
   const SCENE = [{ nome: 'Due organi instancabili', inizio: 0 }, { nome: 'Il sangue arriva ai reni', inizio: F(2, -0.03) }, { nome: 'Dentro il nefrone', inizio: M1 + 0.9 }, { nome: 'Dal filtro all’urina', inizio: F(4, -0.03) }, { nome: 'Non solo urina', inizio: F(5, -0.03) }, { nome: 'Più di un colino', inizio: F(6, -0.03) }, { nome: 'Bere secondo le esigenze', inizio: F(7, -0.03) }, { nome: 'Prendersene cura', inizio: F(8, -0.03) }];

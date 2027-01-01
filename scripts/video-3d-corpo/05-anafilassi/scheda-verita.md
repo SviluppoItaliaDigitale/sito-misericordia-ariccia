@@ -16,5 +16,6 @@ Fonti: **[A]** Linee guida RCP 2025 di Italian Resuscitation Council, cap. 12 (1
 | 7 | Autoiniettore **della persona**, sul **lato esterno della coscia**; nessuna marca, colore o dose. | [A] p. 11 |
 | 8 | Persona **sdraiata**, non si alza e non cammina; se respira male, seduta con le gambe distese. | [A] p. 27 |
 | 9 | Dopo l'adrenalina battito, respiro e flusso migliorano, ma non tornano normali di colpo. | [A] p. 11 |
+| 10 | Seconda dose di adrenalina solo se i sintomi persistono **dopo 5 minuti** e se è stata prescritta. | [A] pp. 11 e 27 |
 
 Disegnati e coperti dalla nota «SCHEMA · NON IN SCALA»: cellula, granuli, vaso, liquido, bronco, figure.
