@@ -49,7 +49,7 @@ RIPARA = dict(SCHELETRO, gruppi=dict(SCHELETRO['gruppi'], fegato=(['FMA7197'], [
 # midollo osseo e reni (26)
 MIDOLLO = dict(SCHELETRO, gruppi=dict(SCHELETRO['gruppi'], reni=(['FMA7204', 'FMA7205'], [], 0.4)))
 PUNTATE = {
-    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI, '19': UDITO, '20': VISTA, '21': ADDOME, '22': RESP, '23': RESP, '24': RESP, '25': RIPARA, '26': MIDOLLO,
+    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI, '19': UDITO, '20': VISTA, '21': ADDOME, '22': RESP, '23': RESP, '24': RESP, '25': RIPARA, '26': MIDOLLO, '27': ADDOME,
     '01': {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)},
            'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs'], 'bronchi': True, 'lobi': True},
 }

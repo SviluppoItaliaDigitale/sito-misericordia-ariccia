@@ -39,7 +39,7 @@
     { id: 'arteria', titolo: 'Arteria epatica', sotto: 'porta ossigeno', colore: '#FF9B8F', punto: [-0.006, 1.090, 0.128], verso: { dx: 400, dy: -130 }, versoV: { dx: 130, dy: -330 }, inizio: TP(2, 'sostanze', 0.7), fine: F(2, 0.99) },
     { id: 'trasforma', titolo: 'Trasforma', punto: [0.030, 1.130, 0.180], verso: { dx: 330, dy: -90 }, versoV: { dx: 130, dy: -270 }, inizio: T_TRA, fine: F(3, 0.99) },
     { id: 'immagazzina', titolo: 'Immagazzina', punto: [-0.060, 1.110, 0.180], verso: { dx: -300, dy: 70 }, versoV: { dx: -60, dy: 330 }, inizio: T_IMM, fine: F(3, 0.99) },
-    { id: 'restituisce', titolo: 'Restituisce', sotto: 'verso il sangue', colore: '#9fb4ff', punto: [-0.016, 1.190, 0.095], verso: { dx: 330, dy: -60 }, versoV: { dx: 120, dy: -140 }, inizio: T_RES, fine: F(3, 0.99) },
+    { id: 'restituisce', titolo: 'Restituisce', sotto: 'verso il sangue', colore: '#9fb4ff', punto: [-0.016, VERT ? 1.176 : 1.190, 0.095], verso: { dx: 330, dy: -60 }, versoV: { dx: -250, dy: -70 }, inizio: T_RES, fine: F(3, 0.99) },
     { id: 'bile', titolo: 'Bile', sotto: 'aiuta a digerire i grassi', colore: '#7CFFB2', punto: [-0.027, 1.060, 0.118], verso: { dx: -400, dy: 90 }, versoV: { dx: -90, dy: 330 }, inizio: TP(4, 'bile', 0.1) - 0.2, fine: F(4, 0.99) },
     { id: 'proteine', titolo: 'Proteine del sangue', sotto: 'anche per la coagulazione', punto: [-0.018, 1.158, 0.095], verso: { dx: 380, dy: -40 }, versoV: { dx: 210, dy: 215 }, inizio: T_PRO + 0.5, fine: F(4, 0.99) },
     { id: 'sostanze', titolo: 'Sostanze da eliminare', sotto: 'le trasforma', colore: '#6fdcff', punto: [-0.020, 1.115, 0.185], verso: { dx: 390, dy: -120 }, versoV: { dx: 130, dy: -330 }, inizio: TP(5, 'sostanze', 0.45) - 0.3, fine: F(5, 0.99) },
