@@ -1,14 +1,15 @@
 /* Misericordia di Ariccia — Ricerca nel sito (client-side).
    Cerca nel testo intero di tutte le pagine: /ricerca.json lo scrive scripts/indice_ricerca.py
    leggendo il sito già costruito, giochi, kit e dossier compresi. Nessuna dipendenza esterna.
-   L'indice si chiede sempre al sito (1/1/2027: un telefono cercava nella copia del giorno prima).
+   A ogni apertura e a ogni nuova ricerca si controlla sul sito se l'indice è cambiato, anche nella stessa scheda
+   (1/1/2027: un telefono cercava nella copia del giorno prima); se il controllo non riesce lo si dice, niente risultati vecchi.
    Senza rete vale l'ultima copia salvata da sw.js, e la pagina lo dice. Le parole cercate non si salvano. */
 (function () {
   "use strict";
 
   var indice = null;      // array di pagine, pronte per la ricerca
-  var caricamento = null; // promise di fetch
-  var presoAlle = 0;      // quando è stato letto l'indice
+  var impronta = "";      // data e peso dell'indice letto: se il sito risponde con gli stessi, non si rilegge
+  var inCorso = false, ancora = false; // un controllo alla volta; se intanto si scrive, se ne fa un altro alla fine
   var senzaRete = false;  // l'indice viene dalla copia salvata
   var quanti = 0;         // risultati mostrati
   var URL_INDICE = document.currentScript && document.currentScript.dataset.indice
@@ -21,21 +22,21 @@
   var T = EN ? {
     titolo: "Search the site", segnaposto: "Search the site…", chiudi: "Close search",
     suggerimento: "Tip: try “transport”, “volunteer”, “5x1000”, “civil service”.",
-    vuoto: "Type a word to search the site’s pages.", caricamento: "Loading…",
+    vuoto: "Type a word to search the site’s pages.", caricamento: "Searching…",
     nessuno: function (q) { return "No results for “" + q + "”. Try another word."; },
     trovati: function (n) { return n === 1 ? "1 page found" : n + " pages found"; },
     vicini: "No page has all these words. These have some of them:", altri: "Show more results",
     offline: "You are offline: searching the last saved copy of the site.",
-    guasto: "The search did not load. Check your connection.", riprova: "Try again"
+    guasto: "The search is not responding. Check your connection.", riprova: "Try again"
   } : {
     titolo: "Cerca nel sito", segnaposto: "Cerca nel sito…", chiudi: "Chiudi la ricerca",
     suggerimento: "Suggerimento: prova con “trasporto”, “volontario”, “5x1000”, “servizio civile”.",
-    vuoto: "Scrivi una parola per cercare tra le pagine del sito.", caricamento: "Caricamento…",
+    vuoto: "Scrivi una parola per cercare tra le pagine del sito.", caricamento: "Cerco nel sito…",
     nessuno: function (q) { return "Nessun risultato per «" + q + "». Prova con un'altra parola."; },
     trovati: function (n) { return n === 1 ? "1 pagina trovata" : n + " pagine trovate"; },
     vicini: "Nessuna pagina ha tutte queste parole. Queste ne hanno alcune:", altri: "Mostra altri risultati",
     offline: "Sei senza rete: cerco nell'ultima copia salvata del sito.",
-    guasto: "La ricerca non si è caricata. Controlla la connessione.", riprova: "Riprova"
+    guasto: "La ricerca non risponde. Controlla la connessione.", riprova: "Riprova"
   };
 
   /* Overlay */
@@ -124,29 +125,19 @@
   function chiedi(tentativo) {
     return fetch(URL_INDICE, { credentials: "same-origin", cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("indice " + r.status);
-      senzaRete = r.headers.get("X-Senza-Rete") === "1";
-      return r.json();
-    }).then(function (dati) {
-      if (!Array.isArray(dati) || !dati.length) throw new Error("indice vuoto");
-      return dati;
+      var copia = r.headers.get("X-Senza-Rete") === "1", h = r.headers.get("ETag") || r.headers.get("Last-Modified") || "";
+      if (indice && h && h === impronta) { senzaRete = copia; return; } // non è cambiato
+      return r.json().then(function (dati) {
+        if (!Array.isArray(dati) || !dati.length) throw new Error("indice vuoto");
+        indice = dati.map(function (v) { return { t: v.t || v.u, u: v.u, s: v.s, d: v.d || "", e: v.e, x: v.x, tn: piano(v.t), xn: piano(v.x) }; });
+        impronta = h; senzaRete = copia;
+      });
     }).catch(function (e) {
       /* il server a volte rifiuta una richiesta: si riprova due volte prima di dire che non va */
       if (tentativo >= 2) throw e;
       return new Promise(function (ok) { setTimeout(ok, 700 * (tentativo + 1)); }).then(function () { return chiedi(tentativo + 1); });
     });
   }
-  function caricaIndice() {
-    /* pagina aperta da molto, o copia senza rete: si rilegge */
-    if (indice && !senzaRete && Date.now() - presoAlle < 600000) return Promise.resolve(indice);
-    if (caricamento) return caricamento;
-    caricamento = chiedi(0).then(function (dati) {
-      indice = dati.map(function (v) { return { t: v.t || v.u, u: v.u, s: v.s, d: v.d || "", e: v.e, x: v.x, tn: piano(v.t), xn: piano(v.x) }; });
-      presoAlle = Date.now(); caricamento = null;
-      return indice;
-    }, function (e) { caricamento = null; if (!indice) throw e; return indice; });
-    return caricamento;
-  }
-
   function punti(v, t) {
     var n = 0, piene = 0, forme = 0, m;
     if (v.tn.indexOf(t.esatta) > -1) n += 30;
@@ -221,24 +212,21 @@
     b.addEventListener("click", function () { input.focus(); aggiorna(); });
     risultati.appendChild(b);
   }
-  function aggiorna() {
-    if (!indice) mostraVuoto(input.value.trim() ? T.caricamento : T.vuoto);
-    return caricaIndice().then(function () {
-      if (input.value.trim()) cerca(input.value); else mostraVuoto(T.vuoto);
-      ritenta();
-    }, guasto);
+  /* Controlla l'indice sul sito e poi mostra i risultati di ciò che è scritto in quel momento */
+  function aggiorna(zitto) {
+    if (zitto === true) { /* riprova da sola: la scritta non cambia */ } else if (!input.value.trim()) mostraVuoto(T.vuoto); else if (!indice) mostraVuoto(T.caricamento); else stato(T.caricamento);
+    if (inCorso) { ancora = true; return; }
+    inCorso = true; clearTimeout(attesa);
+    chiedi(0).then(mostra, guasto).then(function () {
+      inCorso = false;
+      if (ancora) { ancora = false; aggiorna(); return; }
+      /* Con la copia salvata si riprova ogni tre secondi finché la finestra è aperta: appena torna la rete
+         i risultati diventano quelli del sito, senza toccare nulla. */
+      if (senzaRete && overlay.classList.contains("aperto")) attesa = setTimeout(function () { aggiorna(true); }, 3000);
+    });
   }
-  /* Con la copia salvata si riprova ogni tre secondi finché la finestra è aperta: appena torna la rete
-     i risultati diventano quelli del sito, senza toccare nulla. */
+  function mostra() { if (input.value.trim()) cerca(input.value, risultati.dataset.q === input.value ? quanti : 0); else mostraVuoto(T.vuoto); risultati.dataset.q = input.value; }
   var attesa;
-  function ritenta() {
-    clearTimeout(attesa);
-    if (!senzaRete) return;
-    attesa = setTimeout(function () {
-      if (!overlay.classList.contains("aperto")) return;
-      caricaIndice().then(function () { if (senzaRete) ritenta(); else if (input.value.trim()) cerca(input.value); else stato(""); }, ritenta);
-    }, 3000);
-  }
 
   function apri() {
     if (overlay.classList.contains("aperto")) { input.focus(); return; }
@@ -286,7 +274,7 @@
     var timer;
     input.addEventListener("input", function () {
       clearTimeout(timer);
-      timer = setTimeout(function () { if (indice) cerca(input.value); else aggiorna(); }, 120);
+      timer = setTimeout(aggiorna, 200);
     });
 
     /* frecce su/giù + invio per navigare i risultati */
@@ -321,7 +309,7 @@
     });
 
     /* torna la rete con la ricerca aperta sulla copia salvata: si passa a quella vera */
-    window.addEventListener("online", function () { if (senzaRete && overlay.classList.contains("aperto")) caricaIndice().then(function () { if (!senzaRete && input.value.trim()) cerca(input.value); }, ritenta); });
+window.addEventListener("online", function () { if (senzaRete && overlay.classList.contains("aperto")) aggiorna(); });
 
     /* collega tutti i pulsanti "Cerca" della pagina */
     document.querySelectorAll("[data-cerca-apri]").forEach(function (b) {

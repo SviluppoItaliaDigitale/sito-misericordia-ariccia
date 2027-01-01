@@ -39,7 +39,10 @@ async function salva(nome, richiesta, risposta) {
   for (let i = 0; i < chiavi.length - MASSIMO[nome]; i++) await cache.delete(chiavi[i]);
 }
 
-async function salvaIndice(risposta) { await (await caches.open(INDICE)).put("/ricerca.json", risposta); }
+async function salvaIndice(risposta) {
+  const c = await caches.open(INDICE), copia = await c.match("/ricerca.json"), h = (x) => x.headers.get("ETag") || x.headers.get("Last-Modified");
+  if (!copia || !h(risposta) || h(copia) !== h(risposta)) await c.put("/ricerca.json", risposta); // solo se è cambiato
+}
 
 self.addEventListener("fetch", (e) => {
   const r = e.request;
@@ -65,7 +68,7 @@ self.addEventListener("fetch", (e) => {
       return risposta;
     }).catch(async () => {
       const copia = await (await caches.open(INDICE)).match("/ricerca.json");
-      return copia ? new Response(copia.body, { headers: { "Content-Type": "application/json", "X-Senza-Rete": "1" } }) : Response.error();
+      return copia ? new Response(copia.body, { headers: { "Content-Type": "application/json", "X-Senza-Rete": "1", "Last-Modified": copia.headers.get("ETag") || copia.headers.get("Last-Modified") || "" } }) : Response.error();
     }));
     return;
   }
