@@ -22,7 +22,7 @@
   const RAMO = T.RAMI.find(r => r.nome === 'FMA68220') || T.RAMI[0], PB = RAMO.punti[Math.round(RAMO.punti.length * 0.62)].clone(), mb = new THREE.Group(); dentro.add(mb); mb.position.copy(PB); mb.scale.setScalar(0.0036); mb.rotation.y = -16 * Math.PI / 180; const BR = BRONCO.crea(K, mb);
 
   /* ============================================================ telecamera */
-  const cT = VERT ? [0, 0.87, 0.08] : [-0.30, 0.83, 0.08], cM = PM.toArray(), cB = [PB.x, PB.y + (VERT ? 0 : 0.0008), PB.z], M1 = F(3, 0.02), E1 = F(4, -0.04), M2 = T_GON - 0.9, E2 = F(5, -0.05), dM = VERT ? 0.047 : 0.0455;
+  const cT = VERT ? [0, 0.87, 0.08] : [-0.30, 0.83, 0.08], cM = [PM.x, PM.y - (VERT ? 0.0026 : 0.0006), PM.z], cB = [PB.x, PB.y + (VERT ? 0 : 0.0008), PB.z], M1 = F(3, 0.02), E1 = F(4, -0.04), M2 = T_GON - 0.9, E2 = F(5, -0.05), dM = VERT ? 0.047 : 0.0455;
   const CAM = K.riempi([
     { t: 0, c: [0, VERT ? 1.02 : 1.14, 0.06], az: -26, el: 5, d: 3.0, dv: 0.95 },
     { t: F(2, 0.05), c: cT, az: -6, el: 4, d: 4.5, dv: 0.86 },
@@ -35,8 +35,8 @@
     { t: E2, az: -8, el: 4, d: VERT ? 0.0205 : 0.0230, facilita: 'lineare' },
     { t: F(5, 0.14), c: VERT ? [0, 1.14, 0.06] : [0.34, 1.27, 0.06], az: 14, el: 3, d: 2.5, dv: 1.0 },
     { t: F(7, -0.04), az: -14, el: 3, d: 2.4, facilita: 'lineare' },
-    { t: F(7, 0.14), c: VERT ? [0, 0.50, 0.06] : [0.34, 0.80, 0.06], az: 28, el: 3, d: 2.9, dv: 1.0 },
-    { t: F(9, -0.05), az: 20, el: 3, d: 2.8, facilita: 'lineare' },
+    { t: F(7, 0.14), c: VERT ? [0, 0.62, 0.06] : [0.40, 0.92, 0.06], az: 28, el: 3, d: VERT ? 5.7 : 3.5, dv: 1.0 },
+    { t: F(9, -0.05), az: 20, el: 3, d: VERT ? 5.6 : 3.4, facilita: 'lineare' },
     { t: F(9, 0.20), c: VERT ? [0, 1.14, 0.06] : [0.34, 1.27, 0.06], az: 8, el: 3, d: 2.5 },
     { t: F(11, -0.03), az: -16, el: 3, d: 2.4, facilita: 'lineare' },
     { t: F(11, 0.16), c: cT, az: -6, el: 4, d: 4.5, dv: 0.86 },
@@ -50,7 +50,7 @@
     mac([cel.position.x + 0.55, cel.position.y + 0.75, 0.6], { id: 'cellula', titolo: 'Cellula di difesa', sotto: 'libera mediatori', verso: { dx: 480, dy: 10 }, versoV: { dx: 260, dy: -60 }, inizio: M1 + 1.0, fine: E1 }),
     mac([cel.position.x + 0.9, cel.position.y - 1.25, 0.2], { id: 'istamina', titolo: 'Istamina', verso: { dx: 430, dy: 30 }, versoV: { dx: 260, dy: 20 }, inizio: TP(3, 'istamina', 0.3) + 0.3, fine: E1 }),
     mac(t => v3([VERT ? 0.6 : 1.9, V.g.position.y - mix(1, 1.38, ss(T_DIL, T_DIL + 1.5, t)) + 0.35, -0.1]), { id: 'vaso', titolo: 'Il vaso si dilata', sotto: 'e il liquido esce nei tessuti', colore: '#FF9B8F', verso: { dx: 330, dy: -160 }, versoV: { dx: 120, dy: -190 }, inizio: T_DIL + 0.5, fine: E1 }),
-    { id: 'press', titolo: 'La pressione può abbassarsi', colore: '#FF9B8F', punto: [0.02, 1.02, 0.15], verso: { dx: 400, dy: 20 }, versoV: { dx: 40, dy: 330 }, inizio: T_PRE - 0.75, fine: M2 },
+    { id: 'press', titolo: 'La pressione può abbassarsi', colore: '#FF9B8F', punto: [0.02, 1.02, 0.15], verso: { dx: 400, dy: 20 }, versoV: { dx: 40, dy: 330 }, inizio: T_PRE + 0.15, fine: M2 + 0.85 },
     Object.assign({ id: 'gonfia', titolo: 'La parete si gonfia', colore: '#FF9B8F', verso: { dx: 540, dy: -130 }, versoV: { dx: 150, dy: -470 }, inizio: Math.max(T_GON, M2 + 0.9), fine: E2 }, nel(s => pr((s.Rp + s.rL) / 2, 0.75, 0.56))),
     Object.assign({ id: 'stringe', titolo: 'Il bronco si restringe', colore: '#FF9B8F', verso: { dx: -520, dy: 260 }, versoV: { dx: -60, dy: 430 }, inizio: T_RES + 0.3, fine: E2 }, nel(s => pr(s.rL * 0.9, 3.9, 0.55))),
     { id: 'coscia', titolo: 'Lato esterno della coscia', punto: COSCIA, verso: { dx: -520, dy: 60 }, versoV: { dx: -190, dy: -230 }, inizio: TP(7, 'usarlo', 0.5), fine: F(9, -0.06) }];
@@ -75,10 +75,10 @@
     const v1 = (1 - ss(0.07, 0.22, d)) * (t < F(4, 0.3) && t < M2 ? 1 : 0), v2 = (1 - ss(0.07, 0.22, d)) * (v1 > 0 || t < M2 ? 0 : 1);
     macro.visible = v1 > 0.01; if (macro.visible) { const a = ss(T_DIL, T_DIL + 1.5, t); V.aggiorna({ t, f: fv(t), cal: mix(1, 1.38, a), esce: ss(T_ESC, T_ESC + 1.5, t), vis: v1 }); MCEL.mem.opacity = v1; MCEL.nuc.opacity = MCEL.gra.opacity = v1; granuli(t, v1); }
     mb.visible = v2 > 0.01; if (mb.visible) BR.aggiorna({ m: 0.9 * ss(T_RES, T_RES + 1.5, t), gon: ss(T_GON, T_GON + 1.6, t), mu: 0, R, vis: v2, t });
-    segni(s2, t); const Z = VERT ? {} : { y: 270, h: 380 }, Zf = VERT ? { y: 850, h: 360 } : { y: 250, h: 470 };
+    segni(s2, t); const Z = VERT ? {} : { y: 270, h: 380 }, Zc = VERT ? { y: 955, h: 325 } : Z, Zf = VERT ? { y: 850, h: 360 } : { y: 250, h: 470 };
     K.azione(s2, t, { zona: Z, inizio: TP(6, 'chiama', 0.4) - 0.4, fine: F(7, -0.04), simbolo: 'tel', titolo: 'Chiama subito il 112', righe: ['al primo sospetto'] });
-    K.azione(s2, t, { zona: Z, inizio: F(7, 0.02), fine: F(8, -0.05), numero: '!', titolo: 'Il suo autoiniettore', righe: ['se ha l’adrenalina prescritta,', 'aiuta la persona a usarla'] });
-    K.azione(s2, t, { zona: Z, inizio: F(8, 0.02), fine: F(9, -0.05), numero: '5′', titolo: 'Ancora sintomi?', righe: ['dopo 5 minuti, la seconda dose', 'se le è stata prescritta'] });
+    K.azione(s2, t, { inizio: F(7, 0.02), fine: F(8, -0.05), numero: '!', zona: Zc, titolo: 'Il suo autoiniettore', righe: ['se ha l’adrenalina prescritta,', 'aiuta la persona a usarla'] });
+    K.azione(s2, t, { inizio: F(8, 0.02), fine: F(9, -0.05), zona: Zc, numero: '5′', titolo: 'Ancora sintomi?', righe: ['dopo 5 minuti, la seconda dose', 'se le è stata prescritta'] });
     const dis = (i, f, se, ti, ri) => { K.azione(s2, t, { zona: Zf, inizio: i, fine: f, numero: '!', titolo: ti, righe: ri }); figura(s2, VERT ? 735 : 1610, VERT ? (se ? 1002 : 960) : se ? 658 : 655, VERT ? 0.82 : se ? 0.95 : 1.05, fin(t, i, f, 0.45, 0.35), se); };
     dis(F(9, 0.0), F(10, -0.05), false, 'Sdraiata', ['non deve alzarsi né camminare']); dis(F(10, 0.0), F(11, -0.05), true, 'Se respira male', ['seduta, con le gambe distese']);
     K.chiusura(s2, t, T_FINE, { frase: 'Sospetta anafilassi?\nAgisci subito' });

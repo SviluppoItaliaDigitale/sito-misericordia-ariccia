@@ -51,7 +51,7 @@
   const mac = (p, o) => Object.assign({ gruppo: macro, punto: v3(p) }, o), XD = XC[XC.length - 1];
   const SCHEDE = [
     mac([VERT ? -0.8 : -1.6, YV - 0.2, 0.1], { id: 'zucchero', titolo: 'Glucosio', sotto: 'nel sangue', verso: { dx: -330, dy: 210 }, versoV: { dx: -60, dy: 170 }, inizio: M1 + 1.2, fine: E1 }),
-    mac([XD + 0.5, YC + 0.2, 0.9], { id: 'cellula', titolo: 'Cellula', sotto: 'lo usa come energia', verso: { dx: 210, dy: -190 }, versoV: { dx: -40, dy: 150 }, inizio: Math.max(M1 + 1.5, TP(1, 'cellule', 0.9) - 0.3), fine: E1 }),
+    mac([XD + 0.5, YC + 0.2, 0.9], { id: 'cellula', titolo: 'Cellula', sotto: 'lo usa come energia', verso: { dx: 210, dy: -190 }, versoV: { dx: -40, dy: 190 }, inizio: Math.max(M1 + 1.5, TP(1, 'cellule', 0.9) - 0.3), fine: E1 }),
     { id: 'stomaco', titolo: 'Stomaco e intestino', sotto: 'digeriscono il pasto', punto: [0.06, 1.10, 0.18], verso: { dx: 430, dy: -90 }, versoV: { dx: 130, dy: -250 }, inizio: T_PASTO + 0.2, fine: F(3, -0.05) },
     { id: 'pancreas', titolo: 'Pancreas', sotto: 'produce l’insulina', punto: [0.035, 1.055, 0.14], verso: { dx: 430, dy: 60 }, versoV: { dx: 150, dy: 270 }, inizio: TP(3, 'insulina', 0.02) + 0.3, fine: M2 + 0.1 },
     mac([0.4, (YV + YC) / 2 + 0.05, 0.2], { id: 'insulina', titolo: 'Insulina', sotto: 'aiuta il glucosio a entrare', colore: '#6fdcff', verso: { dx: 430, dy: 10 }, versoV: { dx: 150, dy: -170 }, inizio: M2 + 1.5, fine: F(4, -0.04) }),

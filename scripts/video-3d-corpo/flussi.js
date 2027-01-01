@@ -42,7 +42,7 @@ window.FLUSSI = (function () {
     { const p = arco.map(a => a.geometry.attributes.position); arco.forEach((a, k) => { a.rotation.set(0, 0, 0); for (let i = 0; i < p[k].count; i++) { const c = p[k].getX(i), s = p[k].getY(i); p[k].setXYZ(i, 0, c, -s); } a.geometry.computeVertexNormals(); }); }
     const disco = new THREE.SphereGeometry(1, 24, 14); { const p = disco.attributes.position; for (let i = 0; i < p.count; i++) { const r = Math.hypot(p.getX(i), p.getZ(i)); p.setY(i, p.getY(i) * (0.24 + 0.34 * r * r)); } disco.computeVertexNormals(); disco.userData.globulo = true; }
     const R = new THREE.InstancedMesh(disco, mat.rossi, N), D = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 9), mat.goccia, NG); for (const x of [R, D]) { x.frustumCulled = false; x.renderOrder = 5; g.add(x); } const fR = K.sfuma(R), fD = K.sfuma(D);
-    const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _v = new THREE.Vector3(), LC = L + 0.35, POSTI = impacca(K, [[N, 0.205, 0.76]], LC, o.seme || 0)[0];
+    const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _v = new THREE.Vector3(), LC = L + 0.05, POSTI = impacca(K, [[N, 0.205, 0.76]], LC, o.seme || 0)[0];
     /* f: spazio percorso dal sangue; cal: calibro (1 = normale); pieno: quota di globuli; esce: quota di liquido che passa la parete */
     const I = K.intero(g); return { g, mat, L, aggiorna({ t, f, cal = 1, pieno = 1, esce = 0, vis = 1 }) {
       vis = I(vis); g.visible = vis > 0.01; if (!g.visible) return; for (const m of Object.values(mat)) { m.opacity = vis; m.depthWrite = vis > 0.6; }
