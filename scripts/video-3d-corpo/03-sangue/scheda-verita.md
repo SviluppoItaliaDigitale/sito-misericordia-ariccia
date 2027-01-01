@@ -6,12 +6,13 @@ Fonti: **[A]** MedlinePlus (NIH), «Blood clot formation», <https://medlineplus
 RCP 2025 di Italian Resuscitation Council, cap. 12 (15/4/2026), pp. 15 e 35; **[C]** ISSalute (ISS), «Emorragia», agg. 14/3/2025,
 <https://www.issalute.it/index.php/la-salute-dalla-a-alla-z-menu/e/emorragia>; **[D]** MedlinePlus (NIH), «Bleeding»,
 <https://medlineplus.gov/ency/article/000045.htm>; **[E]** dossier del sito, scheda «emorragia»; **[F]** MedlinePlus, «Bone Marrow
-Diseases», <https://medlineplus.gov/bonemarrowdiseases.html>.
+Diseases», <https://medlineplus.gov/bonemarrowdiseases.html>; **[G]** MedlinePlus, «Platelet count»,
+<https://medlineplus.gov/ency/article/003647.htm>.
 
 | # | Che cosa deve essere vero in scena | Fonte |
 |---|---|---|
 | 1 | Nel vaso scorrono globuli rossi, globuli bianchi e piastrine, tutti nello stesso verso. | [F] |
-| 2 | Le piastrine sono **più piccole** dei globuli rossi; i globuli bianchi sono più grandi. | nozione consolidata, fonte da aggiungere |
+| 2 | Le piastrine sono **più piccole** dei globuli rossi; i globuli bianchi sono più grandi. | [G] per le piastrine («They are smaller than red or white blood cells»); globuli bianchi: testi universitari aperti (LibreTexts, «Components of Blood») |
 | 3 | Ordine: parete lesa, piastrine che si accumulano, primo tappo, rete di fibrina, coagulo consolidato. | [A] |
 | 4 | La fibrina è una **rete** di filamenti che trattiene le cellule. | [A] |
 | 5 | Il coagulo chiude la **lesione della parete**: il lume resta libero e il sangue continua a scorrere. | [A] |
