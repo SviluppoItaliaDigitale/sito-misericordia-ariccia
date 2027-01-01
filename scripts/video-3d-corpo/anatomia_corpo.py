@@ -65,8 +65,10 @@ DENTI = dict(RESP, gruppi=dict(RESP['gruppi'], cranio=(['FMA46565'], [], 0.25), 
 # riproduzione (36): organi interni maschili veri, con la linea centrale dei dotti; quelli femminili si disegnano
 RIPRO = dict(RESP, gruppi=dict(RESP['gruppi'], bacino=(['FMA16580'], [], 0.4), testicoli=([], ['FJ3138', 'FJ3142'], 1), epididimi=([], ['FJ3136', 'FJ3141'], 1), deferenti=([], ['FJ3135', 'FJ3140'], 0.8),
              vescichette=([], ['FJ3137', 'FJ3143'], 1), prostata=([], ['FJ3139'], 1), uretra=([], ['FJ3148'], 1), vescica=(['FMA15900'], [], 1)), linee={'deferente_sx': 'FJ3135', 'uretra': 'FJ3148'})
+# gravidanza (37): bacino vero; utero, placenta e feto si disegnano
+MATERNO = dict(RESP, gruppi=dict(RESP['gruppi'], bacino=(['FMA16580'], [], 0.4)))
 PUNTATE = {
-    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI, '19': UDITO, '20': VISTA, '21': ADDOME, '22': RESP, '23': RESP, '24': RESP, '25': RIPARA, '26': MIDOLLO, '27': ADDOME, '28': RESP, '29': ORMONI, '30': CERVELLO, '31': SONNO, '32': CERVELLO, '33': CERVELLO, '34': DENTI, '35': DIGERENTE, '36': RIPRO,
+    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI, '19': UDITO, '20': VISTA, '21': ADDOME, '22': RESP, '23': RESP, '24': RESP, '25': RIPARA, '26': MIDOLLO, '27': ADDOME, '28': RESP, '29': ORMONI, '30': CERVELLO, '31': SONNO, '32': CERVELLO, '33': CERVELLO, '34': DENTI, '35': DIGERENTE, '36': RIPRO, '37': MATERNO,
     '01': {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)},
            'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs'], 'bronchi': True, 'lobi': True},
 }
