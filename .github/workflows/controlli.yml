@@ -74,16 +74,30 @@ jobs:
           FTP_HOST: ${{ secrets.FTP_HOST }}
         run: |
           if [ -z "$FTP_HOST" ]; then echo "- FTPS: secret FTP_HOST non disponibile" >> rapporto.md; exit 0; fi
-          OUT=$(echo | timeout 30 openssl s_client -starttls ftp -connect "$FTP_HOST:21" -servername "$FTP_HOST" -verify_hostname "$FTP_HOST" 2>&1 || true)
+          # Un timeout o una connessione chiusa non danno «Verify return code»: è un esito
+          # indeterminato, non la prova di un certificato non valido (1/1/2027, run 53173881579).
+          # Si riprova una volta; il codice diverso da 0 resta l'unico segno di certificato non valido.
+          leggi() { echo | timeout 30 openssl s_client -starttls ftp -connect "$FTP_HOST:21" -servername "$FTP_HOST" -verify_hostname "$FTP_HOST" 2>&1 || true; }
+          codice() { echo "$1" | grep -o "Verify return code: [0-9]*" | tail -1 | grep -o "[0-9]*$" || true; }
+          OUT=$(leggi)
+          CODICE=$(codice "$OUT")
+          if [ -z "$CODICE" ]; then
+            echo "Nessun codice di verifica al primo tentativo: nuovo tentativo fra 20 secondi."
+            sleep 20
+            OUT=$(leggi)
+            CODICE=$(codice "$OUT")
+          fi
           echo "$OUT" | grep -E "subject=|issuer=|Verify return code" || true
           echo | timeout 30 openssl s_client -starttls ftp -connect "$FTP_HOST:21" -servername "$FTP_HOST" 2>/dev/null | openssl x509 -noout -ext subjectAltName 2>/dev/null || true
-          CODICE=$(echo "$OUT" | grep -o "Verify return code: [0-9]*" | tail -1 | grep -o "[0-9]*$")
           echo "" >> rapporto.md
           echo "### 🔐 Pubblicazione FTPS" >> rapporto.md
           if [ "$CODICE" = "0" ]; then
             echo "- ✅ Certificato valido e corrispondente al nome del server (il deploy usa la verifica stretta)." >> rapporto.md
+          elif [ -z "$CODICE" ]; then
+            echo "::warning::Certificato FTPS non verificato: il server non ha risposto in due tentativi da 30 secondi."
+            echo "- ⚠️ Certificato **non verificato**: il server FTPS non ha risposto in due tentativi da 30 secondi (timeout o connessione chiusa). Non è la prova di un certificato non valido; il controllo si ripete dopo il prossimo deploy. Se torna più volte di fila, controllare il server FTPS di Aruba." >> rapporto.md
           else
-            echo "- ❌ Il certificato del server **non** è valido per il nome usato dal deploy (codice ${CODICE:-?}): il prossimo deploy con verifica stretta fallirà. Nel log di questo passaggio ci sono i nomi validi del certificato; se Aruba lo ha cambiato, aggiornare FTP_HOST (o, solo temporaneamente, \`security: loose\` in deploy.yml)." >> rapporto.md
+            echo "- ❌ Il certificato del server **non** è valido per il nome usato dal deploy (codice ${CODICE}): il prossimo deploy con verifica stretta fallirà. Nel log di questo passaggio ci sono i nomi validi del certificato; se Aruba lo ha cambiato, aggiornare FTP_HOST (o, solo temporaneamente, \`security: loose\` in deploy.yml)." >> rapporto.md
           fi
 
       - name: Aggiorna la issue «Stato del sito»
