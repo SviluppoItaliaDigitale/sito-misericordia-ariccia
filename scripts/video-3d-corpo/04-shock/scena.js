@@ -66,7 +66,7 @@
       MC.forEach(m => { m.opacity = vis; m.depthWrite = vis > 0.6; }); const ph = (t * 1.2) % 1; cuore.scale.setScalar(1 - mix(0.10, 0.025, a3) * Math.exp(-Math.pow((ph - 0.3) / 0.12, 2))); }
     segni(s2, t); const Z = VERT ? {} : { y: 270, h: 380 };
     K.azione(s2, t, { zona: Z, inizio: TP(6, 'chiama', 0) - 0.3, fine: F(7, -0.04), simbolo: 'tel', titolo: 'Chiama il 112', righe: ['non lasciare sola la persona', 'e segui l’operatore'] });
-    const p7 = TP(7, 'respira', 0.45) - 0.4; K.azione(s2, t, { zona: Z, inizio: F(7, 0.02), fine: p7 - 0.1, numero: '1', titolo: 'Sdraiata, al caldo', righe: ['sulla schiena'] }); FIGURE.sdraiata(s2, VERT ? 720 : 1510, VERT ? 1140 : 595, 0.85, fin(t, F(7, 0.02), p7 - 0.1, 0.45, 0.35));
+    const p7 = TP(7, 'respira', 0.45) - 0.4; K.azione(s2, t, { zona: Z, inizio: F(7, 0.02), fine: p7 - 0.1, numero: '!', titolo: 'Sdraiata, al caldo', righe: ['sulla schiena'] }); FIGURE.sdraiata(s2, VERT ? 720 : 1510, VERT ? 1140 : 595, 0.85, fin(t, F(7, 0.02), p7 - 0.1, 0.45, 0.35));
     K.azione(s2, t, { zona: Z, inizio: p7 + 0.1, fine: F(8, -0.04), numero: '!', titolo: 'Respira male?', righe: ['o ha dolore al petto: lasciala', 'nella posizione in cui sta meglio'] });
     K.azione(s2, t, { zona: Z, inizio: F(8, 0.0), fine: F(9, -0.04), numero: '!', titolo: 'Premi sulla ferita', righe: ['se l’emorragia è importante:', 'pressione diretta, senza mollare'] });
     K.chiusura(s2, t, T_FINE, { frase: 'Anche se parla ancora,\nnon aspettare' });
