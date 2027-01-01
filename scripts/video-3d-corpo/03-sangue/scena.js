@@ -60,7 +60,7 @@
     posaGuscio(gInt, RI, w, sch); posaGuscio(gEst, RE, w, sch); const yS = (x, r) => r * (1 - sch * Math.exp(-x * x / 1.6));
     sotto.posa(u => { const x = mix(-LX, LX, u); return [[x, -RI, 0.004], [x, -RE, 0.004]]; });
     [-1, 1].forEach((s, k) => { const X = u => s * mix(w, LX, u * u * 0.6 + u * 0.4), yP = x => Y_PELLE - dY * Math.exp(-x * x / 3); sopraL[k].posa(u => { const x = X(u); return [[x, yS(x, RI), 0.004], [x, yS(x, RE), 0.004]]; }); tess[k].posa(u => { const x = X(u); return [[x, yS(x, RE) - 0.05, 0], [x, yP(x) - 0.12, 0]]; }); cute[k].posa(u => { const x = X(u); return [[x, yP(x) - 0.16, 0.002], [x, yP(x), 0.002]]; });
-      lati[k].posa(u => { const th = TH * Math.sin(u * Math.PI / 2), x = s * larg(w, th), z = -RE * Math.sin(th); return [[x, yS(x, RI * Math.cos(th)), -RI * Math.sin(th)], [x, yP(x), z]]; }); });
+      lati[k].me.visible = w > 0.03; lati[k].posa(u => { const th = TH * Math.sin(u * Math.PI / 2), x = s * larg(w, th), z = -RE * Math.sin(th); return [[x, yS(x, RI * Math.cos(th)), -RI * Math.sin(th)], [x, yP(x), z]]; }); });
     for (let i = 0; i < N_R; i++) { const x = scorre(POS_R, i, t); pos(rossi, i, x, POS_R[i][1] * (1 - sch), POS_R[i][2] - 0.10, 0.20, 1.1 + t * 0.5 + i, i, 0.4 * Math.sin(t + i), bordo(x)); }
     for (let i = 0; i < N_B; i++) { const x = scorre(POS_B, i, t); pos(bianchi, i, x, POS_B[i][1] * (1 - sch), POS_B[i][2] - 0.10, 0.27, t * 0.3, i, t * 0.2, bordo(x)); }
     for (let i = 0; i < N_P; i++) { const x = scorre(POS_P, i, t); pos(piastr, i, x, POS_P[i][1] * (1 - sch), POS_P[i][2] - 0.10, 0.066, 0, 0, 0, bordo(x)); }
