@@ -12,8 +12,9 @@
   /* ============================================================ il vaso aperto a metà, nell'avambraccio sinistro */
   const via = A.percorsi.find(p => p.tipo === 'arterie' && p.nome === 'braccio_sx'), PM = v3(via.punti[Math.round(via.punti.length * 0.90)]), AZ = 14, UB = 0.0026;
   const macro = new THREE.Group(); dentro.add(macro); macro.position.copy(PM); macro.scale.setScalar(UB); macro.rotation.y = AZ * Math.PI / 180;
-  const RI = 1, RE = 1.13, LX = 5.2, NT = 40, NX = 46, TH = 1.0;
+  const RI = 1, RE = 1.13, LX = 6.6, NT = 40, NX = 46, TH = 1.0;
   const mat = { int: std(0xa83a3c, { roughness: 0.5 }), est: std(0xd98a80, { roughness: 0.7 }), taglio: std(0xf3c1b2, { roughness: 0.8 }), tess: std(0xe0a894, { roughness: 0.9 }), pelle: std(0xf1cdb8, { roughness: 0.8 }) };
+  for (const [k, e] of [['int', 0.10], ['taglio', 0.20], ['tess', 0.20], ['pelle', 0.20]]) { mat[k].emissive = mat[k].color.clone(); mat[k].emissiveIntensity = e; }
   const larg = (w, th) => (th < TH ? w * Math.sqrt(1 - (th / TH) * (th / TH)) : 0);
   // superficie cilindrica dietro il piano di taglio, con l'apertura della lesione in alto: due metà, a sinistra e a destra
   function guscio(m) { const g = new THREE.BufferGeometry(), n = 2 * (NT + 1) * (NX + 1), idx = []; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
@@ -27,16 +28,19 @@
 
   /* ---------- cellule: globuli rossi, globuli bianchi, piastrine, fibrina */
   const disco = new THREE.SphereGeometry(1, 26, 16); { const p = disco.attributes.position; for (let i = 0; i < p.count; i++) { const r = Math.hypot(p.getX(i), p.getZ(i)); p.setY(i, p.getY(i) * (0.24 + 0.34 * r * r)); } disco.computeVertexNormals(); }
+  const gB = new THREE.SphereGeometry(1, 64, 44); { const p = gB.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + 0.05 * Math.sin(9 * x + 2) * Math.sin(8 * y + 1) + 0.05 * Math.sin(11 * z + 5 * x) * Math.cos(10 * y - 3 * z) + 0.03 * Math.sin(19 * x - 13 * z) * Math.sin(17 * y); p.setXYZ(i, x * k, y * k, z * k); } gB.computeVertexNormals(); }
   const inst = (g, m, n, o = 5) => { const x = new THREE.InstancedMesh(g, m, n); x.frustumCulled = false; x.renderOrder = o; macro.add(x); return x; };
   const mR = std(0xd8342c, { roughness: 0.4 }), mB = std(0xf4f0ff, { roughness: 0.6 }), mP = std(0xffd98a, { roughness: 0.5 }), mF = std(0xfff3cf, { roughness: 0.6 }), mG = std(0xffffff, { roughness: 0.95 });
-  const N_R = 58, N_B = 3, N_P = 26, N_U = 26, N_T = 64, N_C = 20, N_F = 150;
-  const rossi = inst(disco, mR, N_R), bianchi = inst(new THREE.IcosahedronGeometry(1, 4), mB, N_B), piastr = inst(new THREE.SphereGeometry(1, 14, 10), mP, N_P), usciti = inst(disco, mR, N_U), tappo = inst(new THREE.DodecahedronGeometry(1, 1), mP, N_T, 6), presi = inst(disco, mR, N_C, 6), fibre = inst(new THREE.CylinderGeometry(1, 1, 1, 7), mF, N_F, 7);
+  const N_R = 74, N_B = 4, N_P = 33, N_U = 26, N_T = 130, N_C = 20, N_F = 190;
+  const rossi = inst(disco, mR, N_R), bianchi = inst(gB, mB, N_B), piastr = inst(new THREE.SphereGeometry(1, 14, 10), mP, N_P), usciti = inst(disco, mR, N_U), tappo = inst(new THREE.DodecahedronGeometry(1, 1), mP, N_T, 6), presi = inst(disco, mR, N_C, 6), fibre = inst(new THREE.CylinderGeometry(1, 1, 1, 7), mF, N_F, 7);
   const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _v = new THREE.Vector3(), SU = new THREE.Vector3(0, 1, 0), h = (i, k) => hash(i * 7.13 + k * 3.71);
   const pos = (im, i, x, y, z, s, a = 0, b = 0, c = 0) => { _e.set(a, b, c); _q.setFromEuler(_e); _s.setScalar(Math.max(1e-6, s)); _v.set(x, y, z); _m.compose(_v, _q, _s); im.setMatrixAt(i, _m); };
   const scorre = (i, k, t, v) => ((h(i, k) * 2 * LX + v * t * (0.85 + 0.3 * h(i, k + 1))) % (2 * LX)) - LX, bordo = x => clamp((LX - Math.abs(x)) / 0.5);
   // posizioni del tappo: dentro l'apertura, poco oltre la parete, mai in mezzo al lume
-  const POSTI = Array.from({ length: N_T }, (_, i) => { const a = h(i, 1), th = TH * 0.95 * Math.sqrt(h(i, 2)); return { fx: (a * 2 - 1) * 0.96, th, r: 0.90 + 0.42 * h(i, 3), o: 0.75 * Math.abs(a * 2 - 1) < 0.35 ? 0.35 + 0.65 * h(i, 4) : 0.5 * h(i, 4), d: 0.085 + 0.04 * h(i, 5) }; });
-  const FIBRE = Array.from({ length: N_F }, (_, i) => { const a = [h(i, 11) * 2.1 - 1.05, TH * 0.95 * h(i, 12), 0.86 + 0.56 * h(i, 13)], an = h(i, 14) * Math.PI * 2, L = 0.35 + 0.6 * h(i, 15); return { a, b: [clamp(a[0] + L * Math.cos(an), -1.08, 1.08), clamp(a[1] + 0.5 * (h(i, 16) - 0.5), 0, TH * 0.95), clamp(a[2] + 0.5 * L * Math.sin(an), 0.84, 1.45)], o: h(i, 19) }; });
+  const POSTI = Array.from({ length: N_T }, (_, i) => { const a = h(i, 1), th = TH * 0.95 * Math.sqrt(h(i, 2)); return { fx: (a * 2 - 1) * 0.96, th, r: 0.90 + 0.42 * h(i, 3), o: 0.75 * Math.abs(a * 2 - 1) < 0.35 ? 0.35 + 0.65 * h(i, 4) : 0.5 * h(i, 4), d: 0.068 + 0.022 * h(i, 5) }; });
+  const NODI = Array.from({ length: 62 }, (_, i) => [h(i, 11) * 2.16 - 1.08, TH * 0.96 * h(i, 12), 0.86 + 0.58 * h(i, 13)]), FIBRE = [];
+  { const visti = new Set(); NODI.forEach((a, i) => NODI.map((b, k) => [Math.hypot((a[0] - b[0]) * 0.62, a[1] - b[1], a[2] - b[2]), k]).sort((x, y) => x[0] - y[0]).slice(1, 5).forEach(([, k]) => { const c = Math.min(i, k) + '-' + Math.max(i, k); if (visti.has(c) || FIBRE.length >= N_F) return; visti.add(c); FIBRE.push({ a, b: NODI[k], o: clamp(0.15 + 0.5 * h(i, 19) + 0.2 * Math.abs(a[0])) }); })); }
+  fibre.count = FIBRE.length;   // le istanze in più resterebbero a misura intera
   const punto = (fx, th, r, w) => [fx * Math.max(larg(w, th), 0.05), r * Math.cos(th), -r * Math.sin(th) - 0.02];
 
   /* stato nel tempo: w larghezza della lesione, perdita, tappo, fibrina, medicazione. Dalla frase 5 la ferita è più grande */
@@ -45,25 +49,25 @@
   // medicazione: blocco di garza, sulla ferita
   const garza = new THREE.Group(); macro.add(garza); { const b = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.42, 1.7, 1, 1, 1), mG); b.position.z = -0.7; b.renderOrder = 8; garza.add(b); for (let i = 0; i < 9; i++) { const r = new THREE.Mesh(new THREE.BoxGeometry(3.32, 0.02, 1.72), std(0xd5dde6)); r.position.set(0, -0.17 + i * 0.042, -0.7); r.renderOrder = 8; garza.add(r); } }
   const MATG = []; garza.traverse(o => { if (o.material) MATG.push(o.material); });
-  const fr = [-0.95, 0.95].map(x => { const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: 0xFCEB0C, transparent: true }); const a = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, 0.75, 18), m), b = new THREE.Mesh(new THREE.ConeGeometry(0.27, 0.46, 26), m); a.position.y = 0.8; b.rotation.x = Math.PI; b.position.y = 0.24; a.renderOrder = b.renderOrder = 9; g.add(a, b); g.position.x = x; macro.add(g); return { g, m }; });
+  const fr = [-0.95, 0.95].map(x => { const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: 0xFCEB0C, transparent: true }); const a = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, 0.36, 18), m), b = new THREE.Mesh(new THREE.ConeGeometry(0.27, 0.46, 26), m); a.position.y = 0.62; b.rotation.x = Math.PI; b.position.y = 0.24; a.renderOrder = b.renderOrder = 9; g.add(a, b); g.position.x = x; macro.add(g); return { g, m }; });
 
   function aggiornaVaso(t, vis) {
     macro.visible = vis > 0.01; if (!macro.visible) return; const S = stato(t), sch = 0.16 * S.press, w = S.w, dY = 0.30 * S.press;
     for (const m of [...Object.values(mat), mR, mB, mP, mF, ...MATG]) { m.opacity = vis; m.depthWrite = vis > 0.6; }
     posaGuscio(gInt, RI, w, sch); posaGuscio(gEst, RE, w, sch); const yS = (x, r) => r * (1 - sch * Math.exp(-x * x / 1.6));
     sotto.posa(u => { const x = mix(-LX, LX, u); return [[x, -RI, 0.004], [x, -RE, 0.004]]; });
-    [-1, 1].forEach((s, k) => { const X = u => s * mix(w, LX, u * u * 0.6 + u * 0.4), yP = x => Y_PELLE - dY * Math.exp(-x * x / 3); sopraL[k].posa(u => { const x = X(u); return [[x, yS(x, RI), 0.004], [x, yS(x, RE), 0.004]]; }); tess[k].posa(u => { const x = X(u); return [[x, yS(x, RE), 0], [x, yP(x) - 0.16, 0]]; }); cute[k].posa(u => { const x = X(u); return [[x, yP(x) - 0.16, 0.002], [x, yP(x), 0.002]]; });
-      lati[k].posa(u => { const z = -1.02 * Math.sin(u * Math.PI / 2) * (1 - 0.0 * s), x = s * w * Math.cos(u * Math.PI / 2); return [[x, yS(x, RI * 0.45), z], [x, yP(x), z]]; }); });
+    [-1, 1].forEach((s, k) => { const X = u => s * mix(w, LX, u * u * 0.6 + u * 0.4), yP = x => Y_PELLE - dY * Math.exp(-x * x / 3); sopraL[k].posa(u => { const x = X(u); return [[x, yS(x, RI), 0.004], [x, yS(x, RE), 0.004]]; }); tess[k].posa(u => { const x = X(u); return [[x, yS(x, RE) - 0.05, 0], [x, yP(x) - 0.12, 0]]; }); cute[k].posa(u => { const x = X(u); return [[x, yP(x) - 0.16, 0.002], [x, yP(x), 0.002]]; });
+      lati[k].posa(u => { const th = TH * Math.sin(u * Math.PI / 2), x = s * larg(w, th), z = -RE * Math.sin(th); return [[x, yS(x, RI * Math.cos(th)), -RI * Math.sin(th)], [x, yP(x), z]]; }); });
     const v = 0.95; for (let i = 0; i < N_R; i++) { const x = scorre(i, 1, t, v), r = 0.72 * Math.sqrt(h(i, 3)), a = Math.PI * h(i, 4); pos(rossi, i, x, r * Math.cos(a) * (1 - sch), -r * Math.sin(a) - 0.10, 0.20 * bordo(x), 1.1 + t * 0.5 + i, i, 0.4 * Math.sin(t + i)); }
-    for (let i = 0; i < N_B; i++) { const x = scorre(i, 21, t, v * 0.8); pos(bianchi, i, x, 0.34 - 0.36 * i, -0.34, 0.27 * bordo(x), t * 0.3, i, t * 0.2); }
+    for (let i = 0; i < N_B; i++) { const x = scorre(i, 21, t, v * 0.8); pos(bianchi, i, x, 0.34 - 0.30 * i, -0.34, 0.27 * bordo(x), t * 0.3, i, t * 0.2); }
     for (let i = 0; i < N_P; i++) { const x = scorre(i, 31, t, v), r = 0.86 * Math.sqrt(h(i, 33)), a = Math.PI * h(i, 34); pos(piastr, i, x, r * Math.cos(a) * (1 - sch), -r * Math.sin(a) - 0.06, 0.066 * bordo(x)); }
     for (let i = 0; i < N_U; i++) { const ph = (t / 3.4 + h(i, 41)) % 1, on = i / N_U < S.perd ? 1 : 0, xs = -1.8 + 1.1 * h(i, 42), xe = (h(i, 43) - 0.5) * 1.1 * w, u1 = ss(0, 0.45, ph), y = mix(0.1 + 0.4 * h(i, 44), 0.95, u1) + 1.45 * ss(0.40, 1, ph); pos(usciti, i, mix(xs, xe, u1), y, -0.16 - 0.28 * h(i, 45), 0.19 * on * clamp(ph / 0.1) * clamp((1 - ph) / 0.18), 1 + t + i, i, 0.5); }
     POSTI.forEach((p, i) => { const k = ss(p.o * 0.75, p.o * 0.75 + 0.25, S.tap / (S.g ? 1 : 1)), [x, y, z] = punto(p.fx, p.th, p.r, w), da = [x - 2.2, 0.3 - 0.5 * h(i, 51), z * 0.6 - 0.1], u = 1 - Math.pow(1 - k, 2); pos(tappo, i, mix(da[0], x, u), mix(da[1], y, u), mix(da[2], z, u), p.d * clamp(k * 5) * mix(0.8, 1.15, k), i, i * 2, i * 3); });
     for (let i = 0; i < N_C; i++) { const k = ss(h(i, 61) * 0.6, h(i, 61) * 0.6 + 0.4, S.fib), [x, y, z] = punto((h(i, 62) * 2 - 1) * 0.8, TH * 0.8 * h(i, 63), 0.98 + 0.34 * h(i, 64), w); pos(presi, i, x, y, z, 0.17 * k, i, i * 1.3, i * 0.7); }
-    FIBRE.forEach((f, i) => { const k = ss(f.o * 0.7, f.o * 0.7 + 0.3, S.fib), a = v3(punto(...f.a, w)), b = v3(punto(...f.b, w)).lerp(a, 1 - k), d = b.clone().sub(a), l = Math.max(1e-5, d.length()); _q.setFromUnitVectors(SU, d.multiplyScalar(1 / l)); _v.copy(a).add(b).multiplyScalar(0.5); _m.compose(_v, _q, _s.set(0.0125 * clamp(k * 6) + 1e-6, l, 0.0125 * clamp(k * 6) + 1e-6)); fibre.setMatrixAt(i, _m); });
+    FIBRE.forEach((f, i) => { const k = ss(f.o * 0.7, f.o * 0.7 + 0.3, S.fib), a = v3(punto(...f.a, w)), b = v3(punto(...f.b, w)); a.z += 0.16; b.z += 0.16; b.lerp(a, 1 - k); const d = b.clone().sub(a), l = Math.max(1e-5, d.length()); _q.setFromUnitVectors(SU, d.multiplyScalar(1 / l)); _v.copy(a).add(b).multiplyScalar(0.5); _m.compose(_v, _q, _s.set(0.015 * clamp(k * 6) + 1e-6, l, 0.015 * clamp(k * 6) + 1e-6)); fibre.setMatrixAt(i, _m); });
     for (const x of [rossi, bianchi, piastr, usciti, tappo, presi, fibre]) x.instanceMatrix.needsUpdate = true;
     const gk = S.g ? ss(T_PRESS - 0.2, T_PRESS + 1.0, t) : 0; garza.visible = gk > 0.01; garza.position.y = mix(4.6, Y_PELLE + 0.21 - dY, gk); MATG.forEach(m => { m.opacity = vis * clamp(gk * 3); });
-    fr.forEach(f => { f.g.visible = gk > 0.9; f.m.opacity = vis * fin(t, T_PRESS + 1.0, F(7), 0.4, 0.4); f.g.position.y = Y_PELLE - dY + 0.50 + 0.10 * (0.5 + 0.5 * Math.cos(t * 3)); });
+    fr.forEach(f => { f.g.visible = gk > 0.9; f.m.opacity = vis * fin(t, T_PRESS + 1.0, F(7), 0.4, 0.4); f.g.position.y = Y_PELLE - dY + 0.47 + 0.08 * (0.5 + 0.5 * Math.cos(t * 3)); });
   }
 
   /* ============================================================ telecamera */
@@ -76,8 +80,8 @@
     { t: F(3, 0.6), c: [C[0], C[1] + 0.72 * UB, C[2]], az: AZ + 2, el: 9, d: dM * 0.66 },
     { t: E1, az: AZ - 10, el: 7, d: dM * 0.62, facilita: 'lineare' },
     { t: F(5, 0.02), c: [C[0] - 0.05, C[1] + 0.08, C[2]], az: 2, el: 4, d: 0.75 },
-    { t: M2 + 0.5, c: [C[0], C[1] + (VERT ? 0.95 : 0.88) * UB, C[2]], az: AZ + 6, el: 6, d: dM * 1.10 },
-    { t: E2, az: AZ - 8, el: 7, d: dM * 1.05, facilita: 'lineare' },
+    { t: M2 + 0.5, c: [C[0], C[1] + (VERT ? 1.15 : 1.75) * UB, C[2]], az: AZ + 6, el: 6, d: dM * 1.22 },
+    { t: E2, az: AZ - 8, el: 7, d: dM * 1.17, facilita: 'lineare' },
     { t: F(7, 0.10), c: VERT ? [0, 1.20, 0.06] : [0.30, 1.32, 0.06], az: 16, el: 3, d: 2.25, dv: 1.0 },
     { t: F(8, 0.95), az: -24, el: 3, d: 2.1, facilita: 'lineare' },
     { t: F(9, 0.22), c: VERT ? [0, 1.12, 0.05] : [0.30, 1.26, 0.05], az: -10, el: 4, d: 2.5 },

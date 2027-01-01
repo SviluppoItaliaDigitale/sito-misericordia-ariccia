@@ -1,0 +1,25 @@
+# Scheda di verità: 3 «Sangue: perché una ferita smette di sanguinare»
+
+Verifica sulle fonti del 1/1/2027; nessun formatore o medico l'ha ancora approvata. I secondi si scrivono dopo il montaggio.
+
+Fonti: **[A]** MedlinePlus (NIH), «Blood clot formation», <https://medlineplus.gov/ency/imagepages/19462.htm>; **[B]** Linee guida
+RCP 2025 di Italian Resuscitation Council, cap. 12 (15/4/2026), pp. 15 e 35; **[C]** ISSalute (ISS), «Emorragia», agg. 14/3/2025,
+<https://www.issalute.it/index.php/la-salute-dalla-a-alla-z-menu/e/emorragia>; **[D]** MedlinePlus (NIH), «Bleeding»,
+<https://medlineplus.gov/ency/article/000045.htm>; **[E]** dossier del sito, scheda «emorragia»; **[F]** MedlinePlus, «Bone Marrow
+Diseases», <https://medlineplus.gov/bonemarrowdiseases.html>.
+
+| # | Che cosa deve essere vero in scena | Fonte |
+|---|---|---|
+| 1 | Nel vaso scorrono globuli rossi, globuli bianchi e piastrine, tutti nello stesso verso. | [F] |
+| 2 | Le piastrine sono **più piccole** dei globuli rossi; i globuli bianchi sono più grandi. | nozione consolidata, fonte da aggiungere |
+| 3 | Ordine: parete lesa, piastrine che si accumulano, primo tappo, rete di fibrina, coagulo consolidato. | [A] |
+| 4 | La fibrina è una **rete** di filamenti che trattiene le cellule. | [A] |
+| 5 | Il coagulo chiude la **lesione della parete**: il lume resta libero e il sangue continua a scorrere. | [A] |
+| 6 | Il sangue esce solo dalla lesione e diminuisce mentre il tappo si forma. | [A] |
+| 7 | Nella ferita più grande il coagulo è incompleto e il sangue continua a uscire. | [C], [D] |
+| 8 | La pressione è **diretta, sulla ferita**, con una medicazione; la perdita diminuisce, non si azzera di colpo. | [B] pp. 15 e 35 |
+| 9 | Azioni: 112, protezione dal sangue, compressione diretta; la medicazione non si solleva per guardare. | [B] p. 15, [C], [D], [E] |
+| 10 | «Nel posto sbagliato»: un coagulo **può** chiudere un vaso (infarto, ictus, embolia). | ISSalute, «Trombosi venosa profonda» |
+| 11 | Nessuna scena cruenta, nessuna persona ferita, nessun oggetto estratto dalla ferita. | regola della collana |
+
+Disegnati e coperti dalla nota «SCHEMA · NON IN SCALA»: il vaso ingrandito, le cellule, la ferita, la garza.
