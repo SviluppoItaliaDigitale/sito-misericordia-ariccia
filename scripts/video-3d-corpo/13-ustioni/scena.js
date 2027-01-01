@@ -2,7 +2,7 @@
    ghiandole; l'ustione scende di strato in strato. Nessuna ferita realistica. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Ustioni: che cosa succede alla pelle', frasi: 10, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ titolo: 'Ustioni: che cosa succede alla pelle', firmaFondo: true, frasi: 10, coda: 5 }, window.TORACE.cfg));
   const { THREE, clamp, mix, liscia: ss, fin, v3, F, TP, TOTAL, VERT, std, hash, dentro } = K;
   const T_FINE = F(10, 0.55), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]), fl = FLUSSI.fase([[0, 0.28]]);
   const PM = v3([0.262, 1.02, 0.115]), UB = 0.0028, macro = new THREE.Group(); dentro.add(macro); macro.position.copy(PM); macro.scale.setScalar(UB); const B = PELLE.crea(K, macro, { largo: VERT ? 5.6 : 9.6 });
@@ -30,12 +30,12 @@
     mac([VERT ? XL : -2.0, 1.52, 0.02], { id: 'epidermide', titolo: 'Epidermide', sotto: 'lo strato più superficiale', verso: { dx: 190, dy: -165 }, versoV: { dx: 30, dy: -230 }, inizio: TP(2, 'epidermide', 0.1) - 0.1, fine: fS }),
     mac([VERT ? 1.2 : XL + 0.1, 0.35, 0.02], { id: 'derma', titolo: 'Derma', verso: { dx: -230, dy: 30 }, versoV: { dx: 70, dy: -330 }, inizio: TP(2, 'derma', 0.55) - 0.2, fine: fS }),
     mac([AN.x, AN.y, 0.2], { id: 'vasi', titolo: 'Vasi', verso: { dx: 250, dy: -190 }, versoV: { dx: 110, dy: 330 }, inizio: TP(2, 'vasi', 0.75) - 0.2, fine: F(3, -0.02) }),
-    mac(rami[0].getPointAt(0.45), { id: 'nervi', titolo: 'Nervi', verso: { dx: 60, dy: 260 }, versoV: { dx: -60, dy: 330 }, inizio: TP(2, 'nervi', 0.85) - 0.2, fine: F(3, -0.02) }),
-    mac([GX, -0.38, 0.25], { id: 'ghiandole', titolo: 'Ghiandole', verso: { dx: -90, dy: 230 }, versoV: { dx: -60, dy: 260 }, inizio: TP(2, 'ghiandole', 0.95) - 0.2, fine: F(3, -0.02) }),
+    mac(rami[0].getPointAt(0.45), { id: 'nervi', titolo: 'Nervi', verso: { dx: 60, dy: 260 }, versoV: { dx: 20, dy: 330 }, inizio: TP(2, 'nervi', 0.85) - 0.2, fine: F(3, -0.02) }),
+    mac([GX, -0.38, 0.25], { id: 'ghiandole', titolo: 'Ghiandole', verso: { dx: -90, dy: 230 }, versoV: { dx: -130, dy: 260 }, inizio: TP(2, 'ghiandole', 0.95) - 0.2, fine: F(3, -0.02) }),
     mac([VERT ? 0.2 : XR - 1.2, -1.25, 0.1], { id: 'sotto', titolo: 'Tessuto sottocutaneo', verso: { dx: 120, dy: 200 }, versoV: { dx: 20, dy: 300 }, inizio: TP(3, 'sottocutaneo', 0.7) - 0.3, fine: fS }),
     mac([VERT ? -1.4 : -2.4, 1.85, 0], { id: 'protegge', titolo: 'Ci protegge', verso: { dx: -250, dy: -150 }, versoV: { dx: -40, dy: -210 }, inizio: T_PRO, fine: F(4, 0.99) }),
-    mac(t => v3([GX + (VERT ? 0 : 0.0), B.liv.sopra(GX, -0.1) - 1.0, 0.2]), { id: 'temp', titolo: 'Regola la temperatura', verso: { dx: -120, dy: 330 }, versoV: { dx: 60, dy: 360 }, inizio: T_TEM, fine: F(4, 0.99) }),
-    mac(rami[0].getPointAt(0.97), { id: 'tatto', titolo: 'Ci fa sentire', sotto: 'ciò che ci tocca', verso: { dx: 360, dy: 190 }, versoV: { dx: 130, dy: 330 }, inizio: T_TOC + 0.5, fine: F(4, 0.99) }),
+    mac(t => v3([GX + (VERT ? 0 : 0.0), B.liv.sopra(GX, -0.1) - 1.0, 0.2]), { id: 'temp', titolo: 'Regola la temperatura', verso: { dx: -120, dy: 330 }, versoV: { dx: -60, dy: 380 }, inizio: T_TEM, fine: F(4, 0.99) }),
+    mac(rami[0].getPointAt(0.97), { id: 'tatto', titolo: 'Ci fa sentire', sotto: 'ciò che ci tocca', verso: { dx: 360, dy: 190 }, versoV: { dx: 150, dy: 230 }, inizio: T_TOC + 0.5, fine: F(4, 0.99) }),
     mac([UX + 0.9, 1.5, 0.2], { id: 'sup', titolo: 'Solo la parte superficiale', verso: { dx: 380, dy: -130 }, versoV: { dx: 80, dy: -220 }, inizio: T_SUP + 0.5, fine: T_PROF - 0.1 }),
     mac([UX + 0.5, 0.2, 0.2], { id: 'prof', titolo: 'Strati più profondi', colore: '#FF9B8F', verso: { dx: 430, dy: 190 }, versoV: { dx: 90, dy: 400 }, inizio: T_PROF + 0.9, fine: FP }),
     mac([NX - 0.3, -0.15, 0.25], { id: 'dolore', titolo: 'Può colpire anche i nervi', sotto: 'poco dolore non vuol dire ustione lieve', colore: '#FF9B8F', verso: { dx: -500, dy: 170 }, versoV: { dx: 0, dy: -460 }, inizio: TP(6, 'dolore', 0.35) - 0.2, fine: FP })];
@@ -50,7 +50,7 @@
       const pr = fin(t, T_PRO, F(5, -0.06), 0.5, 0.5); for (let i = 0; i < 9; i++) { const u = (t * 0.42 + hash(i * 3.3)) % 1, x = (hash(i * 7.1) - 0.5) * B.W * 0.55 - B.W * 0.16, b = u < 0.5 ? 1 - u * 2 : (u - 0.5) * 2; _v.set(x + (u - 0.5) * 0.9, B.liv.sopra(x, -0.3) + 0.14 + (VERT ? 0.75 : 1.0) * b * (2 - b) * 0.8, -0.3); germi.metti(i, _v, 0.10 * pr * clamp(u / 0.12) * clamp((1 - u) / 0.12)); } germi.fine(); }
     const Z = VERT ? { y: 850, h: 360 } : { y: 250, h: 460 }, a1 = F(7, 0.03), a2 = TP(7, 'raffredda', 0.5) - 0.3, f7 = F(8, -0.05), v1 = fin(t, a1, a2 - 0.1, 0.45, 0.3), v2 = fin(t, a2, f7, 0.45, 0.35), t20 = TP(7, 'venti', 0.9) - 0.4;
     K.azione(s2, t, { zona: Z, inizio: a1, fine: a2 - 0.1, numero: '1', titolo: 'Via dal calore', righe: ['senza metterti in pericolo'] }); FIGURE.viaDalCalore(s2, VERT ? 800 : 1510, VERT ? 965 : 606, VERT ? 0.95 : 0.95, v1, t);
-    K.azione(s2, t, { zona: Z, inizio: a2, fine: f7, numero: '2', titolo: 'Acqua corrente fresca', righe: ['subito, per almeno 20 minuti'] }); FIGURE.rubinetto(s2, VERT ? 560 : 1400, VERT ? 945 : 604, VERT ? 0.66 : 0.82, v2, t); FIGURE.orologio(s2, VERT ? 830 : 1660, VERT ? 950 : 606, VERT ? 0.72 : 0.84, v2, ss(a2 + 0.6, t20 + 1.4, t) * 20 / 60);
+    K.azione(s2, t, { zona: Z, inizio: a2, fine: f7, numero: '2', titolo: 'Acqua corrente fresca', righe: ['subito, per almeno 20 minuti'] }); FIGURE.rubinetto(s2, VERT ? 560 : 1400, VERT ? 945 : 618, VERT ? 0.66 : 0.66, v2, t); FIGURE.orologio(s2, VERT ? 830 : 1660, VERT ? 950 : 616, VERT ? 0.72 : 0.68, v2, ss(a2 + 0.6, t20 + 1.4, t) * 20 / 60);
     FIGURE.elenco(K, s2, t, { titolo: 'Che cosa non fare', colore: '#FF9B8F', inizio: F(8, 0.02), fine: F(9, -0.05), voci: [['niente ghiaccio', TP(8, 'ghiaccio', 0.2) - 0.3], ['non rompere le vesciche', TP(8, 'rompere', 0.45) - 0.1], ['non staccare i vestiti attaccati', TP(8, 'staccare', 0.7) - 0.1]] });
     K.azione(s2, t, { zona: VERT ? {} : { y: 300, h: 320 }, inizio: F(9, 0.03), fine: F(10, -0.05), simbolo: 'tel', titolo: 'Chiama il 112', righe: ['per ustioni gravi o nel dubbio:', 'segui le indicazioni'] });
     K.chiusura(s2, t, T_FINE, { frase: 'Proteggere la pelle\nè proteggere tutto il corpo' });
