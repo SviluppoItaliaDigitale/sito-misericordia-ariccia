@@ -34,14 +34,17 @@ Chiama subito il **112** se una persona:
 
 - respira a fatica o non riesce a parlare;
 - ha labbra o pelle bluastre, grigie o molto pallide;
-- diventa confusa all'improvviso.
+- diventa confusa all'improvviso;
+- sente il petto stretto o pesante, oppure un dolore che va a braccia, schiena, collo o mandibola.
+
+Sulla pelle scura il colorito si vede meglio sul palmo delle mani. In un bambino sono segni gravi anche i lamenti mentre respira, la pancia che rientra sotto le costole, il corpo molle o il non rispondere come al solito.
 
 Poi segui le indicazioni dell'operatore.
 
 ## Che cosa è semplificato nel video
 
-Il video è uno schema, non in scala. Il sangue è sempre rosso: più scuro quando ha poco ossigeno, più vivo quando ne ha molto. Il blu di alcuni vasi è solo una convenzione dei disegni. Il sangue che arriva ai polmoni porta ancora un po' di ossigeno, e quello che riparte conserva una parte dell'anidride carbonica; anche l'aria che espiriamo contiene ossigeno. Lo scambio continua per tutto il respiro, e qui il respiro è molto rallentato.
+Il video è uno schema, non in scala. Il sangue è sempre rosso: più scuro quando ha poco ossigeno, più vivo quando ne ha molto. Il blu di alcuni vasi è solo una convenzione dei disegni. Il sangue che arriva ai polmoni porta ancora un po' di ossigeno, e quello che riparte conserva una parte dell'anidride carbonica; anche l'aria che espiriamo contiene ossigeno. L'aria è fatta soprattutto di azoto, e l'ossigeno è circa un quinto: nel video si vedono solo ossigeno e anidride carbonica, e le palline non indicano le quantità. L'anidride carbonica viaggia soprattutto nella parte liquida del sangue. Lo scambio continua per tutto il respiro, e qui il respiro è molto rallentato.
 
 Il video non sostituisce un corso né il parere del medico. Per i corsi della Misericordia di Ariccia c'è la pagina della [formazione](/servizi/formazione/), oppure chiama il **328 8105399** o il **06 933 3717**.
 
-*Fonti: National Heart, Lung, and Blood Institute (Stati Uniti), [«What Breathing Does for the Body»](https://www.nhlbi.nih.gov/health/lungs/breathing-benefits), [«The Respiratory System»](https://www.nhlbi.nih.gov/health/lungs/respiratory-system) e [«How Your Body Controls Breathing»](https://www.nhlbi.nih.gov/health/lungs/body-controls-breathing); NHS (Regno Unito), [«Shortness of breath»](https://www.nhs.uk/symptoms/shortness-of-breath/); Regione Lazio, [Numero unico di emergenza 112](https://comunicazione.regione.lazio.it/112/). Dati verificati l'1/1/2027.*
+*Fonti: National Heart, Lung, and Blood Institute (Stati Uniti), [«What Breathing Does for the Body»](https://www.nhlbi.nih.gov/health/lungs/breathing-benefits), [«The Respiratory System»](https://www.nhlbi.nih.gov/health/lungs/respiratory-system) e [«How Your Body Controls Breathing»](https://www.nhlbi.nih.gov/health/lungs/body-controls-breathing); NHS (Regno Unito), [«Shortness of breath»](https://www.nhs.uk/symptoms/shortness-of-breath/); OpenStax, «Anatomy and Physiology 2e», [18.3 «Erythrocytes»](https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes) e [22.4 «Gas Exchange»](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange); Regione Lazio, [Numero unico di emergenza 112](https://comunicazione.regione.lazio.it/112/). Dati verificati l'1/1/2027.*
