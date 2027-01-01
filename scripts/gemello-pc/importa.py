@@ -96,7 +96,7 @@ def sorgenti():
     for cartella in ("assets", "infanzia", "primaria", "ragazzi", *AUTONOMI):
         for f in sorted((PC / "static/giochi" / cartella).rglob("*")):
             rel = f.relative_to(PC / "static/giochi").as_posix()
-            if f.is_file() and not escluso(rel) and not nostro(rel) and "/prove/" not in rel and f.name not in SOLO_PC:
+            if f.is_file() and not escluso(rel) and not nostro(rel) and ("/prove/" not in rel or any(rel.startswith(g + "/") for g in PACCHETTI)) and f.name not in SOLO_PC:
                 yield f, rel
     for f in sorted((PC / "static/abili-a-proteggere").rglob("*")):
         if f.is_file():
