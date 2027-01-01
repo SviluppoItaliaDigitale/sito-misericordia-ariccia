@@ -48,8 +48,8 @@ VISTA = dict(RESP, gruppi=dict(RESP['gruppi'], sclere=(['FMA58271', 'FMA58272'],
 RIPARA = dict(SCHELETRO, gruppi=dict(SCHELETRO['gruppi'], fegato=(['FMA7197'], [], 0.5)), fondi=['fegato'])
 # midollo osseo e reni (26)
 MIDOLLO = dict(SCHELETRO, gruppi=dict(SCHELETRO['gruppi'], reni=(['FMA7204', 'FMA7205'], [], 0.4)))
-# ghiandole (29): ipofisi, ipotalamo, surreni e sfenoide (con la sella) veri; la tiroide l'atlante non ce l'ha e si disegna
-ORMONI = dict(ADDOME, gruppi=dict(ADDOME['gruppi'], ipofisi=(['FMA13889'], [], 1), ipotalamo=(['FMA62008'], [], 1), surreni=(['FMA15629', 'FMA15630'], [], 1), sfenoide=(['FMA52736'], [], 0.5)))
+# ghiandole (29): ipofisi, ipotalamo, surreni veri; sella e tiroide si disegnano
+ORMONI = dict(ADDOME, gruppi=dict(ADDOME['gruppi'], ipofisi=(['FMA13889'], [], 1), ipotalamo=(['FMA62008'], [], 1), surreni=(['FMA15629', 'FMA15630'], [], 1)))
 PUNTATE = {
     '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI, '19': UDITO, '20': VISTA, '21': ADDOME, '22': RESP, '23': RESP, '24': RESP, '25': RIPARA, '26': MIDOLLO, '27': ADDOME, '28': RESP, '29': ORMONI,
     '01': {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)},

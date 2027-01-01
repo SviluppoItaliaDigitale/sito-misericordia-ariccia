@@ -21,11 +21,11 @@
   const nodi = [SA, AV].map(p => { const m = new THREE.Mesh(gS, mIm.clone()); m.position.set(...p); m.renderOrder = 9; dentro.add(m); return m; }), NI = 8, imp = FLUSSI.tanti(K, dentro, gS, mIm, (VA.length + 1 + VV.length) * NI, 9);
 
   /* ============================================================ arteria ingrandita, con le frecce della pressione */
-  const CU = v3(P.cuore), PA = [0.015, 1.10, 0.09], UB = 0.0030, mac = new THREE.Group(); dentro.add(mac); mac.position.set(...PA); mac.scale.setScalar(UB); const V = FLUSSI.vaso(K, mac, { seme: 22, lungo: 8.5, globuli: 170, gocce: 1, colori: { int: 0xa8323a, est: 0xd98a80, taglio: 0xf3c1b2 } }); V.g.position.set(0, VERT ? 0.75 : 0.85, 0);
+  const CU = v3(P.cuore), PA = [0.015, 1.10, 0.09], UB = 0.0030, mac = new THREE.Group(); dentro.add(mac); mac.position.set(...PA); mac.scale.setScalar(UB); const V = FLUSSI.vaso(K, mac, { seme: 22, lungo: 10.5, globuli: 210, gocce: 1, colori: { int: 0xa8323a, est: 0xd98a80, taglio: 0xf3c1b2 } }); V.g.position.set(0, VERT ? 0.75 : 0.62, 0);
   const mFr = em(std(0xfceb0c, { roughness: 0.4 }), 0.6), FRE = (VERT ? [-1.3, 0, 1.3] : [-3.2, -1.6, 0, 1.6, 3.2]).flatMap(x => [1, -1].map(s => { const g = new THREE.Group(), a = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1, 14), mFr), b = new THREE.Mesh(new THREE.ConeGeometry(0.19, 0.34, 20), mFr); a.position.y = 0.5; b.position.y = 1.12; for (const q of [a, b]) { q.renderOrder = 9; q.frustumCulled = false; g.add(q); } if (s < 0) g.rotation.z = PI; mac.add(g); return { g, a, b, x, s }; }));
 
   /* ============================================================ telecamera */
-  const M3 = F(3, -0.06), E4 = F(5, -0.07), cT = VERT ? [0, 0.87, 0.08] : [-0.30, 0.83, 0.08], cC = VERT ? [0.016, 1.229, 0.125] : [0.012, 1.231, 0.125], cD = VERT ? [0, 1.14, 0.06] : [0.34, 1.20, 0.06], cP = [PA[0], PA[1] + UB * (VERT ? -0.16 : -0.30), PA[2]], dP = VERT ? 0.0310 : 0.0290, cc6 = VERT ? [0.016, 1.203, 0.125] : [0.070, 1.226, 0.125];
+  const M3 = F(3, -0.06), E4 = F(5, -0.07), cT = VERT ? [0, 0.87, 0.08] : [-0.30, 0.83, 0.08], cC = VERT ? [0.016, 1.229, 0.125] : [0.012, 1.231, 0.125], cD = VERT ? [0, 1.14, 0.06] : [0.34, 1.20, 0.06], cP = [PA[0], PA[1] + UB * (VERT ? 0.0 : -0.30), PA[2]], dP = VERT ? 0.0330 : 0.0360, cc6 = VERT ? [0.016, 1.203, 0.125] : [0.070, 1.226, 0.125];
   const CAM = K.riempi([
     { t: 0, c: cT, az: -22, el: 4, d: 4.4, dv: 0.86 }, { t: F(1, 1) + 0.4, c: [0.01, 1.21, 0.11], az: 4, el: 3, d: 0.95, dv: 1.0 },
     { t: F(2, 0.10), c: cC, az: -8, el: 4, d: VERT ? 0.305 : 0.290 }, { t: M3, az: 14, el: 6, d: VERT ? 0.290 : 0.275, facilita: 'lineare' },
