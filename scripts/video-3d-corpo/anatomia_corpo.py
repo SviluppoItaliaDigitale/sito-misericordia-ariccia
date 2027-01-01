@@ -18,8 +18,11 @@ from anatomia import scarica, leggi_obj, semplifica, unisci, impacchetta   # noq
 # nome del gruppo -> (concetti FMA dell'albero PART-OF, file FJ dell'albero IS-A, frazione di triangoli)
 RESP = {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)}, 'bronchi': True, 'lobi': True,
         'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs']}
+# addome: organi in più per le puntate su digestione, zuccheri, acqua e reni
+ADDOME = dict(RESP, gruppi=dict(RESP['gruppi'], pancreas=(['FMA7198'], [], 0.6), stomaco=(['FMA7148'], [], 0.4), fegato=(['FMA7197'], [], 0.18),
+              duodeno=(['FMA7206'], [], 0.5), reni=(['FMA7204', 'FMA7205'], [], 0.4), vescica=(['FMA15900'], [], 0.5)))
 PUNTATE = {
-    '02': RESP, '03': RESP,
+    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME,
     '01': {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)},
            'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs'], 'bronchi': True, 'lobi': True},
 }
