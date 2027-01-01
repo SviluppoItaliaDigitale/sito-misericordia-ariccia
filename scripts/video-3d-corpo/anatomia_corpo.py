@@ -20,7 +20,7 @@ RESP = {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)}, 'bronchi': True,
         'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs']}
 # addome: organi in più per le puntate su digestione, zuccheri, acqua e reni
 ADDOME = dict(RESP, gruppi=dict(RESP['gruppi'], pancreas=(['FMA7198'], [], 0.6), stomaco=(['FMA7148'], [], 0.4), fegato=(['FMA7197'], [], 0.18),
-              duodeno=(['FMA7206'], [], 0.5), reni=(['FMA7204', 'FMA7205'], [], 0.4), vescica=(['FMA15900'], [], 0.5), ureteri=(['FMA15571', 'FMA15572'], [], 0.5)))
+              duodeno=(['FMA7206'], [], 0.5), reni=(['FMA7204', 'FMA7205'], [], 0.4), vescica=(['FMA15900'], [], 1), ureteri=(['FMA15571', 'FMA15572'], [], 0.5)))
 # digerente intero (14) e fegato con vie biliari e vena porta (15)
 DIGERENTE = dict(RESP, gruppi=dict(RESP['gruppi'], cranio=(['FMA46565'], [], 0.12), lingua=(['FMA54640'], [], 1.0), esofago=(['FMA7131'], [], 1.0), stomaco=(['FMA7148'], [], 1.0),
                  fegato=(['FMA7197'], [], 0.18), cistifellea=(['FMA7202'], [], 0.7), pancreas=(['FMA7198'], [], 0.6), duodeno=(['FMA7206'], [], 1.0), digiuno=(['FMA7207'], [], 0.9),
@@ -46,6 +46,22 @@ PUNTATE = {
 SEGMENTI = ['FMA68211', 'FMA68212', 'FMA68213', 'FMA68214', 'FMA68215', 'FMA68216', 'FMA68218', 'FMA68220', 'FMA68221',
             'FMA68321', 'FMA68222', 'FMA68223', 'FMA68225', 'FMA68226', 'FMA68227', 'FMA68228', 'FMA68230', 'FMA68231',
             'FMA68232', 'FMA68233']
+
+
+def affina(v, f, volte=2, giri=14):
+    """Organi che l'atlante ha con pochi triangoli (la vescica ne ha poco più di duecento): si suddividono e si lisciano,
+    con un passo di ritorno che conserva il volume (Taubin), così non restano spigoli né tacche."""
+    _, i, inv = np.unique(np.round(v, 6), axis=0, return_index=True, return_inverse=True); v, f = v[i], inv.reshape(-1)[f]
+    f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 2] != f[:, 0])]
+    for _ in range(volte):
+        e = np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), 1); u, k = np.unique(e, axis=0, return_inverse=True)
+        m = (k.reshape(-1) + len(v)).reshape(3, -1); v = np.concatenate([v, v[u].mean(1)])
+        f = np.concatenate([np.stack([f[:, 0], m[0], m[2]], 1), np.stack([f[:, 1], m[1], m[0]], 1), np.stack([f[:, 2], m[2], m[1]], 1), m.T])
+        e = np.unique(np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), 1), axis=0)
+        A = coo_matrix((np.ones(2 * len(e)), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(len(v),) * 2).tocsr(); g = np.asarray(A.sum(1)); g[g == 0] = 1
+        for _ in range(giri):
+            for l in (0.6, -0.55): v = v + l * (A @ v / g - v)
+    return v, f
 
 
 def grafo(v, f, salto):
@@ -121,7 +137,7 @@ def main():
             file.append(p)
         pezzi = [semplifica(*leggi_obj(p)[:2], fraz) for p in file if os.path.exists(p)]
         if not pezzi: sys.exit('gruppo vuoto: ' + nome)
-        v, f = unisci(pezzi); A['gruppi'][nome] = impacchetta(v, f)
+        v, f = unisci(pezzi); v, f = affina(v, f) if nome == 'vescica' else (v, f); A['gruppi'][nome] = impacchetta(v, f)
         A['punti'][nome] = v.mean(0).round(4).tolist()
         print(f'{nome:12s} parti {len(pezzi)} triangoli {len(f)}')
     if cfg.get('lobi'):

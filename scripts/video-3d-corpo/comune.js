@@ -128,7 +128,9 @@ window.CORPO = function (cfg) {
     const Lh = corpo * 1.1, top = Fa.y + (Fa.h - 2 * Lh) / 2 + corpo * 0.88;
     testo(c, cfg.titolo, Fa.sx, top, corpo, 600, '#FFFFFF'); testo(c, nomeScena, Fa.sx, top + Lh, corpo * 0.86, 700, KIT.giallo);
     if (stemma.naturalWidth) { const sw = Fa.stemma, sh = sw * stemma.naturalHeight / stemma.naturalWidth; c.drawImage(stemma, Fa.w - Fa.dx + (Fa.dx - sw) / 2 + 6, Fa.y + Fa.h / 2 - sh / 2, sw, sh); }
-    const fr = LAY.firma; c.shadowColor = 'rgba(0,22,54,.6)'; c.shadowBlur = 6; c.shadowOffsetY = 1;
+    const fr = LAY.firma;
+    if (cfg.firmaFondo) { c.font = `600 ${fr.corpo}px Montserrat`; const l = c.measureText('Misericordia di Ariccia').width; c.fillStyle = 'rgba(0,38,84,.86)'; c.beginPath(); c.roundRect(fr.x - 14, fr.y - 8, l + 28, fr.corpo + 20, 10); c.fill(); }   // targhetta dove dietro passano parti chiare
+    c.shadowColor = 'rgba(0,22,54,.6)'; c.shadowBlur = 6; c.shadowOffsetY = 1;
     testo(c, 'Misericordia di Ariccia', fr.x, fr.y + fr.corpo, fr.corpo, 600, '#FFFFFF'); c.shadowColor = 'transparent';
     window.FIRMA_BOX = { x: fr.x, y: fr.y, w: Math.round(c.measureText('Misericordia di Ariccia').width), h: fr.corpo, corpo: fr.corpo };
     c.font = '700 20px Montserrat'; const nt = 'SCHEMA · NON IN SCALA', nw = c.measureText(nt).width + 36, nx = W - L.margine - nw;
