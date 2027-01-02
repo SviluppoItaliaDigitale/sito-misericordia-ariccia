@@ -94,6 +94,8 @@ della scena: gli organi pieni disegnati prima (diaframma, capillari, vasi) finiv
 `audio.py`: gli effetti seguono le schede. `centroZona: true` (puntate 1 e 2) tiene il bersaglio al centro della zona delle animazioni.
 I bronchi che nell'atlante scendono sotto la cupola del diaframma si accorciano nel modello con `taglia_bronchi.py IN OUT` (obbligatorio dalla puntata 2: `torace.js`
 si ferma se manca): ramo chiuso da un tappo, niente pezzi staccati, aria che finisce dove finisce il ramo.
+Lo stesso script unisce i segmenti dei bronchi in una sola superficie (`--intero` per la puntata 1, che non li accorcia). Poi `riempi_cervello.py IN ATLANTE OUT` chiude la
+cavità sotto i lobi frontali, dove l'atlante non ha le circonvoluzioni orbitarie: è un riempimento liscio dello schema.
 Arterie e vene condividono la stessa misura, così davanti si vede il vaso più vicino; le costole si attenuano dove passano dietro un vaso (`dietro()`).
 
 ## Omografi (2/1/2027)

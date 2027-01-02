@@ -3,7 +3,7 @@ triangolo si divide sul confine, il tubo si chiude con un tappo, i pezzi rimasti
 finisce dove finisce il ramo. Poi i segmenti, che nell'atlante sono un centinaio di tubi accostati, si fondono in una sola
 superficie: niente cuciture chiare né tacche alle biforcazioni. Togliere i triangoli interi lasciava rami strappati, un frammento nel vuoto e aria fuori dai
 bronchi (puntata 2, revisione del 2/1/2027).
-Uso: python3 taglia_bronchi.py anatomia.json uscita.json   (si ferma se la superficie resta aperta). Alessandro Cuollo."""
+Uso: python3 taglia_bronchi.py anatomia.json uscita.json [--intero]   (--intero: unisce senza accorciare, per la puntata 1, che segue un ramo basso fino agli alveoli; si ferma se la superficie resta aperta). Alessandro Cuollo."""
 import base64, collections, json, os, sys
 import numpy as np
 from scipy import ndimage as nd
@@ -85,7 +85,7 @@ def unica(v, f, passo=0.0006, triangoli=70000):
 
 
 def main():
-    A = json.load(open(sys.argv[1])); G = A['gruppi']; h = cupola(*apri(G['diaframma'])); v, f = salda(*apri(G['trachea']))
+    A = json.load(open(sys.argv[1])); G = A['gruppi']; intero = '--intero' in sys.argv; h = (lambda p: np.full(len(p), -9.0)) if intero else cupola(*apri(G['diaframma'])); v, f = salda(*apri(G['trachea']))
     lab0 = pezzi(len(v), f); s = v[:, 1] - h(v) - MARGINE; s[np.abs(s) < 1e-7] = 1e-7
     V, F, tappi = taglia(v, f, s); lab = pezzi(len(V), F); usati = np.unique(F); C = [np.array([i for i in usati if lab[i] == k]) for k in np.unique(lab[usati])]
     # si tiene ciò che è ancora attaccato alla trachea; nell'atlante i segmenti si toccano senza essere saldati
@@ -97,8 +97,10 @@ def main():
     tieni = {lab[C[i][0]] for i in dentro}; via = [len(C[i]) for i in range(len(C)) if i not in dentro]; F = F[[lab[t[0]] in tieni for t in F]]
     u, k = np.unique(F, return_inverse=True); V, F = V[u], k.reshape(-1, 3); ap = aperti(V, F); print(f"{sys.argv[1]}: {len(f)} -> {len(F)} triangoli, {tappi} tappi, {len(via)} pezzi staccati tolti {via}, aperti {ap}")
     if (ap if isinstance(ap, (int, float)) else ap[0]): sys.exit('superficie aperta')
-    V, F = unica(V, F); ap = aperti(V, F); print(f'   superficie unica: {len(F)} triangoli, {len(np.unique(pezzi(len(V), F)[F[:, 0]]))} pezzo, aperti {ap}')
+    V, F = unica(V, F, triangoli=110000 if intero else 70000); ap = aperti(V, F); print(f'   superficie unica: {len(F)} triangoli, {len(np.unique(pezzi(len(V), F)[F[:, 0]]))} pezzo, aperti {ap}')
     if (ap if isinstance(ap, (int, float)) else ap[0]): sys.exit('superficie aperta')
+    if 'laringe' in G:   # la trachea entra nella cricoide: con le due pareti alla stessa distanza i pixel si alternavano (puntata 1)
+        L = apri(G['laringe'])[0]; y0 = L[:, 1].min(); su = V[:, 1] > y0 - 0.002; c = V[su][:, [0, 2]].mean(0); k = 1 - 0.14 * np.clip((V[su, 1] - y0 + 0.002) / 0.003, 0, 1); V[su, 0] = c[0] + (V[su, 0] - c[0]) * k; V[su, 2] = c[1] + (V[su, 2] - c[1]) * k
     G['trachea'] = impacchetta(V, F); corti = []
     for b in A['bronchi']:
         P = np.array(b['punti']); q = P[:, 1] - h(P) - MARGINE; fine = len(P)
