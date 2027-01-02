@@ -120,6 +120,8 @@ def percorri(A):
             o = int(np.argmin(np.linalg.norm(c - B[-1], axis=1))); giu = via(c, albero(c, r, c[o]), fine); tratto(ga, B, 0.0021, flusso(0.25, B)); P = np.concatenate([via(c, T, B[0]), B[1:], giu[1:]])
         elif p['nome'].startswith('testa'):      # ogni lato per la sua carotide, fino all'arteria cerebrale anteriore
             s = 1 if p['nome'].endswith('sx') else -1; P = via(c, albero(c, r, cuore, (c[:, 1] < 1.345) | (c[:, 0] * s > 0.002) & ~((c[:, 1] > 1.40) & (c[:, 1] < 1.47) & (c[:, 2] < 0.088))), np.array([s * 0.004, 1.567, 0.075]))
+        elif p['nome'] == 'pancia':      # dall'aorta al tronco celiaco e all'arteria del fegato, non lungo la parete davanti
+            P = via(c, albero(c, r, cuore, ~((c[:, 2] > 0.150) & (c[:, 1] > 0.98) & (c[:, 1] < 1.26)) & ~((np.abs(c[:, 0]) > 0.075) & (c[:, 1] < 1.3))), np.array([-0.051, 1.109, 0.123]))
         else: P = via(c, T, fine)
         ART[p['nome']] = metti('arterie', p['nome'], P)
     # vene: il tronco dall'atlante; quelle degli arti corrono accanto alle arterie, verso la linea mediana

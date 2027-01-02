@@ -60,7 +60,7 @@
   /* ============================================================ schede */
   const m = (p, o) => Object.assign({ gruppo: mac, punto: v3(p) }, o), ci = (p, o) => Object.assign({ gruppo: cel, punto: v3(p) }, o);
   const SCHEDE = [
-    { id: 'padiglione', titolo: 'Padiglione', sotto: 'raccoglie il suono', punto: [0.080, 1.522, 0.080], verso: { dx: 330, dy: -60 }, versoV: { dx: 120, dy: -170 }, inizio: T_PAD - 0.5, fine: F(2, 0.36) },
+    { id: 'padiglione', titolo: 'Padiglione', sotto: 'raccoglie il suono', punto: [0.080, 1.522, 0.080], verso: { dx: 330, dy: -60 }, versoV: { dx: 120, dy: -170 }, inizio: T_PAD - 0.72, fine: F(2, 0.36) - 0.3 },
     m([-10, 1.0, -4], { id: 'condotto', titolo: 'Condotto uditivo', verso: { dx: 230, dy: 250 }, versoV: { dx: 110, dy: 240 }, inizio: Math.max(TP(2, 'condotto', 0.4), F(2, 0.44)) + 0.1, fine: F(3, -0.04) }),
     m([-24.6, 1.6, 2.5], { id: 'timpano', titolo: 'Timpano', sotto: 'vibra con il suono', verso: { dx: -400, dy: 150 }, versoV: { dx: -150, dy: -250 }, inizio: T_TIM, fine: F(3, -0.02) }),
     m([-26.4, 8.6, 1.4], { id: 'martello', titolo: 'Martello', verso: { dx: 360, dy: -60 }, versoV: { dx: 150, dy: -110 }, inizio: T_OSS + 0.5, fine: T_COC }), m([-29.4, 7.6, 1.4], { id: 'incudine', titolo: 'Incudine', verso: { dx: -360, dy: -40 }, versoV: { dx: -140, dy: -90 }, inizio: T_OSS + 1.0, fine: T_COC }), m([-33.2, 1.0, 0.9], { id: 'staffa', titolo: 'Staffa', verso: { dx: -330, dy: 170 }, versoV: { dx: -110, dy: 230 }, inizio: T_OSS + 1.5, fine: T_COC }),

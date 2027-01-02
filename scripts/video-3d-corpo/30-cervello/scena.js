@@ -46,9 +46,9 @@
   /* ============================================================ schede */
   const SCHEDE = [
     { id: 'cervello', titolo: 'Cervello', sotto: 'due emisferi', punto: [0.045, 1.595, 0.095], verso: { dx: -420, dy: -40 }, versoV: { dx: -130, dy: -140 }, inizio: TP(2, 'cervello', 0.20), fine: F(3, -0.03) },
-    { id: 'cervelletto', titolo: 'Cervelletto', colore: '#a9d6f2', punto: [0.040, 1.511, 0.030], verso: { dx: 330, dy: 110 }, versoV: { dx: 160, dy: 120 }, inizio: TP(2, 'cervelletto', 0.90) - 0.3, fine: F(4, -0.04) },
+    { id: 'cervelletto', titolo: 'Cervelletto', colore: '#a9d6f2', punto: [0.040, 1.511, 0.030], verso: { dx: 330, dy: 110 }, versoV: { dx: 230, dy: 55 }, inizio: TP(2, 'cervelletto', 0.90) - 0.3, fine: F(4, -0.04) },
     { id: 'tronco', titolo: 'Tronco encefalico', colore: '#f6dc55', punto: [0.012, 1.500, 0.082], verso: { dx: -400, dy: 130 }, versoV: { dx: -130, dy: 290 }, inizio: TP(3, 'tronco', 0.25), fine: F(4, -0.04) },
-    { id: 'midollo', titolo: 'Midollo spinale', punto: [0.004, 1.440, 0.049], verso: { dx: 320, dy: 20 }, versoV: { dx: 150, dy: 60 }, inizio: TP(3, 'midollo', 0.75), fine: F(4, -0.04) },
+    { id: 'midollo', titolo: 'Midollo spinale', punto: [0.004, VERT ? 1.456 : 1.440, 0.049], verso: { dx: 320, dy: 20 }, versoV: { dx: 245, dy: 62 }, inizio: TP(3, 'midollo', 0.75), fine: F(4, -0.04) },
     { id: 'corteccia', titolo: 'Corteccia', sotto: 'piena di pieghe', punto: [0.046, 1.600, 0.075], verso: { dx: -330, dy: 130 }, versoV: { dx: -130, dy: 260 }, inizio: TP(4, 'corteccia', 0.12) - 0.3, fine: T_FO },
     { id: 'frontale', titolo: 'Lobo frontale', sotto: 'movimenti volontari, emozioni', colore: '#7fb0ff', punto: [0.046, 1.590, 0.130], verso: { dx: -360, dy: -90 }, versoV: { dx: -70, dy: -240 }, inizio: TP(6, 'frontale', 0.10), fine: F(7, -0.03) },
     { id: 'parietale', titolo: 'Lobo parietale', sotto: 'tatto, temperatura, spazio', colore: '#f6dc55', punto: [0.050, 1.597, 0.035], verso: { dx: 360, dy: -70 }, versoV: { dx: 90, dy: -210 }, inizio: TP(7, 'parietale', 0.05), fine: F(8, -0.03) },
@@ -58,7 +58,7 @@
     { id: 'emsin', titolo: 'Emisfero sinistro', punto: [0.040, 1.605, 0.080], verso: { dx: 380, dy: 20 }, versoV: { dx: 100, dy: 90 }, inizio: TP(11, 'sinistro', 0.12), fine: M12 },
     { id: 'mandes', titolo: 'Metà destra', sotto: 'del corpo', punto: VIA[0].c.getPointAt(0.72).toArray(), verso: { dx: -360, dy: -60 }, versoV: { dx: -60, dy: -190 }, inizio: TP(11, 'destra', 0.45), fine: M12 },
     { id: 'lingua', titolo: 'Linguaggio', sotto: 'nella maggior parte delle persone', punto: [0.066, 1.555, 0.033], verso: { dx: 300, dy: 190 }, versoV: { dx: 60, dy: 250 }, inizio: TP(12, 'linguaggio', 0.60) - 0.2, fine: M13 },
-    { id: 'cbl2', titolo: 'Cervelletto', sotto: 'coordina, tiene l’equilibrio', colore: '#a9d6f2', punto: [0.030, 1.512, 0.020], verso: { dx: -400, dy: 110 }, versoV: { dx: 250, dy: -110 }, inizio: TP(16, 'cervelletto', 0.10), fine: M18 },
+    { id: 'cbl2', titolo: 'Cervelletto', sotto: 'coordina, tiene l’equilibrio', colore: '#a9d6f2', punto: [0.030, 1.512, 0.020], verso: { dx: -400, dy: 110 }, versoV: { dx: 250, dy: -190 }, inizio: TP(16, 'cervelletto', 0.10) + (VERT ? 9000 : 0), fine: M18 + (VERT ? 9000 : 0) },
     { id: 'tro2', titolo: 'Tronco encefalico', sotto: 'regola respiro e battito', colore: '#f6dc55', punto: [0.010, 1.495, 0.080], verso: { dx: 400, dy: 20 }, versoV: { dx: 150, dy: 210 }, inizio: TP(18, 'tronco', 0.10), fine: M19 }];
   const SCENE = [{ nome: 'Dentro il cranio', inizio: 0 }, { nome: 'La corteccia e le pieghe', inizio: F(4, -0.03) }, { nome: 'I lobi', inizio: F(5, -0.03) }, { nome: 'Due emisferi in contatto', inizio: F(10, -0.03) }, { nome: 'Sinistra e destra', inizio: F(11, -0.03) }, { nome: 'Logici o creativi?', inizio: F(13, -0.03) }, { nome: 'Prendere un bicchiere', inizio: F(15, -0.03) }, { nome: 'Anche mentre dormiamo', inizio: F(18, -0.03) }, { nome: 'Zone che lavorano insieme', inizio: F(19, -0.03) }];
 

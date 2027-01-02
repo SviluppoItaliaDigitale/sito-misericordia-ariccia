@@ -64,7 +64,7 @@
     ml([0, 0, 0], { punto: t => posI(SEG_I, t).clone(), id: 'immuni', titolo: 'Cellule immunitarie', verso: { dx: -330, dy: -210 }, versoV: { dx: -60, dy: -290 }, inizio: TP(3, 'immunitarie', 0.5) - 0.2, fine: E2 }),
     ml([0, 0, 0], { punto: t => posE(SEG_E, t).clone(), id: 'estranee', titolo: 'Sostanze da riconoscere', verso: { dx: -420, dy: 250 }, versoV: { dx: -60, dy: 330 }, inizio: TP(3, 'sostanze', 0.65) - 0.2, fine: E2 }),
     { id: 'sbocco', titolo: 'La linfa torna nel sangue', sotto: 'alla base del collo', colore: '#9fb4ff', punto: SBSX, verso: { dx: 360, dy: -130 }, versoV: { dx: 120, dy: -230 }, inizio: TP(4, 'ritorna', 0.5) - 0.2, fine: F(4, 0.99) + 0.6 },
-    { id: 'grassi', titolo: 'Alcuni grassi', sotto: 'dall’intestino alla linfa', colore: '#7CFFB2', punto: [0.006, 1.008, 0.104], verso: { dx: 420, dy: -90 }, versoV: { dx: 130, dy: -330 }, inizio: TP(5, 'grassi', 0.75) - 0.3, fine: F(5, 0.99) + 0.6 },
+    { id: 'grassi', titolo: 'Alcuni grassi', sotto: 'dall’intestino alla linfa', colore: '#7CFFB2', punto: [0.006, 1.008, 0.104], verso: { dx: 420, dy: -90 }, versoV: { dx: 130, dy: -330 }, inizio: TP(5, 'grassi', 0.75) - 0.3, fine: F(5, 0.99) + 0.1 },
     { id: 'milza', titolo: 'Milza', punto: [0.098, 1.090, 0.120], verso: { dx: 330, dy: 60 }, versoV: { dx: 120, dy: 230 }, inizio: TP(6, 'milza', 0.02), fine: M7 },
     { id: 'timo', titolo: 'Timo', sotto: 'dietro lo sterno', punto: [-0.006, 1.296, 0.150], verso: { dx: -360, dy: -60 }, versoV: { dx: -130, dy: -250 }, inizio: VERT ? Math.max(TP(6, 'timo', 0.12), F(6, 0.13)) : TP(6, 'timo', 0.12), fine: M7 },
     { id: 'nodi2', titolo: 'Linfonodi', punto: [0.130, 1.285, 0.104], verso: { dx: 330, dy: -90 }, versoV: { dx: 100, dy: -210 }, inizio: TP(6, 'linfonodi', 0.25), fine: M7 },

@@ -13,9 +13,9 @@ Fonti: **[A]** Linee guida RCP 2025 di Italian Resuscitation Council, cap. 12 (1
 | 4 | Nella risposta iniziale il battito accelera e il flusso si riduce prima ad arti, pelle e muscoli, e più tardi a cuore e cervello. | fisiologia consolidata, fonte da aggiungere |
 | 5 | Poi il flusso si riduce dappertutto, cervello compreso. | [B] |
 | 6 | Cinque segnali, con la scritta che **da soli non bastano per una diagnosi**. | [B] |
-| 7 | Azioni: 112, non lasciare sola la persona; pressione **diretta sulla ferita** se l'emorragia è importante. | [A] p. 15, [C] |
-| 8 | Nessun valore di pressione o battito come soglia; nessuna persona ferita, niente da bere o da mangiare. | [A], [B] |
-| 9 | Persona **sdraiata sulla schiena**, al caldo; gambe non sollevate nella figura. | Linee guida RCP 2025 di IRC, cap. 12, p. 24 (posizione supina) e p. 19 (coperte) |
+| 7 | Azioni: 112, non lasciare sola la persona; pressione **diretta sulla ferita** se l'emorragia è importante. | pressione: [A] p. 15; 112 e non lasciare sola: [C], [A] p. 12 (dolore toracico) |
+| 8 | Nessun valore di pressione o battito come soglia; nessuna persona ferita, niente da bere o da mangiare. | [B] per cibo e bevande; il resto è una scelta della collana |
+| 9 | Persona **sdraiata sulla schiena**, al caldo; gambe non sollevate nella figura. | Linee guida RCP 2025 di IRC, cap. 12, p. 24 (posizione supina; sollevare le gambe non è raccomandato di routine, mentre MedlinePlus lo consiglia: vale IRC) e p. 19 (coperte) |
 | 10 | Se respira male o ha dolore al petto resta nella posizione in cui sta meglio: la scheda non mostra una figura sdraiata. | [A] p. 12 (dolore toracico: seduta o sdraiata, in posizione comoda) e p. 27 (anafilassi con difficoltà respiratoria: seduta); dossier del sito |
 
 Per la pagina: l'emorragia importante si preme **subito**, mentre si chiama il 112 in vivavoce ([A] p. 9); se non risponde ma respira normalmente, posizione laterale

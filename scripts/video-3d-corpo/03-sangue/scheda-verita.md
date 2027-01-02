@@ -28,6 +28,6 @@ Diseases», <https://medlineplus.gov/bonemarrowdiseases.html>; **[G]** MedlinePl
 Disegnati e coperti dalla nota «SCHEMA · NON IN SCALA»: il vaso ingrandito, le cellule, la ferita, la garza.
 
 Per la pagina: senza medicazione un panno pulito o la mano; garza inzuppata: aggiungerne un'altra sopra, senza toglierla; oggetto conficcato: non estrarlo,
-premere intorno; emorragia grave di un arto che la pressione non ferma: laccio emostatico (IRC p. 15: il prima possibile, annotando l'ora; p. 35: 5-7 cm sopra la ferita, mai su un'articolazione, senza allentarlo); premi subito e chiama
-il 112 in vivavoce, o fai chiamare (IRC p. 9); chi prende anticoagulanti può sanguinare molto;
+premere intorno; emorragia grave di un arto che la pressione non ferma: laccio emostatico (IRC p. 15: il prima possibile, annotando l'ora; p. 35: 5-7 cm sopra la ferita, mai su un'articolazione, senza allentarlo né rimuoverlo); premi subito (IRC p. 9)
+e chiama o fai chiamare il 112 ([C]; per il vivavoce serve una fonte propria, da aggiungere); chi prende anticoagulanti può sanguinare molto;
 non tutti gli ictus dipendono da un coagulo.

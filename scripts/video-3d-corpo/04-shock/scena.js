@@ -11,9 +11,9 @@
 
   /* ============================================================ le tre cause, ingrandite */
   const CU = v3(P.cuore), UB = 0.004, macro = new THREE.Group(); dentro.add(macro); macro.position.copy(CU); macro.scale.setScalar(UB);
-  const DX = VERT ? 0 : 4.1, DY = VERT ? 2.95 : 0, VX = VERT ? -2.3 : 0, V1 = FLUSSI.vaso(K, macro, { seme: 1, lungo: 1.7, globuli: 50 }), V2 = FLUSSI.vaso(K, macro, { seme: 2, lungo: 1.7, globuli: 50, corsa: 0.22 });
+  const DX = VERT ? 0 : 4.1, DY = VERT ? 2.95 : 0, VX = VERT ? -2.3 : 0, V1 = FLUSSI.vaso(K, macro, { seme: 1, lungo: 1.7, globuli: 50 }), V2 = FLUSSI.vaso(K, macro, { seme: 2, lungo: 1.7, globuli: 50, corsa: VERT ? 0.02 : 0.22, libero: VERT ? 0 : 1.0 });
   V1.g.position.set(VX - DX, DY, 0); V2.g.position.set(VX, 0, 0);
-  const cuore = new THREE.Group(); macro.add(cuore); cuore.position.set(VX + DX, VERT ? -2.95 : 0, 0); const KC = (VERT ? 2.15 : 2.7) / 0.115, MC = [];
+  const cuore = new THREE.Group(); macro.add(cuore); cuore.position.set(VX + DX, VERT ? -2.80 : 0, 0); const KC = (VERT ? 1.95 : 2.7) / 0.115, MC = [];
   T.CUORE.forEach(n => { const o = PARTI[n], m = std(o.material.color.getHex(), { emissive: o.material.color.clone(), emissiveIntensity: 0.12 }), me = new THREE.Mesh(o.geometry, m); me.position.copy(CU).multiplyScalar(-KC); me.scale.setScalar(KC); me.frustumCulled = false; me.renderOrder = 3; cuore.add(me); MC.push(m); });
   const fv = FLUSSI.fase([[0, 1.3]]), f1 = FLUSSI.fase([[0, 1.3], [T_C1, 1.3], [T_C1 + 1.5, 0.7]]), f2 = FLUSSI.fase([[0, 1.3], [T_C2, 1.3], [T_C2 + 1.5, 0.45]]);
 
@@ -41,7 +41,7 @@
     { id: 'poco', titolo: 'Arriva meno sangue', sotto: 'quindi meno ossigeno ai tessuti', colore: '#FF9B8F', punto: VERT ? [0.03, 1.60, 0.1] : K.A.percorsi[5].punti[190], verso: { dx: 370, dy: 30 }, versoV: { dx: 190, dy: -120 }, inizio: T_CALO + 0.5, fine: F(3, -0.03) },
     mac(VERT ? -0.75 : -DX, VERT ? DY : -1.0, { id: 'c1', titolo: 'Meno sangue nei vasi', sotto: 'per esempio un’emorragia', colore: '#FF9B8F', verso: { dx: 0, dy: 165 }, versoV: { dx: 330, dy: 0 }, inizio: T_C1, fine: E1 }),
     mac(t => (VERT ? [-0.75, 0, 0] : [0, mix(1, 1.38, ss(T_C2, T_C2 + 1.5, t)) + 0.075, 0]), null, { id: 'c2', titolo: 'Vasi troppo dilatati', sotto: 'grave reazione allergica', colore: '#FF9B8F', verso: { dx: 0, dy: -165 }, versoV: { dx: 330, dy: 0 }, inizio: T_C2, fine: E1 }),
-    mac(VERT ? -1.35 : DX, VERT ? -2.95 : -0.75, { id: 'c3', titolo: 'Il cuore pompa meno', sotto: 'problema cardiaco', colore: '#FF9B8F', verso: { dx: 0, dy: 205 }, versoV: { dx: 330, dy: 0 }, inizio: T_C3, fine: E1 }),
+    mac(VERT ? -1.40 : DX, VERT ? -2.80 : -0.75, { id: 'c3', titolo: 'Il cuore pompa meno', sotto: 'problema cardiaco', colore: '#FF9B8F', verso: { dx: 0, dy: 205 }, versoV: { dx: 330, dy: 0 }, inizio: T_C3, fine: E1 }),
     { id: 'batt', titolo: 'Battito più veloce', punto: CU, verso: { dx: 370, dy: -30 }, versoV: { dx: 220, dy: 120 }, inizio: T_ACC, fine: F(5, -0.06) },
     { id: 'pelle', titolo: 'Meno flusso', sotto: 'alla pelle e ai muscoli', colore: '#FF9B8F', punto: K.A.percorsi[5].punti[VERT ? 155 : 170], verso: { dx: 370, dy: 60 }, versoV: { dx: 290, dy: 10 }, inizio: T_RID, fine: F(5, -0.06) },
     { id: 'vitali', titolo: 'Cuore e cervello', sotto: 'serviti il più a lungo possibile', colore: '#7CFFB2', punto: [-0.03, 1.55, 0.1], verso: { dx: -480, dy: 40 }, versoV: { dx: -250, dy: -135 }, inizio: T_VIT, fine: F(5, -0.06) }];

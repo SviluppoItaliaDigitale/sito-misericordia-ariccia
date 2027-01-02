@@ -8,9 +8,9 @@
   const T_FINE = F(8, 0.62), T_COA = TP(3, 'coagulo', 0.12) - 0.3, T_STA = TP(4, 'staccarsi', 0.2) - 0.3, T_CU = TP(4, 'cuore', 0.5), T_POL = TP(4, 'arterie', 0.75);
   const Q = TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }]), T = TORACE.monta(K, Q), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.30]]), battito = FLUSSI.fase([[0, 1.15]]);
 
-  /* ---------- vene profonde delle gambe, accanto alle arterie: dalla caviglia al bacino */
+  /* ---------- vene profonde delle gambe (vasi.py): dalla caviglia al bacino */
   const perc = (tipo, nome) => A.percorsi.find(p => p.tipo === tipo && p.nome === nome).punti.map(v3);
-  const gamba = lato => { const a = perc('arterie', 'gamba_' + lato), b = perc('vene', 'bacino_' + lato), fine = b[b.length - 1], s = lato === 'sx' ? 1 : -1, g = a.filter(p => p.y < fine.y - 0.02 && p.y > 0.04).map(p => p.clone().add(new THREE.Vector3(-0.007 * s, 0, -0.009))); return { su: g.reverse().concat([fine]), bacino: b.slice().reverse() }; };
+  const gamba = lato => { const b = perc('vene', 'bacino_' + lato), g = perc('vene', 'gamba_' + lato).slice(b.length - 1).filter(p => p.y > 0.04); return { su: g.reverse(), bacino: b.slice().reverse() }; };
   const GS = gamba('sx'), GD = gamba('dx'), mVe = std(0x4f7fe8, { roughness: 0.5, depthWrite: false }), VENE = []; [GS, GD].forEach(g => { const me = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(g.su), 160, 0.0046, 12), mVe); me.renderOrder = 2; dentro.add(me); VENE.push(me); });
   const POLM = perc('arterie_polm', 'dx_basso'), VIA = new THREE.CatmullRomCurve3(GS.su.slice(Math.round(GS.su.length * 0.30)).filter((_, i) => i % 6 === 0).concat(GS.bacino.filter((_, i) => i % 6 === 0), [v3(P.cav_ad), v3(P.cav_vd), v3(P.tronco_polm)], POLM.filter((_, i) => i % 6 === 2 && i < POLM.length * 0.46)), false, 'centripetal');
   const LV = VIA.getLength(), vicinoA = p => { let b = [9, 0]; for (let i = 0; i <= 400; i++) { const d = VIA.getPointAt(i / 400).distanceTo(p); if (d < b[0]) b = [d, i / 400]; } return b[1]; }, U_CU = vicinoA(v3(P.cav_ad));
@@ -53,8 +53,8 @@
     mac(t => inMacro(XV[1] + 0.55, -0.45, 0.02), { id: 'valvola', titolo: 'Valvola', sotto: 'si apre solo verso il cuore', verso: { dx: 420, dy: -30 }, versoV: { dx: 130, dy: 210 }, inizio: TP(2, 'valvole', 0.45), fine: T_COA - 0.1 }),
     mac(VERT ? [-2.1, 0.3, 0.9] : [2.1, -0.5, 0.9], { id: 'muscolo', titolo: 'Muscolo', sotto: 'quando si muove, spinge', verso: { dx: 330, dy: 130 }, versoV: { dx: 50, dy: 400 }, inizio: TP(2, 'muscoli', 0.25), fine: T_COA - 0.1 }),
     mac(t => inMacro(FER[0], FER[1] * 0.9, 0.35), { id: 'trombo', titolo: 'Coagulo', sotto: 'in una vena profonda', colore: '#FF9B8F', verso: { dx: -440, dy: 40 }, versoV: { dx: -180, dy: 190 }, inizio: T_COA + 1.2, fine: E1 - 0.1 }),
-    { id: 'viaggia', titolo: 'Il coagulo si sposta', sotto: 'con il sangue', colore: '#FF9B8F', punto: t => VIA.getPointAt(clamp(posto(t))), verso: { dx: 400, dy: -60 }, versoV: { dx: 160, dy: 190 }, inizio: E1 + 0.6, fine: T_CU + 2.0 },
-    { id: 'destro', titolo: 'Cuore destro', punto: v3(P.cav_ad), verso: { dx: -460, dy: 130 }, versoV: { dx: -190, dy: 280 }, inizio: T_CU + 1.9, fine: F(5, -0.05) },
+    { id: 'viaggia', titolo: 'Il coagulo si sposta', sotto: 'con il sangue', colore: '#FF9B8F', punto: t => VIA.getPointAt(clamp(posto(t))), verso: { dx: 400, dy: -60 }, versoV: { dx: 160, dy: 190 }, inizio: E1 + 0.74, fine: T_CU + 2.12 },
+    { id: 'destro', titolo: 'Cuore destro', punto: v3(P.cav_ad), verso: { dx: -460, dy: 130 }, versoV: { dx: -190, dy: 280 }, inizio: 0.15 + T_CU + 1.9, fine: F(5, -0.05) },
     { id: 'aria', titolo: 'L’aria arriva', punto: t => T.respira(ARIA.clone(), T.resp(t)), verso: { dx: -420, dy: 190 }, versoV: { dx: -60, dy: 300 }, inizio: TP(5, 'aria', 0.25), fine: F(6, -0.05) },
     { id: 'blocco', titolo: 'Il sangue non passa', sotto: 'il coagulo chiude l’arteria', colore: '#FF9B8F', punto: () => VIA.getPointAt(1), verso: { dx: -420, dy: -120 }, versoV: { dx: -170, dy: -190 }, inizio: TP(5, 'sangue', 0.45) - 0.2, fine: F(6, -0.05) }];
   const SCENE = [{ nome: 'Il ritorno del sangue', inizio: 0 }, { nome: 'Muscoli e valvole', inizio: F(2, -0.03) }, { nome: 'La trombosi venosa profonda', inizio: F(3, -0.03) }, { nome: 'Il viaggio del coagulo', inizio: F(4, -0.03) }, { nome: 'L’embolia polmonare', inizio: F(5, -0.03) }, { nome: 'I segnali', inizio: F(6, -0.03) }, { nome: 'Niente fai da te', inizio: F(7, -0.03) }, { nome: 'Cure e prevenzione', inizio: F(8, -0.03) }];
