@@ -16,7 +16,7 @@ Diseases», <https://medlineplus.gov/bonemarrowdiseases.html>; **[G]** MedlinePl
 | 2 | Le piastrine sono **più piccole** dei globuli rossi; i globuli bianchi sono più grandi. | [G] per le piastrine («They are smaller than red or white blood cells»); globuli bianchi: testi universitari aperti (LibreTexts, «Components of Blood») |
 | 3 | Ordine: parete lesa, piastrine che si accumulano, primo tappo, rete di fibrina, coagulo consolidato. | [A] |
 | 4 | La fibrina è una **rete** di filamenti che trattiene le cellule. | [A] |
-| 5 | Il coagulo chiude la **lesione della parete**: il lume resta libero e il sangue continua a scorrere. | [A] |
+| 5 | Il coagulo chiude la **lesione della parete**: il lume resta libero e il sangue continua a scorrere. | [A] per la lesione chiusa; il lume libero è fisiologia, fonte da aggiungere |
 | 6 | Il sangue esce solo dalla lesione, diminuisce mentre il tappo si forma e **si ferma** quando il tappo è formato. | [A] |
 | 7 | Nella ferita più grande il coagulo è incompleto e il sangue continua a uscire. | [C], [D] |
 | 8 | La pressione è **diretta, sulla ferita**, con una medicazione; la perdita diminuisce, non si azzera di colpo. | [B] pp. 15 e 35 |
@@ -28,5 +28,6 @@ Diseases», <https://medlineplus.gov/bonemarrowdiseases.html>; **[G]** MedlinePl
 Disegnati e coperti dalla nota «SCHEMA · NON IN SCALA»: il vaso ingrandito, le cellule, la ferita, la garza.
 
 Per la pagina: senza medicazione un panno pulito o la mano; garza inzuppata: aggiungerne un'altra sopra, senza toglierla; oggetto conficcato: non estrarlo,
-premere intorno; emorragia grave di un arto che la pressione non ferma: laccio emostatico (IRC pp. 15 e 35); chi prende anticoagulanti può sanguinare molto;
+premere intorno; emorragia grave di un arto che la pressione non ferma: laccio emostatico (IRC p. 15: il prima possibile, annotando l'ora; p. 35: 5-7 cm sopra la ferita, mai su un'articolazione, senza allentarlo); premi subito e chiama
+il 112 in vivavoce, o fai chiamare (IRC p. 9); chi prende anticoagulanti può sanguinare molto;
 non tutti gli ictus dipendono da un coagulo.

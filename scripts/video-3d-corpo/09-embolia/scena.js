@@ -51,7 +51,7 @@
   const SCHEDE = [
     { id: 'vene', titolo: 'Vene profonde', sotto: 'riportano il sangue al cuore', punto: GS.su[Math.round(GS.su.length * 0.55)], verso: { dx: 400, dy: -30 }, versoV: { dx: 130, dy: -250 }, inizio: 0.4, fine: M1 + 0.1 },
     mac(t => inMacro(XV[1] + 0.55, -0.45, 0.02), { id: 'valvola', titolo: 'Valvola', sotto: 'si apre solo verso il cuore', verso: { dx: 420, dy: -30 }, versoV: { dx: 130, dy: 210 }, inizio: TP(2, 'valvole', 0.45), fine: T_COA - 0.1 }),
-    mac([2.1, VERT ? -1.1 : -0.5, 0.9], { id: 'muscolo', titolo: 'Muscolo', sotto: 'quando si muove, spinge', verso: { dx: 330, dy: 130 }, versoV: { dx: -60, dy: 170 }, inizio: TP(2, 'muscoli', 0.25), fine: T_COA - 0.1 }),
+    mac(VERT ? [-2.1, 0.3, 0.9] : [2.1, -0.5, 0.9], { id: 'muscolo', titolo: 'Muscolo', sotto: 'quando si muove, spinge', verso: { dx: 330, dy: 130 }, versoV: { dx: 50, dy: 400 }, inizio: TP(2, 'muscoli', 0.25), fine: T_COA - 0.1 }),
     mac(t => inMacro(FER[0], FER[1] * 0.9, 0.35), { id: 'trombo', titolo: 'Coagulo', sotto: 'in una vena profonda', colore: '#FF9B8F', verso: { dx: -440, dy: 40 }, versoV: { dx: -180, dy: 190 }, inizio: T_COA + 1.2, fine: E1 - 0.1 }),
     { id: 'viaggia', titolo: 'Il coagulo si sposta', sotto: 'con il sangue', colore: '#FF9B8F', punto: t => VIA.getPointAt(clamp(posto(t))), verso: { dx: 400, dy: -60 }, versoV: { dx: 160, dy: 190 }, inizio: E1 + 0.6, fine: T_CU + 2.0 },
     { id: 'destro', titolo: 'Cuore destro', punto: v3(P.cav_ad), verso: { dx: -460, dy: 130 }, versoV: { dx: -190, dy: 280 }, inizio: T_CU + 1.9, fine: F(5, -0.05) },

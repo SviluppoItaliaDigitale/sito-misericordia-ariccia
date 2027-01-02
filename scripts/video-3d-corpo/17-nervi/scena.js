@@ -59,7 +59,7 @@
     { id: 'cervello', titolo: 'Cervello', punto: [0.02, 1.58, 0.14], verso: { dx: 300, dy: -30 }, versoV: { dx: 130, dy: 130 }, inizio: TP(1, 'cervello', 0.05) + 0.2, fine: F(1, 1) + 0.4 },
     { id: 'nervoso', titolo: 'Nervi', sotto: 'raggiungono tutto il corpo', punto: GA[1].getPointAt(0.45).toArray(), verso: { dx: 320, dy: -40 }, versoV: { dx: 130, dy: -130 }, inizio: TP(1, 'nervoso', 0.85) - 0.3, fine: F(1, 1) + 0.9 },
     { id: 'midollo', titolo: 'Midollo spinale', sotto: 'dentro la colonna vertebrale', punto: [0, 1.20, 0.030], verso: { dx: 430, dy: -60 }, versoV: { dx: 130, dy: -330 }, inizio: TP(2, 'colonna', 0.25) - 0.2, fine: M3 },
-    { id: 'rami', titolo: 'Nervi', sotto: 'si diramano a ogni livello', punto: [-0.058, 1.13, 0.030], verso: { dx: 360, dy: 130 }, versoV: { dx: 110, dy: 330 }, inizio: TP(2, 'nervi', 0.55) - 0.2, fine: M3 },
+    { id: 'rami', titolo: 'Nervi', sotto: 'si diramano a ogni livello', punto: [-0.058, VERT ? 1.21 : 1.13, 0.030], verso: { dx: 360, dy: 130 }, versoV: { dx: 110, dy: 360 }, inizio: TP(2, 'nervi', 0.55) - 0.2, fine: M3 },
     mn([2.15, -0.1, 0.5], { id: 'cellula', titolo: 'Cellula nervosa', verso: { dx: -40, dy: -270 }, versoV: { dx: -60, dy: -270 }, inizio: TP(3, 'nervose', 0.2), fine: E3 }),
     mn(VERT ? [0.95, -0.12, 0.25] : [4.6, -0.45, 0.25], { id: 'segnale', titolo: 'Segnale', sotto: 'passa da una cellula all’altra', colore: '#6fdcff', verso: { dx: 60, dy: 240 }, versoV: { dx: -120, dy: 290 }, inizio: TP(3, 'segnali', 0.85) - 0.75, fine: E3 + 0.35 }),
     { id: 'sensitivi', titolo: 'Segnali sensitivi', sotto: 'dalla pelle verso il midollo', colore: '#6fdcff', punto: BR[1].getPointAt(0.70).toArray(), verso: { dx: 330, dy: 40 }, versoV: { dx: 60, dy: -190 }, inizio: TP(4, 'sensoriali', 0.25) - 0.2, fine: F(4, 1) + 0.8 },
@@ -67,7 +67,7 @@
     { id: 'riflesso', titolo: 'Riflesso', sotto: 'risponde già il midollo', punto: [0.004, 1.392, 0.072], verso: { dx: -420, dy: -40 }, versoV: { dx: -190, dy: 190 }, inizio: TP(5, 'midollo', 0.45) - 0.3, fine: F(5, 1) + 0.8 },
     { id: 'dopo', titolo: 'Al cervello arriva dopo', colore: '#6fdcff', punto: [0.030, 1.605, 0.10], verso: { dx: 390, dy: 10 }, versoV: { dx: 250, dy: 150 }, inizio: TP(5, 'consapevoli', 0.8) - 0.3, fine: F(5, 1) + 0.8 },
     { id: 'spinale', titolo: 'Midollo spinale', sotto: 'trasmette segnali', punto: [0, 1.115, 0.047], verso: { dx: 400, dy: -120 }, versoV: { dx: 120, dy: -290 }, inizio: TP(6, 'spinale', 0.05), fine: F(6, 1) + 0.6 },
-    { id: 'osseo', titolo: 'Midollo osseo', sotto: 'produce cellule del sangue', colore: '#FF9B8F', punto: [0.085, 0.915, 0.075], verso: { dx: 360, dy: 60 }, versoV: { dx: 120, dy: 260 }, inizio: TP(6, 'osseo', 0.3) - 0.2, fine: F(6, 1) + 0.6 }];
+    { id: 'osseo', titolo: 'Midollo osseo', sotto: 'produce cellule del sangue', colore: '#FF9B8F', punto: [0.085, 0.915, 0.075], verso: { dx: 360, dy: 60 }, versoV: { dx: 120, dy: 260 }, inizio: TP(6, 'osseo', 0.3) + 0.4, fine: F(6, 1) + 0.6 }];
   const SCENE = [{ nome: 'Cervello e corpo in contatto', inizio: 0 }, { nome: 'Dentro la colonna', inizio: F(2, -0.03) }, { nome: 'Le cellule nervose', inizio: F(3, -0.03) }, { nome: 'Dalla pelle al muscolo', inizio: F(4, -0.03) }, { nome: 'I riflessi', inizio: F(5, -0.03) }, { nome: 'Due midolli diversi', inizio: F(6, -0.03) }, { nome: 'Dopo un trauma importante', inizio: F(7, -0.03) }, { nome: 'Una via da proteggere', inizio: F(8, -0.03) }];
 
   function aggiorna(t, s2) {

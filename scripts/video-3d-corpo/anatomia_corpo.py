@@ -206,6 +206,7 @@ def main():
     for nome, g in A['gruppi'].items():
         A['punti']['lim_' + nome] = [g['lo'], [round(x + y, 4) for x, y in zip(g['lo'], g['sc'])]]
     if cfg.get('bronchi'): A['bronchi'] = percorsi_bronchi(d, el)
+    from vasi import percorri; percorri(A)      # percorsi del sangue dentro i vasi, arteria del braccio e vene degli arti
     json.dump(A, open(a.uscita, 'w')); print('scritto', a.uscita, os.path.getsize(a.uscita) // 1024, 'KB')
 
 
