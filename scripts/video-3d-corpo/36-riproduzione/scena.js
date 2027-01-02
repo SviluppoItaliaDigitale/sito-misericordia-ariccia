@@ -2,7 +2,7 @@
    DNA sono disegnati, con lo stesso stile e lo stesso spazio. Solo organi interni di adulti. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'La riproduzione', frasi: 19, coda: 7, firmaFondo: true }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ senzaCervello: true, titolo: 'La riproduzione', frasi: 19, coda: 7, firmaFondo: true }, window.TORACE.cfg));
   const { THREE, A, clamp, mix, liscia: ss, fin, v3, F, TP, TOTAL, VERT, std, hash, dentro, KIT, testo, pannello, morb } = K, { em } = CELLULA, PI = Math.PI;
   const T_FINE = F(19, 1) + 0.3, T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }]));
   LASTRA.THREE = THREE; const { liscio, specchia } = LASTRA, lastra = (...a) => LASTRA.crea(K, ...a), _v = new THREE.Vector3(), gS = new THREE.SphereGeometry(1, 32, 22), crv = p => new THREE.CatmullRomCurve3(p.map(v3)), ogg = (g, G, m, r = 5) => { const o = new THREE.Mesh(G, m); o.renderOrder = r; o.frustumCulled = false; g.add(o); return o; };

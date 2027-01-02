@@ -3,7 +3,7 @@
    Il coagulo chiude la lesione della parete e non il vaso. Nessuna scena cruenta. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Sangue: perché una ferita smette di sanguinare', firmaFondo: true, frasi: 10, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ senzaCervello: true, titolo: 'Sangue: perché una ferita smette di sanguinare', firmaFondo: true, frasi: 10, coda: 5 }, window.TORACE.cfg));
   const { THREE, A, clamp, mix, morb, liscia: ss, fin, v3, F, TP, TOTAL, VERT, hash, std, dentro, KIT, testo, pannello } = K;
   const T_FINE = F(10, 0.995), T_DANNO = TP(2, 'danneggia', 0.2) - 0.2, T_PIA = TP(2, 'piastrine', 0.5) - 0.3, T_TAPPO = TP(2, 'formano', 0.8), T_FIB = TP(3, 'rete', 0.5) - 0.3, T_CONS = TP(3, 'consolida', 0.75);
   const T_PRESS = TP(6, 'pressione', 0.05) + 0.2, T_CALA = TP(6, 'diminuire', 0.5) - 0.3;

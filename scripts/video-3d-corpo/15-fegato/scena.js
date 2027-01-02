@@ -2,7 +2,7 @@
    il sangue entra dalla vena porta e dall'arteria, esce verso la vena cava; la bile scende nel duodeno. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Il fegato: un laboratorio silenzioso', frasi: 10, coda: 5, firmaFondo: true }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ senzaCervello: true, titolo: 'Il fegato: un laboratorio silenzioso', frasi: 10, coda: 5, firmaFondo: true }, window.TORACE.cfg));
   const { THREE, clamp, mix, liscia: ss, fin, v3, F, TP, TOTAL, VERT, std, hash, dentro, PARTI } = K;
   const T_FINE = F(10, 0.60), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]);
   const acc = { feg: { value: 0 }, cis: { value: 0 }, por: { value: 0 }, ten: { value: 0 } }, MOR = { depthWrite: false, side: THREE.FrontSide };

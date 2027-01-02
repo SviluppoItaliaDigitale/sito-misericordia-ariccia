@@ -3,7 +3,7 @@
    attaccati alle ossa. Articolazione e fascio di fibre disegnati come schema. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Muscoli, tendini, articolazioni', firmaFondo: true, frasi: 10, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ senzaCervello: true, titolo: 'Muscoli, tendini, articolazioni', firmaFondo: true, frasi: 10, coda: 5 }, window.TORACE.cfg));
   const { THREE, clamp, mix, morb, liscia: ss, fin, v3, F, TP, TOTAL, VERT, std, hash, dentro, PARTI } = K;
   const T_FINE = F(10, 0.62), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), battito = FLUSSI.fase([[0, 1.15]]);
   const em = (m, e) => { m.emissive = m.color.clone(); m.emissiveIntensity = e; return m; }, chiavi = P => t => { if (t <= P[0][0]) return P[0][1]; for (let i = 1; i < P.length; i++) if (t < P[i][0]) return mix(P[i - 1][1], P[i][1], morb((t - P[i - 1][0]) / (P[i][0] - P[i - 1][0]))); return P[P.length - 1][1]; };

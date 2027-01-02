@@ -69,7 +69,9 @@ window.CORPO = function (cfg) {
         .replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (o.vertice || '') + (cfg.piega ? 'transformed = piega(transformed, transformed);' : ''));
       if (cfg.piega) sh.vertexShader = sh.vertexShader.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal = piega(position, objectNormal) - piega(position, vec3(0.0));');
       let extra = '';
-      if (o.olo) extra += `float rim = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 2.4);
+      if (o.olo) { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vPosOlo;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvPosOlo = position;'); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vPosOlo;'); }
+      // i contorni degli occhi chiusi cadevano sui lobi temporali e confondevano (puntata 1, giro del 2/1/2027): si smorzano, salvo dove gli occhi servono (cfg.occhi)
+      if (o.olo) extra += `float rim = ${cfg.occhi ? '1.0' : '(1.0 - 0.94 * (1.0 - smoothstep(0.016, 0.024, distance(vec3(abs(vPosOlo.x), vPosOlo.y, vPosOlo.z), vec3(0.0315, 1.520, 0.160)))))'} *  pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 2.4);
         diffuseColor.a = clamp((0.035 + 0.75 * rim) * uAlfa, 0.0, 1.0); totalEmissiveRadiance += vec3(0.45, 0.78, 1.0) * rim * 0.9;`;
       if (o.vetro) extra += `float vr = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 1.6);
         diffuseColor.a *= clamp(0.30 + 0.9 * vr, 0.0, 1.0);`;
@@ -79,7 +81,7 @@ window.CORPO = function (cfg) {
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uAlfa, uAcceso;')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + extra);
     };
-    mat.customProgramCacheKey = () => JSON.stringify([o.olo, o.vetro, o.lobo, o.vertice, !!o.acceso, o.tinta]);
+    mat.customProgramCacheKey = () => JSON.stringify([o.olo, !!cfg.occhi, o.vetro, o.lobo, o.vertice, !!o.acceso, o.tinta]);
     return mat;
   }
   /* dissolvenza per particella: f = K.sfuma(mesh); f(i, a) con a 0-1; f.fine(). La misura resta costante, cambia solo
@@ -136,7 +138,8 @@ window.CORPO = function (cfg) {
       const g = m.userData.gestito; m.depthWrite = true; r.render(e.me, camera); m.depthWrite = false; m.userData.gestito = g; r.autoClear = auto; }
     for (const e of VELATI) { const m = e.me.material, M = e.M; if (!M.usata || !e.me.visible || m.depthWrite || m.opacity <= 0.004) continue; M.T.value = M.mira.depthTexture; e.Q.value = e.modo; M.A.value = Math.max(M.A.value, 1 - (1 - m.opacity) * (1 - m.opacity)); }
     if (pronta) r.setRenderTarget(null); vicino.disegna(scena, camera); }
-  function opacita(nome, a) { const m = PARTI[nome]; if (!m) return; m.material.opacity = a; m.visible = a > 0.004; m.userData.a = a; m.material.depthWrite = a > 0.97 && !m.userData.mai; }
+  function opacita(nome, a) { const m = PARTI[nome]; if (!m) return; if (nome === 'cervello' && cfg.senzaCervello) a = 0;   // il cervello si vede solo nelle puntate che ne parlano
+    m.material.opacity = a; m.visible = a > 0.004; m.userData.a = a; m.material.depthWrite = a > 0.97 && !m.userData.mai; }
 
   /* ---------- telecamera a fotogrammi chiave: c bersaglio, az/el gradi, d distanza, dv fattore nel verticale */
   function riempi(CAM) { let p = Object.assign({ fov: 30, dv: 1 }, CAM[0]); for (const k of CAM) { for (const x of ['c', 'az', 'el', 'd', 'fov', 'dv']) if (k[x] == null) k[x] = p[x]; p = k; }
@@ -233,7 +236,8 @@ window.CORPO = function (cfg) {
      dentro un organo che diventa trasparente (da 1 a 0,86) si fonde l'immagine piena con quella trasparente. Trovato nella puntata 4. */
   const stile = { lon: 1 }; let PEZZI = null;
   function pieni() {
-    const G = {}, lon = clamp(stile.lon); for (const n in PARTI) { const m = PARTI[n], a = m && m.userData.a; if (a == null || m.userData.mai || a <= 0.004) continue;
+    const G = {}, lon = clamp(stile.lon); for (const n in PARTI) { const m = PARTI[n], a = m && m.userData.a; if (a == null || a <= 0.004) continue;
+      if (m.userData.mai) { if (lon > 0.004 && lon < 0.996) (G.corpo = G.corpo || { v: lon, L: [] }).L.push(on => { m.visible = on; m.material.opacity = Math.min(1, a / lon); }); continue; }   // velati: mentre il corpo torna entrano nella stessa immagine, così nulla si vede attraverso ciò che compare
       const conLon = a <= lon * 1.02, s = conLon ? a / lon : a, f0 = clamp((s - 0.86) / 0.11), f = f0 >= 1 || !conLon ? f0 : f0 * clamp((lon - 0.85) / 0.14), posa = (o, d) => { m.visible = true; m.material.opacity = o; m.material.depthWrite = d; };
       if (m.userData.unico && a < 0.996) { const k = 'u' + Math.round(a * 50); (G[k] = G[k] || { v: a, L: [] }).L.push(on => { if (on) posa(1, true); else m.visible = false; }); continue; }   // il cervello trasparente mostrerebbe le facce interne: sempre pieno, fuso alla sua opacità
       if (f >= 1 && !(conLon && lon < 0.996)) { posa(Math.min(a, 1), true); continue; } if (f <= 0) continue;

@@ -3,7 +3,7 @@
    Quando le perdite superano le entrate le cellule cedono acqua. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'L’acqua nel corpo', firmaFondo: true, frasi: 11, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ senzaCervello: true, titolo: 'L’acqua nel corpo', firmaFondo: true, frasi: 11, coda: 5 }, window.TORACE.cfg));
   const { THREE, A, clamp, mix, liscia: ss, fin, v3, F, TP, TOTAL, VERT, std, hash, dentro, PARTI, KIT } = K, PI = Math.PI;
   const T_FINE = F(11, 0.60), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), battito = FLUSSI.fase([[0, 1.15]]), corsa = FLUSSI.fase([[0, 0.30]]), CIR = FLUSSI.circolo(K);
   const em = (m, e) => { m.emissive = m.color.clone(); m.emissiveIntensity = e; return m; }, crv = p => new THREE.CatmullRomCurve3(p.map(v3)), _v = new THREE.Vector3(), gS = new THREE.SphereGeometry(1, 20, 14);

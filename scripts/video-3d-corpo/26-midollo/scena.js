@@ -2,7 +2,7 @@
    disegnati in codice; scheletro e reni sono quelli veri dell'atlante. Nessun ago, nessuna etichetta. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Sangue e midollo osseo', frasi: 16, coda: 5, firmaFondo: true }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ senzaCervello: true, titolo: 'Sangue e midollo osseo', frasi: 16, coda: 5, firmaFondo: true }, window.TORACE.cfg));
   const { THREE, A, clamp, mix, liscia: ss, fin, v3, F, TP, TOTAL, VERT, std, hash, dentro, KIT, testo, pannello } = K, { em } = CELLULA;
   const T_FINE = F(16, 0.80), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]);
   const ACC = { mid: { value: 0 }, ren: { value: 0 } }, OSSA = ['cranio', 'cinto', 'braccia', 'mani', 'bacino', 'femori', 'gambe', 'piedi'];

@@ -3,7 +3,7 @@
    Nessuna marca né colore di autoiniettore, nessuna dose. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Anafilassi: quando la difesa si scatena', firmaFondo: true, frasi: 11, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ senzaCervello: true, titolo: 'Anafilassi: quando la difesa si scatena', firmaFondo: true, frasi: 11, coda: 5 }, window.TORACE.cfg));
   const { THREE, clamp, mix, morb, liscia: ss, fin, v3, P, F, TP, TOTAL, VERT, std, hash, dentro, KIT, testo, pannello, PARTI } = K;
   const T_FINE = F(11, 0.66), T_REA = TP(2, 'scatenare', 0.45) - 0.3, T_LIB = TP(3, 'liberano', 0.15) - 0.1, T_DIL = TP(3, 'dilatare', 0.45) - 0.2, T_ESC = TP(3, 'fuoriuscita', 0.65) - 0.2, T_PRE = TP(4, 'pressione', 0.05) - 0.1, T_GON = TP(4, 'gonfiarsi', 0.55) - 0.3, T_RES = TP(4, 'restringersi', 0.75) - 0.4, T_ADR = TP(11, 'contrastare', 0.1);
   const T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: F(4), periodo: 4.4 }, { da: F(4), a: T_ADR, periodo: 2.8, alto: 0.7, ins: 0.42 }, { da: T_ADR, a: TOTAL + 4, periodo: 3.8, alto: 0.9 }]));

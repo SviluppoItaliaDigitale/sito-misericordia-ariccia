@@ -2,7 +2,7 @@
    particelle sono disegnati e molto ingranditi. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Il microbiota', frasi: 17, coda: 6.5, firmaFondo: true }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ senzaCervello: true, titolo: 'Il microbiota', frasi: 17, coda: 6.5, firmaFondo: true }, window.TORACE.cfg));
   const { THREE, clamp, mix, liscia: ss, fin, v3, F, TP, TOTAL, VERT, std, hash, dentro, PARTI, KIT, testo, pannello, morb } = K, { em } = CELLULA, PI = Math.PI;
   const T_FINE = F(17, 0.90), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]);
   const acc = { cra: { value: 0 }, n: { value: 0 } }, MOR = { depthWrite: false, side: THREE.FrontSide }, _v = new THREE.Vector3(), gS = new THREE.SphereGeometry(1, 20, 14), crv = p => new THREE.CatmullRomCurve3(p.map(v3)), ogg = (g, G, m, r = 5) => { const o = new THREE.Mesh(G, m); o.renderOrder = r; o.frustumCulled = false; g.add(o); return o; };

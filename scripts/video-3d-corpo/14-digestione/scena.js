@@ -2,7 +2,7 @@
    muscolo che si stringe dietro; villi ingranditi (villi.js). Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Digestione: il viaggio del cibo', frasi: 9, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ senzaCervello: true, titolo: 'Digestione: il viaggio del cibo', frasi: 9, coda: 5 }, window.TORACE.cfg));
   const { THREE, A, P, clamp, mix, liscia: ss, fin, v3, F, TP, TOTAL, VERT, std, hash, dentro, PARTI } = K;
   const T_FINE = F(9, 0.62), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]);
   const acc = { ten: { value: 0 }, cra: { value: 0 }, pan: { value: 0 }, cis: { value: 0 }, duo: { value: 0 }, sto: { value: 0 } }, MOR = { depthWrite: false, side: THREE.FrontSide };

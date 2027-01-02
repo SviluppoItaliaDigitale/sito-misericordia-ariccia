@@ -2,7 +2,7 @@
    (difese.js). Nessun volto ai microbi, nessuna metafora di guerra. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Le due difese del corpo', frasi: 18, coda: 5, firmaFondo: true }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ senzaCervello: true, titolo: 'Le due difese del corpo', frasi: 18, coda: 5, firmaFondo: true }, window.TORACE.cfg));
   const { THREE, A, clamp, mix, liscia: ss, fin, v3, F, TP, TOTAL, VERT, std, hash, dentro, KIT, testo, pannello, PARTI } = K;
   const T_FINE = F(18, 0.86), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]), ACC = { sto: { value: 0 } };
   K.parte('stomaco', K.prepara(std(0xe29a8c, { depthWrite: false, side: THREE.FrontSide }), { lobo: true, acceso: ACC.sto, tinta: [0.30, 0.14, 0.10] })).renderOrder = 5; PARTI.stomaco.userData.mai = true;

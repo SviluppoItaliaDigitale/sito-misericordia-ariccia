@@ -68,7 +68,7 @@
   function aggiorna(t, s2) {
     const R = T.resp(t); TORACE.uResp.value = R; const d = K.telecamera(CAM, t), dn = d / (VERT ? 1.18 : 1);
     const lon = ss(0.05, 0.18, dn), tor = 1 - ss(0.9, 1.9, dn), vicino = 1 - ss(0.3, 0.8, dn);
-    T.aspetto(t, { tor, fuori: 1 - vicino, lon, bpm: 76 }); K.opacita('diaframma', lon * ss(0.40, 0.75, dn)); T.acc.bro.value = fin(t, F(1, 0.5), F(2, 0.4), 0.6, 0.5) * 0.8 + fin(t, F(5, 0.1), F(6, -0.05), 0.5, 0.4) * 0.6;
+    T.aspetto(t, { tor, fuori: 1 - vicino, lon, bpm: 76, cervello: 0 }); K.opacita('diaframma', lon * ss(0.40, 0.75, dn)); T.acc.bro.value = fin(t, F(1, 0.5), F(2, 0.4), 0.6, 0.5) * 0.8 + fin(t, F(5, 0.1), F(6, -0.05), 0.5, 0.4) * 0.6;
     T.aria(R, lon * (1 - 0.5 * ss(1.3, 2, dn)), clamp(d * 0.0042, 0.0006, 0.0034), t > F(5) && t < F(6) ? 0.16 : 0.33);
     const vM = 1 - ss(0.10, 0.22, dn), due = t < F(5, 0.5) ? ss(F(4, 0.02), F(4, 0.24), t) : 0;
     macro.visible = vM > 0.01; const sx = VERT ? 1.46 : XM * 1.1;

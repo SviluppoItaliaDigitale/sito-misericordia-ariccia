@@ -2,7 +2,7 @@
    Protagonisti in difese.js, cellula in cellula.js, corpo vero dell'atlante. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Vaccini: come preparano le difese', frasi: 20, coda: 5, firmaFondo: true }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ senzaCervello: true, titolo: 'Vaccini: come preparano le difese', frasi: 20, coda: 5, firmaFondo: true }, window.TORACE.cfg));
   const { THREE, clamp, mix, liscia: ss, fin, v3, F, TP, TOTAL, VERT, std, hash, dentro, KIT, testo, pannello } = K, { em } = CELLULA;
   const T_FINE = F(20, 0.80), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]);
   const mac = (p, u) => { const g = new THREE.Group(); dentro.add(g); g.position.set(...p); g.scale.setScalar(u); return g; }, UB = 0.0030, PP = [0.0, 1.000, 0.300], _v = new THREE.Vector3(), _w = new THREE.Vector3(), ce = (x, y) => [PP[0] + UB * x, PP[1] + UB * y, PP[2]], D = DIFESE.crea(K), U = new THREE.Vector3(0, 1, 0);

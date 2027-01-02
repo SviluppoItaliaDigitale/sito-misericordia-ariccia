@@ -3,7 +3,7 @@
    Il coagulo va gamba → vena cava inferiore → cuore destro → arteria polmonare. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Trombosi ed embolia polmonare', firmaFondo: true, frasi: 8, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ senzaCervello: true, titolo: 'Trombosi ed embolia polmonare', firmaFondo: true, frasi: 8, coda: 5 }, window.TORACE.cfg));
   const { THREE, A, clamp, mix, morb, liscia: ss, fin, v3, P, F, TP, TOTAL, VERT, std, hash, dentro, KIT, PARTI } = K;
   const T_FINE = F(8, 0.62), T_COA = TP(3, 'coagulo', 0.12) - 0.3, T_STA = TP(4, 'staccarsi', 0.2) - 0.3, T_CU = TP(4, 'cuore', 0.5), T_POL = TP(4, 'arterie', 0.75), T_AR = T_CU + 1.1;   // T_AR: il coagulo arriva al cuore, un secondo dopo la parola, per poterlo seguire
   const Q = TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }]), T = TORACE.monta(K, Q), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.30]]), battito = FLUSSI.fase([[0, 1.15]]);

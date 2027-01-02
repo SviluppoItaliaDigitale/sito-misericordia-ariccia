@@ -2,7 +2,7 @@
    timo veri; capillari linfatici a fondo cieco e linfonodo ingranditi. La linfa va sempre verso il sangue. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'La linfa: la rete che non si vede', frasi: 9, coda: 5, firmaFondo: true }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ senzaCervello: true, titolo: 'La linfa: la rete che non si vede', frasi: 9, coda: 5, firmaFondo: true }, window.TORACE.cfg));
   const { THREE, A, clamp, mix, liscia: ss, fin, v3, F, TP, TOTAL, VERT, std, hash, dentro, PARTI } = K;
   const T_FINE = F(9, 0.55), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]);
   const acc = { mil: { value: 0 }, tim: { value: 0 }, int: { value: 0 } }, MOR = { depthWrite: false, side: THREE.FrontSide };

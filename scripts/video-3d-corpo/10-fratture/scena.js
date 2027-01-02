@@ -3,7 +3,7 @@
    Frattura chiusa: la pelle resta intera. Nessuna manovra sull'arto. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Fratture: perché non raddrizzare', firmaFondo: true, frasi: 9, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ senzaCervello: true, titolo: 'Fratture: perché non raddrizzare', firmaFondo: true, frasi: 9, coda: 5 }, window.TORACE.cfg));
   const { THREE, A, clamp, mix, morb, liscia: ss, fin, v3, P, F, TP, TOTAL, VERT, std, hash, dentro, KIT, PARTI } = K;
   const T_FINE = F(9, 0.55), T_ROT = TP(2, 'rompersi', 0.7) - 0.4, T_FR = TP(3, 'frammenti', 0.6) - 0.2;
   const T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), battito = FLUSSI.fase([[0, 1.15]]);

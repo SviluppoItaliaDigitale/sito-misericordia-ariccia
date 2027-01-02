@@ -42,7 +42,7 @@ window.TORACE = (function () {
     parte('arterie', prepara(std(0xd32f2f), {})); parte('vene', prepara(std(0x4f7fe8), {})); parte('arterie_polm', prepara(std(0x4f7fe8), { vertice: V })); parte('vene_polm', prepara(std(0xd32f2f), { vertice: V }));
     const VASI = ['arterie', 'vene', 'arterie_polm', 'vene_polm'], cc = v3(P.cuore);
     /* opacità dell'insieme: tor 0 = figura intera, 1 = dettaglio del torace; fuori 0 = solo bronchi e profili; lon 0 = nascosto */
-    function aspetto(t, { tor = 0, fuori = 1, lon = 1, coste = 1, bpm = 72, fase = null, forza = 1, pelle = 1 }) {
+    function aspetto(t, { tor = 0, fuori = 1, lon = 1, coste = 1, cervello = 1, bpm = 72, fase = null, forza = 1, pelle = 1 }) {
       K.stile.lon = lon;
       aPelle.value = clamp(mix(1, 0.42, tor) * fuori * pelle); PARTI.pelle.visible = aPelle.value > 0.01;
       opacita('costole', clamp(mix(0.72, 0.30, tor) * fuori * coste)); opacita('colonna', clamp(mix(0.85, 0.5, tor) * lon));
@@ -50,7 +50,7 @@ window.TORACE = (function () {
       opacita('trachea', lon * (fuori < 1 ? mix(0.38, 1, fuori) : mix(0.9, 0.55, tor))); opacita('laringe', lon * 0.9); opacita('diaframma', lon);
       for (const n of CUORE) opacita(n, clamp(lon * mix(1, 0.34, tor) * mix(0.25, 1, fuori)));
       const ph = (fase == null ? t * bpm / 60 : fase) % 1, batt = 0.045 * forza * Math.exp(-Math.pow((ph - 0.3) / 0.1, 2)); for (const n of CUORE) { const m = PARTI[n]; m.scale.setScalar(1 - batt); m.position.copy(cc).multiplyScalar(batt); }
-      opacita('cervello', lon * fuori); for (const n of VASI) opacita(n, clamp(lon * mix(0.55, 0, tor) * fuori));
+      opacita('cervello', lon * fuori * cervello); for (const n of VASI) opacita(n, clamp(lon * mix(0.55, 0, tor) * fuori));
     }
     /* aria nei bronchi veri */
     const RAMI = A.bronchi.map(b => ({ lato: b.lato, nome: b.nome, lung: b.lung + 0.016, punti: [[0, 1.412, 0.106], [0, 1.410, 0.106], [0, 1.408, 0.106], [0, 1.405, 0.106]].concat(b.punti).map(v3), raggio: [0.005, 0.005, 0.005, 0.006].concat(b.raggio) })), PER = 26;

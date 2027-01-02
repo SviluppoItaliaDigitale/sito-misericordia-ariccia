@@ -2,7 +2,7 @@
    cordone, villi, membrana e particelle sono disegnati. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'La placenta', frasi: 19, coda: 7.5, firmaFondo: true }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ senzaCervello: true, titolo: 'La placenta', frasi: 19, coda: 7.5, firmaFondo: true }, window.TORACE.cfg));
   const { THREE, A, PARTI, clamp, mix, liscia: ss, fin, v3, F, TP, TOTAL, VERT, std, hash, dentro, KIT, testo, pannello, morb } = K, { em } = CELLULA, PI = Math.PI;
   const T_FINE = F(19, 1) + 0.6, T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.2 }])), battito = FLUSSI.fase([[0, 1.25]]), D = DIFESE.crea(K);
   LASTRA.THREE = THREE; const { liscio } = LASTRA, lastra = (...a) => LASTRA.crea(K, ...a), _v = new THREE.Vector3(), gS = new THREE.SphereGeometry(1, 28, 20), crv = p => new THREE.CatmullRomCurve3(p.map(v3)), ogg = (g, G, m, r = 5) => { const o = new THREE.Mesh(G, m); o.renderOrder = r; o.frustumCulled = false; g.add(o); return o; };

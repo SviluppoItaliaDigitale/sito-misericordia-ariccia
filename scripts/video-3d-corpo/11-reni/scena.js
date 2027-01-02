@@ -3,7 +3,7 @@
    L'urina non torna mai indietro. Nessuna quantità d'acqua a schermo. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Reni: i filtri intelligenti del nostro corpo', frasi: 8, coda: 5, firmaFondo: true }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ senzaCervello: true, titolo: 'Reni: i filtri intelligenti del nostro corpo', frasi: 8, coda: 5, firmaFondo: true }, window.TORACE.cfg));
   const { THREE, A, clamp, mix, morb, liscia: ss, fin, v3, P, F, TP, TOTAL, VERT, std, hash, dentro, KIT, PARTI } = K;
   const T_FINE = F(8, 0.60), T_ART = TP(2, 'arterie', 0.15) - 0.2, T_NEF = TP(2, 'innumerevoli', 0.5) - 0.3, T_FIL = TP(3, 'filtra', 0.2) - 0.3, T_TUB = TP(3, 'tubulo', 0.5) - 0.3, T_REC = TP(3, 'recuperate', 0.85) - 1.2, T_URI = TP(4, 'ureteri', 0.55) - 0.2, T_VES = TP(4, 'vescica', 0.85) - 0.4;
   const T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]), acR = { value: 0 }, acU = { value: 0 };

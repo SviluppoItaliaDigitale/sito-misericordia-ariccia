@@ -84,9 +84,34 @@ def unica(v, f, passo=0.0006, triangoli=70000):
     return semplifica(V, T if vol > 0 else T[:, ::-1], min(1, triangoli / len(T)))
 
 
+def griglia(v, f, lo, n, p):
+    """volume pieno di una superficie chiusa"""
+    G = np.zeros(n, bool); a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]; k = np.ceil(np.maximum(np.linalg.norm(b - a, axis=1), np.linalg.norm(c - a, axis=1)) / p * 1.6).astype(int) + 1
+    for m in np.unique(k):
+        q = k == m
+        for i in range(m + 1):
+            for j in range(m + 1 - i): x = np.round((a[q] + (b[q] - a[q]) * i / m + (c[q] - a[q]) * j / m - lo) / p).astype(int); G[x[:, 0], x[:, 1], x[:, 2]] = True
+    return nd.binary_fill_holes(G)
+
+
+def polmoni(G, intero):
+    """quanto un punto sta dentro i lobi (positivo = dentro). Trachea e bronchi principali, all'ilo, stanno fuori per natura.
+    Con --intero si guardano solo i rami vicini al cuore: il ramo basso della puntata 1 resta com'è"""
+    L = [salda(*apri(G[k])) for k in G if k.startswith('lobo_')]
+    if not L: return lambda x: np.full(len(x), 1.0)
+    p = 0.002; a = np.concatenate([v for v, _ in L]); lo = a.min(0) - 0.03; n = np.ceil((a.max(0) + 0.03 - lo) / p).astype(int); Q = np.zeros(n, bool)
+    for v, f in L: Q |= griglia(v, f, lo, n, p)
+    S = nd.gaussian_filter((nd.distance_transform_edt(Q) - nd.distance_transform_edt(~Q)).astype(np.float32), 1.0) * p
+    def d(x):
+        q = nd.map_coordinates(S, ((x - lo) / p).T, order=1, mode='nearest') - 0.0015; ilo = (x[:, 1] > 1.236) & (x[:, 2] < 0.108)
+        if intero: ilo |= np.abs(x[:, 0]) > 0.05
+        return np.where(ilo, 1.0, q)
+    return d
+
+
 def main():
     A = json.load(open(sys.argv[1])); G = A['gruppi']; intero = '--intero' in sys.argv; h = (lambda p: np.full(len(p), -9.0)) if intero else cupola(*apri(G['diaframma'])); v, f = salda(*apri(G['trachea']))
-    lab0 = pezzi(len(v), f); s = v[:, 1] - h(v) - MARGINE; s[np.abs(s) < 1e-7] = 1e-7
+    lab0 = pezzi(len(v), f); dentro_polmoni = polmoni(G, intero); s = np.minimum(v[:, 1] - h(v) - MARGINE, dentro_polmoni(v)); s[np.abs(s) < 1e-7] = 1e-7
     V, F, tappi = taglia(v, f, s); lab = pezzi(len(V), F); usati = np.unique(F); C = [np.array([i for i in usati if lab[i] == k]) for k in np.unique(lab[usati])]
     # si tiene ciò che è ancora attaccato alla trachea; nell'atlante i segmenti si toccano senza essere saldati
     C.sort(key=len, reverse=True); cima = max(range(len(C)), key=lambda i: V[C[i]][:, 1].max()); dentro = {cima}; fronte = [cima]; T = [cKDTree(V[c]) for c in C]
@@ -103,7 +128,7 @@ def main():
         L = apri(G['laringe'])[0]; y0 = L[:, 1].min(); su = V[:, 1] > y0 - 0.002; c = V[su][:, [0, 2]].mean(0); k = 1 - 0.14 * np.clip((V[su, 1] - y0 + 0.002) / 0.003, 0, 1); V[su, 0] = c[0] + (V[su, 0] - c[0]) * k; V[su, 2] = c[1] + (V[su, 2] - c[1]) * k
     G['trachea'] = impacchetta(V, F); corti = []
     for b in A['bronchi']:
-        P = np.array(b['punti']); q = P[:, 1] - h(P) - MARGINE; fine = len(P)
+        P = np.array(b['punti']); q = np.minimum(P[:, 1] - h(P) - MARGINE, dentro_polmoni(P)); fine = len(P)
         for i in range(len(P)):
             if P[i, 1] < 1.30 and q[i] < 0.0005: fine = i; break
         if fine < len(P): corti.append(f"{b['nome']} {b['lung'] * 1000:.0f}"); P = P[:max(fine, 2)]; b['punti'], b['raggio'] = P.round(5).tolist(), b['raggio'][:len(P)]; b['lung'] = round(float(np.linalg.norm(np.diff(P, axis=0), axis=1).sum()), 4); corti[-1] += f"->{b['lung'] * 1000:.0f} mm"

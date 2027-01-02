@@ -2,7 +2,7 @@
    ghiandole; l'ustione scende di strato in strato. Nessuna ferita realistica. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Ustioni: che cosa succede alla pelle', firmaFondo: true, frasi: 11, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ senzaCervello: true, titolo: 'Ustioni: che cosa succede alla pelle', firmaFondo: true, frasi: 11, coda: 5 }, window.TORACE.cfg));
   const { THREE, clamp, mix, liscia: ss, fin, v3, F, TP, TOTAL, VERT, std, hash, dentro } = K;
   const T_FINE = F(11, 0.55), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]), fl = FLUSSI.fase([[0, 0.28]]);
   const PM = v3([0.262, 1.02, 0.115]), UB = 0.0028, macro = new THREE.Group(); dentro.add(macro); macro.position.copy(PM); macro.scale.setScalar(UB); const B = PELLE.crea(K, macro, { largo: VERT ? 5.6 : 9.6 });

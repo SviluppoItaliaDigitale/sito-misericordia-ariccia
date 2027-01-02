@@ -2,7 +2,7 @@
    (cellula.js); la membrana e il ribosoma hanno un secondo ingrandimento. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'La cellula: che cosa succede là dentro', frasi: 19, coda: 5, firmaFondo: true }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ senzaCervello: true, titolo: 'La cellula: che cosa succede là dentro', frasi: 19, coda: 5, firmaFondo: true }, window.TORACE.cfg));
   const { THREE, clamp, mix, liscia: ss, fin, v3, F, TP, TOTAL, VERT, std, hash, dentro } = K, { em } = CELLULA;
   const T_FINE = F(19, 0.50), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]);
   const mac = (p, u) => { const g = new THREE.Group(); dentro.add(g); g.position.set(...p); g.scale.setScalar(u); return g; }, UB = 0.0030, PC = [0.060, 1.030, 0.110], cel = mac(PC, UB), C = CELLULA.crea(K, cel), gS = new THREE.SphereGeometry(1, 20, 14), _v = new THREE.Vector3(), _q = new THREE.Vector3();

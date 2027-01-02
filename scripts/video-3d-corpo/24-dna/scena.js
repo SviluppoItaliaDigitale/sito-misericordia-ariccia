@@ -2,7 +2,7 @@
    destrorsa; istoni, cromosoma compatto, 23 coppie, gene, RNA e ribosoma a triplette. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'DNA, geni e cromosomi', frasi: 16, coda: 5, firmaFondo: true }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ senzaCervello: true, titolo: 'DNA, geni e cromosomi', frasi: 16, coda: 5, firmaFondo: true }, window.TORACE.cfg));
   const { THREE, clamp, mix, morb, liscia: ss, fin, v3, F, TP, TOTAL, VERT, W, std, dentro, KIT, testo, pannello } = K, { em, COL } = CELLULA, esa = c => '#' + COL[c].toString(16).padStart(6, '0');
   const T_FINE = F(16, 0.66), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]), battito = FLUSSI.fase([[0, 1.15]]);
   const mac = (p, u) => { const g = new THREE.Group(); dentro.add(g); g.position.set(...p); g.scale.setScalar(u); return g; }, UB = 0.0030, PC = [0.060, 1.030, 0.110], cel = mac(PC, UB), C = CELLULA.crea(K, cel), nel = (x, y, z = 0) => [PC[0] + UB * x, PC[1] + UB * y, PC[2] + UB * z], PN = nel(C.N.x, C.N.y, C.N.z);

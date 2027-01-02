@@ -3,7 +3,7 @@
    atri, poi i ventricoli. Pressione e tracciato sono schemi senza numeri. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Pressione e ritmo cardiaco', firmaFondo: true, frasi: 10, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ senzaCervello: true, titolo: 'Pressione e ritmo cardiaco', firmaFondo: true, frasi: 10, coda: 5 }, window.TORACE.cfg));
   const { THREE, clamp, mix, morb, liscia: ss, fin, v3, P, F, TP, TOTAL, VERT, std, dentro, PARTI, KIT } = K, PI = Math.PI;
   const T_FINE = F(10, 0.70), T = TORACE.monta(K, TORACE.respiri([{ da: 0, a: TOTAL + 4, periodo: 4.4 }])), CIR = FLUSSI.circolo(K), corsa = FLUSSI.fase([[0, 0.32]]);
   const em = (m, e) => { m.emissive = m.color.clone(); m.emissiveIntensity = e; return m; }, crv = p => new THREE.CatmullRomCurve3(p.map(v3)), _v = new THREE.Vector3(), gS = new THREE.SphereGeometry(1, 20, 14);
