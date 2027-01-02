@@ -1,5 +1,5 @@
 // prova.js: avvia il motore sulla pagina di prova.
-import { avvia } from './main.js?v=20270102c';
+import { avvia } from './main.js?v=20270102d';
 
 avvia(document.getElementById('gioco')).catch(function (e) {
   const p = document.createElement('p');

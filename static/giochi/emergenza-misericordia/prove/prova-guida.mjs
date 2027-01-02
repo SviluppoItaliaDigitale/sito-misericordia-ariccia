@@ -173,6 +173,19 @@ for (const lato of [0, 1.7, -1.7]) for (const q of mondo.segnali) {
   for (let d = 45; d >= -0.2; d -= 0.2) { arrivo.v.x = q.x - q.dx * d - q.dz * lato; arrivo.v.z = q.z - q.dz * d + q.dx * lato; guida.aggiornaBracci(arrivo); }
   vero(guida.segnaleMio(arrivo, q), 'semaforo ignorato arrivando dal suo braccio: incrocio ' + q.ctr.id + ', strada ' + q.arco + ', a ' + lato + ' m dal centro');
 }
+// incrocio ingombro: conta la carrozzeria, non la velocità né il verso. Su tutti i semafori della mappa
+for (const q of mondo.segnali) {
+  if (!q.ctr) continue;
+  const c = mondo.grafo.nodi[q.ctr.nodo], linea = (c.x - q.x) * q.dx + (c.z - q.z) * q.dz, dove = ' (incrocio ' + q.ctr.id + ', strada ' + q.arco + ')';
+  const auto = (d, vel, verso) => ({ x: c.x - q.dx * d, z: c.z - q.dz * d, dx: q.dx * (verso || 1), dz: q.dz * (verso || 1), vel, fermo: !vel, lung: 4.2, larg: 1.75 });
+  const libero = (agenti, pedoni) => guida.incrocioLibero({ mondo, R: regole, traffico: { agenti, pedoni: pedoni || [] } }, q);
+  vero(libero([]), 'incrocio vuoto: libero' + dove);
+  for (const [vel, come] of [[0, 'fermo'], [0.4, 'lento'], [2, 'nello stesso verso'], [8, 'veloce']]) vero(!libero([auto(0, vel)]), 'veicolo ' + come + ' al centro: occupato' + dove);
+  vero(!libero([auto(0, 0, -1)]), 'veicolo fermo al centro in senso opposto: occupato' + dove);
+  vero(!libero([auto(linea - 1, 0)]), 'veicolo fermo oltre la linea: occupato' + dove);
+  vero(libero([auto(linea + 2.6, 0)]), 'veicolo fermo alla linea: libero' + dove);
+  vero(!libero([], [{ stato: 'attraversa', x: c.x, z: c.z }]), 'persona che attraversa: occupato' + dove);
+}
 const SERVE = process.argv[2] === undefined ? 1 : Math.min(3, +process.argv[2]); let arrivati = 0;
 for (const seme of [5, 121586, 777]) {
   if (arrivati >= SERVE) break;

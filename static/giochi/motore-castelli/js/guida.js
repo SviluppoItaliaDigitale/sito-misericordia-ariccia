@@ -122,11 +122,28 @@ export function pedoniDavanti(sim, max) {
   });
 }
 
-/** L'incrocio del semaforo è libero? Falso se dentro c'è un veicolo che si muove di traverso, se uno sta per entrarci o se una persona attraversa. */
+/** Il veicolo ingombra l'incrocio? Conta solo dove sta la sua carrozzeria, qualunque sia la velocità o il verso; chi aspetta prima della propria linea no. */
+function ingombra(sim, ctr, a) {
+  const c = sim.mondo.grafo.nodi[ctr.nodo], rx = a.x - c.x, rz = a.z - c.z, mezza = (a.lung || 4) / 2; let raggio = 0;
+  for (const q of sim.mondo.segnali) {
+    if (q.ctr !== ctr) continue;
+    const linea = (c.x - q.x) * q.dx + (c.z - q.z) * q.dz; raggio = Math.max(raggio, linea);
+    const davanti = -(rx * q.dx + rz * q.dz);
+    if (a.dx * q.dx + a.dz * q.dz > 0.7 && Math.abs(rx * q.dz - rz * q.dx) < 4 && davanti - mezza >= linea - 0.6) return false;
+  }
+  const t = clamp(-(rx * a.dx + rz * a.dz), -mezza, mezza);   // punto della carrozzeria più vicino al centro
+  return Math.hypot(rx + a.dx * t, rz + a.dz * t) < raggio;
+}
+
+/**
+ * L'incrocio del semaforo è libero? Falso se un veicolo lo ingombra (anche fermo, lento o nel nostro stesso verso), se uno di traverso lo sta
+ * attraversando o sta per entrarci, se una persona attraversa.
+ */
 export function incrocioLibero(sim, s) {
   if (!s.ctr) return true;
   const c = sim.mondo.grafo.nodi[s.ctr.nodo], R = sim.R.guida;
   for (const a of sim.traffico.agenti) {
+    if (ingombra(sim, s.ctr, a)) return false;
     if (a.fermo || a.vel < 0.8 || a.dx * s.dx + a.dz * s.dz > 0.7) continue;
     const rx = c.x - a.x, rz = c.z - a.z, d = Math.hypot(rx, rz);
     if (d < R.incrocio_raggio_m) { if (d < 4 || rx * a.dx + rz * a.dz > 0) return false; }

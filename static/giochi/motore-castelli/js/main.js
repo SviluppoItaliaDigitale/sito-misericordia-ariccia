@@ -4,15 +4,15 @@
 
 import { creaMemoria, clamp } from './util.js';
 import { costruisciMondo } from './mondo.js';
-import { Simulazione } from './sim.js?v=20270102c';
+import { Simulazione } from './sim.js?v=20270102d';
 import { nuovoSeme } from './scenario.js';
 import { etichettaComfort } from './fisica.js';
 import { haWebGL, creaQualita } from './qualita.js';
-import { creaComandi } from './comandi.js?v=20270102c';
+import { creaComandi } from './comandi.js?v=20270102d';
 import { creaAudio } from './audio.js';
-import { creaUI } from './ui.js?v=20270102c';
-import { creaCruscotto } from './cruscotto.js?v=20270102c';
-import { creaRender2d } from './render2d.js?v=20270102c';
+import { creaUI } from './ui.js?v=20270102d';
+import { creaCruscotto } from './cruscotto.js?v=20270102d';
+import { creaRender2d } from './render2d.js?v=20270102d';
 
 const FILE = ['mondo', 'superfici', 'mezzi', 'regole', 'meteo', 'audio', 'comandi', 'testi'];
 
@@ -126,7 +126,7 @@ export async function avvia(radice, cfg) {
     if (rend) rend.distruggi();
     rend = null;
     if (!senzaWebgl) {
-      try { const m = await import('./render3d.js?v=20270102c'); rend = m.creaRender3d(nuovo, sim, { fov: S.fov, ridotto: S.ridotto, vista: PG && PG.vista3d }); }
+      try { const m = await import('./render3d.js?v=20270102d'); rend = m.creaRender3d(nuovo, sim, { fov: S.fov, ridotto: S.ridotto, vista: PG && PG.vista3d }); }
       catch (e) { rend = null; if (window.console) console.warn('3D non disponibile, si passa al 2D', e); }
     }
     if (!rend) rend = creaRender2d(nuovo, sim, GU ? { scala: GU.zoom2d[PG.zoom2d] || 3, orientaAvanti: PG.vista2d !== 'nord', ridotto: S.ridotto, basso: 0.62 } : { scala: 3 });
