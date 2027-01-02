@@ -10,11 +10,11 @@ italianoSemplice: |
 
   La pelle ha più strati. Un'ustione può essere leggera o profonda.
 
-  Metti subito la parte bruciata sotto l'acqua fresca, per **20 minuti**.
+  Metti subito la parte bruciata sotto l'acqua fresca, per **almeno 20 minuti**. Bagna solo la parte bruciata.
 
   Niente ghiaccio e niente creme.
 
-  Se l'ustione è grave, o hai un dubbio, chiama il **112**.
+  Chiama il **112** se l'ustione è grande o profonda, se è sul viso o sulle mani, o se si è bruciato un bambino. Chiama anche se hai un dubbio.
 ---
 
 La pelle è il confine fra noi e il resto del mondo. Il video **in tre dimensioni** la apre strato per strato: l'**epidermide** in superficie, il **derma** con vasi, nervi e ghiandole, e sotto il tessuto sottocutaneo.

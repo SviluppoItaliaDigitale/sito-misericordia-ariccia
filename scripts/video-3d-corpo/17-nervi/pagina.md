@@ -12,9 +12,11 @@ italianoSemplice: |
 
   Porta i messaggi fra il cervello e il resto del corpo.
 
-  Dopo un forte colpo alla schiena o al collo non spostare la persona.
+  Dopo un forte colpo alla schiena o al collo non spostare la persona, se non c'è un pericolo, per esempio un incendio.
 
   Chiama subito il **112**.
+
+  Se non risponde e non respira normalmente, inizia il massaggio cardiaco.
 ---
 
 Tocchi qualcosa di caldo e la mano si ritira prima ancora che tu ci pensi. Il video **in tre dimensioni** segue quel segnale lungo i nervi.
@@ -35,4 +37,4 @@ Altri consigli sono nella scheda [Incidente stradale](/dossier/primo-soccorso/#i
 
 Il video è uno schema, non in scala, e non sostituisce un corso né il parere del medico. Per i corsi della Misericordia di Ariccia c'è la pagina della [formazione](/servizi/formazione/), oppure chiama il **328 8105399** o il **06 933 3717**.
 
-*Fonti: National Cancer Institute, [«Central Nervous System»](https://training.seer.cancer.gov/anatomy/nervous/organization/cns.html) e [«Peripheral Nervous System»](https://training.seer.cancer.gov/anatomy/nervous/organization/pns.html); MedlinePlus, [«Spinal cord trauma»](https://medlineplus.gov/ency/article/001066.htm) e [«Bone Marrow Diseases»](https://medlineplus.gov/bonemarrowdiseases.html); [Linee guida RCP 2025 di Italian Resuscitation Council](https://www.ircouncil.it/linee-guida-rcp-2025/), capitolo 12 «Primo soccorso» (p. 15). Dati verificati l'1/1/2027.*
+*Fonti: National Cancer Institute, [«Central Nervous System»](https://training.seer.cancer.gov/anatomy/nervous/organization/cns.html) e [«Peripheral Nervous System»](https://training.seer.cancer.gov/anatomy/nervous/organization/pns.html); MedlinePlus, [«Spinal cord trauma»](https://medlineplus.gov/ency/article/001066.htm) e [«Bone Marrow Diseases»](https://medlineplus.gov/bonemarrowdiseases.html); [Linee guida RCP 2025 di Italian Resuscitation Council](https://www.ircouncil.it/linee-guida-rcp-2025/), capitolo 12 «Primo soccorso» (pp. 9 e 15). Dati verificati l'1/1/2027.*

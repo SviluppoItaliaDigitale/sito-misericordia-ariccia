@@ -12,6 +12,8 @@ italianoSemplice: |
 
   Il corpo impara a difendersi. Se il microbo arriva davvero, risponde prima.
 
+  La protezione non è sempre completa.
+
   Il vaccino può dare piccoli disturbi, di solito per poco tempo.
 
   Per sapere quali vaccini servono a te, parla con il medico.

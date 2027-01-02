@@ -15,6 +15,8 @@ italianoSemplice: |
   Il cervelletto coordina i movimenti e l'equilibrio.
 
   Quasi sempre le zone lavorano insieme.
+
+  Se all'improvviso la bocca è storta, un braccio cade o le parole non escono, chiama subito il **112**.
 ---
 
 Prendere un bicchiere sembra un gesto semplice. Il video **in tre dimensioni** mostra quante parti del cervello ci lavorano.

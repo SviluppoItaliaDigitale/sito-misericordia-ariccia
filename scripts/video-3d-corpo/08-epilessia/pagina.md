@@ -16,10 +16,10 @@ italianoSemplice: |
 
   Non mettere niente in bocca. Guarda l'ora.
 
-  Se dura più di 5 minuti, o se hai un dubbio, chiama il **112**.
+  Chiama il **112** se è la prima crisi, se dura più di 5 minuti, se si ripete, se la persona è ferita, respira male o non si riprende. Chiama anche se hai un dubbio.
 ---
 
-Le cellule nervose formano reti che comunicano senza sosta. In una crisi epilettica quei segnali diventano troppi e partono insieme. Il video **in tre dimensioni** lo mostra con colori che cambiano piano, senza lampi: può guardarlo anche chi è sensibile alle luci intermittenti.
+Le cellule nervose formano reti che comunicano senza sosta. In una crisi epilettica quei segnali diventano troppi e partono insieme. Il video **in tre dimensioni** lo mostra con colori che cambiano piano, senza lampi.
 
 ## Le crisi non sono tutte uguali
 

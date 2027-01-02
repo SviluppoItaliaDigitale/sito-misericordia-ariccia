@@ -15,6 +15,8 @@ italianoSemplice: |
   Se la vista cala all'improvviso, chiama il **112**.
 
   Se un occhio è ferito, non strofinarlo e non premerlo. Vai al pronto soccorso.
+
+  Se nell'occhio entra un prodotto chimico, sciacqua subito con acqua corrente per almeno 15 minuti e fai chiamare il **112**.
 ---
 
 Vediamo con gli occhi, ma l'immagine nasce nel cervello. Il video **in tre dimensioni** segue la luce lungo tutta la strada.
@@ -33,4 +35,4 @@ Ogni giorno: occhiali da sole adatti quando la luce è forte, e protezioni quand
 
 Il video è uno schema, non in scala, e non sostituisce un corso né il parere del medico. Per i corsi della Misericordia di Ariccia c'è la pagina della [formazione](/servizi/formazione/), oppure chiama il **328 8105399** o il **06 933 3717**.
 
-*Fonti: National Eye Institute, [«How the Eyes Work»](https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work) e [«Keep Your Eyes Healthy»](https://www.nei.nih.gov/eye-health-information/healthy-vision/keep-your-eyes-healthy); MedlinePlus, [«Vision loss»](https://medlineplus.gov/ency/article/003040.htm) e [«Eye emergencies»](https://medlineplus.gov/ency/article/000054.htm). Dati verificati l'1/1/2027.*
+*Fonti: Istituto Superiore di Sanità, [ISSalute, «Ictus»](https://www.issalute.it/index.php/la-salute-dalla-a-alla-z-menu/i/ictus); National Eye Institute, [«How the Eyes Work»](https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work) e [«Keep Your Eyes Healthy»](https://www.nei.nih.gov/eye-health-information/healthy-vision/keep-your-eyes-healthy); MedlinePlus, [«Vision loss»](https://medlineplus.gov/ency/article/003040.htm) e [«Eye emergencies»](https://medlineplus.gov/ency/article/000054.htm). Dati verificati l'1/1/2027.*

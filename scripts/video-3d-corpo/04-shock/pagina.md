@@ -14,7 +14,9 @@ italianoSemplice: |
 
   La persona può essere pallida, sudata, debole, confusa.
 
-  Chiama subito il **112**. Falla sdraiare e tienila al caldo. Se respira male o ha dolore al petto, lasciala come sta meglio. Non lasciarla sola.
+  Chiama subito il **112**. Se perde molto sangue, premi forte sulla ferita.
+
+  Falla sdraiare e tienila al caldo. Se respira male o ha dolore al petto, lasciala come sta meglio. Non darle da bere. Non lasciarla sola.
 ---
 
 Nel linguaggio di tutti i giorni lo shock è uno spavento. In medicina è un'altra cosa: la circolazione non riesce più a portare abbastanza sangue, e quindi ossigeno, ai tessuti. Il video **in tre dimensioni** mostra come ci si arriva.

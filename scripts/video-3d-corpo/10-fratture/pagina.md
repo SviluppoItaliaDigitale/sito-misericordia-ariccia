@@ -14,7 +14,9 @@ italianoSemplice: |
 
   Tieni ferma la parte così come la trovi.
 
-  Se il dolore è forte o il colpo è stato grave, chiama il **112**.
+  Chiama il **112** se il dolore è forte, se il colpo è stato grave, se l'osso esce, se l'arto è storto o se fa male la schiena o il collo.
+
+  Negli altri casi vai dal medico.
 ---
 
 L'osso è un tessuto vivo, con cellule e vasi al suo interno. Sostiene, protegge e, con muscoli e articolazioni, ci fa muovere. Il video **in tre dimensioni** mostra che cosa succede quando riceve una forza più grande di quella che può reggere.
@@ -30,6 +32,8 @@ Dolore, gonfiore e difficoltà a muovere la parte fanno pensare a una frattura. 
 - Tieni ferma la parte **nella posizione in cui si trova**, senza forzarla.
 - Non raddrizzare e non tirare. Se l'osso esce dalla pelle, non spingerlo dentro.
 - Chiama il **112** se il trauma è importante, se c'è un'emorragia, se il dolore è grave, se l'osso esce dalla pelle, se l'arto è deformato, se fa male l'anca o la coscia, se pensi a una lesione della colonna. In questi casi non spostare la persona, se non c'è un pericolo sul posto.
+
+Negli altri casi fatti vedere da un medico: nel dubbio è una frattura.
 
 Gli altri passi sono nella scheda [Fratture](/dossier/primo-soccorso/#fratture) del nostro dossier di primo soccorso.
 

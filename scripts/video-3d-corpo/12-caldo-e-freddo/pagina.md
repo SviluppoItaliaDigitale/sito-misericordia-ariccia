@@ -12,9 +12,11 @@ italianoSemplice: |
 
   A volte non basta.
 
-  **Colpo di calore:** la persona è confusa o sviene. Chiama il **112**. Portala all'ombra e bagnala con acqua fresca.
+  **Colpo di calore:** la persona è confusa o sviene. Chiama il **112**. Portala all'ombra, bagnala con acqua fresca e falle aria.
 
-  **Troppo freddo:** portala al riparo e coprila con cose asciutte. Chiama il **112**.
+  **Troppo freddo:** chiama il **112**. Muovila piano, portala al riparo, togli i vestiti bagnati e coprila con cose asciutte.
+
+  Non dare da bere a chi non è ben sveglio.
 ---
 
 Il corpo lavora per tenere stabile la sua temperatura, d'estate e d'inverno. Il video **in tre dimensioni** guarda la pelle da vicino.

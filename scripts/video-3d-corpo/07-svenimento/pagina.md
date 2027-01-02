@@ -16,7 +16,9 @@ italianoSemplice: |
 
   Se non si riprende subito, chiama il **112**.
 
-  Se non respira bene, inizia il massaggio cardiaco. L'operatore ti guida.
+  Se non risponde **e** non respira normalmente, inizia il massaggio cardiaco. L'operatore ti guida.
+
+  Se è svenuta durante uno sforzo, o ha dolore al petto, chiama il **112** anche se si riprende.
 ---
 
 La stanza gira, la vista si appanna, poi il buio per qualche istante. Il video **in tre dimensioni** mostra che cosa accade nel frattempo fra cuore e cervello.

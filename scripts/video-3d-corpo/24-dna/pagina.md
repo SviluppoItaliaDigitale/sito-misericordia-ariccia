@@ -4,7 +4,7 @@ title: "DNA, geni e cromosomi: come si leggono le istruzioni, in 3D"
 titoloSeo: "DNA, geni e cromosomi spiegati semplici, video 3D"
 canale: "approfondimenti"
 slug: "corpo-umano-dna"
-description: "Quasi due metri di DNA in ogni cellula, avvolti in 46 cromosomi. Un video in 3D mostra come si legge un gene, e perché una predisposizione non è una diagnosi."
+description: "Quasi due metri di DNA in quasi ogni cellula, avvolti in 46 cromosomi. Un video in 3D mostra come si legge un gene, e perché una predisposizione non è una diagnosi."
 italianoSemplice: |
   **Un video in 3D spiega che cosa è il DNA.**
 

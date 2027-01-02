@@ -12,7 +12,7 @@ italianoSemplice: |
 
   Il coagulo può staccarsi e arrivare ai polmoni.
 
-  Se una gamba è gonfia o fa male, vai dal medico.
+  Se una gamba è gonfia o fa male, vai subito dal medico.
 
   Se all'improvviso respiri male, hai dolore al petto o svieni, serve subito il **112**.
 ---
@@ -29,7 +29,7 @@ Nel video il sangue povero di ossigeno scorre in vasi blu: è una convenzione de
 
 ## Quando muoversi
 
-- **Una gamba gonfia o dolorosa**, spesso una sola, magari più calda o arrossata: va vista da un medico. Non massaggiarla.
+- **Una gamba gonfia o dolorosa**, spesso una sola, magari più calda o arrossata: va vista subito da un medico. Non massaggiarla.
 - **Difficoltà a respirare improvvisa, dolore al petto, svenimento:** chiama subito il **112**.
 
 Non prendere anticoagulanti senza prescrizione. Cure e prevenzione le decide il medico, persona per persona.

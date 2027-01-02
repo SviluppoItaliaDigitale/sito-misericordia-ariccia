@@ -16,7 +16,7 @@ italianoSemplice: |
 
   Se dura più di tre mesi, parlane con il medico.
 
-  Se hai un dolore o un peso al petto che non passa, chiama subito il **112**.
+  Se hai un dolore o un peso al petto, anche se è leggero o va e viene, chiama subito il **112**.
 ---
 
 Una pentola che scotta: la mano si ritira subito, il dolore arriva un attimo dopo. Il video **in tre dimensioni** segue quel segnale.
@@ -33,7 +33,7 @@ Il dolore **acuto** di solito passa quando la causa guarisce. Se dura più di tr
 
 ## Quello che non può aspettare
 
-Un dolore o un senso di oppressione **al petto**, nuovo e che non passa, anche se non è forte: chiama subito il **112**. I segni sono nella scheda [Infarto](/dossier/primo-soccorso/#infarto) del nostro dossier di primo soccorso.
+Un dolore o un senso di oppressione **al petto**, anche se è leggero, anche se va e viene: chiama subito il **112**. I segni sono nella scheda [Infarto](/dossier/primo-soccorso/#infarto) del nostro dossier di primo soccorso.
 
 Il video è uno schema, non in scala, e non sostituisce un corso né il parere del medico. Per i corsi della Misericordia di Ariccia c'è la pagina della [formazione](/servizi/formazione/), oppure chiama il **328 8105399** o il **06 933 3717**.
 

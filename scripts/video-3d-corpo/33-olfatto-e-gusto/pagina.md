@@ -14,7 +14,7 @@ italianoSemplice: |
 
   Il monossido di carbonio non ha odore. Serve un rilevatore.
 
-  Se senti odore di gas non accendere luci o fiamme. Apri le finestre, esci e chiama il **112** da fuori.
+  Se senti odore di gas non accendere fiamme e non toccare gli interruttori. Apri le finestre, esci e chiama il **112** da fuori.
 ---
 
 Con il raffreddore tutto sembra insipido. Il video **in tre dimensioni** mostra perché.

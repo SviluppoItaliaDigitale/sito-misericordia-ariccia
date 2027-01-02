@@ -4,7 +4,7 @@ title: "Pancreas e glicemia: quando lo zucchero scende troppo, in 3D"
 titoloSeo: "Ipoglicemia: perché lo zucchero scende e che cosa fare, video 3D"
 canale: "approfondimenti"
 slug: "corpo-umano-glicemia"
-description: "Dove va lo zucchero dopo un pasto, che cosa fa l'insulina e perché il cervello soffre per primo quando manca. Un video in 3D e i passi per aiutare chi ha un calo."
+description: "Dove va lo zucchero dopo un pasto, che cosa fa l'insulina e perché il cervello ne risente presto quando manca. Un video in 3D e i passi per aiutare chi ha un calo."
 italianoSemplice: |
   **Un video in 3D spiega che cosa succede quando lo zucchero nel sangue scende troppo.**
 
@@ -14,7 +14,9 @@ italianoSemplice: |
 
   Se è sveglia e riesce a deglutire, può prendere qualcosa di dolce.
 
-  Se non è sveglia, non darle niente in bocca. Chiama il **112**.
+  Se non è ben sveglia, o non riesce a deglutire, non darle niente in bocca. Chiama il **112**.
+
+  Chiama il **112** anche se non migliora.
 ---
 
 Dopo un pasto lo zucchero passa nel sangue e da lì arriva alle cellule. Il video **in tre dimensioni** parte dal pancreas, dietro lo stomaco, e segue quel viaggio.

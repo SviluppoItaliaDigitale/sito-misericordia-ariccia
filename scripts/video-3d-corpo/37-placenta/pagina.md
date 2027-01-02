@@ -12,9 +12,9 @@ italianoSemplice: |
 
   L'alcol e il fumo possono fargli male. Non c'è una quantità di alcol sicura.
 
-  Se ti senti molto male o il bambino si muove meno, chiama subito l'ostetrica o il reparto.
+  Chiama subito l'ostetrica o il reparto se hai un forte mal di testa, vedi male, hai dolore sotto le costole, ti si gonfiano all'improvviso viso o mani, perdi sangue o liquido, o il bambino si muove meno.
 
-  Se perdi molto sangue, hai le convulsioni o svieni, chiama il **112**.
+  Chiama il **112** se perdi molto sangue, se perdi sangue con forte dolore alla pancia, se respiri molto male, se hai le convulsioni o svieni.
 ---
 
 Durante la gravidanza il corpo costruisce un organo che prima non c'era. Il video **in tre dimensioni** entra nella **placenta** e mostra come madre e feto si scambiano ciò che serve.
@@ -32,6 +32,7 @@ L'**alcol** arriva al feto e non esiste una quantità considerata sicura. Anche 
 Contatta **subito l'ostetrica o il reparto** se hai:
 
 - mal di testa forte o che non passa, vista che cambia, dolore sotto le costole, nausea e vomito importanti, gonfiore improvviso di viso o mani: possono indicare la preeclampsia;
+- dolore forte alla pancia che non passa;
 - movimenti del bambino ridotti;
 - perdita di sangue o di liquido.
 

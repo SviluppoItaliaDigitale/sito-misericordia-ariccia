@@ -15,6 +15,8 @@ italianoSemplice: |
   Bambini piccoli e anziani rischiano di più.
 
   Se una persona è confusa, sviene o è molto debole, chiama il **112**.
+
+  Non far bere chi non è ben sveglio.
 ---
 
 Il corpo contiene molta acqua: nel sangue, intorno alle cellule e al loro interno. Il video **in tre dimensioni** la mostra insieme ai sali che ci sono sciolti, come **sodio** e **potassio**, indispensabili a nervi, muscoli e cuore.
