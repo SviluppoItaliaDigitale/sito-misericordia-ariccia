@@ -97,6 +97,8 @@ si ferma se manca): ramo chiuso da un tappo, niente pezzi staccati, aria che fin
 Lo stesso script unisce i segmenti dei bronchi in una sola superficie (`--intero` per la puntata 1, che non li accorcia). Poi `riempi_cervello.py IN ATLANTE OUT` chiude la
 cavità sotto i lobi frontali, dove l'atlante non ha le circonvoluzioni orbitarie: è un riempimento liscio dello schema.
 Arterie e vene condividono la stessa misura, così davanti si vede il vaso più vicino; le costole si attenuano dove passano dietro un vaso (`dietro()`).
+Il riempimento parte dalla profondità vista da davanti, quindi non può lasciare conche. Il cervello ha una luce propria e si vede solo dove la puntata ne parla: nelle altre
+`senzaCervello: true` nella configurazione di `CORPO`. Mentre il corpo torna dopo un primo piano, organi velati compresi, tutto compare come una sola immagine.
 
 ## Omografi (2/1/2027)
 La voce prende la prima pronuncia del DiPI, che per le parole con due letture può essere quella sbagliata (lèggere/leggère, vénti/vènti). `python3 omografi.py`
