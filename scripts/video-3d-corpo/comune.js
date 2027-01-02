@@ -107,21 +107,23 @@ window.CORPO = function (cfg) {
   const std = (colore, o = {}) => { const m = new THREE.MeshStandardMaterial(Object.assign({ color: colore, roughness: 0.55, metalness: 0, side: THREE.DoubleSide, transparent: true }, o)); let d = m.depthWrite;
     m.userData.gestito = -1; Object.defineProperty(m, 'depthWrite', { enumerable: true, configurable: true, get: () => d, set: v => { d = v; m.userData.gestito = quadro; } }); m.clone = () => std(colore, o).copy(m); return m; };
   function parte(nome, mat, gruppo = dentro) { const g = A.gruppi[nome]; if (!g) { problemi.push({ tipo: 'anatomia', dettagli: 'manca il gruppo ' + nome }); return null; }
-    const me = new THREE.Mesh(geometria(g), mat); me.frustumCulled = false; gruppo.add(me); PARTI[nome] = me; if (['colonna', 'rachide', 'trachea'].includes(nome)) velo(me, nome); if (['arterie', 'vene', 'arterie_polm', 'vene_polm'].includes(nome)) velo(me, 'vasi'); if (nome === 'costole') dietro(me, 'vasi'); return me; }
+    const me = new THREE.Mesh(geometria(g), mat); me.frustumCulled = false; gruppo.add(me); PARTI[nome] = me; if (['colonna', 'rachide', 'trachea'].includes(nome)) velo(me, nome); if (['arterie', 'vene', 'arterie_polm', 'vene_polm'].includes(nome)) velo(me, 'vasi'); else if (!SOPRA.test(nome)) dietro(me, 'vasi'); if (nome === 'colonna') me.renderOrder = -1; return me; }
   /* superfici fitte in trasparenza (colonna, trachea e bronchi): si vedevano a caso le facce interne, come triangoli mancanti (puntata 1, revisione del 2/1/2027).
      Prima di ogni immagine si misura a parte la distanza della faccia davanti, e nella scena si colora solo quella,
      con l'opacità che avevano insieme la faccia davanti e quella dietro. La profondità della
      scena non si tocca: azzerarla metteva in disordine gli organi pieni disegnati prima (diaframma, capillari, vasi). */
-  /* Arterie e vene hanno la stessa misura (gruppo «vasi»): davanti si vede il vaso più vicino, non l'ultimo disegnato. Le costole, che si
-     disegnano dopo, si attenuano dove passano dietro un vaso (puntata 1, terzo giro: renale davanti alla cava, costola davanti all'aorta). */
+  /* Arterie e vene hanno la stessa misura (gruppo «vasi»): davanti si vede il vaso più vicino, non l'ultimo disegnato. Gli organi che si
+     disegnano dopo (costole, colonna, polmoni, addome) si attenuano dove passano dietro un vaso (puntata 1, terzo e quarto giro: renale e
+     vertebra davanti alla cava, costola davanti all'aorta). */
   const VELATI = [], MISURE = {}, misura = k => MISURE[k] = MISURE[k] || { mira: null, T: { value: null }, A: { value: 0 } };
   function velo(me, gruppo) {
     const m = me.material, prima = m.onBeforeCompile, chiave = m.customProgramCacheKey.bind(m), e = { me, M: misura(gruppo), Q: { value: 0 } }; VELATI.push(e);
     m.onBeforeCompile = (sh, r) => { if (prima) prima.call(m, sh, r); sh.uniforms.uVT = e.M.T; sh.uniforms.uVQ = e.Q;
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform highp sampler2D uVT; uniform float uVQ;').replace('#include <color_fragment>', '#include <color_fragment>\nif (uVQ > 0.5) { if (gl_FragCoord.z > texelFetch(uVT, ivec2(gl_FragCoord.xy), 0).r + 2e-6) discard; diffuseColor.a = 1.0 - (1.0 - diffuseColor.a) * (1.0 - diffuseColor.a); }'); };
     m.customProgramCacheKey = () => chiave() + '|velo'; }
+  const SOPRA = /^(colonna|pelle|cervello|atrio_|ventricolo_|coronarie|vene_cuore|papillari|valvole|sangue_)/;   // si disegnano prima dei vasi, o scrivono da sé la profondità
   function dietro(me, gruppo) {
-    const m = me.material, prima = m.onBeforeCompile, chiave = m.customProgramCacheKey.bind(m), M = misura(gruppo);
+    if (me.material.userData.dietro) return; me.material.userData.dietro = true; const m = me.material, prima = m.onBeforeCompile, chiave = m.customProgramCacheKey.bind(m), M = misura(gruppo);
     m.onBeforeCompile = (sh, r) => { if (prima) prima.call(m, sh, r); sh.uniforms.uDT = M.T; sh.uniforms.uDA = M.A;
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform highp sampler2D uDT; uniform float uDA;').replace('#include <opaque_fragment>', 'if (uDA > 0.0 && gl_FragCoord.z > texelFetch(uDT, ivec2(gl_FragCoord.xy), 0).r + 2e-6) diffuseColor.a *= 1.0 - uDA;\n#include <opaque_fragment>'); };
     m.customProgramCacheKey = () => chiave() + '|dietro'; }
