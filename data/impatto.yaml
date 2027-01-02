@@ -3,6 +3,24 @@
 # Solo numeri già pubblicati e confermati dall'associazione. Ogni anno nuovo si aggiunge in testa ad «anni»
 # (e nel registro dei dati: voce impatto-AAAA). Un numero cambia solo qui.
 anni:
+  - anno: 2026
+    voci:
+      - id: persone-aiuti-alimentari
+        valore: 82
+        unita: "persone"
+        unita_en: "people"
+        it: "sostenute con gli aiuti alimentari del Banco Alimentare del Lazio (ultimo dato disponibile, aggiornato a dicembre 2026)"
+        en: "supported through food aid from the Banco Alimentare del Lazio (latest available figure, updated in December 2026)"
+        definizione: "Persone sostenute con gli aiuti alimentari nel 2026; dato disponibile a dicembre, non ancora rendiconto definitivo."
+        fonte: "Dato interno dell'associazione, pubblicato il 29/12/2026: https://www.misericordia-ariccia.it/news/banco-alimentare-persone-aiutate-2026/"
+      - id: nuclei-familiari-aiuti-alimentari
+        valore: 31
+        unita: "nuclei familiari"
+        unita_en: "households"
+        it: "sostenuti con gli aiuti alimentari (ultimo dato disponibile, aggiornato a dicembre 2026)"
+        en: "supported through food aid (latest available figure, updated in December 2026)"
+        definizione: "Nuclei familiari sostenuti con gli aiuti alimentari nel 2026; le 82 persone appartengono a questi nuclei e non vanno sommate al loro numero."
+        fonte: "Dato interno dell'associazione, pubblicato il 29/12/2026: https://www.misericordia-ariccia.it/news/banco-alimentare-persone-aiutate-2026/"
   - anno: 2025
     voci:
       - id: persone-aiuti-alimentari
