@@ -493,11 +493,12 @@ d9853d5acb239cdf  primaria/cruciverba/index.html
 ca70da2bcb84c372  primaria/cruciverba/js/script.js
 618961c190a64d9e  primaria/giro-dell-emergenza/css/style.css
 a92aae16873a8cc3  primaria/giro-dell-emergenza/img/copertina.jpg
-bddb9290466003e0  primaria/giro-dell-emergenza/index.html
-b10c75f02d66b408  primaria/giro-dell-emergenza/js/dati.js
+41d5606faa002da2  primaria/giro-dell-emergenza/index.html
+371e5b0495e90d58  primaria/giro-dell-emergenza/js/dati.js
 f19db9bcffdd9c46  primaria/giro-dell-emergenza/js/script.js
-72fe9f30eeff652d  primaria/giro-dell-emergenza/stampa/giro-dell-emergenza-kit-a4.pdf
-9db17ca87b978a51  primaria/giro-dell-emergenza/stampa/giro-dell-emergenza-tabellone-a3.pdf
+f381b4508b8e513f  primaria/giro-dell-emergenza/stampa/giro-dell-emergenza-dado-a4.pdf
+08aa21df732617a5  primaria/giro-dell-emergenza/stampa/giro-dell-emergenza-kit-a4.pdf
+c27cb49c157a7694  primaria/giro-dell-emergenza/stampa/giro-dell-emergenza-tabellone-a3.pdf
 48cb80eb7d69222f  primaria/index.html
 dc71008e9cfc3d52  primaria/labirinto-evacuazione/img/copertina.jpg
 8155f4e613235997  primaria/labirinto-evacuazione/index-script1.js
