@@ -45,7 +45,7 @@
   for (const n of ['atrio_dx', 'atrio_sx', 'ventricolo_dx', 'ventricolo_sx']) parte(n, prepara(std(PAR), { vertice: VC, acceso: accCuo, tinta: [0.4, 0.1, 0.06] }));
   parte('coronarie', prepara(std(0xe23b30), { vertice: VC })); parte('vene_cuore', prepara(std(0x4f7fe8), { vertice: VC }));
   const CUORE = ['atrio_dx', 'atrio_sx', 'ventricolo_dx', 'ventricolo_sx', 'coronarie', 'vene_cuore'];
-  parte('cervello', prepara(std(0xf0b8bd), { acceso: accCer, tinta: [0.34, 0.20, 0.23] }));
+  parte('cervello', prepara(std(0xcf8f96, { emissive: 0x6e484e }), { acceso: accCer, tinta: [0.17, 0.09, 0.10] }));
   parte('arterie', prepara(std(0xd32f2f), {})); parte('vene', prepara(std(0x4f7fe8), {}));
   parte('arterie_polm', prepara(std(0x4f7fe8), { vertice: V })); parte('vene_polm', prepara(std(0xd32f2f), { vertice: V }));
   const VASI = ['arterie', 'vene', 'arterie_polm', 'vene_polm'];

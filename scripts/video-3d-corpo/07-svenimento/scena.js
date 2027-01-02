@@ -39,7 +39,7 @@
     const velo = Math.min(clamp(Math.abs(t - T_SDR) / 0.45), clamp(Math.abs(t - VO) / 0.45)), giu = t >= T_SDR && t < VO; dentro.rotation.x = giu ? -Math.PI / 2 : 0; piano.visible = giu && velo > 0.02; piano.material.opacity = 0.5 * velo;
     TORACE.uResp.value = T.resp(t); const d = K.telecamera(CAM, t), int = ss(2.0, 3.6, d / (VERT ? 0.9 : 1)), capo = 1 - ss(1.3, 2.0, d);
     const rid = ss(T_RID, T_RID + 1.6, t) * (1 - ss(T_REC, T_REC + 2.2, t)); FLUSSI.corpo(K, T, t, velo, int, { fase: battito(t) });
-    T.acc.cer.value = 0.55 * (1 - rid) * (fin(t, 0.6, F(2, 0.1), 0.6, 0.6) + fin(t, T_REC, VO - 0.5, 0.8, 0.4)); PARTI.cervello.material.color.setHex(0xf0b8bd).lerp(new THREE.Color(0x8a93b8), 0.75 * rid);
+    T.acc.cer.value = 0.55 * (1 - rid) * (fin(t, 0.6, F(2, 0.1), 0.6, 0.6) + fin(t, T_REC, VO - 0.5, 0.8, 0.4)); PARTI.cervello.material.color.setHex(0xcf8f96).lerp(new THREE.Color(0x8a93b8), 0.75 * rid);
     CIR.aggiorna(corsa(t), { testa: mix(1, 0.16, rid), braccia: mix(1, 0.75, rid), gambe: 1, pancia: mix(1, 0.85, rid) }, velo, mix(capo > 0.5 ? 0.5 : 0.7, 1.55, int));
     FIGURE.elenco(K, s2, t, { titolo: 'Per esempio', inizio: TP(3, 'esempio', 0.1), fine: F(4, -0.01), voci: [['dopo molto tempo in piedi', TP(3, 'permanenza', 0.35)], ['per una reazione vagale', TP(3, 'reazione', 0.75)]], nota: ['cioè un riflesso del corpo', TP(3, 'vagale', 0.85)] });
     FIGURE.elenco(K, s2, t, { titolo: 'Segnali tipici', inizio: F(4, 0.03), fine: T_SDR - 0.35, voci: [['pallore', TP(4, 'pallida', 0.35)], ['nausea', TP(4, 'nausea', 0.5)], ['sudorazione', TP(4, 'sudare', 0.6)], ['vista offuscata', TP(4, 'vedere', 0.75)]] });
