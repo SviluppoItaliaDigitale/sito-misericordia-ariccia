@@ -8,8 +8,8 @@
   const _v = new THREE.Vector3(), _w = new THREE.Vector3(), gS = new THREE.SphereGeometry(1, 24, 18), crv = p => new THREE.CatmullRomCurve3(p.map(v3)), ogg = (g, G, m, r = 5) => { const o = new THREE.Mesh(G, m); o.renderOrder = r; o.frustumCulled = false; g.add(o); return o; };
   /* lobi veri: colore neutro che diventa quello del lobo quando la voce ne parla */
   const ROSA = new THREE.Color(0xe3b0b2), TINTE = { frontale: 0x7fb0ff, parietale: 0xf6dc55, temporale: 0x86dc92, occipitale: 0xff9388 }, LOBI = {}, LATI = ['dx', 'sx'], segno = l => (l === 'dx' ? -1 : 1);
-  for (const n of Object.keys(TINTE)) for (const l of LATI) { const m = K.parte(n + '_' + l, em(std(0xe3b0b2, { roughness: 0.6 }), 0.10)); m.renderOrder = 4; LOBI[n + '_' + l] = { m, tin: new THREE.Color(TINTE[n]), n, l }; }
-  const PROF = LATI.map(l => { const m = K.parte('prof_' + l, em(std(0xe3b0b2, { roughness: 0.7 }), 0.08)); m.renderOrder = 3; return { m, l }; });
+  for (const n of Object.keys(TINTE)) for (const l of LATI) { const m = K.parte(n + '_' + l, em(std(0xe3b0b2, { roughness: 0.6 }), 0.10)); m.renderOrder = 4; m.userData.unico = true; LOBI[n + '_' + l] = { m, tin: new THREE.Color(TINTE[n]), n, l }; }
+  const PROF = LATI.map(l => { const m = K.parte('prof_' + l, em(std(0xe3b0b2, { roughness: 0.7 }), 0.08)); m.renderOrder = 3; m.userData.unico = true; return { m, l }; });
   const CBL = K.parte('cervelletto', em(std(0xe3b0b2, { roughness: 0.65 }), 0.10)), TRO = K.parte('tronco', em(std(0xe6c0a8, { roughness: 0.6 }), 0.10)), MID = K.parte('midollo', em(std(0xe6c0a8, { roughness: 0.6 }), 0.10)); CBL.renderOrder = TRO.renderOrder = MID.renderOrder = 4; const cCBL = new THREE.Color(0xa9d6f2), cTRO = new THREE.Color(0xf6dc55), cTR0 = TRO.material.color.clone();
   /* midollo spinale che prosegue sotto quello dell'atlante */
   const mMi = em(std(0xe6c0a8, { roughness: 0.6 }), 0.12); FLUSSI.tubo(K, dentro, crv([[-0.0007, 1.476, 0.0612], [-0.0006, 1.462, 0.0570], [0, 1.43, 0.046], [0, 1.36, 0.030], [0, 1.22, 0.008], [0, 1.06, 0.018]]), mMi, 60, 14, 4).raggio(u => mix(0.0070, 0.0036, Math.sqrt(u)));
