@@ -23,6 +23,10 @@ server.listen(0, '127.0.0.1', async () => {
     await pg.goto(`${base}/giochi/${p}/`, { waitUntil: 'load', timeout: 120000 }); await pg.waitForTimeout(600);
     const via = pg.locator('main button:visible:not([class*="coach"]):not([class*="tts"]), main a.btn:visible').filter({ hasText: /^\s*(▶\s*)?(inizia|gioca|comincia|via|avvia|entra)/i }).first();
     if (!/^(infanzia|primaria|ragazzi|..\/abili-a-proteggere)$/.test(p) && await via.count()) { await via.click({ timeout: 30000 }).catch((x) => e.add('non si avvia: ' + x.message.split('\n')[0])); await pg.waitForTimeout(900); }
+    if (/^(infanzia|primaria|ragazzi)$/.test(p)) {
+      const senzaCopertina = await pg.locator('a.gioco-card').evaluateAll(schede => schede.filter(s => !s.querySelector('.mis-scheda-img img[src]')).map(s => s.querySelector('h2')?.textContent || s.getAttribute('href')));
+      if (senzaCopertina.length) e.add('schede senza copertina: ' + senzaCopertina.join(', '));
+    }
     const oltre = await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (oltre > 1) e.add('pagina più larga dello schermo di ' + oltre + ' px');
     /* le domande escono a caso: si prova sempre la parola più lunga del quiz, che sul telefono usciva dallo schermo (31/12/2026) */
     const parola = await pg.evaluate(() => { const q = document.getElementById('question'); if (!q || !q.offsetWidth) return 0; const t = q.innerHTML; q.textContent = 'Codici colore (verde/giallo/arancione/rosso): chi li stabilisce?'; const o = document.documentElement.scrollWidth - innerWidth; q.innerHTML = t; return o; }); if (parola > 1) e.add('con una parola lunga la domanda esce dallo schermo di ' + parola + ' px');
