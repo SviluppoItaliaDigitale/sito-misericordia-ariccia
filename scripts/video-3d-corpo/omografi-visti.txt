@@ -47,6 +47,7 @@
 18 stessa
 19 segnali
 20 luce
+20 retina
 20 segnali
 21 renali
 21 segnali
@@ -80,6 +81,7 @@
 28 persone
 28 risposta
 28 segnale
+28 valuta
 28 vero
 29 peso
 29 reni
@@ -94,6 +96,7 @@
 30 zona
 30 zone
 31 durano
+31 fermati
 31 luce
 31 media
 31 sera
@@ -150,6 +153,7 @@
 39 stesso
 39 subito
 40 corregge
+40 fermati
 40 questa
 40 reni
 40 sensori
