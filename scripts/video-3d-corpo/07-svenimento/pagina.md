@@ -10,9 +10,11 @@ italianoSemplice: |
 
   Per poco tempo arriva meno sangue al cervello.
 
-  Guarda se la persona respira bene.
+  Falla stare sdraiata. Di solito si riprende in pochi secondi.
 
-  Se non risponde, chiama il **112**.
+  Guarda se respira bene.
+
+  Se non si riprende subito, chiama il **112**.
 
   Se non respira bene, inizia il massaggio cardiaco. L'operatore ti guida.
 ---
@@ -25,11 +27,15 @@ Il cervello ha bisogno di sangue e ossigeno in ogni momento. Se il flusso si rid
 
 Da sdraiati la circolazione del cervello può riprendersi. Non tutte le perdite di coscienza, però, sono svenimenti semplici.
 
-## Che cosa fare
+## Uno svenimento semplice
+
+Se senti che stai per svenire, **sdraiati**, se puoi con le gambe sollevate. Se sviene un'altra persona, falla stare a pancia in su, se puoi con le gambe sollevate; se è incinta, sul fianco sinistro. Quando sta meglio falla rialzare piano: prima seduta, poi in piedi.
+
+## Quando è un'emergenza
 
 - **Non risponde e non respira normalmente:** chiama il **112** e inizia la [rianimazione](/dossier/primo-soccorso/#rianimazione), seguendo l'operatore.
-- **Non risponde ma respira normalmente:** chiama il **112**. Se non ha avuto un trauma, mettila in [posizione laterale di sicurezza](/dossier/primo-soccorso/#pls) e controlla che continui a respirare bene.
-- **Si riprende**, ma il malore è arrivato durante uno sforzo, con dolore al petto o dopo una caduta: chiama il **112** lo stesso.
+- **Non risponde ma respira normalmente:** chiama il **112**. Se non ha avuto un trauma, mettila in [posizione laterale di sicurezza](/dossier/primo-soccorso/#pls) e controlla che continui a respirare bene. Se ha avuto un trauma non muoverla, salvo un pericolo sul posto, e segui l'operatore.
+- **Si riprende**, ma il malore è arrivato durante uno sforzo, con dolore al petto, palpitazioni o dopo una caduta: chiama il **112** lo stesso.
 
 Non dare da bere a chi non è pienamente vigile.
 

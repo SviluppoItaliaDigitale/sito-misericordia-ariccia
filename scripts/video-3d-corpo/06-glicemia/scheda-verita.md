@@ -16,6 +16,6 @@ Fonti: **[A]** Linee guida RCP 2025 di Italian Resuscitation Council, cap. 12 (1
 | 6 | Segnali: sudorazione, tremori, confusione, perdita di coscienza. | [B] |
 | 7 | Solo la persona **vigile che deglutisce** beve, da sola e seduta; nessuna bibita «light», nessuna marca. | [A] pp. 13 e 31 |
 | 8 | Persona non vigile: 112, niente cibo né bevande. | [A] p. 13, [B] |
-| 9 | Mai insulina per un sospetto calo. | [B] |
+| 9 | Mai insulina per un sospetto calo. | per logica: l'insulina abbassa la glicemia ([C]); nelle fonti lette il divieto non è scritto parola per parola |
 
 Disegnati e coperti dalla nota «SCHEMA · NON IN SCALA»: vaso, cellule, glucosio, insulina, indicatore, figure.
