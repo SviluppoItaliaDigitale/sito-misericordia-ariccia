@@ -498,7 +498,7 @@ b10c75f02d66b408  primaria/giro-dell-emergenza/js/dati.js
 f19db9bcffdd9c46  primaria/giro-dell-emergenza/js/script.js
 72fe9f30eeff652d  primaria/giro-dell-emergenza/stampa/giro-dell-emergenza-kit-a4.pdf
 9db17ca87b978a51  primaria/giro-dell-emergenza/stampa/giro-dell-emergenza-tabellone-a3.pdf
-48cb80eb7d69222f  primaria/index.html
+ce9bb372a602b3c5  primaria/index.html
 dc71008e9cfc3d52  primaria/labirinto-evacuazione/img/copertina.jpg
 8155f4e613235997  primaria/labirinto-evacuazione/index-script1.js
 c5ae66ca62ad93c7  primaria/labirinto-evacuazione/index.html
