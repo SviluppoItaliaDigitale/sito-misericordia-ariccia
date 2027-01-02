@@ -3,7 +3,7 @@
 // Il tempo è una barra neutra (mai rossa); nessuna classifica; il comfort è una parola, non un numero clinico.
 
 import { mmss, sostituisci } from './util.js';
-import { adesso, arrivato, prossimaSvolta } from './guida.js?v=20270102d';
+import { adesso, arrivato, prossimaSvolta } from './guida.js?v=20270102e';
 
 function el(tag, att, figli) {
   const e = document.createElement(tag);

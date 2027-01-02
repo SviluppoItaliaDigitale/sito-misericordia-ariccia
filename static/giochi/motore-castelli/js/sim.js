@@ -10,10 +10,10 @@
 
 import { creaEmettitore, creaRng, clamp, dist, diffAng } from './util.js';
 import { creaVeicolo, passoVeicolo, creaComfort, aggiornaComfort } from './fisica.js';
-import { Traffico } from './traffico.js?v=20270102d';
+import { Traffico } from './traffico.js?v=20270102e';
 import { scegliMeteo, superficieEffettiva } from './scenario.js';
 import { creaRegistro, annota, calcola, salvaRecord } from './punteggio.js';
-import { percorsoGuida, controVerso, esitoRosso } from './guida.js?v=20270102d';
+import { percorsoGuida, controVerso, esitoRosso } from './guida.js?v=20270102e';
 
 /** Dati del mezzo: i valori predefiniti (stime) con sopra quelli del mezzo scelto. */
 export function risolviMezzo(dMezzi, id) {

@@ -182,8 +182,8 @@ for (const q of mondo.segnali) {
   vero(libero([]), 'incrocio vuoto: libero' + dove);
   for (const [vel, come] of [[0, 'fermo'], [0.4, 'lento'], [2, 'nello stesso verso'], [8, 'veloce']]) vero(!libero([auto(0, vel)]), 'veicolo ' + come + ' al centro: occupato' + dove);
   vero(!libero([auto(0, 0, -1)]), 'veicolo fermo al centro in senso opposto: occupato' + dove);
-  vero(!libero([auto(linea - 1, 0)]), 'veicolo fermo oltre la linea: occupato' + dove);
-  vero(libero([auto(linea + 2.6, 0)]), 'veicolo fermo alla linea: libero' + dove);
+  for (const oltre of [0.7, 1.5, 3]) vero(!libero([auto(linea + 2.1 - oltre, 0)]), 'muso ' + oltre + ' m oltre la linea: occupato' + dove);
+  for (const prima of [0, 0.5, 3]) vero(libero([auto(linea + 2.1 + prima, 0)]), 'muso ' + prima + ' m prima della linea: libero' + dove);
   vero(!libero([], [{ stato: 'attraversa', x: c.x, z: c.z }]), 'persona che attraversa: occupato' + dove);
 }
 const SERVE = process.argv[2] === undefined ? 1 : Math.min(3, +process.argv[2]); let arrivati = 0;

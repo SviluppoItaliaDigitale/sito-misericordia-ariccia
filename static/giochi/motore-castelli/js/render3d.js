@@ -6,7 +6,7 @@ import * as THREE from '../vendor/three.module.min.js';
 import { creaVeicolo3d } from './veicolo3d.js';
 import { creaPersona, animaPersona } from './persone3d.js';
 import { clamp, lerp } from './util.js';
-import { cameraLibera } from './guida.js?v=20270102d';
+import { cameraLibera } from './guida.js?v=20270102e';
 
 const col = (c) => new THREE.Color(c);
 const srgb = (r, g, b) => new THREE.Color().setRGB(r, g, b, THREE.SRGBColorSpace);

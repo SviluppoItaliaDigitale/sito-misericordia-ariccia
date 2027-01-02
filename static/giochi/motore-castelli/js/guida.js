@@ -124,13 +124,15 @@ export function pedoniDavanti(sim, max) {
 
 /** Il veicolo ingombra l'incrocio? Conta solo dove sta la sua carrozzeria, qualunque sia la velocità o il verso; chi aspetta prima della propria linea no. */
 function ingombra(sim, ctr, a) {
-  const c = sim.mondo.grafo.nodi[ctr.nodo], rx = a.x - c.x, rz = a.z - c.z, mezza = (a.lung || 4) / 2; let raggio = 0;
+  const c = sim.mondo.grafo.nodi[ctr.nodo], rx = a.x - c.x, rz = a.z - c.z, mezza = (a.lung || 4) / 2; let raggio = 0, suo = null, bp = Infinity;
   for (const q of sim.mondo.segnali) {
     if (q.ctr !== ctr) continue;
-    const linea = (c.x - q.x) * q.dx + (c.z - q.z) * q.dz; raggio = Math.max(raggio, linea);
-    const davanti = -(rx * q.dx + rz * q.dz);
-    if (a.dx * q.dx + a.dz * q.dz > 0.7 && Math.abs(rx * q.dz - rz * q.dx) < 4 && davanti - mezza >= linea - 0.6) return false;
+    const linea = (c.x - q.x) * q.dx + (c.z - q.z) * q.dz, lato = Math.abs(rx * q.dz - rz * q.dx), p = lato + 20 * Math.abs(a.dx * q.dz - a.dz * q.dx);
+    raggio = Math.max(raggio, linea);
+    // il braccio del veicolo è uno solo, quello su cui sta e verso cui è voltato: i bracci vicini hanno linee a distanze diverse
+    if (a.dx * q.dx + a.dz * q.dz > 0.7 && lato < 4 && p < bp) { bp = p; suo = { davanti: -(rx * q.dx + rz * q.dz), linea }; }
   }
+  if (suo && suo.davanti - mezza >= suo.linea - 0.4) return false;
   const t = clamp(-(rx * a.dx + rz * a.dz), -mezza, mezza);   // punto della carrozzeria più vicino al centro
   return Math.hypot(rx + a.dx * t, rz + a.dz * t) < raggio;
 }
