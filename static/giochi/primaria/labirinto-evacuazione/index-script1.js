@@ -670,7 +670,7 @@
       titoloEl.textContent = s.titolo;
       descEl.textContent = s.desc;
       numEl.textContent = (scenarioIdx + 1);
-      mosse = 0; erroriScenario = 0; traccia = []; bloccato = false; attesaProtetta = false;
+      mosse = 0; erroriScenario = 0; traccia = []; bloccato = false; attesaProtetta = false; document.body.classList.remove('lab-senza-via');
       aiutati = {}; aiuti = 0; scorta = 0;
       document.getElementById('aiuti-num').textContent='0';
       document.getElementById('aiuti-pill').hidden=!s.righe.some(function(r){return /[NH]/.test(r);});
@@ -922,10 +922,31 @@
       return {uscita:ritorno[playerR][playerC],tutte:coda.every(function(p){return ritorno[p[0]][p[1]];})};
     }
     function esistePercorso(){var a=analizzaPercorsi();return a.uscita&&a.tutte;}
+    // Via che non passa mai accanto a una fiamma. Chi ci è già accanto può allontanarsi, ma non tornarci.
+    function viaLontanaDalFuoco(){
+      var freccia={U:0,D:1,L:2,R:3},ddir=[[-1,0],[1,0],[0,-1],[0,1]];
+      function cella(r,c){return mappa[r]&&mappa[r][c]||'#';}
+      function accanto(r,c){return ddir.some(function(d){return cella(r+d[0],c+d[1])==='F';});}
+      var coda=[[playerR,playerC,accanto(playerR,playerC)]],viste={};viste[coda[0].join()]=true;
+      for(var i=0;i<coda.length;i++){
+        var p=coda[i],qui=cella(p[0],p[1]);if(qui==='E')return true;
+        for(var n=0;n<4;n++){
+          if(freccia[qui]!==undefined&&freccia[qui]!==n)continue;
+          var r=p[0]+ddir[n][0],c=p[1]+ddir[n][1],v=accanto(r,c);
+          if('#AFBM'.indexOf(cella(r,c))>=0||(v&&!p[2]))continue;
+          var q=[r,c,v],k=q.join();if(!viste[k]){viste[k]=true;coda.push(q);}
+        }
+      }
+      return false;
+    }
     function verificaUscitaProtetta(){
-      if(analizzaPercorsi().uscita)return true;
-      attesaProtetta=true;fermaComandi(true);
-      mostraMessaggio('Non c’è una via sicura: non entrare nel fumo. Resta in aula, chiudi la porta, avvisa l’insegnante, chiamate il 112 e fatevi vedere dalla finestra senza sporgervi.','danger');
+      if(viaLontanaDalFuoco())return true;
+      attesaProtetta=true;fermaComandi(true);document.body.classList.add('lab-senza-via');
+      setTimeout(function(){if(attesaProtetta&&fbEl.scrollIntoView)fbEl.scrollIntoView({block:'center'});},80);
+      mostraMessaggio('Non c’è una via sicura: non attraversare il fumo e non passare accanto alle fiamme. '
+        +(RUOLI[personaggio].adulto?'Se siete in aula restateci e chiudete la porta; se siete già fuori, porta il gruppo in un locale sicuro che si raggiunge senza fumo.'
+          :'Se sei in aula restaci e chiudete la porta; se sei già fuori, segui l’adulto in un locale sicuro che si raggiunge senza fumo.')
+        +' Chiamate il 112 e fatevi vedere dalla finestra senza sporgervi.','danger');
       aggiornaAiuto();return false;
     }
 

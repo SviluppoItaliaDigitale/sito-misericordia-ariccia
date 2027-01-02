@@ -162,6 +162,7 @@
     .comandi button:active:not(:disabled) { transform: scale(.94); }
     .comandi button:disabled { opacity: .4; cursor: not-allowed; }
     .comandi .b-up { grid-column: 2; grid-row: 1; }
+    .lab-senza-via .comandi { visibility: hidden; }   /* nessuna via sicura: resta il messaggio, non le frecce */
     .comandi .b-left { grid-column: 1; grid-row: 2; }
     .comandi .b-down { grid-column: 2; grid-row: 2; }
     .comandi .b-right { grid-column: 3; grid-row: 2; }
@@ -430,7 +431,7 @@
                 <li><strong>Segui le frecce verdi</strong> di emergenza: indicano la via di fuga più sicura.</li>
                 <li><strong>Non tornare indietro</strong> a prendere oggetti: prosegui fino al punto di raccolta. Se manca un compagno, dillo subito all'insegnante.</li>
                 <li><strong>Evita fuoco e fumo</strong>: se vedi fiamme o fumo, cerca una strada alternativa. <em>In molti scenari il fumo si sposta da solo.</em></li>
-                <li><strong>Se il fumo chiude ogni strada</strong>, non attraversarlo: resta in aula con l'adulto, chiudete la porta, chiamate il 112 e fatevi vedere dalla finestra senza sporgervi.</li>
+                <li><strong>Se il fumo o le fiamme chiudono ogni strada</strong>, non attraversarli: se sei in aula resta lì con l'adulto e chiudete la porta; se sei già fuori, segui l'adulto in un locale sicuro che si raggiunge senza fumo. Chiamate il 112 e fatevi vedere dalla finestra senza sporgervi.</li>
                 <li><strong>Scegli una via sicura, senza correre</strong>: il budget è un riferimento per orientarti, non è un tempo. Non passare mai da fumo o fiamme per risparmiare mosse.</li>
                 <li><strong>Aiuta senza esporti</strong>: rassicura chi è accanto a te sulla via libera, segui il piano scolastico e avvisa un adulto per chi ha bisogno di assistenza. Non tornare indietro né trasportare persone.</li>
                 <li><strong>Raggiungi il punto di raccolta</strong> e resta lì in fila con l'insegnante.</li>
@@ -559,7 +560,7 @@
   <script src="/giochi/assets/js/attestato.js"></script>
   <script src="/giochi/assets/js/audio-sintetico.js"></script>
   <script src="/giochi/assets/js/comune.js"></script>
-  <script src="index-script1.js?v=5b1e038e00"></script>
+  <script src="index-script1.js?v=7e647e4359"></script>
   <script type="module" src="vista3d.js"></script>
   <script src="/giochi/assets/js/attestato-inclusivo.js"></script>
 
