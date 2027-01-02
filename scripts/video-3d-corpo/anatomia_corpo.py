@@ -72,7 +72,7 @@ CRESCITA = dict(RESP, gruppi=dict(RESP['gruppi'], femore=(['FMA24475'], [], 0.6)
 # tutto il corpo (40): addome completo di intestino
 INSIEME = dict(ADDOME, gruppi=dict(ADDOME['gruppi'], digiuno=(['FMA7207'], [], 0.9), ileo=(['FMA7208'], [], 0.9), crasso=(['FMA7201'], [], 0.35)))
 PUNTATE = {
-    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI, '19': UDITO, '20': VISTA, '21': ADDOME, '22': RESP, '23': RESP, '24': RESP, '25': RIPARA, '26': MIDOLLO, '27': ADDOME, '28': RESP, '29': ORMONI, '30': CERVELLO, '31': SONNO, '32': CERVELLO, '33': CERVELLO, '34': DENTI, '35': DIGERENTE, '36': RIPRO, '37': MATERNO, '38': CRESCITA, '39': ADDOME, '40': INSIEME,
+    '02': RESP, '03': RESP, '04': RESP, '05': RESP, '06': ADDOME, '10': SCHELETRO, '11': ADDOME, '14': DIGERENTE, '15': DIGERENTE, '16': LINFA, '17': NERVI, '18': MUSCOLI, '19': UDITO, '20': VISTA, '21': INSIEME, '22': RESP, '23': RESP, '24': RESP, '25': RIPARA, '26': MIDOLLO, '27': ADDOME, '28': RESP, '29': ORMONI, '30': CERVELLO, '31': SONNO, '32': CERVELLO, '33': CERVELLO, '34': DENTI, '35': DIGERENTE, '36': RIPRO, '37': MATERNO, '38': CRESCITA, '39': ADDOME, '40': INSIEME,
     '01': {'gruppi': {'laringe': ([], ['FJ2808', 'FJ2769'], 0.9)},
            'togli': ['clavicole', 'polmoni', 'papillari', 'valvole', 'sangue_ad', 'sangue_as', 'sangue_vd', 'sangue_vs'], 'bronchi': True, 'lobi': True},
 }
