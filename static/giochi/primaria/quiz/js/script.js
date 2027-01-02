@@ -18,6 +18,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let shuffledQuestions, currentQuestionIndex, score, selectedCount;
 
+    // Fonti per le indicazioni su incendio/terremoto, verificate il 02/01/2027:
+    // https://www.vigilfuoco.it/sites/default/files/2024-07/ita_vademecum.pdf#page=13
+    // https://iononrischio.protezionecivile.gov.it/it/preparati/terremoto/cosa-fare/
+    // https://www.vigilfuoco.it/sites/default/files/2024-07/ita_vademecum.pdf#page=18
+    // https://rischi.protezionecivile.gov.it/it/meteo-idro/allertamento/infografica-allerta-meteo-idro/
     // Definizione categorie con icone e colori
     const categories = [
         { id: 'terremoto', name: 'Terremoto', icon: 'bi-house-exclamation' },
@@ -151,25 +156,25 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             category: 'incendio',
-            question: 'In caso di incendio in un edificio, cosa NON devi fare?',
+            question: 'Durante un incendio, quando la via di uscita è libera, cosa NON devi fare?',
             answers: [
-                { text: 'Camminare carponi vicino al pavimento', correct: false },
+                { text: 'Uscire senza fermarmi a prendere oggetti', correct: false },
                 { text: 'Usare l\'ascensore per scendere più veloce', correct: true },
-                { text: 'Coprirmi naso e bocca con un panno bagnato', correct: false },
+                { text: 'Seguire il percorso di uscita libero', correct: false },
                 { text: 'Seguire le indicazioni dell\'insegnante', correct: false }
             ],
-            explanation: 'L\'ascensore può bloccarsi e riempirsi di fumo. Usa sempre le scale e copri naso e bocca.'
+            explanation: 'L’ascensore può bloccarsi. Usa le scale soltanto se la via è libera e sicura. Se il fumo impedisce l’uscita, non entrarci: chiudi la porta, chiama subito il 112 e segnala dove sei.'
         },
         {
             category: 'incendio',
-            question: 'Perché durante un incendio bisogna stare bassi vicino al pavimento?',
+            question: 'Perché non bisogna entrare in un corridoio invaso dal fumo, nemmeno camminando bassi?',
             answers: [
-                { text: 'Perché il pavimento è più fresco', correct: false },
-                { text: 'Perché il fumo caldo sale verso l\'alto e in basso si respira meglio', correct: true },
-                { text: 'Per non farsi vedere dalle fiamme', correct: false },
-                { text: 'Perché è più facile correre', correct: false }
+                { text: 'Perché il fumo è soltanto fastidioso', correct: false },
+                { text: 'Perché il fumo è tossico e può impedire di vedere e respirare', correct: true },
+                { text: 'Perché il fumo è innocuo se resto basso', correct: false },
+                { text: 'Perché il fumo scompare sempre vicino al pavimento', correct: false }
             ],
-            explanation: 'Il fumo è tossico e sale verso l\'alto: per questo si sta bassi mentre si raggiunge un\'uscita libera. Dove il fumo riempie scale o corridoi non si entra.'
+            explanation: 'Il fumo può essere tossico anche vicino al pavimento. Se la via di uscita è libera, esci senza fermarti. Se è bloccata dal fumo, non entrarci: chiudi la porta, chiama subito il 112 e segnala dove sei.'
         },
         {
             category: 'incendio',
@@ -191,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 { text: 'Butto acqua sotto la porta', correct: false },
                 { text: 'Aspetto che il fumo passi', correct: false }
             ],
-            explanation: 'Se apri la porta, le fiamme e il fumo possono entrare di colpo! Cerca un\'altra uscita e chiedi aiuto.'
+            explanation: 'Aprire la porta può far entrare fumo e calore. Non aprirla. Usa solo una via di uscita libera; se non c’è, chiuditi al riparo, chiama subito il 112 e segnala la tua posizione.'
         },
         {
             category: 'incendio',
@@ -291,10 +296,10 @@ document.addEventListener('DOMContentLoaded', () => {
             answers: [
                 { text: 'Che fa caldo', correct: false },
                 { text: 'Che ci sarà il sole', correct: false },
-                { text: 'Che sono previste piogge molto forti e bisogna fare attenzione', correct: true },
+                { text: 'Che sono previsti effetti importanti come allagamenti o frane', correct: true },
                 { text: 'Che si può uscire normalmente', correct: false }
             ],
-            explanation: 'Allerta arancione significa che possono arrivare piogge intense con rischio di allagamenti e frane. Meglio stare al sicuro!'
+            explanation: 'L’allerta arancione per rischio idrogeologico riguarda gli effetti attesi nella zona, per esempio frane e allagamenti. Segui gli avvisi del Comune.'
         },
         {
             category: 'alluvione',
@@ -625,11 +630,11 @@ document.addEventListener('DOMContentLoaded', () => {
             question: 'Cosa significa il colore arancione in un\'allerta meteo?',
             answers: [
                 { text: 'Tutto tranquillo, nessun pericolo', correct: false },
-                { text: 'Fenomeni intensi: bisogna fare molta attenzione', correct: true },
+                { text: 'Sono attesi effetti importanti sul territorio: segui gli avvisi', correct: true },
                 { text: 'Si può uscire a giocare', correct: false },
                 { text: 'È solo un consiglio, non è importante', correct: false }
             ],
-            explanation: 'Arancione significa attenzione! Possono arrivare piogge forti o vento. Meglio restare al sicuro.'
+            explanation: 'Il colore indica gli effetti attesi nella zona, non soltanto l’intensità della pioggia o del vento. Leggi il bollettino ufficiale e segui le indicazioni.'
         },
         {
             category: 'protezione-civile',
@@ -651,7 +656,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 { text: 'Arancione', correct: false },
                 { text: 'Rosso', correct: true }
             ],
-            explanation: 'Rosso è il livello massimo: significa fenomeni molto forti e rischio elevato. Bisogna seguire tutte le indicazioni delle autorità!'
+            explanation: 'Rosso è il livello massimo per i rischi per i quali è previsto: indica effetti attesi gravi e diffusi. Segui sempre le indicazioni delle autorità; non tutte le allerte hanno un livello rosso.'
         },
         {
             category: 'protezione-civile',
@@ -666,14 +671,14 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             category: 'protezione-civile',
-            question: 'Allerta verde significa che:',
+            question: 'Il verde nel bollettino meteo-idro significa che:',
             answers: [
                 { text: 'Bisogna stare a casa', correct: false },
-                { text: 'Non ci sono pericoli particolari, situazione tranquilla', correct: true },
-                { text: 'C\'è un pericolo legato alla natura', correct: false },
+                { text: 'Non è prevista allerta meteo-idro, ma possono esserci pericoli locali', correct: true },
+                { text: 'C\'è un\'allerta in corso', correct: false },
                 { text: 'Si deve andare al punto di raccolta', correct: false }
             ],
-            explanation: 'Verde significa tutto tranquillo: nessuna allerta in corso. Ma ricorda: essere preparati è sempre importante!'
+            explanation: 'Verde significa nessuna allerta meteo-idro prevista. Non vuol dire rischio zero: un fenomeno locale, anche improvviso, può essere pericoloso. Resta prudente.'
         },
         {
             category: 'protezione-civile',
@@ -739,11 +744,11 @@ document.addEventListener('DOMContentLoaded', () => {
             question: 'Se senti odore di gas in casa, cosa fai?',
             answers: [
                 { text: 'Accendo la luce per vedere meglio', correct: false },
-                { text: 'Apro le finestre, esco e chiamo un adulto', correct: true },
+                { text: 'Avviso a voce un adulto ed esco con lui, senza toccare interruttori', correct: true },
                 { text: 'Cerco da dove viene con un accendino', correct: false },
                 { text: 'Non faccio niente, è normale', correct: false }
             ],
-            explanation: 'Il gas è pericoloso! Non toccare interruttori e non usare fiamme. Apri le finestre e chiama subito un adulto.'
+            explanation: 'Non usare fiamme, interruttori o telefoni dentro casa. Avvisa a voce gli adulti ed esci subito con loro; se sei solo, esci e cerca un adulto fuori. Il 112 si chiama da un posto sicuro, all’esterno. Non toccare gli impianti.'
         },
         {
             category: 'sicurezza',
@@ -802,14 +807,14 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             category: 'sicurezza',
-            question: 'Perché è importante che tutti in famiglia sappiano dove si chiude il gas?',
+            question: 'Perché è importante che gli adulti della famiglia sappiano dove si chiude il gas?',
             answers: [
                 { text: 'Per risparmiare sulla bolletta', correct: false },
-                { text: 'Per chiuderlo subito in caso di fuga di gas o terremoto', correct: true },
+                { text: 'Per poterlo chiudere quando è possibile farlo in sicurezza', correct: true },
                 { text: 'Per pulire il tubo del gas', correct: false },
                 { text: 'Non è importante, ci pensa il tecnico', correct: false }
             ],
-            explanation: 'Se senti odore di gas o c\'è un terremoto, chiudere subito il rubinetto del gas può evitare esplosioni e incendi.'
+            explanation: 'È un compito degli adulti, soltanto se può essere fatto senza rischi. Se senti odore di gas, esci senza usare interruttori o telefoni, avvisa un adulto e chiama il 112 da fuori.'
         },
         {
             category: 'sicurezza',
@@ -845,7 +850,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 { text: 'Perché costa di più', correct: false },
                 { text: 'Perché fa troppo rumore', correct: false }
             ],
-            explanation: 'Le scosse possono danneggiare l’impianto elettrico e fermare l’ascensore. Le scale sono sempre la via più sicura.'
+            explanation: 'Le scosse possono danneggiare l’impianto elettrico e fermare l’ascensore. A scossa finita, usa le scale soltanto se sono praticabili e segui le indicazioni degli adulti e dei soccorritori.'
         },
         {
             category: 'terremoto',
@@ -867,18 +872,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 { text: 'Prendo l’ascensore', correct: false },
                 { text: 'Mi nascondo sotto il letto', correct: false }
             ],
-            explanation: 'Nel fumo non si entra: è tossico e non fa vedere niente. Chiudi la porta, metti panni bagnati nelle fessure e fatti vedere dalla finestra senza sporgerti. Se invece la via è libera, si esce subito.'
+            explanation: 'Nel fumo non si entra: è tossico e non fa vedere niente. Chiudi la porta, chiama subito il 112 e indica dove sei. Se puoi farlo senza rischi, segnala la tua posizione dalla finestra senza sporgerti. Non aspettare per chiamare i soccorsi. Se invece la via è libera, esci subito.'
         },
         {
             category: 'incendio',
-            question: 'Se si accende una pentola di olio bollente, cosa NON devi fare?',
+            question: 'Se l’olio in una pentola prende fuoco, quale gesto è pericoloso?',
             answers: [
-                { text: 'Spegnere il fornello', correct: false },
-                { text: 'Coprire la pentola con un coperchio', correct: false },
+                { text: 'Allontanarmi dal fornello', correct: false },
+                { text: 'Dare l’allarme ad alta voce', correct: false },
                 { text: 'Gettare acqua sull’olio in fiamme', correct: true },
                 { text: 'Chiamare un adulto', correct: false }
             ],
-            explanation: 'L’acqua sull’olio provoca un’esplosione di vapore bollente. Si spegne il fornello e si copre con un coperchio o con un panno bagnato strizzato.'
+            explanation: 'L’acqua sull’olio in fiamme può proiettare olio bollente e far divampare l’incendio. Come bambino, allontanati e avvisa un adulto: non cercare di spegnere il fuoco e non spostare la pentola.'
         },
         {
             category: 'incendio',
@@ -1058,14 +1063,14 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             category: 'sicurezza',
-            question: 'In casa, qual è il posto più sicuro se senti odore di gas?',
+            question: 'Se in casa senti odore di gas, qual è il posto più sicuro?',
             answers: [
                 { text: 'In cucina a controllare il fornello', correct: false },
-                { text: 'Fuori casa, dopo aver aperto le finestre e avvisato un adulto', correct: true },
+                { text: 'Fuori casa, in un luogo sicuro, senza fermarmi a toccare impianti', correct: true },
                 { text: 'Accendendo la luce per vedere meglio', correct: false },
                 { text: 'Chiudendo tutte le finestre', correct: false }
             ],
-            explanation: 'Se senti odore di gas: non accendere luci o fiamme, apri subito le finestre, avverti un adulto e uscite di casa. Poi si chiama il 112.'
+            explanation: 'Se senti odore di gas, non azionare interruttori e non usare il telefono dentro casa. Avvisa a voce gli adulti ed esci subito con loro; se sei solo, esci e cerca un adulto fuori. Il 112 si chiama da un posto sicuro, all’esterno.'
         },
         {
             category: 'sicurezza',

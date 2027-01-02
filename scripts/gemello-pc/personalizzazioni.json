@@ -43,6 +43,12 @@
   ]
  ],
  "file": {
+  "primaria/oasi-calma/index.html": [
+   ["data-brand=\"pc\"","data-brand=\"mis\""],
+   ["Un piccolo parco immaginario da esplorare al tuo ritmo.","Un giardino immaginario dell’accoglienza da esplorare al tuo ritmo."],
+   ["Un parco verde con bolle iridescenti, mosaici colorati, un sentiero e un giardino fiorito.","Il giardino dell’accoglienza con bolle iridescenti, tavolo delle forme, volontario e bambino che coltivano fiori."],
+   ["https://www.protezionecivilegenzano.it/giochi/primaria/oasi-calma/img/copertina.jpg","https://www.misericordia-ariccia.it/giochi/primaria/oasi-calma/img/copertina.jpg"]
+  ],
   "assets/js/progressione.js": [
    [
     "re:\\n    // Per tutti \\(simulazione[^\\n]*\\n    'genzano-si-prepara'[^\\n]*",

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr" data-brand="mis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oasi della calma — Misericordia di Ariccia</title>
+<meta name="description" content="Un gioco gratuito antistress: bolle, mosaici e un giardino da creare, senza tempo né punteggio. Per bambini e adulti.">
+<link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/primaria/oasi-calma/">
+<meta property="og:title" content="Oasi della calma">
+<meta property="og:description" content="Tre attività libere, nessuna fretta.">
+<meta property="og:image" content="https://www.misericordia-ariccia.it/giochi/primaria/oasi-calma/img/copertina.jpg">
+<link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+</head>
+<body>
+<a class="skip" href="#attivita">Vai al gioco</a>
+<header><div class="top">
+<a href="/giochi/">← Tutti i giochi</a><span class="ente">Misericordia di Ariccia</span>
+<button type="button" id="sound" aria-pressed="false">Suoni: spenti</button>
+<button type="button" id="pause" aria-pressed="false">Pausa</button>
+<button type="button" id="full">Schermo intero</button>
+</div></header>
+<main id="attivita">
+<section class="hero"><div class="hero-copy"><p class="eyebrow">IL TUO MOMENTO • SENZA FRETTA</p><h1>Oasi della calma</h1><p>Un giardino immaginario dell’accoglienza da esplorare al tuo ritmo. Non ci sono punti, timer o sconfitte: scegli come trascorrere una pausa tranquilla.</p><p class="pill">Per bambini e adulti · Senza registrazione</p></div><img src="img/copertina.svg" alt="Il giardino dell’accoglienza con bolle iridescenti, tavolo delle forme, volontario e bambino che coltivano fiori."></section>
+<nav class="choices" aria-label="Scegli un'attività">
+<button type="button" data-mode="bolle" aria-pressed="true"><span class="mode-art bubble-icon" aria-hidden="true"></span><span><strong>Bolle gentili</strong><small>Fai scoppiare le bolle</small></span></button>
+<button type="button" data-mode="mosaico" aria-pressed="false"><span class="mode-art mosaic-icon" aria-hidden="true"></span><span><strong>Mosaico libero</strong><small>Disegna forme e colori</small></span></button>
+<button type="button" data-mode="giardino" aria-pressed="false"><span class="mode-art garden-icon" aria-hidden="true"></span><span><strong>Il mio giardino</strong><small>Coltiva una piccola oasi</small></span></button>
+</nav>
+<div class="work"><div class="workhead"><div><h2 id="mode-title">Bolle gentili</h2><p id="instructions">Tocca una bolla per farla scoppiare. Ne apparirà una nuova. Puoi usare Tab, Invio o Spazio.</p></div><button type="button" id="reset">Ricomincia attività</button></div>
+<div id="palette" class="palette" hidden></div>
+<div id="board" class="board bubbles" role="group" aria-labelledby="mode-title"></div>
+<p class="feedback" id="feedback" role="status" aria-live="polite">Puoi iniziare quando vuoi.</p>
+<p id="pause-info" hidden>Sei in pausa. Premi Riprendi per tornare alla tua attività.</p>
+</div>
+<aside><strong>Il tempo è tuo.</strong> Puoi smettere quando vuoi. È un passatempo, non un trattamento sanitario e non sostituisce l’aiuto di un professionista.</aside>
+</main><footer>© 2027 · Misericordia di Ariccia · Oasi della calma · <a class="lim-pronto" href="/lim/">Pronto per la LIM</a></footer>
+<noscript><p>Per giocare, attiva JavaScript nel browser. Nessun dato personale viene richiesto.</p></noscript>
+</body></html>

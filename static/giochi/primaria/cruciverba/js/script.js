@@ -28,6 +28,8 @@
 
   var difficulty = 'facile';
   var puzzle = null;
+  // Un mazzo per difficoltà: ogni schema compare una sola volta per ciclo.
+  var mazzi = Object.create(null);
   var cellMap = {};
   var solvedCount = 0;
   var hintsLeft = 3;
@@ -61,6 +63,7 @@
   restartBtn.addEventListener('click', function () {
     resultsScreen.classList.add('hide');
     startScreen.classList.remove('hide');
+    startBtn.focus();
   });
 
   newGridBtn.addEventListener('click', function () {
@@ -73,6 +76,7 @@
       var inp = cellMap[k].input;
       if (inp) {
         inp.value = '';
+        inp.removeAttribute('aria-invalid');
         cellMap[k].el.classList.remove('correct', 'wrong');
       }
     });
@@ -80,6 +84,7 @@
     solvedCount = 0;
     updateStats();
     refreshCluesList();
+    showFeedback('Griglia pulita. Puoi ricominciare a scrivere.', true);
   });
 
   checkBtn.addEventListener('click', verifyAll);
@@ -88,7 +93,26 @@
   function pickPuzzle() {
     var pool = PUZZLES[difficulty] || [];
     if (!pool.length) return null;
-    return JSON.parse(JSON.stringify(pool[Math.floor(Math.random() * pool.length)]));
+    var mazzo = mazzi[difficulty];
+    if (!mazzo) mazzo = mazzi[difficulty] = { indici: [], ultimo: -1 };
+    if (!mazzo.indici.length) {
+      mazzo.indici = pool.map(function (_, i) { return i; });
+      // Fisher-Yates: nuovo ordine casuale ad ogni ciclo.
+      for (var i = mazzo.indici.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = mazzo.indici[i];
+        mazzo.indici[i] = mazzo.indici[j];
+        mazzo.indici[j] = tmp;
+      }
+      // Evita anche il doppione al confine fra due cicli.
+      if (mazzo.indici.length > 1 && mazzo.indici[0] === mazzo.ultimo) {
+        var altro = 1 + Math.floor(Math.random() * (mazzo.indici.length - 1));
+        mazzo.indici[0] = mazzo.indici[altro];
+        mazzo.indici[altro] = mazzo.ultimo;
+      }
+    }
+    mazzo.ultimo = mazzo.indici.shift();
+    return JSON.parse(JSON.stringify(pool[mazzo.ultimo]));
   }
 
   function loadPuzzle() {
@@ -98,13 +122,18 @@
     solvedCount = 0;
     finito = false;
     aiutoInCorso = false;
+    activeWord = null;
     hintsSpan.textContent = hintsLeft;
-    feedbackBox.classList.add('hide');
+    feedbackBox.className = 'cw-feedback';
+    feedbackBox.textContent = '';
     totalSpan.textContent = puzzle.words.length;
     solvedSpan.textContent = 0;
     buildGrid();
     buildClues();
     currentClue.textContent = 'Seleziona una casella per vedere la definizione.';
+    // Mantiene il focus in un controllo visibile, senza aprire subito la tastiera mobile.
+    var primaDefinizione = cluesAcross.querySelector('button') || cluesDown.querySelector('button');
+    if (primaDefinizione) primaDefinizione.focus();
   }
 
   function buildGrid() {
@@ -136,6 +165,7 @@
         var key = r + ',' + c;
         if (!usedCells[key]) {
           cell.classList.add('black');
+          cell.setAttribute('aria-hidden', 'true');
           gridEl.appendChild(cell);
           continue;
         }
@@ -144,13 +174,21 @@
           var numEl = document.createElement('span');
           numEl.className = 'cell-number';
           numEl.textContent = numWord.n;
+          numEl.setAttribute('aria-hidden', 'true');
           cell.appendChild(numEl);
         }
         var input = document.createElement('input');
         input.type = 'text';
         input.maxLength = 1;
         input.autocomplete = 'off';
-        input.setAttribute('aria-label', 'Riga ' + (r + 1) + ' colonna ' + (c + 1));
+        input.setAttribute('inputmode', 'text');
+        input.setAttribute('autocapitalize', 'characters');
+        input.spellcheck = false;
+        input.setAttribute('aria-label', 'Riga ' + (r + 1) + ' colonna ' + (c + 1) + ', ' +
+          usedCells[key].words.map(function (ww) {
+            return ww.word.n + (ww.word.dir === 'A' ? ' orizzontale' : ' verticale') +
+              ', lettera ' + (ww.pos + 1) + ' di ' + ww.word.answer.length;
+          }).join('; '));
         input.dataset.row = r;
         input.dataset.col = c;
         input.addEventListener('focus', function (e) { onFocusCell(+e.target.dataset.row, +e.target.dataset.col); });
@@ -168,11 +206,13 @@
     cluesDown.innerHTML = '';
     puzzle.words.forEach(function (w) {
       var li = document.createElement('li');
-      li.innerHTML = '<span class="num">' + w.n + '.</span> ' + w.clue;
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'clue-button';
+      button.innerHTML = '<span class="num">' + w.n + '.</span> ' + w.clue;
       li.dataset.wordKey = w.n + '-' + w.dir;
-      li.tabIndex = 0;
-      li.addEventListener('click', function () { focusWord(w); });
-      li.addEventListener('keydown', function (e) { if (e.key === 'Enter') focusWord(w); });
+      button.addEventListener('click', function () { focusWord(w); });
+      li.appendChild(button);
       if (w.dir === 'A') cluesAcross.appendChild(li); else cluesDown.appendChild(li);
     });
     refreshCluesList();
@@ -183,7 +223,12 @@
       var li = document.querySelector('[data-word-key="' + w.n + '-' + w.dir + '"]');
       if (!li) return;
       li.classList.toggle('solved', !!w.solved);
-      li.classList.toggle('active', activeWord && activeWord.n === w.n && activeWord.dir === w.dir);
+      var attiva = !!(activeWord && activeWord.n === w.n && activeWord.dir === w.dir);
+      li.classList.toggle('active', attiva);
+      var button = li.querySelector('button');
+      button.setAttribute('aria-current', attiva ? 'true' : 'false');
+      button.setAttribute('aria-label', w.n + (w.dir === 'A' ? ' orizzontale: ' : ' verticale: ') +
+        w.clue + (w.solved ? ' (risolta)' : ''));
     });
   }
 
@@ -191,7 +236,7 @@
     activeWord = w;
     var key = w.row + ',' + w.col;
     var c = cellMap[key];
-    if (c && c.input) { spostamentoInterno = true; c.input.focus(); spostamentoInterno = false; }
+    if (c && c.input) { spostamentoInterno = true; c.input.focus(); c.input.select(); spostamentoInterno = false; }
     highlightActiveWord();
     currentClue.textContent = w.n + (w.dir === 'A' ? ' orizzontale' : ' verticale') + ': ' + w.clue;
     refreshCluesList();
@@ -235,6 +280,7 @@
     var c = +e.target.dataset.col;
     var cellObj = cellMap[r + ',' + c];
     cellObj.el.classList.remove('correct', 'wrong');
+    e.target.removeAttribute('aria-invalid');
     // Una lettera cambiata può rompere una parola già risolta o completarne
     // una che incrocia: si ricontrollano tutte le parole di questa casella.
     var parole = cellObj.words.map(function (x) { return x.word; });
@@ -304,6 +350,10 @@
   function verifyAll() {
     if (finito || !puzzle) return;
     var wrong = 0;
+    Object.keys(cellMap).forEach(function (k) {
+      cellMap[k].el.classList.remove('wrong');
+      cellMap[k].input.removeAttribute('aria-invalid');
+    });
     puzzle.words.forEach(function (w) {
       var ans = '';
       for (var i = 0; i < w.answer.length; i++) {
@@ -327,8 +377,9 @@
           var c3 = cellMap[rr2 + ',' + cc2];
           var letter = (c3 && c3.input && c3.input.value) ? c3.input.value.toUpperCase() : '';
           if (c3 && !c3.el.classList.contains('correct') && letter && letter !== w.answer.charAt(k)) {
+            if (!c3.el.classList.contains('wrong')) wrong++;
             c3.el.classList.add('wrong');
-            wrong++;
+            c3.input.setAttribute('aria-invalid', 'true');
           }
         }
       }
@@ -380,8 +431,7 @@
 
   function showFeedback(msg, ok) {
     feedbackBox.className = 'cw-feedback ' + (ok ? 'correct' : 'wrong');
-    feedbackBox.innerHTML = '<i class="bi ' + (ok ? 'bi-check-circle-fill' : 'bi-exclamation-circle-fill') + ' me-1"></i>' + msg;
-    feedbackBox.classList.remove('hide');
+    feedbackBox.innerHTML = '<i aria-hidden="true" class="bi ' + (ok ? 'bi-check-circle-fill' : 'bi-exclamation-circle-fill') + ' me-1"></i>' + msg;
   }
 
   function finishPuzzle() {
@@ -398,6 +448,7 @@
     else if (hintsLeft >= 1) msg = 'Molto bene! Hai usato solo ' + (3 - hintsLeft) + (3 - hintsLeft === 1 ? ' aiuto.' : ' aiuti.');
     else msg = 'Ottimo! Hai completato lo schema.';
     feedbackMessage.textContent = msg;
+    restartBtn.focus();
     var punti = Math.max(solvedCount * 10 - (3 - hintsLeft) * 5, solvedCount);
     var max = puzzle.words.length * 10;
     if (window.GiochiUtil) window.GiochiUtil.salvaEMostraAttestato('cruciverba', punti, max, '#results-screen');

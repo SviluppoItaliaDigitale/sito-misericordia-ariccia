@@ -158,7 +158,7 @@ window.CRUCIVERBA_PUZZLES = {
           explain: 'L\'Italia è divisa in zone sismiche da 1 (più pericolosa) a 4: Genzano è in zona 2B.' },
         { n: 8, dir: 'D', row: 0, col: 7, answer: 'INCENDIO',
           clue: 'Fuoco fuori controllo, in casa o nei boschi',
-          explain: 'In casa: chiama 112, esci, mai usare l\'ascensore, copri naso e bocca con un panno bagnato se c\'è fumo.' },
+          explain: 'In casa: avvisa tutti, esci se la via è libera dal fumo, mai usare l\'ascensore e chiama il 112 da un posto sicuro.' },
         { n: 9, dir: 'D', row: 0, col: 8, answer: 'OPERA',
           clue: 'Lavoro fatto, opera d\'arte o spettacolo',
           explain: 'Chiese, palazzi e opere d\'arte sono il patrimonio culturale: la protezione civile li tutela anche durante un\'emergenza.' },
@@ -366,7 +366,7 @@ window.CRUCIVERBA_PUZZLES = {
           explain: '"Io non rischio" è la campagna del Dipartimento della Protezione Civile: i volontari spiegano nelle piazze come ridurre i rischi di terremoto, alluvione, maremoto ed eruzione.' },
         { n: 8, dir: 'D', row: 0, col: 7, answer: 'OPACO',
           clue: 'Non trasparente: come il fumo di un incendio',
-          explain: 'In incendio, il fumo opaco fa più vittime delle fiamme: copre naso e bocca con un panno bagnato e stai basso.' }
+          explain: 'In un incendio anche il fumo è pericoloso: non attraversarlo. Se blocca l\'uscita, chiudi la porta e chiama il 112.' }
       ]
     }
 

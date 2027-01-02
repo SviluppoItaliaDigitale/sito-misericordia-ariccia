@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Puzzle delle emergenze stampabili: scegli un disegno e la difficoltà, stampa o salva il PDF A4 con pezzi semplici da ritagliare.">
+  <title>Puzzle delle emergenze da stampare</title>
+  <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/primaria/puzzle-emergenze/stampa.html">
+  <link rel="stylesheet" href="css/stampa.css?v=20270102">
+  <script src="ente/pacchetto.js?v=20270102" defer></script>
+  <script src="js/stampa.js?v=20270102" defer></script>
+</head>
+<body>
+  <main>
+    <div class="pz-controlli">
+      <a href="./" class="ritorno">← Torna al gioco online</a>
+      <header class="guida-testa">
+        <img id="logo-ente" alt="" width="70" height="70">
+        <div><p id="ente-nome"></p><h1>Puzzle da stampare</h1></div>
+      </header>
+      <p>Ricomponi le immagini anche su carta: scegli lo scenario e la difficoltà. Ottieni un foglio di riferimento e la tavola da ritagliare, con linee dritte anziché incastri.</p>
+      <form class="scelte" id="scelte-stampa">
+        <div><label for="scenario-stampa">Scegli l'immagine</label><select id="scenario-stampa" required></select></div>
+        <div><label for="livello-stampa">Quanti pezzi?</label><select id="livello-stampa" required></select></div>
+        <button id="azione-stampa" type="submit" disabled>Stampa o salva PDF</button>
+      </form>
+      <p id="stato-stampa" role="status" aria-live="polite">Caricamento delle schede…</p>
+      <p class="istruzioni-schermo"><strong>Formato A4 orizzontale.</strong> Scegli «Dimensioni effettive» o scala 100%, disattiva intestazioni e piè di pagina del browser. Per salvare il file su telefono o PC, scegli «Salva come PDF» nella finestra di stampa. Per ritagliare usa forbici adatte e chiedi l'aiuto di un adulto.</p>
+      <noscript><p>Per preparare le tavole occorre attivare JavaScript nel browser. Nessun accesso o account è richiesto.</p></noscript>
+    </div>
+    <div id="fogli-stampa" aria-label="Anteprima delle schede"></div>
+  </main>
+</body>
+</html>

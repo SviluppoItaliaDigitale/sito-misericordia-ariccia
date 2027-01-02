@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
       variations: [
         { image: 'img/scenariocucina1.svg', risks: [
           { id: 'forno_acceso', name: 'Fornelli e forno accesi',
-            explain: 'In caso di terremoto o evacuazione: spegnere subito gas e forno. Se senti odore di gas dopo una scossa, non accendere niente, apri le finestre e chiama il 112.',
+            explain: 'Gas e forno li spegne un adulto, prima di uscire e solo se è sicuro. Se senti odore di gas non toccare niente: esci con un adulto e chiamate il 112 da fuori.',
             top: 37.0, left: 36.5, size: 22 },
           { id: 'spigoli', name: 'Spigoli sporgenti',
             explain: 'Durante una scossa stai lontano da angoli appuntiti. Riparati sotto un tavolo robusto o nel vano di una porta inserita in un muro portante.',
@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
             explain: 'Durante una scossa sotto al tavolo: mai vicino agli angoli sporgenti dei mobili che possono colpirti.',
             top: 14.0, left: 49.38, size: 10 },
           { id: 'fornello_acceso', name: 'Fornello e forno accesi',
-            explain: 'Allerta o no, mai lasciare i fornelli accesi senza un adulto. In caso di scossa o evacuazione: chiudere il rubinetto del gas.',
+            explain: 'Allerta o no, mai lasciare i fornelli accesi senza un adulto. Dopo una scossa il rubinetto del gas lo chiude un adulto, se può farlo senza rischi.',
             top: 38.0, left: 33.75, size: 20 },
           { id: 'tappeto', name: 'Tappeto arricciato',
             explain: 'In emergenza si esce di corsa: un tappeto arricciato fa cadere. Soprattutto a chi porta lo zaino di emergenza.',

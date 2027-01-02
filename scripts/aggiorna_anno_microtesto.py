@@ -27,12 +27,14 @@ from anno_grafica import anno  # noqa: E402
 
 GIOCHI = r"misericordia-ariccia\.it · "      # «Misericordia di Ariccia · misericordia-ariccia.it · 2026»
 KIT = r"Misericordia di Ariccia ODV · © "    # come il motore scripts/grafica-brand/firma-e-cornice.js
+PIEDE = r"<footer>© "    # piè di pagina dei giochi importati: «© 2027 · Misericordia di Ariccia · …»
 ELENCO = {
     "giochi/chiamata-112/index.html": GIOCHI,
     "giochi/citta-dell-emergenza/index.html": GIOCHI,
     "giochi/emergenza-misericordia/index.html": GIOCHI,
     "giochi/in-ambulanza/index.html": GIOCHI,
     "giochi/opere-di-misericordia/index.html": GIOCHI,
+    "giochi/primaria/oasi-calma/index.html": PIEDE,
     "giochi/salva-una-vita/index.html": GIOCHI,
     "giochi/servizio-misericordia/index.html": GIOCHI,
     "kit/bambini/10-routine-lavarsi-mani.html": KIT,
@@ -41,7 +43,7 @@ ELENCO = {
 # Pagine fuori elenco che possono portare quel testo con un altro anno, con il motivo.
 ECCEZIONI = {}
 ANNO = r"(20\d\d)(?!\d)"
-OVUNQUE = re.compile(f"(?:{GIOCHI}|{KIT}){ANNO}")
+OVUNQUE = re.compile(f"(?:{GIOCHI}|{KIT}|{PIEDE}){ANNO}")
 TESTO = {".html", ".css", ".js", ".mjs", ".svg", ".json", ".xml"}
 
 

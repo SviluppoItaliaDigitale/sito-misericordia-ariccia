@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Il Cielo di Oggi — Giochi Piccoli Esploratori</title>
   <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/infanzia/cielo-oggi/">
-  <meta name="description" content="Guarda che tempo fa e scegli la bandiera giusta. Gioco per bambini dai 3 ai 6 anni.">
+  <meta name="description" content="Ascolta il bollettino di esempio e scegli il colore dell’allerta meteo-idro. Gioco per bambini dai 3 ai 6 anni.">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/img/favicon-32.png">
   <link rel="stylesheet" href="/giochi/comune/vendor/bootstrap-italia/css/bootstrap-italia.min.css">
@@ -131,7 +131,7 @@
               <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
               <div class="vg-cop-fascia">
               <h1 class="vg-cop-titolo">Il Cielo di Oggi</h1>
-              <p class="vg-cop-sotto">Guarda che tempo fa e tocca la <strong>bandiera giusta</strong>: più il colore è forte, più attenzione serve. 15 scene meteo in 3 round.</p>
+              <p class="vg-cop-sotto">Guarda il cielo, poi leggi o ascolta il <strong>bollettino di esempio</strong>. Tocca il suo colore: il cielo da solo non dice quale allerta c’è. 15 scene in 3 round.</p>
               </div>
             </div>
 
@@ -149,38 +149,42 @@
 
       <div class="meteo-box">
         <div id="meteo-svg" aria-live="polite"></div>
-        <div id="meteo-nome" class="text-center h4 mt-2" style="color:var(--inf-testo);">...</div>
+        <div id="meteo-testo">
+          <div id="meteo-nome" class="text-center h4 mt-2" style="color:var(--inf-testo);">...</div>
+          <p class="text-center mb-0"><strong>Bollettino inventato per il gioco:</strong> <span id="meteo-bollettino">...</span></p>
+        </div>
       </div>
       <div class="tts-bambini-wrap">
-        <button type="button" class="tts-bambini-btn" data-tts-target="#meteo-nome" aria-label="Ascolta che meteo c'e'">Ascolta</button>
+        <button type="button" class="tts-bambini-btn" data-tts-target="#meteo-testo" aria-label="Ascolta il cielo e il bollettino di esempio">Ascolta</button>
       </div>
 
-      <div class="bandiere-grid" role="group" aria-label="Bandiere: quanta attenzione serve">
-        <button class="bandiera-btn verde" data-col="verde" aria-label="Bandiera verde, nessun pericolo">
+      <div class="bandiere-grid" role="group" aria-label="Scegli il colore del bollettino di esempio">
+        <button class="bandiera-btn verde" data-col="verde" aria-label="Verde: nessuna allerta meteo-idro">
           <i class="bi bi-flag-fill bandiera-segno" aria-hidden="true"></i>
           VERDE
         </button>
-        <button class="bandiera-btn giallo" data-col="giallo" aria-label="Bandiera gialla, attenzione">
+        <button class="bandiera-btn giallo" data-col="giallo" aria-label="Allerta gialla">
           <i class="bi bi-flag-fill bandiera-segno" aria-hidden="true"></i>
           GIALLO
         </button>
-        <button class="bandiera-btn arancione" data-col="arancione" aria-label="Bandiera arancione, pericolo">
+        <button class="bandiera-btn arancione" data-col="arancione" aria-label="Allerta arancione">
           <i class="bi bi-flag-fill bandiera-segno" aria-hidden="true"></i>
           ARANCIONE
         </button>
-        <button class="bandiera-btn rosso" data-col="rosso" aria-label="Bandiera rossa, pericolo alto">
+        <button class="bandiera-btn rosso" data-col="rosso" aria-label="Allerta rossa">
           <i class="bi bi-flag-fill bandiera-segno" aria-hidden="true"></i>
           ROSSO
         </button>
       </div>
 
       <div id="feedback" class="text-center mt-3 h5" aria-live="polite" style="min-height:2rem;"></div>
+      <div class="text-center mt-3"><button id="next-scene" type="button" class="inf-big-btn hide" style="background:var(--inf-blu);"><i class="bi bi-arrow-right" aria-hidden="true"></i> Continua</button></div>
     </div>
 
     <div id="round-up" class="inf-card hide">
       <div style="text-align:center;padding:1.5rem 1rem;background:linear-gradient(135deg,#fff8d6,#ffe4b5);border:4px solid #F4B700;border-radius:22px;">
         <div style="font-size:2.5rem;line-height:1;margin-bottom:.5rem">⭐⭐⭐</div>
-        <div style="color:#003F85;font-weight:800;font-size:1.6rem;margin-bottom:.3rem">Round 1 superato!</div>
+        <div id="round-up-titolo" style="color:#003F85;font-weight:800;font-size:1.6rem;margin-bottom:.3rem">Round 1 superato!</div>
         <p class="mb-3">Pronto per altre 5 scene meteo?</p>
         <button id="next-round" class="inf-big-btn" style="background:var(--inf-blu);"><i class="bi bi-arrow-right"></i> Round successivo</button>
       </div>
@@ -189,8 +193,8 @@
     <div id="end" class="inf-card inf-end hide">
       <div class="bravi">Bravissimo!</div>
       <p class="h5 mb-3">Hai superato i 3 round del cielo!</p>
-      <p class="small text-muted">Ricorda: più il colore è forte, più bisogna fare attenzione. Chiedi sempre a un grande.</p>
-      <p class="small text-muted">Per gli adulti: le bandiere del gioco dicono quanta prudenza serve con il tempo che si vede. L'allerta meteo vera la emette la Regione Lazio sulle previsioni, non sul cielo di oggi: la trovi nella pagina <a href="https://www.protezionecivilegenzano.it/allerte-meteo/">Allerte meteo</a>.</p>
+      <p class="small text-muted">Ricorda: il colore lo dice il bollettino, non il disegno del cielo. Chiedi a un adulto e segui le indicazioni, anche quando il colore è verde.</p>
+      <p class="small text-muted">Per gli adulti: gli esempi non sono bollettini reali. Il colore dell’allerta meteo-idro indica gli effetti attesi nella zona; il verde non esclude pericoli locali. Le allerte reali le trovi nella pagina <a href="https://www.protezionecivilegenzano.it/allerte-meteo/">Allerte meteo</a>. Fonte: <a href="https://rischi.protezionecivile.gov.it/it/meteo-idro/allertamento/infografica-allerta-meteo-idro/">Dipartimento della Protezione Civile, i colori delle allerte</a> (verificata il 2 gennaio 2027).</p>
       <div class="attestato-inject my-3"></div>
       <div class="d-flex flex-wrap justify-content-center gap-2">
         <button id="restart" class="inf-big-btn" style="background:var(--inf-blu);"><i class="bi bi-arrow-repeat"></i> Ancora</button>
@@ -206,7 +210,7 @@
   <script src="/giochi/assets/js/attestato.js"></script>
   <script src="/giochi/assets/js/audio-sintetico.js"></script>
   <script src="/giochi/assets/js/comune.js"></script>
-  <script src="index-script1.js?v=98677c0e23"></script>
+  <script src="index-script1.js?v=64dcb09945"></script>
   <script src="/giochi/assets/js/tts-bambini.js" defer></script>
   <script src="/giochi/assets/js/coach.js" defer></script>
   <script src="/giochi/comune/js/veste.js"></script>
