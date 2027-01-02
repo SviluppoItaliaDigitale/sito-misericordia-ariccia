@@ -89,5 +89,6 @@ python3 $C/audio.py $C/01-respirare pagina.html                 # musica.wav, sf
 ## Superfici chiuse (2/1/2027)
 Nell'atlante i vertici lungo le cuciture sono doppi: semplificando senza saldarli si aprivano migliaia di fessure (vertebre bucate nei primi
 piani della puntata 1). `semplifica()` in `scripts/video-3d-rcp/anatomia.py` ora salda prima e si ferma se la superficie si apre. La colonna in
-trasparenza si disegna con `velo()` di `comune.js`: una sola faccia, quella davanti. Dopo un cambio dei tempi di una scena si rifà sempre
+trasparenza, come la trachea, si disegna con `velo()` di `comune.js`: una sola faccia, quella davanti, misurata a parte. Mai azzerare la profondità
+della scena: gli organi pieni disegnati prima (diaframma, capillari, vasi) finivano in disordine (secondo giro della puntata 1). Dopo un cambio dei tempi di una scena si rifà sempre
 `audio.py`: gli effetti seguono le schede. `centroZona: true` (puntate 1 e 2) tiene il bersaglio al centro della zona delle animazioni.

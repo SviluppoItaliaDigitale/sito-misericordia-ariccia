@@ -107,15 +107,24 @@ window.CORPO = function (cfg) {
   const std = (colore, o = {}) => { const m = new THREE.MeshStandardMaterial(Object.assign({ color: colore, roughness: 0.55, metalness: 0, side: THREE.DoubleSide, transparent: true }, o)); let d = m.depthWrite;
     m.userData.gestito = -1; Object.defineProperty(m, 'depthWrite', { enumerable: true, configurable: true, get: () => d, set: v => { d = v; m.userData.gestito = quadro; } }); m.clone = () => std(colore, o).copy(m); return m; };
   function parte(nome, mat, gruppo = dentro) { const g = A.gruppi[nome]; if (!g) { problemi.push({ tipo: 'anatomia', dettagli: 'manca il gruppo ' + nome }); return null; }
-    const me = new THREE.Mesh(geometria(g), mat); me.frustumCulled = false; gruppo.add(me); PARTI[nome] = me; if (nome === 'colonna' || nome === 'rachide') velo(me); return me; }
-  /* ossa fitte in trasparenza (la colonna): si vedevano a caso le facce interne, come triangoli mancanti (puntata 1, revisione del 2/1/2027).
-     Si disegna per prima: una copia scrive solo la profondità, poi si colora la sola faccia davanti e la profondità si azzera,
-     così ciò che sta dietro non resta bucato. */
+    const me = new THREE.Mesh(geometria(g), mat); me.frustumCulled = false; gruppo.add(me); PARTI[nome] = me; if (['colonna', 'rachide', 'trachea'].includes(nome)) velo(me); return me; }
+  /* superfici fitte in trasparenza (colonna, trachea e bronchi): si vedevano a caso le facce interne, come triangoli mancanti (puntata 1, revisione del 2/1/2027).
+     Prima di ogni immagine si misura a parte la distanza della faccia davanti, e nella scena si colora solo quella,
+     con l'opacità che avevano insieme la faccia davanti e quella dietro. La profondità della
+     scena non si tocca: azzerarla metteva in disordine gli organi pieni disegnati prima (diaframma, capillari, vasi). */
+  const VELATI = [];
   function velo(me) {
-    const c = new THREE.Mesh(me.geometry, me.material); c.frustumCulled = false; c.userData.gemello = true; c.raycast = () => {}; me.add(c); let d = false, chiara = false;
-    Object.defineProperty(me, 'renderOrder', { get: () => -10, set: () => {} }); c.renderOrder = -11;
-    c.onBeforeRender = (r, s, k, g, m) => { d = m.depthWrite; m.colorWrite = false; m.depthWrite = true; }; c.onAfterRender = (r, s, k, g, m) => { m.colorWrite = true; m.depthWrite = d; };
-    me.onBeforeRender = (r, s, k, g, m) => { chiara = !m.depthWrite; }; me.onAfterRender = r => { if (!chiara) return; r.state.buffers.depth.setMask(true); r.clearDepth(); }; }
+    const m = me.material, prima = m.onBeforeCompile, chiave = m.customProgramCacheKey.bind(m), e = { me, mira: null, T: { value: null }, Q: { value: 0 } }; VELATI.push(e);
+    m.onBeforeCompile = (sh, r) => { if (prima) prima.call(m, sh, r); sh.uniforms.uVT = e.T; sh.uniforms.uVQ = e.Q;
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform highp sampler2D uVT; uniform float uVQ;').replace('#include <color_fragment>', '#include <color_fragment>\nif (uVQ > 0.5) { if (gl_FragCoord.z > texelFetch(uVT, ivec2(gl_FragCoord.xy), 0).r + 2e-6) discard; diffuseColor.a = 1.0 - (1.0 - diffuseColor.a) * (1.0 - diffuseColor.a); }'); };
+    m.customProgramCacheKey = () => chiave() + '|velo'; }
+  function disegnaScena() {
+    const r = vicino.renderer; let pronta = false;
+    for (const e of VELATI) { const m = e.me.material; e.Q.value = 0; if (!e.me.visible || m.depthWrite || m.opacity <= 0.004) continue;
+      if (!e.mira) { e.mira = new THREE.WebGLRenderTarget(r.domElement.width, r.domElement.height); e.mira.depthTexture = new THREE.DepthTexture(e.mira.width, e.mira.height, THREE.FloatType); }
+      if (!pronta) { scena.updateMatrixWorld(); pronta = true; } e.T.value = null; r.setRenderTarget(e.mira); const g = m.userData.gestito; m.depthWrite = true; r.render(e.me, camera); m.depthWrite = false; m.userData.gestito = g;
+      e.T.value = e.mira.depthTexture; e.Q.value = 1; }
+    if (pronta) r.setRenderTarget(null); vicino.disegna(scena, camera); }
   function opacita(nome, a) { const m = PARTI[nome]; if (!m) return; m.material.opacity = a; m.visible = a > 0.004; m.userData.a = a; m.material.depthWrite = a > 0.97 && !m.userData.mai; }
 
   /* ---------- telecamera a fotogrammi chiave: c bersaglio, az/el gradi, d distanza, dv fattore nel verticale */
@@ -227,10 +236,10 @@ window.CORPO = function (cfg) {
   const miscele = [], telaGL = document.getElementById('livello-scena'), misto = document.createElement('canvas'); let cm = null;
   function disegna3D() {
     const att = miscele.filter(m => { m.v = m.o(); m.mostra(m.v >= 0.996); return m.v > 0.004 && m.v < 0.996; }); att.push(...pieni());
-    if (!att.length) { misto.style.display = 'none'; telaGL.style.visibility = 'visible'; vicino.disegna(scena, camera); return; }
+    if (!att.length) { misto.style.display = 'none'; telaGL.style.visibility = 'visible'; disegnaScena(); return; }
     if (!cm) { misto.width = telaGL.width; misto.height = telaGL.height; misto.style.cssText = 'position:absolute;left:0;top:0;z-index:2;width:' + W + 'px;height:' + H + 'px'; telaGL.after(misto); cm = misto.getContext('2d', { colorType: 'float16' }); }
     cm.globalCompositeOperation = 'copy'; cm.globalAlpha = 1; cm.clearRect(0, 0, misto.width, misto.height); cm.globalCompositeOperation = 'lighter';
-    for (let k = 0; k < 1 << att.length; k++) { let w = 1; att.forEach((m, i) => { const on = !!(k >> i & 1); m.mostra(on); w *= on ? m.v : 1 - m.v; }); if (w < 0.002) continue; vicino.disegna(scena, camera); cm.globalAlpha = w; cm.drawImage(telaGL, 0, 0); }
+    for (let k = 0; k < 1 << att.length; k++) { let w = 1; att.forEach((m, i) => { const on = !!(k >> i & 1); m.mostra(on); w *= on ? m.v : 1 - m.v; }); if (w < 0.002) continue; disegnaScena(); cm.globalAlpha = w; cm.drawImage(telaGL, 0, 0); }
     misto.style.display = 'block'; telaGL.style.visibility = 'hidden';
   }
   /* ordine di disegno fisso: three.js misura il centro degli oggetti al primo fotogramma in cui li disegna, quindi con il render a
