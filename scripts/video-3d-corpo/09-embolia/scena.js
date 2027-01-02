@@ -56,8 +56,8 @@
     mac(t => inMacro(FER[0], FER[1] * 0.9, 0.35), { id: 'trombo', titolo: 'Coagulo', sotto: 'in una vena profonda', colore: '#FF9B8F', verso: { dx: -440, dy: 40 }, versoV: { dx: -180, dy: 190 }, inizio: T_COA + 1.2, fine: E1 - 0.1 }),
     { id: 'viaggia', titolo: 'Il coagulo si sposta', sotto: 'con il sangue', colore: '#FF9B8F', punto: t => VIA.getPointAt(clamp(posto(t))), verso: { dx: 400, dy: -60 }, versoV: { dx: 170, dy: -210 }, inizio: E1 + 1.1, fine: T_AR + 1.45 },
     { id: 'destro', titolo: 'Cuore destro', punto: v3(P.cav_ad), verso: { dx: -460, dy: 130 }, versoV: { dx: -190, dy: 280 }, inizio: T_AR + 0.3, fine: F(5, -0.05) },
-    { id: 'aria', titolo: 'L’aria arriva', punto: t => T.respira(ARIA.clone(), T.resp(t)), verso: { dx: -420, dy: 190 }, versoV: { dx: -60, dy: 300 }, inizio: TP(5, 'aria', 0.25), fine: F(6, -0.05) },
-    { id: 'blocco', titolo: 'Il sangue non passa', sotto: 'il coagulo chiude l’arteria', colore: '#FF9B8F', punto: () => VIA.getPointAt(1), verso: { dx: -420, dy: -120 }, versoV: { dx: -170, dy: -190 }, inizio: TP(5, 'sangue', 0.45) - 0.2, fine: F(6, -0.05) }];
+    { id: 'aria', titolo: 'L’aria arriva', punto: t => T.respira(ARIA.clone(), T.resp(t)), verso: { dx: -420, dy: -120 }, versoV: { dx: -170, dy: -190 }, inizio: TP(5, 'aria', 0.25), fine: F(6, -0.05) },
+    { id: 'blocco', titolo: 'Il sangue non passa', sotto: 'il coagulo chiude l’arteria', colore: '#FF9B8F', punto: () => VIA.getPointAt(1), verso: { dx: -420, dy: 190 }, versoV: { dx: -60, dy: 300 }, inizio: TP(5, 'sangue', 0.45) - 0.2, fine: F(6, -0.05) }];
   const SCENE = [{ nome: 'Il ritorno del sangue', inizio: 0 }, { nome: 'Muscoli e valvole', inizio: F(2, -0.03) }, { nome: 'La trombosi venosa profonda', inizio: F(3, -0.03) }, { nome: 'Il viaggio del coagulo', inizio: F(4, -0.03) }, { nome: 'L’embolia polmonare', inizio: F(5, -0.03) }, { nome: 'I segnali', inizio: F(6, -0.03) }, { nome: 'Niente fai da te', inizio: F(7, -0.03) }, { nome: 'Cure e prevenzione', inizio: F(8, -0.03) }];
 
   function aggiorna(t, s2) {
