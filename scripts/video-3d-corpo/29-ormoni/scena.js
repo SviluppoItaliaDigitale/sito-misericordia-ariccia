@@ -77,7 +77,7 @@
     { id: 'trh', titolo: 'TRH', colore: '#6fdcff', punto: t => C_TRH.getPointAt(0.5), verso: { dx: 330, dy: 70 }, versoV: { dx: 220, dy: -20 }, inizio: TP(7, 'trh', 0.40) - 0.1, fine: M8 },
     { id: 'tsh', titolo: 'TSH', sotto: 'esce nel sangue', punto: t => C_ESC.getPointAt(0.35), verso: { dx: 300, dy: 150 }, fissaV: [915, 985], inizio: TP(7, 'tsh', 0.85) - 0.1, fine: M8 },
     { id: 'tiroide', titolo: 'Tiroide', sotto: 'due lobi e un istmo', punto: [TI[0] + 0.019, TI[1] - 0.002, TI[2] + 0.009], verso: { dx: 360, dy: 90 }, versoV: { dx: 150, dy: 240 }, inizio: T_TI + 1.4, fine: T_INF },
-    { id: 'iodio', titolo: 'Ormoni tiroidei', sotto: 'contengono iodio', colore: '#8fe08a', punto: t => posU(4, TP(9, 'iodio', 0.30) - 2.2).clone(), fissa: [330, 440], fissaV: [270, 660], inizio: TP(9, 'contengono', 0.6) - 1.2, fine: T_INF + 0.7 },
+    { id: 'iodio', titolo: 'Ormoni tiroidei', sotto: 'contengono iodio', colore: '#8fe08a', punto: t => posU(4, TP(9, 'iodio', 0.30) - 1.3).clone(), fissa: [330, 440], fissaV: [270, 660], inizio: TP(9, 'contengono', 0.6) - 1.2, fine: T_INF + 0.7 },
     { id: 'surreni', titolo: 'Ghiandole surrenali', sotto: 'sopra i reni', punto: [0.050, 1.090, 0.078], verso: { dx: 330, dy: -110 }, versoV: { dx: 60, dy: -260 }, inizio: TP(12, 'surrenali', 0.30) - 1.35, fine: T_S2 + 0.5 },
     gr(sur, [DX + 1.75 * k0, 0.45, 0.2], { id: 'corteccia', titolo: 'Corteccia', sotto: 'la parte esterna', verso: { dx: 330, dy: -150 }, versoV: { dx: 130, dy: -280 }, inizio: Math.max(T_S2 + 1.0, TP(12, 'corteccia', 0.62) - 0.3), fine: T_CUO }),
     gr(sur, segui(24, PU.cor, 0, TP(13, 'cortisolo', 0.15), -1), { id: 'cortisolo', titolo: 'Cortisolo', colore: '#6fdcff', fissa: [330, 330], fissaV: [330, 1235], inizio: TP(13, 'cortisolo', 0.15), fine: Math.min(F(14, -0.03), TP(13, 'cortisolo', 0.15) + (VERT ? 2.4 : 3.4)) }),
@@ -124,7 +124,7 @@
     /* adrenalina nel sangue mentre il cuore accelera */
     anello(s2, t); sagome(s2, t); const ZL = VERT ? {} : { x: 1150, w: 670 };
     FIGURE.elenco(K, s2, t, { titolo: 'Influenzano', colore: '#8fe08a', inizio: T_INF + 0.6, fine: M10 + 0.3, zona: ZL, voci: [['come usiamo l’energia', TP(9, 'energia', 0.55)], ['la temperatura', TP(9, 'temperatura', 0.65)], ['il battito del cuore', TP(9, 'battito', 0.75)]] });
-    FIGURE.elenco(K, s2, t, { titolo: 'Segnali spesso vaghi', inizio: F(16, 0.05), fine: F(17, -0.05), zona: ZL, voci: [['stanchezza', TP(16, 'stanchezza', 0.7)], ['cambiamenti di peso', TP(16, 'cambiamenti', 0.8)]] });
+    FIGURE.elenco(K, s2, t, { titolo: 'Segnali spesso vaghi', inizio: F(16, 0.05), fine: F(17, -0.05), zona: ZL, voci: [['stanchezza', TP(16, 'stanchezza', 0.7)], ['cambiamenti di peso', TP(16, 'cambiamenti', 0.8) - 0.2]] });
     const ZA = VERT ? { y: 850, h: 330 } : { x: 1150, y: 300, w: 680, h: 330 }; K.azione(s2, t, { zona: ZA, inizio: F(17, 0.02), fine: F(18, -0.05), numero: '✓', titolo: 'Serve una visita', righe: ['e, se il medico li chiede,', 'esami del sangue'] }); K.azione(s2, t, { zona: ZA, inizio: F(18, 0.02), fine: T_FINE + 0.2, numero: '!', titolo: 'Farmaci a base di ormoni', righe: ['solo su prescrizione', 'del medico'] });
     K.chiusura(s2, t, T_FINE, { frase: 'Messaggi piccolissimi,\nche arrivano lontano' });
   }
