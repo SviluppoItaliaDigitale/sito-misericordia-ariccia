@@ -18,6 +18,7 @@ Mandato di Alessandro del 1° gennaio 2027. Due formati dalla stessa pagina: 16:
 - `vasi.py`: percorsi del sangue dentro i vasi dell'atlante, arteria del braccio e vene degli arti disegnate; `vasi.py --controlla` misura
   lo scarto fra ogni percorso e la parete.
 - `fitto.py p.html --passo 0.0667`: tutti i controlli della pagina ogni 1/15 di secondo nei due formati, senza disegnare il 3D (10-30 secondi).
+- `anteprima.py p.html 3 fogli/05 [--verticale]`: fogli di tutta la puntata prima del render (mezzo minuto); si guardano sempre.
 - `ordine.py`: prova, prima di ogni render, che un fotogramma non dipenda da quello da cui si parte.
 - `tempi.py`: sottotitoli, VTT e trascrizione; `audio.py`: musica ed effetti originali, composti in codice.
 - `pronuncia-aggiunte.tsv`: righe da portare in `strumenti/voce-riserva/pronuncia.tsv` di `assistente-personale`.
