@@ -258,7 +258,7 @@
       come: [
         'NON usare l\'ascensore: in emergenza può fermarsi senza corrente.',
         'Segui le frecce VERDI: indicano la via di fuga sicura.',
-        'Evita fuoco e fumo: cerca un\'altra strada.',
+        'Evita fuoco e fumo: cerca un\'altra strada. Se non ce n\'è, non attraversare il fumo: chiudi la porta, chiama il 112 e fatti vedere dalla finestra senza sporgerti.',
         'Non tornare indietro a prendere oggetti o amici.',
         'Raggiungi il punto di raccolta e resta in fila.'
       ],

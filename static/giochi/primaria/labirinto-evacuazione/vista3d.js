@@ -50,13 +50,25 @@ function creaMano(pelle, lato) {
   if (g.children.filter((o) => o.userData.dito).length !== 5) throw new Error('mano senza cinque dita');
   return g;
 }
-function creaAlunno() {
+const FIGURE = {
+  maestro: { maglia:'#0b6380', pantalone:'#304d5b', pelle:'#b97b52', capelli:'#302824', adulto:true, tipo:1 },
+  maestra: { maglia:'#7047a1', pantalone:'#405363', pelle:'#e2b48a', capelli:'#4a3326', adulto:true, tipo:2 },
+  alunno: { maglia:'#f2b61f', pantalone:'#2f5f98', pelle:'#e8b48c', capelli:'#4a2c1a', adulto:false, tipo:0 },
+  alunna: { maglia:'#14775d', pantalone:'#315b81', pelle:'#bd855a', capelli:'#302824', adulto:false, tipo:3 },
+  compagno: { maglia:'#d97728', pantalone:'#365a9e', pelle:'#d6a177', capelli:'#4a2c1a', adulto:false, tipo:1 },
+  assistenza: { maglia:'#6d82ad', pantalone:'#45536b', pelle:'#e4ae88', capelli:'#3b2822', adulto:false, tipo:2 }
+};
+function creaAlunno(ruolo) {
+  const fig=FIGURE[ruolo]||FIGURE.alunno;
   const g = new THREE.Group(), corpo = new THREE.Group(); g.add(corpo);
-  const pelle = '#e8b48c', maglia = mat('#f2b61f', 0.8), jeans = mat('#2f5f98', 0.85), capelli = mat('#4a2c1a', 0.65);
+  const pelle = fig.pelle, maglia = mat(fig.maglia, 0.8), jeans = mat(fig.pantalone, 0.85), capelli = mat(fig.capelli, 0.65);
   corpo.add(pezzo(capsula(0.115, 0.13), maglia, 0, 0.42, 0)); corpo.add(pezzo(cilindro(0.118, 0.12, 0.06), jeans, 0, 0.3, 0));
   const testa = new THREE.Group(); testa.position.y = 0.72; corpo.add(testa);
   const cranio = pezzo(palla(0.165), mat(pelle, 0.6)); cranio.scale.set(1, 0.98, 0.95); testa.add(cranio);
   const calotta = pezzo(new THREE.SphereGeometry(0.177, 28, 18, 0, PI * 2, 0, PI * 0.52), capelli, 0, 0.012, -0.012); calotta.rotation.x = -0.32; testa.add(calotta);
+  if (fig.tipo === 2 || fig.tipo === 3) { const dietro=pezzo(palla(0.135),capelli,0,-0.025,-0.095); dietro.scale.set(.85,1.25,.78); testa.add(dietro); }
+  if (fig.tipo === 1) { const ciuffo=pezzo(palla(0.045),capelli,.04,.14,.08); ciuffo.scale.set(1.5,.7,1); testa.add(ciuffo); }
+  if (fig.adulto) { corpo.add(pezzo(smusso(.075,.085,.014,.006),mat('#f6f7f5',.7),0,.41,.13,false)); corpo.add(pezzo(smusso(.028,.014,.016,.005),mat('#003F85',.8),0,.46,.13,false)); }
   for (let i = 0; i < 5; i++) { const cf = pezzo(palla(0.05), capelli, -0.09 + i * 0.045, 0.105 - Math.abs(i - 2) * 0.012, 0.118); cf.scale.set(1, 0.65, 0.7); testa.add(cf); }
   for (const l of [-1, 1]) {
     testa.add(pezzo(palla(0.034), mat(pelle, 0.6), l * 0.162, -0.012, 0)); const oc = pezzo(palla(0.026), mat('#1d1712', 0.15), l * 0.058, 0.0, 0.146, false); oc.scale.set(0.8, 1.15, 0.5); testa.add(oc);
@@ -68,7 +80,7 @@ function creaAlunno() {
     const br = new THREE.Group(); br.position.set(l * 0.135, 0.52, 0); br.rotation.z = l * 0.22; br.add(pezzo(capsula(0.036, 0.075), maglia, 0, -0.05, 0)); const av = new THREE.Group(); av.position.y = -0.105; av.add(pezzo(capsula(0.028, 0.06), mat(pelle, 0.6), 0, -0.035, 0)); const m = creaMano(pelle, l); m.position.y = -0.082; m.rotation.y = -l * PI / 2.4; av.add(m); av.rotation.x = -0.45; br.add(av); corpo.add(br); arti.b.push(br);
     const ga = new THREE.Group(); ga.position.set(l * 0.06, 0.29, 0); ga.add(pezzo(capsula(0.05, 0.1), jeans, 0, -0.08, 0)); const gi = new THREE.Group(); gi.position.y = -0.14; gi.add(pezzo(capsula(0.043, 0.06), jeans, 0, -0.05, 0)); const sc = pezzo(smusso(0.085, 0.055, 0.15, 0.024), mat('#d8402b', 0.5), 0, -0.118, 0.025); gi.add(sc); gi.add(pezzo(smusso(0.09, 0.02, 0.156, 0.009), mat('#ffffff', 0.7), 0, -0.14, 0.025)); ga.add(gi); corpo.add(ga); arti.g.push([ga, gi]);
   }
-  corpo.scale.setScalar(1.12); g.userData = { corpo, testa, arti }; return g;
+  corpo.scale.setScalar(fig.adulto?1.38:1.12); g.userData = { corpo, testa, arti }; return g;
 }
 
 // ---------- fuoco: fiamme calcolate dalla scheda grafica
@@ -101,8 +113,10 @@ function crea(contenitore) {
   const carica = new THREE.TextureLoader(), segnale = (u) => { const t = carica.load(u); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
   const sRaccolta = segnale('/giochi/comune/pittogrammi/iso7010/punto-raccolta.svg'), sAscensore = segnale('/giochi/comune/pittogrammi/arasaac/ascensore.png');
 
-  let mondo = null, stato = null, alunno = creaAlunno(), tempo = 0, prec = 0, viva = true, visibile = true, lento = 0, quadri = 0, livello = 0;
+  const modelliGiocatore = {}; let ruoloGiocatore='alunno';
+  let mondo = null, stato = null, alunno = modelliGiocatore.alunno=creaAlunno('alunno'), tempo = 0, prec = 0, viva = true, visibile = true, lento = 0, quadri = 0, livello = 0;
   let fuochi = [], fumi = [], vivi = [], orme = null, coriandoli = null, festa = 0, volo = 0;
+  let persone=[], seguito=null, limiteOrme=200;
   const gioc = { x: 0, z: 0, da: null, a: null, k: 1, rot: 0, rotA: 0, passo: 0, urto: 0, ux: 0, uz: 0 }, mira = new V(), camP = new V(); let scossa = 0;
   const m4 = new THREE.Matrix4(), q0 = new THREE.Quaternion(), uno = new V(1, 1, 1);
 
@@ -170,6 +184,12 @@ function crea(contenitore) {
     } else if (ch === 'B') { // zaino caduto e sedia rovesciata
       const z = new THREE.Group(); z.position.set(-0.17, 0.13, 0.15); z.rotation.set(-1.15, 0.5, 0.15); z.add(pezzo(smusso(0.3, 0.38, 0.17, 0.07), mat('#d3493a', 0.85), 0, 0, 0)); z.add(pezzo(smusso(0.22, 0.17, 0.08, 0.03), mat('#a93427', 0.85), 0, -0.07, 0.1)); z.add(pezzo(new THREE.TorusGeometry(0.045, 0.012, 8, 18), mat('#7d231a', 0.8), 0, 0.2, 0)); z.add(pezzo(smusso(0.05, 0.012, 0.012, 0.004), mat('#f6c90e', 0.4, 0.5), 0.05, 0.02, 0.145, false)); g.add(z);
       const s = new THREE.Group(); s.position.set(0.13, 0.2, -0.12); s.rotation.set(0.1, -0.6, 1.45); const le = mat('#d79a52', 0.6), fe = mat('#3f6f87', 0.35, 0.6); s.add(pezzo(smusso(0.34, 0.03, 0.32, 0.013), le, 0, 0, 0)); s.add(pezzo(smusso(0.34, 0.17, 0.025, 0.011), le, 0, 0.3, -0.17)); for (const a of [-1, 1]) { s.add(pezzo(cilindro(0.013, 0.013, 0.32), fe, a * 0.15, -0.16, 0.13)); s.add(pezzo(cilindro(0.013, 0.013, 0.7), fe, a * 0.15, 0.03, -0.16)); } g.add(s);
+    } else if (ch === 'N' || ch === 'H') {
+      // Persone sulla via percorribile: non bloccano né obbligano a soccorrerle.
+      const persona=creaAlunno(ch==='H'?'assistenza':'compagno');persona.scale.setScalar(.85);
+      persona.position.set(ch==='H'?-.23:.14,0,0);g.add(persona);
+      if(ch==='H'){const adulto=creaAlunno(((r+c)>>1)%2?'maestro':'maestra');adulto.scale.setScalar(.85);adulto.position.set(.23,0,0);g.add(adulto);}
+      persone.push({r,c,ch,g,persona});
     } else if (ch === 'F') {
       g.add(pezzo(cilindro(0.2, 0.15, 0.28), mat('#4c565c', 0.55, 0.5), 0, 0.14, 0)); g.add(pezzo(cilindro(0.215, 0.215, 0.025), mat('#2f373b', 0.6, 0.4), 0, 0.28, 0));
       const f = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.25).translate(0, 0.58, 0), matFuoco); f.position.set(0, 0.16, 0.06); f.renderOrder = 5; f.frustumCulled = false; g.add(f); const f2 = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.75).translate(0, 0.35, 0), matFuoco); f2.position.set(0.17, 0.03, 0.24); f2.renderOrder = 6; f2.frustumCulled = false; g.add(f2);
@@ -191,10 +211,12 @@ function crea(contenitore) {
   }
 
   function costruisci(s) {
-    lascia(); mondo = new THREE.Group(); scena.add(mondo); fuochi = []; fumi = []; vivi = []; festa = 0;
+    lascia(); mondo = new THREE.Group(); scena.add(mondo); fuochi = []; fumi = []; vivi = []; festa = 0; persone=[]; seguito=null;
     scuola(s.mappa); const nr = s.mappa.length, nc = s.mappa[0].length, D = Math.max(nr, nc) * 0.72 + 2;
-    sole.position.set(nc / 2 - 7, 13, nr / 2 + 6); sole.target.position.set(nc / 2, 0, nr / 2); const sc = sole.shadow.camera; sc.left = -D; sc.right = D; sc.top = D; sc.bottom = -D; sc.near = 1; sc.far = 34; sc.updateProjectionMatrix();
-    orme = new THREE.InstancedMesh(new THREE.CircleGeometry(0.5, 20).scale(0.13, 0.13, 1).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ color: '#1fb56b', transparent: true, opacity: 0.55, depthWrite: false }), 200); orme.count = 0; orme.frustumCulled = false; mondo.add(orme);
+    sole.position.set(nc / 2 - 7, 13, nr / 2 + 6); sole.target.position.set(nc / 2, 0, nr / 2); const sc = sole.shadow.camera; sc.left = -D; sc.right = D; sc.top = D; sc.bottom = -D; sc.near = 1; sc.far = Math.max(34,Math.max(nr,nc)*1.6); sc.updateProjectionMatrix();
+    limiteOrme=Math.max(200,nr*nc*2);
+    orme = new THREE.InstancedMesh(new THREE.CircleGeometry(0.5, 20).scale(0.13, 0.13, 1).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ color: '#1fb56b', transparent: true, opacity: 0.55, depthWrite: false }), limiteOrme); orme.count = 0; orme.frustumCulled = false; mondo.add(orme);
+    if(persone.some(p=>p.ch==='N')){seguito=creaAlunno('compagno');seguito.scale.setScalar(.82);seguito.visible=false;mondo.add(seguito);}
     scena.add(alunno); gioc.x = s.c; gioc.z = s.r; gioc.k = 1; gioc.rot = gioc.rotA = 0; volo = ferma() ? 0 : 1; mira.set(s.c, 0, s.r); inquadra(1);
   }
 
@@ -214,6 +236,10 @@ function crea(contenitore) {
     let dr = gioc.rotA - gioc.rot; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); gioc.rot += dr * Math.min(1, dt * 14); if (gioc.urto > 0) gioc.urto = Math.max(0, gioc.urto - dt * 3.2);
     const ur = Math.sin(gioc.urto * PI) * 0.2, qui = stato.mappa[Math.round(gioc.z)] && stato.mappa[Math.round(gioc.z)][Math.round(gioc.x)], sulle = qui === 'X' ? 0.075 : 0;
     alunno.position.set(gioc.x + gioc.ux * ur, sulle + (festa && !fm ? Math.abs(Math.sin(tempo * 7)) * 0.2 : 0), gioc.z + gioc.uz * ur); alunno.rotation.y = gioc.rot;
+    if(seguito&&seguito.visible){
+      seguito.position.set(gioc.x+.27*Math.cos(gioc.rot)-.2*Math.sin(gioc.rot),sulle,gioc.z+.27*Math.sin(gioc.rot)-.2*Math.cos(gioc.rot));seguito.rotation.y=gioc.rot;
+      seguito.userData.corpo.position.y=Math.abs(Math.cos(gioc.passo))*.02*vel;
+    }
     const o = Math.sin(gioc.passo) * vel; U.corpo.position.y = Math.abs(Math.cos(gioc.passo)) * 0.035 * vel + (vel ? 0 : Math.sin(tempo * 2.2) * 0.006); U.corpo.rotation.x = vel * 0.1; U.testa.rotation.y = vel ? 0 : Math.sin(tempo * 0.8) * 0.25; U.testa.rotation.z = Math.sin(tempo * 0.6) * 0.03;
     U.arti.g.forEach((g, i) => { const s = i ? -o : o; g[0].rotation.x = -s * 0.85; g[1].rotation.x = Math.max(0, s) * 0.9; }); U.arti.b.forEach((b, i) => { const s = i ? -o : o; b.rotation.x = festa ? -2.7 + Math.sin(tempo * 9 + i) * 0.25 : s * 0.8; });
     matFuoco.uniforms.t.value = tempo; for (const f of fuochi) { const b = 0.82 + Math.sin(tempo * 11 + f.s) * 0.1 + Math.sin(tempo * 17.3 + f.s) * 0.08; f.lu.intensity = 5 * b; f.al.material.opacity = 0.42 * b; f.pf.forEach((s, i) => { const k = (s.userData.k + tempo * 0.16) % 1; s.position.set(Math.sin(k * 5 + i + f.s) * 0.16 * k, 0.75 + k * 1.5, -0.12 - k * 0.3); s.scale.setScalar(0.35 + k * 0.95); s.material.opacity = Math.sin(k * PI) * 0.42; }); }
@@ -233,13 +259,17 @@ function crea(contenitore) {
 
   const api = {
     sync(s) {
+      const ruolo=FIGURE[s.personaggio]&&['maestro','maestra','alunno','alunna'].includes(s.personaggio)?s.personaggio:'alunno';
+      if(ruolo!==ruoloGiocatore){scena.remove(alunno);ruoloGiocatore=ruolo;alunno=modelliGiocatore[ruolo]||(modelliGiocatore[ruolo]=creaAlunno(ruolo));}
       const nuovo = !stato || stato.id !== s.id; stato = { id: s.id, mappa: s.mappa, r: s.r, c: s.c }; if (nuovo) { misura(); costruisci(s); } else if (gioc.a === null || gioc.a[0] !== s.c || gioc.a[1] !== s.r || nuovo) { const dx = s.c - gioc.x, dz = s.r - gioc.z; if (Math.abs(dx) + Math.abs(dz) > 0.01) { gioc.da = [gioc.x, gioc.z]; gioc.a = [s.c, s.r]; gioc.k = 0; gioc.rotA = Math.atan2(dx, dz); } }
       if (nuovo) gioc.a = [s.c, s.r]; for (let r = 0; r < s.mappa.length; r++) for (let c = 0; c < s.mappa[r].length; c++) if (s.mappa[r][c] === 'M' && !fumi.some((f) => f.r === r && f.c === c)) aggiungiFumo(r, c);
-      let n = 0; for (let i = 0; i < s.traccia.length; i++) { const p = s.traccia[i], q = s.traccia[i + 1] || [s.r, s.c]; for (const k of [0.25, 0.75]) if (n < 200) { orme.setMatrixAt(n++, m4.makeTranslation(p[1] + (q[1] - p[1]) * k, 0.014, p[0] + (q[0] - p[0]) * k)); } } orme.count = n; orme.instanceMatrix.needsUpdate = true;
+      const azioni=s.aiutati||{};for(const p of persone){const a=azioni[p.r+','+p.c];p.g.visible=a!=='accompagna';}
+      if(seguito)seguito.visible=!!s.scorta;
+      let n = 0; for (let i = 0; i < s.traccia.length; i++) { const p = s.traccia[i], q = s.traccia[i + 1] || [s.r, s.c]; for (const k of [0.25, 0.75]) if (n < limiteOrme) { orme.setMatrixAt(n++, m4.makeTranslation(p[1] + (q[1] - p[1]) * k, 0.014, p[0] + (q[0] - p[0]) * k)); } } orme.count = n; orme.instanceMatrix.needsUpdate = true;
     },
     errore(dir) { const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[dir]; gioc.ux = d[0]; gioc.uz = d[1]; gioc.rotA = Math.atan2(d[0], d[1]); gioc.urto = 1; if (!ferma()) scossa = 1; },
     arrivo() { festa = 1; gioc.rotA = 0; if (ferma()) return; const n = 260, p = new Float32Array(n * 3), col = new Float32Array(n * 3), w = new Float32Array(n * 3), C = ['#f6c90e', '#19c46b', '#e8743b', '#3f8fc4', '#ffffff'].map((x) => new THREE.Color(x)); for (let i = 0; i < n; i++) { p.set([stato.c, 0.9, stato.r], i * 3); const a = Math.random() * 6.3, v = 0.6 + Math.random() * 2.4; w.set([Math.cos(a) * v, 1.6 + Math.random() * 2.4, Math.sin(a) * v], i * 3); C[i % 5].toArray(col, i * 3); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); coriandoli = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.085, vertexColors: true })); coriandoli.frustumCulled = false; coriandoli.userData.w = w; scena.add(coriandoli); },
-    troppoLento: null, info: () => ({ ms: lento, livello, disegni: R.info.render.calls, triangoli: R.info.render.triangles, forme: R.info.memory.geometries, immagini: R.info.memory.textures })
+    troppoLento: null, info: () => ({ ruolo:ruoloGiocatore, persone:persone.length, scorta:!!(seguito&&seguito.visible), ms: lento, livello, disegni: R.info.render.calls, triangoli: R.info.render.triangles, forme: R.info.memory.geometries, immagini: R.info.memory.textures })
   };
   requestAnimationFrame(giro); return api;
 }

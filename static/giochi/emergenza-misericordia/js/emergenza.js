@@ -3,8 +3,8 @@
 // dichiarata), cambio di priorità via radio, consegna al pronto soccorso e ripristino del mezzo. Nessuna scena con ferite, nessun testo clinico.
 // Gli errori sono spiegati nel riepilogo finale (dati/testi.json, «errori»).
 
-import { avvia } from '../../motore-castelli/js/main.js?v=20261224b';
-import { generaEmergenza, firma } from './generatore.js?v=20261224b';
+import { avvia } from '../../motore-castelli/js/main.js?v=20270102e';
+import { generaEmergenza, firma } from './generatore.js?v=20270102a';
 import { creaRng } from '../../motore-castelli/js/util.js';
 import { creaPartenza } from '../../servizio-misericordia/js/partenza.js';
 
@@ -53,7 +53,7 @@ function inizio(ctx) {
   }
   aggiorna();
   const corpo = el('div', null, [p(T.dichiarazione, 'em-dichiarazione'), p(T.avviso_iniziale), p(T.modalita.intro), p(T.modalita.nota_piccoli), modo,
-    el('h3', { testo: 'Centrale operativa (simulata)' }), scheda, p(T.codici_spiegati, 'mc-nota'),
+    el('h3', { testo: 'Centrale operativa (simulata)' }), scheda, p(T.codici_spiegati, 'mc-nota'), p(T.regola_rosso, 'em-regola'),
     el('h3', { testo: 'Controlli prima della partenza' }), ctrlBox, p(T.guida_reale), p(ctx.stato.senzaWebgl ? T.ui.senza_webgl : '', 'mc-nota'), p(T.nota_docenti, 'mc-nota'), p(T.simulazione_radio, 'mc-nota')]);
   ui.pannello(T.titolo_prova, corpo, [nota, go, ui.bottone(T.ui.nuovo_caso, H.nuovoCaso), ui.bottone(T.ui.impostazioni, () => ui.impostazioni(() => inizio(ctx)))], 'sv-pannello');
 }
@@ -72,7 +72,24 @@ function salta(sim, o) {
 function urgenzaDi(sim) {
   const o = sim.obiettivi[sim.iObj], u = !!(o && sim.miss.urgenza[o.id]);
   if (u && !sim.urgenteConsentito) { sim.urgenteConsentito = true; sim.emetti('urgente_abilitato', {}); }
-  else if (!u && sim.urgenteConsentito) { sim.urgenteConsentito = false; sim.v.sirena = false; sim.v.lampeggiante = false; }
+  else if (!u && sim.urgenteConsentito) { sim.urgenteConsentito = false; sim.spegniDispositivi(); }
+}
+
+/** Per il navigatore: quale missione del turno è in corso e dove si va. */
+function tappa(sim) {
+  const o = sim.obiettivi[sim.iObj], S = sim.miss.scheda;
+  if (o.id === 'rientro') return { titolo: 'Fine turno: rientro', luogo: 'Sede, Piazzale Aldo Moro, Ariccia' };
+  const k = o.id === 'annullata' ? '2' : o.id.slice(-1), m = o.id === 'annullata' ? S.annullata : S.missioni.find((x) => x.k === k);
+  return { titolo: 'Missione ' + k + ' di 3, codice ' + m.codice, luogo: o.azione === 'scarico' ? 'Pronto soccorso, ' + m.psNome : maiuscola(m.luogo.split(' (')[0]) };
+}
+const maiuscola = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
+/** Perché sirena e lampeggianti non si accendono in questa tappa. */
+function perche_spenti(sim) {
+  const o = sim.obiettivi[sim.iObj], G = sim.dati.testi.guida, S = sim.miss.scheda;
+  if (!o || o.id === 'rientro') return G.negato_rientro;
+  const m = o.id === 'annullata' ? S.annullata : S.missioni.find((x) => x.k === o.id.slice(-1));
+  return G.negato_codice.replace('{codice}', m.codice);
 }
 
 function dopoCreazione(sim, scelte) {
@@ -146,8 +163,8 @@ function dialogo(sim, id, ui, chiudi) {
   mostra();
 }
 
-export { salta, dopoCreazione, dialogo, urgenzaDi };
+export { salta, dopoCreazione, dialogo, urgenzaDi, tappa, perche_spenti };
 export function avviaEmergenza(radice) {
-  return avvia(radice, { propri: ['mezzi', 'regole', 'testi'], generatore: generaEmergenza, nuovoSeme, inizio, dopoCreazione, dialogo, titolo: 'emergenza' });
+  return avvia(radice, { propri: ['mezzi', 'regole', 'testi', 'comandi'], generatore: generaEmergenza, nuovoSeme, inizio, dopoCreazione, dialogo, titolo: 'emergenza', tappa, perche_spenti });
 }
 if (typeof document !== 'undefined') { const r = document.getElementById('gioco'); if (r) avviaEmergenza(r).catch((e) => { r.textContent = 'Il gioco non si è avviato: ' + e.message; if (window.console) console.error(e); }); }

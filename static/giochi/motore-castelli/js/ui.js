@@ -3,6 +3,7 @@
 // Il tempo è una barra neutra (mai rossa); nessuna classifica; il comfort è una parola, non un numero clinico.
 
 import { mmss, sostituisci } from './util.js';
+import { adesso, arrivato, prossimaSvolta } from './guida.js?v=20270102e';
 
 function el(tag, att, figli) {
   const e = document.createElement(tag);
@@ -12,7 +13,7 @@ function el(tag, att, figli) {
 }
 
 export function creaUI(radice, T, H) {
-  const U = T.ui, ref = {};
+  const U = T.ui, ref = {}, G = H.guida || null, TG = T.guida || {}; // G: pannelli di guida, solo nelle modalità con regole.guida
   const bottone = (testo, fn, classe, aria) => { const b = el('button', { type: 'button', testo, classe: classe || 'btn' }); if (aria) b.setAttribute('aria-label', aria); b.addEventListener('click', fn); return b; };
   radice.textContent = '';
   const area = el('div', { classe: 'mc-area' });
@@ -52,15 +53,90 @@ export function creaUI(radice, T, H) {
   area.append(ref.canvas, ref.mini, ref.hud, ref.bassa, ref.sottotitoli, ref.annunci, ref.guida, ref.touch, ref.pulsanti, ref.invito, ref.mappaGrande, ref.pannelli);
   radice.appendChild(area);
   // la fila dei pulsanti cambia altezza (schermo, sirena, azione): motore.css mette pedali e radio sopra l'altezza misurata, così non si coprono mai
-  const misura = () => area.style.setProperty('--mc-fila', Math.ceil(ref.pulsanti.offsetHeight) + 'px');
-  if (window.ResizeObserver) new ResizeObserver(misura).observe(ref.pulsanti);
-  else if (window.MutationObserver) new MutationObserver(misura).observe(ref.pulsanti, { attributes: true, childList: true, subtree: true }); // LIM con browser vecchio: si rimisura quando i pulsanti compaiono o cambiano
-  window.addEventListener('resize', misura); misura();
+  // (con il cruscotto acceso conta l'altezza del cruscotto, che contiene la fila: cruscotto.js chiama misura(altezza))
+  let altoCruscotto = 0;
+  const misura = (h) => { if (typeof h === 'number') altoCruscotto = h; area.style.setProperty('--mc-fila', Math.ceil(altoCruscotto || ref.pulsanti.offsetHeight) + 'px'); };
+  if (window.ResizeObserver) new ResizeObserver(() => misura()).observe(ref.pulsanti);
+  else if (window.MutationObserver) new MutationObserver(() => misura()).observe(ref.pulsanti, { attributes: true, childList: true, subtree: true }); // LIM con browser vecchio: si rimisura quando i pulsanti compaiono o cambiano
+  window.addEventListener('resize', () => misura()); misura();
+
+  // ---- guida (regole.guida): navigatore con la prossima svolta, che cosa fare adesso, comandi con lo stato scritto, zoom della vista 2D
+  const scrivi = (nodo, testo) => { if (nodo.textContent !== testo) nodo.textContent = testo; };
+  const SVG = 'http://www.w3.org/2000/svg';
+  const FRECCE = { dritto: 'M24 42V12M12 22 24 9 36 22', destra: 'M14 42V24Q14 16 22 16H36M28 6 39 16 28 26', sinistra: 'M34 42V24Q34 16 26 16H12M20 6 9 16 20 26', inversione: 'M34 42V20Q34 10 24 10T14 20V36M5 28 14 39 23 28', arrivo: 'M14 43V7M14 9H38L31 17 38 25H14' };
+  if (G) {
+    radice.classList.add('mc-guidata'); area.setAttribute('tabindex', '-1'); area.setAttribute('role', 'group'); area.setAttribute('aria-label', TG.area);
+    const sv = document.createElementNS(SVG, 'svg'); ref.navFreccia = document.createElementNS(SVG, 'path');
+    for (const [k, x] of [['viewBox', '0 0 48 48'], ['aria-hidden', 'true'], ['class', 'mc-nav-freccia'], ['focusable', 'false']]) sv.setAttribute(k, x);
+    sv.appendChild(ref.navFreccia);
+    ref.navTitolo = el('p', { classe: 'mc-nav-titolo' }); ref.navLuogo = el('p', { classe: 'mc-nav-luogo' }); ref.navSvolta = el('p', { classe: 'mc-nav-svolta' }); ref.navDist = el('p', { classe: 'mc-nav-dist' });
+    ref.nav = el('section', { classe: 'mc-nav', 'aria-label': TG.navigatore }, [el('div', { classe: 'mc-nav-testo' }, [ref.navTitolo, ref.navLuogo]), el('div', { classe: 'mc-nav-riga' }, [sv, el('div', null, [ref.navSvolta, ref.navDist])])]);
+    // «adesso» è una regione di stato: cambia solo quando cambia la cosa da fare, senza metri, così il lettore di schermo non viene inondato
+    ref.adessoTesto = el('span'); ref.adesso = el('div', { classe: 'mc-adesso', role: 'status', 'aria-live': 'polite' }, [el('strong', { testo: TG.adesso_etichetta }), ' ', ref.adessoTesto]);
+    ref.alto = el('div', { classe: 'mc-alto' }, [ref.nav, ref.adesso, ref.annunci, ref.sottotitoli, ref.invito]); area.insertBefore(ref.alto, ref.touch);
+    const comando = (b, nome, az) => {
+      b.textContent = ''; b._nome = nome; b._az = az; b._stato = el('span', { classe: 'mc-stato' });
+      b.append(el('span', { classe: 'mc-nome', testo: nome }), b._stato, el('kbd', { classe: 'mc-tasto', 'aria-hidden': 'true' }));
+      b.addEventListener('click', (e) => { if (e.detail > 0) area.focus({ preventScroll: true }); }); // dopo un clic o un tocco la barra spaziatrice torna a frenare
+      return b;
+    };
+    comando(ref.bSirena, U.sirena, 'sirena'); comando(ref.bLamp, TG.lampeggianti, 'lampeggiante'); comando(ref.bRadio, U.radio, 'radio'); comando(ref.bMappa, U.mappa, 'mappa'); comando(ref.bVista, TG.vista, 'camera'); comando(ref.bPausa, U.pausa, 'pausa');
+    ref.bAiuti = comando(bottone('', H.suggerimenti, 'btn mc-btn-gioco'), TG.suggerimenti, 'suggerimenti');
+    ref.bSirena.classList.add('mc-dispositivo'); ref.bLamp.classList.add('mc-dispositivo');
+    ref.pulsanti.textContent = ''; ref.pulsanti.append(ref.bSirena, ref.bLamp, ref.bVista, ref.bMappa, ref.bRadio, ref.bAiuti, ref.bPausa);
+    ref.bAzione.classList.add('mc-azione-grande'); area.insertBefore(ref.bAzione, ref.touch);
+    ref.zoom = el('div', { classe: 'mc-zoom', hidden: '' }, [bottone('+', () => H.zoom(1), 'btn', TG.zoom_piu), bottone('\u2212', () => H.zoom(-1), 'btn', TG.zoom_meno)]); area.insertBefore(ref.zoom, ref.touch);
+    for (const b of ref.zoom.children) b.addEventListener('click', (e) => { if (e.detail > 0) area.focus({ preventScroll: true }); });
+    ref.mini.addEventListener('click', H.mappa);
+  }
+  const metri = (m) => (m >= 1000 ? (Math.round(m / 100) / 10).toFixed(1).replace('.', ',') + ' km' : Math.round(m / (m >= 100 ? 10 : 5)) * (m >= 100 ? 10 : 5) + ' m');
+  const tasto = (az) => (H.tastiDi(az)[0] || '').replace(/^(Key|Digit|Numpad)/, '').replace('Escape', 'Esc');
+  function comandoStato(b, stato, premuto, spento) {
+    scrivi(b._stato, stato); scrivi(b.lastChild, tasto(b._az));
+    const nome = b._nome + (stato ? ': ' + stato : ''); if (b.getAttribute('aria-label') !== nome) { b.setAttribute('aria-label', nome); b.setAttribute('aria-keyshortcuts', tasto(b._az)); }
+    if (premuto !== undefined) b.setAttribute('aria-pressed', premuto ? 'true' : 'false');
+    if (spento !== undefined) b.setAttribute('aria-disabled', spento ? 'true' : 'false');
+  }
+  const tocco = () => document.documentElement.classList.contains('mc-tocco') || !!(window.matchMedia && window.matchMedia('(any-pointer: coarse)').matches);
+  let chiaveOra = '', chiaveNuova = '', tChiave = 0, tNav = 0;
+  /** Testo di «adesso»; in modalità Libera senza suggerimenti restano solo i passi indispensabili (fermarsi, azione, radio). */
+  function guida(sim, dt) {
+    const v = sim.v, o = sim.obiettivi[sim.iObj], si = sim.urgenteConsentito, aiuti = sim.regoleModalita.suggerimento || H.aiutiAttivi();
+    comandoStato(ref.bSirena, si ? (v.sirena ? TG.accesa : TG.spenta) : TG.non_ora, v.sirena, !si); comandoStato(ref.bLamp, si ? (v.lampeggiante ? TG.accesi : TG.spenti) : TG.non_ora, v.lampeggiante, !si);
+    comandoStato(ref.bRadio, ref.radioBtn.childElementCount ? TG.rispondi : ''); comandoStato(ref.bMappa, ''); comandoStato(ref.bPausa, ''); comandoStato(ref.bVista, TG.viste[H.vistaAttiva()] || '');
+    ref.bAiuti.hidden = !!sim.regoleModalita.suggerimento; comandoStato(ref.bAiuti, H.aiutiAttivi() ? TG.attivi : TG.spenti, H.aiutiAttivi());
+    ref.zoom.hidden = !H.due_d();
+    tNav -= dt;
+    if (tNav <= 0 && o) {
+      tNav = 0.2;
+      const t = H.tappa ? H.tappa(sim) : { titolo: '', luogo: o.testo_hud }, sv = prossimaSvolta(sim), N = sim.nav, qui = arrivato(sim), arr = qui || sv.verso === 'dritto';
+      scrivi(ref.navTitolo, t.titolo); scrivi(ref.navLuogo, t.luogo);
+      ref.navFreccia.setAttribute('d', FRECCE[qui || (arr && N.dist < 60) ? 'arrivo' : !arr && sv.verso !== 'inversione' && sv.dist > 150 ? 'dritto' : sv.verso]);
+      scrivi(ref.navSvolta, sostituisci(TG.svolta[qui ? 'qui' : arr ? (N.dist < 60 ? 'arrivo' : 'dritto') : sv.verso === 'inversione' ? 'inversione' : sv.dist <= 20 ? 'ora' : sv.dist > 150 ? 'lontana' : 'tra'], { verso: TG.verso[sv.verso], metri: metri(sv.dist) }));
+      const cr = sim.regoleModalita.cronometro;
+      scrivi(ref.navDist, (qui ? '' : sostituisci(TG.mancano, { metri: metri(N.dist) }) + ' \u00b7 ') + (cr ? U.tempo + ' ' + mmss(sim.tempoUtile) + ' / ' + mmss(sim.limite) : U.senza_tempo) + (v.aBordo ? ' \u00b7 ' + U.comfort + ': ' + T.comfort[H.etichettaComfort()].toLowerCase() : ''));
+    }
+    const a = adesso(sim), base = ['azione', 'fermati', 'scegli', 'in_corso', 'radio'].indexOf(a.chiave) >= 0, k = aiuti || base ? a.chiave + (a.dati ? a.dati.risposta || a.dati.azione : '') : '';
+    if (k !== chiaveNuova) { chiaveNuova = k; tChiave = k.indexOf('rosso') === 0 || a.chiave === 'pedoni' || base ? 0 : 0.5; }
+    else if (chiaveNuova !== chiaveOra && (tChiave -= dt) <= 0) {
+      chiaveOra = chiaveNuova; ref.adesso.classList.toggle('mc-attento', /^(rosso|giallo|pedoni|rallenta|fermati|inversione)/.test(a.chiave));
+      const d = a.dati || {};
+      scrivi(ref.adessoTesto, k ? sostituisci(tocco() ? (TG.adesso[a.chiave] || '').replace(/ \(tasto \{\w+\}\)/g, '') : TG.adesso[a.chiave] || '', { azione: T.azioni[d.azione] || U.azione, risposta: d.risposta ? T.radio.risposte[d.risposta].pulsante : '', tasto_azione: tasto('azione'), tasto_radio: tasto('radio'), tasto_sirena: tasto('sirena'), tasto_luci: tasto('lampeggiante') }) : '');
+      ref.adesso.classList.toggle('mc-vuoto', !k);
+    }
+  }
+  /** Mappa grande: pannello con ingrandimento; il gioco resta fermo finché è aperta. */
+  function mappa(sim) {
+    ref.mappaGuida = el('canvas', { classe: 'mc-mappa-guida', role: 'img', 'aria-label': TG.mappa_descrizione });
+    const t = H.tappa ? H.tappa(sim) : { titolo: '', luogo: '' };
+    ref.mappaMeno = bottone('\u2212 ' + TG.riduci, () => H.zoom(-1)); ref.mappaPiu = bottone('+ ' + TG.ingrandisci, () => H.zoom(1));
+    pannello(TG.mappa_titolo, el('div', null, [p(t.titolo + ' \u00b7 ' + t.luogo + ' \u00b7 ' + sostituisci(TG.mancano, { metri: metri(sim.nav.dist) })), ref.mappaGuida, p(TG.mappa_legenda, 'mc-nota')]), [bottone(TG.torna_guida, H.mappa, 'btn mc-btn-primario'), ref.mappaPiu, ref.mappaMeno], 'mc-pannello-mappa');
+  }
 
   // ---- pannelli modali
   let aperto = null, focusPrima = null;
   // con un pannello aperto il resto dell'area non si raggiunge con Tab (inert) e alla chiusura il focus torna dov'era
-  const sfondo = (on) => { for (const c of area.children) if (c !== ref.pannelli && c !== ref.annunci) { if (on) c.setAttribute('inert', ''); else c.removeAttribute('inert'); } };
+  const sfondo = (on) => { for (const c of ref.alto ? [...area.children, ...ref.alto.children] : area.children) if (c !== ref.pannelli && c !== ref.annunci && c !== ref.alto) { if (on) c.setAttribute('inert', ''); else c.removeAttribute('inert'); } };
   function pannello(titolo, corpo, azioni, classe) {
     if (!aperto) { const a = document.activeElement; focusPrima = a && a !== document.body && !ref.pannelli.contains(a) ? a : null; }
     chiudiPannello(true);
@@ -87,6 +163,7 @@ export function creaUI(radice, T, H) {
     if (!cera) return;
     const visibile = (x) => x && x.isConnected && !x.closest('[hidden]') && x.getClientRects().length > 0;
     let dest = visibile(focusPrima) ? focusPrima : null;
+    if (!dest && G && !ref.pulsanti.hidden) dest = area;
     if (!dest) dest = [ref.bAzione, ref.bRadio, ref.bPausa].find(visibile) || null;
     focusPrima = null;
     if (dest) dest.focus();
@@ -100,16 +177,17 @@ export function creaUI(radice, T, H) {
   ref.radioBtn = el('div', { classe: 'mc-radio-btn' });
   ref.radioPanel.append(el('h2', { testo: U.radio }), ref.radioLog, ref.radioBtn); area.appendChild(ref.radioPanel);
   function radioLog(chi, testo) { registro.push([chi, testo]); const li = el('li', null, [el('strong', { testo: chi + ': ' }), testo]); ref.radioLog.appendChild(li); ref.radioLog.scrollTop = 1e6; }
-  function radioRisposte(msgId, usate) {
+  function radioRisposte(msgId, usate, consigliata) {
     ref.radioBtn.textContent = '';
     for (const k of Object.keys(T.radio.risposte)) {
       const b = bottone(T.radio.risposte[k].pulsante, () => H.rispondi(msgId, k), 'btn mc-btn-radio');
+      if (G && consigliata === k) { b.classList.add('mc-consigliata'); b.appendChild(el('span', { classe: 'mc-consiglio', testo: TG.consigliata })); }
       ref.radioBtn.appendChild(b);
     }
     // su telefono stretto il pannello resta chiuso (non copre i comandi): si apre col pulsante Radio, che segnala la risposta attesa
     if (stretto()) { ref.bRadio.classList.add('mc-attesa'); } else ref.radioPanel.hidden = false;
   }
-  function radioChiudi() { ref.radioBtn.textContent = ''; ref.bRadio.classList.remove('mc-attesa'); if (stretto()) ref.radioPanel.hidden = true; }
+  function radioChiudi() { ref.radioBtn.textContent = ''; ref.bRadio.classList.remove('mc-attesa'); if (stretto() || G) ref.radioPanel.hidden = true; }
 
   // ---- errori spiegati: per ogni tipo di errore registrato, se il gioco ha il testo (T.errori), esito, momento, che cosa fare di diverso, perché con la fonte, da ricordare
   function errori(r) {
@@ -184,12 +262,25 @@ export function creaUI(radice, T, H) {
 
   // ---- annunci e sottotitoli
   let tAnn = 0;
-  function annuncia(testo, secondi) { ref.annunci.textContent = testo; tAnn = secondi || 5; }
+  function annuncia(testo, secondi, soloVoce) {
+    if (G) { // avvisi in fila: uno non cancella l'altro (al massimo tre); «soloVoce» = già scritto altrove, serve al lettore di schermo
+      for (const r of [...ref.annunci.children]) if (r.textContent === testo) r.remove();
+      const r = el('div', { classe: 'mc-avviso' + (soloVoce ? ' mc-solo-voce' : ''), testo }); r._t = secondi || 5; ref.annunci.appendChild(r);
+      while (ref.annunci.childElementCount > 3) ref.annunci.firstChild.remove();
+      return;
+    } ref.annunci.textContent = testo; tAnn = secondi || 5; }
   function sottotitolo(chi, testo, s) { ref.sottotitoli.textContent = ''; ref.sottotitoli.append(el('strong', { testo: chi + ': ' }), testo); ref.sottotitoli.hidden = false; ref.tSub = s || 6; }
 
   // ---- aggiornamento HUD
   function aggiorna(sim, dt) {
     const v = sim.v, o = sim.obiettivi[sim.iObj];
+    if (G) {
+      guida(sim, dt); scrivi(ref.vel, Math.round(Math.abs(v.vel) * 3.6) + ' km/h');
+      ref.bAzione.hidden = !sim.vicinoObiettivo() || !o; if (o) scrivi(ref.bAzione, sim.inCorso ? T.aiuto.in_corso : T.azioni[o.azione] || U.azione);
+      for (const r of [...ref.annunci.children]) { r._t -= dt; if (r._t <= 0) r.remove(); }
+      if (ref.tSub > 0) { ref.tSub -= dt; if (ref.tSub <= 0) ref.sottotitoli.hidden = true; }
+      return;
+    }
     ref.vel.textContent = U.velocita + ': ' + Math.round(Math.abs(v.vel) * 3.6) + ' km/h';
     ref.dest.textContent = o ? (o.testo_hud + ' - ' + Math.round(sim.nav.dist) + ' m') : '';
     ref.freccia.firstChild.style.transform = 'rotate(' + (-(sim.nav.freccia || 0)) + 'rad)'; // psi cresce girando a sinistra: angolo positivo = a sinistra, quindi rotazione antioraria
@@ -200,11 +291,11 @@ export function creaUI(radice, T, H) {
     ref.barraTempoDentro.style.width = Math.min(100, 100 * sim.tempoUtile / sim.limite) + '%';
     ref.comfort.textContent = v.aBordo ? U.comfort + ': ' + T.comfort[H.etichettaComfort()] : '';
     ref.bAzione.hidden = !sim.vicinoObiettivo(); ref.bAzione.textContent = sim.inCorso ? T.aiuto.in_corso : (sim.obiettivi[sim.iObj] ? T.azioni[sim.obiettivi[sim.iObj].azione] : U.azione);
-    ref.bSirena.hidden = ref.bLamp.hidden = !(sim.mezzo.luci_blu && (sim.regoleModalita.sirena || sim.urgenteConsentito));
+    if (!(H.cruscottoAcceso && H.cruscottoAcceso())) ref.bSirena.hidden = ref.bLamp.hidden = !(sim.mezzo.luci_blu && (sim.regoleModalita.sirena || sim.urgenteConsentito));
     ref.bSirena.setAttribute('aria-pressed', v.sirena ? 'true' : 'false'); ref.bLamp.setAttribute('aria-pressed', v.lampeggiante ? 'true' : 'false');
     if (tAnn > 0) { tAnn -= dt; if (tAnn <= 0) ref.annunci.textContent = ''; }
     if (ref.tSub > 0) { ref.tSub -= dt; if (ref.tSub <= 0) ref.sottotitoli.hidden = true; }
   }
 
-  return { el, p, bottone, ref, pannello, chiudiPannello, inizio, pausa, impostazioni, fine, annuncia, sottotitolo, aggiorna, radioLog, radioRisposte, radioChiudi, registro, aperto: () => !!aperto, mostraGioco(on) { ref.hud.hidden = ref.pulsanti.hidden = ref.bassa.hidden = !on; if (on && !aperto && (!document.activeElement || document.activeElement === document.body)) ref.bRadio.focus(); if (on && !ref.invitoVisto) { ref.invitoVisto = true; ref.invito.hidden = false; setTimeout(() => { ref.invito.hidden = true; }, 4000); } } };
+  return { FRECCE, metri, misura, el, p, bottone, ref, pannello, chiudiPannello, inizio, pausa, impostazioni, fine, annuncia, sottotitolo, aggiorna, radioLog, radioRisposte, radioChiudi, registro, mappa, aperto: () => !!aperto, mostraGioco(on) { ref.hud.hidden = ref.pulsanti.hidden = ref.bassa.hidden = !on; if (G) { ref.hud.hidden = true; ref.alto.hidden = !on; if (!on) { ref.bAzione.hidden = ref.zoom.hidden = true; } chiaveOra = chiaveNuova = ''; ref.annunci.textContent = ''; if (on && !aperto) area.focus({ preventScroll: true }); } if (on && !aperto && (!document.activeElement || document.activeElement === document.body)) ref.bRadio.focus(); if (on && !ref.invitoVisto) { ref.invitoVisto = true; ref.invito.hidden = false; setTimeout(() => { ref.invito.hidden = true; }, 4000); } } };
 }

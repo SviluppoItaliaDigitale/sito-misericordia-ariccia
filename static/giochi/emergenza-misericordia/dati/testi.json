@@ -5,7 +5,7 @@
  "avviso_iniziale": "È una simulazione: puoi sbagliare e vedere che cosa succede, senza scene forti. Se hai vissuto un lutto, un incidente o un evento difficile, puoi sempre scegliere «Con aiuto». Il gioco può dare un po’ di vertigini: puoi ridurre il movimento nelle impostazioni.",
  "guida_reale": "Questa è una simulazione. Nella realtà le ambulanze le guidano adulti con la patente adatta e la preparazione richiesta. Anche in emergenza si guida con prudenza: la sirena si usa solo quando serve davvero e chi guida resta responsabile di quello che succede. Nessun cronometro vale più di una persona. Se nella vita vera vedi una persona in pericolo, chiama il 112: sono loro a mandare i soccorsi.",
  "modalita": {
-  "intro": "Libera: c’è un tempo a disposizione e puoi sbagliare; alla fine scopri che cosa è successo. Con aiuto: nessuna sconfitta e nessun cronometro, il perché ti viene spiegato subito.",
+  "intro": "Con aiuto: nessuna sconfitta e nessun cronometro, il navigatore ti dice passo per passo che cosa fare. Libera: c’è un tempo a disposizione e puoi sbagliare; i suggerimenti si accendono con «Aiuti».",
   "nota_piccoli": "Se hai meno di 14 anni, o giochi con qualcuno che li ha, scegli «Con aiuto» e gioca insieme a un adulto.",
   "con-aiuto": "Con aiuto",
   "libera": "Libera"
@@ -221,6 +221,46 @@
    "perche": "Il materiale di bordo si controlla a inizio turno perché in missione è meglio avere già tutto pronto e a posto.",
    "fonte": "Controllo del manometro a inizio turno: buona pratica; l’ambulanza di tipo A è attrezzata per il pronto soccorso (DM 17/12/1987 n. 553, art. 1); norma del Lazio sulle dotazioni non letta; da confermare con la Misericordia",
    "ricorda": "Ogni turno comincia dai controlli."
+  },
+  "rosso_senza_urgenza": {
+   "esito": "Passaggio con il semaforo rosso in una tappa senza urgenza.",
+   "momento": "Minuto {tempo}, vicino a {luogo}.",
+   "diverso": "Fermarsi alla linea e aspettare il verde.",
+   "perche": "La deroga al semaforo vale solo in un servizio urgente, con sirena e lampeggianti accesi insieme. Con il codice bianco o verde e al rientro non c’è urgenza.",
+   "fonte": "Codice della strada, art. 177 commi 1 e 2 (riletto su Normattiva il 02/01/2027); legame con i colori: regola di gioco",
+   "ricorda": "Senza urgenza al rosso ci si ferma."
+  },
+  "rosso_senza_dispositivi": {
+   "esito": "Passaggio con il semaforo rosso senza sirena e lampeggianti accesi insieme.",
+   "momento": "Minuto {tempo}, vicino a {luogo}.",
+   "diverso": "Fermarsi alla linea, oppure accendere tutti e due i dispositivi prima dell’incrocio, rallentare e passare solo se è libero.",
+   "perche": "La deroga vale solo se si usano insieme il segnale acustico e quello luminoso: con uno solo gli altri possono non accorgersi del mezzo.",
+   "fonte": "Codice della strada, art. 177 commi 1 e 2 (riletto su Normattiva il 02/01/2027)",
+   "ricorda": "Sirena e lampeggianti insieme, altrimenti ci si ferma."
+  },
+  "rosso_veloce": {
+   "esito": "Passaggio con il semaforo rosso a velocità troppo alta.",
+   "momento": "Minuto {tempo}, vicino a {luogo}.",
+   "diverso": "Rallentare a 14 km/h o meno o fermarsi, guardare e poi passare.",
+   "perche": "Anche in un servizio urgente restano le regole di prudenza e diligenza: chi ha il verde può non aver visto né sentito il mezzo.",
+   "fonte": "Codice della strada, art. 177 commi 1 e 2 (riletto su Normattiva il 02/01/2027); la velocità di 4 metri al secondo (circa 14 km/h) è una regola di gioco dichiarata",
+   "ricorda": "Al rosso prima si rallenta, poi si guarda, poi si passa."
+  },
+  "rosso_occupato": {
+   "esito": "Passaggio con il semaforo rosso mentre l’incrocio non era libero.",
+   "momento": "Minuto {tempo}, vicino a {luogo}.",
+   "diverso": "Fermarsi, aspettare che gli altri lascino strada e passare solo a incrocio libero.",
+   "perche": "La sirena chiede strada, non la garantisce: qualcuno può non fermarsi e chi guida resta responsabile.",
+   "fonte": "Codice della strada, art. 177 commi 1 e 2 (riletto su Normattiva il 02/01/2027); come il gioco decide se l’incrocio è libero è una regola di gioco",
+   "ricorda": "Si passa solo quando l’incrocio è libero."
+  },
+  "rosso_cantiere": {
+   "esito": "Semaforo rosso di cantiere non rispettato.",
+   "momento": "Minuto {tempo}, vicino a {luogo}.",
+   "diverso": "Fermarsi e aspettare il verde del cantiere, anche con sirena e lampeggianti accesi.",
+   "perche": "Nel cantiere c’è una sola corsia: chi arriva di fronte ha il verde e non può spostarsi.",
+   "fonte": "Regola di gioco dichiarata, scelta per prudenza",
+   "ricorda": "Al cantiere ci si ferma sempre."
   }
  },
  "fine": {
@@ -306,6 +346,102 @@
   }
  },
  "dichiarazione": "Simulazione di gioco: la Misericordia di Ariccia fa trasporti programmati e servizi sociali, non il soccorso sanitario di emergenza: in un’emergenza vera si chiama il 112. Le missioni con codice sono inventate per il gioco.",
- "regola_sirena": "nel gioco si accendono solo con il codice giallo o rosso, sempre con prudenza; con bianco, verde e al rientro restano spenti (regola di gioco)",
- "codici_spiegati": "Il colore è il codice che la centrale dà alla chiamata (codice di invio): dice quanto è critico l’evento, non che cosa ha la persona, e non è una diagnosi (bianco: non critico; verde: poco critico; giallo: mediamente critico; rosso: molto critico). Fonte: DM 15 maggio 1992, allegato A, punto 2.1. In pronto soccorso il personale sanitario valuta la persona e le dà una propria priorità (numeri da 1 a 5): è un’altra cosa e non dipende dal codice di invio. Il legame fra colore e sirena non è nel decreto: è una regola di questo gioco."
+ "regola_sirena": "due comandi separati, sempre in vista; nel gioco si accendono solo con il codice giallo o rosso, sempre con prudenza; con bianco, verde e al rientro restano spenti (regola di gioco)",
+ "codici_spiegati": "Il colore è il codice che la centrale dà alla chiamata (codice di invio): dice quanto è critico l’evento, non che cosa ha la persona, e non è una diagnosi (bianco: non critico; verde: poco critico; giallo: mediamente critico; rosso: molto critico). Fonte: DM 15 maggio 1992, allegato A, punto 2.1. In pronto soccorso il personale sanitario valuta la persona e le dà una propria priorità (numeri da 1 a 5): è un’altra cosa e non dipende dal codice di invio. Il legame fra colore e sirena non è nel decreto: è una regola di questo gioco.",
+ "guida": {
+  "area": "Area di guida: frecce o W A S D per guidare, Spazio per frenare",
+  "navigatore": "Navigatore",
+  "adesso_etichetta": "Adesso:",
+  "lampeggianti": "Lampeggianti",
+  "vista": "Vista",
+  "suggerimenti": "Aiuti",
+  "accesa": "ACCESA",
+  "spenta": "spenta",
+  "accesi": "ACCESI",
+  "spenti": "spenti",
+  "attivi": "attivi",
+  "non_ora": "non ora",
+  "rispondi": "rispondi",
+  "consigliata": "risposta da dare",
+  "zoom_piu": "Ingrandisci la vista",
+  "zoom_meno": "Riduci la vista",
+  "ingrandisci": "Ingrandisci",
+  "riduci": "Riduci",
+  "viste": {
+   "vicina": "da dietro, vicina",
+   "lontana": "da dietro, lontana",
+   "cofano": "dal cofano",
+   "obliqua": "dall’alto",
+   "direzione": "avanti in alto",
+   "nord": "nord in alto"
+  },
+  "verso": {
+   "destra": "destra",
+   "sinistra": "sinistra"
+  },
+  "svolta": {
+   "tra": "Tra {metri} gira a {verso}",
+   "ora": "Ora gira a {verso}",
+   "lontana": "Dritto per {metri}, poi a {verso}",
+   "dritto": "Dritto fino all’arrivo",
+   "arrivo": "Arrivo davanti a te",
+   "qui": "Sei arrivato",
+   "inversione": "Inverti la marcia"
+  },
+  "mancano": "Mancano {metri}",
+  "mappa_titolo": "Mappa del percorso",
+  "mappa_descrizione": "Mappa con il nord in alto: linea blu, percorso fino alla destinazione; cerchio giallo, destinazione; freccia bianca, la tua ambulanza",
+  "mappa_legenda": "Linea blu: il percorso. Cerchio giallo: la destinazione. Freccia bianca: la tua ambulanza. Il nord è in alto e le distanze sono ridotte. Il gioco è fermo mentre guardi la mappa.",
+  "torna_guida": "Torna alla guida",
+  "negato": "Sirena e lampeggianti restano spenti: questa tappa non è urgente.",
+  "negato_codice": "Sirena e lampeggianti restano spenti: il codice {codice} non è urgente (regola di gioco).",
+  "negato_rientro": "Sirena e lampeggianti restano spenti: il rientro alla sede non è urgente.",
+  "spenti_da_soli": "Sirena e lampeggianti si sono spenti da soli: la nuova tappa non è urgente.",
+  "urgenza_si": "Ora la missione è urgente: puoi accendere sirena e lampeggianti.",
+  "ricalcolo": "Percorso ricalcolato: segui la nuova linea blu.",
+  "detto": {
+   "sirena_si": "Sirena accesa",
+   "sirena_no": "Sirena spenta",
+   "luci_si": "Lampeggianti accesi",
+   "luci_no": "Lampeggianti spenti",
+   "aiuti_si": "Suggerimenti attivi",
+   "aiuti_no": "Suggerimenti spenti"
+  },
+  "rosso": {
+   "rosso_consentito": "Passaggio consentito: missione urgente, sirena e lampeggianti accesi, velocità bassa e incrocio libero.",
+   "rosso_veloce": "Passaggio troppo veloce: anche con sirena e lampeggianti al rosso si rallenta a 14 km/h o meno o ci si ferma.",
+   "rosso_occupato": "Passaggio vietato: l’incrocio non era libero. Fermati, guarda e passa quando gli altri ti lasciano strada.",
+   "rosso_senza_dispositivi": "Passaggio vietato: la missione è urgente, ma sirena e lampeggianti devono essere accesi insieme.",
+   "rosso_senza_urgenza": "Passaggio vietato: la tappa non è urgente, al rosso ci si ferma.",
+   "rosso_cantiere": "Passaggio vietato: al semaforo di cantiere ci si ferma sempre, chi arriva di fronte non ti vede."
+  },
+  "adesso": {
+   "azione": "sei nel punto giusto. Premi il pulsante giallo «{azione}» (tasto {tasto_azione}).",
+   "fermati": "sei arrivato, fermati qui.",
+   "scegli": "scegli che cosa fare.",
+   "in_corso": "resta fermo, ci vuole qualche secondo.",
+   "rallenta": "rallenta, sei quasi arrivato.",
+   "avvicinati": "vai piano fino al cerchio giallo, poi fermati.",
+   "pedoni": "c’è chi attraversa. Fermati prima delle strisce.",
+   "rosso_cantiere": "rosso del cantiere. Fermati, vale anche con la sirena.",
+   "rosso_fermati": "semaforo rosso. Fermati e aspetta il verde.",
+   "rosso_dispositivi": "semaforo rosso. Fermati. Si passa solo in urgenza, con sirena e lampeggianti accesi, piano e a incrocio libero.",
+   "rosso_occupato": "rosso e incrocio occupato. Fermati e aspetta che sia libero.",
+   "rosso_rallenta": "semaforo rosso. Rallenta a 14 km/h o meno e guarda l’incrocio.",
+   "rosso_piano": "rosso, incrocio libero. Con sirena e lampeggianti accesi puoi passare, piano.",
+   "giallo": "semaforo giallo. Preparati a fermarti.",
+   "radio": "rispondi alla centrale. Apri «Radio» (tasto {tasto_radio}) e premi «{risposta}».",
+   "inversione": "stai andando dalla parte opposta. Quando la strada è libera, inverti la marcia.",
+   "fuori_percorso": "sei fuori dal percorso. Continua piano, il navigatore ne cerca un altro.",
+   "torna_strada": "torna sulla strada, piano.",
+   "accendi": "la missione è urgente. Accendi sirena (tasto {tasto_sirena}) e lampeggianti (tasto {tasto_luci}): il traffico fa spazio solo con tutti e due.",
+   "svolta_destra": "preparati a girare a destra, piano.",
+   "svolta_sinistra": "preparati a girare a sinistra, piano.",
+   "segui": "segui la linea blu. Nessuna urgenza, guida con calma.",
+   "segui_urgente": "segui la linea blu. Anche in urgenza si guida con prudenza.",
+   "segui_rientro": "segui la linea blu fino alla sede, poi il turno è finito.",
+   "fine": "turno finito."
+  }
+ },
+ "regola_rosso": "Al semaforo rosso ci si ferma. Nella simulazione si può passare solo se la missione è urgente (codice giallo o rosso), con sirena e lampeggianti accesi insieme, a 14 km/h o meno e con l’incrocio libero. Agli agenti del traffico, ai pedoni e ai semafori di cantiere ci si ferma sempre; una strada chiusa resta chiusa. Andare più veloce non dà punti. Fonte: Codice della strada, art. 177, commi 1 e 2; la velocità e il cantiere sono regole di gioco."
 }

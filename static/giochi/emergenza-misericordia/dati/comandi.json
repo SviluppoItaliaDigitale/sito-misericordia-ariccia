@@ -1,0 +1,49 @@
+{
+ "_nota": "Comandi propri della modalità Emergenza (simulata), fusi sopra quelli comuni: vista con C (o V), ingrandimento, suggerimenti, lampeggianti e vista anche dal gamepad.",
+ "azioni": {
+  "camera": {
+   "tasti": [
+    "KeyC",
+    "KeyV"
+   ]
+  },
+  "lampeggiante": {
+   "etichetta": "Lampeggianti"
+  },
+  "zoom_piu": {
+   "etichetta": "Ingrandisci (vista dall’alto e mappa)",
+   "tasti": [
+    "NumpadAdd",
+    "BracketRight",
+    "Equal"
+   ]
+  },
+  "zoom_meno": {
+   "etichetta": "Riduci (vista dall’alto e mappa)",
+   "tasti": [
+    "NumpadSubtract",
+    "Slash",
+    "Minus"
+   ]
+  },
+  "suggerimenti": {
+   "etichetta": "Suggerimenti sì o no (Libera)",
+   "tasti": [
+    "KeyG"
+   ]
+  },
+  "cruscotto": {
+   "etichetta": "Cruscotto: spento, compatto, completo",
+   "tasti": [
+    "KeyT"
+   ]
+  }
+ },
+ "gamepad": {
+  "lampeggiante": 4,
+  "camera": 5,
+  "zoom_piu": 12,
+  "zoom_meno": 13,
+  "cruscotto": 11
+ }
+}

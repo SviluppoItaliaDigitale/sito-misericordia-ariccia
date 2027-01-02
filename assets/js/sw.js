@@ -4,6 +4,7 @@
    - le pagine: prima la rete (si vede sempre la versione nuova), senza rete la copia salvata, altrimenti
      la pagina /offline/ con i numeri da chiamare;
    - CSS, JS, caratteri e immagini: la copia salvata se c'è (hanno l'impronta o cambiano di rado);
+   - CSS, JS e dati dei giochi (/giochi/): prima la rete, la copia solo senza rete (nomi fissi, moduli che cambiano insieme);
    - video, audio e PDF passano sempre dalla rete (troppo grandi per il telefono).
    Quando cambiano CSS, JS o l'elenco cambia VERSIONE e le copie vecchie si cancellano; le pagine
    salvate si aggiornano da sole a ogni visita con la rete. */
@@ -70,6 +71,15 @@ self.addEventListener("fetch", (e) => {
       const copia = await (await caches.open(INDICE)).match("/ricerca.json");
       return copia ? new Response(copia.body, { headers: { "Content-Type": "application/json", "X-Senza-Rete": "1", "Last-Modified": copia.headers.get("ETag") || copia.headers.get("Last-Modified") || "" } }) : Response.error();
     }));
+    return;
+  }
+  /* Giochi e strumenti statici: i loro moduli hanno nomi fissi e cambiano insieme, quindi prima il sito e solo senza rete la copia.
+     Con la copia per prima, dopo un aggiornamento il gioco partirebbe con file di due versioni diverse. */
+  if (u.pathname.startsWith("/giochi/") && /\.(css|js|json)$/i.test(u.pathname)) {
+    e.respondWith(fetch(new Request(r.url, { cache: "no-cache", credentials: "same-origin" })).then((risposta) => {
+      if (risposta.ok && risposta.type === "basic") e.waitUntil(salva(FILE, r, risposta.clone()));
+      return risposta;
+    }).catch(async () => (await caches.match(r)) || Response.error()));
     return;
   }
   if (/\.(css|js|woff2|png|jpe?g|webp|svg|ico|webmanifest)$/i.test(u.pathname)) {
