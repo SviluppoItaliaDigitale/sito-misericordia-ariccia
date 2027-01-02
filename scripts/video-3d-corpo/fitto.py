@@ -12,8 +12,11 @@ with sync_playwright() as p:
     for f in [a for a in arg if not a.startswith('--')]:
         for fo in ('orizzontale', 'verticale'):
             g = b.new_page(viewport={'width': 1920, 'height': 1080}); g.set_default_timeout(600000)
-            g.add_init_script('window.__cercaSalti = true')
-            g.goto(Path(f).resolve().as_uri() + '?formato=' + fo); g.wait_for_function('window.__ready === true')
+            E = []; g.on('pageerror', lambda e: E.append(str(e))); g.add_init_script('window.__cercaSalti = true')
+            g.goto(Path(f).resolve().as_uri() + '?formato=' + fo); g.wait_for_timeout(300)
+            if E or g.evaluate('window.__ready') is not True: g.wait_for_timeout(5000)
+            if E: print(f'{f} {fo}: LA PAGINA NON SI APRE · {E[0][:200]}', flush=True); sys.exit(1)
+            g.wait_for_function('window.__ready === true')
             tot = int(g.evaluate('window.TOTAL') / PASSO); G = {}
             for d in range(0, tot, 40):
                 for t, k in g.evaluate(GIRO, [d, min(40, tot - d), PASSO]): G.setdefault(k, []).append(t)
