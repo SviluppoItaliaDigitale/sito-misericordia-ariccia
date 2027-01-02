@@ -219,6 +219,12 @@ def giro_pedine(t):
 
 
 def converti(f, rel):
+    # L'oasi ha una copertina illustrata propria: se manca, non usare quella della Protezione Civile.
+    if rel in {"primaria/oasi-calma/img/copertina.svg", "primaria/oasi-calma/img/copertina.jpg"}:
+        nostro = QUI / "proprie" / rel
+        if not nostro.is_file():
+            raise SystemExit(f"❌ {rel}: manca la copertina della Misericordia")
+        return nostro.read_bytes(), []
     if f.suffix not in TESTO:
         nostro = QUI / "proprie" / rel  # voci registrate di nuovo per i testi della Misericordia
         return (nostro if nostro.exists() else f).read_bytes(), []
@@ -265,7 +271,8 @@ def converti(f, rel):
             extra.append((str(Path(rel).with_name(nome)), corpo.strip("\n").encode() + b"\n"))
             return f'<script{attr} src="{nome}?v={hashlib.sha256(corpo.encode()).hexdigest()[:10]}"></script>'
         t = re.sub(r"<script([^>]*)>(.*?)</script>", fuori, t, flags=re.S)
-        if rel.startswith(AUTONOMI):
+        # L'oasi usa i propri comandi, una testata autonoma e stili responsive.
+        if rel.startswith(AUTONOMI) or rel == "primaria/oasi-calma/index.html":
             return t.encode(), extra
         t = abili(t, f, rel) if rel.startswith("abili-a-proteggere/") else veste(t, f, rel)
         t = t.replace("</head>", '  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">\n</head>', 1)

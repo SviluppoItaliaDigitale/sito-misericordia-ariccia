@@ -65,6 +65,7 @@ giochi:
   # Scuola primaria
   /giochi/primaria/giro-dell-emergenza/: {eta: ["6-11", "11-19", "adulti"], eta_testo: "Dagli 8 anni", tipo: ["tavolo"], argomenti: ["terremoto", "meteo", "112", "zaino"], parole: "carte caselle tabellone amici"}
   /giochi/primaria/puzzle-emergenze/: {tipo: ["puzzle"], argomenti: ["soccorso", "112", "mezzi", "meteo", "aiutare"], parole: "pezzi scene defibrillatore opere di misericordia primo soccorso ambulanza epistassi puntura scottatura alluvione campo"}
+  /giochi/primaria/oasi-calma/: {eta: ["6-11", "11-19", "adulti", "semplici"], anni: [6, 99], eta_testo: "Dai 6 anni, bambini e adulti", tipo: ["trova", "pratica"], argomenti: ["emozioni"], parole: "antistress antistres anti stress relax rilassarsi rilassamento tranquillità calma bolle scoppiare colori forme mosaico giardino fiori semi crescita pausa senza tempo punteggio"}
   /giochi/primaria/quiz/: {tipo: ["quiz"], argomenti: ["terremoto", "meteo", "fuoco", "112", "zaino", "casa"]}
   /giochi/primaria/memory/: {tipo: ["puzzle"], argomenti: ["segnali"]}
   /giochi/primaria/caccia-al-rischio/: {tipo: ["trova"], argomenti: ["casa", "terremoto"], parole: "nascosti scuola parco"}
