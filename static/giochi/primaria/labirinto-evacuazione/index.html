@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Labirinto di Evacuazione — Giochi · Misericordia di Ariccia</title>
   <link rel="canonical" href="https://www.misericordia-ariccia.it/giochi/primaria/labirinto-evacuazione/">
-  <meta name="description" content="Guida l'alunno dalla classe al punto di raccolta seguendo le regole dell'evacuazione scolastica: niente ascensore, niente ritorni, segui le frecce.">
+  <meta name="description" content="Guida il tuo personaggio dalla classe al punto di raccolta seguendo le regole dell'evacuazione scolastica: niente ascensore, niente ritorni, segui le frecce.">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
@@ -59,6 +59,7 @@
     }
     .mappa {
       --mappa-cols: 10;
+      --mappa-rows: 10;
       --mappa-gap: 3px;
       --mappa-pad: 3px;
       --mappa-max-cell: 44px;
@@ -116,7 +117,7 @@
     .cell.player::after {
       content: "\f8fa"; /* bi-person-walking */
       font-family: bootstrap-icons !important;
-      position: absolute; inset: 6%;
+      position: absolute; top: 6%; right: 6%; bottom: 6%; left: 6%;
       display: flex; align-items: center; justify-content: center;
       font-size: calc(var(--mappa-cell) * 0.6);
       background: #003F85; color: #fff; border-radius: 50%;
@@ -239,6 +240,44 @@
     /* Sizing su mobile gestito direttamente da clamp() su .cell e .comandi */
     /* Vista 3D (vista3d.js): il riquadro contiene solo la scena. Comandi, consegna, minimappa, contatori e messaggi stanno fuori. */
     .scelta-scenario { margin: 0 0 1.4rem; }
+    .scelta-personaggio { border: 0; padding: 0; margin: 1.1rem 0; }
+    .scelta-personaggio legend { font-size: 1.15rem; color: #003F85; font-weight: 700; }
+    .ruoli-griglia { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.55rem; }
+    .ruolo-scelta { display:flex; align-items:center; gap:.4rem; min-height:56px; padding:.45rem; border:2px solid #003F85; border-radius:10px; background:#fff; color:#003F85; cursor:pointer; font-weight:700; font-size:.92rem; }
+    .ruolo-scelta input { flex:none; margin:0; accent-color:#003F85; }
+    .ruolo-scelta input:focus-visible { outline:3px solid #b45309; outline-offset:3px; }
+    .ruolo-icona { width:2rem; height:2.5rem; flex:none; } .ruolo-icona svg{display:block;width:100%;height:100%;} .cell.player::after{display:none;} .cell.player .avatar-ruolo{position:absolute;top:2%;left:2%;width:96%;height:96%;} .lab-in-3d .mappa .cell.player .avatar-ruolo{top:0;left:0;width:100%;height:100%;}
+    #ruolo-guida { margin:.6rem 0 0; color:#334b5c; }
+    .difficolta-filtri { display:flex; gap:.4rem; flex-wrap:wrap; justify-content:center; margin:0 0 1rem; }
+    .difficolta-filtri button { min-height:44px; padding:.4rem .8rem; border:2px solid #003F85; border-radius:10px; background:#fff; color:#003F85; font-weight:700; }
+    .difficolta-filtri [aria-pressed="true"] { background:#003F85; color:#fff; }
+    .difficolta-filtri button:focus-visible { outline:3px solid #b45309; outline-offset:3px; }
+    .scelta-gruppo h3 { font-size:1.08rem; margin:.8rem 0 .45rem; color:#003F85; }
+    .scelta-gruppo { margin-bottom:1.3rem; }
+    #game [hidden] { display:none !important; }
+    .hud-pill[hidden] { display:none; }
+    .aiuto-wrap { background:#e8f4ec; border:2px solid #198754; border-radius:10px; padding:.6rem .8rem; margin:.7rem 0; color:#154a32; }
+    .aiuto-wrap p { margin:0 0 .35rem; font-size:.92rem; }
+    .aiuto-wrap button { min-height:48px; }
+    .lab-in-3d #aiuto-regione { grid-area: aiuto; }
+    .lab-in-3d .aiuto-wrap { margin:0; }
+    @media (min-width: 992px) { .lab-in-3d .aiuto-wrap { display:flex; align-items:center; gap:1rem; } .lab-in-3d .aiuto-wrap p { flex:1; margin:0; } .lab-in-3d .aiuto-wrap button { flex:none; } }
+    /* «Continua»: sta nel messaggio di arrivo, sopra i comandi fissi del telefono. */
+    .btn-continua { display:block; min-height:48px; min-width:11rem; margin:.5rem auto 0; font-weight:700; scroll-margin:5rem 0 15rem; }
+    .btn-continua:focus { outline:3px solid #b45309; outline-offset:3px; }
+    .lab-in-3d .btn-continua { scroll-margin:5rem 0 6rem; }
+    #scenario-titolo:focus, #end-titolo:focus { outline:none !important; box-shadow:none !important; }
+    .cell.compagno { background:#f7d8ac; color:#74400b; }
+    .cell.assistenza { background:#e6d9fc; color:#43207b; }
+    .cell.npc-aiutato { background:#d1e7dd; color:#0f5132; }
+    #game[data-personaggio="maestro"] .cell.player::after { background:#0b6380; }
+    #game[data-personaggio="maestra"] .cell.player::after { background:#7047a1; }
+    #game[data-personaggio="alunno"] .cell.player::after { background:#9a5c00; }
+    #game[data-personaggio="alunna"] .cell.player::after { background:#14775d; }
+    @media (max-width:768px) {
+      .ruoli-griglia { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .mappa { --mappa-min-cell: 12px; --mappa-gap:2px; --mappa-max-w:min(560px,calc(100vw - 2rem)); }
+    }
     .scelta-scenario h2 { font-size: 1.15rem; color: #003F85; text-align: center; margin: 1.2rem 0 .8rem; }
     .scelta-griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .7rem; }
     .scelta-btn { display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 150px; padding: .8rem .6rem; border: 2px solid #003F85; border-radius: 12px; background: #fff; color: #003F85; font-weight: 600; font-size: .92rem; line-height: 1.3; text-align: center; }
@@ -254,7 +293,9 @@
       --h: clamp(240px, calc(100dvh - 300px), 900px);
       position: relative; display: grid; min-width: 0; overflow-anchor: none;
       grid-template-columns: minmax(0, 1fr) max-content max-content;
-      grid-template-areas: "vista vista vista" "scenario comandi mini" "feedback feedback feedback" "hud hud hud" "reset reset reset";
+      grid-template-areas: "vista vista vista" "scenario comandi mini" "aiuto aiuto mini" "feedback feedback mini" "hud hud mini" "reset reset mini";
+      /* La minimappa dei palazzi alti occupa più righe: avvisi e messaggi restano subito sotto i comandi. */
+      grid-template-rows: auto auto auto auto auto 1fr;
       gap: .7rem; align-items: start; scroll-margin-top: 72px;
     }
     .lab-in-3d .lab-scena {
@@ -284,12 +325,12 @@
     .lab-in-3d .comandi button:focus-visible { outline: 3px solid #b45309; outline-offset: 3px; }
     .lab-in-3d .mappa-wrap {
       grid-area: mini; min-width: 0; margin: 0; padding: .35rem;
-      flex-direction: column; align-items: center; align-self: stretch;
+      flex-direction: column; align-items: center; align-self: start;
       background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.06);
     }
     .lab-in-3d .lab-minititolo { display: block; margin: 0 0 .25rem; font-size: .82rem; font-weight: 700; color: #003F85; }
     .lab-in-3d .mappa {
-      position: static; --mappa-cell: 10px; --mappa-gap: 1px; --mappa-pad: 2px;
+      position: static; --mappa-cell: 10px; --mappa-cell: min(10px, max(4px, calc((180px - (var(--mappa-rows) - 1) * 1px - 4px) / var(--mappa-rows)))); --mappa-gap: 1px; --mappa-pad: 2px;
       background: #002B5C; box-shadow: none; opacity: 1;
     }
     .lab-in-3d .mappa .cell { border-radius: 2px; }
@@ -309,7 +350,8 @@
         --h: clamp(220px, calc(100vh - 470px), 420px);
         --h: clamp(220px, calc(100dvh - 470px), 420px);
         grid-template-columns: minmax(0, 1fr) max-content;
-        grid-template-areas: "vista vista" "comandi comandi" "feedback feedback" "scenario scenario" "hud mini" "reset reset";
+        grid-template-rows: none;
+        grid-template-areas: "vista vista" "comandi comandi" "aiuto aiuto" "feedback feedback" "scenario scenario" "hud mini" "reset reset";
         gap: .5rem;
       }
       .lab-in-3d .lab-scena { border-radius: 14px; }
@@ -326,7 +368,7 @@
       .lab-in-3d .scenario-head { padding: .65rem .7rem; }
       .lab-in-3d .scenario-head h2 { font-size: 1rem; }
       .lab-in-3d .scenario-head p { font-size: .87rem; line-height: 1.4; }
-      .lab-in-3d .mappa { --mappa-cell: 8px; }
+      .lab-in-3d .mappa { --mappa-cell: 8px; --mappa-cell: min(8px, max(4px, calc((160px - (var(--mappa-rows) - 1) * 1px - 4px) / var(--mappa-rows)))); }
       .lab-in-3d .hud-pill { font-size: .82rem; padding: .25rem .55rem; }
       .lab-in-3d #feedback { min-height: 3.2rem; padding: .35rem .5rem; font-size: .92rem; }
     }
@@ -338,9 +380,11 @@
       #game.lab-in-3d {
         --h: clamp(130px, calc(100vh - 210px), 310px);
         --h: clamp(130px, calc(100dvh - 210px), 310px);
-        grid-template-columns: max-content minmax(0, 1fr);
-        grid-template-areas: "vista vista" "comandi feedback" "scenario scenario" "hud mini" "reset reset";
+        /* Larga quanto basta perché le frecce, al centro, non finiscano sotto il pulsante dell'accessibilità a sinistra. */
+        grid-template-columns: 24rem minmax(0, 1fr);
+        grid-template-areas: "vista vista" "comandi feedback" "aiuto aiuto" "scenario scenario" "mini hud" "reset reset";
       }
+      .lab-in-3d #feedback { padding-right: 5.8rem; } /* lo spazio del pulsante SOS 112 */
     }
   </style>
   <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
@@ -359,7 +403,7 @@
           </ol>
         </nav>
         <h1>Labirinto di Evacuazione</h1>
-        <p class="lead">Guida l'alunno dalla classe al punto di raccolta seguendo le regole dell'evacuazione scolastica.</p>
+        <p class="lead">Guida il tuo personaggio dalla classe al punto di raccolta seguendo le regole dell'evacuazione scolastica.</p>
       </div>
     </div>
 
@@ -373,7 +417,7 @@
               <img class="vg-cop-img" src="img/copertina.jpg" alt="" width="1600" height="900" decoding="async">
               <div class="vg-cop-fascia">
               <p class="vg-cop-titolo">Labirinto di Evacuazione</p>
-              <p class="vg-cop-sotto">Guida l'alunno dalla classe al punto di raccolta seguendo le regole dell'evacuazione scolastica.</p>
+              <p class="vg-cop-sotto">Guida il tuo personaggio dalla classe al punto di raccolta seguendo le regole dell'evacuazione scolastica.</p>
               <button type="button" id="btn-start" class="btn vg-cop-btn">
                 <i class="bi bi-play-fill" aria-hidden="true"></i> Inizia l'evacuazione
               </button>
@@ -385,14 +429,16 @@
                 <li><strong>Non usare mai l'ascensore</strong> durante l'evacuazione. Usa le <strong>scale</strong>.</li>
                 <li><strong>Segui le frecce verdi</strong> di emergenza: indicano la via di fuga più sicura.</li>
                 <li><strong>Non tornare indietro</strong> a prendere oggetti: prosegui fino al punto di raccolta. Se manca un compagno, dillo subito all'insegnante.</li>
-                <li><strong>Evita fuoco e fumo</strong>: se vedi fiamme o fumo, cerca una strada alternativa. <em>Negli ultimi scenari il fumo si sposta da solo.</em></li>
-                <li><strong>Cerca la via più breve</strong>: ogni scenario ha un budget di mosse. Si può finire anche oltre, ma più si va lunghi più punti si perdono.</li>
+                <li><strong>Evita fuoco e fumo</strong>: se vedi fiamme o fumo, cerca una strada alternativa. <em>In molti scenari il fumo si sposta da solo.</em></li>
+                <li><strong>Se il fumo chiude ogni strada</strong>, non attraversarlo: resta in aula con l'adulto, chiudete la porta, chiamate il 112 e fatevi vedere dalla finestra senza sporgervi.</li>
+                <li><strong>Scegli una via sicura, senza correre</strong>: il budget è un riferimento per orientarti, non è un tempo. Non passare mai da fumo o fiamme per risparmiare mosse.</li>
+                <li><strong>Aiuta senza esporti</strong>: rassicura chi è accanto a te sulla via libera, segui il piano scolastico e avvisa un adulto per chi ha bisogno di assistenza. Non tornare indietro né trasportare persone.</li>
                 <li><strong>Raggiungi il punto di raccolta</strong> e resta lì in fila con l'insegnante.</li>
               </ul>
             </div>
 
             <div class="legenda" aria-label="Legenda mappa">
-              <span class="legenda-item"><i class="bi bi-person-walking leg-player" aria-hidden="true"></i> Alunno (tu)</span>
+              <span class="legenda-item"><i class="bi bi-person-walking leg-player" aria-hidden="true"></i> Tu</span>
               <span class="legenda-item"><i class="bi bi-door-open-fill" aria-hidden="true"></i> Partenza (aula)</span>
               <span class="legenda-item"><img class="leg-picto" src="/giochi/comune/pittogrammi/iso7010/punto-raccolta.svg" alt="" aria-hidden="true"> Punto di raccolta</span>
               <span class="legenda-item"><img class="leg-picto" src="/giochi/comune/pittogrammi/arasaac/scendere-scale.png" alt="" aria-hidden="true"> Scale (sì)</span>
@@ -401,18 +447,31 @@
               <span class="legenda-item"><i class="bi bi-box-seam-fill" aria-hidden="true"></i> Ostacolo (no)</span>
               <span class="legenda-item"><i class="bi bi-cloud-haze2-fill" aria-hidden="true"></i> Fumo (no)</span>
               <span class="legenda-item"><i class="bi bi-arrow-right text-success" aria-hidden="true"></i> Freccia verde di emergenza</span>
+              <span class="legenda-item"><i class="bi bi-people-fill" aria-hidden="true"></i> Compagno da rassicurare</span>
+              <span class="legenda-item"><i class="bi bi-person-badge-fill" aria-hidden="true"></i> Persona con necessità di assistenza e adulto incaricato</span>
             </div>
             <p class="lab-attribuzione">Punto di raccolta: cartello di sicurezza ISO 7010. Ascensore e scale: pittogrammi di Sergio Palao, <a href="https://www.protezionecivilegenzano.it/attribuzioni-pittogrammi/">ARASAAC (CC BY-NC-SA 4.0)</a>.</p>
 
             <p class="text-center">
-              Affronterai <strong>12 scenari</strong> di difficoltà crescente: dall'aula al primo piano fino a una scuola di due piani con incendi che propagano fumo.
+              Affronterai <strong>18 scenari</strong> di difficoltà crescente: dall'aula al primo piano fino a una grande scuola con tre piani schematizzati, più corridoi e fumo dinamico.
               Puoi giocarli in ordine oppure partire da quello che preferisci.
               Muoviti con i pulsanti (un tocco, un passo; tieni premuto per camminare) o con le <strong>frecce della tastiera</strong>.
             </p>
 
+            <fieldset class="scelta-personaggio">
+              <legend>Scegli chi vuoi essere</legend>
+              <div class="ruoli-griglia">
+                <label class="ruolo-scelta"><input type="radio" name="personaggio" value="maestro"><span class="ruolo-icona" data-ruolo-icona="maestro" aria-hidden="true"></span> Maestro</label>
+                <label class="ruolo-scelta"><input type="radio" name="personaggio" value="maestra"><span class="ruolo-icona" data-ruolo-icona="maestra" aria-hidden="true"></span> Maestra</label>
+                <label class="ruolo-scelta"><input type="radio" name="personaggio" value="alunno" checked><span class="ruolo-icona" data-ruolo-icona="alunno" aria-hidden="true"></span> Alunno</label>
+                <label class="ruolo-scelta"><input type="radio" name="personaggio" value="alunna"><span class="ruolo-icona" data-ruolo-icona="alunna" aria-hidden="true"></span> Alunna</label>
+              </div>
+              <p id="ruolo-guida" aria-live="polite"></p>
+            </fieldset>
             <div class="scelta-scenario" role="group" aria-labelledby="scelta-titolo">
               <h2 id="scelta-titolo">Scegli da quale scenario partire</h2>
-              <div id="scelta-scenari" class="scelta-griglia"></div>
+              <div id="difficolta-scenari" class="difficolta-filtri" role="group" aria-label="Difficoltà"></div>
+              <div id="scelta-scenari"></div>
             </div>
 
             <div class="text-center">
@@ -426,14 +485,17 @@
           <!-- GAME -->
           <div id="game" class="screen hide">
             <div class="scenario-head">
-              <h2 id="scenario-titolo"></h2>
+              <h2 id="scenario-titolo" tabindex="-1"></h2>
               <p id="scenario-desc"></p>
             </div>
 
             <div class="hud">
-              <span class="hud-pill"><i class="bi bi-flag-fill" aria-hidden="true"></i> Scenario <span id="scenario-num">1</span>/<span id="scenario-tot">12</span></span>
+              <span class="hud-pill"><i class="bi bi-flag-fill" aria-hidden="true"></i> Scenario <span id="scenario-num">1</span>/<span id="scenario-tot">18</span></span>
+              <span id="ruolo-pill" class="hud-pill">Personaggio: <span id="ruolo-nome">Alunno</span></span>
+              <span id="piano-pill" class="hud-pill" hidden>Piano: <span id="piano-nome"></span></span>
+              <span id="aiuti-pill" class="hud-pill" hidden>Aiuti sicuri: <span id="aiuti-num">0</span></span>
               <span class="hud-pill mosse"><i class="bi bi-arrows-move" aria-hidden="true"></i> Mosse: <span id="mosse">0</span></span>
-              <span id="budget-pill" class="hud-pill budget" aria-live="polite"><i class="bi bi-stopwatch" aria-hidden="true"></i> Budget: <span id="budget-rest">0</span></span>
+              <span id="budget-pill" class="hud-pill budget"><i class="bi bi-signpost" aria-hidden="true"></i> Budget: <span id="budget-rest">0</span></span>
               <span class="hud-pill errori"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Errori: <span id="errori">0</span></span>
             </div>
 
@@ -442,9 +504,17 @@
             </div>
             <div class="mappa-wrap" id="mappa-lab-wrap">
               <p class="lab-minititolo">Minimappa</p>
-              <div id="mappa" class="mappa" role="grid" aria-label="Mappa evacuazione"></div>
+              <div id="mappa" class="mappa" role="group" aria-label="Mappa evacuazione"></div>
+              <p id="annuncio-passo" class="visually-hidden" aria-live="polite"></p>
             </div>
 
+            <!-- La regione resta sempre in pagina: così l'avviso è letto quando il riquadro compare. -->
+            <div id="aiuto-regione" aria-live="polite">
+              <div id="aiuto-wrap" class="aiuto-wrap" hidden>
+                <p id="aiuto-desc"></p>
+                <button type="button" class="btn btn-success" id="btn-aiuta">Aiuta senza esporti</button>
+              </div>
+            </div>
             <div id="feedback" class="alert-msg hide" aria-live="polite"></div>
 
             <div class="comandi" aria-label="Comandi di movimento">
@@ -466,9 +536,9 @@
           <div id="end" class="screen hide">
             <div class="app-result-box">
               <div class="app-result-emoji" aria-hidden="true"><i class="bi bi-trophy-fill" style="color:#b8860b"></i></div>
-              <h2>Evacuazione completata!</h2>
+              <h2 id="end-titolo" tabindex="-1">Evacuazione completata!</h2>
               <p>Hai raggiunto il punto di raccolta in sicurezza.</p>
-              <p class="mb-0">Scenari completati: <strong id="end-scenari">12</strong> su 12 &middot; Errori totali: <strong id="end-errori">0</strong></p>
+              <p class="mb-0">Scenari completati: <strong id="end-scenari">18</strong> su 18 &middot; Errori totali: <strong id="end-errori">0</strong></p>
             </div>
             <div class="text-center mt-4">
               <button type="button" id="btn-rigioca" class="btn btn-outline-primary">
@@ -489,7 +559,7 @@
   <script src="/giochi/assets/js/attestato.js"></script>
   <script src="/giochi/assets/js/audio-sintetico.js"></script>
   <script src="/giochi/assets/js/comune.js"></script>
-  <script src="index-script1.js?v=b6ca5f0862"></script>
+  <script src="index-script1.js?v=5b1e038e00"></script>
   <script type="module" src="vista3d.js"></script>
   <script src="/giochi/assets/js/attestato-inclusivo.js"></script>
 
