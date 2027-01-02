@@ -2,6 +2,7 @@
 // Chi la usa (main.js, i test) chiama passo(dt, comandi) e ascolta gli eventi con su('nome', fn).
 // Eventi: urto, frenata_brusca, fuori_strada, semaforo_rosso, soccorso_ok, mancata_precedenza_soccorso, mancata_precedenza_pedone,
 //   sirena_non_dovuta, strada_non_idonea, dosso, obiettivo, radio, radio_risposta, ripristino, spiegazione, avviso, fine.
+// Solo nelle modalità con regole.guida (guida.js): dispositivo_negato, dispositivi_spenti, rosso (con l'esito), ricalcolo.
 // Coordinate: x est, z sud, y alto; direzione di marcia (sin psi, cos psi).
 // Codice della strada (parere dell'avvocato, 17/12/2026): sirena e lampeggiante sono due interruttori; la modalità emergenza
 // (deroga a semafori e precedenze) vale solo con entrambi accesi E con missione che la consente (urgenteConsentito);
@@ -12,6 +13,7 @@ import { creaVeicolo, passoVeicolo, creaComfort, aggiornaComfort } from './fisic
 import { Traffico } from './traffico.js';
 import { scegliMeteo, superficieEffettiva } from './scenario.js';
 import { creaRegistro, annota, calcola, salvaRecord } from './punteggio.js';
+import { percorsoGuida, controVerso, esitoRosso } from './guida.js';
 
 /** Dati del mezzo: i valori predefiniti (stime) con sopra quelli del mezzo scelto. */
 export function risolviMezzo(dMezzi, id) {
@@ -44,7 +46,7 @@ export class Simulazione {
     this.urgenteConsentito = !!this.miss.urgenteConsentito;
 
     for (const e of this.M.grafo.archi) e.chiuso = false;
-    for (const s of this.M.segnali) s.prec = 0;
+    for (const s of this.M.segnali) { s.prec = 0; s.visto = 0; }
     for (const d of this.M.dossi) d.prec = 0;
 
     const sc = scegliMeteo(dati.meteo, this.seme, this.miss.meteo && this.miss.meteo.scelta !== 'seme' ? this.miss.meteo : null);
@@ -68,6 +70,8 @@ export class Simulazione {
       if (this.emergenza()) { if (Math.abs(this.v.vel) > this.R.emergenza.vel_incrocio_ms) this._evento('emergenza_senza_rallentare', {}, true); }
       else annota(this.reg, 'semaforo_rosso', this.R, this.tempoUtile);
     });
+    // con regole.guida ogni passaggio sul rosso ha il suo esito: solo «rosso_consentito» non è un errore (i semafori di cantiere non hanno deroga)
+    this.su('linea_rosso', (e) => { const esito = esitoRosso(this, e.segnale); if (esito !== 'rosso_consentito') annota(this.reg, esito, this.R, this.tempoUtile); this.emetti('rosso', { esito, x: e.x, z: e.z }); });
     this.su('mancata_precedenza_soccorso', () => annota(this.reg, 'mancata_precedenza_soccorso', this.R, this.tempoUtile));
     this.su('mancata_precedenza_pedone', () => annota(this.reg, 'mancata_precedenza_pedone', this.R, this.tempoUtile));
 
@@ -116,14 +120,19 @@ export class Simulazione {
   // ---- navigatore
   _navCalcola() {
     const M = this.M, G = M.grafo, v = this.v, o = this.obiettivi[this.iObj];
+    this.nav.rev = (this.nav.rev || 0) + 1; this.nav.tratto = 0; this.nav.fatto = 0;
     if (!o) { this.nav.punti = []; this.nav.dist = 0; return; }
+    if (this.R.guida) {
+      const pg = percorsoGuida(this, (e) => this._ammesso(e));
+      if (pg) { Object.assign(this.nav, { idonea: true, punti: pg.punti, nodi: pg.nodi, lunghezza: pg.lunghezza, dist: pg.lunghezza, fuori: 0 }); return; }
+    }
     const s = M.stradaVicina(v.x, v.z, 60) || { e: G.archi[0], t: 0, x: v.x, z: v.z };
     const A = G.nodi[s.e.a], B = G.nodi[s.e.b];
     const parte = [{ nodo: s.e.a, costo: dist(s.x, s.z, A.x, A.z) }, { nodo: s.e.b, costo: dist(s.x, s.z, B.x, B.z) }];
     let pc = G.percorso(parte, o.punto.nodo, { ammesso: (e) => this._ammesso(e) });
     this.nav.idonea = !!pc;
     if (!pc) pc = G.percorso(parte, o.punto.nodo, {});
-    this.nav.punti = pc ? pc.punti : []; this.nav.lunghezza = pc ? pc.lunghezza : 0; this.nav.fuori = 0;
+    this.nav.punti = pc ? pc.punti : []; this.nav.nodi = pc ? pc.nodi : []; this.nav.lunghezza = pc ? pc.lunghezza : 0; this.nav.fuori = 0;
     this.nav.dist = pc ? pc.lunghezza : dist(v.x, v.z, o.punto.x, o.punto.z);
   }
 
@@ -135,14 +144,27 @@ export class Simulazione {
     N.ricalcola = 0;
     let best = Infinity, bi = 0, bt = 0;
     const P = N.punti;
+    // con regole.guida si cerca prima nel tratto che viene adesso: dove il percorso si incrocia o torna su sé stesso non si salta avanti
+    let davanti = this.R.guida ? 0 : Infinity, vicino = null;
     for (let i = 0; i + 1 < P.length; i++) {
       const ax = P[i][0], az = P[i][1], bx = P[i + 1][0], bz = P[i + 1][1];
       const l2 = (bx - ax) ** 2 + (bz - az) ** 2 || 1;
       const t = clamp(((v.x - ax) * (bx - ax) + (v.z - az) * (bz - az)) / l2, 0, 1);
       const d = Math.hypot(v.x - (ax + (bx - ax) * t), v.z - (az + (bz - az) * t));
       if (d < best) { best = d; bi = i; bt = t; }
+      if (i >= N.tratto && davanti < 50) { if (d < 12 && (!vicino || d < vicino.d)) vicino = { d, i, t }; davanti += Math.sqrt(l2) * (i === N.tratto ? 1 - t : 1); }
     }
+    if (vicino) { best = vicino.d; bi = vicino.i; bt = vicino.t; }
     N.fuori = best > this.R.navigatore.ricalcolo_dist_m ? N.fuori + 0.25 : 0;
+    N.tratto = bi; N.fatto = P.length > 1 ? bt * Math.hypot(P[bi + 1][0] - P[bi][0], P[bi + 1][1] - P[bi][1]) : 0;
+    if (this.R.guida) { // chi torna indietro lungo il percorso riceve un percorso nuovo, se ce n'è uno migliore
+      N.contro = Math.abs(v.vel) > 2 && v.vel > 0 && controVerso(this) ? (N.contro || 0) + 0.25 : 0;
+      if (N.fuori >= this.R.navigatore.ricalcolo_attesa_s || N.contro >= 3) {
+        const prima = N.nodi.slice(-Math.max(1, N.nodi.length - bi - 1)).join(); N.contro = 0; this._navCalcola();
+        if (N.nodi.slice(1).join() !== prima) this.emetti('ricalcolo', {});
+        return;
+      }
+    }
     if (N.fuori >= this.R.navigatore.ricalcolo_attesa_s || !P.length) { this._navCalcola(); return; }
     let resto = this.R.navigatore.freccia_avanti_m, mx = o.punto.x, mz = o.punto.z, rimasto = 0;
     // la distanza in avanti si misura dalla proiezione del mezzo sul percorso, non dal nodo d'inizio del tratto
@@ -188,6 +210,8 @@ export class Simulazione {
   _interruttore(campo) {
     const v = this.v;
     if (!v.mezzo.luci_blu) return false;
+    // con regole.guida i due comandi si vedono sempre: senza urgenza non si accendono e il gioco dice perché (nessun errore)
+    if (this.R.guida && !this.urgenteConsentito) { this.emetti('dispositivo_negato', { campo }); return false; }
     if (!this.regoleModalita.sirena && !this.urgenteConsentito) return false;
     v[campo] = !v[campo];
     if (v[campo] && !this.urgenteConsentito) this._evento('sirena_non_dovuta', { codice: 'A4' }, true);
@@ -195,6 +219,12 @@ export class Simulazione {
   }
   alternaSirena() { return this._interruttore('sirena'); }
   alternaLampeggiante() { return this._interruttore('lampeggiante'); }
+  /** Urgenza finita (cambio di priorità, tappa senza urgenza): i dispositivi si spengono da soli e, se erano accesi, si avvisa. */
+  spegniDispositivi() {
+    const v = this.v, sirena = v.sirena, lampeggiante = v.lampeggiante;
+    v.sirena = false; v.lampeggiante = false;
+    if (sirena || lampeggiante) this.emetti('dispositivi_spenti', { sirena, lampeggiante });
+  }
 
   azione() {
     const o = this.obiettivi[this.iObj];

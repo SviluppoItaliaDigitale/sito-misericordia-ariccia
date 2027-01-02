@@ -11,7 +11,7 @@ export function creaComandi(dCom, memoria, elArea, azioni) {
   const azioneDelTasto = (code) => { for (const k of Object.keys(dCom.azioni)) if (tastiDi(k).indexOf(code) >= 0) return k; return null; };
   const giu = (az) => { const t = tastiDi(az); for (const c of t) if (stato.tasti[c]) return true; return false; };
 
-  const aScatto = { sirena: 1, radio: 1, azione: 1, mappa: 1, pausa: 1, camera: 1, lampeggiante: 1 };
+  const aScatto = { sirena: 1, radio: 1, azione: 1, mappa: 1, pausa: 1, camera: 1, lampeggiante: 1, zoom_piu: 1, zoom_meno: 1, suggerimenti: 1 }; // gli ultimi tre solo se comandi.json della modalità li definisce
   let inRimappa = null;
   window.addEventListener('keydown', (e) => {
     if (inRimappa) { e.preventDefault(); mappa[inRimappa.az] = [e.code]; memoria.scrivi('tasti', mappa); const f = inRimappa.fine; inRimappa = null; f(e.code); return; }
@@ -19,7 +19,7 @@ export function creaComandi(dCom, memoria, elArea, azioni) {
     const az = azioneDelTasto(e.code);
     if (!az) return;
     // con un pannello aperto (dialogo, pausa, fine) i tasti di gioco non agiscono: resta solo la pausa
-    if (azioni.pannelloAperto && azioni.pannelloAperto() && az !== 'pausa') return;
+    if (azioni.pannelloAperto && azioni.pannelloAperto() && az !== 'pausa' && !(azioni.anchePannello && azioni.anchePannello(az))) return;
     // Spazio e Invio su un pulsante devono premere il pulsante, non frenare (WCAG 2.1.1)
     if (e.target && e.target.closest && e.target.closest('button, a, [role="button"]') && (e.code === 'Space' || e.code === 'Enter' || e.code === 'NumpadEnter')) return;
     if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].indexOf(e.code) >= 0) e.preventDefault();
@@ -63,7 +63,7 @@ export function creaComandi(dCom, memoria, elArea, azioni) {
     const ax = gp.axes[G.sterzo_asse] || 0;
     const btn = (i) => (gp.buttons[i] ? gp.buttons[i].value || (gp.buttons[i].pressed ? 1 : 0) : 0);
     const pressed = {};
-    for (const k of ['sirena', 'azione', 'radio', 'pausa', 'mappa']) pressed[k] = btn(G[k]) > 0.5;
+    for (const k of ['sirena', 'azione', 'radio', 'pausa', 'mappa', 'lampeggiante', 'camera', 'zoom_piu', 'zoom_meno']) if (G[k] !== undefined) pressed[k] = btn(G[k]) > 0.5;
     return { sterzo: Math.abs(ax) < zm ? 0 : ax, acc: btn(G.acceleratore), freno: Math.max(btn(G.freno), btn(G.freno_alt) > 0.5 ? 1 : 0), pressed };
   }
   const gpPrec = {};
@@ -89,7 +89,8 @@ export function creaComandi(dCom, memoria, elArea, azioni) {
       const g = leggiGamepad();
       if (g) {
         sterzo += g.sterzo; acc += g.acc; freno = Math.max(freno, g.freno);
-        for (const k of Object.keys(g.pressed)) { if (g.pressed[k] && !gpPrec[k] && azioni[k]) azioni[k](); gpPrec[k] = g.pressed[k]; }
+        const fermo = azioni.anchePannello && azioni.pannelloAperto(); // con regole.guida un pannello aperto ferma anche i pulsanti del gamepad
+        for (const k of Object.keys(g.pressed)) { if (g.pressed[k] && !gpPrec[k] && azioni[k] && !(fermo && k !== 'pausa' && !azioni.anchePannello(k))) azioni[k](); gpPrec[k] = g.pressed[k]; }
       }
       return { acc: clamp(acc, -1, 1), freno: clamp(freno, 0, 1), sterzo: clamp(sterzo, -1, 1) };
     }

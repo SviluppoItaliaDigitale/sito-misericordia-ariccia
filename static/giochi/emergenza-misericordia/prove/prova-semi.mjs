@@ -48,7 +48,7 @@ console.log('semi', N, 'KO', ko, 'firme distinte', distinte, '(' + (100 * distin
 if (distinte < N * 0.97) falli('varietà troppo bassa: ' + distinte + ' firme distinte su ' + N);
 for (const c of Object.keys(CODICI)) if (!codici[c]) falli('codice mai uscito: ' + c);
 // testi: ogni errore che il gioco può dare ha la sua spiegazione completa
-for (const k of ['sirena_non_dovuta', 'scena_non_sicura', 'guanti_omessi', 'mezzo_non_ripristinato', 'radio_non_ascoltata', 'ossigeno_ignorato', 'dae_ignorato', 'carburante_ignorato', 'ritenuta_mancante', 'persona_non_avvisata', 'consegna_corridoio']) {
+for (const k of ['sirena_non_dovuta', 'scena_non_sicura', 'guanti_omessi', 'mezzo_non_ripristinato', 'radio_non_ascoltata', 'ossigeno_ignorato', 'dae_ignorato', 'carburante_ignorato', 'ritenuta_mancante', 'persona_non_avvisata', 'consegna_corridoio', 'rosso_senza_urgenza', 'rosso_senza_dispositivi', 'rosso_veloce', 'rosso_occupato', 'rosso_cantiere']) {
   const e = dati.testi.errori[k]; if (!e) { falli('manca il testo dell’errore ' + k); continue; }
   for (const c of ['esito', 'momento', 'diverso', 'perche', 'fonte', 'ricorda']) if (!e[c]) falli('errore ' + k + ': manca ' + c);
   if (!(k in dati.regole.punteggio.pulizia) && !(k in J(B, 'regole').punteggio.pulizia)) falli('errore ' + k + ' senza penalità');
@@ -130,13 +130,16 @@ if (GIOCATE) {
   for (const e of ['consegna_corridoio', 'scena_non_sicura', 'guanti_omessi', 'carburante_ignorato']) if (rr.errlista.indexOf(e) < 0 && !(e === 'carburante_ignorato' && generaEmergenza(dati, 777).scheda.controlli.carburante === 'ok')) { if (rr.causa === 'dae' || rr.causa === 'carburante' || rr.causa === 'ritenuta') break; falli('errore non registrato: ' + e); }
   if (rr.medaglia && rr.medaglia !== 'nessuna') falli('medaglia data sotto le soglie: ' + rr.medaglia);
 }
-// sirena accesa senza urgenza (modalità Libera, prima missione bianca o verde): errore spiegato; con giallo o rosso nessun errore
+// sirena e lampeggianti: senza urgenza (bianco, verde) non si accendono, il gioco dice perché e non segna errori; con giallo o rosso si accendono
 {
   let sv = null, sg = null; for (let i = 0; i < 300 && (sv === null || sg === null); i++) { const sx = (i * 104729 + 3) >>> 0, mm = generaEmergenza(dati, sx); if (mm.urgenteConsentito) { if (sg === null) sg = sx; } else if (sv === null) sv = sx; }
-  for (const [sx, attesoErr] of [[sv, true], [sg, false]]) {
-    dati.missione = generaEmergenza(dati, sx); const s = new Simulazione(dati, { seme: sx, modalita: 'libera', cinture: true }); dopoCreazione(s, { controlli: { carburante: 'segnala', dae: 'segnala', ossigeno: 'segnala', barella: 'va' } }); s.avvia();
-    s.alternaSirena(); const ha = s.reg.lista.some((e) => e.tipo === 'sirena_non_dovuta');
-    if (ha !== attesoErr) falli('sirena con urgenza ' + !attesoErr + ': errore ' + (ha ? 'segnato' : 'mancante'));
+  for (const [sx, urgente] of [[sv, false], [sg, true]]) for (const modalita of ['libera', 'con-aiuto']) {
+    dati.missione = generaEmergenza(dati, sx); const s = new Simulazione(dati, { seme: sx, modalita, cinture: true }); dopoCreazione(s, { controlli: { carburante: 'segnala', dae: 'segnala', ossigeno: 'segnala', barella: 'va' } }); s.avvia();
+    let negati = 0; s.su('dispositivo_negato', () => negati++);
+    s.alternaSirena(); s.alternaLampeggiante();
+    if (!!s.v.sirena !== urgente || !!s.v.lampeggiante !== urgente) falli('dispositivi con urgenza ' + urgente + ' (' + modalita + '): sirena ' + s.v.sirena + ', lampeggianti ' + s.v.lampeggiante);
+    if (negati !== (urgente ? 0 : 2)) falli('rifiuti segnalati con urgenza ' + urgente + ': ' + negati);
+    if (s.reg.lista.some((e) => e.tipo === 'sirena_non_dovuta')) falli('sirena con urgenza ' + urgente + ': errore segnato');
   }
 }
 console.log(ko ? 'ESITO: ' + ko + ' problemi' : 'ESITO: tutto a posto');

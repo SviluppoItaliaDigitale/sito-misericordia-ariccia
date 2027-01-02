@@ -6,13 +6,14 @@ import * as THREE from '../vendor/three.module.min.js';
 import { creaVeicolo3d } from './veicolo3d.js';
 import { creaPersona, animaPersona } from './persone3d.js';
 import { clamp, lerp } from './util.js';
+import { cameraLibera } from './guida.js';
 
 const col = (c) => new THREE.Color(c);
 const srgb = (r, g, b) => new THREE.Color().setRGB(r, g, b, THREE.SRGBColorSpace);
 
 export function creaRender3d(canvas, sim, opz) {
-  const M = sim.mondo, R = sim.R, CAM = R.camera;
-  const rend = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+  const M = sim.mondo, R = sim.R, CAM = R.camera, GUIDA = R.guida || null; // GUIDA: visuali, percorso blu e destinazione evidenti (solo dove regole.guida c'è)
+  const rend = new THREE.WebGLRenderer({ canvas, antialias: !!GUIDA, powerPreference: 'high-performance' });
   rend.shadowMap.enabled = false;
   const scena = new THREE.Scene();
   const cam = new THREE.PerspectiveCamera(opz.fov || CAM.fov, 1, 0.3, 900);
@@ -136,6 +137,30 @@ export function creaRender3d(canvas, sim, opz) {
   }
   const marc = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 40, 16, 1, true), new THREE.MeshBasicMaterial({ color: '#f5d90a', transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false })); scena.add(marc);
 
+  // percorso blu sulla strada e destinazione gialla (anello a terra e freccia che indica il punto)
+  let nastro = null, nastroRev = -1, inizi = [], anello = null, punta = null;
+  const MPERCORSO = new THREE.MeshBasicMaterial({ color: '#2f8fff', transparent: true, opacity: 0.85, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6, side: THREE.DoubleSide });
+  function disegnaPercorso() {
+    const N = sim.nav;
+    if (N.rev !== nastroRev) {
+      nastroRev = N.rev; if (nastro) { scena.remove(nastro); nastro.geometry.dispose(); nastro = null; }
+      const P = N.punti, pos = [], idx = []; inizi = [];
+      for (let i = 0; i + 1 < P.length; i++) {
+        const lx = P[i + 1][0] - P[i][0], lz = P[i + 1][1] - P[i][1], len = Math.hypot(lx, lz); inizi.push(idx.length);
+        if (len < 0.05) continue;
+        const n = Math.max(1, Math.ceil(len / 6)), nx = -lz / len * 0.65, nz = lx / len * 0.65, base = pos.length / 3;
+        for (let s = 0; s <= n; s++) { const x = P[i][0] + lx * s / n, z = P[i][1] + lz * s / n, y = M.altezza(x, z) + 0.24; pos.push(x + nx, y, z + nz, x - nx, y, z - nz); if (s) { const a = base + (s - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
+      }
+      if (idx.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); nastro = new THREE.Mesh(g, MPERCORSO); nastro.frustumCulled = false; nastro.renderOrder = 1; scena.add(nastro); }
+    }
+    if (nastro) { const da = inizi[Math.min(N.tratto || 0, inizi.length - 1)] || 0; nastro.geometry.setDrawRange(da, Infinity); }
+  }
+  if (GUIDA) {
+    marc.material.opacity = 0.5;
+    anello = new THREE.Mesh(new THREE.RingGeometry(0.955, 1, 64), new THREE.MeshBasicMaterial({ color: '#FCEB0C', transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -7, polygonOffsetUnits: -7 })); anello.rotation.x = -Math.PI / 2; anello.renderOrder = 2; scena.add(anello);
+    punta = new THREE.Mesh(new THREE.ConeGeometry(1.8, 4, 12), new THREE.MeshBasicMaterial({ color: '#FCEB0C' })); punta.rotation.x = Math.PI; scena.add(punta);
+  }
+
   // ---- mezzo del giocatore, traffico, pedoni
   const mio = creaVeicolo3d(sim.mezzo, sim.mezzo.sagoma, null); scena.add(mio.gruppo);
   const agenti = new Map(), pedoni = new Map();
@@ -158,7 +183,9 @@ export function creaRender3d(canvas, sim, opz) {
     prec = new THREE.Points(g, new THREE.PointsMaterial({ color: meteo.neve ? '#ffffff' : '#bcd0e0', size: meteo.neve ? 0.18 : 0.1, transparent: true, opacity: 0.8, depthWrite: false })); prec.frustumCulled = false; scena.add(prec);
   }
 
-  let vista = 'dietro', cx = 0, cy = 0, cz = 0, cpsi = null, ridotto = !!opz.ridotto, w = 1, h = 1;
+  const VISTE = GUIDA ? GUIDA.viste : null;
+  const posa = { p: new THREE.Vector3(), g: new THREE.Vector3(), daP: new THREE.Vector3(), daG: new THREE.Vector3(), t: 1, libera: 1 };
+  let vista = VISTE ? (VISTE.indexOf(opz.vista) >= 0 ? opz.vista : VISTE[0]) : 'dietro', cx = 0, cy = 0, cz = 0, cpsi = null, ridotto = !!opz.ridotto, w = 1, h = 1;
   const q = { };
   function qualita(L) {
     q.L = L;
@@ -185,6 +212,8 @@ export function creaRender3d(canvas, sim, opz) {
     mio.ruote.forEach((r) => { r.rotation.x = v.ruota; });
     const lampeggia = (v.lampeggiante || v.sirena) && Math.floor(t * 6) % 2 === 0;
     mio.luciBlu.forEach((l, i) => { l.visible = !!(v.lampeggiante || v.sirena) && (i % 2 ? lampeggia : !lampeggia); });
+    // con GUIDA la luce blu dipende solo dai lampeggianti (la sirena è un suono); lampi lenti, fissa con il movimento ridotto
+    if (GUIDA) mio.luciBlu.forEach((l, i) => { l.visible = !!v.lampeggiante && (ridotto || Math.floor(t * 4) % 2 === i % 2); });
     faroG.position.set(v.x, v.y + 1.2, v.z); faroG.target.position.set(v.x + Math.sin(v.psi) * 20, v.y, v.z + Math.cos(v.psi) * 20);
     sole.position.set(v.x + luce.sole[0] * 200, luce.sole[1] * 200, v.z + luce.sole[2] * 200); sole.target.position.set(v.x, 0, v.z);
     // traffico
@@ -209,6 +238,10 @@ export function creaRender3d(canvas, sim, opz) {
     for (const [s, lam] of lampade) { const st = sim.traffico.statoSegnale(s); lam.material.color.set(st === 'verde' ? '#00aa44' : st === 'giallo' ? '#e8b800' : '#d03030'); }
     const ob = sim.obiettivi[sim.iObj];
     marc.visible = !!ob; if (ob) marc.position.set(ob.punto.x, M.altezza(ob.punto.x, ob.punto.z) + 20, ob.punto.z);
+    if (GUIDA) {
+      disegnaPercorso(); anello.visible = punta.visible = !!ob;
+      if (ob) { anello.scale.setScalar(ob.raggio); anello.position.set(ob.punto.x, marc.position.y - 19.6, ob.punto.z); punta.position.set(ob.punto.x, marc.position.y - 11 + (ridotto ? 0 : Math.sin(t * 2) * 0.6), ob.punto.z); }
+    }
     // precipitazioni attorno alla camera
     if (prec) {
       const p = prec.geometry.attributes.position, vcad = meteo.neve ? 2 : 18;
@@ -221,7 +254,8 @@ export function creaRender3d(canvas, sim, opz) {
     const k = 1 - Math.exp(-dt * (ridotto ? CAM.smorzamento_ridotto : CAM.smorzamento));
     let da = v.psi - cpsi; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI; cpsi += da * k;
     cx = lerp(cx, v.x, Math.min(1, k * 2)); cy = lerp(cy, v.y, k); cz = lerp(cz, v.z, Math.min(1, k * 2));
-    if (vista === 'alto') { cam.position.set(v.x, v.y + CAM.alto_altezza, v.z + 0.01); cam.lookAt(v.x, v.y, v.z); }
+    if (VISTE) inquadra(dt, v);
+    else if (vista === 'alto') { cam.position.set(v.x, v.y + CAM.alto_altezza, v.z + 0.01); cam.lookAt(v.x, v.y, v.z); }
     else {
       const sx = Math.sin(cpsi), sz = Math.cos(cpsi), tr = ridotto ? 0 : v.scossone * CAM.scossone * (Math.random() - 0.5);
       cam.position.set(cx - sx * d, cy + al + tr, cz - sz * d); cam.lookAt(cx + sx * CAM.guarda_avanti, cy + 1.5, cz + sz * CAM.guarda_avanti);
@@ -229,11 +263,38 @@ export function creaRender3d(canvas, sim, opz) {
     rend.render(scena, cam);
   }
 
+  /** Visuali con GUIDA: il passaggio da una all'altra è graduale (immediato con il movimento ridotto). */
+  function inquadra(dt, v) {
+    const C = GUIDA.camere[vista], sx = Math.sin(cpsi), sz = Math.cos(cpsi), fx = Math.sin(v.psi), fz = Math.cos(v.psi);
+    mio.gruppo.visible = vista !== 'cofano';
+    if (vista === 'cofano') {
+      const a = sim.mezzo.lunghezza * C.avanti;
+      posa.p.set(v.x + fx * a, v.y + C.altezza, v.z + fz * a); posa.g.set(v.x + fx * (a + 20), v.y + C.altezza - 1.2 + Math.sin(-v.pitch) * 20, v.z + fz * (a + 20));
+    } else {
+      // schermo in verticale: la scena è stretta, la camera si allontana perché il mezzo non riempia la strada
+      const largo = vista === 'obliqua' ? 1 : Math.min(1.7, Math.max(1, 1.15 / cam.aspect)), D = C.distanza * largo, H = C.altezza * largo;
+      const k = cameraLibera(M, cx, cz, cx - sx * D, cz - sz * D, cy + H);
+      posa.libera += (k - posa.libera) * Math.min(1, dt * (k < posa.libera ? 8 : 2));
+      const d = D * posa.libera, tr = ridotto ? 0 : v.scossone * CAM.scossone * (Math.random() - 0.5);
+      posa.p.set(cx - sx * d, Math.max(cy + H, M.altezza(cx - sx * d, cz - sz * d) + 1.2) + tr, cz - sz * d); posa.g.set(cx + sx * C.guarda, cy + 1.5, cz + sz * C.guarda);
+    }
+    if (posa.t < 1) {
+      posa.t = Math.min(1, posa.t + dt / 0.45); const u = posa.t * posa.t * (3 - 2 * posa.t);
+      cam.position.lerpVectors(posa.daP, posa.p, u); cam.lookAt(posa.daG.lerp(posa.g, u));
+    } else { cam.position.copy(posa.p); cam.lookAt(posa.g); }
+  }
+  function scegliVista(id) {
+    if (!VISTE || VISTE.indexOf(id) < 0 || id === vista) return vista;
+    if (!ridotto && cpsi !== null) { posa.daP.copy(cam.position); posa.daG.copy(cam.position).add(cam.getWorldDirection(new THREE.Vector3()).multiplyScalar(15)); posa.t = 0; }
+    vista = id; return vista;
+  }
+
   ridimensiona(); qualita(sim.qualita);
   return {
     disegna, qualita, ridimensiona, tipo: '3d',
     imposta(o) { if (o.fov) { cam.fov = o.fov; cam.updateProjectionMatrix(); } if (o.ridotto !== undefined) ridotto = o.ridotto; },
-    cambiaVista() { vista = vista === 'dietro' ? 'alto' : 'dietro'; return vista; },
+    get vista() { return vista; },
+    cambiaVista() { if (VISTE) return scegliVista(VISTE[(VISTE.indexOf(vista) + 1) % VISTE.length]); vista = vista === 'dietro' ? 'alto' : 'dietro'; return vista; },
     info() { return rend.info.render; },
     distruggi() { rend.dispose(); }
   };

@@ -17,6 +17,7 @@ percorsi relativi, Three.js r160 locale in `vendor/` (MIT, `vendor/README.md`). 
 - `js/scenario.js` meteo e ora (solo combinazioni valide di `meteo.json`), firma del caso e memoria degli ultimi 5 giochi. `js/punteggio.js` barra neutra, medaglie, record locale.
 - `js/sim.js` simulazione completa senza disegno (missione, navigatore, collisioni, regole, fine). `js/main.js` ciclo di gioco.
 - `js/render3d.js`, `js/veicolo3d.js` disegno 3D; `js/render2d.js` vista 2D, minimappa e mappa grande. `js/qualita.js` WebGL e qualità automatica.
+- `js/guida.js` calcoli dell'aiuto alla guida (percorso dal punto attuale, svolte, semaforo davanti, incrocio libero, «che cosa fare adesso»): si usa solo con la sezione `guida`.
 - `js/comandi.js` tastiera rimappabile, mouse, gamepad, touch. `js/audio.js` suoni sintetizzati e catena radio. `js/ui.js` interfaccia in DOM.
 - `strumenti/genera-mondo.py` genera `dati/mondo.json` da `dati/sorgente/*` (dati OpenStreetMap, licenza ODbL, verificati il 17/12/2026).
 
@@ -36,6 +37,15 @@ percorsi relativi, Three.js r160 locale in `vendor/` (MIT, `vendor/README.md`). 
 2. `urgenteConsentito` per missione; se false, accendere sirena o lampeggiante registra l'errore A4. Si abilita con l'azione `abilita_urgente` (per la PC dopo l'evento della sala radio).
 3. Traffico: con l'emergenza attiva le auto davanti accostano, il 10% sbaglia (`traffico.soccorso.probabilita_errore`); chi sta dietro non segue da presso.
 4. Limiti ordinari, nessun bonus per superarli. 5. Controllo cinture prima della partenza (il mezzo resta fermo finché non è confermato); nessun importo di sanzioni. 6. Nessuna meccanica di regolazione del traffico.
+
+## Aiuto alla guida (dal 02/01/2027): sezione `guida` in `regole.json`
+Si accende solo se la modalità mette la sezione `guida` nel proprio `regole.json`; nel `regole.json` comune non c'è e senza di essa il motore si comporta come prima. La usa «Emergenza simulata» della Misericordia.
+- **Visuali:** `viste` e `camere` (da dietro vicina e lontana, dal cofano, dall'alto), passaggio graduale o immediato con il movimento ridotto; in 2D direzione di marcia o nord in alto e `zoom2d`. Le scelte si ricordano sul dispositivo (chiave `guida`).
+- **Dispositivi:** sirena (suono) e lampeggianti (luce) separati e sempre visibili; senza `urgenteConsentito` non si accendono (`dispositivo_negato`, nessun errore); `sim.spegniDispositivi()` li spegne e avvisa (`dispositivi_spenti`).
+- **Semaforo rosso:** evento `rosso` con l'esito `rosso_consentito`, `rosso_veloce`, `rosso_occupato`, `rosso_senza_dispositivi`, `rosso_senza_urgenza`, `rosso_cantiere`; tutti tranne il primo sono errori con lo stesso nome (penalità in `punteggio.pulizia`, testo in `errori`). Vale a qualunque velocità e solo per il semaforo del braccio da cui si arriva. Chi arriva di traverso lascia libero l'incrocio al mezzo in emergenza, tranne i distratti.
+- **Navigatore:** distanza lungo il percorso, prossima svolta, nastro blu sulla strada, destinazione gialla, mappa grande che inquadra il percorso (`zoom_mappa`, gioco fermo), ricalcolo (`ricalcolo`).
+- **Testi:** sezione `guida` di `testi.json`; la frase di «Adesso» ha una chiave per ogni stato restituito da `adesso()`.
+- **Agganci della modalità** in `avvia(radice, cfg)`: `tappa(sim)` dà titolo e luogo, `perche_spenti(sim)` il motivo del rifiuto. Azioni in più da dichiarare in `comandi.json`: `zoom_piu`, `zoom_meno`, `suggerimenti`, e nel gamepad `lampeggiante`, `camera`, `zoom_piu`, `zoom_meno`.
 
 ## Da fare
 Contenuti veri (mappe e missioni dei due siti, mezzi reali, testi, fonti dei finali), voci registrate al posto della voce a sillabe, taratura all'ascolto dei suoni, revisione del mondo da parte del geografo-cartografo, prova su telefoni veri.

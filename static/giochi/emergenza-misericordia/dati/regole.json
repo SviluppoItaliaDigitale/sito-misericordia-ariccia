@@ -32,7 +32,12 @@
    "mezzo_non_ripristinato": 6,
    "radio_non_ascoltata": 6,
    "ossigeno_ignorato": 8,
-   "sirena_non_dovuta": 4
+   "sirena_non_dovuta": 4,
+   "rosso_senza_urgenza": 12,
+   "rosso_senza_dispositivi": 12,
+   "rosso_veloce": 12,
+   "rosso_occupato": 12,
+   "rosso_cantiere": 12
   },
   "medaglie": {
    "oro_pulizia_min": 95,
@@ -48,5 +53,77 @@
   "comfort": true,
   "pedone": true,
   "urti_forti_max": 3
+ },
+ "qualita": {
+  "_nota": "Immagine nitida su monitor, LIM e telefono: la qualità automatica scende da sola se il dispositivo fatica.",
+  "livelli": {
+   "bassa": {
+    "pixel_max": 1
+   },
+   "media": {
+    "pixel_max": 1.75
+   },
+   "alta": {
+    "pixel_max": 2.5
+   }
+  }
+ },
+ "navigatore": {
+  "ricalcolo_dist_m": 18,
+  "ricalcolo_attesa_s": 1
+ },
+ "guida": {
+  "_nota": "Accende nel motore le visuali, il navigatore passo per passo, i dispositivi sempre visibili e la regola del semaforo rosso. Senza questa sezione il motore si comporta come prima. Distanze, tempi e velocità sono regole di gioco dichiarate, non limiti di legge.",
+  "viste": [
+   "vicina",
+   "lontana",
+   "cofano",
+   "obliqua"
+  ],
+  "camere": {
+   "vicina": {
+    "distanza": 9,
+    "altezza": 4.4,
+    "guarda": 8
+   },
+   "lontana": {
+    "distanza": 17,
+    "altezza": 8.5,
+    "guarda": 10
+   },
+   "cofano": {
+    "avanti": 0.42,
+    "altezza": 1.75
+   },
+   "obliqua": {
+    "distanza": 22,
+    "altezza": 30,
+    "guarda": 6
+   }
+  },
+  "zoom2d": [
+   1.2,
+   2,
+   3,
+   4.5,
+   6.5
+  ],
+  "zoom2d_iniziale": 2,
+  "zoom_mappa": [
+   0,
+   1,
+   2,
+   4
+  ],
+  "scala_mini": 0.55,
+  "inversione_m": 60,
+  "svolta_avviso_m": 45,
+  "arrivo_avviso_m": 60,
+  "arrivo_vel_ms": 7,
+  "semaforo_avviso_m": 40,
+  "pedoni_avviso_m": 30,
+  "incrocio_raggio_m": 9,
+  "incrocio_arrivo_s": 1.6,
+  "incrocio_cede_m": 32
  }
 }

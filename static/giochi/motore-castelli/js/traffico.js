@@ -4,6 +4,7 @@
 // Densità e scelte nascono dal seme della partita; i numeri stanno in regole.json (sezione traffico).
 
 import { creaRng, clamp, diffAng, dist } from './util.js';
+import { aggiornaBracci, segnaleMio } from './guida.js';
 
 let PROSSIMO_ID = 1;
 
@@ -192,6 +193,12 @@ export class Traffico {
     const soccorsi = this.agenti.filter((a) => a.sirena);
     // il mezzo del giocatore con sirena e lampeggiante accesi (e consentiti): le auto davanti accostano, qualcuna sbaglia
     const vv = this.sim.v, vir = this.sim.emergenza() ? [{ x: vv.x, z: vv.z, dx: Math.sin(vv.psi), dz: Math.cos(vv.psi), sirena: true, giocatore: true }] : [];
+    // con regole.guida anche chi arriva di traverso lascia libero l'incrocio a cui il giocatore si avvicina in emergenza (art. 177, comma 3)
+    this.incrocioDaLiberare = null;
+    if (sim.R.guida && vir.length) for (const c of this.M.controllori) {
+      const n = G.nodi[c.nodo], rx = n.x - vv.x, rz = n.z - vv.z, d = Math.hypot(rx, rz);
+      if (d < 8 || (d < sim.R.guida.incrocio_cede_m && (rx * vir[0].dx + rz * vir[0].dz) / d > 0.7)) this.incrocioDaLiberare = c;
+    }
     for (const ag of this.agenti) {
       if (ag.fermo) { this._passoFermo(ag, dt); continue; }
       this._passoAgente(ag, dt, ent, soccorsi.concat(vir), vir);
@@ -222,6 +229,9 @@ export class Traffico {
       if (ag.sosta <= 0) { ag.fermo = false; ag.alFermo = false; ag.off = ag.offT = this.T.corsia_m; this._scegliProssimo(ag); }
     }
   }
+
+  /** Qualche automobilista non si accorge della sirena: sempre lo stesso, per tutta la partita. */
+  _distratto(ag) { return (ag.id * 2654435761 >>> 0) % 1000 < this.T.soccorso.probabilita_errore * 1000; }
 
   _passoAgente(ag, dt, ent, soccorsi, vir) {
     const { G, T, sim } = this;
@@ -268,7 +278,8 @@ export class Traffico {
       const d = ag.verso > 0 ? s.t - tA : tA - s.t;
       if (d < -0.5 || d > T.semaforo.raggio_vista_m) continue;
       const st = this.statoSegnale(s);
-      const fermati = st === 'rosso' || (st === 'giallo' && d > Math.max(6, ag.vel * ag.vel / (2 * b)));
+      const cede = s.ctr && s.ctr === this.incrocioDaLiberare && d > ag.vel * ag.vel / (2 * b) && !this._distratto(ag);
+      const fermati = cede || st === 'rosso' || (st === 'giallo' && d > Math.max(6, ag.vel * ag.vel / (2 * b)));
       if (fermati && d < gap) { gap = d; vOst = 0; statico = true; }
     }
     // strisce con pedoni
@@ -281,7 +292,7 @@ export class Traffico {
     }
     // dare strada al soccorso
     ag.cedere = false;
-    if (!ag.sirena && (ag.id * 2654435761 >>> 0) % 1000 >= T.soccorso.probabilita_errore * 1000) for (const s of soccorsi) {
+    if (!ag.sirena && !this._distratto(ag)) for (const s of soccorsi) {
       const rx = ag.x - s.x, rz = ag.z - s.z;
       const dietro = rx * s.dx + rz * s.dz;
       if (dietro > 0 && dietro < T.soccorso.raggio_precedenza && Math.abs(rx * s.dz - rz * s.dx) < 12 && ag.dx * s.dx + ag.dz * s.dz > 0.4) { ag.cedere = true; break; }
@@ -384,14 +395,16 @@ export class Traffico {
   /** Il giocatore ha attraversato una linea di stop con il rosso? Chiamata dal passo della simulazione. */
   controllaSemafori(prima) {
     const v = this.sim.v;
-    const tutti = this.M.segnali.concat(this.segnaliDin);
+    const tutti = this.M.segnali.concat(this.segnaliDin), guida = !!this.sim.R.guida;
+    if (guida) aggiornaBracci(this.sim);
     for (const s of tutti) {
       const d = dist(s.x, s.z, v.x, v.z);
       if (d > 25) { s.prec = 0; continue; }
       const lato = (v.x - s.x) * s.dx + (v.z - s.z) * s.dz;
       const trasv = Math.abs((v.x - s.x) * s.dz - (v.z - s.z) * s.dx);
-      if (s.prec < 0 && lato >= 0 && trasv < 6 && (Math.sin(v.psi) * s.dx + Math.cos(v.psi) * s.dz) > 0.5 && v.vel > 1.5 && this.statoSegnale(s) === 'rosso') {
-        this.sim.emetti('semaforo_rosso', { x: s.x, z: s.z });
+      if (s.prec < 0 && lato >= 0 && trasv < 6 && (Math.sin(v.psi) * s.dx + Math.cos(v.psi) * s.dz) > 0.5 && v.vel > (guida ? 0 : 1.5) && this.statoSegnale(s) === 'rosso') {
+        if (guida) { if (segnaleMio(this.sim, s) && !(s.visto > this.sim.tempo)) this.sim.emetti('linea_rosso', { segnale: s, x: s.x, z: s.z }); if (segnaleMio(this.sim, s)) s.visto = this.sim.tempo + 4; }
+        else this.sim.emetti('semaforo_rosso', { x: s.x, z: s.z });
       }
       s.prec = lato;
     }
