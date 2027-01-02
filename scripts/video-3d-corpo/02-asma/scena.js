@@ -57,13 +57,13 @@
   function segni(c, t) { const a = fin(t, TP(5, 'fischi', 0.35) - 0.5, F(6, -0.06), 0.45, 0.4); if (a <= 0.001) return; const Z = VERT ? { x: 110, y: 850, w: 830, r: 78 } : { x: 1230, y: 270, w: 590, r: 92 };
     c.save(); c.globalAlpha = a; pannello(c, Z.x, Z.y, Z.w, 98 + SEGNI.length * Z.r); testo(c, 'Durante la crisi', Z.x + 34, Z.y + 56, 34, 800, KIT.giallo);
     SEGNI.forEach(([s, p], i) => { const b = morb((t - TP(5, p, 0.4 + 0.1 * i) + 0.15) / 0.4); c.globalAlpha = a * b; const y = Z.y + 84 + i * Z.r + 46 + (1 - b) * 14; c.fillStyle = KIT.giallo; c.beginPath(); c.arc(Z.x + 50, y - 12, 9, 0, 7); c.fill(); testo(c, s, Z.x + 80, y, 38, 700, '#FFFFFF'); }); c.restore(); }
-  function seduta(c, x, y, k, a, t) { if (a <= 0.001) return; c.save(); c.globalAlpha = a; c.translate(x, y); c.scale(k, k); c.lineCap = c.lineJoin = 'round'; const L = (w, col, ...p) => { c.lineWidth = w; c.strokeStyle = col; c.beginPath(); p.forEach(([a, b], i) => (i ? c.lineTo(a, b) : c.moveTo(a, b))); c.stroke(); };
+  function seduta(C, x, y, k, a, t) { if (a <= 0.001) return; C.save(); C.globalAlpha = a; C.translate(x, y); C.scale(k, k); C.lineCap = C.lineJoin = 'round'; FIGURE.fusa(C, c => { const L = (w, col, ...p) => { c.lineWidth = w; c.strokeStyle = col; c.beginPath(); p.forEach(([a, b], i) => (i ? c.lineTo(a, b) : c.moveTo(a, b))); c.stroke(); };
     L(9, '#009FE3', [-70, -66], [-70, 92]); L(9, '#009FE3', [-70, 22], [6, 22], [6, 92]); L(9, '#009FE3', [58, -8], [150, -8]); L(9, '#009FE3', [134, -8], [134, 92]);   // sedia e tavolo
     L(30, '#FFFFFF', [-44, 2], [-14, -76]); L(24, '#FFFFFF', [-44, 4], [36, 6], [38, 84], [58, 86]); L(17, '#FFFFFF', [-8, -70], [34, -22], [84, -20]); c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(12, -112, 25, 0, 7); c.fill();
     L(11, KIT.giallo, [37, -101], [50, -99]); L(20, KIT.giallo, [52, -99], [88, -95]);                                                     // distanziatore, con il boccaglio alla bocca
     L(13, KIT.giallo, [102, -94], [118, -93]); L(17, KIT.giallo, [122, -92], [124, -112]); L(13, '#009FE3', [125, -124], [126, -138]);   // inalatore: boccaglio verso il distanziatore, bomboletta in alto
     L(16, '#FFFFFF', [-12, -66], [52, -46], [112, -76]); L(11, '#FFFFFF', [112, -76], [134, -94]);          // l'altra mano lo regge
-    L(3, '#009FE3', [88, -95], [52, -99]); for (let i = 0; i < 4; i++) { const u = ((t || 0) * 0.55 + i / 4) % 1; c.globalAlpha = a * Math.sin(Math.PI * u); c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(mix(88, 50, u), mix(-95, -99, u) + (i % 2 ? 3 : -3), 3.4, 0, 7); c.fill(); } c.restore(); }   // spruzzo verso la bocca: si muove
+    L(3, '#009FE3', [88, -95], [52, -99]); for (let i = 0; i < 4; i++) { const u = ((t || 0) * 0.55 + i / 4) % 1; c.globalAlpha = Math.sin(Math.PI * u); c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(mix(88, 50, u), mix(-95, -99, u) + (i % 2 ? 3 : -3), 3.4, 0, 7); c.fill(); } }); C.restore(); }   // spruzzo verso la bocca: si muove
 
   function aggiorna(t, s2) {
     const R = T.resp(t); TORACE.uResp.value = R; const d = K.telecamera(CAM, t), dn = d / (VERT ? 1.18 : 1);

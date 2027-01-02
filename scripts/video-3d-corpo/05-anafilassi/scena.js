@@ -61,9 +61,7 @@
     c.globalAlpha = a * morb((t - TP(5, 'cutanee', 0.9) + 0.9) / 0.4); testo(c, 'anche senza segni sulla pelle', Z.x + 34, Z.y + 122 + SEGNI.length * Z.r, 31, 700, KIT.giallo); c.restore(); }
   /* figure: persona sdraiata e persona seduta con le gambe distese */
   const tratto = (c, w, col, ...p) => { c.lineWidth = w; c.strokeStyle = col; c.beginPath(); p.forEach(([a, b], i) => (i ? c.lineTo(a, b) : c.moveTo(a, b))); c.stroke(); };
-  function figura(c, x, y, k, a, seduta) { if (a <= 0.001) return; c.save(); c.globalAlpha = a; c.translate(x, y); c.scale(k, k); c.lineCap = c.lineJoin = 'round'; const B = '#FFFFFF'; tratto(c, 8, KIT.azzurro, [-190, 40], [190, 40]);
-    if (seduta) { tratto(c, 9, KIT.azzurro, [-112, 36], [-112, -110]); tratto(c, 30, B, [-76, 10], [-86, -72]); tratto(c, 22, B, [-76, 16], [40, 18], [140, 18], [146, 0]); tratto(c, 16, B, [-84, -62], [-40, -22], [2, -2]); c.fillStyle = B; c.beginPath(); c.arc(-84, -112, 25, 0, 7); c.fill(); }
-    else { tratto(c, 30, B, [-96, 16], [-14, 18]); tratto(c, 22, B, [-14, 19], [70, 19], [156, 19], [158, 0]); tratto(c, 16, B, [-88, 4], [-40, -4], [8, 6]); c.fillStyle = B; c.beginPath(); c.arc(-142, 12, 25, 0, 7); c.fill(); } c.restore(); }
+  const figura = (c, x, y, k, a, seduta) => FIGURE[seduta ? 'sedutaTerra' : 'sdraiata'](c, x, y, k, a);
 
   function aggiorna(t, s2) {
     const R = T.resp(t); TORACE.uResp.value = R; const d = K.telecamera(CAM, t), lon = ss(0.06, 0.42, d), int = ss(2.0, 3.6, d / (VERT ? 0.86 : 1));
