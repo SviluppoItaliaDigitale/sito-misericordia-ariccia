@@ -79,3 +79,7 @@ python3 $C/audio.py $C/01-respirare pagina.html                 # musica.wav, sf
 - **Sangue fuori dai vasi** (1/1/2027, tutte le puntate a corpo intero): i percorsi a mano tagliavano bacino e cosce. Ora li calcola `vasi.py`.
 - **Controlli radi** (puntata 3): un fotogramma al secondo non vede un difetto di tre fotogrammi. Prima della coda si usa `fitto.py`.
 - **Il sangue si ferma solo a tappo chiuso** (puntata 3): un globulo parte se il varco è aperto e finisce la corsa; controllo `perdita`.
+- **Organi che mostrano l'interno appena sfumano** (puntata 4, e nelle 1 e 2 già consegnate): sotto lo 0,97 di opacità smettevano di scrivere la
+  profondità. Ora `pieni()` in `comune.js` li fonde come immagine intera; il cervello è sempre pieno. `fitto.py` segnala da solo ogni pezzo
+  che cambia aspetto o compare di colpo (voce «salto»): resta da guardare a occhio chi parte piccolo e cresce.
+- **Un percorso da seguire dura almeno due secondi** (puntata 9): il coagulo andava dal ginocchio al cuore in uno.

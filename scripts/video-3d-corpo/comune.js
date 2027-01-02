@@ -94,10 +94,13 @@ window.CORPO = function (cfg) {
     const f = (i, a) => { at.array[i] = 1 - clamp(a); }; f.fine = () => { at.needsUpdate = true; }; return f;
   }
   const PARTI = {};
-  const std = (colore, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: colore, roughness: 0.55, metalness: 0, side: THREE.DoubleSide, transparent: true }, o));
+  /* un materiale a cui la scena riscrive depthWrite a ogni fotogramma («m.depthWrite = vis > 0.6») è un pezzo che compare o sparisce:
+     lo fonde pieni(), come immagine intera, e non si vedono le facce interne. gestito = fotogramma in cui è stato riscritto. */
+  const std = (colore, o = {}) => { const m = new THREE.MeshStandardMaterial(Object.assign({ color: colore, roughness: 0.55, metalness: 0, side: THREE.DoubleSide, transparent: true }, o)); let d = m.depthWrite;
+    m.userData.gestito = -1; Object.defineProperty(m, 'depthWrite', { enumerable: true, configurable: true, get: () => d, set: v => { d = v; m.userData.gestito = quadro; } }); m.clone = () => std(colore, o).copy(m); return m; };
   function parte(nome, mat, gruppo = dentro) { const g = A.gruppi[nome]; if (!g) { problemi.push({ tipo: 'anatomia', dettagli: 'manca il gruppo ' + nome }); return null; }
     const me = new THREE.Mesh(geometria(g), mat); me.frustumCulled = false; gruppo.add(me); PARTI[nome] = me; return me; }
-  function opacita(nome, a) { const m = PARTI[nome]; if (!m) return; m.material.opacity = a; m.visible = a > 0.004; m.material.depthWrite = a > 0.97 && !m.userData.mai; }
+  function opacita(nome, a) { const m = PARTI[nome]; if (!m) return; m.material.opacity = a; m.visible = a > 0.004; m.userData.a = a; m.material.depthWrite = a > 0.97 && !m.userData.mai; }
 
   /* ---------- telecamera a fotogrammi chiave: c bersaglio, az/el gradi, d distanza, dv fattore nel verticale */
   function riempi(CAM) { let p = Object.assign({ fov: 30, dv: 1 }, CAM[0]); for (const k of CAM) { for (const x of ['c', 'az', 'el', 'd', 'fov', 'dv']) if (k[x] == null) k[x] = p[x]; p = k; }
@@ -186,12 +189,28 @@ window.CORPO = function (cfg) {
   if (!VOCE && FRASI.length) problemi.push({ tipo: 'voce', dettagli: 'i sottotitoli non hanno ' + N + ' frasi' });
   /* dissolvenze vere: K.miscele.push({ mostra: acceso => …, o: () => opacità }). Nei fotogrammi di passaggio si disegna la scena
      intera con e senza ogni gruppo e si fondono le immagini: niente grana, niente pezzi che si tagliano a vicenda. */
-  /* K.intero(g): un pezzo condiviso (vaso, bronco, cellula…) compare e sparisce come immagine intera. const I = K.intero(g); poi, nel suo
+  /* K.intero(g) (o un elenco di pezzi con la stessa presenza): un pezzo condiviso (vaso, bronco, cellula…) compare e sparisce come immagine intera. const I = K.intero(g); poi, nel suo
      aggiorna, vis = I(vis): restituisce 1 o 0 e la dissolvenza la fa miscele. Se in un fotogramma non viene aggiornato, non si vede. */
-  let quadro = 0; const intero = g => { const s = { v: 0, q: -1 }; miscele.push({ mostra: a => { g.visible = a; }, o: () => s.q === quadro ? s.v : 0 }); return vis => { s.v = clamp(vis); s.q = quadro; return vis > 0.01 ? 1 : 0; }; };
+  let quadro = 0; const intero = g => { const s = { v: 0, q: -1 }, L = [].concat(g); L.forEach(x => { x.userData.intero = true; }); miscele.push({ mostra: a => { L.forEach(x => { x.visible = a; }); }, o: () => s.q === quadro ? s.v : 0 }); return vis => { s.v = clamp(vis); s.q = quadro; return vis > 0.01 ? 1 : 0; }; };
+  /* organi pieni (opacità sopra 0,97: cervello, cuore, ossa…): quando sfumano si fondono come immagine intera. Abbassando la sola
+     opacità si vedevano di colpo le facce interne. K.lon = quanto è presente il corpo intero (lo scrive torace.js a ogni fotogramma);
+     dentro un organo che diventa trasparente (da 1 a 0,86) si fonde l'immagine piena con quella trasparente. Trovato nella puntata 4. */
+  const stile = { lon: 1 }; let PEZZI = null;
+  function pieni() {
+    const G = {}, lon = clamp(stile.lon); for (const n in PARTI) { const m = PARTI[n], a = m && m.userData.a; if (a == null || m.userData.mai || a <= 0.004) continue;
+      const conLon = a <= lon * 1.02, s = conLon ? a / lon : a, f = clamp((s - 0.86) / 0.11), posa = (o, d) => { m.visible = true; m.material.opacity = o; m.material.depthWrite = d; };
+      if (m.userData.unico && a < 0.996) { const k = 'u' + Math.round(a * 50); (G[k] = G[k] || { v: a, L: [] }).L.push(on => { if (on) posa(1, true); else m.visible = false; }); continue; }   // il cervello trasparente mostrerebbe le facce interne: sempre pieno, fuso alla sua opacità
+      if (f >= 1 && !(conLon && lon < 0.996)) { posa(Math.min(a, 1), true); continue; } if (f <= 0) continue;
+      const k = f >= 1 ? 'corpo' : 'f' + Math.round(f * 50); (G[k] = G[k] || { v: f >= 1 ? lon : f, L: [] }).L.push(f >= 1 ? on => { if (on) posa(1, true); else m.visible = false; } : on => on ? posa(conLon ? lon : 1, true) : posa(0.86 * (conLon ? lon : 1), false)); }
+    if (!PEZZI) { PEZZI = new Map(); const mie = new Set(Object.values(PARTI).map(m => m.material)); scena.traverse(m => { if (m.isMesh && !Array.isArray(m.material) && m.material.userData.gestito != null && !mie.has(m.material)) PEZZI.set(m.material, (PEZZI.get(m.material) || []).concat(m)); }); }
+    for (const [mat, L] of PEZZI) { const o = mat.opacity, viste = L.filter(m => m.visible); if (mat.userData.gestito !== quadro || mat.userData.vetro || o < 0.01 || !viste.length) continue; if (o >= 0.996) { mat.depthWrite = true; continue; }
+      const k = 'p' + Math.round(o * 50); (G[k] = G[k] || { v: o, L: [] }).L.push(on => { mat.opacity = 1; mat.depthWrite = true; viste.forEach(m => { m.visible = on; }); }); }
+    window.__fusioni = Math.max(window.__fusioni || 0, Object.keys(G).length);
+    return Object.values(G).slice(0, 4).map(g => ({ v: g.v, mostra: on => g.L.forEach(x => x(on)) }));
+  }
   const miscele = [], telaGL = document.getElementById('livello-scena'), misto = document.createElement('canvas'); let cm = null;
   function disegna3D() {
-    const att = miscele.filter(m => { m.v = m.o(); m.mostra(m.v >= 0.996); return m.v > 0.004 && m.v < 0.996; });
+    const att = miscele.filter(m => { m.v = m.o(); m.mostra(m.v >= 0.996); return m.v > 0.004 && m.v < 0.996; }); att.push(...pieni());
     if (!att.length) { misto.style.display = 'none'; telaGL.style.visibility = 'visible'; vicino.disegna(scena, camera); return; }
     if (!cm) { misto.width = telaGL.width; misto.height = telaGL.height; misto.style.cssText = 'position:absolute;left:0;top:0;z-index:2;width:' + W + 'px;height:' + H + 'px'; telaGL.after(misto); cm = misto.getContext('2d'); }
     cm.globalCompositeOperation = 'copy'; cm.globalAlpha = 1; cm.clearRect(0, 0, misto.width, misto.height); cm.globalCompositeOperation = 'lighter';
@@ -205,7 +224,7 @@ window.CORPO = function (cfg) {
     fissaOrdine();
     const quale = t => { let k = 0; SCENE.forEach((s, i) => { if (t >= s.inizio) k = i; }); return k; };
     const render = tempo => {
-      const t = clamp(tempo, 0, TOTAL); U.uT.value = t; aperti.length = tasti.length = 0; s2.clearRect(0, 0, W, H); quadro++;
+      const t = clamp(tempo, 0, TOTAL); U.uT.value = t; aperti.length = tasti.length = 0; stile.lon = 1; s2.clearRect(0, 0, W, H); quadro++;
       aggiorna(t, s2); if (!window.__senza3D) disegna3D();
       const k = quale(t); testata(s2, SCENE[k].nome);
       IMP.aggiorna(stato, t, { passoHUD: k, notaVisibile: true, hud: SCENE[k].nome });
@@ -226,11 +245,20 @@ window.CORPO = function (cfg) {
     const _um = new THREE.Matrix4(), urtano = () => { const o = []; scena.traverseVisible(m => { if (!m.isInstancedMesh || !m.geometry.userData.globulo || m.material.opacity < 0.3) return; const sp = m.geometry.attributes.aSpento, L = []; for (let i = 0; i < m.count; i++) { if (sp && sp.array[i] > 0.4) continue; m.getMatrixAt(i, _um); const e = _um.elements; if (Math.hypot(e[0], e[1], e[2]) > 1e-4) L.push(e.slice()); }
       let peggio = 1; const mezza = (e, x, y, z) => Math.hypot(e[0] * x + e[1] * y + e[2] * z, 0.5 * (e[4] * x + e[5] * y + e[6] * z), e[8] * x + e[9] * y + e[10] * z);
       for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i], b = L[j], x = b[12] - a[12], y = b[13] - a[13], z = b[14] - a[14], d = Math.hypot(x, y, z) || 1e-9, s = mezza(a, x / d, y / d, z / d) + mezza(b, x / d, y / d, z / d); peggio = Math.min(peggio, d / s); } if (peggio < 0.72) o.push({ tipo: 'urti', dettagli: 'due globuli rossi si attraversano (' + peggio.toFixed(2) + ')' }); }); return o; };
+    /* salti: un pezzo che cambia modo di disegno (profondità) o compare/sparisce quando è già ben visibile cambia aspetto in un fotogramma.
+       Gli organi di PARTI li fonde pieni(), i gruppi di K.intero li fonde miscele. Si confronta con il fotogramma prima (fitto.py). */
+    const PRIMA = new Map(), fusi = new Set(Object.values(PARTI).filter(m => !m.userData.mai)); let tP = -9;
+    const _b = new THREE.Vector3(), _k = new THREE.Vector3(), grande = m => { if (m.isInstancedMesh) return 1; m.updateWorldMatrix(true, false); const b = m.geometry.boundingSphere; if (!b) return 1; _b.copy(b.center).applyMatrix4(m.matrixWorld); _k.setFromMatrixScale(m.matrixWorld);
+      const r = b.radius * Math.max(_k.x, _k.y, _k.z), dd = _b.distanceTo(camera.position); _b.project(camera); if (_b.z > 1 || Math.abs(_b.x) > 1.3 || Math.abs(_b.y) > 1.3) return -1; return clamp((r / Math.max(dd, 1e-6) * H / (2 * Math.tan(camera.fov * Math.PI / 360)) - 4) / 14); };   // quanto è grande a schermo
+    const salti = () => { const o = {}, vicini = Math.abs(window.__t - tP) < 0.08; tP = window.__t; scena.traverse(m => { if (!m.isMesh || fusi.has(m) || Array.isArray(m.material)) return; let v = true, im = false; for (let g = m; g; g = g.parent) { if (g.userData.intero || g.userData.miscela) im = true; if (!g.visible) v = false; }
+      const q = [v ? m.material.opacity : 0, m.material.depthWrite, grande(m)], p = PRIMA.get(m); PRIMA.set(m, q); if (!vicini || !p || im || p[2] < 0 || q[2] < 0 || m.material.userData.gestito >= 0) return; const nome = m.name || m.userData.nome || (m.geometry.type + ' #' + m.material.color.getHexString());
+      if (p[0] > 0.15 && q[0] > 0.15 && p[1] !== q[1]) o['cambia aspetto: ' + nome] = 1; if (!m.isInstancedMesh && Math.abs(p[0] * p[2] - q[0] * q[2]) > 0.45) o['compare o sparisce di colpo: ' + nome] = 1; }); return Object.keys(o).map(k => ({ tipo: 'salto', dettagli: k })); };
+    if (window.__cercaSalti) window.__salti = salti;
     window.__controlli = () => IMP.controlli(stato).concat(problemi, sovrapposti(), nonRossi(), urtano(), controlla ? controlla(window.__t) : []);
     Promise.all([IMP.caricaFont(), new Promise(r => { if (stemma.complete) r(); else stemma.onload = r; })]).then(() => {
       render(0); window.CORNICE_ESITO = window.corniceSovrapposta(telaCornice, fondo); window.__ready = true; });
   }
   const SANGUE = { vivo: 0xd8342c, cupo: 0x86101f };   // globuli rossi con e senza ossigeno
   return { SANGUE, THREE, A, P, FRASI, KIT, clamp, mix, morb, liscia, fin, v3, S, F, TP, TOTAL, VOCE, VERT, W, H, L, U, scena, dentro, camera, geometria, prepara, std, parte, PARTI,
-           opacita, riempi, telecamera, proietta, testo, entra, rett, pannello, azione, chiusura, simboli, avvia, miscele, intero, sfuma, problemi, hash: M3.hash, renderer: vicino, distanza: () => camDist };
+           opacita, riempi, telecamera, proietta, testo, entra, rett, pannello, azione, chiusura, simboli, avvia, miscele, stile, intero, sfuma, problemi, hash: M3.hash, renderer: vicino, distanza: () => camDist };
 };

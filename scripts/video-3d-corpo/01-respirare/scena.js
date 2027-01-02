@@ -272,12 +272,13 @@
     const fuori = 1 - ss(F(3, 0.1), F(3, 0.36), t) * (1 - ss(F(7, -0.01), F(7, 0.10), t));
     aPelle.value = clamp(mix(1, 0.42, torace) * fuori); PARTI.pelle.visible = aPelle.value > 0.01;
     opacita('costole', clamp(mix(0.72, 0.30, torace) * fuori * ss(0.3, 0.8, dn))); opacita('colonna', clamp(mix(0.85, 0.5, torace) * lon));
+    K.stile.lon = lon;
     for (const n of LOBI) opacita(n, clamp(mix(0.16, mix(0.9, 0.85, torace), fuori) * lon)); opacita('trachea', lon * (fuori < 1 ? mix(0.38, 1, fuori) : mix(0.9, 0.55, torace))); opacita('laringe', lon * 0.9);
     { const m = PARTI.diaframma, a = lon * (t < M_GR + 1 ? 1 - ss(F(3, 0.44), F(3, 0.50), t) : ss(F(7, -0.02), F(7, 0.10), t)); vD = a; } accDia.value = Math.max(fin(t, F(2, 0), T_X, 0.5, 0.5) * (0.35 + 0.65 * clamp(verso(t) * 14)), 0.5 * fin(t, F(7, 0.1), F(7, 0.95)), fin(t, TP(8, 'muscoli', 0.35), F(8, 1)));
     accPol.value = fin(t, TP(8, 'polmoni', 0.5), F(8, 1)) * 0.9; accCuo.value = fin(t, TP(8, 'cuore', 0.65), F(8, 1)); accCer.value = fin(t, TP(8, 'cervello', 0.8), F(8, 1));
     const vC = lon * mix(1, 0.34, torace * (1 - 0)) * mix(0.25, 1, fuori); for (const n of CUORE) opacita(n, clamp(vC));
     const ph = (t * 72 / 60) % 1, batt = 0.045 * Math.exp(-Math.pow((ph - 0.3) / 0.1, 2)); for (const n of CUORE) { const m = PARTI[n]; if (m) { m.scale.setScalar(1 - batt); m.position.copy(v3(cc)).multiplyScalar(batt); } }
-    opacita('cervello', lon * mix(1, 0.5, torace) * fuori); for (const n of VASI) opacita(n, clamp(lon * mix(0.55, 0.0, torace) * fuori));
+    opacita('cervello', lon * fuori); for (const n of VASI) opacita(n, clamp(lon * mix(0.55, 0.0, torace) * fuori));
     const vAria = lon * ss(F(1, 0.85), F(2, 0.15), t) * (1 - 0.6 * ss(F(7, 0.95), F(8, 0.2), t)) * (1 - ss(F(10, 0.3), F(10, 0.8), t));
     const T_VIA = F(7, 0.80), vSf = 1 - ss(T_VIA, T_VIA + 0.6, t) * (1 - ss(F(8, 0.04), F(8, 0.20), t));   // a fine espirazione l'aria svanisce tutta insieme, poi torna quella nuova
     aggiornaAria(R, vAria * vSf, clamp(d * 0.0042, 0.0006, 0.0034), t > M_ESCI && t < T_VIA + 0.65 ? 1 : 0);
