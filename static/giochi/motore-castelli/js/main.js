@@ -4,15 +4,15 @@
 
 import { creaMemoria, clamp } from './util.js';
 import { costruisciMondo } from './mondo.js';
-import { Simulazione } from './sim.js';
+import { Simulazione } from './sim.js?v=20270102c';
 import { nuovoSeme } from './scenario.js';
 import { etichettaComfort } from './fisica.js';
 import { haWebGL, creaQualita } from './qualita.js';
-import { creaComandi } from './comandi.js?v=20270102b';
+import { creaComandi } from './comandi.js?v=20270102c';
 import { creaAudio } from './audio.js';
-import { creaUI } from './ui.js?v=20270102b';
-import { creaCruscotto } from './cruscotto.js';
-import { creaRender2d } from './render2d.js';
+import { creaUI } from './ui.js?v=20270102c';
+import { creaCruscotto } from './cruscotto.js?v=20270102c';
+import { creaRender2d } from './render2d.js?v=20270102c';
 
 const FILE = ['mondo', 'superfici', 'mezzi', 'regole', 'meteo', 'audio', 'comandi', 'testi'];
 
@@ -26,13 +26,13 @@ function fondi(a, b) {
 
 async function carica(base, missione, proprio) {
   const out = {};
-  const leggi = async (b, f) => { const r = await fetch(b + 'dati/' + f + '.json'); if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); };
+  const leggi = async (b, f) => { const r = await fetch(b + 'dati/' + f + '.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); };
   await Promise.all(FILE.map(async (f) => {
     out[f] = await leggi(base, f);
     // una modalità può avere i suoi regole.json, mezzi.json, testi.json (e gli altri) accanto ai comuni: si fondono sopra
     if (proprio && proprio.indexOf(f) >= 0) out[f] = fondi(out[f], await leggi(proprio.base, f));
   }));
-  if (missione) { const r = await fetch(missione); if (!r.ok) throw new Error('missione: ' + r.status); out.missione = await r.json(); }
+  if (missione) { const r = await fetch(missione, { cache: 'no-cache' }); if (!r.ok) throw new Error('missione: ' + r.status); out.missione = await r.json(); }
   return out;
 }
 
@@ -126,7 +126,7 @@ export async function avvia(radice, cfg) {
     if (rend) rend.distruggi();
     rend = null;
     if (!senzaWebgl) {
-      try { const m = await import('./render3d.js'); rend = m.creaRender3d(nuovo, sim, { fov: S.fov, ridotto: S.ridotto, vista: PG && PG.vista3d }); }
+      try { const m = await import('./render3d.js?v=20270102c'); rend = m.creaRender3d(nuovo, sim, { fov: S.fov, ridotto: S.ridotto, vista: PG && PG.vista3d }); }
       catch (e) { rend = null; if (window.console) console.warn('3D non disponibile, si passa al 2D', e); }
     }
     if (!rend) rend = creaRender2d(nuovo, sim, GU ? { scala: GU.zoom2d[PG.zoom2d] || 3, orientaAvanti: PG.vista2d !== 'nord', ridotto: S.ridotto, basso: 0.62 } : { scala: 3 });
@@ -179,8 +179,9 @@ export async function avvia(radice, cfg) {
     await creaScena();
     ui.ref.radioPanel.hidden = true; ui.ref.radioLog.textContent = '';
     if (cruscotto) cruscotto.nuovo(sim);
+    ui.mostraGioco(true);   // prima dell'avvio: azzera gli annunci, e il primo messaggio radio deve restare
     sim.avvia();
-    ui.mostraGioco(true); if (cruscotto) cruscotto.mostra(); if (!GU) ui.annuncia(T.aiuto.vai_a.replace('{dest}', sim.obiettivi[0].testo_hud), 6);
+    if (cruscotto) cruscotto.mostra(); if (!GU) ui.annuncia(T.aiuto.vai_a.replace('{dest}', sim.obiettivi[0].testo_hud), 6);
     if (cfg.titolo) radice.setAttribute('data-servizio', String(seme));
     audio.avvia(); inGioco = true; ultimo = performance.now();
   }

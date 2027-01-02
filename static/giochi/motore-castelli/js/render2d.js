@@ -7,6 +7,7 @@ export function creaRender2d(canvas, sim, opz) {
   let scala = opz.scala || 3, orientaAvanti = opz.orientaAvanti !== false, w = 1, h = 1, intera = false;
   const P = (x, z, c) => ({ x: (x - c.x) * scala, y: (z - c.z) * scala });
   function ridimensiona() {
+    if (canvas.isConnected && !canvas.clientWidth) return;   // nascosto: le misure di prima restano, altrimenti crescerebbero a ogni chiamata
     const r = window.devicePixelRatio > 1 ? Math.min(window.devicePixelRatio, GUIDA ? 2.5 : 1.5) : 1;
     w = canvas.clientWidth || canvas.width; h = canvas.clientHeight || canvas.height;
     canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); ctx.setTransform(r, 0, 0, r, 0, 0);

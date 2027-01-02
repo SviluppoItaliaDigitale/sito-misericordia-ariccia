@@ -4,7 +4,7 @@
 // Densità e scelte nascono dal seme della partita; i numeri stanno in regole.json (sezione traffico).
 
 import { creaRng, clamp, diffAng, dist } from './util.js';
-import { aggiornaBracci, segnaleMio } from './guida.js';
+import { aggiornaBracci, segnaleMio } from './guida.js?v=20270102c';
 
 let PROSSIMO_ID = 1;
 

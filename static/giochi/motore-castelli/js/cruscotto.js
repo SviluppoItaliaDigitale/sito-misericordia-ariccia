@@ -5,7 +5,7 @@
 // Nessun testo scritto qui (testi.json, «cruscotto»); senza la sezione in regole.json questo file non si usa.
 
 import { sostituisci } from './util.js';
-import { arrivato, prossimaSvolta } from './guida.js';
+import { arrivato, prossimaSvolta } from './guida.js?v=20270102c';
 
 const SVG = 'http://www.w3.org/2000/svg', STATI = ['spento', 'compatto', 'completo'];
 const GIRO_TACH = 100; // gradi a sinistra e a destra della verticale

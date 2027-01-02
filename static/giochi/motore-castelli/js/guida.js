@@ -76,17 +76,24 @@ export function prossimaSvolta(sim) {
 }
 
 /**
- * A ogni incrocio con semaforo vale solo il segnale del braccio da cui si arriva: i bracci sono vicini e con le sole distanze si leggerebbe anche
- * il rosso di quello accanto. Il braccio si sceglie prima della linea (oltre 7 m dal centro) e resta quello fino all'uscita dall'incrocio.
+ * A ogni incrocio con semaforo vale solo il segnale del braccio da cui si arriva: i bracci sono vicini (anche 14 gradi) e con le sole distanze si
+ * leggerebbe anche il rosso di quello accanto. Conta quanto si è lontani dall'asse del braccio e quanto il mezzo è voltato rispetto a esso; da 25 m
+ * dal centro in poi la scelta resta ferma, così una sterzata sulla linea non fa cambiare semaforo.
  */
 export function aggiornaBracci(sim) {
-  const v = sim.v, T = sim.traffico, B = T.bracci || (T.bracci = {});
+  const v = sim.v, T = sim.traffico, B = T.bracci || (T.bracci = {}), fx = Math.sin(v.psi), fz = Math.cos(v.psi);
   for (const c of sim.mondo.controllori) {
-    const n = sim.mondo.grafo.nodi[c.nodo], rx = v.x - n.x, rz = v.z - n.z, d = Math.hypot(rx, rz);
+    const n = sim.mondo.grafo.nodi[c.nodo], rx = v.x - n.x, rz = v.z - n.z, d = Math.hypot(rx, rz), prima = B[c.id];
     if (d > 60) { B[c.id] = null; continue; }
     if (d < 7) continue;
-    let best = null, bd = 0.85;
-    for (const s of sim.mondo.segnali) { if (s.ctr !== c) continue; const k = -(rx * s.dx + rz * s.dz) / d; if (k > bd) { bd = k; best = s; } }
+    const lato = (s) => Math.abs(rx * s.dz - rz * s.dx), davanti = (s) => -(rx * s.dx + rz * s.dz);
+    if (prima && d < 25 && davanti(prima) > 0 && lato(prima) < 6) continue;
+    let best = null, bp = Infinity;
+    for (const s of sim.mondo.segnali) {
+      if (s.ctr !== c || davanti(s) < d * 0.6) continue;
+      const p = lato(s) + 20 * Math.abs(fx * s.dz - fz * s.dx);
+      if (p < bp) { bp = p; best = s; }
+    }
     B[c.id] = best;
   }
 }

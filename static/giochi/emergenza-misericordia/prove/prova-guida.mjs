@@ -166,6 +166,13 @@ vero(!/passa(re)? col rosso/i.test(JSON.stringify(testi)), 'nessun testo dice in
 }
 
 // ---- 6) turni interi guidati seguendo solo il navigatore
+// ogni semaforo della mappa vale per chi arriva dal suo braccio, al centro e nella propria corsia (1,7 m), anche dove i bracci distano 14 gradi
+for (const lato of [0, 1.7, -1.7]) for (const q of mondo.segnali) {
+  if (!q.ctr) continue;
+  const arrivo = { mondo, traffico: {}, v: { psi: Math.atan2(q.dx, q.dz) } };
+  for (let d = 45; d >= -0.2; d -= 0.2) { arrivo.v.x = q.x - q.dx * d - q.dz * lato; arrivo.v.z = q.z - q.dz * d + q.dx * lato; guida.aggiornaBracci(arrivo); }
+  vero(guida.segnaleMio(arrivo, q), 'semaforo ignorato arrivando dal suo braccio: incrocio ' + q.ctr.id + ', strada ' + q.arco + ', a ' + lato + ' m dal centro');
+}
 const SERVE = process.argv[2] === undefined ? 1 : Math.min(3, +process.argv[2]); let arrivati = 0;
 for (const seme of [5, 121586, 777]) {
   if (arrivati >= SERVE) break;
