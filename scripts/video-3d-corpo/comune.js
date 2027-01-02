@@ -65,8 +65,9 @@ window.CORPO = function (cfg) {
   function prepara(mat, o = {}) {
     mat.onBeforeCompile = sh => {
       Object.assign(sh.uniforms, U, { uAlfa: o.alfa || { value: 1 }, uAcceso: o.acceso || { value: 0 } });
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + dichiara + (cfg.glsl || ''))
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (o.vertice || ''));
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + dichiara + (cfg.glsl || '') + (cfg.piega || ''))
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (o.vertice || '') + (cfg.piega ? 'transformed = piega(transformed, transformed);' : ''));
+      if (cfg.piega) sh.vertexShader = sh.vertexShader.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal = piega(position, objectNormal) - piega(position, vec3(0.0));');
       let extra = '';
       if (o.olo) extra += `float rim = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 2.4);
         diffuseColor.a = clamp((0.035 + 0.75 * rim) * uAlfa, 0.0, 1.0); totalEmissiveRadiance += vec3(0.45, 0.78, 1.0) * rim * 0.9;`;
