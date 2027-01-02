@@ -210,6 +210,8 @@ export function creaRender3d(canvas, sim, opz) {
     // mezzo del giocatore
     mio.gruppo.position.set(v.x, v.y + 0.1, v.z); mio.gruppo.rotation.set(v.pitch * -1, v.psi, v.roll + (v.ribaltato ? 1.45 : 0), 'YXZ');
     mio.ruote.forEach((r) => { r.rotation.x = v.ruota; });
+    // con regole.cruscotto le ruote davanti girano come il volante (+ = destra; psi cresce a sinistra, quindi segno opposto)
+    if (sim.R.cruscotto) for (const r of mio.ruote) if (r.position.z > 0) { r.rotation.order = 'YXZ'; r.rotation.y = -v.sterzo * sim.mezzo.sterzo_max_rad; }
     const lampeggia = (v.lampeggiante || v.sirena) && Math.floor(t * 6) % 2 === 0;
     mio.luciBlu.forEach((l, i) => { l.visible = !!(v.lampeggiante || v.sirena) && (i % 2 ? lampeggia : !lampeggia); });
     // con GUIDA la luce blu dipende solo dai lampeggianti (la sirena è un suono); lampi lenti, fissa con il movimento ridotto

@@ -260,5 +260,43 @@
   "comfort": "Comfort di chi è a bordo",
   "azioni": "Azioni sul posto"
  },
- "_nota_comfort": "Soglie di comfort = regole di gioco dichiarate, mai dati clinici (parere medico dell’emergenza, 17/12/2026)."
+ "_nota_comfort": "Soglie di comfort = regole di gioco dichiarate, mai dati clinici (parere medico dell’emergenza, 17/12/2026).",
+ "cruscotto": {
+  "nome": "Cruscotto",
+  "stati": {
+   "spento": "spento",
+   "compatto": "compatto",
+   "completo": "completo"
+  },
+  "navigatore": "Navigatore di bordo",
+  "freno": "FRENO",
+  "retro": "RETRO",
+  "sirena": {
+   "si": "ACCESA",
+   "no": "spenta"
+  },
+  "lampeggiante": {
+   "si": "ACCESO",
+   "no": "spento"
+  },
+  "non_ora": "non ora",
+  "non_ammessi": "Sirena e lampeggiante restano spenti: si accendono solo quando la sala radio li consente (regola di gioco).",
+  "radio_ascolto": "Radio in ascolto",
+  "radio_rispondi": "Messaggio: rispondi",
+  "mancano": "Mancano {metri}",
+  "verso": {
+   "destra": "destra",
+   "sinistra": "sinistra"
+  },
+  "svolta": {
+   "tra": "Tra {metri} a {verso}",
+   "ora": "Ora a {verso}",
+   "lontana": "Dritto per {metri}, poi a {verso}",
+   "dritto": "Dritto fino all’arrivo",
+   "arrivo": "Arrivo davanti a te",
+   "qui": "Sei arrivato",
+   "inversione": "Inverti la marcia",
+   "fine": "Turno finito"
+  }
+ }
 }

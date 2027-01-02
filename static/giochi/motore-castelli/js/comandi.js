@@ -11,7 +11,7 @@ export function creaComandi(dCom, memoria, elArea, azioni) {
   const azioneDelTasto = (code) => { for (const k of Object.keys(dCom.azioni)) if (tastiDi(k).indexOf(code) >= 0) return k; return null; };
   const giu = (az) => { const t = tastiDi(az); for (const c of t) if (stato.tasti[c]) return true; return false; };
 
-  const aScatto = { sirena: 1, radio: 1, azione: 1, mappa: 1, pausa: 1, camera: 1, lampeggiante: 1, zoom_piu: 1, zoom_meno: 1, suggerimenti: 1 }; // gli ultimi tre solo se comandi.json della modalità li definisce
+  const aScatto = { sirena: 1, radio: 1, azione: 1, mappa: 1, pausa: 1, camera: 1, lampeggiante: 1, zoom_piu: 1, zoom_meno: 1, suggerimenti: 1, cruscotto: 1 }; // gli ultimi quattro solo se comandi.json della modalità li definisce
   let inRimappa = null;
   window.addEventListener('keydown', (e) => {
     if (inRimappa) { e.preventDefault(); mappa[inRimappa.az] = [e.code]; memoria.scrivi('tasti', mappa); const f = inRimappa.fine; inRimappa = null; f(e.code); return; }
@@ -63,7 +63,7 @@ export function creaComandi(dCom, memoria, elArea, azioni) {
     const ax = gp.axes[G.sterzo_asse] || 0;
     const btn = (i) => (gp.buttons[i] ? gp.buttons[i].value || (gp.buttons[i].pressed ? 1 : 0) : 0);
     const pressed = {};
-    for (const k of ['sirena', 'azione', 'radio', 'pausa', 'mappa', 'lampeggiante', 'camera', 'zoom_piu', 'zoom_meno']) if (G[k] !== undefined) pressed[k] = btn(G[k]) > 0.5;
+    for (const k of ['sirena', 'azione', 'radio', 'pausa', 'mappa', 'lampeggiante', 'camera', 'zoom_piu', 'zoom_meno', 'cruscotto']) if (G[k] !== undefined) pressed[k] = btn(G[k]) > 0.5;
     return { sterzo: Math.abs(ax) < zm ? 0 : ax, acc: btn(G.acceleratore), freno: Math.max(btn(G.freno), btn(G.freno_alt) > 0.5 ? 1 : 0), pressed };
   }
   const gpPrec = {};

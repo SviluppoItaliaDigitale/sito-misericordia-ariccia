@@ -193,6 +193,7 @@ jobs:
           node static/giochi/servizio-misericordia/prove/prova-semi.mjs 300 2
           node static/giochi/emergenza-misericordia/prove/prova-semi.mjs 300 2
           node static/giochi/emergenza-misericordia/prove/prova-guida.mjs
+          node static/giochi/motore-castelli/prove/prova-cruscotto.mjs
 
 
       - name: Materiali per le scuole

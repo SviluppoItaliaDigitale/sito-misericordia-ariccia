@@ -53,10 +53,12 @@ export function creaUI(radice, T, H) {
   area.append(ref.canvas, ref.mini, ref.hud, ref.bassa, ref.sottotitoli, ref.annunci, ref.guida, ref.touch, ref.pulsanti, ref.invito, ref.mappaGrande, ref.pannelli);
   radice.appendChild(area);
   // la fila dei pulsanti cambia altezza (schermo, sirena, azione): motore.css mette pedali e radio sopra l'altezza misurata, così non si coprono mai
-  const misura = () => area.style.setProperty('--mc-fila', Math.ceil(ref.pulsanti.offsetHeight) + 'px');
-  if (window.ResizeObserver) new ResizeObserver(misura).observe(ref.pulsanti);
-  else if (window.MutationObserver) new MutationObserver(misura).observe(ref.pulsanti, { attributes: true, childList: true, subtree: true }); // LIM con browser vecchio: si rimisura quando i pulsanti compaiono o cambiano
-  window.addEventListener('resize', misura); misura();
+  // (con il cruscotto acceso conta l'altezza del cruscotto, che contiene la fila: cruscotto.js chiama misura(altezza))
+  let altoCruscotto = 0;
+  const misura = (h) => { if (typeof h === 'number') altoCruscotto = h; area.style.setProperty('--mc-fila', Math.ceil(altoCruscotto || ref.pulsanti.offsetHeight) + 'px'); };
+  if (window.ResizeObserver) new ResizeObserver(() => misura()).observe(ref.pulsanti);
+  else if (window.MutationObserver) new MutationObserver(() => misura()).observe(ref.pulsanti, { attributes: true, childList: true, subtree: true }); // LIM con browser vecchio: si rimisura quando i pulsanti compaiono o cambiano
+  window.addEventListener('resize', () => misura()); misura();
 
   // ---- guida (regole.guida): navigatore con la prossima svolta, che cosa fare adesso, comandi con lo stato scritto, zoom della vista 2D
   const scrivi = (nodo, testo) => { if (nodo.textContent !== testo) nodo.textContent = testo; };
@@ -289,11 +291,11 @@ export function creaUI(radice, T, H) {
     ref.barraTempoDentro.style.width = Math.min(100, 100 * sim.tempoUtile / sim.limite) + '%';
     ref.comfort.textContent = v.aBordo ? U.comfort + ': ' + T.comfort[H.etichettaComfort()] : '';
     ref.bAzione.hidden = !sim.vicinoObiettivo(); ref.bAzione.textContent = sim.inCorso ? T.aiuto.in_corso : (sim.obiettivi[sim.iObj] ? T.azioni[sim.obiettivi[sim.iObj].azione] : U.azione);
-    ref.bSirena.hidden = ref.bLamp.hidden = !(sim.mezzo.luci_blu && (sim.regoleModalita.sirena || sim.urgenteConsentito));
+    if (!(H.cruscottoAcceso && H.cruscottoAcceso())) ref.bSirena.hidden = ref.bLamp.hidden = !(sim.mezzo.luci_blu && (sim.regoleModalita.sirena || sim.urgenteConsentito));
     ref.bSirena.setAttribute('aria-pressed', v.sirena ? 'true' : 'false'); ref.bLamp.setAttribute('aria-pressed', v.lampeggiante ? 'true' : 'false');
     if (tAnn > 0) { tAnn -= dt; if (tAnn <= 0) ref.annunci.textContent = ''; }
     if (ref.tSub > 0) { ref.tSub -= dt; if (ref.tSub <= 0) ref.sottotitoli.hidden = true; }
   }
 
-  return { el, p, bottone, ref, pannello, chiudiPannello, inizio, pausa, impostazioni, fine, annuncia, sottotitolo, aggiorna, radioLog, radioRisposte, radioChiudi, registro, mappa, aperto: () => !!aperto, mostraGioco(on) { ref.hud.hidden = ref.pulsanti.hidden = ref.bassa.hidden = !on; if (G) { ref.hud.hidden = true; ref.alto.hidden = !on; if (!on) { ref.bAzione.hidden = ref.zoom.hidden = true; } chiaveOra = chiaveNuova = ''; ref.annunci.textContent = ''; if (on && !aperto) area.focus({ preventScroll: true }); } if (on && !aperto && (!document.activeElement || document.activeElement === document.body)) ref.bRadio.focus(); if (on && !ref.invitoVisto) { ref.invitoVisto = true; ref.invito.hidden = false; setTimeout(() => { ref.invito.hidden = true; }, 4000); } } };
+  return { FRECCE, metri, misura, el, p, bottone, ref, pannello, chiudiPannello, inizio, pausa, impostazioni, fine, annuncia, sottotitolo, aggiorna, radioLog, radioRisposte, radioChiudi, registro, mappa, aperto: () => !!aperto, mostraGioco(on) { ref.hud.hidden = ref.pulsanti.hidden = ref.bassa.hidden = !on; if (G) { ref.hud.hidden = true; ref.alto.hidden = !on; if (!on) { ref.bAzione.hidden = ref.zoom.hidden = true; } chiaveOra = chiaveNuova = ''; ref.annunci.textContent = ''; if (on && !aperto) area.focus({ preventScroll: true }); } if (on && !aperto && (!document.activeElement || document.activeElement === document.body)) ref.bRadio.focus(); if (on && !ref.invitoVisto) { ref.invitoVisto = true; ref.invito.hidden = false; setTimeout(() => { ref.invito.hidden = true; }, 4000); } } };
 }

@@ -125,5 +125,24 @@
   "incrocio_raggio_m": 9,
   "incrocio_arrivo_s": 1.6,
   "incrocio_cede_m": 32
+ },
+ "cruscotto": {
+  "_nota": "Cruscotto facoltativo del mezzo (spento, compatto, completo). «razze» e «volante_gradi» sono il disegno e il giro del volante a tutto sterzo: plancia stilizzata, non la copia di un modello. Il fondo scala del tachimetro si calcola dalla velocità massima del mezzo.",
+  "iniziale": {
+   "telefono": "spento",
+   "computer": "compatto"
+  },
+  "predefinito": {
+   "plancia": "auto",
+   "razze": 3,
+   "volante_gradi": 120
+  },
+  "famiglie": {
+   "ambulanza": {
+    "plancia": "furgone",
+    "razze": 4,
+    "volante_gradi": 135
+   }
+  }
  }
 }

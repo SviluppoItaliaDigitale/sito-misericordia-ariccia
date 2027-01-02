@@ -425,7 +425,7 @@
    "pedoni": "c’è chi attraversa. Fermati prima delle strisce.",
    "rosso_cantiere": "rosso del cantiere. Fermati, vale anche con la sirena.",
    "rosso_fermati": "semaforo rosso. Fermati e aspetta il verde.",
-   "rosso_dispositivi": "semaforo rosso. Fermati, oppure accendi sirena e lampeggianti e passa piano se l’incrocio è libero.",
+   "rosso_dispositivi": "semaforo rosso. Fermati. Si passa solo in urgenza, con sirena e lampeggianti accesi, piano e a incrocio libero.",
    "rosso_occupato": "rosso e incrocio occupato. Fermati e aspetta che sia libero.",
    "rosso_rallenta": "semaforo rosso. Rallenta a 14 km/h o meno e guarda l’incrocio.",
    "rosso_piano": "rosso, incrocio libero. Con sirena e lampeggianti accesi puoi passare, piano.",

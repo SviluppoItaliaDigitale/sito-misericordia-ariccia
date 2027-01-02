@@ -8,9 +8,10 @@ import { Simulazione } from './sim.js';
 import { nuovoSeme } from './scenario.js';
 import { etichettaComfort } from './fisica.js';
 import { haWebGL, creaQualita } from './qualita.js';
-import { creaComandi } from './comandi.js?v=20270102a';
+import { creaComandi } from './comandi.js?v=20270102b';
 import { creaAudio } from './audio.js';
-import { creaUI } from './ui.js?v=20270102a';
+import { creaUI } from './ui.js?v=20270102b';
+import { creaCruscotto } from './cruscotto.js';
 import { creaRender2d } from './render2d.js';
 
 const FILE = ['mondo', 'superfici', 'mezzi', 'regole', 'meteo', 'audio', 'comandi', 'testi'];
@@ -62,7 +63,9 @@ export async function avvia(radice, cfg) {
   // regole.guida: visuali, navigatore, dispositivi sempre visibili, aiuti passo per passo. Le scelte restano sul dispositivo.
   const GU = R.guida || null, TG = T.guida || {}, PG = GU ? Object.assign({ vista3d: GU.viste[0], vista2d: 'direzione', zoom2d: GU.zoom2d_iniziale, aiuti: false }, mem.leggi('guida', {})) : null;
   const salvaPG = () => mem.scrivi('guida', PG);
-  let mappaAperta = false, zoomMappa = 0;
+  // regole.cruscotto: il cruscotto del mezzo, facoltativo e indipendente da regole.guida
+  const CR = R.cruscotto || null;
+  let cruscotto = null, mappaAperta = false, zoomMappa = 0;
   const audio = creaAudio(D.audio, mem);
 
   const nuovo = () => (cfg.nuovoSeme ? cfg.nuovoSeme(mem, dati) : nuovoSeme(dati.missione.id, D.meteo, R, mem));
@@ -78,7 +81,8 @@ export async function avvia(radice, cfg) {
     nuovoCaso: () => { ui.chiudiPannello(); if (cfg.inizio) { seme = nuovo(); crea(seme); ui.chiudiPannello(); cfg.inizio(ctx()); } else partenza(nuovo(), modalita); },
     riprovaAiuto: () => { ui.chiudiPannello(); modalita = 'con-aiuto'; partenza(seme, 'con-aiuto'); },
     rispondi: (id, k) => { const parl = T.radio.risposte[k].parlato; ui.radioLog(T.radio.squadra, parl); ui.sottotitolo(T.radio.squadra, parl, 4); audio.radio(parl); sim.rispondiRadio(id, k); ui.radioChiudi(); },
-    sirena: () => { if (sim && sim.alternaSirena()) { audio.avvia(); if (GU) ui.annuncia(TG.detto[sim.v.sirena ? 'sirena_si' : 'sirena_no'], 2, true); } }, lampeggiante: () => { if (sim && sim.alternaLampeggiante() && GU) ui.annuncia(TG.detto[sim.v.lampeggiante ? 'luci_si' : 'luci_no'], 2, true); },
+    cruscotto: () => { if (cruscotto && inGioco && !ui.aperto()) ui.annuncia(T.cruscotto.nome + ': ' + cruscotto.avanti(), 2, true); }, cruscottoAcceso: () => !!cruscotto && cruscotto.acceso(),
+    sirena: () => { nonAmmesso(); if (sim && sim.alternaSirena()) { audio.avvia(); if (GU) ui.annuncia(TG.detto[sim.v.sirena ? 'sirena_si' : 'sirena_no'], 2, true); } }, lampeggiante: () => { nonAmmesso(); if (sim && sim.alternaLampeggiante() && GU) ui.annuncia(TG.detto[sim.v.lampeggiante ? 'luci_si' : 'luci_no'], 2, true); },
     guida: GU, tappa: cfg.tappa || null, vistaAttiva: () => (rend ? rend.vista : ''), due_d: () => !!rend && rend.tipo === '2d', aiutiAttivi: () => !!PG && PG.aiuti,
     suggerimenti: () => { if (!GU || !inGioco || sim.regoleModalita.suggerimento) return; PG.aiuti = !PG.aiuti; salvaPG(); ui.annuncia(TG.detto[PG.aiuti ? 'aiuti_si' : 'aiuti_no'], 3); },
     zoom: (n) => {
@@ -100,15 +104,18 @@ export async function avvia(radice, cfg) {
     etichettaComfort: () => etichettaComfort(sim.comfort, R.comfort),
     crediti: () => { const d = document.createElement('div'); d.className = 'mc-crediti'; const a = document.createElement('p'); a.textContent = D.mondo.attribuzione; const b = document.createElement('p'); b.textContent = (D.mondo.distanze_dichiarate || '') + ' Three.js r160, licenza MIT.'; d.append(a, b); return d; }
   };
+  // con il cruscotto i due comandi si vedono anche quando non sono ammessi: si dice perché (con regole.guida lo dice già l'evento dispositivo_negato)
+  const nonAmmesso = () => { if (!GU && H.cruscottoAcceso() && inGioco && sim.mezzo.luci_blu && !sim.urgenteConsentito && !sim.regoleModalita.sirena) ui.annuncia(T.cruscotto.non_ammessi, 5); };
   H.bott = { acc: false, freno: false, sx: false, dx: false };
   ui = creaUI(radice, T, H);
   radice.classList.toggle('mc-grande', S.grande);
   com = creaComandi(D.comandi, mem, ui.ref.canvas.parentNode, {
     _bott: H.bott, sirena: H.sirena, lampeggiante: H.lampeggiante, radio: H.radio, azione: H.azione, mappa: H.mappa, pausa: H.pausa, camera: H.vista, pannelloAperto: () => ui.aperto(),
-    zoom_piu: () => H.zoom(1), zoom_meno: () => H.zoom(-1), suggerimenti: H.suggerimenti,
+    zoom_piu: () => H.zoom(1), zoom_meno: () => H.zoom(-1), suggerimenti: H.suggerimenti, cruscotto: H.cruscotto,
     anchePannello: GU ? (az) => mappaAperta && ['mappa', 'zoom_piu', 'zoom_meno'].indexOf(az) >= 0 : null
   });
-  ui.mostraGioco(false);
+  if (CR) cruscotto = creaCruscotto(ui, T, H, CR, mem, () => { if (rend) { rend.ridimensiona(); rend.disegna(0, tempoTot); } if (mini) mini.ridimensiona(); });
+  ui.mostraGioco(false); if (cruscotto) cruscotto.mostra();
 
   qual = creaQualita(R.qualita, mem, (nome, L) => { if (rend) rend.qualita(L); if (sim) sim.qualita = L; });
 
@@ -171,8 +178,9 @@ export async function avvia(radice, cfg) {
     sim.su('fine', (r) => { inGioco = false; ui.radioChiudi(); ui.fine(r); });
     await creaScena();
     ui.ref.radioPanel.hidden = true; ui.ref.radioLog.textContent = '';
+    if (cruscotto) cruscotto.nuovo(sim);
     sim.avvia();
-    ui.mostraGioco(true); if (!GU) ui.annuncia(T.aiuto.vai_a.replace('{dest}', sim.obiettivi[0].testo_hud), 6);
+    ui.mostraGioco(true); if (cruscotto) cruscotto.mostra(); if (!GU) ui.annuncia(T.aiuto.vai_a.replace('{dest}', sim.obiettivi[0].testo_hud), 6);
     if (cfg.titolo) radice.setAttribute('data-servizio', String(seme));
     audio.avvia(); inGioco = true; ultimo = performance.now();
   }
@@ -193,7 +201,7 @@ export async function avvia(radice, cfg) {
       const inp = com.leggi();
       sim.passo(dt, inp);
       audio.frame(sim.v, sim.meteo, sim.v.sirena, false);
-      ui.aggiorna(sim, dt);
+      ui.aggiorna(sim, dt); if (cruscotto) cruscotto.aggiorna(dt);
       qual.frame(ms, dt);
     } else if (GU && inGioco && sim && sim.pausa) com.leggi(); // il gamepad può chiudere la mappa o la pausa
     if (rend && sim) { rend.disegna(dt, tempoTot); if (mini) mini.disegna(); if (vistaMappa) mini2(); }

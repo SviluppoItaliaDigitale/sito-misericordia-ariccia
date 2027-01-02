@@ -31,12 +31,19 @@
    "tasti": [
     "KeyG"
    ]
+  },
+  "cruscotto": {
+   "etichetta": "Cruscotto: spento, compatto, completo",
+   "tasti": [
+    "KeyT"
+   ]
   }
  },
  "gamepad": {
   "lampeggiante": 4,
   "camera": 5,
   "zoom_piu": 12,
-  "zoom_meno": 13
+  "zoom_meno": 13,
+  "cruscotto": 11
  }
 }

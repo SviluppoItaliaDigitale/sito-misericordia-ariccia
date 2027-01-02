@@ -158,3 +158,99 @@
   .mc-guidata .sv-pannello .mc-azioni { flex-wrap: wrap; overflow-x: visible; }
   .mc-pannello-mappa p { margin: 2px 0; font-size: 12px; } .mc-pannello-mappa h2 { font-size: 15px; margin: 0 0 2px; }
 }
+
+/* ---- cruscotto (regole.cruscotto, js/cruscotto.js): plancia in basso con volante, tachimetro, navigatore, radio e la fila dei comandi. La scena finisce dove comincia la plancia */
+.mc-cruscotto { --cr-v: 104px; position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: stretch; box-sizing: border-box; padding: 10px 10px 6px; color: #eef2f6; font-size: 14px; line-height: 1.25;
+  background: #23282e; background: linear-gradient(#3b424a 0, #2a3037 9px, #20252b 45%, #171b20 100%); border-top: 2px solid #0c0f12; box-shadow: inset 0 1px 0 #5b646e; }
+.mc-cruscotto * { box-sizing: border-box; } .mc-cruscotto p { margin: 0; }
+.mc-cruscotto[data-plancia="fuoristrada"] { background: #1f2421; background: linear-gradient(#3d4440 0, #2b312e 9px, #212623 45%, #181c1a 100%); } .mc-cruscotto[data-plancia="camion"] { background: #2a2d31; background: linear-gradient(#4a4f55 0, #363b41 9px, #2a2e33 45%, #1c2024 100%); }
+.mc-cr-acceso .mc-scena { height: calc(100% - var(--cr-alta, 0px)); }
+.mc-cr-acceso .mc-bassa { display: none; }
+.cr-quadro { position: relative; flex: 0 0 auto; display: flex; align-items: center; margin-right: 10px; }
+.cr-volante { order: -1; width: var(--cr-v); height: var(--cr-v); margin-right: 6px; } .cr-tach { width: calc(var(--cr-v) * 1.35); height: calc(var(--cr-v) * .93); }
+.cr-corona { fill: none; stroke: #0d1013; stroke-width: 18; } .cr-corona-luce { fill: none; stroke: #59626c; stroke-width: 1.6; } .cr-corona-ombra { fill: none; stroke: #2b3138; stroke-width: 2; }
+.cr-presa { fill: #22272d; } .cr-tacca { fill: none; stroke: #ffffff; stroke-width: 18; opacity: .85; } .cr-razza { fill: #2f363d; stroke: #0d1013; stroke-width: 2; } .cr-razza-luce { fill: #4b545d; } .cr-mozzo { fill: #262c32; stroke: #0d1013; stroke-width: 2.5; } .cr-mozzo-luce { fill: none; stroke: #59626c; stroke-width: 2; }
+.cr-quadrante { fill: #0b0e11; stroke: #59626c; stroke-width: 2.5; } .cr-tacche { stroke: #ffffff; stroke-width: 2.6; } .cr-tacchine { stroke: #aeb8c2; stroke-width: 1.4; }
+.cr-num { fill: #ffffff; font: 700 14px Arial, sans-serif; } .cr-cifre { fill: #ffffff; font: 700 36px Arial, sans-serif; } .cr-unita { fill: #c3ced8; font: 700 14px Arial, sans-serif; } .cr-ago path { fill: #ff5a4f; stroke: #0b0e11; stroke-width: 1; }
+.cr-notte .cr-num, .cr-notte .cr-cifre { fill: #bfe6ff; } .cr-notte .cr-tacche { stroke: #bfe6ff; } .cr-notte .cr-quadrante { stroke: #4d86a8; }
+.cr-centro { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-content: stretch; }
+.cr-spie { flex: 1 0 100%; display: flex; align-items: center; height: 20px; margin-bottom: 4px; }
+.cr-targa { margin-right: auto; padding-right: 8px; font-size: 12px; font-weight: 700; color: #d5dce3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cr-spia { margin-left: 6px; padding: 1px 7px; font: 700 11px/16px Arial, sans-serif; color: #8c97a2; background: #0b0e11; border: 1px solid #454d56; border-radius: 3px; }
+.cr-spia-freno.accesa { color: #fff; background: #c4231a; border-color: #fff; } .cr-spia-retro.accesa { color: #10161c; background: #fff; border-color: #fff; }
+.cr-schermo { flex: 1 1 200px; min-width: 0; min-height: 0; padding: 6px 8px; background: #071019; border: 2px solid #4a535c; border-radius: 7px; box-shadow: inset 0 0 0 2px #000; overflow: hidden; }
+.cr-navi { display: flex; flex-direction: column; justify-content: center; } .cr-navi-testo { display: flex; align-items: center; min-width: 0; } .cr-righe { min-width: 0; }
+.cr-freccia { flex: 0 0 auto; width: 48px; height: 48px; margin-right: 9px; background: #1c7bd6; border-radius: 6px; } .cr-freccia path { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.cr-svolta { font-size: 16px; font-weight: 700; } .cr-resto { font-size: 13px; } .cr-meta { font-size: 12px; color: #c3ced8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mc-cruscotto .cr-vel { margin-left: auto; } .cr-vel { display: none; padding-left: 8px; font-size: 16px; font-weight: 700; white-space: nowrap; } .mc-cr-completo .cr-vel { display: block; } .cr-carta { display: none; } .cr-radio { margin-left: 8px; } .cr-radio-stato { font-size: 12px; font-weight: 700; color: #9fd8ff; } .cr-radio-stato:before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: #3fbf74; }
+.cr-attesa .cr-radio-stato { color: #FCEB0C; } .cr-attesa .cr-radio-stato:before { background: #FCEB0C; } .cr-radio-testo { font-size: 13px; max-height: 3.75em; overflow: hidden; }
+.cr-tasti { flex: 0 0 450px; margin-left: 10px; display: flex; align-items: center; }
+.mc-radice .mc-cruscotto .mc-pulsanti { position: static; width: 100%; max-width: none; margin: 0; display: flex; flex-wrap: wrap; justify-content: flex-start; overflow: visible; }
+.mc-radice .mc-cruscotto .mc-pulsanti .btn { position: relative; flex: 1 1 22%; min-width: 0; max-width: none; min-height: 50px; margin: 2px; padding: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; line-height: 1.15; border: 1px solid #7b858f; border-radius: 5px; background: #323940; box-shadow: inset 0 1px 0 #66707a, 0 2px 0 #0c0f12; }
+.mc-radice .mc-cruscotto .mc-pulsanti .btn[hidden] { display: none; } .mc-radice .mc-cruscotto .mc-pulsanti .btn:hover { background: #434c55; }
+.mc-radice .mc-cruscotto .mc-nome { font-size: 12.5px; } .mc-radice .mc-cruscotto .mc-tasto { right: 1px; top: 1px; padding: 0 3px; font-size: 10px; line-height: 13px; } .mc-radice .mc-cruscotto .mc-stato { font-size: 11px; }
+.mc-radice .mc-cruscotto .mc-pulsanti .btn[aria-pressed="true"] { background: #FCEB0C; color: #10161c; border-color: #fff; box-shadow: inset 0 -5px 0 #1c7bd6, 0 2px 0 #0c0f12; }
+.mc-radice .mc-cruscotto .mc-pulsanti .btn[aria-disabled="true"] { background: #1d2227; color: #c3ccd5; border-style: dashed; box-shadow: none; }
+.mc-radice .mc-cruscotto .mc-pulsanti .btn:focus { outline: 3px solid #FCEB0C; outline-offset: 1px; z-index: 1; } .mc-radice .mc-cruscotto .mc-pulsanti .mc-attesa { outline: 3px solid #FCEB0C; outline-offset: -1px; }
+.mc-radice .mc-cruscotto > .mc-btn-azione { position: absolute; left: 50%; bottom: calc(100% + 16px); transform: translateX(-50%); min-height: 60px; margin: 0; font-size: 18px; white-space: nowrap; border-color: #003F85; box-shadow: 0 0 0 3px #fff; }
+.cr-comando .mc-nome, .cr-comando .mc-stato { display: block; } .mc-radice:not(.mc-guidata) .mc-tasto { display: none; }
+/* con il cruscotto la svolta e la distanza stanno nel suo schermo: in alto restano la missione e «adesso» */
+.mc-cr-acceso .mc-nav-riga { display: none; } .mc-cr-acceso .mc-nav { min-height: 0; }
+/* modalità senza guida: radio, sottotitoli e pedali sopra la plancia */
+.mc-cr-acceso:not(.mc-guidata) .mc-radio { bottom: calc(var(--mc-fila) + 10px); max-height: calc(100% - var(--mc-fila) - 90px); }
+.mc-cr-acceso:not(.mc-guidata) .mc-sottotitoli { left: 324px; right: 12px; bottom: calc(var(--mc-fila) + 10px); font-size: 14px; }
+.mc-cr-acceso .mc-tp { bottom: calc(var(--mc-fila) + 14px) !important; }
+@media (any-pointer: coarse) { .mc-cr-acceso:not(.mc-guidata) .mc-radio, .mc-cr-acceso:not(.mc-guidata) .mc-sottotitoli { bottom: calc(var(--mc-fila) + 100px); } .mc-cr-acceso:not(.mc-guidata) .mc-radio { left: 8px; max-height: calc(100% - var(--mc-fila) - 180px); } .mc-radice .mc-cruscotto .mc-tasto { display: none; } }
+
+/* completo: volante grande con il tachimetro dietro, mappa nello schermo, radio con il testo intero */
+.mc-cr-completo .mc-cruscotto { --cr-v: 290px; height: 236px; padding-top: 12px; } .mc-cr-completo .cr-quadro { width: 300px; align-self: stretch; justify-content: center; overflow: hidden; margin: -12px 10px -6px 0; align-items: flex-start; }
+.mc-cr-completo .cr-volante { position: absolute; left: 5px; top: 8px; margin: 0; } .mc-cr-completo .cr-tach { width: calc(var(--cr-v) * .5); height: calc(var(--cr-v) * .345); margin-top: calc(var(--cr-v) * .085 + 4px); }
+.mc-cr-completo .cr-centro { flex-wrap: wrap; } .mc-cr-completo .cr-navi { flex: 1.3 1 260px; justify-content: flex-start; height: calc(100% - 24px); } .mc-cr-completo .cr-radio { flex: 1 1 190px; height: calc(100% - 24px); } .mc-cr-completo .cr-radio-testo { max-height: none; margin-top: 4px; }
+.mc-cr-completo .cr-carta { display: block; position: relative; flex: 1 1 auto; min-height: 60px; margin-top: 6px; } .mc-radice.mc-cr-completo .cr-carta .mc-mini { display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 1px solid #4a535c; border-radius: 4px; }
+.mc-cr-completo .cr-tasti { flex: 0 0 300px; } .mc-radice.mc-cr-completo .mc-cruscotto .mc-pulsanti .btn { flex-basis: 40%; }
+@media (min-width: 701px) { .mc-cr-completo.mc-guidata .mc-alto { max-width: calc(100% - 16px); } }
+@media (min-width: 701px) and (max-width: 1240px) and (min-height: 421px) {
+  .mc-cr-compatto .cr-radio { display: none; } .mc-cr-compatto .cr-tasti { flex-basis: 410px; } .mc-cr-completo .cr-tasti { flex-basis: 232px; } .mc-cr-completo .mc-cruscotto { --cr-v: 230px; } .mc-cr-completo .cr-quadro { width: 236px; }
+}
+@media (min-width: 1600px) and (min-height: 800px) { .mc-cr-compatto .cr-tasti { flex-basis: 620px; } .mc-cr-completo .mc-cruscotto { --cr-v: 380px; height: 300px; } .mc-cr-completo .cr-quadro { width: 392px; } .mc-cr-completo .cr-tasti { flex-basis: 360px; } .cr-svolta { font-size: 19px; } .cr-resto, .cr-radio-testo { font-size: 15px; } .cr-meta { font-size: 14px; } .mc-radice .mc-cruscotto .mc-pulsanti .btn { min-height: 54px; } }
+@media (min-width: 2400px) and (min-height: 1200px) {
+  .mc-cruscotto { --cr-v: 180px; padding: 16px 20px 12px; } .mc-cr-compatto .cr-tasti { flex-basis: 1000px; } .mc-cr-completo .mc-cruscotto { --cr-v: 700px; height: 540px; } .mc-cr-completo .cr-quadro { width: 720px; } .mc-cr-completo .cr-tasti { flex-basis: 680px; }
+  .cr-freccia { width: 88px; height: 88px; } .cr-svolta, .cr-vel { font-size: 34px; } .cr-resto, .cr-radio-testo { font-size: 26px; } .cr-meta, .cr-radio-stato { font-size: 24px; } .cr-targa { font-size: 20px; } .cr-spie { height: 32px; } .cr-spia { font-size: 18px; line-height: 26px; }
+  .mc-radice .mc-cruscotto .mc-pulsanti .btn { min-height: 92px; margin: 5px; } .mc-radice .mc-cruscotto .mc-nome { font-size: 24px; } .mc-radice .mc-cruscotto .mc-pulsanti .btn { font-size: 24px; } .mc-radice .mc-cruscotto .mc-stato { font-size: 20px; } .mc-radice .mc-cruscotto .mc-tasto { font-size: 16px; line-height: 22px; }
+  .mc-cr-completo .cr-navi, .mc-cr-completo .cr-radio { height: calc(100% - 36px); }
+}
+.mc-cr-acceso:not(.mc-guidata) .mc-radio h2 { margin: 0 0 4px; font-size: 15px; } .mc-cr-acceso:not(.mc-guidata) .mc-radio-btn { flex-direction: row; flex-wrap: wrap; } .mc-cr-acceso:not(.mc-guidata) .mc-radio-btn .btn { flex: 1 1 40%; min-width: 0; margin: 2px; padding: 4px 8px; font-size: 12px; }
+/* riquadro delle risposte radio più largo e basso: con la plancia la scena è meno alta; nel completo il messaggio è già nello schermo della radio */
+@media (min-width: 701px) and (min-height: 421px) {
+  .mc-cr-acceso.mc-guidata .mc-radio { width: 470px; max-width: 47%; max-height: calc(100% - var(--mc-fila) - 180px); } .mc-cr-acceso.mc-guidata .mc-radio-btn .btn { flex: 1 1 22%; min-width: 0; font-size: 12px; }
+  .mc-cr-completo.mc-guidata .mc-radio { max-height: calc(100% - var(--mc-fila) - 30px); } .mc-cr-completo.mc-cr-risposte .mc-radio-log, .mc-cr-completo .mc-sottotitoli { display: none; }
+}
+@media (min-width: 701px) and (max-width: 1240px) and (min-height: 421px) { .mc-cr-acceso.mc-guidata .mc-radio { width: 400px; max-width: 40%; } .mc-cr-acceso.mc-guidata .mc-radio-btn .btn { flex-basis: 30%; } .mc-cr-compatto.mc-guidata .mc-radio-log { max-height: 62px; } }
+@media (min-width: 701px) and (min-height: 421px) and (any-pointer: coarse) { .mc-cr-compatto.mc-guidata .mc-radio { max-height: calc(100% - var(--mc-fila) - 270px); } .mc-cr-completo.mc-guidata .mc-radio { max-height: calc(100% - var(--mc-fila) - 120px); } }
+/* spento, telefono in verticale: sette comandi in due righe */
+@media (max-width: 700px) and (min-height: 421px) { .mc-con-cr.mc-guidata:not(.mc-cr-acceso) .mc-pulsanti .btn:nth-child(n+4) { flex-basis: 18%; padding: 4px 2px; } .mc-con-cr.mc-guidata:not(.mc-cr-acceso) .mc-pulsanti .mc-nome { font-size: 13px; } }
+/* telefono in verticale: strumenti e navigatore su una riga, comandi sotto a tutta larghezza */
+@media (max-width: 700px) and (min-height: 421px) {
+  .mc-cruscotto { --cr-v: 58px; flex-wrap: wrap; padding: 6px 6px 4px; } .cr-quadro { margin-right: 6px; } .cr-volante { margin-right: 4px; } .cr-centro { flex: 1 1 0; } .cr-spie { display: none; }
+  .cr-schermo { padding: 3px 6px; } .cr-freccia { width: 36px; height: 36px; margin-right: 7px; } .cr-navi { position: relative; } .cr-vel { position: absolute; z-index: 1; right: 8px; bottom: 6px; padding: 1px 6px; font-size: 13px; background: #071019; border-radius: 4px; } .cr-svolta { font-size: 14px; } .cr-resto { font-size: 12px; } .cr-meta, .cr-radio { display: none; }
+  .cr-tasti { flex: 1 0 100%; margin: 4px 0 0; } .mc-radice .mc-cruscotto .mc-pulsanti .btn { flex: 1 1 22%; min-height: 48px; padding: 2px; } .mc-radice .mc-cruscotto .mc-nome, .mc-radice .mc-cruscotto .mc-pulsanti .btn { font-size: 12px; } .mc-radice .mc-cruscotto .mc-stato { font-size: 10.5px; }
+  .mc-cr-completo .mc-cruscotto { --cr-v: 156px; height: auto; } .mc-cr-completo .cr-quadro { width: 156px; height: 132px; margin: -6px 6px 0 0; } .mc-cr-completo .cr-volante { left: 0; top: 6px; }
+  .mc-cr-completo .cr-navi { flex: 1 0 100%; height: 126px; } .mc-cr-completo .cr-tasti { flex: 1 0 100%; } .mc-radice.mc-cr-completo .mc-cruscotto .mc-pulsanti .btn { flex-basis: 22%; } .mc-cr-completo .cr-carta { margin-top: 3px; min-height: 40px; }
+  .mc-cr-completo.mc-guidata .mc-nav { margin-right: 0; } .mc-cr-compatto.mc-guidata .mc-nav { min-height: 44px; } .mc-cr-compatto.mc-guidata .mc-adesso { margin-right: 104px; min-height: 52px; }
+  .mc-cr-acceso:not(.mc-guidata) .mc-radio { left: 8px; bottom: calc(var(--mc-fila) + 90px); max-height: calc(100% - var(--mc-fila) - 150px); } .mc-cr-acceso:not(.mc-guidata) .mc-sottotitoli { left: 8px; right: 8px; bottom: calc(var(--mc-fila) + 88px); font-size: 13px; }
+  .mc-radice .mc-cruscotto > .mc-btn-azione { bottom: calc(100% + 124px); }
+}
+/* schermi bassi: tutto su una riga */
+@media (max-height: 420px) {
+  .mc-cruscotto { --cr-v: 52px; padding: 4px; } .cr-quadro { margin-right: 4px; } .cr-volante { margin-right: 2px; } .cr-spie, .cr-meta, .cr-radio { display: none; } .cr-centro { flex: 0 0 148px; } .cr-schermo { padding: 2px 5px; } .cr-freccia { width: 32px; height: 32px; margin-right: 5px; } .cr-svolta, .cr-vel { font-size: 12px; } .cr-resto { font-size: 11px; }
+  .cr-tasti { flex: 1 1 0; min-width: 0; margin-left: 4px; overflow-x: auto; } .mc-radice .mc-cruscotto .mc-pulsanti { flex-wrap: nowrap; } .mc-radice .mc-cruscotto .mc-pulsanti .btn { flex: 1 0 58px; min-height: 48px; margin: 1px; padding: 2px 1px; } .mc-radice .mc-cruscotto .mc-nome, .mc-radice .mc-cruscotto .mc-pulsanti .btn { font-size: 10.5px; } .mc-radice .mc-cruscotto .mc-stato { font-size: 10px; } .mc-radice .mc-cruscotto .mc-tasto { display: none; }
+  .mc-cr-completo .mc-cruscotto { --cr-v: 138px; height: 112px; padding-top: 4px; } .mc-cr-completo .cr-quadro { width: 140px; margin: -4px 4px -4px 0; } .mc-cr-completo .cr-volante { left: 1px; top: 4px; }
+  .mc-cr-completo .cr-tasti { flex: 1 1 0; } .mc-cr-completo .cr-centro { flex: 0 0 230px; } .mc-cr-completo .cr-navi { height: 100%; flex: 1 1 100%; } .mc-cr-completo .cr-carta { margin-top: 2px; min-height: 30px; }
+  .mc-radice.mc-cr-completo .mc-cruscotto .mc-pulsanti { flex-wrap: wrap; } .mc-radice.mc-cr-completo .mc-cruscotto .mc-pulsanti .btn { flex: 1 1 22%; }
+  .mc-cr-acceso:not(.mc-guidata) .mc-sottotitoli { left: 8px; right: 8px; bottom: auto; font-size: 12px; max-height: 38px; overflow: hidden; } .mc-cr-acceso:not(.mc-guidata) .mc-radio { left: 160px; right: 160px; width: auto; max-width: none; bottom: calc(var(--mc-fila) + 4px); max-height: calc(100% - var(--mc-fila) - 10px); } .mc-cr-acceso:not(.mc-guidata) .mc-radio h2 { display: none; } .mc-cr-acceso:not(.mc-guidata) .mc-radio-log { max-height: 48px; } .mc-cr-acceso:not(.mc-guidata) .mc-radio-btn .btn { flex-basis: 22%; font-size: 11px; }
+  .mc-cr-acceso.mc-guidata .mc-radio, .mc-tocco .mc-cr-acceso.mc-guidata .mc-radio, .mc-tocco.mc-cr-acceso .mc-radio { bottom: calc(var(--mc-fila) + 4px); max-height: calc(100% - var(--mc-fila) - 8px); } .mc-cr-acceso.mc-guidata .mc-azione-grande { bottom: calc(var(--mc-fila) + 24px); }
+  .mc-cr-acceso .mc-zoom { bottom: calc(var(--mc-fila) + 90px); } .mc-cr-completo .mc-zoom { right: 162px; bottom: calc(var(--mc-fila) + 24px); } .mc-radice .mc-cruscotto > .mc-btn-azione { bottom: calc(100% + 20px); min-height: 50px; font-size: 15px; }
+}
+@media (max-width: 380px) and (min-height: 421px) { .mc-radice .mc-cruscotto .mc-nome, .mc-radice .mc-cruscotto .mc-pulsanti .btn { font-size: 11px; } .mc-radice .mc-cruscotto .mc-stato { font-size: 10px; } }
+/* ingrandimento in basso a sinistra: a destra finiva sotto il riquadro della radio */
+@media (min-width: 701px) and (min-height: 421px) { .mc-guidata .mc-zoom { top: auto; right: auto; left: 8px; bottom: calc(var(--mc-fila, 110px) + 100px); flex-direction: row; } }

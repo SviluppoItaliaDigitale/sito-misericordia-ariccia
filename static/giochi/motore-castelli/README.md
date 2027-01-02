@@ -47,5 +47,13 @@ Si accende solo se la modalità mette la sezione `guida` nel proprio `regole.jso
 - **Testi:** sezione `guida` di `testi.json`; la frase di «Adesso» ha una chiave per ogni stato restituito da `adesso()`.
 - **Agganci della modalità** in `avvia(radice, cfg)`: `tappa(sim)` dà titolo e luogo, `perche_spenti(sim)` il motivo del rifiuto. Azioni in più da dichiarare in `comandi.json`: `zoom_piu`, `zoom_meno`, `suggerimenti`, e nel gamepad `lampeggiante`, `camera`, `zoom_piu`, `zoom_meno`.
 
+## Cruscotto facoltativo (dal 02/01/2027): sezione `cruscotto` in `regole.json`
+Si accende solo se la modalità mette la sezione nel proprio `regole.json` (non dipende da `guida`): oggi «Emergenza simulata» e «Pronto intervento». `js/cruscotto.js`, prova `prova-cruscotto.mjs` nelle due modalità.
+- **Tre stati** scelti dal pulsante «Cruscotto», dal tasto T o dal gamepad: spento, compatto, completo. `iniziale` dice da quale partire su telefono e computer; poi vale la scelta ricordata sul dispositivo (chiave `cruscotto`).
+- **Dati veri della simulazione:** volante da `v.sterzo` per `volante_gradi` (destra = senso orario, anche in retromarcia), tachimetro da `|v.vel|`, spie freno e retromarcia, svolta e distanze dal navigatore, ultimo messaggio della radio. Le marce non sono simulate, quindi non compaiono.
+- **Nessun comando doppio:** la fila dei pulsanti si sposta nella plancia e torna al suo posto da spento; la scena finisce dove comincia la plancia, che non copre la strada.
+- **Per mezzo:** `predefinito` e `famiglie` (campo `famiglia` di `mezzi.json`): `plancia` (`auto`, `furgone`, `fuoristrada`, `camion`), `razze` (2, 3, 4), `volante_gradi`. Il disegno è stilizzato e senza marchi.
+- La modalità dichiara l'azione `cruscotto` (tasti e gamepad) nel proprio `comandi.json`. I testi stanno in `testi.json`, sezione `cruscotto`.
+
 ## Da fare
 Contenuti veri (mappe e missioni dei due siti, mezzi reali, testi, fonti dei finali), voci registrate al posto della voce a sillabe, taratura all'ascolto dei suoni, revisione del mondo da parte del geografo-cartografo, prova su telefoni veri.
