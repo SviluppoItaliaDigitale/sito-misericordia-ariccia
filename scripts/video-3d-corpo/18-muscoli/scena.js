@@ -50,7 +50,7 @@
 
   /* ============================================================ tempi: angolo del gomito (gradi) e inclinazione dello schema */
   const T_PIE = Math.max(3.0, TP(1, 'strutture', 0.4)), M3 = F(3, -0.08), E3 = F(4, -0.07), M5 = F(5, -0.06), E7 = F(8, -0.06), T_FL = TP(4, 'flessione', 0.65) - 0.5, T_ES = TP(4, 'estensione', 0.85) - 0.3, T_SUP = TP(6, 'supera', 0.2), T_DAN = TP(6, 'danneggiarsi', 0.5) - 0.2, T_DIS = TP(7, 'distorsione', 0.15) - 0.2, T_LES = TP(7, 'lesione', 0.7) - 0.2;
-  const ANG = chiavi([[0, 0], [T_PIE, 0], [T_PIE + 2.0, 92], [F(2, 0.02), 30], [TP(2, 'contrae', 0.2), 30], [TP(2, 'contrae', 0.2) + 2.2, 100], [F(2, 0.72), 42], [F(2, 1), 84], [E3, 20], [F(4, 0.16), 20], [F(4, 0.34), 96], [F(4, 0.50), 24], [T_FL, 24], [Math.min(T_FL + 1.3, T_ES - 0.05), 104], [T_ES, 104], [T_ES + 1.5, 10], [E7, 90], [F(9, 1), 90], [F(10, 0.16), 24], [F(10, 0.42), 96], [T_FINE, 14], [T_FINE + 0.8, 0]]);
+  const ANG = chiavi([[0, 0], [T_PIE, 0], [T_PIE + 2.0, 92], [F(2, 0.02), 30], [TP(2, 'contrae', 0.2), 30], [TP(2, 'contrae', 0.2) + 2.2, 100], [F(2, 0.72), 42], [F(2, 1), 84], [E3, 20], [F(4, 0.24), 20], [T_ES - 0.15, 104], [T_ES, 104], [T_ES + 1.5, 10], [E7, 90], [F(9, 1), 90], [F(10, 0.16), 24], [F(10, 0.42), 96], [T_FINE, 14], [T_FINE + 0.8, 0]]);
   const gr = Math.PI / 180, oscilla = t => 13 * Math.sin((t - M3) * 1.35), TILT = t => t < T_SUP - 0.6 ? oscilla(t) * (1 - ss(F(6, -0.10), T_SUP - 0.6, t)) : 25 * ss(T_SUP, T_DAN + 0.3, t) - 13 * ss(T_DAN + 1.0, T_DAN + 2.2, t), DANNO = t => ss(T_DAN - 0.1, T_DAN + 0.7, t);
 
   /* ============================================================ telecamera: il braccio si guarda di lato, dal lato sinistro */
@@ -74,8 +74,8 @@
     { id: 'tendine', titolo: 'Tendine', sotto: 'la trasmette all’osso', punto: suMus('bicipite', 1.022, 1), verso: { dx: 400, dy: 150 }, versoV: { dx: 200, dy: -150 }, inizio: TP(2, 'tendine', 0.6) - 0.2, fine: M3 },
     mac([-0.2, 1.3, 0.06], { id: 'osso', titolo: 'Ossa', sotto: 'aperte a metà', verso: { dx: -430, dy: -60 }, versoV: { dx: -190, dy: -130 }, inizio: TP(3, 'ossa', 0.2), fine: E3 }),
     mac(medLeg(1), { id: 'legamenti', titolo: 'Legamenti', sotto: 'tengono stabili le ossa', verso: { dx: 400, dy: 60 }, versoV: { dx: 130, dy: 260 }, inizio: TP(3, 'legamenti', 0.55) - 0.2, fine: E3 }),
-    { id: 'flette', titolo: 'Flessione', sotto: 'muscoli davanti', punto: suMus('bicipite', 1.18, 1), verso: { dx: -420, dy: -60 }, versoV: { dx: -120, dy: -200 }, inizio: T_FL - 0.9, fine: T_ES + 0.7 },
-    { id: 'estende', titolo: 'Estensione', sotto: 'muscolo dietro', punto: suMus('tricipite', 1.17, -1), verso: { dx: 400, dy: -60 }, versoV: { dx: 120, dy: -200 }, inizio: T_ES + 0.75, fine: M5 + 0.1 },
+    { id: 'flette', titolo: 'Flessione', sotto: 'muscoli davanti', punto: suMus('bicipite', 1.18, 1), verso: { dx: -300, dy: -150 }, versoV: { dx: -120, dy: -200 }, inizio: F(4, 0.24) + 0.25, fine: T_ES + 0.1 },
+    { id: 'estende', titolo: 'Estensione', sotto: 'muscolo dietro', punto: suMus('tricipite', 1.17, -1), verso: { dx: 400, dy: -60 }, versoV: { dx: 120, dy: -200 }, inizio: T_ES + 0.15, fine: M5 + 0.1 },
     mac([0.62, -0.72, 0.06], { id: 'cartilagine', titolo: 'Cartilagine', sotto: 'scorre e sopporta i carichi', colore: '#9fe3f2', verso: { dx: 430, dy: -130 }, versoV: { dx: 130, dy: -250 }, inizio: TP(5, 'cartilagine', 0.05) + 0.3, fine: F(6, -0.30) }),
     mac(medLeg(1, true), { id: 'distorsione', titolo: 'Distorsione', sotto: 'danno a un legamento', colore: '#FF9B8F', verso: { dx: 150, dy: -230 }, versoV: { dx: -190, dy: 280 }, inizio: T_DIS, fine: E7 }),
     mac([XM + 0.3, 0.1, 0.75], { id: 'lesione', titolo: 'Lesione muscolare', sotto: 'danno a un muscolo', colore: '#FF9B8F', verso: { dx: 330, dy: 200 }, versoV: { dx: -60, dy: -330 }, inizio: T_LES, fine: E7 })];
@@ -86,7 +86,7 @@
     FLUSSI.corpo(K, T, t, fig, 1, { fase: battito(t), polmoni: 0.06, coste: 0.20 }); q('costole', mix(0.10, 0.24, fig) * lon); q('colonna', mix(0.10, 0.34, fig) * lon); q('cinto', mix(0.55, 0.9, fig) * lon);
     for (const n of ['omero', 'ulna', 'radio', 'mano']) q(n, lon); for (const n of ['bicipite', 'brachiale', 'tricipite']) q(n, lon);
     av.quaternion.setFromAxisAngle(ASSE, -a * gr); const su = ss(0, 0.5, a1 - a), gi = ss(0, 0.5, a - a1), k = a / 104, chi = fin(t, F(4, 0), M5 + 0.3, 0.3, 0.3);
-    acc.flex.value = 0.9 * Math.max(su, fin(t, T_FL, T_ES, 0.3, 0.3)) * lon; acc.est.value = 0.9 * Math.max(gi * chi, fin(t, T_ES, T_ES + 2.2, 0.3, 0.5)) * lon;
+    acc.flex.value = 0.9 * Math.max(su, fin(t, F(4, 0.24), T_ES, 0.4, 0.3)) * lon; acc.est.value = 0.9 * Math.max(gi * chi, fin(t, T_ES, T_ES + 2.2, 0.3, 0.5)) * lon;
     if (lon > 0.01) { BIC(a * gr, 0.34 * k); BRA(a * gr, 0.26 * k); TRI(a * gr, 0.16 * (1 - k) * Math.max(acc.est.value, 0.2) - 0.10 * k); }
     const vis = 1 - ss(0.06, 0.18, d); macro.visible = vis > 0.01; if (macro.visible) { for (const m of MAT) { m.opacity = vis; m.depthWrite = vis > 0.6; } const ti = TILT(t) * gr, dan = DANNO(t), due = ss(F(6, -0.10), F(6, 0.10), t);
       const pv = ss(0, 25, TILT(t)) * ss(T_SUP - 0.6, T_SUP, t); sotto.rotation.z = -ti; sotto.position.set(-0.10 * pv, -0.22 * pv, 0); sopra.position.y = -0.035 * (0.5 - 0.5 * Math.cos((t - M5) * 1.35)) * fin(t, M5, F(6, -0.1), 0.5, 0.5);

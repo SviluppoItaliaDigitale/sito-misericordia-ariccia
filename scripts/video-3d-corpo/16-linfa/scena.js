@@ -36,16 +36,16 @@
 
   /* ============================================================ tempi e telecamera */
   const T_LIN = TP(1, 'linfatica', 0.8) - 0.5, T_RAC = TP(2, 'raccolta', 0.2), T_LI2 = TP(2, 'linfa', 0.5), M1 = F(1, 0.99) + 0.5, E1 = TP(2, 'scorre', 0.6) - 0.3, M2 = F(3, -0.10), E2 = F(3) + (F(3, 1) - F(3)) + 0.7, M7 = F(7, -0.05), E7 = F(7, 1) + 0.7;
-  const cT = VERT ? [0, 0.87, 0.08] : [-0.30, 0.83, 0.08], cD = VERT ? [0, 1.16, 0.06] : [0.34, 1.22, 0.06], cc = (x, y, dx) => VERT ? [x, y, 0.09] : [x + dx, y, 0.09], giu = (p, u, k) => [p[0], p[1] + k * u, p[2]], dT = VERT ? 0.0320 : 0.0370, dL = VERT ? 0.0360 : 0.0375;
+  const cT = VERT ? [0, 0.87, 0.08] : [-0.30, 0.83, 0.08], cD = VERT ? [0, 1.16, 0.06] : [0.34, 1.22, 0.06], cc = (x, y, dx) => VERT ? [x, y, 0.09] : [x + dx, y, 0.09], giu = (p, u, k) => [p[0], p[1] + k * u, p[2]], dT = VERT ? 0.0360 : 0.0400, dL = VERT ? 0.0385 : 0.0390;
   const CAM = K.riempi([
     { t: 0, c: cT, az: -28, el: 4, d: 4.6, dv: 0.86 }, { t: M1, az: 2, el: 4, d: 4.2, facilita: 'lineare' },
-    { t: M1 + 1.3, c: giu(PT, UB, VERT ? 0.5 : 0.75), az: -6, el: 5, d: dT, dv: 1 }, { t: E1, az: 8, el: 6, d: dT * 0.96, facilita: 'lineare' },
+    { t: M1 + 1.3, c: giu(PT, UB, VERT ? 0.05 : 0.05), az: -6, el: 5, d: dT, dv: 1 }, { t: E1, az: 8, el: 6, d: dT * 0.96, facilita: 'lineare' },
     { t: E1 + 1.4, c: VERT ? [0, 0.98, 0.08] : [0.06, 1.02, 0.08], az: -14, el: 4, d: VERT ? 3.2 : 2.9, dv: 1 }, { t: M2, az: 6, el: 4, d: VERT ? 2.9 : 2.6, facilita: 'lineare' },
-    { t: M2 + 1.3, c: giu(PL, UL, VERT ? 0.35 : 0.55), az: -10, el: 4, d: dL, dv: 1 }, { t: E2, az: 12, el: 6, d: dL * 0.96, facilita: 'lineare' },
+    { t: M2 + 1.3, c: giu(PL, UL, VERT ? -0.1 : 0), az: -10, el: 4, d: dL, dv: 1 }, { t: E2, az: 12, el: 6, d: dL * 0.96, facilita: 'lineare' },
     { t: F(4, 0.20), c: cc(0.01, 1.315, 0.05), az: -16, el: 6, d: VERT ? 0.78 : 0.66 }, { t: F(4, 0.99) + 0.6, az: 12, el: 8, d: VERT ? 0.66 : 0.56, facilita: 'lineare' },
     { t: F(5, 0.20), c: cc(0, 1.00, 0.08), az: -14, el: 4, d: VERT ? 0.95 : 0.85 }, { t: F(5, 0.99) + 0.6, c: cc(0, 1.08, 0.08), az: 8, el: 4, d: VERT ? 1.15 : 1.0, facilita: 'lineare' },
     { t: F(6, 0.16), c: cc(0.02, 1.20, 0.05), az: -10, el: 4, d: VERT ? 1.15 : 1.02 }, { t: M7, az: 14, el: 4, d: VERT ? 1.10 : 0.98, facilita: 'lineare' },
-    { t: M7 + 1.3, c: giu(PL, UL, VERT ? 0.35 : 0.55), az: -8, el: 4, d: dL, dv: 1 }, { t: E7, az: 6, el: 5, d: dL * 1.05, facilita: 'lineare' },
+    { t: M7 + 1.3, c: giu(PL, UL, VERT ? -0.1 : 0), az: -8, el: 4, d: dL, dv: 1 }, { t: E7, az: 6, el: 5, d: dL * 1.05, facilita: 'lineare' },
     { t: E7 + 1.4, c: cD, az: 16, el: 3, d: 2.5, dv: 1.0 }, { t: F(9, 0.0), az: -22, el: 3, d: 2.4, facilita: 'lineare' }, { t: F(9, 0.55), c: cT, az: -6, el: 4, d: 4.1, dv: 0.86 }, { t: TOTAL, az: 26, el: 5, d: 4.4, facilita: 'lineare' }]);
 
   /* ============================================================ schede */

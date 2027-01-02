@@ -38,6 +38,7 @@ window.TORACE = (function () {
       const g = PARTI.trachea.geometry, p = g.attributes.position, ix = g.index ? Array.from(g.index.array) : [...Array(p.count).keys()], sotto = i => { const y = G.get(ch(p.getX(i), p.getZ(i))); return y != null && p.getY(i) < y + 0.004; }, B = []; for (let i = 0; i < ix.length; i += 3) if (!sotto(ix[i]) && !sotto(ix[i + 1]) && !sotto(ix[i + 2])) B.push(ix[i], ix[i + 1], ix[i + 2]); window.__punte = (ix.length - B.length) / 3; g.setIndex(B); }
     const CUORE = ['atrio_dx', 'atrio_sx', 'ventricolo_dx', 'ventricolo_sx', 'coronarie', 'vene_cuore'], CC = [0xb34a42, 0xb34a42, 0xb34a42, 0xb34a42, 0xe23b30, 0x4f7fe8];
     CUORE.forEach((n, i) => parte(n, prepara(std(CC[i]), { vertice: VC, acceso: acc.cuo, tinta: [0.4, 0.1, 0.06] })));
+    for (const n of CUORE) PARTI[n].userData.unico = true;   // in trasparenza le pareti interne si disegnavano in ordine sparso: triangoli scuri sul cuore (puntata 15)
     parte('cervello', prepara(std(0xf0b8bd), { acceso: acc.cer, tinta: [0.34, 0.20, 0.23] })).userData.unico = true;
     parte('arterie', prepara(std(0xd32f2f), {})); parte('vene', prepara(std(0x4f7fe8), {})); parte('arterie_polm', prepara(std(0x4f7fe8), { vertice: V })); parte('vene_polm', prepara(std(0xd32f2f), { vertice: V }));
     const VASI = ['arterie', 'vene', 'arterie_polm', 'vene_polm'], cc = v3(P.cuore);
