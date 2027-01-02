@@ -61,7 +61,7 @@
     prv(0, yRos, { id: 'rossi', titolo: 'Globuli rossi', sotto: 'circa il 45 per cento', colore: '#FF9B8F', verso: { dx: 340, dy: 110 }, versoV: { dx: 300, dy: 0 }, inizio: TP(3, 'basso', 0.70), fine: M4 }),
     gr(buf, [0.1, -0.1, 1.2], { id: 'gbianchi', titolo: 'Globuli bianchi', verso: { dx: 330, dy: 210 }, versoV: { dx: 100, dy: 320 }, inizio: TP(4, 'bianchi', 0.6) - 0.2, fine: M5 }),
     gr(buf, t => posP(7, t), { id: 'piastrine', titolo: 'Piastrine', colore: '#FCEB0C', verso: { dx: -330, dy: -210 }, versoV: { dx: -100, dy: -320 }, inizio: TP(4, 'piastrine', 0.78) - 0.5, fine: M5 }),
-    { id: 'ossa', titolo: 'Midollo osseo', sotto: 'in molte ossa', punto: [0.085, VERT ? 0.965 : 0.950, 0.070], verso: { dx: 380, dy: 60 }, versoV: { dx: 150, dy: -200 }, inizio: TP(5, 'midollo', 0.18) - 0.80, fine: T_SP + 0.65 },
+    { id: 'ossa', titolo: 'Midollo osseo', sotto: 'in molte ossa', punto: [0.0, 1.19, 0.185], verso: { dx: 420, dy: 60 }, versoV: { dx: 220, dy: -230 }, inizio: TP(5, 'midollo', 0.18) - 0.80, fine: T_SP + 0.65 },
     gr(os, [1.3, 1.55, 0.05], { id: 'spugnoso', titolo: 'Osso spugnoso', verso: { dx: 420, dy: -130 }, versoV: { dx: 100, dy: -290 }, inizio: T_SP + 1.7, fine: M6 }),
     gr(os, [-0.75, -0.60, -0.1], { id: 'rosso', titolo: 'Midollo rosso', sotto: 'nelle cavità', colore: '#FF9B8F', verso: { dx: -460, dy: 130 }, versoV: { dx: -100, dy: 330 }, inizio: T_SP + 2.3, fine: M6 }),
     gr(fam, [SX[0], SX[1] + 0.7, 0.7], { id: 'madre', titolo: 'Cellula staminale', verso: { dx: 30, dy: -210 }, versoV: { dx: -230, dy: -40 }, inizio: TP(6, 'staminali', 0.1), fine: M7 }),
