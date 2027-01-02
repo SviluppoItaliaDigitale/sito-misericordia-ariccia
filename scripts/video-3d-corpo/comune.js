@@ -26,7 +26,7 @@ window.CORPO = function (cfg) {
   S.push(FINE_VOCE + 0.6);
   const F = (i, u = 0) => (i <= 1 && u <= 0 ? 0 : S[i - 1] + u * (S[i] - S[i - 1]));
   const TP = (riga, parola, riserva) => { for (const f of FRASI) if ((f.riga || 0) === riga && Array.isArray(f.parole))
-      for (const p of f.parole) if (p.w.toLowerCase().replace(/[^a-zàèéìòù0-9]/g, '') === parola) return p.t0; return F(riga, riserva); };
+      for (const p of f.parole) { const w = p.w.toLowerCase(), q = x => x.replace(/[^a-zàèéìòù0-9]/g, ''); if (q(w) === parola || w.split(/[’']/).some(x => q(x) === parola)) return p.t0; } (window.__senzaParola = window.__senzaParola || []).push(riga + ' ' + parola); return F(riga, riserva); };   // vale anche la parola dopo l'apostrofo; __senzaParola: quelle non trovate nella voce
   window.TOTAL = TOTAL;
 
   /* ---------- formato */
@@ -92,7 +92,14 @@ window.CORPO = function (cfg) {
         sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aSpento; varying float vSpento;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvSpento = aSpento;');
         sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vSpento;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.a *= 1.0 - vSpento; if (diffuseColor.a < 0.02) discard;'); };
       m.customProgramCacheKey = () => chiave() + '|sfuma'; }
-    const f = (i, a) => { at.array[i] = 1 - clamp(a); }; f.fine = () => { at.needsUpdate = true; }; return f;
+    /* chi sta sfumando si disegna a parte, dopo i pieni e senza scrivere la profondità: altrimenti un globulo quasi invisibile «morsicava»
+       quello dietro (puntata 4, giro del 2/1/2027). Il gemello condivide posizioni, colori e materiale */
+    const ge = im.geometry.clone(), ag = new THREE.InstancedBufferAttribute(new Float32Array(n).fill(1), 1); ag.setUsage(THREE.DynamicDrawUsage); ge.setAttribute('aSpento', ag);
+    const ve = new THREE.InstancedMesh(ge, m, 1); ve.instanceMatrix = im.instanceMatrix; ve.frustumCulled = false; ve.visible = false; ve.userData.gemello = true; ve.raycast = () => {};
+    Object.defineProperty(ve, 'count', { get: () => im.count, set: () => {} }); Object.defineProperty(ve, 'renderOrder', { get: () => im.renderOrder + 0.01, set: () => {} }); Object.defineProperty(ve, 'instanceColor', { get: () => im.instanceColor, set: () => {} });
+    let pd = false; ve.onBeforeRender = () => { pd = m.depthWrite; m.depthWrite = false; }; ve.onAfterRender = () => { m.depthWrite = pd; }; im.add(ve);
+    const f = (i, a) => { const k = clamp(a), pieno = k > 0.985; at.array[i] = pieno ? 0 : 1; ag.array[i] = pieno ? 1 : 1 - k; };
+    f.fine = () => { at.needsUpdate = ag.needsUpdate = true; let c = false; for (let i = 0; i < n && !c; i++) c = ag.array[i] < 0.98; ve.visible = c; }; return f;
   }
   const PARTI = {};
   /* un materiale a cui la scena riscrive depthWrite a ogni fotogramma («m.depthWrite = vis > 0.6») è un pezzo che compare o sparisce:
@@ -150,7 +157,7 @@ window.CORPO = function (cfg) {
     testo(c, cfg.titolo, Fa.sx, top, corpo, 600, '#FFFFFF'); testo(c, nomeScena, Fa.sx, top + Lh, corpo * 0.86, 700, KIT.giallo);
     if (stemma.naturalWidth) { const sw = Fa.stemma, sh = sw * stemma.naturalHeight / stemma.naturalWidth; c.drawImage(stemma, Fa.w - Fa.dx + (Fa.dx - sw) / 2 + 6, Fa.y + Fa.h / 2 - sh / 2, sw, sh); }
     const fr = LAY.firma;
-    if (cfg.firmaFondo) { c.font = `600 ${fr.corpo}px Montserrat`; const l = c.measureText('Misericordia di Ariccia').width; c.fillStyle = 'rgba(0,38,84,.86)'; c.beginPath(); c.roundRect(fr.x - 14, fr.y - 8, l + 28, fr.corpo + 20, 10); c.fill(); }   // targhetta dove dietro passano parti chiare
+    if (cfg.firmaFondo !== false) { c.font = `600 ${fr.corpo}px Montserrat`; const l = c.measureText('Misericordia di Ariccia').width; c.fillStyle = 'rgba(0,38,84,.86)'; c.beginPath(); c.roundRect(fr.x - 14, fr.y - 8, l + 28, fr.corpo + 20, 10); c.fill(); }   // targhetta dove dietro passano parti chiare
     c.shadowColor = 'rgba(0,22,54,.6)'; c.shadowBlur = 6; c.shadowOffsetY = 1;
     testo(c, 'Misericordia di Ariccia', fr.x, fr.y + fr.corpo, fr.corpo, 600, '#FFFFFF'); c.shadowColor = 'transparent';
     window.FIRMA_BOX = { x: fr.x, y: fr.y, w: Math.round(c.measureText('Misericordia di Ariccia').width), h: fr.corpo, corpo: fr.corpo };
@@ -241,9 +248,9 @@ window.CORPO = function (cfg) {
     const sovrapposti = () => { const e = aperti.filter(p => p[4] > 0.12), o = []; e.forEach((a, i) => e.slice(i + 1).forEach(b => { if (a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3]) o.push({ tipo: 'pannelli', dettagli: 'due schede accese una sull’altra' }); }));
       for (const s of schede) { const g = (stato.schede[s.id] || {}).geo; if (!g || !(window.__t > s.inizio + 0.3 && window.__t < s.fine - 0.2)) continue; for (const b of [...e, ...tasti.filter(p => p[4] > 0.5)]) if (g.x < b[0] + b[2] && b[0] < g.x + g.w && g.y < b[1] + b[3] && b[1] < g.y + g.h) o.push({ tipo: 'pannelli', dettagli: 'l’etichetta ' + s.id + ' copre una targa' }); } return o; };
     /* i globuli rossi sono sempre rossi: vivo con l'ossigeno, cupo senza, mai blu (1/1/2027). Vale per ogni geometria con userData.globulo */
-    const _gl = new THREE.Color(), _gi = new THREE.Color(), _gh = {}, nonRossi = () => { const o = []; scena.traverseVisible(m => { if (!m.isMesh || !m.geometry.userData.globulo || (m.material.transparent && m.material.opacity < 0.02)) return; const ic = m.instanceColor; for (let i = 0, n = ic ? m.count : 1; i < n; i++) { _gl.copy(m.material.color); if (ic) _gl.multiply(_gi.fromArray(ic.array, 3 * i)); _gl.getHSL(_gh, THREE.SRGBColorSpace); const g = _gh.h * 360; if ((g > 14 && g < 344) || _gh.s < 0.45) { o.push({ tipo: 'globuli', dettagli: 'un globulo rosso ha una tinta fuori dal rosso (#' + _gl.getHexString() + ')' }); break; } } }); return o; };
+    const _gl = new THREE.Color(), _gi = new THREE.Color(), _gh = {}, nonRossi = () => { const o = []; scena.traverseVisible(m => { if (!m.isMesh || m.userData.gemello || !m.geometry.userData.globulo || (m.material.transparent && m.material.opacity < 0.02)) return; const ic = m.instanceColor; for (let i = 0, n = ic ? m.count : 1; i < n; i++) { _gl.copy(m.material.color); if (ic) _gl.multiply(_gi.fromArray(ic.array, 3 * i)); _gl.getHSL(_gh, THREE.SRGBColorSpace); const g = _gh.h * 360; if ((g > 14 && g < 344) || _gh.s < 0.45) { o.push({ tipo: 'globuli', dettagli: 'un globulo rosso ha una tinta fuori dal rosso (#' + _gl.getHexString() + ')' }); break; } } }); return o; };
     /* due globuli che si attraversano: distanza dei centri minore della somma delle mezze larghezze lungo la congiungente (ellissoidi) */
-    const _um = new THREE.Matrix4(), urtano = () => { const o = []; scena.traverseVisible(m => { if (!m.isInstancedMesh || !m.geometry.userData.globulo || m.material.opacity < 0.3) return; const sp = m.geometry.attributes.aSpento, L = []; for (let i = 0; i < m.count; i++) { if (sp && sp.array[i] > 0.4) continue; m.getMatrixAt(i, _um); const e = _um.elements; if (Math.hypot(e[0], e[1], e[2]) > 1e-4) L.push(e.slice()); }
+    const _um = new THREE.Matrix4(), urtano = () => { const o = []; scena.traverseVisible(m => { if (!m.isInstancedMesh || m.userData.gemello || !m.geometry.userData.globulo || m.material.opacity < 0.3) return; const sp = m.geometry.attributes.aSpento, L = []; for (let i = 0; i < m.count; i++) { if (sp && sp.array[i] > 0.4) continue; m.getMatrixAt(i, _um); const e = _um.elements; if (Math.hypot(e[0], e[1], e[2]) > 1e-4) L.push(e.slice()); }
       let peggio = 1; const mezza = (e, x, y, z) => Math.hypot(e[0] * x + e[1] * y + e[2] * z, 0.5 * (e[4] * x + e[5] * y + e[6] * z), e[8] * x + e[9] * y + e[10] * z);
       for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i], b = L[j], x = b[12] - a[12], y = b[13] - a[13], z = b[14] - a[14], d = Math.hypot(x, y, z) || 1e-9, s = mezza(a, x / d, y / d, z / d) + mezza(b, x / d, y / d, z / d); peggio = Math.min(peggio, d / s); } if (peggio < 0.72) o.push({ tipo: 'urti', dettagli: 'due globuli rossi si attraversano (' + peggio.toFixed(2) + ')' }); }); return o; };
     /* salti: un pezzo che cambia modo di disegno (profondità) o compare/sparisce quando è già ben visibile cambia aspetto in un fotogramma.
@@ -251,11 +258,19 @@ window.CORPO = function (cfg) {
     const PRIMA = new Map(), fusi = new Set(Object.values(PARTI).filter(m => !m.userData.mai)); let tP = -9;
     const _b = new THREE.Vector3(), _k = new THREE.Vector3(), grande = m => { if (m.isInstancedMesh) return 1; m.updateWorldMatrix(true, false); const b = m.geometry.boundingSphere; if (!b) return 1; _b.copy(b.center).applyMatrix4(m.matrixWorld); _k.setFromMatrixScale(m.matrixWorld);
       const r = b.radius * Math.max(_k.x, _k.y, _k.z), dd = _b.distanceTo(camera.position); _b.project(camera); if (_b.z > 1 || Math.abs(_b.x) > 1.3 || Math.abs(_b.y) > 1.3) return -1; return clamp((r / Math.max(dd, 1e-6) * H / (2 * Math.tan(camera.fov * Math.PI / 360)) - 4) / 14); };   // quanto è grande a schermo
-    const salti = () => { const o = {}, vicini = Math.abs(window.__t - tP) < 0.08; tP = window.__t; scena.traverse(m => { if (!m.isMesh || fusi.has(m) || Array.isArray(m.material)) return; let v = true, im = false; for (let g = m; g; g = g.parent) { if (g.userData.intero || g.userData.miscela) im = true; if (!g.visible) v = false; }
-      const q = [v ? m.material.opacity : 0, m.material.depthWrite, grande(m)], p = PRIMA.get(m); PRIMA.set(m, q); if (!vicini || !p || im || p[2] < 0 || q[2] < 0 || m.material.userData.gestito >= 0) return; const nome = m.name || m.userData.nome || (m.geometry.type + ' #' + m.material.color.getHexString());
+    const salti = () => { const o = {}, vicini = Math.abs(window.__t - tP) < 0.08; tP = window.__t; scena.traverse(m => { if (!m.isMesh || m.userData.gemello || fusi.has(m) || Array.isArray(m.material)) return; let v = true, im = false; for (let g = m; g; g = g.parent) { if (g.userData.intero || g.userData.miscela) im = true; if (!g.visible) v = false; }
+      const q = [v ? m.material.opacity : 0, m.material.depthWrite, grande(m)], p = PRIMA.get(m); PRIMA.set(m, q); if (!vicini || window.__t < 0.1 || !p || im || p[2] < 0 || q[2] < 0 || m.material.userData.gestito >= 0) return; const nome = m.name || m.userData.nome || (m.geometry.type + ' #' + m.material.color.getHexString());
       if (p[0] > 0.15 && q[0] > 0.15 && p[1] !== q[1]) o['cambia aspetto: ' + nome] = 1; if (!m.isInstancedMesh && Math.abs(p[0] * p[2] - q[0] * q[2]) > 0.45) o['compare o sparisce di colpo: ' + nome] = 1; }); return Object.keys(o).map(k => ({ tipo: 'salto', dettagli: k })); };
-    if (window.__cercaSalti) window.__salti = salti;
-    window.__controlli = () => IMP.controlli(stato).concat(problemi, sovrapposti(), nonRossi(), urtano(), controlla ? controlla(window.__t) : []);
+    /* vuoto: per più di mezzo secondo niente da guardare, solo lo sfondo (puntata 29, 2/1/2027: 1,3 secondi di blu in un passaggio) */
+    const _im = new THREE.Matrix4(); let tV = -1, tU = -9; const vuoto = () => { const t = window.__t; let c = aperti.some(p => p[4] > 0.3);
+      if (!c) scena.traverseVisible(m => { if (c || !m.isMesh || [].concat(m.material)[0].opacity < 0.12) return; m.updateWorldMatrix(true, false);
+        if (m.isInstancedMesh) { for (let i = 0, k = Math.max(1, Math.floor(m.count / 60)); i < m.count && !c; i += k) { m.getMatrixAt(i, _im); _k.setFromMatrixScale(_im); if (_k.x < 1e-5) continue; _b.setFromMatrixPosition(_im).applyMatrix4(m.matrixWorld); const d = _b.distanceTo(camera.position); _b.project(camera); c = _b.z < 1 && Math.abs(_b.x) < 0.95 && Math.abs(_b.y) < 0.95 && _k.x * m.matrixWorld.getMaxScaleOnAxis() * (m.geometry.boundingSphere ? m.geometry.boundingSphere.radius : 1) / d * H / (2 * Math.tan(camera.fov * Math.PI / 360)) > 5; } return; }
+        if (!m.geometry.boundingSphere || m.geometry.attributes.position.version > 0) m.geometry.computeBoundingSphere(); const b = m.geometry.boundingSphere; _b.copy(b.center).applyMatrix4(m.matrixWorld); const px = b.radius * m.matrixWorld.getMaxScaleOnAxis() / Math.max(1e-9, _b.distanceTo(camera.position)) * H / (2 * Math.tan(camera.fov * Math.PI / 360)); _b.project(camera); c = _b.z < 1 && px > 45 && Math.abs(_b.x) < 0.95 + 2 * px / W && Math.abs(_b.y) < 0.95 + 2 * px / H; });
+      if (c || t - tU > 0.3 || t < tU) tV = -1; if (!c && tV < 0) tV = t; tU = t; return !c && t - tV > 0.5 ? [{ tipo: 'vuoto', dettagli: 'niente da guardare, solo lo sfondo' }] : []; };
+    /* senza disegno 3D i gruppi che sfumano interi restano nascosti: per controllarli si mostrano il tempo di guardarli */
+    const conGruppi = f => { if (!window.__senza3D) return f(); const g = miscele.filter(x => x.o() > 0.02); g.forEach(x => x.mostra(true)); const q = f(); g.forEach(x => x.mostra(false)); return q; };
+    if (window.__cercaSalti) window.__salti = () => salti().concat(conGruppi(vuoto));
+    window.__controlli = () => conGruppi(() => IMP.controlli(stato).concat(problemi, sovrapposti(), nonRossi(), urtano(), controlla ? controlla(window.__t) : []));
     Promise.all([IMP.caricaFont(), new Promise(r => { if (stemma.complete) r(); else stemma.onload = r; })]).then(() => {
       render(0); window.CORNICE_ESITO = window.corniceSovrapposta(telaCornice, fondo); window.__ready = true; });
   }

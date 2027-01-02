@@ -102,7 +102,7 @@
     K.chiusura(s2, t, T_FINE, { frase: 'La riparazione ha i suoi limiti:\ndiffida dei miracoli' });
   }
   const YY = r => -2.05 + 0.98 * r - 0.058 * r * r, _mt = new THREE.Matrix4(), _qt = new THREE.Quaternion(), _st = new THREE.Vector3();
-  function ALF(I, i, a) { I.im.geometry.attributes.aSpento.array[i] = 1 - clamp(a); }
+  function ALF(I, i, a) { I.alfa(i, a); }
   const EFF = []; for (const e of [[M3 + 0.5, 'tuffo'], [T_DIV, 'passaggio'], [F(4, 0.0), 'passaggio'], [E4 + 0.6, 'tuffo'], [M6 + 0.5, 'tuffo'], [E6 + 0.4, 'passaggio'], [E9 + 0.5, 'tuffo'], [M11 + 0.5, 'passaggio'], [E11 + 0.5, 'passaggio'], [E13 + 0.5, 'passaggio'], [E14 + 0.5, 'passaggio'], [T_FINE + 0.4, 'passaggio']]) EFF.push({ file: e[1], evento: e[0] });
   for (const s of SCHEDE) EFF.push({ file: 'scheda', evento: s.inizio + 0.12 }); for (const x of [F(12, 0.04), F(15, 0.12), F(16, 0.05), F(17, 0.05), F(18, 0.07)]) EFF.push({ file: 'scheda', evento: x });
   window.__audio = { effetti: EFF, finale: T_FINE + 0.5, totale: TOTAL, sezioni: [0, F(3), F(5), F(7), F(10), F(12), F(14), F(15), T_FINE] };

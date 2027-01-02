@@ -21,7 +21,12 @@ with sync_playwright() as p:
             for d in range(0, tot, 40):
                 for t, k in g.evaluate(GIRO, [d, min(40, tot - d), PASSO]): G.setdefault(k, []).append(t)
             print(f'{f} {fo}: {tot} istanti, {len(G)} problemi', flush=True); male += len(G)
-            for k, t in G.items(): print(f'   {t[0]:.1f}–{t[-1]:.1f} s ({len(t)}) · {k}', flush=True)
+            for k, t in G.items():
+                tratti = [[t[0], t[0]]]
+                for v in t[1:]:
+                    if v - tratti[-1][1] < 2.5 * PASSO: tratti[-1][1] = v
+                    else: tratti.append([v, v])
+                print('   ' + ', '.join(f'{x:.1f}–{y:.1f}' for x, y in tratti[:12]) + f' s ({len(t)}) · {k}', flush=True)
             g.close()
     b.close()
 sys.exit(1 if male else 0)
