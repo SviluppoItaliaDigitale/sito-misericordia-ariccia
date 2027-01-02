@@ -197,6 +197,27 @@ def tabelle():
     return (json.dumps(esito, ensure_ascii=False, indent=1) + "\n").encode()
 
 
+def giro_pedine(t):
+    """I dati di gioco restano quelli dell'originale; solo le quattro pedine sono della Misericordia.
+    Stessa configurazione del generatore dei PDF, nessun cambio alle regole, carte o tabellone.
+    """
+    intestazione, separatore, resto = t.partition("window.GIRO = ")
+    if not separatore or not resto.rstrip().endswith(";"):
+        raise SystemExit("❌ Il giro dell'emergenza: struttura dei dati cambiata")
+    dati = json.loads(resto.rstrip()[:-1])
+    ente = json.loads((QUI / "giro-ente.json").read_text(encoding="utf-8"))
+    mezzi = ente["pedine"]
+    if len(mezzi) != 4 or len({v["nome"] for v in mezzi}) != 4 or not all(v.get("svg") for v in mezzi):
+        raise SystemExit("❌ Il giro dell'emergenza: servono quattro mezzi diversi della Misericordia")
+    dati["mezzi"] = [v["nome"] for v in mezzi]
+    # Badge del giocatore, identico a quello di scripts/giro-emergenza/pedine.py nell'originale.
+    dati["pedine"] = [v["svg"] + (
+        f'<g><circle cx="12" cy="12" r="10" fill="{dati["colori"][i]}" stroke="#fff" stroke-width="1.8"/>'
+        f'<text x="12" y="16.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">{i + 1}</text></g>'
+    ) for i, v in enumerate(mezzi)]
+    return intestazione + separatore + json.dumps(dati, ensure_ascii=False, separators=(",", ":")) + ";\n"
+
+
 def converti(f, rel):
     if f.suffix not in TESTO:
         nostro = QUI / "proprie" / rel  # voci registrate di nuovo per i testi della Misericordia
@@ -222,6 +243,8 @@ def converti(f, rel):
     for da, a in COLORI:
         t = re.sub(re.escape(da), a, t, flags=re.I)
     t = re.sub(r"@@([a-z-]+\.html)@@", lambda m: js_testo(m.group(1)), t)
+    if rel == "primaria/giro-dell-emergenza/js/dati.js":
+        t = giro_pedine(t)
     extra = []
     if f.suffix == ".html":
         t = re.sub(r'\n[ \t]*(?:<link [^>]*ambiente\.css[^>]*>|<script [^>]*ambiente\.js[^>]*></script>|<a class="amb-primo".*?</a>)', "", t)
