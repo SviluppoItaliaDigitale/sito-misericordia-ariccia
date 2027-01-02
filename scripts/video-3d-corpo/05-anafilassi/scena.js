@@ -35,8 +35,8 @@
     { t: E2, az: -8, el: 4, d: VERT ? 0.0205 : 0.0230, facilita: 'lineare' },
     { t: F(5, 0.14), c: VERT ? [0, 1.14, 0.06] : [0.34, 1.27, 0.06], az: 14, el: 3, d: 2.5, dv: 1.0 },
     { t: F(7, -0.04), az: -14, el: 3, d: 2.4, facilita: 'lineare' },
-    { t: F(7, 0.14), c: VERT ? [0, 0.62, 0.06] : [0.40, 0.92, 0.06], az: 28, el: 3, d: VERT ? 5.7 : 3.5, dv: 1.0 },
-    { t: F(9, -0.05), az: 20, el: 3, d: VERT ? 5.6 : 3.4, facilita: 'lineare' },
+    { t: F(7, 0.14), c: VERT ? [0, 0.38, 0.06] : [0.40, 0.92, 0.06], az: 28, el: 3, d: VERT ? 5.2 : 3.5, dv: 1.0 },
+    { t: F(9, -0.05), az: 20, el: 3, d: VERT ? 5.1 : 3.4, facilita: 'lineare' },
     { t: F(9, 0.20), c: VERT ? [0, 1.14, 0.06] : [0.34, 1.27, 0.06], az: 8, el: 3, d: 2.5 },
     { t: F(11, -0.03), az: -16, el: 3, d: 2.4, facilita: 'lineare' },
     { t: F(11, 0.16), c: cT, az: -6, el: 4, d: 4.5, dv: 0.86 },
@@ -52,7 +52,7 @@
     mac(t => v3([VERT ? 0.6 : 1.9, V.g.position.y - mix(1, 1.38, ss(T_DIL, T_DIL + 1.5, t)) + 0.35, -0.1]), { id: 'vaso', titolo: 'Il vaso si dilata', sotto: 'e il liquido esce nei tessuti', colore: '#FF9B8F', verso: { dx: 330, dy: -160 }, versoV: { dx: 120, dy: -190 }, inizio: T_DIL + 0.5, fine: E1 }),
     Object.assign({ id: 'gonfia', titolo: 'La parete si gonfia', colore: '#FF9B8F', verso: { dx: 540, dy: -130 }, versoV: { dx: 150, dy: -470 }, inizio: Math.max(T_GON, M2 + 0.9), fine: E2 }, nel(s => pr((s.Rp + s.rL) / 2, 0.75, 0.56))),
     Object.assign({ id: 'stringe', titolo: 'Il bronco si restringe', colore: '#FF9B8F', verso: { dx: -520, dy: 260 }, versoV: { dx: -60, dy: 430 }, inizio: T_RES + 0.3, fine: E2 }, nel(s => pr(s.rL * 0.9, 3.9, 0.55))),
-    { id: 'coscia', titolo: 'Lato esterno della coscia', punto: COSCIA, verso: { dx: -520, dy: 60 }, versoV: { dx: -190, dy: -230 }, inizio: TP(7, 'usarlo', 0.5), fine: F(9, -0.06) }];
+    { id: 'coscia', titolo: 'Lato esterno della coscia', punto: COSCIA, verso: { dx: -520, dy: 60 }, versoV: { dx: -240, dy: -170 }, inizio: TP(7, 'usarlo', 0.5), fine: F(9, -0.06) }];
   const SCENE = [{ nome: 'La difesa del corpo', inizio: 0 }, { nome: 'Una reazione gravissima', inizio: F(2, -0.02) }, { nome: 'Che cosa succede ai vasi', inizio: F(3, -0.03) }, { nome: 'Pressione e respiro', inizio: F(4, -0.03) }, { nome: 'Come si riconosce', inizio: F(5, -0.03) }, { nome: 'Che cosa fare', inizio: F(6, -0.03) }, { nome: 'La posizione giusta', inizio: F(9, -0.03) }, { nome: 'L’adrenalina', inizio: F(11, -0.03) }];
   const SEGNI = [['difficoltà a respirare', TP(5, 'difficoltà', 0.1)], ['perdita di forza', TP(5, 'forza', 0.35) - 0.2], ['svenimento', TP(5, 'svenire', 0.5) - 0.1]];
   function segni(c, t) { const a = fin(t, SEGNI[0][1] - 0.5, F(6, -0.05), 0.45, 0.4); if (a <= 0.001) return; const Z = VERT ? { x: 110, y: 850, w: 830, r: 72 } : { x: 1230, y: 270, w: 590, r: 84 };
