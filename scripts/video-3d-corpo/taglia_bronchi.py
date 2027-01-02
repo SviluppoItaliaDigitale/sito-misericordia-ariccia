@@ -1,0 +1,88 @@
+"""taglia_bronchi.py — accorcia i bronchi dell'atlante che scendono sotto la cupola del diaframma. Il taglio è netto: ogni
+triangolo si divide sul confine, il tubo si chiude con un tappo, i pezzi rimasti staccati si tolgono e il percorso dell'aria
+finisce dove finisce il ramo. Togliere i triangoli interi lasciava rami strappati, un frammento nel vuoto e aria fuori dai
+bronchi (puntata 2, revisione del 2/1/2027).
+Uso: python3 taglia_bronchi.py anatomia.json uscita.json   (si ferma se la superficie resta aperta). Alessandro Cuollo."""
+import base64, collections, json, os, sys
+import numpy as np
+from scipy import ndimage as nd
+from scipy.spatial import cKDTree
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'video-3d-rcp'))
+from anatomia import aperti, impacchetta, salda
+MARGINE, PASSO = 0.004, 0.002
+
+
+def apri(g):
+    v = np.frombuffer(base64.b64decode(g['pos']), np.uint16).reshape(-1, 3) / 65535 * np.array(g['sc']) + np.array(g['lo'])
+    return v, np.frombuffer(base64.b64decode(g['idx']), np.uint32 if g['i32'] else np.uint16).reshape(-1, 3).astype(int)
+
+
+def cupola(v, f):
+    """altezza della faccia alta del diaframma in ogni punto (x, z), prolungata fuori dal bordo"""
+    lo = v.min(0)[[0, 2]] - 0.04; n = np.ceil((v.max(0)[[0, 2]] + 0.04 - lo) / PASSO).astype(int) + 1; Y = np.full(n, -9.0)
+    a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]; k = int(max(np.linalg.norm(b - a, axis=1).max(), np.linalg.norm(c - a, axis=1).max()) / PASSO * 1.5) + 2
+    for i in range(k + 1):
+        for j in range(k + 1 - i):
+            p = a + (b - a) * i / k + (c - a) * j / k; q = np.round((p[:, [0, 2]] - lo) / PASSO).astype(int); np.maximum.at(Y, (q[:, 0], q[:, 1]), p[:, 1])
+    vuoto = Y < -8; i = nd.distance_transform_edt(vuoto, return_distances=False, return_indices=True); Y = nd.gaussian_filter(Y[tuple(i)], 1.5)
+    return lambda p: nd.map_coordinates(Y, ((p[:, [0, 2]] - lo) / PASSO).T, order=1, mode='nearest')
+
+
+def pezzi(n, f):
+    p = np.arange(n)
+    def r(i):
+        while p[i] != i: p[i] = p[p[i]]; i = p[i]
+        return i
+    for a, b, c in f: p[r(a)] = r(b); p[r(b)] = r(c)
+    return np.array([r(i) for i in range(n)])
+
+
+def taglia(v, f, s):
+    V, F, E, nuovi = list(v), [], {}, collections.defaultdict(list)
+    def mezzo(i, j):
+        k = (min(i, j), max(i, j))
+        if k not in E: u = s[k[0]] / (s[k[0]] - s[k[1]]); E[k] = len(V); V.append(v[k[0]] * (1 - u) + v[k[1]] * u)
+        return E[k]
+    for t in f:
+        su = s[t] > 0; m = su.sum()
+        if m == 3: F.append(list(t)); continue
+        if m == 0: continue
+        i = int(np.argmax(su)) if m == 1 else int(np.argmin(su)); a, b, c = t[i], t[(i + 1) % 3], t[(i + 2) % 3]; p, q = mezzo(a, b), mezzo(a, c)
+        if m == 1: F.append([a, p, q]); nuovi[q].append(p)          # lato di taglio percorso al contrario: il tappo guarda fuori
+        else: F += [[p, b, c], [p, c, q]]; nuovi[p].append(q)
+    tappi = 0
+    while nuovi:
+        i = next(iter(nuovi)); giro = [i]
+        while True:
+            j = nuovi[giro[-1]].pop()
+            if not nuovi[giro[-1]]: del nuovi[giro[-1]]
+            if j == i: break
+            giro.append(j)
+        o = len(V); V.append(np.mean([V[x] for x in giro], axis=0)); tappi += 1
+        F += [[giro[x], giro[(x + 1) % len(giro)], o] for x in range(len(giro))]
+    return np.array(V), np.array(F), tappi
+
+
+def main():
+    A = json.load(open(sys.argv[1])); G = A['gruppi']; h = cupola(*apri(G['diaframma'])); v, f = salda(*apri(G['trachea']))
+    lab0 = pezzi(len(v), f); s = v[:, 1] - h(v) - MARGINE; s[np.abs(s) < 1e-7] = 1e-7
+    V, F, tappi = taglia(v, f, s); lab = pezzi(len(V), F); usati = np.unique(F); C = [np.array([i for i in usati if lab[i] == k]) for k in np.unique(lab[usati])]
+    # si tiene ciò che è ancora attaccato alla trachea; nell'atlante i segmenti si toccano senza essere saldati
+    C.sort(key=len, reverse=True); cima = max(range(len(C)), key=lambda i: V[C[i]][:, 1].max()); dentro = {cima}; fronte = [cima]; T = [cKDTree(V[c]) for c in C]
+    while fronte:
+        i = fronte.pop()
+        for j in range(len(C)):
+            if j not in dentro and T[i].sparse_distance_matrix(T[j], 0.0025).nnz: dentro.add(j); fronte.append(j)
+    tieni = {lab[C[i][0]] for i in dentro}; via = [len(C[i]) for i in range(len(C)) if i not in dentro]; F = F[[lab[t[0]] in tieni for t in F]]
+    u, k = np.unique(F, return_inverse=True); V, F = V[u], k.reshape(-1, 3); ap = aperti(V, F); print(f"{sys.argv[1]}: {len(f)} -> {len(F)} triangoli, {tappi} tappi, {len(via)} pezzi staccati tolti {via}, aperti {ap}")
+    if (ap if isinstance(ap, (int, float)) else ap[0]): sys.exit('superficie aperta')
+    G['trachea'] = impacchetta(V, F); corti = []
+    for b in A['bronchi']:
+        P = np.array(b['punti']); q = P[:, 1] - h(P) - MARGINE; fine = len(P)
+        for i in range(len(P)):
+            if P[i, 1] < 1.30 and q[i] < 0.0005: fine = i; break
+        if fine < len(P): corti.append(f"{b['nome']} {b['lung'] * 1000:.0f}"); P = P[:max(fine, 2)]; b['punti'], b['raggio'] = P.round(5).tolist(), b['raggio'][:len(P)]; b['lung'] = round(float(np.linalg.norm(np.diff(P, axis=0), axis=1).sum()), 4); corti[-1] += f"->{b['lung'] * 1000:.0f} mm"
+    print('   percorsi accorciati:', '; '.join(corti) or 'nessuno'); A['bronchi_tagliati'] = True; json.dump(A, open(sys.argv[2], 'w'), separators=(',', ':'))
+
+
+if __name__ == '__main__': main()

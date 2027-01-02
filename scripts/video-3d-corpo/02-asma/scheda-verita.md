@@ -17,12 +17,12 @@ Asthma?», <https://www.nhlbi.nih.gov/health/asthma>; **[F]** NHLBI, «Causes an
 | 5 | Nella crisi passa meno aria, ma non si ferma del tutto. | [E] |
 | 6 | Il broncodilatatore rilassa il **muscolo**; gonfiore e muco non spariscono di colpo. | [A] |
 | 7 | Segni: fischi, tosse, fiato corto, oppressione al petto. | [A], [B] |
-| 8 | Persona **seduta, leggermente in avanti, braccia appoggiate**; mai sdraiata. | [D] |
+| 8 | Persona **seduta, leggermente in avanti, braccia appoggiate**; mai sdraiata. | [D]; Global First Aid Reference Centre (IFRC), «Asthma attack», <https://www.globalfirstaidcentre.org/asthma-attack/> |
 | 9 | Inalatore **della persona**, con distanziatore se c'è; nessun numero di spruzzi, nessuna marca. | [C] p. 12 |
 | 10 | 112 se è grave o non migliora, senza aspettare. | [A], [D] |
 | 11 | Distanziatore con il boccaglio alla bocca; inalatore nel distanziatore con la bomboletta **in alto**, retto dalla mano. | MedlinePlus, uso dell'inalatore con distanziatore, <https://medlineplus.gov/ency/patientinstructions/000042.htm> |
 
-Nella pagina della puntata va scritto che l'effetto del farmaco richiede qualche minuto e che senza inalatore si chiama il 112.
+Nella pagina va scritto che si chiama il 112 se i sintomi non passano poco dopo il farmaco (NHLBI, «Asthma Attack») o se manca l'inalatore; nessun tempo in minuti.
 
 Disegnati e coperti dalla nota «SCHEMA · NON IN SCALA»: il bronco ingrandito, il muco, l'aria, la figura seduta.
 

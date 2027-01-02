@@ -4,7 +4,7 @@ Un ormone raggiunge tutto il corpo, ma agisce solo sulle cellule che hanno il re
 Ne bastano quantità molto piccole.
 Partiamo dalla base del cervello. Qui c'è l'ipofisi, grande circa come un pisello.
 È collegata all'ipotalamo, una zona del cervello che ne guida il lavoro.
-Per la tiroide, l'ipotalamo produce un ormone, il ti erre acca. L'ipofisi risponde con un altro ormone, il ti esse acca. | Per la tiroide, l'ipotalamo produce un ormone, il TRH. L'ipofisi risponde con un altro ormone, il TSH. || Per la tiroide, l'ipotalamo produce un ormone, il TRH. L'ipofisi risponde con un altro ormone, il TSH.
+Per la tiroide, l'ipotalamo produce un ormone, il ti erre acca. L'ipofisi risponde con un altro ormone, il ti èsse acca. | Per la tiroide, l'ipotalamo produce un ormone, il TRH. L'ipofisi risponde con un altro ormone, il TSH.|| Per la tiroide, l'ipotalamo produce un ormone, il TRH. L'ipofisi risponde con un altro ormone, il TSH.
 Il TSH viaggia nel sangue e raggiunge la tiroide, nella parte anteriore del collo.
 La tiroide risponde producendo ormoni che contengono iodio. Influenzano il modo in cui usiamo l'energia, la temperatura e il battito del cuore.
 Quando nel sangue sono abbastanza, ipotalamo e ipofisi riducono i loro segnali. Quando scarseggiano, li aumentano.

@@ -92,4 +92,10 @@ piani della puntata 1). `semplifica()` in `scripts/video-3d-rcp/anatomia.py` ora
 trasparenza, come la trachea, si disegna con `velo()` di `comune.js`: una sola faccia, quella davanti, misurata a parte. Mai azzerare la profondità
 della scena: gli organi pieni disegnati prima (diaframma, capillari, vasi) finivano in disordine (secondo giro della puntata 1). Dopo un cambio dei tempi di una scena si rifà sempre
 `audio.py`: gli effetti seguono le schede. `centroZona: true` (puntate 1 e 2) tiene il bersaglio al centro della zona delle animazioni.
+I bronchi che nell'atlante scendono sotto la cupola del diaframma si accorciano nel modello con `taglia_bronchi.py IN OUT` (obbligatorio dalla puntata 2: `torace.js`
+si ferma se manca): ramo chiuso da un tappo, niente pezzi staccati, aria che finisce dove finisce il ramo.
 Arterie e vene condividono la stessa misura, così davanti si vede il vaso più vicino; le costole si attenuano dove passano dietro un vaso (`dietro()`).
+
+## Omografi (2/1/2027)
+La voce prende la prima pronuncia del DiPI, che per le parole con due letture può essere quella sbagliata (lèggere/leggère, vénti/vènti). `python3 omografi.py`
+elenca le parole da decidere: si scrive l'accento in `frasi.txt` («testo per la voce|| testo a schermo») oppure si aggiunge la parola a `omografi-visti.txt`.

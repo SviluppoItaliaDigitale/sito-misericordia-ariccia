@@ -33,9 +33,8 @@ window.TORACE = (function () {
     LOBI.forEach((n, i) => { const m = parte(n, prepara(std(COL[i], { depthWrite: false, side: THREE.FrontSide }), { lobo: true, vertice: V, acceso: acc.pol, tinta: [0.30, 0.10, 0.10] })); m.renderOrder = 4; m.userData.mai = true; });
     parte('trachea', prepara(std(0xdfeaf2), { vertice: V, acceso: acc.bro, tinta: [0.10, 0.30, 0.42] })).renderOrder = 2; parte('laringe', prepara(std(0xcfe0ea), {})).renderOrder = 2; PARTI.trachea.userData.mai = PARTI.laringe.userData.mai = true;
     parte('diaframma', prepara(std(0xc24a52, { roughness: 0.7 }), { vertice: V, acceso: acc.dia, tinta: [0.34, 0.07, 0.10] })).renderOrder = 1;
-    // le punte dei bronchi che nell'atlante bucano la cupola del diaframma si tolgono: da fuori sembravano un frammento bianco (puntata 3)
-    { const D = PARTI.diaframma.geometry.attributes.position, G = new Map(), c = 0.006, ch = (x, z) => Math.round(x / c) + ',' + Math.round(z / c); for (let i = 0; i < D.count; i++) { const k = ch(D.getX(i), D.getZ(i)), y = D.getY(i); if (!(G.get(k) > y)) G.set(k, y); }
-      const g = PARTI.trachea.geometry, p = g.attributes.position, ix = g.index ? Array.from(g.index.array) : [...Array(p.count).keys()], sotto = i => { const y = G.get(ch(p.getX(i), p.getZ(i))); return y != null && p.getY(i) < y + 0.004; }, B = []; for (let i = 0; i < ix.length; i += 3) if (!sotto(ix[i]) && !sotto(ix[i + 1]) && !sotto(ix[i + 2])) B.push(ix[i], ix[i + 1], ix[i + 2]); window.__punte = (ix.length - B.length) / 3; g.setIndex(B); }
+    // i bronchi che nell'atlante scendono sotto la cupola del diaframma sono già accorciati nel modello, con il ramo chiuso e l'aria che finisce lì (taglia_bronchi.py)
+    if (!A.bronchi_tagliati) throw new Error('modello con i bronchi non accorciati: passare da taglia_bronchi.py');
     const CUORE = ['atrio_dx', 'atrio_sx', 'ventricolo_dx', 'ventricolo_sx', 'coronarie', 'vene_cuore'], CC = [0xb34a42, 0xb34a42, 0xb34a42, 0xb34a42, 0xe23b30, 0x4f7fe8];
     CUORE.forEach((n, i) => parte(n, prepara(std(CC[i]), { vertice: VC, acceso: acc.cuo, tinta: [0.4, 0.1, 0.06] })));
     for (const n of CUORE) PARTI[n].userData.unico = true;   // in trasparenza le pareti interne si disegnavano in ordine sparso: triangoli scuri sul cuore (puntata 15)

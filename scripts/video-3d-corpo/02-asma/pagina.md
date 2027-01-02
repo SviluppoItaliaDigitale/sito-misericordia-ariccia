@@ -27,14 +27,15 @@ Il **broncodilatatore** prescritto dal medico rilassa il muscolo e allarga il pa
 
 ## Come aiutare
 
-- Fai stare la persona **seduta**, un po' in avanti, con le braccia appoggiate. Non farla sdraiare.
+- Aiutala a mettersi in una posizione comoda: **seduta**, anche un po' in avanti con le braccia appoggiate. Non farla sdraiare.
 - Aiutala a usare il **suo** inalatore di emergenza, secondo le sue indicazioni e con il distanziatore se ce l'ha. Mai quello di un'altra persona.
-- Se l'inalatore non c'è, se il disturbo è grave o non migliora, chiama subito il **112**.
+- Se l'inalatore non c'è, se il disturbo è grave o peggiora, se non passa poco dopo il farmaco, chiama subito il **112**.
+- Se la persona non risponde e non respira normalmente, chiama il **112** e inizia la [rianimazione](/video-corsi/#rianimazione).
 
-Sono segni gravi non riuscire a parlare, avere labbra o dita blu, essere assonnati o confusi. Se si gonfiano **labbra o lingua** può essere una reazione allergica grave, l'anafilassi: chiama subito il **112**.
+Sono segni gravi non riuscire a parlare, avere labbra o dita blu, essere assonnati o confusi. Se si gonfiano **labbra o lingua** può essere una reazione allergica grave, l'anafilassi: chiama subito il **112** e, se la persona ha l'autoiniettore di adrenalina, aiutala a usarlo.
 
 Tutti i passi sono nella scheda [Asma](/dossier/primo-soccorso/#asma) del nostro dossier di primo soccorso.
 
 Il video è uno schema, non in scala, e non sostituisce un corso né il parere del medico. Per i corsi della Misericordia di Ariccia c'è la pagina della [formazione](/servizi/formazione/), oppure chiama il **328 8105399** o il **06 933 3717**.
 
-*Fonti: Istituto Superiore di Sanità, [ISSalute, «Asma»](https://www.issalute.it/index.php/la-salute-dalla-a-alla-z-menu/a/asma.html); [Linee guida RCP 2025 di Italian Resuscitation Council](https://www.ircouncil.it/linee-guida-rcp-2025/), capitolo 12 «Primo soccorso» (pp. 12 e 30); MedlinePlus, [«Asthma»](https://medlineplus.gov/ency/article/000141.htm) e [uso dell'inalatore con il distanziatore](https://medlineplus.gov/ency/patientinstructions/000042.htm); National Heart, Lung, and Blood Institute, [«What Is Asthma?»](https://www.nhlbi.nih.gov/health/asthma). Dati verificati l'1/1/2027.*
+*Fonti: Istituto Superiore di Sanità, [ISSalute, «Asma»](https://www.issalute.it/index.php/la-salute-dalla-a-alla-z-menu/a/asma.html); [Linee guida RCP 2025 di Italian Resuscitation Council](https://www.ircouncil.it/linee-guida-rcp-2025/), capitolo 12 «Primo soccorso» (pp. 12 e 30); MedlinePlus, [«Asthma»](https://medlineplus.gov/ency/article/000141.htm) e [uso dell'inalatore con il distanziatore](https://medlineplus.gov/ency/patientinstructions/000042.htm); National Heart, Lung, and Blood Institute, [«What Is Asthma?»](https://www.nhlbi.nih.gov/health/asthma), [«Causes and Triggers»](https://www.nhlbi.nih.gov/health/asthma/causes) e [«Asthma Attack»](https://www.nhlbi.nih.gov/health/asthma/attacks); Global First Aid Reference Centre, [«Asthma attack»](https://www.globalfirstaidcentre.org/asthma-attack/). Dati verificati il 2/1/2027.*

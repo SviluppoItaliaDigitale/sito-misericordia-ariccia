@@ -11,7 +11,7 @@ Qui comincia la seconda difesa, l'immunità adattativa, che impara dagli incontr
 Ogni linfocita riconosce un bersaglio preciso, chiamato antigene.
 I linfociti B possono trasformarsi in plasmacellule, che producono anticorpi: proteine che si attaccano all'antigene e lo rendono più facile da eliminare.
 Fra i linfociti T, quelli citotossici distruggono le cellule infettate; quelli helper aiutano a dirigere la risposta.
-Questa seconda difesa ha bisogno di tempo. Alla fine, però, alcune cellule restano come memoria.
+Questa seconda difesa ha bisogno di tempo. Alla fine, però, alcune cellule rèstano come memoria.|| Questa seconda difesa ha bisogno di tempo. Alla fine, però, alcune cellule restano come memoria.
 Se lo stesso antigene torna, la risposta è più rapida ed efficace.
 A volte il sistema sbaglia bersaglio.
 Nelle allergie reagisce a sostanze innocue per la maggior parte delle persone; nelle malattie autoimmuni attacca i tessuti del corpo.

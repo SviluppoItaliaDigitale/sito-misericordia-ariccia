@@ -1,7 +1,7 @@
 Quasi ogni cellula del tuo corpo contiene lo stesso DNA. È una molecola lunga e sottile: due filamenti avvolti in una doppia elica.
 Somiglia a una scala a chiocciola. I pioli sono coppie di basi, indicate con quattro lettere: A si accoppia con T, C si accoppia con G.
 Una copia del nostro DNA, cioè del genoma, conta circa tre miliardi di coppie di basi. Il loro ordine contiene l'informazione.
-Quasi tutte le nostre cellule ne hanno due copie: messe in fila, misurerebbero quasi due metri.
+Quasi tutte le nostre cellule ne hanno due copie: mésse in fila, misurerebbero quasi due metri.|| Quasi tutte le nostre cellule ne hanno due copie: messe in fila, misurerebbero quasi due metri.
 Per stare nel nucleo si avvolge intorno a proteine chiamate istoni e forma i cromosomi.
 Di solito ne abbiamo quarantasei, in ventitré coppie: in ogni coppia uno viene dalla madre e uno dal padre.
 Una coppia è quella dei cromosomi sessuali.
