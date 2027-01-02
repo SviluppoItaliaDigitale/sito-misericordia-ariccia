@@ -238,6 +238,26 @@
       .reset-wrap { margin-top: 2rem; padding-bottom: 1rem; }
     }
 
+    /* Mappa in piano più alta dello schermo: una finestra che segue il personaggio, con le frecce subito sotto
+       (stesso ordine della vista 3D). L'altezza la calcola misuraFinestra(). */
+    #game.lab-finestra { display: flex; flex-direction: column; }
+    #game.lab-finestra > * { order: 3; }
+    #game.lab-finestra > .scenario-head, #game.lab-finestra > .hud { order: 0; }
+    #game.lab-finestra > .hud { position: static; }
+    #game.lab-finestra > .mappa-wrap {
+      order: 1; display: block; max-height: var(--finestra, 360px); overflow-y: auto; margin: .5rem auto 0;
+      max-width: 100%; border-radius: 8px; box-shadow: 0 0 0 2px #003F85; flex: none; -webkit-overflow-scrolling: touch;
+    }
+    #game.lab-finestra > .mappa-wrap:focus-visible { outline: 3px solid #b45309; outline-offset: 3px; }
+    #game.lab-finestra > .comandi { order: 2; margin: .5rem auto; }
+    @media (orientation: landscape) and (max-height: 520px) {
+      #game.lab-finestra > .comandi { grid-template-columns: repeat(4, 48px); grid-template-rows: 48px; }
+      #game.lab-finestra .b-left { grid-column: 1; grid-row: 1; }
+      #game.lab-finestra .b-up { grid-column: 2; grid-row: 1; }
+      #game.lab-finestra .b-down { grid-column: 3; grid-row: 1; }
+      #game.lab-finestra .b-right { grid-column: 4; grid-row: 1; }
+    }
+
     /* Sizing su mobile gestito direttamente da clamp() su .cell e .comandi */
     /* Vista 3D (vista3d.js): il riquadro contiene solo la scena. Comandi, consegna, minimappa, contatori e messaggi stanno fuori. */
     .scelta-scenario { margin: 0 0 1.4rem; }
@@ -530,6 +550,7 @@
                 <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Ricomincia scenario
               </button>
               <button type="button" id="btn-vista" class="btn btn-outline-secondary btn-sm" hidden></button>
+              <button type="button" id="btn-mappa" class="btn btn-outline-secondary btn-sm" aria-pressed="false" hidden>Mostra tutta la mappa</button>
             </div>
           </div>
 
@@ -560,7 +581,7 @@
   <script src="/giochi/assets/js/attestato.js"></script>
   <script src="/giochi/assets/js/audio-sintetico.js"></script>
   <script src="/giochi/assets/js/comune.js"></script>
-  <script src="index-script1.js?v=7e647e4359"></script>
+  <script src="index-script1.js?v=2defa0696a"></script>
   <script type="module" src="vista3d.js"></script>
   <script src="/giochi/assets/js/attestato-inclusivo.js"></script>
 
