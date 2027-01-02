@@ -242,7 +242,8 @@ def converti(f, rel):
             extra.append((str(Path(rel).with_name(nome)), corpo.strip("\n").encode() + b"\n"))
             return f'<script{attr} src="{nome}?v={hashlib.sha256(corpo.encode()).hexdigest()[:10]}"></script>'
         t = re.sub(r"<script([^>]*)>(.*?)</script>", fuori, t, flags=re.S)
-        if rel.startswith(AUTONOMI):
+        # La scheda A4 dei puzzle ha una propria impaginazione di stampa: niente veste o navigazione del gioco.
+        if rel.startswith(AUTONOMI) or rel == "primaria/puzzle-emergenze/stampa.html":
             return t.encode(), extra
         t = abili(t, f, rel) if rel.startswith("abili-a-proteggere/") else veste(t, f, rel)
         t = t.replace("</head>", '  <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">\n</head>', 1)
