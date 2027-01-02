@@ -1,14 +1,16 @@
 """taglia_bronchi.py — accorcia i bronchi dell'atlante che scendono sotto la cupola del diaframma. Il taglio è netto: ogni
 triangolo si divide sul confine, il tubo si chiude con un tappo, i pezzi rimasti staccati si tolgono e il percorso dell'aria
-finisce dove finisce il ramo. Togliere i triangoli interi lasciava rami strappati, un frammento nel vuoto e aria fuori dai
+finisce dove finisce il ramo. Poi i segmenti, che nell'atlante sono un centinaio di tubi accostati, si fondono in una sola
+superficie: niente cuciture chiare né tacche alle biforcazioni. Togliere i triangoli interi lasciava rami strappati, un frammento nel vuoto e aria fuori dai
 bronchi (puntata 2, revisione del 2/1/2027).
 Uso: python3 taglia_bronchi.py anatomia.json uscita.json   (si ferma se la superficie resta aperta). Alessandro Cuollo."""
 import base64, collections, json, os, sys
 import numpy as np
 from scipy import ndimage as nd
+from scipy.sparse import coo_matrix
 from scipy.spatial import cKDTree
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'video-3d-rcp'))
-from anatomia import aperti, impacchetta, salda
+from anatomia import aperti, impacchetta, salda, semplifica
 MARGINE, PASSO = 0.004, 0.002
 
 
@@ -63,6 +65,25 @@ def taglia(v, f, s):
     return np.array(V), np.array(F), tappi
 
 
+def unica(v, f, passo=0.0006, triangoli=70000):
+    """un solo albero continuo: la superficie riempie una griglia fitta e da lì se ne ricava una sola"""
+    from skimage.measure import marching_cubes
+    lo = v.min(0) - 5 * passo; n = np.ceil((v.max(0) - lo) / passo).astype(int) + 6; G = np.zeros(n, bool); a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]
+    k = np.ceil(np.maximum(np.linalg.norm(b - a, axis=1), np.linalg.norm(c - a, axis=1)) / passo * 1.6).astype(int) + 1
+    for m in np.unique(k):
+        q = k == m
+        for i in range(m + 1):
+            for j in range(m + 1 - i): x = np.round((a[q] + (b[q] - a[q]) * i / m + (c[q] - a[q]) * j / m - lo) / passo).astype(int); G[x[:, 0], x[:, 1], x[:, 2]] = True
+    G = nd.binary_fill_holes(nd.binary_closing(G, iterations=1)); V, T, *_ = marching_cubes(nd.gaussian_filter(G.astype(np.float32), 0.9), 0.55); V = V * passo + lo
+    lab = pezzi(len(V), T); g = np.bincount(lab[T[:, 0]]).argmax(); T = T[lab[T[:, 0]] == g]; u, i = np.unique(T, return_inverse=True); V, T = V[u], i.reshape(-1, 3)[:, ::-1]
+    # lisciatura con passo di ritorno (Taubin): toglie i gradini della griglia senza assottigliare i rami
+    e = np.unique(np.sort(np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0); W = coo_matrix((np.ones(2 * len(e)), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(len(V),) * 2).tocsr(); d = np.asarray(W.sum(1))
+    for _ in range(25):
+        for x in (0.6, -0.62): V = V + x * (W @ V / d - V)
+    nn = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]); vol = (V[T[:, 0]] * nn).sum() / 6
+    return semplifica(V, T if vol > 0 else T[:, ::-1], min(1, triangoli / len(T)))
+
+
 def main():
     A = json.load(open(sys.argv[1])); G = A['gruppi']; h = cupola(*apri(G['diaframma'])); v, f = salda(*apri(G['trachea']))
     lab0 = pezzi(len(v), f); s = v[:, 1] - h(v) - MARGINE; s[np.abs(s) < 1e-7] = 1e-7
@@ -75,6 +96,8 @@ def main():
             if j not in dentro and T[i].sparse_distance_matrix(T[j], 0.0025).nnz: dentro.add(j); fronte.append(j)
     tieni = {lab[C[i][0]] for i in dentro}; via = [len(C[i]) for i in range(len(C)) if i not in dentro]; F = F[[lab[t[0]] in tieni for t in F]]
     u, k = np.unique(F, return_inverse=True); V, F = V[u], k.reshape(-1, 3); ap = aperti(V, F); print(f"{sys.argv[1]}: {len(f)} -> {len(F)} triangoli, {tappi} tappi, {len(via)} pezzi staccati tolti {via}, aperti {ap}")
+    if (ap if isinstance(ap, (int, float)) else ap[0]): sys.exit('superficie aperta')
+    V, F = unica(V, F); ap = aperti(V, F); print(f'   superficie unica: {len(F)} triangoli, {len(np.unique(pezzi(len(V), F)[F[:, 0]]))} pezzo, aperti {ap}')
     if (ap if isinstance(ap, (int, float)) else ap[0]): sys.exit('superficie aperta')
     G['trachea'] = impacchetta(V, F); corti = []
     for b in A['bronchi']:
