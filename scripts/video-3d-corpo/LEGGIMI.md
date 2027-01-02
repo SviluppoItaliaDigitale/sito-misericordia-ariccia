@@ -29,7 +29,7 @@ W=/tmp/corpo-01; C=scripts/video-3d-corpo; mkdir -p $W/bp3d     # pip: numpy sci
 python3 scripts/video-3d-rcp/anatomia.py --cartella $W/bp3d --uscita $W/base.json
 # archivio IS-A dell'atlante (isa_BP3D_4.0_obj_99.zip) in $W/bp3d/isa.zip: serve per la laringe
 python3 $C/anatomia_corpo.py --cartella $W/bp3d --base $W/base.json --puntata 01 --uscita $W/anatomia.json
-# voce Damien con voce_riserva.py, scelta delle riprese con voce.py scegli; poi, dalla cartella $W:
+# voce Damien con voce_riserva.py, scelta delle riprese con voce.py scegli, tempi esatti delle parole con allinea.py voce (il riconoscitore sbaglia intorno alle pause); poi, dalla cartella $W:
 python3 $C/tempi.py $C/01-respirare
 DATA_USCITA=2027-02-09 bash $C/costruisci.sh 01-respirare anatomia.json sottotitoli.json pagina.html
 python3 $C/audio.py $C/01-respirare pagina.html                 # musica.wav, sfx/, colonna.json
