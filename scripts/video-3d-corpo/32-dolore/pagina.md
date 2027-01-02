@@ -29,7 +29,7 @@ Il cervello può anche **attenuare o rinforzare** il dolore: attenzione, ansia e
 
 ## Acuto e cronico
 
-Il dolore **acuto** di solito passa quando la causa guarisce. Se dura più di tre mesi si parla di dolore **cronico**: può continuare anche dopo la guarigione e pesare su sonno e umore. Merita ascolto e cure, quindi parlane con il medico.
+Il dolore **acuto** di solito passa quando la causa guarisce. Se dura più di tre mesi si parla di dolore **cronico**: può continuare anche dopo la guarigione e pesare su sonno e umore. Merita ascolto e cure, quindi parla con il medico.
 
 ## Quello che non può aspettare
 
