@@ -40,7 +40,7 @@
   const mG = std(0xFCEB0C, { emissive: 0xa08e00, depthTest: false }), gut = FLUSSI.tanti(K, dentro, sfe, mG, 36, 8);
 
   /* ============================================================ telecamera: i reni stanno dietro, quindi si parte da dietro */
-  const cR = [VERT ? 0 : 0.10, 1.03, 0.085], cM = [RSX.x, RSX.y + 0.45 * UB, RSX.z], M1 = T_NEF, E1 = TP(4, 'urina', 0.35) - 0.1, dM = VERT ? 0.0400 : 0.0395, cU = [VERT ? 0 : -0.10, 0.93, 0.09];
+  const cR = [VERT ? 0 : 0.10, 1.03, 0.085], cM = [RSX.x, RSX.y + (VERT ? -0.15 : 0.1) * UB, RSX.z], M1 = T_NEF, E1 = TP(4, 'urina', 0.35) - 0.1, dM = VERT ? 0.0440 : 0.0425, cU = [VERT ? 0 : -0.10, 0.93, 0.09];
   const CAM = K.riempi([
     { t: 0, c: [VERT ? 0 : 0.16, 1.08, 0.08], az: 150, el: 5, d: 1.9, dv: 1.0 },
     { t: F(1, 0.85), c: cR, az: 186, el: 4, d: 0.95, dv: 1.05 },

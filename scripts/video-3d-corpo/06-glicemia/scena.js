@@ -30,15 +30,15 @@
     [zuc.m, ins.m].forEach(m => { m.opacity = vis; m.depthWrite = vis > 0.6; }); }
 
   /* ============================================================ telecamera */
-  const cT = VERT ? [0, 0.87, 0.08] : [-0.30, 0.83, 0.08], cM = [PM.x + (VERT ? 0 : 0.0022), PM.y + (VERT ? -0.0016 : 0.0024), PM.z], cA = [VERT ? 0 : -0.02, 1.085, 0.12], M1 = F(1, 0.22), E1 = F(2, -0.05), M2 = T_INS - 0.9, E2 = F(5, -0.05), dM = VERT ? 0.049 : 0.0475;
+  const cT = VERT ? [0, 0.87, 0.08] : [-0.30, 0.83, 0.08], cM = [PM.x + (VERT ? 0 : 0.0022), PM.y + (VERT ? -0.0016 : 0.0006), PM.z], cA = [VERT ? 0 : -0.02, 1.085, 0.12], M1 = F(1, 0.22), E1 = F(2, -0.05), M2 = T_INS - 0.9, E2 = F(5, -0.05), dM = VERT ? 0.049 : 0.0475;
   const CAM = K.riempi([
     { t: 0, c: cT, az: -24, el: 4, d: 4.6, dv: 0.86 },
     { t: M1, c: [0, 1.06, 0.1], az: -12, el: 4, d: 1.6, dv: 0.95 },
     { t: M1 + 1.2, c: cM, az: 0, el: 3, d: dM, dv: 1 },
     { t: E1, az: 7, el: 5, d: dM * 0.96, facilita: 'lineare' },
     { t: F(2, 0.18), c: cA, az: -8, el: 4, d: 0.74, dv: 1.05 },
-    { t: F(3, 0.0), az: 10, el: 4, d: 0.68, facilita: 'lineare' },
-    { t: M2, az: 16, el: 2, d: 0.50, dv: 1.05 },
+    { t: F(3, 0.0), c: [cA[0], cA[1] - 0.03, cA[2]], az: 10, el: 4, d: 0.68, facilita: 'lineare' },
+    { t: M2, c: [cA[0], cA[1] - 0.06, cA[2]], az: 16, el: 2, d: VERT ? 0.56 : 0.52, dv: 1.05 },
     { t: M2 + 1.3, c: cM, az: 0, el: 3, d: dM, dv: 1 },
     { t: E2, az: 9, el: 5, d: dM * 0.96, facilita: 'lineare' },
     { t: F(5, 0.20), c: VERT ? [0, 1.45, 0.06] : [0.0, 1.44, 0.06], az: -18, el: 4, d: 0.95, dv: 1.1 },

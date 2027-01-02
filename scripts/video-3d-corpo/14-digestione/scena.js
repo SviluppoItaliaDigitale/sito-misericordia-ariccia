@@ -36,7 +36,7 @@
     { t: F(2, 0.25), c: VERT ? [0, 1.455, 0.10] : [0.03, 1.455, 0.10], az: 58, el: 5, d: VERT ? 0.62 : 0.56, dv: 1 }, { t: F(2, 0.98), az: 44, el: 6, d: VERT ? 0.60 : 0.54, facilita: 'lineare' },
     { t: F(3, 0.18), c: cA(1.29, 0.06), az: 34, el: 3, d: VERT ? 0.92 : 0.86 }, { t: T_E1, c: cA(1.16, 0.08), az: 22, el: 4, d: VERT ? 0.90 : 0.78, facilita: 'lineare' }, { t: F(3, 0.98), c: cA(1.11, 0.10), az: 6, el: 5, d: VERT ? 0.74 : 0.64 },
     { t: F(4, 0.25), c: cA(0.99, 0.10), az: -6, el: 5, d: VERT ? 1.02 : 0.90 }, { t: F(4, 0.62), c: cA(1.045, 0.06), az: -12, el: 4, d: VERT ? 0.66 : 0.58 }, { t: F(4, 0.98), az: 4, el: 4, d: VERT ? 0.66 : 0.58, facilita: 'lineare' },
-    { t: M5 + 1.3, c: cV, az: -8, el: 6, d: dV, dv: 1 }, { t: E5, az: 9, el: 8, d: dV * 0.95, facilita: 'lineare' },
+    { t: M5 + 1.3, c: cV, az: -8, el: 6, d: dV * (VERT ? 1.1 : 1), dv: 1 }, { t: E5, az: 9, el: 8, d: dV * (VERT ? 1.05 : 0.95), facilita: 'lineare' },
     { t: F(6, 0.06), c: cA(0.93, 0.13), az: -10, el: 4, d: VERT ? 1.05 : 0.98 }, { t: F(7, 0.98), az: 16, el: 5, d: VERT ? 0.98 : 0.92, facilita: 'lineare' },
     { t: F(8, 0.18), c: VERT ? [0, 0.90, 0.08] : [0.34, 0.96, 0.08], az: -16, el: 4, d: 4.6, dv: 0.9 }, { t: F(9, 0.5), az: 20, el: 4, d: 4.4, facilita: 'lineare' }, { t: TOTAL, c: cT, az: 44, el: 5, d: 4.2, facilita: 'lineare' }]);
 

@@ -25,7 +25,7 @@
   function segnali(t, cr) { let k = 0; LEG.forEach((l, n) => { for (let i = 0; i < PER; i++) { const solo = i === 0, vel = 0.42 / Math.max(1, l.lung * 0.5), u = ((t * vel + (solo ? hash(n * 5.3) : mix(hash(n * 5.3), 0, 0) + i * 0.085 * 1.6)) % 1 + 1) % 1, q = solo ? 1 : clamp((cr - 0.12 * i) / 0.25); l.cur.getPointAt(u, _v); _s.setScalar(0.118); fSeg(k, q * clamp(u / 0.06) * clamp((1 - u) / 0.05)); _m.compose(_v, _q, _s); seg.setMatrixAt(k++, _m); } }); fSeg.fine(); seg.instanceMatrix.needsUpdate = true; }
 
   /* ============================================================ telecamera */
-  const cH = [VERT ? 0 : -0.03, 1.46, 0.06], cM = PM.toArray(), M1 = F(1, 0.34), E1 = F(3, -0.05), dM = VERT ? 0.0372 : 0.0290;
+  const cH = [VERT ? 0 : -0.03, 1.46, 0.06], cM = PM.toArray().map((v, i) => i === 1 && VERT ? v - 0.0028 : v), M1 = F(1, 0.34), E1 = F(3, -0.05), dM = VERT ? 0.0395 : 0.0290;
   const CAM = K.riempi([
     { t: 0, c: cH, az: -28, el: 5, d: 1.15, dv: 1.0 },
     { t: M1, az: -6, el: 4, d: 0.90, facilita: 'lineare' },

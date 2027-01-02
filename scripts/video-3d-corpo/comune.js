@@ -212,7 +212,7 @@ window.CORPO = function (cfg) {
   function disegna3D() {
     const att = miscele.filter(m => { m.v = m.o(); m.mostra(m.v >= 0.996); return m.v > 0.004 && m.v < 0.996; }); att.push(...pieni());
     if (!att.length) { misto.style.display = 'none'; telaGL.style.visibility = 'visible'; vicino.disegna(scena, camera); return; }
-    if (!cm) { misto.width = telaGL.width; misto.height = telaGL.height; misto.style.cssText = 'position:absolute;left:0;top:0;z-index:2;width:' + W + 'px;height:' + H + 'px'; telaGL.after(misto); cm = misto.getContext('2d'); }
+    if (!cm) { misto.width = telaGL.width; misto.height = telaGL.height; misto.style.cssText = 'position:absolute;left:0;top:0;z-index:2;width:' + W + 'px;height:' + H + 'px'; telaGL.after(misto); cm = misto.getContext('2d', { colorType: 'float16' }); }
     cm.globalCompositeOperation = 'copy'; cm.globalAlpha = 1; cm.clearRect(0, 0, misto.width, misto.height); cm.globalCompositeOperation = 'lighter';
     for (let k = 0; k < 1 << att.length; k++) { let w = 1; att.forEach((m, i) => { const on = !!(k >> i & 1); m.mostra(on); w *= on ? m.v : 1 - m.v; }); if (w < 0.002) continue; vicino.disegna(scena, camera); cm.globalAlpha = w; cm.drawImage(telaGL, 0, 0); }
     misto.style.display = 'block'; telaGL.style.visibility = 'hidden';

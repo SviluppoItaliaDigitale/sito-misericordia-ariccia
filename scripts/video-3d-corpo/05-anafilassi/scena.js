@@ -28,7 +28,7 @@
     { t: F(2, 0.05), c: cT, az: -6, el: 4, d: 4.5, dv: 0.86 },
     { t: F(3, -0.05), az: 14, el: 4, d: 4.3, facilita: 'lineare' },
     { t: M1 + 1.2, c: cM, az: 0, el: 3, d: dM, dv: 1 },
-    { t: E1, az: 8, el: 5, d: dM * 1.12, facilita: 'lineare' },
+    { t: E1, az: 8, el: 5, d: dM * (VERT ? 1.18 : 1.22), facilita: 'lineare' },
     { t: F(4, 0.12), c: cT, az: -10, el: 4, d: 4.4, dv: 0.86 },
     { t: M2, az: -2, el: 4, d: 4.3, facilita: 'lineare' },
     { t: M2 + 1.2, c: cB, az: -16, el: 2, d: VERT ? 0.0215 : 0.0238, dv: 1.18 },
