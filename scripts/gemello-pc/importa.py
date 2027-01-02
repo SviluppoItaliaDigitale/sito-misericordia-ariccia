@@ -163,10 +163,13 @@ def veste(t, f, rel):
         if not (f.parent / primo / "img/copertina.jpg").exists():
             raise SystemExit(f"❌ {rel}: il gioco in primo piano «{primo}» non c'è più")
         t = re.sub(r'(<p class="lead">.*?</p>)', lambda m: m.group(1) + f'\n        <a class="mis-primo" href="{primo}/index.html"><i class="bi bi-play-fill" aria-hidden="true"></i>&nbsp;{titolo}</a>', t, count=1, flags=re.S)
-        t, n = re.subn(r'(<a href="([a-z0-9-]+)/index\.html" class="gioco-card">\s*)<div class="gioco-card-icon[^>]*>.*?</div>',
+        t, n = re.subn(r'(<a\b(?=[^>]*\sclass="(?:[^"]*\s)?gioco-card(?:\s[^"]*)?")[^>]*\shref="([a-z0-9-]+)/index\.html"[^>]*>\s*)<div class="gioco-card-icon[^>]*>.*?</div>',
                        r'\1<div class="mis-scheda-img"><img src="\2/img/copertina.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>', t, flags=re.S)
         if n < 5:
             raise SystemExit(f"❌ {rel}: non riconosco più le schede dei giochi")
+        # Un attributo aggiunto al link (ad es. id) non deve far sparire una copertina.
+        if re.search(r'<a\b[^>]*\sclass="(?:[^"]*\s)?gioco-card(?:\s[^"]*)?"[^>]*>\s*<div class="gioco-card-icon', t):
+            raise SystemExit(f"❌ {rel}: almeno una scheda è rimasta senza copertina")
     else:
         return t
     t = re.sub(r"<body([^>]*)class=\"", rf'<body\1style="--copertina:url({sfondo})" class="{classe} ', t, count=1)
