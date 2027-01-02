@@ -1,7 +1,7 @@
 # Scheda di verità: 1 «Respirare: il viaggio dell'ossigeno»
 
 Ciò che deve essere vero in scena, con la fonte. Tempi del video orizzontale e verticale (sono gli stessi).
-Verifica sulle fonti del 1/1/2027; nessun formatore o medico l'ha ancora approvata.
+Verifica sulle fonti del 1/1/2027; controllo sanitario sulle fonti con esito «APPROVATO SANITARIAMENTE» sul video definitivo (2/1/2027); nessun medico o formatore l'ha ancora approvata.
 
 Fonti: **[A]** NHLBI (NIH), «What Breathing Does for the Body», <https://www.nhlbi.nih.gov/health/lungs/breathing-benefits>;
 **[B]** NHLBI, «The Respiratory System», <https://www.nhlbi.nih.gov/health/lungs/respiratory-system>;
