@@ -1,7 +1,7 @@
 <!-- Bozza della news, da completare con data, grafica e copie dei video quando la puntata entra in calendario.
      Prima di pubblicare: rileggere la pagina NHS «Shortness of breath» (revisione prevista il 30/1/2027). -->
 ---
-title: "Respirare: il viaggio dell’ossigeno, in 3D"
+title: "Respirare: il viaggio dell'ossigeno, in 3D"
 titoloSeo: "Come funziona la respirazione: polmoni, alveoli e ossigeno, video 3D"
 canale: "approfondimenti"
 slug: "corpo-umano-respirare"

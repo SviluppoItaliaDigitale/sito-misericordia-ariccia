@@ -31,17 +31,23 @@
   const gB = new THREE.SphereGeometry(1, 64, 44); { const p = gB.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + 0.05 * Math.sin(9 * x + 2) * Math.sin(8 * y + 1) + 0.05 * Math.sin(11 * z + 5 * x) * Math.cos(10 * y - 3 * z) + 0.03 * Math.sin(19 * x - 13 * z) * Math.sin(17 * y); p.setXYZ(i, x * k, y * k, z * k); } gB.computeVertexNormals(); }
   const inst = (g, m, n, o = 5) => { const x = new THREE.InstancedMesh(g, m, n); x.frustumCulled = false; x.renderOrder = o; macro.add(x); x.f = K.sfuma(x); return x; };
   const mR = std(0xd8342c, { roughness: 0.4 }), mB = std(0xf4f0ff, { roughness: 0.6 }), mP = std(0xffd98a, { roughness: 0.5 }), mF = std(0xfff3cf, { roughness: 0.6 }), mG = std(0xffffff, { roughness: 0.95 });
-  const N_R = 74, N_B = 4, N_P = 33, N_U = 12, N_T = 260, N_C = 5, N_F = 190;
+  const N_R = 66, N_B = 4, N_P = 33, N_U = 12, N_T = 260, N_C = 5, N_F = 190;
   const rossi = inst(disco, mR, N_R), bianchi = inst(gB, mB, N_B), piastr = inst(new THREE.SphereGeometry(1, 14, 10), mP, N_P), usciti = inst(disco, mR, N_U), tappo = inst(new THREE.DodecahedronGeometry(1, 1), mP, N_T, 6), presi = inst(disco, mR, N_C, 6.5), fibre = inst(new THREE.CylinderGeometry(1, 1, 1, 7), mF, N_F, 7);
   const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _v = new THREE.Vector3(), SU = new THREE.Vector3(0, 1, 0), h = (i, k) => hash(i * 7.13 + k * 3.71);
   const pos = (im, i, x, y, z, s, a = 0, b = 0, c = 0, al = 1) => { im.f(i, al); _e.set(a, b, c); _q.setFromEuler(_e); _s.setScalar(Math.max(1e-6, s)); _v.set(x, y, z); _m.compose(_v, _q, _s); im.setMatrixAt(i, _m); };
-  const [POS_R, POS_B, POS_P] = FLUSSI.impacca(K, [[N_R, 0.196, 0.78, 0.42], [N_B, 0.285, 0.56, 0.25], [N_P, 0.072, 0.90, 0.60]], LX, 3);   // stessa velocità: non si attraversano mai
+  const [POS_R, POS_B, POS_P] = FLUSSI.impacca(K, [[N_R, 0.222, 0.78, 0.34], [N_B, 0.30, 0.56, 0.23], [N_P, 0.076, 0.90, 0.46]], LX, 3);   // stessa velocità: non si attraversano mai; sopra restano liberi la corsia delle piastrine e i globuli della rete
   const scorre = (P, i, t) => (((P[i][0] + LX + VEL * t) % (2 * LX)) + 2 * LX) % (2 * LX) - LX, VEL = 0.95, bordo = x => clamp((LX - Math.abs(x)) / 0.5);
   const punto = (fx, th, r, w) => [fx * Math.max(larg(w, th), 0.05), r * Math.cos(th), -r * Math.sin(th) - 0.02];
   // globuli presi nella rete, contro la faccia del tappo che guarda il lume: arrivano scorrendo lungo la parete, il più lontano per primo
   const PRESI = [[0.38, 0.15, 0], [-0.02, 0.15, 0.16], [-0.42, 0.15, 0.32], [0.20, 0.62, 0.10], [-0.24, 0.62, 0.28]];
   // tappo: piastrine a file sfalsate su quattro strati, senza vuoti; prima i bordi della lesione, poi il centro
   const POSTI = []; [0.92, 1.05, 1.18, 1.31].forEach((r, s) => { for (let q = 0; q < 7; q++) { const th = 0.02 + q * 0.145, l = larg(0.62, th) - 0.10, n = Math.max(1, Math.round(2 * l / 0.158)); for (let k = 0; k <= n; k++) { const i = POSTI.length, x = clamp(-l + 2 * l * (k + ((q + s) % 2 ? 0.5 : 0)) / n, -l, l) + 0.075 * (h(i, 1) - 0.5), fx = x / larg(0.62, th); POSTI.push({ fx, th: clamp(th + 0.07 * (h(i, 2) - 0.5), 0.005, 0.97), r: r + 0.08 * (h(i, 3) - 0.5) + (s === 3 ? 0.05 - 0.16 * h(k + 9 * q, 6) * Math.abs(fx) : 0), o: Math.abs(fx) > 0.55 ? 0.62 * (1 - Math.abs(fx)) / 0.45 + 0.10 * h(i, 4) : 0.84 + 0.12 * h(i, 4) - 0.10 * Math.abs(fx), d: 0.092 + 0.022 * h(i, 5), strato: s }); } } }); POSTI.length = Math.min(POSTI.length, N_T); tappo.count = POSTI.length;
+  // come arriva ogni piastrina: «viaggia» = scorre a misura intera da fuori quadro lungo la parete; le altre si staccano da una già
+  // attaccata, dai bordi verso il centro. Il centro si chiude per ultimo, uno strato dopo l'altro dietro l'ultimo globulo che esce
+  const T_CH = T_PIA + 2.85, D_V = 2.5, D_G = 0.36;
+  POSTI.forEach((p, i) => { const f = Math.abs(p.fx); p.s = f > 0.55 ? T_PIA + 0.35 + 2.0 * (1 - f) / 0.45 + 0.25 * h(i, 4) : T_CH + 0.18 * p.strato + 0.12 * f; p.P = punto(p.fx, p.th, p.r, 0.62); });
+  { const V = []; [...POSTI].sort((a, b) => a.s - b.s).forEach((p, n, L) => { let m = null, dm = 0.30; for (let j = 0; j < n; j++) { const q = L[j], d = Math.hypot(...p.P.map((v, k) => v - q.P[k])); if (q.s < p.s - 0.02 && d < dm) { dm = d; m = q; } } p.da = m; if (!m || (Math.abs(p.fx) > 0.55 && p.strato < 2 && n % 4 === 0)) { p.da = null; V.push(p); } });
+    V.sort((a, b) => a.s - b.s).forEach((p, n) => { p.corsia = [0.61 + 0.045 * (n * 2 % 3), -0.57 - 0.07 * (n % 3)]; if (n) p.s = Math.max(p.s, V[n - 1].s + 0.045); }); for (const p of POSTI) if (p.da) p.s = Math.max(p.s, p.da.s + 0.10); window.__viaggia = V.length; }
   // rete di fibrina: maglia continua davanti al tappo, ancorata ai bordi della lesione; stringe anche i globuli presi
   const FIBRE = [], NODI = {}; for (let j = 0; j < 6; j++) for (let i = 0; i < 9; i++) { const k = j * 9 + i, mx = j === 0 ? 0.56 : 0.70, x = (i / 4 - 1) * mx + (i % 8 ? 0.11 * (h(k, 11) - 0.5) : 0.05 * h(k, 11)); NODI[i + '-' + j] = [x / 0.62, 0, 0.66 + j * 0.145 + 0.11 * (h(k, 12) - 0.5) + (j === 0 ? 0.14 * (i / 4 - 1) * (i / 4 - 1) : 0), 0.05 * (h(k, 13) - 0.5)]; }
   for (let j = 0; j < 6; j++) for (let i = 0; i < 9; i++) for (const [a, b, sempre] of [[1, 0, 1], [0, 1, 1], [(i + j) % 2 ? 1 : -1, 1, 0]]) { const A1 = NODI[i + '-' + j], B1 = NODI[(i + a) + '-' + (j + b)], k = FIBRE.length; if (!B1 || h(i * 9 + j * 5 + a, 17) < (sempre ? 0.10 : 0.30)) continue; FIBRE.push({ a: A1, b: B1, o: 0 }); }
@@ -51,7 +57,7 @@
 
   /* stato nel tempo: w larghezza della lesione, perdita, tappo, fibrina, medicazione. Dalla frase 5 la ferita è più grande */
   // T_ULT: ultimo globulo che parte, in tempo per superare il tappo prima che arrivino le piastrine del centro
-  const T_CH = T_PIA + 0.56 * (T_TAPPO + 1.2 - T_PIA), T_ULT = T_CH - 0.75, T_GR = F(5, 0.05), stato = t => { const g = t >= T_GR, press = ss(T_PRESS + 0.5, T_PRESS + 2.0, t);
+  const T_ULT = T_CH - 0.60, T_GR = F(5, 0.05), stato = t => { const g = t >= T_GR, press = ss(T_PRESS + 0.5, T_PRESS + 2.0, t);
     return g ? { w: 1.35 * (1 - 0.42 * press), perd: 1.0 * (1 - 0.86 * ss(T_CALA, T_CALA + 2.2, t)), tap: 0.34, fib: 0, press, g } : { w: 0.62 * ss(T_DANNO, T_DANNO + 0.7, t), perd: ss(T_DANNO + 0.3, T_DANNO + 1, t) * mix(0.62, 0.5, ss(T_PIA, T_PIA + 0.5, t)) / 0.62 * (t < T_ULT ? 1 : 0) * 0.62, tap: ss(T_PIA, T_TAPPO + 1.2, t), fib: ss(T_FIB, T_CONS + 1.0, t), press: 0, g }; };
   // fondo del canale: dietro l'apertura c'è sempre tessuto, mai lo sfondo
   { const f = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.10), mat.tess); f.position.set(0, 1.47, -1.0); f.renderOrder = 1; macro.add(f); }
@@ -74,7 +80,10 @@
     // ogni globulo parte solo se in quel momento il varco è aperto, e poi finisce la sua corsa: il sangue si ferma quando il tappo chiude, non prima
     for (let i = 0; i < N_U; i++) { const per = S.g ? 3.4 : 2.2, ph = (t / per + (i + 0.35 * h(i, 31)) / N_U) % 1, t0 = t - ph * per, Q = stato(t0), via = Q.g === S.g && ((i * 5) % N_U) / N_U < Q.perd, largo = S.g ? clamp(0.80 * w - 0.30, 0.30, 0.55) : Math.min(w * 0.9 - 0.21, mix(0.36, 0.11, ss(0, 0.02, Q.tap)));
       const x = (i % 3 - 1 + 0.10 * (h(i, 32) - 0.5)) * largo, y = 0.80 + mix(1.60, 1.05, S.press) * ph, z = -0.16 - 0.27 * (i % 2), al = via ? clamp(ph / 0.06) * clamp((1 - ph) / 0.18) : 0; pos(usciti, i, x, y, z, 0.17, 1 + t + i, i, 0.5, al); USC[i] = [x, y, z, al]; }
-    POSTI.forEach((p, i) => { const k = S.g ? (Math.abs(p.fx) > 0.80 && p.strato < 3 ? 1 : 0) : ss(p.o * 0.75, p.o * 0.75 + 0.25, S.tap), [x, y, z] = punto(p.fx, p.th, p.r, w), a = ss(0, 0.6, k), b = ss(0.45, 1, k), da = x - 1.3 - 2.6 * h(i, 7), X = mix(da, x, a), ry = 0.60 + 0.08 * h(i, 8), Y = mix(ry, y, b), Z = mix(-0.70 - 0.05 * h(i, 9), z, b), al = k > 0 ? 1 : 0; pos(tappo, i, X, Y, Z, p.d * (S.g ? 1 : clamp(k * 5)), i, i * 2, i * 3, al); TAP[i] = [X, Y, Z, al]; });
+    POSTI.forEach((p, i) => { const Q = punto(p.fx, p.th, p.r, w); let X, d = p.d, al = 1; if (S.g) { X = Q; al = Math.abs(p.fx) > 0.80 && p.strato < 3 ? 1 : 0; }
+      else if (p.da) { const k = ss(p.s - D_G, p.s, t), q = punto(p.da.fx, p.da.th, p.da.r, w); X = Q.map((v, j) => mix(q[j], v, k)); d = Math.min(p.d, mix(p.da.d * 0.9, p.d, k)); al = t > p.s - D_G ? 1 : 0; }
+      else { const u = clamp((t - p.s + D_V) / D_V), e = 1 - Math.pow(1 - u, 1.3), b = ss(0.84, 1, u); X = [mix(-LX, Q[0], e), mix(p.corsia[0], Q[1], b), mix(p.corsia[1], Q[2], b)]; d = mix(0.07, p.d, b); al = u > 0 ? bordo(X[0]) : 0; }
+      pos(tappo, i, X[0], X[1], X[2], al > 0 ? d : 0, i, i * 2, i * 3, al); TAP[i] = [X[0], X[1], X[2], al]; });
     for (let i = 0; i < N_C; i++) { const [x, th, da] = PRESI[i]; if (S.g) { pos(presi, i, 0, 0, 0, 0, 0, 0, 0, 0); continue; } const k = clamp((t - T_FIB - 0.2 - da * 4) / 1.9), u = 1 - Math.pow(1 - k, 1.6); pos(presi, i, mix(x - 4.4, x, u), 0.775 * Math.cos(th), -0.775 * Math.sin(th) - 0.10, 0.17, 0.25 + 0.1 * i, i * 1.3 + 3 * (1 - u), 0.15 * (i % 3 - 1), clamp(k * 12)); }
     FIBRE.forEach((f, i) => { const k = ss(f.o * 0.7, f.o * 0.7 + 0.3, S.fib), a = v3(punto(f.a[0], 0, f.a[2], w)), b = v3(punto(f.b[0], 0, f.b[2], w)); a.z += 0.17 + f.a[3]; b.z += 0.17 + f.b[3]; b.lerp(a, 1 - k); const d = b.clone().sub(a), l = Math.max(1e-5, d.length()); _q.setFromUnitVectors(SU, d.multiplyScalar(1 / l)); _v.copy(a).add(b).multiplyScalar(0.5); _m.compose(_v, _q, _s.set(0.0085 * clamp(k * 6) + 1e-6, l, 0.0085 * clamp(k * 6) + 1e-6)); fibre.setMatrixAt(i, _m); });
     for (const x of [rossi, bianchi, piastr, usciti, tappo, presi, fibre]) { x.f.fine(); x.instanceMatrix.needsUpdate = true; }
@@ -83,7 +92,7 @@
   }
 
   /* ============================================================ telecamera */
-  const C = [PM.x, PM.y, PM.z], M1 = F(1, 0.86), E1 = F(4, 0.86), M2 = F(5, 0.30), E2 = F(7, -0.08), cM = VERT ? [C[0], C[1] + 0.30 * UB, C[2]] : [C[0] - 0.9 * UB, C[1] + 0.95 * UB, C[2]], dM = VERT ? 0.0235 : 0.0212;
+  const C = [PM.x, PM.y, PM.z], M1 = F(1, 0.86), E1 = F(4, 0.86), M2 = F(5, 0.30), E2 = F(7, -0.08), cM = VERT ? [C[0], C[1] + 0.37 * UB, C[2]] : [C[0] - 0.9 * UB, C[1] + 0.95 * UB, C[2]], dM = VERT ? 0.0235 : 0.0212;
   const CAM = K.riempi([
     { t: 0, c: VERT ? [0, 0.98, 0.05] : [-0.42, 1.10, -0.15], az: -26, el: 5, d: 3.3, dv: 0.98 },
     { t: F(1, 0.45), c: VERT ? [0.08, 1.21, 0.05] : [-0.24, 1.24, 0.05], az: 4, el: 4, d: 2.3 },
@@ -104,8 +113,8 @@
   const I_P = POSTI.map((p, i) => [Math.abs(p.fx - 0.86) + 3 * p.th + Math.abs(p.r - 1.05), i]).sort((a, b) => a[0] - b[0])[0][1];      // una piastrina del bordo, che arriva fra le prime
   const SCHEDE = [
     mac([VERT ? -1.0 : -1.35, 1.06, 0.01], { id: 'vaso', titolo: 'Un vaso sanguigno', sotto: 'aperto a metà', verso: { dx: -380, dy: -90 }, versoV: { dx: -60, dy: -260 }, inizio: M1 - 0.45, fine: T_DANNO + 0.35 }),
-    mac(t => punto(POSTI[I_P].fx, POSTI[I_P].th, POSTI[I_P].r, 0.62).map((v, k) => v + (k === 2 ? 0.08 : 0)), { id: 'piastrine', titolo: 'Piastrine', sotto: 'formano un primo tappo', verso: { dx: 520, dy: -60 }, versoV: { dx: 330, dy: 230 }, inizio: T_PIA + 1.35, fine: T_FIB - 0.2 }),
-    mac(t => [NODI['7-4'][0] * 0.62, NODI['7-4'][2], 0.16], { id: 'fibrina', titolo: 'Rete di fibrina', sotto: 'consolida il coagulo', verso: { dx: 540, dy: -40 }, versoV: { dx: 330, dy: 260 }, inizio: T_FIB + 0.9, fine: E1 - 0.1 }),
+    mac(t => punto(POSTI[I_P].fx, POSTI[I_P].th, POSTI[I_P].r, 0.62).map((v, k) => v + (k === 2 ? 0.08 : 0)), { id: 'piastrine', titolo: 'Piastrine', sotto: 'formano un primo tappo', verso: { dx: 520, dy: -60 }, versoV: { dx: 330, dy: 230 }, inizio: T_PIA + 1.6, fine: T_FIB - 0.2 }),
+    mac(t => [NODI['7-4'][0] * 0.62, NODI['7-4'][2], 0.16], { id: 'fibrina', titolo: 'Rete di fibrina', sotto: 'consolida il coagulo', verso: { dx: 540, dy: -40 }, versoV: { dx: 330, dy: 330 }, inizio: T_FIB + 0.9, fine: E1 - 0.1 }),
     mac([-0.7, 1.8, 0], { id: 'grande', titolo: 'Ferita più grande', sotto: 'il coagulo può non bastare', colore: '#FF9B8F', verso: { dx: -480, dy: -40 }, versoV: { dx: -60, dy: -270 }, inizio: M2 + 0.6, fine: T_PRESS - 0.1 }),
     mac(VERT ? [0, 2.17, 0.17] : [1.3, 2.25, 0], { id: 'pressione', titolo: 'Pressione diretta', sotto: 'sulla ferita', verso: { dx: 360, dy: -70 }, versoV: { dx: 0, dy: -330 }, inizio: T_PRESS + 1.1, fine: E2 - 0.05 }) ];
   const SCENE = [{ nome: 'Che cosa trasporta il sangue', inizio: 0 }, { nome: 'Le piastrine', inizio: F(2, -0.02) }, { nome: 'La fibrina', inizio: F(3, -0.03) }, { nome: 'La ferita si ripara', inizio: F(4, -0.02) }, { nome: 'Quando la perdita è importante', inizio: F(5, -0.03) }, { nome: 'La pressione sulla ferita', inizio: F(6, -0.02) }, { nome: 'Che cosa fare', inizio: F(7, -0.03) }, { nome: 'Il coagulo nel posto sbagliato', inizio: F(10, -0.02) }];
