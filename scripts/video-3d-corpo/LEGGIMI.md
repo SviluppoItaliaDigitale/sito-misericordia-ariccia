@@ -10,6 +10,7 @@ Mandato di Alessandro del 1° gennaio 2027. Due formati dalla stessa pagina: 16:
 - `pagina.src.html`, `comune.js`: impianto comune (tempi legati alle frasi, anatomia, telecamera, testata, schede, cartello finale).
 - `NN-nome/scena.js`, `puntata.json`, `voce/frasi.txt`, `scheda-verita.md`: una cartella per puntata.
 - `anatomia_corpo.py`: gruppi anatomici della puntata (parte dall'anatomia della rianimazione); `polmoni.py`: i cinque lobi.
+  La 21 usa anche digiuno, ileo e crasso (gli stessi gruppi della 14).
 - `flussi.js`, `bronco.js`, `pelle.js`, `villi.js`, `torace.js`, `figure.js`: pezzi riusati da più puntate (vasi e globuli, bronco in
   sezione, pelle a strati, villi, respiro del torace, elenchi e piccole figure).
 - `cellula.js`, `ferita.js`, `difese.js`, `lastra.js`: cellula aperta a metà con DNA e RNA (23-26), ferita che si ripara (25), cellule
