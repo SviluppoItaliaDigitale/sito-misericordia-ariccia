@@ -24,7 +24,7 @@ dei dati): il 112 è gratuito, attivo 24 ore su 24, e fa partire anche l'ambulan
 | 6 | Alveoli a grappolo in fondo ai bronchioli, con la rete di capillari **all'esterno** delle sacche. | [B] | 22-32,5; 48-49,5 |
 | 7 | I globuli rossi restano **dentro** il capillare. | [B] | 33-47,5 |
 | 8 | Ossigeno (azzurro) **dall'alveolo al sangue**, poi sui globuli rossi. | [A] | 33-46,5 |
-| 9 | Anidride carbonica (giallo) **dal sangue all'alveolo**, poi verso l'uscita. | [A] | entra nel quadro con il sangue che arriva da 33 (da 38 in verticale, dove il quadro è più stretto); passaggio 44,5-47,5; uscita 46-47,5 e 49,5-56 |
+| 9 | Anidride carbonica (giallo) **dal sangue all'alveolo**, poi verso l'uscita. | [A] | entra nel quadro con il sangue che arriva da 33 (da 38 in verticale, dove il quadro è più stretto); passaggio 44-47,5; uscita 46-47,5 e 49,5-56 |
 | 10 | I **globuli rossi sono sempre rossi**: cupo quando arrivano poveri di ossigeno, vivo quando ripartono; mai blu. Il blu resta solo ai vasi, per convenzione. | [F] | 32-49,5 |
 | 11 | Muscoli, polmoni, cuore e cervello indicati al posto giusto. | [B], [C] | 58,5-63,5 |
 | 12 | Difficoltà respiratoria grave: «Chiama subito il 112» e seguire l'operatore; a schermo «112», a voce «uno, uno, due». | [D], [E] | 64-73,5 |
