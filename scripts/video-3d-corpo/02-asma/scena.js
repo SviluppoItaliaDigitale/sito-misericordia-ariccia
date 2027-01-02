@@ -3,7 +3,7 @@
    la parete si gonfia e il muco aumenta; il calibro esterno cambia poco. Alessandro Cuollo, 1/1/2027. */
 (function () {
   'use strict';
-  const K = window.CORPO(Object.assign({ titolo: 'Asma: quando i bronchi si restringono', frasi: 10, coda: 5 }, window.TORACE.cfg));
+  const K = window.CORPO(Object.assign({ titolo: 'Asma: quando i bronchi si restringono', centroZona: true, frasi: 10, coda: 5 }, window.TORACE.cfg));
   const { THREE, clamp, mix, morb, liscia: ss, fin, v3, F, TP, TOTAL, VERT, W, H, hash, std, dentro, KIT, testo, pannello } = K;
   const T_FINE = F(10, 0.58), T_CRISI = TP(3, 'contraggono', 0.25) - 0.3, T_GONF = TP(3, 'infiamma', 0.4) - 0.3, T_MUCO = TP(3, 'muco', 0.5) - 0.2, T_RIL = TP(6, 'rilassare', 0.5) - 0.3;
   const Q = TORACE.respiri([{ da: 0, a: F(3) }, { da: F(3), a: F(7), periodo: 3.0, alto: 0.72, ins: 0.34 }, { da: F(7), a: TOTAL + 4, periodo: 4.0, alto: 0.9 }]);

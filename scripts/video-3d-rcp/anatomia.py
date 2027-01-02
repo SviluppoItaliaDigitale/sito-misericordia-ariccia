@@ -158,11 +158,26 @@ def leggi_obj(p):
     v = np.stack([v[:, 0], v[:, 2], -v[:, 1]], 1) / 1000.0
     return v, np.array(f, dtype=np.int64), nome
 
+def salda(v, f):
+    """Nell'atlante i vertici lungo le cuciture sono doppi: la superficie è chiusa solo a vista. Si fondono, e si tolgono i triangoli nulli."""
+    _, i, inv = np.unique(np.round(v, 6), axis=0, return_index=True, return_inverse=True); v, f = v[i], inv.reshape(-1)[f]
+    return v, f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 2] != f[:, 0])]
+
+def aperti(v, f):
+    """Lunghezza in metri dei bordi aperti: 0 in una superficie chiusa."""
+    v, f = salda(v, f); e = np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), 1); u, c = np.unique(e, axis=0, return_counts=True); b = u[c == 1]
+    return float(np.linalg.norm(v[b[:, 0]] - v[b[:, 1]], axis=1).sum())
+
 def semplifica(v, f, frazione):
+    """Prima salda: semplificando con le cuciture doppie, ogni lato si sposta per conto suo e si aprono fessure e fori
+    (vertebre bucate nei primi piani della puntata 1, revisione del 2/1/2027). Si ferma se la semplificazione apre la superficie."""
     if frazione >= 0.999 or len(f) < 200: return v, f
     import fast_simplification
+    v, f = salda(v, f); prima = aperti(v, f)
     v2, f2 = fast_simplification.simplify(v.astype(np.float32), f.astype(np.int32), target_reduction=1 - frazione)
-    return v2.astype(np.float64), f2.astype(np.int64)
+    v2, f2 = v2.astype(np.float64), f2.astype(np.int64); dopo = aperti(v2, f2)
+    if dopo > prima * 1.2 + 0.002: raise SystemExit(f'semplificazione che apre la superficie: bordi da {prima * 1000:.1f} a {dopo * 1000:.1f} mm')
+    return v2, f2
 
 def unisci(pezzi):
     vs, fs, n = [], [], 0

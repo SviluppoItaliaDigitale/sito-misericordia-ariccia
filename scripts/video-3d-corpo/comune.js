@@ -107,7 +107,15 @@ window.CORPO = function (cfg) {
   const std = (colore, o = {}) => { const m = new THREE.MeshStandardMaterial(Object.assign({ color: colore, roughness: 0.55, metalness: 0, side: THREE.DoubleSide, transparent: true }, o)); let d = m.depthWrite;
     m.userData.gestito = -1; Object.defineProperty(m, 'depthWrite', { enumerable: true, configurable: true, get: () => d, set: v => { d = v; m.userData.gestito = quadro; } }); m.clone = () => std(colore, o).copy(m); return m; };
   function parte(nome, mat, gruppo = dentro) { const g = A.gruppi[nome]; if (!g) { problemi.push({ tipo: 'anatomia', dettagli: 'manca il gruppo ' + nome }); return null; }
-    const me = new THREE.Mesh(geometria(g), mat); me.frustumCulled = false; gruppo.add(me); PARTI[nome] = me; return me; }
+    const me = new THREE.Mesh(geometria(g), mat); me.frustumCulled = false; gruppo.add(me); PARTI[nome] = me; if (nome === 'colonna' || nome === 'rachide') velo(me); return me; }
+  /* ossa fitte in trasparenza (la colonna): si vedevano a caso le facce interne, come triangoli mancanti (puntata 1, revisione del 2/1/2027).
+     Si disegna per prima: una copia scrive solo la profondità, poi si colora la sola faccia davanti e la profondità si azzera,
+     così ciò che sta dietro non resta bucato. */
+  function velo(me) {
+    const c = new THREE.Mesh(me.geometry, me.material); c.frustumCulled = false; c.userData.gemello = true; c.raycast = () => {}; me.add(c); let d = false, chiara = false;
+    Object.defineProperty(me, 'renderOrder', { get: () => -10, set: () => {} }); c.renderOrder = -11;
+    c.onBeforeRender = (r, s, k, g, m) => { d = m.depthWrite; m.colorWrite = false; m.depthWrite = true; }; c.onAfterRender = (r, s, k, g, m) => { m.colorWrite = true; m.depthWrite = d; };
+    me.onBeforeRender = (r, s, k, g, m) => { chiara = !m.depthWrite; }; me.onAfterRender = r => { if (!chiara) return; r.state.buffers.depth.setMask(true); r.clearDepth(); }; }
   function opacita(nome, a) { const m = PARTI[nome]; if (!m) return; m.material.opacity = a; m.visible = a > 0.004; m.userData.a = a; m.material.depthWrite = a > 0.97 && !m.userData.mai; }
 
   /* ---------- telecamera a fotogrammi chiave: c bersaglio, az/el gradi, d distanza, dv fattore nel verticale */
@@ -124,10 +132,10 @@ window.CORPO = function (cfg) {
     const d = d0 * (VERT ? mix(a.dv, b.dv, u) : 1), fov = mix(a.fov, b.fov, u) * (VERT ? 1.4 : 1);
     camera.position.set(_b.x + d * Math.sin(az) * Math.cos(el), _b.y + d * Math.sin(el), _b.z + d * Math.cos(az) * Math.cos(el));
     camera.up.set(0, 1, 0); camera.lookAt(_b); camera.near = d * 0.02; camera.far = d * 10 + (d < 0.06 ? 0.02 : 3); camera.fov = fov;
-    camera.clearViewOffset(); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    const sale = cfg.centroZona ? H / 2 - (L.zona.alto + L.zona.basso) / 2 : 0; if (sale) camera.setViewOffset(W, H, 0, sale, W, H); else camera.clearViewOffset(); camera.updateProjectionMatrix(); camera.updateMatrixWorld();   // centroZona: il bersaglio sta al centro della zona delle animazioni (puntate 1 e 2)
     // la testa non finisce dietro la fascia del titolo: l'immagine scende quanto serve, in modo continuo; nei primi piani non cambia niente
     if (PARTI.pelle) { if (!CIMA) { const g = PARTI.pelle.geometry, q = g.attributes.position; CIMA = new THREE.Vector3(0, -9, 0); for (let i = 0; i < q.count; i++) if (q.getY(i) > CIMA.y) CIMA.fromBufferAttribute(q, i); }
-      const p = proietta(CIMA), largo = H * 0.11 / (2 * d * Math.tan(fov * Math.PI / 360)), lim = VERT ? 322 : 150; if (p) { const giu = (lim - p.y) * liscia(lim - 620, lim - 230, p.y) * (VERT ? 1 : 1 - liscia(1000, 1130, p.x - largo)) * liscia(1.0, 1.5, d); if (giu > 0.5 && p.y < lim) { camera.setViewOffset(W, H, 0, -giu, W, H); camera.updateMatrixWorld(); } } }
+      const p = proietta(CIMA), largo = H * 0.11 / (2 * d * Math.tan(fov * Math.PI / 360)), lim = VERT ? 322 : 150; if (p) { const giu = (lim - p.y) * liscia(lim - 620, lim - 230, p.y) * (VERT ? 1 : 1 - liscia(1000, 1130, p.x - largo)) * liscia(1.0, 1.5, d); if (giu > 0.5 && p.y < lim) { camera.setViewOffset(W, H, 0, sale - giu, W, H); camera.updateMatrixWorld(); } } }
     luce.position.copy(camera.position).add(_v.set(0.6 * d, 1.2 * d, 0.4 * d)); luce.target.position.copy(_b);
     luce2.position.copy(_b).add(_v.set(-d, -0.3 * d, -0.5 * d)); luce2.target.position.copy(_b); camDist = d;
     return d;
