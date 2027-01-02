@@ -11,7 +11,7 @@
 
   /* ============================================================ le tre cause, ingrandite */
   const CU = v3(P.cuore), UB = 0.004, macro = new THREE.Group(); dentro.add(macro); macro.position.copy(CU); macro.scale.setScalar(UB);
-  const DX = VERT ? 0 : 4.1, DY = VERT ? 2.95 : 0, VX = VERT ? -2.3 : 0, V1 = FLUSSI.vaso(K, macro, { seme: 1, lungo: 1.7, globuli: 50 }), V2 = FLUSSI.vaso(K, macro, { seme: 2, lungo: 1.7, globuli: 50, corsa: VERT ? 0.02 : 0.22, libero: VERT ? 0 : 1.0 });
+  const DX = VERT ? 0 : 4.1, DY = VERT ? 2.95 : 0, VX = VERT ? -2.3 : 0, V1 = FLUSSI.vaso(K, macro, { seme: 1, lungo: 1.7, globuli: 50 }), V2 = FLUSSI.vaso(K, macro, { seme: 2, lungo: 1.7, globuli: 50, corsa: VERT ? 0.02 : 0.22, sotto: !VERT });
   V1.g.position.set(VX - DX, DY, 0); V2.g.position.set(VX, 0, 0);
   const cuore = new THREE.Group(); macro.add(cuore); cuore.position.set(VX + DX, VERT ? -2.80 : 0, 0); const KC = (VERT ? 1.95 : 2.7) / 0.115, MC = [];
   T.CUORE.forEach(n => { const o = PARTI[n], m = std(o.material.color.getHex(), { emissive: o.material.color.clone(), emissiveIntensity: 0.12 }), me = new THREE.Mesh(o.geometry, m); me.position.copy(CU).multiplyScalar(-KC); me.scale.setScalar(KC); me.frustumCulled = false; me.renderOrder = 3; cuore.add(me); MC.push(m); });
