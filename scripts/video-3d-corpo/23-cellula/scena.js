@@ -27,7 +27,7 @@
 
   /* ============================================================ tempi e telecamera */
   const M1 = F(1, 0.52), E1 = F(2, -0.06), E2 = F(3, -0.05), E3 = F(4, -0.06), M6 = F(6, -0.10), E6 = F(7, -0.05), E9 = F(11, -0.06), E11 = F(12, -0.10), E13 = F(14, -0.08), E14 = F(15, -0.06), E16 = F(17, -0.06), M18 = F(18, -0.05), E18 = F(19, -0.02);
-  const cT = VERT ? [0, 0.90, 0.08] : [-0.24, 0.88, 0.08], dC = VERT ? 0.0660 : 0.0610, giu = VERT ? -0.1 : 0.15, cC = nel(0, giu, 0), zo = (x, y, d, dv) => ({ c: nel(x, y, -0.3), d: VERT ? dv : d }), dM = VERT ? 0.00200 : 0.00165, dR = VERT ? 0.00200 : 0.00180, cR = [PR[0] + UR * (VERT ? 0.4 : 0.9), PR[1] + UR * 0.35, PR[2]], dX = VERT ? 0.0600 : 0.0440;
+  const cT = VERT ? [0, 0.90, 0.08] : [-0.24, 0.88, 0.08], dC = VERT ? 0.0720 : 0.0670, giu = VERT ? -0.25 : -0.10, cC = nel(0, giu, 0), zo = (x, y, d, dv) => ({ c: nel(x, y, -0.3), d: VERT ? dv : d }), dM = VERT ? 0.00200 : 0.00165, dR = VERT ? 0.00200 : 0.00180, cR = [PR[0] + UR * (VERT ? 0.4 : 0.9), PR[1] + UR * 0.35, PR[2]], dX = VERT ? 0.0600 : 0.0440;
   const CAM = K.riempi([
     { t: 0, c: cT, az: -26, el: 4, d: 4.4, dv: 0.86 }, { t: M1, az: 0, el: 4, d: 4.0, facilita: 'lineare' }, { t: M1 + 1.8, c: cC, az: -8, el: 4, d: dC, dv: 1 }, { t: E1, az: -3, el: 4, d: dC * 0.97, facilita: 'lineare' },
     { t: E1 + 1.6, c: PM, az: -6, el: 7, d: dM }, { t: E2, az: 9, el: 10, d: dM * 0.95, facilita: 'lineare' }, { t: E2 + 1.6, c: cC, az: -6, el: 4, d: dC }, { t: E3, az: 6, el: 5, d: dC * 0.96, facilita: 'lineare' },
