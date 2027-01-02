@@ -19,7 +19,7 @@
 
   /* ============================================================ presentazione: la dendritica mostra un frammento al linfocita T */
   const pre = mac(PP, UB), XD = VERT ? 0 : -2.9, YD = VERT ? 2.45 : -0.1, XT = VERT ? 0 : 3.1, YT = VERT ? -1.75 : -0.1, DE = new THREE.Group(); pre.add(DE); DE.position.set(XD, YD, 0); const deC = D.viva(DE, D.m.dend, 1.15, { seme: 5 }), deN = D.ogg(DE, D.gS, D.m.nuc, 6); deN.scale.setScalar(0.45); const TL = D.linfocita(pre, 'T', 2, 1.25), fraM = D.ogg(pre, D.FORME[2](), D.COLF[2], 8), stelo = D.ogg(pre, D.asta([0, 0, 0], [0, 1, 0], 0.05), D.m.anti, 6);
-  const ALTRI = [[-6.2, 2.2], [-5.9, -2.3], [6.6, 2.3], [6.4, -2.2], [0.2, 2.6]].map(([x, y], i) => { const o = D.linfocita(pre, i % 2 ? 'B' : 'T', [0, 1, 3, 0, 1][i], 0.72); o.position.set(VERT ? x * 0.55 : x, VERT ? y * 1.45 : y, -2.5); return o; });
+  const ALTRI = (VERT ? [[-6.2, 2.2], [-5.9, -2.3], [6.6, 2.3], [6.4, -2.2], [0.2, 40]] : [[-7.4, 0.5], [-5.9, -2.4], [6.8, 2.3], [7.5, -0.3], [3.7, 2.7]]).map(([x, y], i) => { const o = D.linfocita(pre, i % 2 ? 'B' : 'T', [0, 1, 3, 0, 1][i], 0.72); o.position.set(VERT ? x * 0.55 : x, VERT ? y * 1.45 : y, -2.5); return o; });
   /* ============================================================ riconoscimento: quattro linfociti, un solo bersaglio giusto */
   const ric = mac(PP, UB), LX = VERT ? [[-2.2, 2.1], [2.2, 2.1], [-2.2, -1.1], [2.2, -1.1]] : [[-5.3, 0.9], [-1.8, 0.9], [1.8, 0.9], [5.3, 0.9]], LR = LX.map(([x, y], i) => { const o = D.linfocita(ric, 'B', i, VERT ? 1.15 : 1.25); o.position.set(x, y, 0); return o; }), agR = new THREE.Group(); ric.add(agR); { const b = D.ogg(agR, D.gBatt, D.m.batt, 5); b.scale.setScalar(1.05); for (const [x, y] of [[-0.55, 0.42], [-0.1, 0.44], [0.35, 0.42], [-0.35, -0.42], [0.15, -0.44], [0.6, -0.36]]) { const f = D.ogg(agR, D.FORME[2](), D.COLF[2], 7); f.position.set(x, y, 0.1); f.rotation.z = y < 0 ? Math.PI : 0; f.scale.setScalar(0.8); } }
   /* ============================================================ plasmacellula e anticorpi che si attaccano all'antigene */
@@ -43,8 +43,8 @@
   /* ============================================================ schede */
   const gr = (g, p, o) => Object.assign({ gruppo: g, punto: typeof p === 'function' ? p : v3(p) }, o), IB = 3, IV = 7;
   const SCHEDE = [
-    { id: 'bat', titolo: 'Batteri', colore: '#7CFFB2', punto: t => posM(2, t, 0).clone(), verso: { dx: 300, dy: -110 }, versoV: { dx: 100, dy: -210 }, inizio: TP(1, 'batteri', 0.02) + 0.2, fine: E2 },
-    { id: 'vir', titolo: 'Virus', colore: '#FF9B8F', punto: t => posM(1, t, 50).clone(), verso: { dx: -300, dy: 120 }, versoV: { dx: -100, dy: 220 }, inizio: TP(1, 'virus', 0.15) + 0.2, fine: E2 },
+    { id: 'bat', titolo: 'Batteri', anello: 26, colore: '#7CFFB2', punto: t => posM(2, t, 0).clone(), verso: { dx: 300, dy: -110 }, versoV: { dx: 100, dy: -210 }, inizio: TP(1, 'batteri', 0.02) + 0.2, fine: E2 },
+    { id: 'vir', titolo: 'Virus', anello: 24, colore: '#FF9B8F', punto: t => posM(1, t, 50).clone(), verso: { dx: -300, dy: 120 }, versoV: { dx: -100, dy: 220 }, inizio: TP(1, 'virus', 0.15) + 0.2, fine: E2 },
     { id: 'pelle', titolo: 'Pelle', sotto: 'una barriera', punto: [-0.205, 1.255, 0.080], verso: { dx: -300, dy: 110 }, versoV: { dx: -60, dy: 300 }, inizio: TP(4, 'pelle', 0.20), fine: M5 },
     { id: 'muco', titolo: 'Muco', sotto: 'intrappola le particelle', colore: '#9fe3f2', punto: [0.006, 1.355, 0.120], verso: { dx: 420, dy: 40 }, versoV: { dx: 130, dy: 130 }, inizio: TP(4, 'muco', 0.35), fine: M5 },
     { id: 'lacrime', titolo: 'Lacrime', sotto: 'contengono enzimi', colore: '#9fe3f2', punto: [0.034, 1.535, 0.165], verso: { dx: 380, dy: -60 }, versoV: { dx: 300, dy: 10 }, inizio: TP(4, 'lacrime', 0.62), fine: M5 },
