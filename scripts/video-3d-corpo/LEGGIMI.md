@@ -14,6 +14,9 @@ Mandato di Alessandro del 1° gennaio 2027. Due formati dalla stessa pagina: 16:
   sezione, pelle a strati, villi, respiro del torace, elenchi e piccole figure).
 - `cellula.js`, `ferita.js`, `difese.js`, `lastra.js`: cellula aperta a metà con DNA e RNA (23-26), ferita che si ripara (25), cellule
   delle difese (27, 28), figure piane in sezione con due contorni da sfumare l'uno nell'altro (34 e seguenti).
+- `vasi.py`: percorsi del sangue dentro i vasi dell'atlante, arteria del braccio e vene degli arti disegnate; `vasi.py --controlla` misura
+  lo scarto fra ogni percorso e la parete.
+- `fitto.py p.html --passo 0.0667`: tutti i controlli della pagina ogni 1/15 di secondo nei due formati, senza disegnare il 3D (10-30 secondi).
 - `ordine.py`: prova, prima di ogni render, che un fotogramma non dipenda da quello da cui si parte.
 - `tempi.py`: sottotitoli, VTT e trascrizione; `audio.py`: musica ed effetti originali, composti in codice.
 - `pronuncia-aggiunte.tsv`: righe da portare in `strumenti/voce-riserva/pronuncia.tsv` di `assistente-personale`.
@@ -73,3 +76,6 @@ python3 $C/audio.py $C/01-respirare pagina.html                 # musica.wav, sf
 - **Il corpo sfuma insieme al resto** quando si entra in un vaso: `T.aspetto({ …, pelle: lon })`. Sul video finito, `scatti.py` cerca gli oggetti che
   compaiono o spariscono in un fotogramma.
 - **Ogni scritta resta il tempo di leggerla**: `lettura.py p.html` prima del render (1 s più 0,035 s a carattere).
+- **Sangue fuori dai vasi** (1/1/2027, tutte le puntate a corpo intero): i percorsi a mano tagliavano bacino e cosce. Ora li calcola `vasi.py`.
+- **Controlli radi** (puntata 3): un fotogramma al secondo non vede un difetto di tre fotogrammi. Prima della coda si usa `fitto.py`.
+- **Il sangue si ferma solo a tappo chiuso** (puntata 3): un globulo parte se il varco è aperto e finisce la corsa; controllo `perdita`.
