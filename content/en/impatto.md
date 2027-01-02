@@ -9,6 +9,12 @@ summary: "Year by year, the verifiable figures of our service to the community."
 
 Good deeds are hard to measure, but they can be told honestly. On this page we gather, **year by year**, the verifiable figures of our service in the area: it is our way of being accountable to those who support us — through the 5x1000, through donations or by giving their time.
 
+## 2026
+
+{{< impatto anno="2026" >}}
+
+These are the figures available in December, as published in the [2026 food bank report](/news/banco-alimentare-persone-aiutate-2026/) (in Italian). They are not yet final annual accounts; quantities distributed and parcels for 2026 have not been reported.
+
 ## 2025
 
 {{< impatto anno="2025" >}}

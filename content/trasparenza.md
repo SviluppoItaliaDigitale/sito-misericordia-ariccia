@@ -8,7 +8,7 @@ italianoSemplice: |
 
   Trovi lo Statuto, i conti del 5x1000, i contributi pubblici ricevuti e le informazioni sul Banco Alimentare.
 
-  Trovi anche i numeri del nostro aiuto: nel 2025 abbiamo sostenuto 96 persone con il cibo.
+  Trovi anche i numeri del nostro aiuto. Nel 2026, secondo gli ultimi dati disponibili a dicembre, abbiamo sostenuto 31 famiglie, per un totale di 82 persone. I numeri del 2025 restano nella pagina Il nostro impatto.
 
   Il nostro codice fiscale è **90031910582**.
 descrizioneSeo: "Consulta lo statuto, le rendicontazioni del 5 per mille, i contributi pubblici e la composizione degli organi sociali della Misericordia di Ariccia."
@@ -52,6 +52,12 @@ Vuoi destinarci il tuo 5x1000? Trovi le istruzioni nella pagina [Sostienici](/so
 ## Banco Alimentare — Programma Nazionale Inclusione
 
 La Confraternita di Misericordia di Ariccia partecipa al **Programma Nazionale Inclusione e Lotta alla povertà 2021-2027** (Priorità 3 — Contrasto alla deprivazione materiale, Obiettivo Specifico ESO.4.13, azione di contrasto alla povertà alimentare), in qualità di **Organizzazione Partner Territoriale (OpT)** associata all'Organizzazione Partner Capofila **Banco Alimentare del Lazio ODV**.
+
+## Il nostro impatto — anno 2026
+
+{{< impatto anno="2026" >}}
+
+Dati disponibili a dicembre: [resoconto del Banco Alimentare 2026](/news/banco-alimentare-persone-aiutate-2026/).
 
 ## Il nostro impatto — anno 2025
 

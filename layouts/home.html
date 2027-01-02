@@ -133,7 +133,7 @@
       <div class="col-6 col-md-3">
         {{- $ultimo := index site.Data.impatto.anni 0 }}{{ $persone := index (where $ultimo.voci "id" "persone-aiuti-alimentari") 0 }}
         <div class="numero"><span data-conta="{{ $persone.valore }}">{{ $persone.valore }}</span></div>
-        <div class="etichetta">persone sostenute con il Banco Alimentare nel {{ $ultimo.anno }}</div>
+        <div class="etichetta">persone sostenute con il Banco Alimentare nel {{ $ultimo.anno }} (ultimo dato disponibile)</div>
       </div>
       <div class="col-6 col-md-3">
         <div class="numero"><span data-conta="14">14</span></div>
