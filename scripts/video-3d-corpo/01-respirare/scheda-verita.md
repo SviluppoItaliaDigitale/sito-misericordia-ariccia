@@ -38,6 +38,7 @@ di alveoli, capillari, globuli, molecole, frecce, ampiezza dei movimenti. Sempli
 - il globulo passa dal rosso cupo al rosso vivo man mano che riceve le sue molecole;
 - l'aria che sta per essere espirata è disegnata tutta azzurra fino a 15,5 s e da 58 a 77 s (il giallo si vede solo da 49,5 a 56 s); l'aria espirata contiene ancora ossigeno;
 - lo scambio dei gas nella realtà continua anche mentre si espira; qui l'ossigeno smette di passare a 46,5 s e qualche globulo resta rosso cupo;
+- l'aria si vede attraverso lo sterno e le costole (58-77 s), per poterla seguire dentro il corpo;
 - il respiro è rallentato: nella scena dell'alveolo una sola inspirazione dura circa 13 secondi.
 
 Per la pagina, che cosa vuol dire «grave» ([D]): respira a fatica, non riesce a parlare, labbra o pelle bluastre, grigie o molto pallide,
