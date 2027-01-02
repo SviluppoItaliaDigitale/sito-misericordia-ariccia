@@ -28,8 +28,8 @@
     { t: M1 + 0.9, c: cB, az: 0, el: 3, d: dB, dv: 1 },
     { t: E1, az: -5, el: 5, d: dB * 0.97, facilita: 'lineare' },
     { t: F(4, 0.14), c: cT, az: -16, el: 4, d: 4.4, dv: 0.86 },
-    { t: F(5, -0.04), az: 12, el: 4, d: 4.2, facilita: 'lineare' },
-    { t: F(5, 0.14), c: VERT ? [0, 1.14, 0.06] : [0.34, 1.27, 0.06], az: 16, el: 3, d: 2.5, dv: 1.0 },
+    { t: F(5, VERT ? -0.04 : -0.11), az: 12, el: 4, d: 4.2, facilita: 'lineare' },
+    { t: F(5, VERT ? 0.14 : 0.06), c: VERT ? [0, 1.14, 0.06] : [0.34, 1.27, 0.06], az: 16, el: 3, d: 2.5, dv: 1.0 },
     { t: F(9, -0.03), az: -22, el: 3, d: 2.35, facilita: 'lineare' },
     { t: F(9, 0.14), c: cT, az: -8, el: 4, d: 4.5, dv: 0.86 },
     { t: TOTAL, az: 34, el: 5, d: 4.7, facilita: 'lineare' }]);
@@ -42,9 +42,9 @@
     mac(VERT ? -0.75 : -DX, VERT ? DY : -1.0, { id: 'c1', titolo: 'Meno sangue nei vasi', sotto: 'per esempio un’emorragia', colore: '#FF9B8F', verso: { dx: 0, dy: 165 }, versoV: { dx: 330, dy: 0 }, inizio: T_C1, fine: E1 }),
     mac(t => (VERT ? [-0.75, 0, 0] : [0, mix(1, 1.38, ss(T_C2, T_C2 + 1.5, t)) + 0.075, 0]), null, { id: 'c2', titolo: 'Vasi troppo dilatati', sotto: 'grave reazione allergica', colore: '#FF9B8F', verso: { dx: 0, dy: -165 }, versoV: { dx: 330, dy: 0 }, inizio: T_C2, fine: E1 }),
     mac(VERT ? -1.40 : DX, VERT ? -2.80 : -0.75, { id: 'c3', titolo: 'Il cuore pompa meno', sotto: 'problema cardiaco', colore: '#FF9B8F', verso: { dx: 0, dy: 205 }, versoV: { dx: 330, dy: 0 }, inizio: T_C3, fine: E1 }),
-    { id: 'batt', titolo: 'Battito più veloce', punto: CU, verso: { dx: 370, dy: -30 }, versoV: { dx: 220, dy: 120 }, inizio: T_ACC, fine: F(5, -0.06) },
-    { id: 'pelle', titolo: 'Meno flusso', sotto: 'alla pelle e ai muscoli', colore: '#FF9B8F', punto: K.A.percorsi[5].punti[VERT ? 155 : 170], verso: { dx: 370, dy: 60 }, versoV: { dx: 290, dy: 10 }, inizio: T_RID, fine: F(5, -0.06) },
-    { id: 'vitali', titolo: 'Cuore e cervello', sotto: 'serviti il più a lungo possibile', colore: '#7CFFB2', punto: [-0.03, 1.55, 0.1], verso: { dx: -480, dy: 40 }, versoV: { dx: -250, dy: -135 }, inizio: T_VIT, fine: F(5, -0.06) }];
+    { id: 'batt', titolo: 'Battito più veloce', punto: CU, verso: { dx: 370, dy: -30 }, versoV: { dx: 220, dy: 120 }, inizio: T_ACC, fine: F(5, VERT ? -0.06 : -0.12) },
+    { id: 'pelle', titolo: 'Meno flusso', sotto: 'alla pelle e ai muscoli', colore: '#FF9B8F', punto: K.A.percorsi[5].punti[VERT ? 155 : 170], verso: { dx: 370, dy: 60 }, versoV: { dx: 290, dy: 10 }, inizio: T_RID, fine: F(5, VERT ? -0.06 : -0.12) },
+    { id: 'vitali', titolo: 'Cuore e cervello', sotto: 'serviti il più a lungo possibile', colore: '#7CFFB2', punto: [-0.03, 1.55, 0.1], verso: { dx: -480, dy: 40 }, versoV: { dx: -250, dy: -135 }, inizio: T_VIT, fine: F(5, VERT ? -0.06 : -0.12) }];
   const SCENE = [{ nome: 'Cuore, vasi e organi', inizio: 0 }, { nome: 'Che cos’è lo shock', inizio: F(2, -0.02) }, { nome: 'Perché può succedere', inizio: F(3, -0.02) }, { nome: 'La risposta del corpo', inizio: F(4, -0.03) }, { nome: 'I segnali d’allarme', inizio: F(5, -0.03) }, { nome: 'Che cosa fare', inizio: F(6, -0.03) }, { nome: 'Può peggiorare in fretta', inizio: F(9, -0.03) }];
   const SEGNI = [['pallore', 'pallore'], ['sudorazione', 'sudorazione'], ['debolezza', 'debolezza'], ['confusione', 'confusione'], ['respiro accelerato', 'respiro']];
   function segni(c, t) { const a = fin(t, TP(5, 'pallore', 0) - 0.5, F(6, -0.05), 0.45, 0.4); if (a <= 0.001) return; const Z = VERT ? { x: 110, y: 790, w: 830, r: 66 } : { x: 1230, y: 230, w: 590, r: 74 };
