@@ -216,6 +216,8 @@ html.a11y-pause-animations .inf-body *, html.a11y-pause-animations .inf-body *::
    usano trascinamenti né coordinate del tocco: l'ingrandimento non li altera. */
 @media (min-width: 1600px) and (min-height: 860px) {
   .inf-main { zoom: 1.3; }
+  /* la copertina resta larga quanto lo schermo: qui dentro 100vw vale gia' 130vw */
+  html.amb-cop .inf-main .vg-copertina { width: calc(100vw / 1.3); margin-left: calc(50% - 50vw / 1.3); }
 }
 
 /* Fine partita: «Ancora» e «Altri giochi» affiancati con la stessa altezza

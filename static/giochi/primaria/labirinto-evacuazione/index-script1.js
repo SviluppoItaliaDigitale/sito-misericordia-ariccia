@@ -322,11 +322,17 @@
       caricaScenario();
       inCima(); setTimeout(inCima, 60); // di nuovo quando l'intestazione della pagina si è chiusa
     }
-    function inCima(){ if (in3d && game.scrollIntoView) { try { game.scrollIntoView({ block: 'start', behavior: 'instant' }); } catch (e) { game.scrollIntoView(true); } } }
+    function inCima(){
+      if (!in3d) return;
+      var barra = document.getElementById('gioco-barra'), margine = (barra ? barra.offsetHeight : 0) + 8;
+      var y = Math.max(0, game.getBoundingClientRect().top + (window.pageYOffset || 0) - margine);
+      try { window.scrollTo({ top: y, behavior: 'instant' }); } catch (e) { window.scrollTo(0, y); }
+    }
 
     document.getElementById('btn-reset').addEventListener('click', function(){
       if (bloccato) return;
       caricaScenario();
+      if (in3d) inCima();
     });
     document.getElementById('btn-rigioca').addEventListener('click', function(){
       if (timerPassaggio) { clearTimeout(timerPassaggio); timerPassaggio = null; }
@@ -373,11 +379,11 @@
     // o su un computer lento, resta la mappa semplice. La griglia è sempre nella pagina,
     // anche sotto il 3D, per i lettori di schermo.
     var partita = 0, lab3d = null, in3d = false;
-    var telaEl = document.getElementById('tela-lab'), btnVista = document.getElementById('btn-vista');
+    var telaEl = document.getElementById('tela-lab'), scenaEl = document.getElementById('scena-lab'), btnVista = document.getElementById('btn-vista');
     function manda3d(){ if (in3d && mappa) lab3d.sync({ id: partita, mappa: mappa, r: playerR, c: playerC, traccia: traccia }); }
     function usa3d(si){
       in3d = !!(si && lab3d);
-      telaEl.hidden = !in3d;
+      telaEl.hidden = !in3d; scenaEl.hidden = !in3d;
       game.classList.toggle('lab-in-3d', in3d);
       if (game.parentNode.classList) game.parentNode.classList.toggle('lab-largo', in3d);
       btnVista.hidden = !lab3d;
@@ -386,13 +392,13 @@
     }
     function avvia3d(){
       if (lab3d) return;
-      telaEl.hidden = false; game.classList.add('lab-in-3d');
+      telaEl.hidden = false; scenaEl.hidden = false; game.classList.add('lab-in-3d');
       try { lab3d = window.Lab3DCrea(telaEl); } catch (e) { lab3d = null; }
       if (lab3d) lab3d.troppoLento = function(){ usa3d(false); btnVista.hidden = true; lab3d = null; };
       usa3d(true);
     }
     document.addEventListener('lab3d-pronto', function(){ if (!game.classList.contains('hide') || !mappa) avvia3d(); });
-    btnVista.addEventListener('click', function(){ usa3d(!in3d); });
+    btnVista.addEventListener('click', function(){ usa3d(!in3d); if (in3d) inCima(); });
 
     function disegna(){
       manda3d();

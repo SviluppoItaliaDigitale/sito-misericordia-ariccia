@@ -31,12 +31,12 @@
     },
     'cielo-oggi': {
       fascia: 'infanzia',
-      titolo: 'Consigli per Che Tempo Fa',
-      regola: 'Guarda il cielo dal disegno e scegli il tempo giusto.',
+      titolo: 'Consigli per Il Cielo di Oggi',
+      regola: 'Leggi o ascolta il bollettino, poi tocca il suo colore.',
       come: [
-        'Sole giallo = bel tempo.',
-        'Nuvole grigie + pioggia = brutto tempo.',
-        'Fulmini = temporale, meglio stare in casa.'
+        'Il disegno mostra il cielo, ma non dice quale allerta c\'è.',
+        'Il colore lo dice il bollettino: verde, giallo, arancione o rosso.',
+        'Verde non vuol dire che ogni posto è sicuro: chiedi a un adulto.'
       ],
       teoria: [
         { titolo: 'Allerte meteo', url: 'https://www.protezionecivilegenzano.it/allerte-meteo/' },
@@ -366,12 +366,12 @@
     'semaforo-rischio': {
       fascia: 'primaria',
       titolo: 'Consigli per il Semaforo del Rischio',
-      regola: 'Verde sicuro, giallo attenzione, rosso pericolo: come l\'allerta meteo.',
+      regola: 'Verde si può fare, giallo attenzione, rosso pericolo.',
       come: [
-        'Verde = puoi farlo, è sicuro.',
+        'Verde = nel gioco vuol dire che si può fare.',
         'Giallo = stai attento, c\'è un piccolo rischio.',
         'Rosso = NO, è pericoloso o vietato.',
-        'I codici colore della Protezione Civile funzionano così.'
+        'Nelle allerte meteo è diverso: verde vuol dire nessuna allerta prevista, non rischio zero.'
       ],
       teoria: [
         { titolo: 'Allerte meteo e codici colore', url: 'https://www.protezionecivilegenzano.it/allerte-meteo/' }
@@ -583,7 +583,7 @@
         'Al chiuso: sotto un tavolo robusto o nel vano di una porta in un muro portante, lontano da finestre e mobili alti.',
         'All\'aperto: lontano da edifici, alberi, lampioni e fili elettrici.',
         'Dopo la scossa: niente ascensore, scale con calma, scarpe ai piedi.',
-        'Se senti odore di gas: chiudi il rubinetto, non accendere fiamme né interruttori, apri le finestre e allontanati.',
+        'Se senti odore di gas: niente fiamme, interruttori o telefoni; apri le finestre, chiudi il rubinetto solo se lo raggiungi subito e senza rischi, esci e chiama il 112 da fuori.',
         'Raggiungi l\'area di attesa del tuo quartiere e segui le indicazioni ufficiali.'
       ],
       teoria: [

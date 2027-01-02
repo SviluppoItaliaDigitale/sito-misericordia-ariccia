@@ -256,32 +256,36 @@
         <ellipse cx="160" cy="125" rx="55" ry="9" fill="#fff" opacity="0.6"/>\
         <ellipse cx="100" cy="145" rx="55" ry="8" fill="#fff" opacity="0.5"/>\
       </svg>';
-    // 15 scene divise in 3 round
+    // Esempi inventati: il colore dipende dal bollettino simulato, MAI dalla scena visiva.
+    // Fonti verificate 02/01/2027: DPC, Indicazioni operative 10/02/2016 (Allegato 1);
+    // https://rischi.protezionecivile.gov.it/it/meteo-idro/allertamento/infografica-allerta-meteo-idro/
     var SCENE_ROUND_1 = [
-      { svg: SVG_SOLE, nome: 'Sole', col: 'verde', tip: 'Verde! Cielo sereno, tutto bene.' },
-      { svg: SVG_SOLE_NUVOLE, nome: 'Sole con nuvole', col: 'verde', tip: 'Verde! Qualche nuvola, ma non c\'è pericolo.' },
-      { svg: SVG_PIOGGIA_LEGGERA, nome: 'Pioggia leggera', col: 'giallo', tip: 'Giallo! Piove un po\', attenzione.' },
-      { svg: SVG_VENTO, nome: 'Vento', col: 'giallo', tip: 'Giallo! Il vento soffia forte, attenzione.' },
-      { svg: SVG_PIOGGIA_FORTE, nome: 'Pioggia forte', col: 'arancione', tip: 'Arancione! Piove tanto, bisogna stare al sicuro.' }
+      { svg: SVG_SOLE, nome: "Sole", col: "verde", bollettino: "Verde: nessuna allerta meteo-idro.", tip: "Verde! Non vuol dire che ogni luogo sia sicuro. Chiedi a un adulto." },
+      { svg: SVG_SOLE_NUVOLE, nome: "Sole con nuvole", col: "giallo", bollettino: "Allerta gialla: previsti possibili allagamenti in alcuni punti.", tip: "Giallo! Anche se vedi il sole, evita i punti dove si raccoglie l’acqua." },
+      { svg: SVG_PIOGGIA_LEGGERA, nome: "Pioggia leggera", col: "verde", bollettino: "Verde: nessuna allerta meteo-idro.", tip: "Verde! Piove lo stesso. Cammina con prudenza." },
+      { svg: SVG_VENTO, nome: "Vento", col: "giallo", bollettino: "Allerta gialla: sono possibili temporali nella zona.", tip: "Giallo! Se soffia vento forte, stai lontano da alberi e oggetti che possono cadere." },
+      { svg: SVG_PIOGGIA_FORTE, nome: "Pioggia forte", col: "arancione", bollettino: "Allerta arancione: sono previsti effetti importanti di alluvioni o frane.", tip: "Arancione! Non andare vicino ai corsi d’acqua e non entrare nelle strade allagate." }
     ];
     var SCENE_ROUND_2 = [
-      { svg: SVG_NEBBIA, nome: 'Nebbia fitta', col: 'giallo', tip: 'Giallo! Con la nebbia non si vede bene, attenzione.' },
-      { svg: SVG_NEVE, nome: 'Neve', col: 'arancione', tip: 'Arancione! Tanta neve, meglio non uscire.' },
-      { svg: SVG_GRANDINE, nome: 'Grandine', col: 'arancione', tip: 'Arancione! La grandine fa male, stai dentro.' },
-      { svg: SVG_TEMPORALE, nome: 'Temporale forte', col: 'rosso', tip: 'Rosso! Fulmini e tempesta, si resta in casa.' },
-      { svg: SVG_CALDO, nome: 'Caldo estremo', col: 'rosso', tip: 'Rosso! Caldo fortissimo, bevi tanta acqua e stai all\'ombra.' }
+      { svg: SVG_NEBBIA, nome: "Nebbia fitta", col: "verde", bollettino: "Verde: nessuna allerta meteo-idro.", tip: "Verde! Con la nebbia si vede poco: stai vicino a un adulto." },
+      { svg: SVG_NEVE, nome: "Neve", col: "verde", bollettino: "Verde: nessuna allerta meteo-idro in questo esempio.", tip: "Verde non significa neve sicura. Un adulto controlla anche gli avvisi per la neve." },
+      { svg: SVG_GRANDINE, nome: "Grandine", col: "giallo", bollettino: "Allerta gialla per temporali.", tip: "Giallo! La grandine può fare male. Cerca un riparo sicuro al chiuso." },
+      { svg: SVG_TEMPORALE, nome: "Temporale forte", col: "arancione", bollettino: "Allerta arancione per temporali.", tip: "Arancione! Con fulmini e tuoni raggiungi un riparo sicuro al chiuso, con un adulto." },
+      { svg: SVG_CALDO, nome: "Caldo estremo", col: "verde", bollettino: "Verde: nessuna allerta meteo-idro in questo esempio.", tip: "Il caldo può essere pericoloso anche col verde! Bevi acqua e cerca un posto fresco; un adulto controlla gli avvisi sul caldo." }
     ];
     var SCENE_ROUND_3 = [
-      { svg: SVG_COPERTO, nome: 'Cielo coperto', col: 'verde', tip: 'Verde! Tutto grigio ma non piove, puoi uscire.' },
-      { svg: SVG_FOSCHIA, nome: 'Foschia leggera', col: 'giallo', tip: 'Giallo! Si vede un po\' poco, attenzione in strada.' },
-      { svg: SVG_GELO, nome: 'Gelo notturno', col: 'arancione', tip: 'Arancione! Strade ghiacciate, si scivola: copriti bene.' },
-      { svg: SVG_AFA, nome: 'Caldo afoso', col: 'arancione', tip: 'Arancione! Aria pesante e calda, bevi tanta acqua.' },
-      { svg: SVG_NUBIFRAGIO, nome: 'Nubifragio', col: 'rosso', tip: 'Rosso! Acqua a catinelle, possono allagare le strade.' }
+      { svg: SVG_COPERTO, nome: "Cielo coperto", col: "rosso", bollettino: "Allerta rossa: sono previsti gravi e diffusi allagamenti.", tip: "Rosso! Il cielo può sembrare tranquillo. Segui gli avvisi del Comune e resta con un adulto." },
+      { svg: SVG_FOSCHIA, nome: "Foschia leggera", col: "verde", bollettino: "Verde: nessuna allerta meteo-idro.", tip: "Verde! Quando si vede poco, fai attenzione e resta con un adulto." },
+      { svg: SVG_GELO, nome: "Gelo notturno", col: "verde", bollettino: "Verde: nessuna allerta meteo-idro in questo esempio.", tip: "Verde! Il ghiaccio può essere scivoloso. Chiedi a un grande di controllare gli avvisi." },
+      { svg: SVG_AFA, nome: "Caldo afoso", col: "verde", bollettino: "Verde: nessuna allerta meteo-idro in questo esempio.", tip: "Anche col verde, cerca un posto fresco. Un adulto controlla gli avvisi sul caldo." },
+      { svg: SVG_NUBIFRAGIO, nome: "Nubifragio", col: "rosso", bollettino: "Allerta rossa per gravi e diffusi allagamenti.", tip: "Rosso! Non attraversare l’acqua. Rimani al sicuro con un adulto e segui le autorità." }
     ];
     var ROUNDS = [SCENE_ROUND_1, SCENE_ROUND_2, SCENE_ROUND_3];
 
     var scenaSvg = document.getElementById('meteo-svg');
     var scenaNome = document.getElementById('meteo-nome');
+    var scenaBollettino = document.getElementById('meteo-bollettino');
+    var nextScene = document.getElementById('next-scene');
     var feedback = document.getElementById('feedback');
     var endScreen = document.getElementById('end');
     var roundUp = document.getElementById('round-up');
@@ -308,7 +312,9 @@
       var s = queue[idx];
       scenaSvg.innerHTML = s.svg;
       scenaNome.textContent = s.nome;
-      feedback.textContent = 'Quale bandiera?';
+      scenaBollettino.textContent = s.bollettino;
+      nextScene.classList.add('hide');
+      feedback.textContent = 'Quale colore dice il bollettino?';
       feedback.style.color = 'var(--inf-testo)';
       bandiere.forEach(function(b){ b.classList.remove('correct','wrong'); b.disabled = false; });
       if (window.GameCoach && window.GameCoach.clearHint) { window.GameCoach.clearHint(); }
@@ -329,11 +335,10 @@
         if (window.AudioSintetico) window.AudioSintetico.dingPositivo();
         progressBolli[idx].classList.add('on');
         progressBolli[idx].innerHTML = '<i class="bi bi-check-lg"></i>';
-        setTimeout(function(){
-          idx++;
-          if (idx >= queue.length) fineRound();
-          else mostra();
-        }, 2000);
+        // La spiegazione resta finché il bambino decide di continuare.
+        nextScene.classList.remove('hide');
+        sbloccoAl = Date.now() + 500;
+        mostraInVista(nextScene);
       } else {
         btn.classList.add('wrong');
         feedback.style.color = '#8B1F2E';
@@ -343,7 +348,7 @@
         if (window.AudioSintetico) window.AudioSintetico.tonoNeutro();
         setTimeout(function(){ btn.classList.remove('wrong'); }, 500);
         if (window.GameCoach && window.GameCoach.hint) {
-          window.GameCoach.hint('Verde = bel tempo. Giallo = vento o nuvole. Arancione = pioggia forte. Rosso = pericolo.', 'https://www.protezionecivilegenzano.it/allerte-meteo/');
+          window.GameCoach.hint('Ascolta di nuovo il bollettino di esempio. Il colore non si indovina guardando il cielo. Anche col verde serve prudenza.', 'https://www.protezionecivilegenzano.it/allerte-meteo/');
         }
       }
     }
@@ -367,6 +372,7 @@
       if (roundIdx < ROUNDS.length - 1) {
         gameCard.classList.add('hide');
         roundUp.classList.remove('hide');
+        document.getElementById('round-up-titolo').textContent = 'Round ' + (roundIdx + 1) + ' superato!';
         mostraInVista(roundUp);
         if (window.AudioSintetico){
           window.AudioSintetico.tono({freq:523,durata:.15});
@@ -393,6 +399,13 @@
     }
 
     bandiere.forEach(function(b){ b.addEventListener('click', function(){ scegli(b); }); });
+    nextScene.addEventListener('click', function(){
+      if (!locked || nextScene.classList.contains('hide') || Date.now() < sbloccoAl) return;
+      nextScene.classList.add('hide');
+      idx++;
+      if (idx >= queue.length) fineRound();
+      else { sbloccoAl = Date.now() + 500; mostra(); }
+    });
 
     document.getElementById('next-round').addEventListener('click', function(){
       // Doppio tocco: il secondo tocco non deve saltare un round né cercarne uno che non esiste.

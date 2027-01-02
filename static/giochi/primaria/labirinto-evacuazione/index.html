@@ -237,7 +237,7 @@
     }
 
     /* Sizing su mobile gestito direttamente da clamp() su .cell e .comandi */
-    /* Vista 3D (vista3d.js): la scena occupa lo schermo; indicatori, minimappa, messaggi e comandi stanno sopra */
+    /* Vista 3D (vista3d.js): il riquadro contiene solo la scena. Comandi, consegna, minimappa, contatori e messaggi stanno fuori. */
     .scelta-scenario { margin: 0 0 1.4rem; }
     .scelta-scenario h2 { font-size: 1.15rem; color: #003F85; text-align: center; margin: 1.2rem 0 .8rem; }
     .scelta-griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .7rem; }
@@ -246,36 +246,101 @@
     .scelta-btn:hover, .scelta-btn:focus { background: #e8f0fe; }
     .reset-wrap .btn { min-height: 44px; margin: 0 .25rem .4rem; }
     .lab-largo { -webkit-box-flex: 0; flex: 0 0 100%; max-width: 100%; width: 100%; }
+    .lab-scena[hidden], .lab-minititolo { display: none; }
     .lab-3d { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
     .lab-tela { display: block; width: 100%; height: 100%; }
-    #game.lab-in-3d { --h: clamp(440px, calc(100vh - 92px), 900px); position: relative; display: flex; flex-direction: column; scroll-margin-top: 72px; }
-    .lab-in-3d .mappa-wrap { position: relative; order: 1; flex: none; padding: 0; margin: 0; height: var(--h); border-radius: 18px; overflow: hidden; background: #bfe0f2; box-shadow: 0 14px 40px rgba(0,31,66,.28); }
-    .lab-in-3d .reset-wrap { order: 2; margin-top: 1rem; }
-    .lab-in-3d .scenario-head { order: 3; }
-    .lab-in-3d .mappa-wrap::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; box-shadow: inset 0 0 110px rgba(0,25,54,.34); border-radius: 18px; }
-    .lab-in-3d .mappa { position: absolute; z-index: 3; top: 14px; left: 14px; --mappa-cell: 13px; --mappa-gap: 1px; background: #002B5C; box-shadow: 0 4px 14px rgba(0,0,0,.35); opacity: .95; }
+    #game.lab-in-3d {
+      --h: clamp(240px, calc(100vh - 300px), 900px);
+      --h: clamp(240px, calc(100dvh - 300px), 900px);
+      position: relative; display: grid; min-width: 0; overflow-anchor: none;
+      grid-template-columns: minmax(0, 1fr) max-content max-content;
+      grid-template-areas: "vista vista vista" "scenario comandi mini" "feedback feedback feedback" "hud hud hud" "reset reset reset";
+      gap: .7rem; align-items: start; scroll-margin-top: 72px;
+    }
+    .lab-in-3d .lab-scena {
+      grid-area: vista; position: relative; min-width: 0; height: var(--h);
+      border-radius: 18px; overflow: hidden; background: #bfe0f2;
+      box-shadow: 0 10px 24px rgba(0,31,66,.22);
+    }
+    .lab-in-3d .scenario-head {
+      grid-area: scenario; min-width: 0; margin: 0;
+      border-left: 5px solid #f6c90e; align-self: start;
+    }
+    .lab-in-3d .comandi, body.has-bottomnav .lab-in-3d .comandi {
+      grid-area: comandi; position: static; z-index: auto;
+      top: auto; right: auto; bottom: auto; left: auto; transform: none;
+      --cmd-size: 58px; margin: 0; padding: .5rem;
+      justify-content: center; align-self: start;
+      background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06); border-radius: 12px;
+    }
+    .lab-in-3d .comandi button {
+      border: 2px solid #003F85; color: #fff; background: #003F85;
+      border-radius: 12px; box-shadow: 0 3px 0 #001428;
+      touch-action: none;
+    }
+    .comandi button svg { width: 26px; height: 26px; display: block; margin: auto; }
+    .lab-in-3d .comandi button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #001428; }
+    .lab-in-3d .comandi button:focus-visible { outline: 3px solid #b45309; outline-offset: 3px; }
+    .lab-in-3d .mappa-wrap {
+      grid-area: mini; min-width: 0; margin: 0; padding: .35rem;
+      flex-direction: column; align-items: center; align-self: stretch;
+      background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .lab-in-3d .lab-minititolo { display: block; margin: 0 0 .25rem; font-size: .82rem; font-weight: 700; color: #003F85; }
+    .lab-in-3d .mappa {
+      position: static; --mappa-cell: 10px; --mappa-gap: 1px; --mappa-pad: 2px;
+      background: #002B5C; box-shadow: none; opacity: 1;
+    }
     .lab-in-3d .mappa .cell { border-radius: 2px; }
     .lab-in-3d .mappa .cell.wall { background: #3a86a1; }
-    .lab-in-3d .hud { position: absolute; z-index: 4; top: 14px; left: 190px; right: 14px; margin: 0; justify-content: flex-end; pointer-events: none; }
-    .lab-in-3d .hud-pill { border: 0; color: #fff; background: #00264f; box-shadow: 0 4px 14px rgba(0,0,0,.3); padding: .45rem 1rem; font-size: 1rem; }
-    .lab-in-3d .hud-pill.budget.over { background: #9c1c28; color: #fff; }
-    .lab-in-3d .comandi, body.has-bottomnav .lab-in-3d .comandi { position: absolute; z-index: 6; top: var(--h); bottom: auto; right: 64px; margin: 0; padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; transform: translateY(calc(-100% - 24px)); --cmd-size: 68px; }
-    .lab-in-3d .comandi button { border: 2px solid #fff; color: #fff; background: #003F85; border-radius: 18px; box-shadow: 0 5px 0 #001428, 0 10px 18px rgba(0,0,0,.35); }
-    .lab-in-3d .comandi button:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #001428; }
-    .lab-in-3d #feedback { position: absolute; z-index: 5; top: var(--h); left: 24px; right: 304px; width: -moz-fit-content; width: fit-content; max-width: 560px; min-height: 0; margin: 0 auto; transform: translateY(calc(-100% - 30px)); animation: none; box-shadow: 0 8px 24px rgba(0,0,0,.35); font-size: 1.05rem; }
-    /* Consegna dello scenario: scheda sopra la scena fino alla prima mossa, poi sotto il gioco */
-    .lab-in-3d:not(.lab-partito) .scenario-head { position: absolute; z-index: 5; top: calc(var(--h) - 28px); left: 24px; right: 304px; max-width: 620px; margin: 0 auto; transform: translateY(-100%); padding: 1rem 1.2rem; border-left: 8px solid #f6c90e; box-shadow: 0 12px 30px rgba(0,0,0,.35); pointer-events: none; }
-    @media (max-width: 768px) {
-      #game.lab-in-3d { --h: clamp(400px, calc(100vh - 146px), 760px); }
-      .lab-in-3d .mappa-wrap, .lab-in-3d .mappa-wrap::after { border-radius: 14px; }
-      .lab-in-3d .mappa { top: 8px; left: 8px; --mappa-cell: 9px; }
-      .lab-in-3d .hud { top: 8px; right: 8px; left: 136px; gap: .3rem; }
-      .lab-in-3d .hud-pill { font-size: .8rem; padding: .25rem .55rem; }
-      .lab-in-3d .comandi, body.has-bottomnav .lab-in-3d .comandi { right: auto; left: 14px; transform: translateY(calc(-100% - 78px)); --cmd-size: 56px; }
-      .lab-in-3d #feedback { left: 10px; right: 10px; transform: translateY(calc(-100% - 212px)); font-size: .95rem; }
-      .lab-in-3d:not(.lab-partito) .scenario-head { left: 10px; right: 10px; top: calc(var(--h) - 212px); padding: .6rem .8rem; }
+    .lab-in-3d .hud { grid-area: hud; position: static; margin: 0; justify-content: center; gap: .35rem; }
+    .lab-in-3d .hud-pill { box-shadow: 0 2px 6px rgba(0,0,0,.09); }
+    .lab-in-3d #feedback {
+      grid-area: feedback; position: static; min-width: 0; min-height: 3rem;
+      margin: 0; transform: none; animation: none; overflow-wrap: anywhere;
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    }
+    /* I comandi sono prima dei messaggi: non serve un vuoto quando non c’è feedback. */
+    .lab-in-3d #feedback.hide { display: none !important; box-shadow: none; }
+    .lab-in-3d .reset-wrap { grid-area: reset; margin: .4rem 0 1rem; padding: .4rem 0; }
+    @media (max-width: 991.98px), (orientation: landscape) and (max-height: 520px) {
+      #game.lab-in-3d {
+        --h: clamp(220px, calc(100vh - 470px), 420px);
+        --h: clamp(220px, calc(100dvh - 470px), 420px);
+        grid-template-columns: minmax(0, 1fr) max-content;
+        grid-template-areas: "vista vista" "comandi comandi" "feedback feedback" "scenario scenario" "hud mini" "reset reset";
+        gap: .5rem;
+      }
+      .lab-in-3d .lab-scena { border-radius: 14px; }
+      /* I quattro tasti sono subito sotto il canvas, mai sopra la scena o sopra la barra del sito. */
+      .lab-in-3d .comandi, body.has-bottomnav .lab-in-3d .comandi {
+        --cmd-size: clamp(48px, 13vw, 56px);
+        grid-template-columns: repeat(4, var(--cmd-size)); grid-template-rows: var(--cmd-size);
+        gap: .5rem; padding: .35rem .2rem; align-self: start;
+      }
+      .lab-in-3d .comandi .b-left { grid-column: 1; grid-row: 1; }
+      .lab-in-3d .comandi .b-up { grid-column: 2; grid-row: 1; }
+      .lab-in-3d .comandi .b-down { grid-column: 3; grid-row: 1; }
+      .lab-in-3d .comandi .b-right { grid-column: 4; grid-row: 1; }
+      .lab-in-3d .scenario-head { padding: .65rem .7rem; }
       .lab-in-3d .scenario-head h2 { font-size: 1rem; }
-      .lab-in-3d .scenario-head p { font-size: .85rem; line-height: 1.4; }
+      .lab-in-3d .scenario-head p { font-size: .87rem; line-height: 1.4; }
+      .lab-in-3d .mappa { --mappa-cell: 8px; }
+      .lab-in-3d .hud-pill { font-size: .82rem; padding: .25rem .55rem; }
+      .lab-in-3d #feedback { min-height: 3.2rem; padding: .35rem .5rem; font-size: .92rem; }
+    }
+    @media (orientation: landscape) and (max-height: 520px) {
+      /* La navigazione ha un contenitore fisso più alto dei suoi 64px visibili.
+         Solo la parte trasparente non deve intercettare i tasti del gioco. */
+      body[data-coach-game="labirinto-evacuazione"] .bottom-nav { pointer-events: none; }
+      body[data-coach-game="labirinto-evacuazione"] .bottom-nav ul { pointer-events: auto; }
+      #game.lab-in-3d {
+        --h: clamp(130px, calc(100vh - 210px), 310px);
+        --h: clamp(130px, calc(100dvh - 210px), 310px);
+        grid-template-columns: max-content minmax(0, 1fr);
+        grid-template-areas: "vista vista" "comandi feedback" "scenario scenario" "hud mini" "reset reset";
+      }
     }
   </style>
   <link rel="stylesheet" href="/giochi/comune/css/misericordia.css">
@@ -372,18 +437,21 @@
               <span class="hud-pill errori"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Errori: <span id="errori">0</span></span>
             </div>
 
-            <div class="mappa-wrap" id="scena-lab">
+            <div class="lab-scena" id="scena-lab" hidden>
               <div id="tela-lab" class="lab-3d" hidden></div>
+            </div>
+            <div class="mappa-wrap" id="mappa-lab-wrap">
+              <p class="lab-minititolo">Minimappa</p>
               <div id="mappa" class="mappa" role="grid" aria-label="Mappa evacuazione"></div>
             </div>
 
             <div id="feedback" class="alert-msg hide" aria-live="polite"></div>
 
             <div class="comandi" aria-label="Comandi di movimento">
-              <button type="button" class="b-up" data-dir="up" aria-label="Vai su">▲</button>
-              <button type="button" class="b-left" data-dir="left" aria-label="Vai a sinistra">◀</button>
-              <button type="button" class="b-down" data-dir="down" aria-label="Vai giù">▼</button>
-              <button type="button" class="b-right" data-dir="right" aria-label="Vai a destra">▶</button>
+              <button type="button" class="b-up" data-dir="up" aria-label="Vai su"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3 3 19H21Z"/></svg></button>
+              <button type="button" class="b-left" data-dir="left" aria-label="Vai a sinistra"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 12 19 3V21Z"/></svg></button>
+              <button type="button" class="b-down" data-dir="down" aria-label="Vai giù"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21 3 5H21Z"/></svg></button>
+              <button type="button" class="b-right" data-dir="right" aria-label="Vai a destra"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21 12 5 3V21Z"/></svg></button>
             </div>
 
             <div class="text-center reset-wrap">
@@ -421,7 +489,7 @@
   <script src="/giochi/assets/js/attestato.js"></script>
   <script src="/giochi/assets/js/audio-sintetico.js"></script>
   <script src="/giochi/assets/js/comune.js"></script>
-  <script src="index-script1.js?v=2441ef736e"></script>
+  <script src="index-script1.js?v=b6ca5f0862"></script>
   <script type="module" src="vista3d.js"></script>
   <script src="/giochi/assets/js/attestato-inclusivo.js"></script>
 

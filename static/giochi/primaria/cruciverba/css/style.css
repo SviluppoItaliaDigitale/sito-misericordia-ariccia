@@ -151,6 +151,9 @@
   overflow-y: auto;
 }
 .clues-list li {
+  border-bottom: 1px dashed #e9ecef;
+}
+.clues-list .clue-button {
   /* Ogni definizione si tocca per andare alla parola: almeno 44 px di
      altezza, come gli altri comandi dei giochi sulla LIM. */
   min-height: 44px;
@@ -160,9 +163,17 @@
   font-size: .88rem;
   line-height: 1.35;
   cursor: pointer;
-  border-bottom: 1px dashed #e9ecef;
-  color: #333;
+  color: inherit;
+  background: transparent;
+  width: 100%;
+  border: 0;
+  text-align: left;
+  font: inherit;
+  font-size: .88rem;
+  line-height: 1.35;
 }
+.clues-list .clue-button:focus-visible { outline: 3px solid #003F85; outline-offset: -3px; }
+.clues-list li { color: #333; }
 .clues-list li:hover { background: #f8f9fa; }
 .clues-list li.active {
   background: #fff3e0;
@@ -190,6 +201,7 @@
   font-weight: 600;
   animation: cwFeedbackSlide .35s ease;
 }
+.cw-feedback:empty { margin: 0; padding: 0; border: 0; }
 .cw-feedback.correct {
   background: #d1e7dd;
   color: #0f5132;

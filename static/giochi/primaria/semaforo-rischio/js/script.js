@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { text: 'Piove leggermente, il cielo è grigio.', answer: 'verde', tip: 'Pioggia leggera: nessun pericolo, vita normale.' },
         { text: 'C\'è un temporale molto forte con fulmini e grandine.', answer: 'rosso', tip: 'Temporale forte: ripararsi subito in un edificio, lontano dalle finestre!' },
         { text: 'Il cielo è nuvoloso e tira un po\' di vento.', answer: 'verde', tip: 'Nuvole e vento leggero: niente di preoccupante.' },
-        { text: 'Senti un forte odore di gas in cucina.', answer: 'rosso', tip: 'Fuga di gas! Apri le finestre, esci e chiama un adulto. Non toccare gli interruttori!' },
+        { text: 'Senti un forte odore di gas in cucina.', answer: 'rosso', tip: 'Fuga di gas! Non toccare niente, nemmeno gli interruttori: avvisa a voce un adulto ed esci con lui. Il 112 si chiama da fuori.' },
         { text: 'La radio dice che domani sono previste piogge intense.', answer: 'giallo', tip: 'Allerta prevista: preparati, evita zone a rischio e tieniti informato.' },
         { text: 'Stai giocando al parco e fa bel tempo.', answer: 'verde', tip: 'Tutto tranquillo, divertiti!' },
         { text: 'Vedi del fumo uscire da un bosco vicino.', answer: 'rosso', tip: 'Possibile incendio! Allontanati e chiama subito il 112, il numero unico di emergenza.' },
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { text: 'Al telegiornale dicono che c\'è stato un terremoto a 300 km da qui.', answer: 'verde', tip: 'Non sei nella zona colpita. Puoi informarti, ma dove sei non c\'è pericolo.' },
         { text: 'Sei in spiaggia e vedi la bandiera rossa esposta.', answer: 'rosso', tip: 'Bandiera rossa: divieto di balneazione! Mare pericoloso, non entrare in acqua.' },
         { text: 'In auto con i genitori vedi una colonna di fumo nero alta nel cielo.', answer: 'rosso', tip: 'Incendio grande in corso: segnalate posizione e fumate chiamando il 112, tenetevi a distanza.' },
-        { text: 'Il nonno ha dimenticato il gas acceso ma senza fiamma da 5 minuti.', answer: 'rosso', tip: 'Fuga di gas! Apri le finestre, chiudi il rubinetto del gas, esci e chiama adulti. Non accendere luci.' },
+        { text: 'Il nonno ha dimenticato il gas acceso ma senza fiamma da 5 minuti.', answer: 'rosso', tip: 'Fuga di gas! Non toccare niente e non accendere luci: avvisa a voce il nonno, uscite insieme e chiamate il 112 da fuori.' },
         { text: 'Stai tornando a casa e vedi un vicino di casa stare male per terra.', answer: 'rosso', tip: 'Chiama subito il 112! Descrivi la situazione e non allontanarti fino all\'arrivo dei soccorsi.' },
         { text: 'La neve ha coperto le strade ma mamma deve accompagnarti a scuola.', answer: 'giallo', tip: 'Attenzione: gomme da neve o catene, velocità ridotta. Se c\'è troppo ghiaccio, meglio restare a casa.' },
         { text: 'Allerta meteo gialla per temporali nel pomeriggio.', answer: 'giallo', tip: 'Preparati: evita parchi, stadi, piscine. Se scoppia il temporale, rifugiati in un edificio.' },
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const colorLabel = { verde: 'Verde', giallo: 'Giallo', rosso: 'Rosso' };
             feedback.innerHTML = '<i class="bi bi-x-circle-fill me-1"></i> La risposta era <strong>' + colorLabel[sit.answer] + '</strong>. ' + sit.tip;
             if (window.GameCoach && window.GameCoach.hint) {
-                window.GameCoach.hint('Verde = sicuro (lo puoi fare). Giallo = attenzione (rischio basso). Rosso = pericoloso o vietato. Stessa logica dell\'allerta meteo.', 'https://www.protezionecivilegenzano.it/allerte-meteo/');
+                window.GameCoach.hint('Verde = si può fare. Giallo = attenzione. Rosso = pericoloso o vietato. Nelle allerte meteo, però, verde non vuol dire rischio zero.', 'https://www.protezionecivilegenzano.it/allerte-meteo/');
             }
         }
         feedback.classList.remove('hide');

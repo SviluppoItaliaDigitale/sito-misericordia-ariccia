@@ -349,6 +349,9 @@ jobs:
           G=http://127.0.0.1:8882/giochi/primaria/puzzle-emergenze/
           for i in $(seq 20); do curl -sf -o /dev/null "$G" && break; sleep .5; done
           PLAYWRIGHT=/tmp/pw/node_modules/playwright AXE=/tmp/pw/node_modules/axe-core node static/giochi/primaria/puzzle-emergenze/prove/prova-puzzle.cjs "$G"
+          # Tutte le scene, A4 e cinque livelli: nessun PDF viene conservato nel repository.
+          command -v pdfinfo >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils)
+          PLAYWRIGHT=/tmp/pw/node_modules/playwright node static/giochi/primaria/puzzle-emergenze/prove/prova-stampa.cjs "$G"
       - name: Tessere riconoscibili
         run: python3 scripts/puzzle-emergenze/somiglianza.py static/giochi/primaria/puzzle-emergenze/ente
 

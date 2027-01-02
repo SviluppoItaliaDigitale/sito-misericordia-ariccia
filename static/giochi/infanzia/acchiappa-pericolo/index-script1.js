@@ -72,7 +72,7 @@
           { emo: '🪟', nome: 'Vicino alla finestra', danger: true },
           { emo: '🪑', img: 'nascondersi-tavolo', nome: 'Sotto il tavolo', danger: false },
           { emo: '🚪', nome: 'Vano della porta nel muro spesso', danger: false },
-          { emo: '🛏️', nome: 'Vicino al letto', danger: false }
+          { emo: '🛏️', nome: 'Sotto un letto robusto', danger: false }
         ]
       },
       {
@@ -87,17 +87,17 @@
       },
       {
         domanda: 'Se sento odore di gas in casa, NON devo:',
-        perche: "Accendere una luce o un fiammifero col gas in aria può far esplodere la cucina. Apri le finestre, esci e chiama il 112 da fuori.",
+        perche: "Non accendere o spegnere luci e non usare il telefono dentro casa. Avvisa a voce un adulto ed esci subito con lui. Il 112 si chiama da fuori.",
         items: [
-          { emo: '🪟', img: 'aprire-finestra', nome: 'Aprire le finestre', danger: false },
+          { emo: '👩', nome: 'Avvisare un adulto', danger: false },
           { emo: '💡', nome: 'Accendere la luce', danger: true },
-          { emo: '📞', nome: 'Chiamare il 112', danger: false },
+          { emo: '📞', nome: 'Chiamare il 112 da fuori', danger: false },
           { emo: '🚶', nome: 'Uscire da casa', danger: false }
         ]
       },
       {
         domanda: 'Durante un temporale cosa NON tocco?',
-        perche: 'I cavi della TV portano elettricità: durante un temporale i fulmini possono passare attraverso i fili. Stacca tutto e non toccare.',
+        perche: 'Durante un temporale non toccare cavi, spine o apparecchi collegati alla corrente. Solo un adulto può staccare le spine prima che inizi il temporale, se è sicuro farlo.',
         items: [
           { emo: '📺', nome: 'Cavi della TV', danger: true },
           { emo: '🛋️', nome: 'Divano', danger: false },
@@ -126,7 +126,7 @@
         ]
       },
       {
-        domanda: 'Se vedo fuoco nel bosco cosa faccio SUBITO?',
+        domanda: 'Se vedo fuoco nel bosco cosa NON faccio?',
         perche: 'Davanti al fuoco non si fanno selfie: il vento può cambiare in un attimo. Allontanati e chiama il 112 con un adulto.',
         items: [
           { emo: '📞', nome: 'Chiamo il 112 con un adulto', danger: false },
@@ -186,24 +186,31 @@
         ]
       },
       {
-        domanda: 'Sento odore di fumo nel mio palazzo. Cosa NON faccio?',
-        perche: 'Mai usare l\'ascensore in caso di fumo: può bloccarsi tra i piani. Sempre le scale.',
+        domanda: 'C’è un incendio nel palazzo, ma le scale sono libere dal fumo. Cosa NON faccio?',
+        perche: 'Mai usare l’ascensore quando c’è un incendio. Esci solo se le scale sono libere. Se non puoi uscire per il fumo, non entrarci: chiudi la porta, chiama subito il 112 e dì dove sei.',
         items: [
           { emo: '🚪', nome: 'Esco di casa con calma', danger: false },
           { emo: '🛗', img: 'ascensore', nome: 'Prendo l\'ascensore', danger: true },
-          { emo: '🪜', img: 'scendere-scale', nome: 'Scendo dalle scale', danger: false },
-          { emo: '📞', nome: 'Chiamo il 112 una volta fuori', danger: false }
+          { emo: '🪜', img: 'scendere-scale', nome: 'Uso le scale libere dal fumo', danger: false },
+          { emo: '📞', nome: 'Chiamo il 112 da un posto sicuro', danger: false }
         ]
       }
     ];
 
-    function pescaScene(){
-      const arr = POOL.slice();
+    // Fonti sicurezza, verificate il 02/01/2027:
+    // https://www.vigilfuoco.it/sites/default/files/2024-07/ita_vademecum.pdf#page=18
+    // https://www.vigilfuoco.it/sites/default/files/2024-07/ita_vademecum.pdf#page=13
+    // https://www.protezionecivile.gov.it/it/approfondimento/in-caso-di-temporali-e-fulmini/
+    // Fisher-Yates: ogni ordine ha la stessa probabilità, anche per gli oggetti.
+    function shuffle(arr){
       for (let i = arr.length - 1; i > 0; i--){
         const j = Math.floor(Math.random() * (i + 1));
         [arr[i], arr[j]] = [arr[j], arr[i]];
       }
-      return arr.slice(0, 6);
+      return arr;
+    }
+    function pescaScene(){
+      return shuffle(POOL.slice()).slice(0, 6);
     }
     let SCENE = pescaScene();
 
@@ -246,7 +253,7 @@
       const scena = SCENE[cur];
       promptEl.textContent = scena.domanda;
       scenaEl.innerHTML = '';
-      const items = [...scena.items].sort(() => Math.random() - 0.5);
+      const items = shuffle([...scena.items]);
       items.forEach(it => {
         const b = document.createElement('button');
         b.type = 'button';

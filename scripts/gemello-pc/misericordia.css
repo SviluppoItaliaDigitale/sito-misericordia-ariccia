@@ -51,6 +51,8 @@ body.mis-gioco { background: #00203f; min-height: 100vh; }
 
 /* Copertina */
 .mis-gioco .vg-copertina { position: relative; width: 100vw; margin: 0 0 30px calc(50% - 50vw); border-radius: 0; background: #00203f; display: flex; align-items: flex-end; min-height: calc(100vh - 62px); min-height: calc(100svh - 62px); overflow: hidden; text-align: left; }
+/* sulle LIM grandi i giochi dell'infanzia sono ingranditi di 1,3 (infanzia.css): la copertina resta larga quanto lo schermo */
+@media (min-width: 1600px) and (min-height: 860px) { .mis-gioco .inf-main .vg-copertina { width: calc(100vw / 1.3); margin-left: calc(50% - 50vw / 1.3); } }
 .mis-gioco main > .container { overflow: visible; }
 /* il carattere è più largo dell'originale: un blocco senza spazi («verde/giallo/arancione/rosso») va a capo e non esce dallo schermo del telefono */
 .mis-gioco main { overflow-wrap: break-word; }

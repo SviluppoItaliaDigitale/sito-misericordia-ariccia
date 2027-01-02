@@ -15,25 +15,37 @@
       {
         id: 'alluvione',
         titolo: 'Alluvione in casa',
-        desc: 'L\'acqua comincia a entrare dalla porta: come ti comporti?',
+        desc: 'L’acqua comincia a entrare. Gas e corrente li chiude solo un adulto, se può farlo senza rischi: tu non toccare impianti e apparecchi. Che cosa fai?',
         passi: [
-          'Avvisa subito un adulto e non uscire di casa da solo.',
-          'Se si può fare senza rischi, l\'adulto chiude il gas e stacca la corrente, senza toccare l\'acqua.',
-          'Sali con la famiglia ai piani alti, senza usare l\'ascensore.',
-          'Resta in alto: non scendere in cantina o in garage, nemmeno per prendere qualcosa.',
-          'Quando arrivano i soccorritori, segui le loro indicazioni.'
+          'Avvisa subito un adulto che è con te; non scendere per cercarlo.',
+          'Raggiungi subito i piani alti, senza usare l’ascensore.',
+          'Una volta al sicuro, se siete in pericolo o bloccati, chiama o fai chiamare il 112.',
+          'Poi resta in alto: non scendere in cantina o in garage, nemmeno per prendere qualcosa.',
+          'Infine segui le indicazioni dei soccorritori e non tornare nelle zone allagate.'
         ]
       },
       {
         id: 'incendio',
-        titolo: 'Incendio in casa',
-        desc: 'Senti odore di bruciato e vedi del fumo: qual è la sequenza giusta?',
+        titolo: 'Incendio in casa: uscita libera',
+        desc: 'Vedi del fumo in una stanza, ma hai una via di uscita libera e sicura. Qual è la sequenza?',
         passi: [
           'Avvisa subito un adulto gridando "Fuoco!".',
-          'Resta basso, perché il fumo sale, e guarda se la via di uscita è libera.',
-          'Se è libera, esci di casa senza fermarti a prendere nulla.',
-          'Chiama o fai chiamare il 112, il numero unico di emergenza.',
-          'Aspetta i soccorsi lontano dall\'edificio.'
+          'Prima di muoverti, guarda quale percorso è libero: non attraversare fumo o fiamme.',
+          'Poi esci senza fermarti a prendere nulla e non usare l’ascensore.',
+          'Da un luogo sicuro chiama o fai chiamare il 112.',
+          'Aspetta i soccorsi lontano dall’edificio e non rientrare.'
+        ]
+      },
+      {
+        id: 'incendio-uscita-bloccata',
+        titolo: 'Incendio in casa: uscita bloccata',
+        desc: 'Il fumo invade scale e corridoi: non puoi uscire senza attraversarlo. Qual è la sequenza?',
+        passi: [
+          'Avvisa subito un adulto che è con te: non entrare nel fumo.',
+          'Vai in una stanza senza fumo, solo se ci arrivi senza attraversarlo, e chiudi la porta.',
+          'Chiama o fai chiamare subito il 112 e spiega dove siete; non aspettare.',
+          'Dopo la telefonata, se puoi farlo in sicurezza, fatti vedere dalla finestra senza sporgerti.',
+          'Infine resta al riparo fino all’arrivo dei soccorritori e segui le loro istruzioni.'
         ]
       },
       {
@@ -43,7 +55,7 @@
         passi: [
           'Controlla il bollettino sul sito del Comune o del Centro Funzionale Regionale.',
           'Chiudi tutte le finestre, anche quelle dietro le persiane.',
-          'Sposta dal balcone vasi, sedie e oggetti che possono cadere o volare.',
+          'Prima che il vento diventi forte, un adulto mette al riparo gli oggetti solo se può farlo senza rischi.',
           'Resta in casa e stai lontano da finestre, vetrate e cartelloni esterni.',
           'Se devi uscire, evita parchi alberati e zone con cantieri o gru.'
         ]
@@ -57,7 +69,7 @@
           'Bevi acqua spesso, anche se non hai sete.',
           'Non uscire tra le 11 e le 18: il sole picchia di più.',
           'Chiudi tapparelle e tende sul lato esposto al sole nelle ore calde.',
-          'Controlla anziani e bambini piccoli: telefonali o passa a trovarli.'
+          'Chiedi a un adulto di controllare le persone fragili senza esporsi al caldo.'
         ]
       },
       {
@@ -65,7 +77,7 @@
         titolo: 'Blackout esteso',
         desc: 'È andata via la luce e non torna: qual è la sequenza giusta?',
         passi: [
-          'Stacca i grandi elettrodomestici (forno, lavatrice) per evitare picchi al ritorno.',
+          'Un adulto, se può farlo in sicurezza, stacca i grandi elettrodomestici per evitare picchi al ritorno.',
           'Usa la torcia a pile: niente candele in giro per casa (rischio incendio).',
           'Apri il frigo solo quando serve: se resta chiuso, il cibo si conserva per molte ore.',
           'Se hai una radio a pile, ascolta gli aggiornamenti del Comune.',
@@ -106,7 +118,7 @@
         card.tabIndex = 0;
         card.setAttribute('role','button');
         card.addEventListener('click', function(){ start(s); });
-        card.addEventListener('keydown', function(e){ if (e.key === 'Enter') start(s); });
+        card.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(s); } });
         scenarioList.appendChild(card);
       });
       doneTotal.textContent = SCENARI.length;

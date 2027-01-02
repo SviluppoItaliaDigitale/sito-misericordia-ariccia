@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: 'Codici colore allerta', icon: 'bi-stoplights-fill',
             pairs: [
-                { left: 'Verde', colore: '#198754', right: 'Nessuna allerta, tutto tranquillo' },
+                { left: 'Verde', colore: '#198754', right: 'Nessuna allerta prevista, resta prudente' },
                 { left: 'Giallo', colore: '#ffcc00', right: 'Criticità ordinaria, presta attenzione' },
                 { left: 'Arancione', colore: '#f07c00', right: 'Criticità moderata, fenomeni intensi' },
                 { left: 'Rosso', colore: '#d32f2f', right: 'Criticità elevata, rischio alto' }
@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 { left: 'Incendio boschivo', right: 'Chiama il 112 e allontanati dal fuoco' },
                 { left: 'Temporale con fulmini', right: 'Entra in un edificio, stai lontano dagli alberi' },
                 { left: 'Ondata di calore', right: 'Bevi molto, resta all\'ombra dalle 11 alle 18' },
-                { left: 'Fuga di gas', right: 'Apri le finestre, esci, non toccare interruttori' }
+                { left: 'Fuga di gas', right: 'Avvisa un adulto, esci, non toccare interruttori' }
             ]
         },
         {
