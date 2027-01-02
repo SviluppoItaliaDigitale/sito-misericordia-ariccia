@@ -198,7 +198,7 @@ window.CORPO = function (cfg) {
   const stile = { lon: 1 }; let PEZZI = null;
   function pieni() {
     const G = {}, lon = clamp(stile.lon); for (const n in PARTI) { const m = PARTI[n], a = m && m.userData.a; if (a == null || m.userData.mai || a <= 0.004) continue;
-      const conLon = a <= lon * 1.02, s = conLon ? a / lon : a, f = clamp((s - 0.86) / 0.11), posa = (o, d) => { m.visible = true; m.material.opacity = o; m.material.depthWrite = d; };
+      const conLon = a <= lon * 1.02, s = conLon ? a / lon : a, f0 = clamp((s - 0.86) / 0.11), f = f0 >= 1 || !conLon ? f0 : f0 * clamp((lon - 0.85) / 0.14), posa = (o, d) => { m.visible = true; m.material.opacity = o; m.material.depthWrite = d; };
       if (m.userData.unico && a < 0.996) { const k = 'u' + Math.round(a * 50); (G[k] = G[k] || { v: a, L: [] }).L.push(on => { if (on) posa(1, true); else m.visible = false; }); continue; }   // il cervello trasparente mostrerebbe le facce interne: sempre pieno, fuso alla sua opacità
       if (f >= 1 && !(conLon && lon < 0.996)) { posa(Math.min(a, 1), true); continue; } if (f <= 0) continue;
       const k = f >= 1 ? 'corpo' : 'f' + Math.round(f * 50); (G[k] = G[k] || { v: f >= 1 ? lon : f, L: [] }).L.push(f >= 1 ? on => { if (on) posa(1, true); else m.visible = false; } : on => on ? posa(conLon ? lon : 1, true) : posa(0.86 * (conLon ? lon : 1), false)); }

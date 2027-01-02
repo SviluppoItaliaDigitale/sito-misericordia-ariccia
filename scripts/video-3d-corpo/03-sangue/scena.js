@@ -47,7 +47,7 @@
   const T_CH = T_PIA + 2.85, D_V = 2.5, D_G = 0.36;
   POSTI.forEach((p, i) => { const f = Math.abs(p.fx); p.s = f > 0.55 ? T_PIA + 0.35 + 2.0 * (1 - f) / 0.45 + 0.25 * h(i, 4) : T_CH + 0.18 * p.strato + 0.12 * f; p.P = punto(p.fx, p.th, p.r, 0.62); });
   { const V = []; [...POSTI].sort((a, b) => a.s - b.s).forEach((p, n, L) => { let m = null, dm = 0.30; for (let j = 0; j < n; j++) { const q = L[j], d = Math.hypot(...p.P.map((v, k) => v - q.P[k])); if (q.s < p.s - 0.02 && d < dm) { dm = d; m = q; } } p.da = m; if (!m || (Math.abs(p.fx) > 0.55 && p.strato < 2 && n % 4 === 0)) { p.da = null; V.push(p); } });
-    V.sort((a, b) => a.s - b.s).forEach((p, n) => { p.corsia = [0.61 + 0.045 * (n * 2 % 3), -0.57 - 0.07 * (n % 3)]; if (n) p.s = Math.max(p.s, V[n - 1].s + 0.045); }); for (const p of POSTI) if (p.da) p.s = Math.max(p.s, p.da.s + 0.10); window.__viaggia = V.length; }
+    V.sort((a, b) => a.s - b.s).forEach((p, n) => { p.corsia = [0.61 + 0.045 * (n * 2 % 3), -0.57 - 0.07 * (n % 3)]; if (n) p.s = Math.max(p.s, V[n - 1].s + 0.07); }); for (const p of POSTI) if (p.da) p.s = Math.max(p.s, p.da.s + 0.10); window.__viaggia = V.length; }
   // rete di fibrina: maglia continua davanti al tappo, ancorata ai bordi della lesione; stringe anche i globuli presi
   const FIBRE = [], NODI = {}; for (let j = 0; j < 6; j++) for (let i = 0; i < 9; i++) { const k = j * 9 + i, mx = j === 0 ? 0.56 : 0.70, x = (i / 4 - 1) * mx + (i % 8 ? 0.11 * (h(k, 11) - 0.5) : 0.05 * h(k, 11)); NODI[i + '-' + j] = [x / 0.62, 0, 0.66 + j * 0.145 + 0.11 * (h(k, 12) - 0.5) + (j === 0 ? 0.14 * (i / 4 - 1) * (i / 4 - 1) : 0), 0.05 * (h(k, 13) - 0.5)]; }
   for (let j = 0; j < 6; j++) for (let i = 0; i < 9; i++) for (const [a, b, sempre] of [[1, 0, 1], [0, 1, 1], [(i + j) % 2 ? 1 : -1, 1, 0]]) { const A1 = NODI[i + '-' + j], B1 = NODI[(i + a) + '-' + (j + b)], k = FIBRE.length; if (!B1 || h(i * 9 + j * 5 + a, 17) < (sempre ? 0.10 : 0.30)) continue; FIBRE.push({ a: A1, b: B1, o: 0 }); }
@@ -62,7 +62,7 @@
   // fondo del canale: dietro l'apertura c'è sempre tessuto, mai lo sfondo
   { const f = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.10), mat.tess); f.position.set(0, 1.47, -1.0); f.renderOrder = 1; macro.add(f); }
   // medicazione: blocco di garza, sulla ferita
-  const garza = new THREE.Group(); macro.add(garza); { const b = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.42, 1.7, 1, 1, 1), mG); b.position.z = -0.7; b.renderOrder = 8; garza.add(b); for (let i = 0; i < 9; i++) { const r = new THREE.Mesh(new THREE.BoxGeometry(3.32, 0.02, 1.72), std(0xd5dde6)); r.position.set(0, -0.17 + i * 0.042, -0.7); r.renderOrder = 8; garza.add(r); } }
+  const garza = new THREE.Group(); macro.add(garza); for (let i = 0; i < 5; i++) { const r = new THREE.Mesh(new THREE.BoxGeometry(3.3 - 0.03 * (i % 2), 0.084, 1.7), i % 2 ? std(0xd9e1ea, { roughness: 0.95 }) : mG); r.position.set(0, -0.168 + i * 0.084, -0.7); r.renderOrder = 8; garza.add(r); }
   const MATG = []; garza.traverse(o => { if (o.material) MATG.push(o.material); });
   const fr = [-0.95, 0.95].map(x => { const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: 0xFCEB0C, transparent: true }); const a = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, 0.36, 18), m), b = new THREE.Mesh(new THREE.ConeGeometry(0.27, 0.46, 26), m); a.position.y = 0.62; b.rotation.x = Math.PI; b.position.y = 0.24; a.renderOrder = b.renderOrder = 9; g.add(a, b); g.position.x = x; macro.add(g); return { g, m }; });
 
