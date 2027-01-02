@@ -289,12 +289,26 @@ dati:
   valore: "CAV Gemelli 06 305 4343 (h24), Bambino Gesù 06 6859 3726 (24 ore su 24, 7 giorni su 7), Umberto I 06 4997 8000 (08-20 feriali, in rimodulazione)"
   dove:
   - "content/news/2026-11-03-primo-soccorso-avvelenamento.md"
+  - "static/giochi/citta-dell-emergenza/index.html"
+  - "static/giochi/citta-dell-emergenza/citta.js"
   fonte: "https://www.policlinicoumberto1.it/home-page/presidi-e-centri-di-eccellenza/centro-antiveleni/"
   tipo: "emergenza"
   delicato: true
   frequenza: "mensile"
   verificato: "2026-12-21"
   note: "Ricontrollato il 16/11/2026 sulle pagine dei tre ospedali: Gemelli «H24» (policlinicogemelli.it/en/centers/poison-center/), Bambino Gesù «24 ore su 24, 7 giorni su 7» (ospedalebambinogesu.it/centro-antiveleni-pediatrico-94801/), Umberto I «dalle 08.00 alle 20.00 dei giorni feriali (attualmente in fase di rimodulazione)». La pagina ISS che li dava tutti h24 non è aggiornata: per gli orari vale la pagina dell'ospedale. Il 16/11/2026 rifatti con le stesse regole il video (voce e schermo: solo Gemelli e, per i bambini, Bambino Gesù; niente Umberto I) e la riga su pelle e occhi (acqua tiepida per almeno 10-15 minuti, Bambino Gesù, pagina «le cose da sapere»). Prima: confermato 9/10/2026 sulla pagina ISS «Centri antiveleni e intossicazioni»: CAV pediatrico Bambino Gesù 06 6859 3726, Umberto I 06 4997 8000, Gemelli 06 305 4343, tutti h24. La vecchia pagina iss.it/centri-antiveleni non risponde più."
+- id: "guardia-costiera-1530"
+  cosa: "Per un'emergenza in mare in Italia si può chiamare anche la Guardia Costiera al 1530, gratuito; il 112 resta valido."
+  valore: "1530"
+  dove:
+  - "static/giochi/citta-dell-emergenza/index.html"
+  - "static/giochi/citta-dell-emergenza/citta.js"
+  fonte: "https://www.plemmirio.eu/wp-content/uploads/2026/06/Allegato-1-Ordinanza-di-Sicurezza-Balneare-Capitaneria-di-porto-di-Siracusa-46-2025-con-modifica-2026-pdf.pdf"
+  tipo: "emergenza"
+  delicato: true
+  frequenza: "mensile"
+  verificato: "2027-01-02"
+  note: "Ordinanza della Capitaneria di porto di Siracusa, modifica 2026: «Numero Blu per l'emergenza in mare, Guardia Costiera, chiamata gratuita». Arriva con i luoghi «Mare e costa» del gioco, che nascono nel sito della Protezione Civile di Genzano."
 - id: "centri-antiveleni-generico"
   cosa: "In caso di avvelenamento si chiama il 112 o un Centro Antiveleni; il foglio dei numeri utili nella cassetta deve contenere il Centro Antiveleni."
   valore: "112 o Centro Antiveleni"

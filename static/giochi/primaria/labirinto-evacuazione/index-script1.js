@@ -625,10 +625,10 @@
       scenarioIdx = da; erroriTotali = 0; scenariOk = 0;
       intro.classList.add('hide'); game.classList.remove('hide');
       caricaScenario();
-      inCima(); setTimeout(inCima, 60); // di nuovo quando l'intestazione della pagina si è chiusa
+      inCima(); setTimeout(inCima, 60); if (!in3d) setTimeout(inCima, 450); // di nuovo quando l'intestazione della pagina si è chiusa
     }
     function inCima(){
-      if (!in3d) return;
+      if (!in3d) { if (!bloccato && misuraFinestra()) segui(mappaEl.querySelector('.cell.player')); return; }
       var barra = document.getElementById('gioco-barra'), margine = (barra ? barra.offsetHeight : 0) + 8;
       var y = Math.max(0, game.getBoundingClientRect().top + (window.pageYOffset || 0) - margine);
       try { window.scrollTo({ top: y, behavior: 'instant' }); } catch (e) { window.scrollTo(0, y); }
@@ -764,7 +764,8 @@
       // puo uscire dal viewport e la barra comandi sticky copre il fondo, quindi
       // su schermi <=768px scorriamo per centrare il giocatore. Su desktop
       // 'nearest' evita scroll inutili quando tutto e gia visibile.
-      if (!in3d && mappa[playerR][playerC] !== 'E' && playerCell && playerCell.scrollIntoView){
+      if (misuraFinestra()) segui(playerCell);
+      else if (!in3d && mappa[playerR][playerC] !== 'E' && playerCell && playerCell.scrollIntoView){
         var mobile = window.innerWidth <= 768;
         try {
           playerCell.scrollIntoView({
@@ -777,6 +778,42 @@
         }
       }
     }
+
+    // Mappa in piano più alta dello schermo: scorre dentro la sua finestra e la pagina resta ferma.
+    var wrapMappa = document.getElementById('mappa-lab-wrap'), comandiEl = game.querySelector('.comandi'), btnMappa = document.getElementById('btn-mappa'), tuttaMappa = false, ancora = null;
+    function spazi(){
+      var barra = document.querySelector('.bottom-nav'), testa = document.getElementById('gioco-barra'), sotto = 0, sopra = 0, q;
+      if (barra && getComputedStyle(barra).display !== 'none') { q = barra.querySelector('ul') || barra; sotto = Math.max(0, window.innerHeight - q.getBoundingClientRect().top); if (sotto > 120) sotto = 64; }
+      if (testa) sopra = testa.getBoundingClientRect().height;
+      return { sopra: sopra + 8, sotto: sotto + 8 };
+    }
+    function misuraFinestra(){
+      var s = spazi(), alta = mappaEl.offsetHeight, corta = window.innerHeight < 521 && window.innerWidth > window.innerHeight;
+      var posto = Math.max(150, window.innerHeight - s.sopra - s.sotto - (corta ? 64 : (comandiEl.offsetHeight || 130) + 16) - 12), intero = posto;
+      // Se c'è posto restano in vista anche consegna e contatori; altrimenti la pagina si ferma sulla mappa.
+      posto -= Math.max(0, wrapMappa.getBoundingClientRect().top - game.getBoundingClientRect().top); ancora = game;
+      if (posto < 240) { posto = intero; ancora = wrapMappa; }
+      var serve = !in3d && alta > posto, attiva = serve && !tuttaMappa;
+      btnMappa.hidden = !serve;
+      btnMappa.setAttribute('aria-pressed', tuttaMappa ? 'true' : 'false');
+      game.classList.toggle('lab-finestra', attiva);
+      if (attiva) { game.style.setProperty('--finestra', Math.floor(posto) + 'px'); wrapMappa.setAttribute('tabindex', '0'); }
+      else { wrapMappa.removeAttribute('tabindex'); wrapMappa.scrollTop = 0; }
+      return attiva;
+    }
+    function segui(cella){
+      if (!cella) return;
+      var fermo = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || /a11y-pause-anim/.test(document.documentElement.className);
+      var w = wrapMappa.getBoundingClientRect(), c = cella.getBoundingClientRect(), s = spazi(), k = comandiEl.getBoundingClientRect();
+      var su = wrapMappa.scrollTop + c.top - w.top - (w.height - c.height) / 2, pagina = 0;
+      try { wrapMappa.scrollTo({ top: su, behavior: fermo ? 'auto' : 'smooth' }); } catch (e) { wrapMappa.scrollTop = su; }
+      if (w.top < s.sopra - 1 || Math.max(w.bottom + k.height, k.bottom) > window.innerHeight - s.sotto + 2) pagina = ancora.getBoundingClientRect().top - s.sopra;
+      // All'arrivo la pagina va sul messaggio con «Continua»: qui non si sposta.
+      if (Math.abs(pagina) > 1 && !bloccato && mappa[playerR][playerC] !== 'E') window.scrollBy(0, pagina);
+    }
+    btnMappa.addEventListener('click', function(){ tuttaMappa = !tuttaMappa; disegna(); setTimeout(inCima, 450); });
+    var misuraPoi = 0;
+    window.addEventListener('resize', function(){ clearTimeout(misuraPoi); misuraPoi = setTimeout(function(){ if (mappa && !in3d && !game.classList.contains('hide')) disegna(); }, 150); });
 
     var DIREZIONI = [['up','su'],['down','giù'],['left','sinistra'],['right','destra']];
     function annunciaPasso(){

@@ -254,7 +254,7 @@ def converti(f, rel):
     extra = []
     if f.suffix == ".html":
         t = re.sub(r'\n[ \t]*(?:<link [^>]*ambiente\.css[^>]*>|<script [^>]*ambiente\.js[^>]*></script>|<a class="amb-primo".*?</a>)', "", t)
-        if "ambiente." in t or "amb-primo" in t:
+        if re.search(r"ambiente\.(?:css|js)", t) or "amb-primo" in t:
             raise SystemExit(f"❌ {rel}: resta un pezzo dell'ambiente dei giochi della Protezione Civile")
         # niente diciture sull'origine delle immagini (Alessandro, 24/12/2026)
         t = re.sub(r'\s*<(p|figcaption) class="[^"]*didascalia[^"]*"[^>]*>\s*Immagin[ei] illustrativ[^<]*</\1>', "", t)
