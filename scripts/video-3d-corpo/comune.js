@@ -107,23 +107,31 @@ window.CORPO = function (cfg) {
   const std = (colore, o = {}) => { const m = new THREE.MeshStandardMaterial(Object.assign({ color: colore, roughness: 0.55, metalness: 0, side: THREE.DoubleSide, transparent: true }, o)); let d = m.depthWrite;
     m.userData.gestito = -1; Object.defineProperty(m, 'depthWrite', { enumerable: true, configurable: true, get: () => d, set: v => { d = v; m.userData.gestito = quadro; } }); m.clone = () => std(colore, o).copy(m); return m; };
   function parte(nome, mat, gruppo = dentro) { const g = A.gruppi[nome]; if (!g) { problemi.push({ tipo: 'anatomia', dettagli: 'manca il gruppo ' + nome }); return null; }
-    const me = new THREE.Mesh(geometria(g), mat); me.frustumCulled = false; gruppo.add(me); PARTI[nome] = me; if (['colonna', 'rachide', 'trachea'].includes(nome)) velo(me); return me; }
+    const me = new THREE.Mesh(geometria(g), mat); me.frustumCulled = false; gruppo.add(me); PARTI[nome] = me; if (['colonna', 'rachide', 'trachea'].includes(nome)) velo(me, nome); if (['arterie', 'vene', 'arterie_polm', 'vene_polm'].includes(nome)) velo(me, 'vasi'); if (nome === 'costole') dietro(me, 'vasi'); return me; }
   /* superfici fitte in trasparenza (colonna, trachea e bronchi): si vedevano a caso le facce interne, come triangoli mancanti (puntata 1, revisione del 2/1/2027).
      Prima di ogni immagine si misura a parte la distanza della faccia davanti, e nella scena si colora solo quella,
      con l'opacità che avevano insieme la faccia davanti e quella dietro. La profondità della
      scena non si tocca: azzerarla metteva in disordine gli organi pieni disegnati prima (diaframma, capillari, vasi). */
-  const VELATI = [];
-  function velo(me) {
-    const m = me.material, prima = m.onBeforeCompile, chiave = m.customProgramCacheKey.bind(m), e = { me, mira: null, T: { value: null }, Q: { value: 0 } }; VELATI.push(e);
-    m.onBeforeCompile = (sh, r) => { if (prima) prima.call(m, sh, r); sh.uniforms.uVT = e.T; sh.uniforms.uVQ = e.Q;
+  /* Arterie e vene hanno la stessa misura (gruppo «vasi»): davanti si vede il vaso più vicino, non l'ultimo disegnato. Le costole, che si
+     disegnano dopo, si attenuano dove passano dietro un vaso (puntata 1, terzo giro: renale davanti alla cava, costola davanti all'aorta). */
+  const VELATI = [], MISURE = {}, misura = k => MISURE[k] = MISURE[k] || { mira: null, T: { value: null }, A: { value: 0 } };
+  function velo(me, gruppo) {
+    const m = me.material, prima = m.onBeforeCompile, chiave = m.customProgramCacheKey.bind(m), e = { me, M: misura(gruppo), Q: { value: 0 } }; VELATI.push(e);
+    m.onBeforeCompile = (sh, r) => { if (prima) prima.call(m, sh, r); sh.uniforms.uVT = e.M.T; sh.uniforms.uVQ = e.Q;
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform highp sampler2D uVT; uniform float uVQ;').replace('#include <color_fragment>', '#include <color_fragment>\nif (uVQ > 0.5) { if (gl_FragCoord.z > texelFetch(uVT, ivec2(gl_FragCoord.xy), 0).r + 2e-6) discard; diffuseColor.a = 1.0 - (1.0 - diffuseColor.a) * (1.0 - diffuseColor.a); }'); };
     m.customProgramCacheKey = () => chiave() + '|velo'; }
+  function dietro(me, gruppo) {
+    const m = me.material, prima = m.onBeforeCompile, chiave = m.customProgramCacheKey.bind(m), M = misura(gruppo);
+    m.onBeforeCompile = (sh, r) => { if (prima) prima.call(m, sh, r); sh.uniforms.uDT = M.T; sh.uniforms.uDA = M.A;
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform highp sampler2D uDT; uniform float uDA;').replace('#include <opaque_fragment>', 'if (uDA > 0.0 && gl_FragCoord.z > texelFetch(uDT, ivec2(gl_FragCoord.xy), 0).r + 2e-6) diffuseColor.a *= 1.0 - uDA;\n#include <opaque_fragment>'); };
+    m.customProgramCacheKey = () => chiave() + '|dietro'; }
   function disegnaScena() {
-    const r = vicino.renderer; let pronta = false;
-    for (const e of VELATI) { const m = e.me.material; e.Q.value = 0; if (!e.me.visible || m.depthWrite || m.opacity <= 0.004) continue;
-      if (!e.mira) { e.mira = new THREE.WebGLRenderTarget(r.domElement.width, r.domElement.height); e.mira.depthTexture = new THREE.DepthTexture(e.mira.width, e.mira.height, THREE.FloatType); }
-      if (!pronta) { scena.updateMatrixWorld(); pronta = true; } e.T.value = null; r.setRenderTarget(e.mira); const g = m.userData.gestito; m.depthWrite = true; r.render(e.me, camera); m.depthWrite = false; m.userData.gestito = g;
-      e.T.value = e.mira.depthTexture; e.Q.value = 1; }
+    const r = vicino.renderer, auto = r.autoClear; let pronta = false; for (const k in MISURE) { MISURE[k].A.value = 0; MISURE[k].usata = false; }
+    for (const e of VELATI) { const m = e.me.material, M = e.M; e.Q.value = 0; if (!e.me.visible || m.depthWrite || m.opacity <= 0.004) continue;
+      if (!M.mira) { M.mira = new THREE.WebGLRenderTarget(r.domElement.width, r.domElement.height); M.mira.depthTexture = new THREE.DepthTexture(M.mira.width, M.mira.height, THREE.FloatType); }
+      if (!pronta) { scena.updateMatrixWorld(); pronta = true; } M.T.value = null; r.setRenderTarget(M.mira); if (!M.usata) r.clear(true, true, false); M.usata = true; r.autoClear = false;
+      const g = m.userData.gestito; m.depthWrite = true; r.render(e.me, camera); m.depthWrite = false; m.userData.gestito = g; r.autoClear = auto; }
+    for (const e of VELATI) { const m = e.me.material, M = e.M; if (!M.usata || !e.me.visible || m.depthWrite || m.opacity <= 0.004) continue; M.T.value = M.mira.depthTexture; e.Q.value = 1; M.A.value = Math.max(M.A.value, 1 - (1 - m.opacity) * (1 - m.opacity)); }
     if (pronta) r.setRenderTarget(null); vicino.disegna(scena, camera); }
   function opacita(nome, a) { const m = PARTI[nome]; if (!m) return; m.material.opacity = a; m.visible = a > 0.004; m.userData.a = a; m.material.depthWrite = a > 0.97 && !m.userData.mai; }
 

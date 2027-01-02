@@ -92,3 +92,4 @@ piani della puntata 1). `semplifica()` in `scripts/video-3d-rcp/anatomia.py` ora
 trasparenza, come la trachea, si disegna con `velo()` di `comune.js`: una sola faccia, quella davanti, misurata a parte. Mai azzerare la profondità
 della scena: gli organi pieni disegnati prima (diaframma, capillari, vasi) finivano in disordine (secondo giro della puntata 1). Dopo un cambio dei tempi di una scena si rifà sempre
 `audio.py`: gli effetti seguono le schede. `centroZona: true` (puntate 1 e 2) tiene il bersaglio al centro della zona delle animazioni.
+Arterie e vene condividono la stessa misura, così davanti si vede il vaso più vicino; le costole si attenuano dove passano dietro un vaso (`dietro()`).
